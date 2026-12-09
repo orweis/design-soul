@@ -1,0 +1,86 @@
+# Design Soul implementation plan
+
+Build a creative-direction skill that helps an agent decide what a piece should make someone notice, feel and do. The lead designer owns that decision through the final review. Specialist agents investigate the audience, compare the market, explore alternatives and challenge the result. Hallmark, Impeccable or the project's format-specific author owns the actual build of each surface.
+
+The research starts with the supplied 100 videos and 100 articles. The addendum maps all nine collections and brings in eight additional primary sources. The worked example carries one choice from a market comparison through the public page, booking flow and printed slip.
+
+- [Research review and additional sources](research_notes/Design%20soul%20field%20guide/research-addendum.md)
+- [Design judgment and art direction](reports/design-judgment.md)
+- [Worked example of the complete process](reports/mending-table-example.md)
+- [Original field guide and its source disagreements](reports/Design%20soul%20field%20guide.md)
+
+## When to run it
+
+Use the full process for a new piece with an open direction or a substantial rethinking of an existing one. For an approved comp, preserve the established idea and begin with composition, adaptation and verification. For a critique, use the current artifact as the evidence and return findings. A request to correct a clipped label needs the relevant reproduction, fix and regression check. A request for a concept or plan can finish with the brief, storyboard and proofing criteria.
+
+At intake, record the deliverable, medium, central task, existing system and what the user actually authorized. For each important claim or asset, record its source, whether it can be used and what it proves. Mark missing material and label any stand-in. Choose the builder early enough to know who owns visual direction. A website that persuades, an interface used eighty times a day and a document opened at page twelve deserve different first encounters.
+
+## The design run
+
+| Stage and owner | Handoff | What lets the work advance |
+| --- | --- | --- |
+| 1. Understand the piece. Lead and audience researcher. | The lead supplies the request, current artifact and materials. The researcher returns a short account of one situation, what the person needs to do, an existing workaround, the available proof and the most consequential unknown. | The lead can explain a decision the evidence would change. An unsupported motive is labeled as an assumption and gets a test. |
+| 2. Read the market. Market researcher, parallel with audience research once the task is identified. | Walk the same task on direct alternatives and a credible substitute. Return dated URLs, the relevant view or step, familiar conventions, a difference that matters and the limits of the comparison. | The lead knows what needs to remain recognizable and has a grounded opportunity to explore. Revisit the comparison if the audience research changes the task. |
+| 3. Explore and choose. Lead with independent concept designers when direction is open. | Give each the same source packet. Ask for an opening, the next beat, the material that carries the idea, an omission and a weakness. Compare the proposals together. If the builder owns theme selection, explore the audience promise now and make visual choices inside its theme or concept round. | The options would produce materially different artifacts. Record the choice, the deciding evidence, what was given up and what would reopen it. For an established system the comparable decision may be very small. |
+| 4. Plan the whole and its parts. Art director with an interaction or editorial specialist. | Turn the choice into image direction, type roles, color semantics, spacing, voice and motion. Map each section, state or page to a user question, its answer, proof and next action. Sketch the first encounter, a representative middle and the ending. | The concept works on the opening and on an ordinary detail. With real copy, the small layout, alternate state or page break still communicates the idea. Merge sections that do the same job. |
+| 5. Build at the decisive scale. One builder per surface. | Hand over the material, constraints, open decisions and test case. Inspect a real hero at two relevant sizes, the critical app state, or a representative document page before multiplying the pattern. Use the builder's native review at that milestone. | The first artifact shows how the promise works. If the hero could belong to any competitor, revisit the material or composition while revision is cheap. Preserve the current project’s wiring and shared design files. |
+| 6. Critique and refine. Fresh reviewer, then the builder. | Give the reviewer the task, artifact and evidence. Request the first point of attention, the next action, a design choice worth protecting and each consequential mismatch with its location. The builder adjusts the largest problem first. | Inspect the revision at the original size and state. Return to the concept for a false promise, the composition for a hidden action, or the component for a clipped label. |
+| 7. Harden and finish. QA specialist and lead. | Reproduce failures, preserve inputs, exercise recovery and retest the affected path. Compare the delivery artifact with the brief and the builder's own verdict. | Deliver the artifact, the checks actually run, the evidence for fixes and any unresolved limit. The finish loop ends when the scoped task works and the selected direction survives, or when a specific remaining dependency is documented. |
+
+### How agents collaborate
+
+The lead owns the brief and the tradeoffs. Use subagents for independent research, concept exploration and fresh review when the host supports delegation. Give each a question, the relevant inputs and a boundary on edits. Ask it to return the observation with its source or artifact location, its interpretation, the decision that follows and a way to challenge that decision. This short record lets the next agent revisit a choice when new evidence arrives.
+
+Keep parallel proposals in separate scratch contexts. A builder gets a selected direction or a clear instruction that its own direction process is next. Assign one writer for each production surface and any shared design file. If the builder has a fresh hero or finish reviewer, use that reviewer for its own checks.
+
+Two example assignments show the level of specificity.
+
+- **Market researcher.** “Starting with a torn cuff, how would someone get help through the current service, a self-guided option and a send-away option? Return the entry point, the first decision, proof visible before commitment and one implication. Label anything you inferred.”
+- **Fresh reviewer.** “Here are the task, narrow render and source photograph. Describe who appears to do the work and where you would go next. Point to the visible evidence. Then compare with the brief and return the smallest change that resolves each material discrepancy.”
+
+When agent tools are unavailable, do the work sequentially and identify self-review. A genuine participant observation requires a person doing the task. On a small edit, the lead can handle several roles. Keep notes in the working context unless the user or project needs durable artifacts.
+
+## Working with Hallmark and Impeccable
+
+The integration is a handoff to installed skills. At runtime, read the selected skill's entry point and supported scope. On a shared project, inspect the root design files before assigning writers. Hallmark treats an existing `design.md` or `DESIGN.md` as a locked system. Impeccable uses `PRODUCT.md` for product facts and `DESIGN.md` for lasting visual choices. Distinguish the user's commitments, the project's existing system and a choice the lead made under delegated creative direction. An agent's proposal still open for discussion travels as a proposal. [Verified upstream revisions and source notes](research_notes/Design%20soul%20field%20guide/research-addendum.md#what-the-two-upstream-skills-already-own)
+
+| Request | Invocation and handoff | Evidence to collect |
+| --- | --- | --- |
+| New public website or page | Give Hallmark the material, audience, main action and tone. Follow its preflight, shape and theme selection, Picks, build and sweep. If the user requests bespoke direction, supply the evidence to the custom path. With an open theme, let Hallmark deal it. | Its hero review before the rest of the page, final review, rendered sweep and disposition. Act on open failures and check any recorded waivers under its rules. Record if a render could not run. [Hallmark workflow](https://github.com/Nutlope/hallmark/blob/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills/hallmark/SKILL.md) |
+| Existing interface or a new product screen | For Impeccable, run `context` once and name the target. Route a bounded refinement to its playbook, such as `polish` or `harden`. For a new surface or replacement visual system follow `new-work`, including `init` when product context is missing and `concept-seed` when required. Put visual exploration at that point in the sequence. Read its craft guidance immediately before UI edits. | Use the selected command's checks. For new work, open its captures and act on its finish review. For a technical audit, return the report. Improvements recommended by an audit are separate changes. [Impeccable entry point](https://github.com/pbakaus/impeccable/blob/06588f921cfe1dd0d4744976a8ca71edb2955237/plugin/skills/impeccable/SKILL.md) · [New-work flow](https://github.com/pbakaus/impeccable/blob/06588f921cfe1dd0d4744976a8ca71edb2955237/skill/reference/new-work.md) |
+| Existing design and the user names Hallmark | Select its requested redesign depth or its audit path. For an app or component, use its corresponding scope. An ordinary change to an existing product can remain with the incumbent workflow. | Preserve the requested scope. Its audit returns findings. Its app review evaluates the task and controls without imposing a marketing hero. [Hallmark scopes](https://github.com/Nutlope/hallmark/blob/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills/hallmark/references/flow.md) |
+| Both skills on one commission | Give Hallmark the new campaign page and Impeccable the existing app flow, with explicit ownership of shared files. If both are requested on a single page, one workable sequence is a Hallmark build followed by a separately scoped Impeccable technical audit. Route authorized fixes back to the owning builder. | Keep each builder's findings and acceptance criteria identifiable. Confirm the same service promise survives the transition. [Worked handoff](reports/mending-table-example.md#carry-less-of-it-into-the-app-and-the-slip) · [Impeccable audit](https://github.com/pbakaus/impeccable/blob/06588f921cfe1dd0d4744976a8ca71edb2955237/skill/reference/audit.md) |
+| Standalone document or unavailable integration | Route editable documents and PDFs to the project's appropriate authoring tool. If an optional upstream is absent, use the brief, artifact and checks directly. When the user requires a particular upstream, complete the preparatory work and identify the missing dependency. | Inspect the actual output in its delivery medium. Report which workflow ran. A document needs proof of page layout and reading order. [Document guidance](https://www.gov.uk/guidance/publishing-accessible-documents) |
+
+## What to inspect before delivery
+
+Choose tests that could expose a specific failure on this piece. Record the setup, expected behavior, observed behavior, impact, fix and repeat result. Keep a design preference distinct from a broken requirement so a favorite composition cannot outweigh a blocked task.
+
+| Surface | Walk it this way |
+| --- | --- |
+| Website | Inspect the executed page at its shipping sizes. Follow the first action using touch and keyboard. Try a narrow crop, long copy, enlarged text, reduced motion and a slow or missing hero asset. For an LCP regression, trace discovery and paint, change the cause, then repeat in the same conditions. For applicable WCAG reflow checks, test the equivalent of 320 CSS pixels for vertically scrolling content and account for content that genuinely requires two dimensions. [LCP guidance](https://web.dev/articles/optimize-lcp) · [W3C reflow explanation](https://www.w3.org/WAI/WCAG22/Understanding/reflow) |
+| App or interface | Walk entry, action, commit, back and return. Exercise the relevant empty, loading, populated, invalid, success and interrupted states. Try the supported keyboard or assistive navigation, large text and the longest meaningful label. For a failed save, check focus, kept input, recovery and the actual saved result after retry. |
+| Document | Open the export at delivery size, read it in order, find a named detail and inspect a difficult page break. Follow headings and links through the digital structure. For print, examine small type, captions, grayscale and the longest table or address. Correct the source and repeat the export check. |
+
+## Build sequence
+
+| Milestone | Files or work to produce | Acceptance before the next milestone |
+| --- | --- | --- |
+| 1. Capture the baseline | Write small fixture briefs and source packets in `evals/design-soul/`. Save the incumbent workflow's results in a scratch workspace. Include the mending service, an oral-history archive and narrowly scoped tasks. | Each brief contains an actual decision, usable copy or data, a must-keep constraint and an observable task. A reviewer can run it without reading the proposed skill. |
+| 2. Write the smallest usable skill | Create `skills/design-soul/SKILL.md` with a discriminating description, scope selection, stage handoffs and stopping conditions. Put the brief and concept exercise in `references/direction.md`. | A fresh agent can produce a grounded brief, explain a rejected direction and scale the workflow down for a one-label fix. |
+| 3. Connect the builders | Write `references/upstream.md` with version-checked routing, prerequisites, file ownership and what evidence comes back. Use the installed playbooks directly. | Exercise a Hallmark page and an Impeccable product task in isolated fixtures. Check the actual files and outputs, an existing locked system and an absent dependency. |
+| 4. Add review and recovery | Write `references/review.md` with the reviewer assignment, medium-specific tests and the defect/retest record. Keep prompts and fixtures for blind evaluation in `evals/design-soul/`. | Plant a mobile crop failure, a failed-save state and a broken document reading order. The relevant pass must find each, preserve the intended design and verify the correction. |
+| 5. Calibrate and package | Validate skill frontmatter, names and reference links. Run fresh end-to-end trials, revise the instruction responsible for an observed miss and repeat the affected trial. Keep long research notes outside the runtime skill. | All promised routes have been exercised. Record versions, remaining unknowns and the comparison below before calling the skill ready. |
+
+## How to tell whether the skill helped
+
+Start with a pair of fresh runs for each expressive brief, using the same assets, constraints, builder version, tool access and comparable time budget. One run uses that builder alone. The other adds Design Soul. For the document, use the same document author in both conditions. Randomize presentation order and hide which workflow produced which artifact. Give a reviewer the situation and task before revealing either rationale. Repeat close or conflicting results in fresh contexts. Keep an unfamiliar brief in reserve to check whether the skill learned a transferable decision or simply echoes the workshop example.
+
+| Question | Evidence that counts |
+| --- | --- |
+| Does the work belong to this subject? | The reviewer can point to an actual detail that explains the offer, name what would be lost if it disappeared, and trace it to the supplied material. Compare the archive and the workshop side by side for repeated stock compositions. |
+| Does the whole lead somewhere? | The reviewer can identify the opening claim, the next unanswered question and the place to act or retrieve information. Test both at shipping size and under the narrow or print condition. |
+| Does the design respect the person using it? | The critical task and its recovery succeed. Established interactions and promised facts survive. An exaggerated flourish that slows repeat use counts against an otherwise attractive result. |
+| Does the process earn its cost? | Record elapsed effort, unnecessary handoffs, duplicate edits and regressions. On an audit-only request the product diff should be empty. On a small fix the changed surface should stay small. |
+
+Advance the first release when the critical tasks, factual checks and scope checks pass in every fixture, and blind review can identify a brief-specific improvement on both expressive briefs. Keep ties and disagreements in the evaluation record. Rework the relevant instruction if the only reported improvement is a generic preference for the styling. An agent's critique can screen for regressions. Claims about recognition or ease for the intended audience need evidence from people in that audience.
