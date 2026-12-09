@@ -2,6 +2,8 @@
 
 This note sits between the [field guide](Design%20soul%20field%20guide.md) and the [plan](../PLAN.md). The field guide establishes what the 200 sources teach and where they disagree. It ends on a cautious position: Design Soul writes a brief, names one builder and stops. That position is right about ownership of files and wrong about ambition. A brief that stops at the handoff cannot be held responsible for whether the finished piece has a point of view, and that is the whole commission. This note sets out the ideas that let the skill run the entire job, from the first question to the last pixel, without becoming a third builder.
 
+An [independent review](plan-review.md) tested these ideas and changed several. Where a section was revised, the revision is noted at its end. Much of the practitioner research behind sections 4 to 6 was read only as search summaries, so those sections are working hypotheses for the trials to test.
+
 Two new research notes support it: [how working designers do the parts the corpus is thin on](../research_notes/augment/designer-practice.md) and [what is current, what is spent, and what reads as machine-made](../research_notes/augment/zeitgeist-and-slop.md).
 
 ## 1. Soul is a decision with a visible cost
@@ -19,7 +21,7 @@ Work that reads as a person's has the opposite property. Someone cared about a p
 | **Deep** | Find the idea in one unglamorous place: an error line, the footer, the 404, a table head. | The idea lives in the hero and the rest is a template. |
 | **True** | Trace every number, quote, logo and picture to supplied material. | Proof that was invented because the layout had a slot for it. |
 
-The six tests run three times: on the written direction before anything is built, on the hero before the rest of the page exists, and on the finished piece. A direction that fails "held" is sent back before a single reference is collected, when changing it costs a sentence.
+*Revised after review.* Applied by the author to a written direction, these tests reward fluent rationale: any model can name a refusal that was never on the table. The skill therefore keeps the six properties as a way of thinking and replaces them, as gates, with four checks made on the render by a reader who has not seen the brief: true, particular, decided and deep. The central one is a masked test. The reader sees the page without its name and a shuffled list of the cohort, says whose it is, and reconstructs what it is for and what it left out. The lead compares that with the statement.
 
 The properties are about decisions. None of them is a texture. Paper grain, a hand-drawn underline, a deliberate misalignment and a rubber stamp are the current way of painting soul onto a page that has none, and Hallmark already refuses them. If the subject is a letterpress studio, grain may be the material. Otherwise the human mark is the choice itself.
 
@@ -72,7 +74,9 @@ The world starts from a source outside the category. Software that borrows from 
 
 A world needs a rule and a sanctioned exception. The rule gives coherence. The exception, used once or twice where it matters most, gives life. It also needs a place where it goes quiet. The ability to set a failed-payment message in plain words with no motif at all is part of the system.
 
-Open direction is explored in parallel. Three designers get the same statement and material and work without seeing each other. The lead compares them side by side, picks one, and takes from the other two only what strengthens it. Parallel work is used because the evidence favours it and because a single agent iterating alone converges on its first idea.
+Open direction is explored in parallel. Three designers get the same statement and material and work without seeing each other.
+
+*Revised after review.* The alternatives are rendered first screens, at phone and desktop width, and a blind judge reads them before the lead chooses. Three samples from one model are correlated, so each sketcher is dealt a different starting constraint, and a ledger of earlier runs steers the deal away from what was used recently. One experiment on parallel prototyping supports the approach for people making ads. Whether it holds for agents is for the trials to show.
 
 ## 6. The spirit of the times is a stance, taken on purpose
 
@@ -83,6 +87,8 @@ The scan is done fresh on every full run, because a trend list is stale on the d
 - **Ride** the currents that have become plumbing. These are expectations more than styles, and ignoring them reads as neglect.
 - **Bend** one or two rising currents that amplify this subject's own idea. A trend that fits the soul reads as fluency. One that does not reads as costume.
 - **Refuse** one saturated current, visibly. The pointed refusal is the cheapest distinctiveness available, since everybody else supplies the contrast.
+
+*Revised after review.* The scan relies first on what can actually be observed: the cohort as captured today, the page a model produces from the bare brief, and the builders' own lists of spent looks. Every verdict has to name the element where it shows. There is a fourth verdict, keep the convention, for audiences that read the familiar form as safety, and there are no quotas. Refusing the obvious look and landing on its predictable opposite is still an average.
 
 Two controls keep this from becoming fashion. The soul statement outranks the moment: no current is adopted for being current. And the half-life of a trend has to match the life of the piece. A launch page that lives six weeks can wear the season. An interface people will use for five years rides only the slow currents.
 
@@ -98,9 +104,13 @@ The hero is the thesis in one frame. It has five seconds to do three jobs: say w
 
 Meticulous designers are not more careful everywhere. They have specific passes at specific moments, each looking for one class of thing. The skill gives every stage a gate with a named reviewer who did not make the work, and each gate has a written record: what was observed and where, what it means, what was decided, what it cost and what would reopen it.
 
-The final passes are separate on purpose. A stranger sees the first screen for five seconds and says what it is. A rival's designer looks for what they would mock. A sceptic tries to prove a machine made it and names the tells. A user does the task with a keyboard, on a phone, with long text and a missing image. A pedant goes through at detail size: rag and widows, punctuation, optical alignment, icon weight, focus rings, the favicon and the share card. A preference never outranks a blocked task, and a clean lint never outranks a failed swap test.
+*Revised after review.* The builders already run mechanical craft and anti-slop review, so the skill adds only two readers of its own: a blind reader who sees masked renders before the brief, and a task walker with a real browser who does the job on a phone width and by keyboard, with long text, a missing image and reduced motion. The lead does a detail pass on what the builders do not cover: the words, the edges of the piece, and the ordinary place where the idea was promised. A preference never outranks a blocked task, and a clean lint never outranks a failed read-back.
 
-## 9. One director, many hands, one writer per surface
+## 9. Restraint is a result
+
+Some sites are right as they are. A page whose plainness is its character, or whose audience has used it daily for twenty years, can lose its soul to a redesign. The current first screen sits beside the sketches at the point of choice, and "change very little, and here is the short list" is a direction the lead may choose. An inferred belief is also held loosely: it can decide emphasis and order, and it stays out of the copy until the owner confirms it.
+
+## 10. One director, many hands, one writer per surface
 
 The lead holds the soul statement and every trade-off from intake to delivery. Researchers, scouts, concept designers and reviewers work in separate contexts and return short records. Builders own the files. Hallmark builds public pages through its custom path, with the world as the accepted idea, and keeps its floor, gates and sweep. Impeccable builds and refines product surfaces with the world as pinned constraints. Where neither is installed the lead builds directly against the same gates.
 
