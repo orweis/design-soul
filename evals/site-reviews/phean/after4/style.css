@@ -260,7 +260,7 @@ a:hover { text-decoration-thickness: 2px; }
 /* ---------- 10. the last frame ---------- */
 .close { position: relative; height: 860px; overflow: hidden; background: var(--color-sky); }
 .close .scene { position: absolute; inset: 0; }
-.close .scene img { width: 100%; height: 100%; object-fit: cover; object-position: 100% 30%; transform: scale(1.55); transform-origin: 88% 36%; }
+.close .scene img { width: 100%; height: 100%; object-fit: cover; object-position: 100% 30%; transform: scale(1.75); transform-origin: 90% 30%; }
 .close .req { position: absolute; z-index: 1; top: 150px; left: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter))); width: min(660px, calc(100% - 2 * var(--gutter))); padding: 32px var(--space-xl) var(--space-xl); box-shadow: inset 6px 0 0 var(--color-ember), var(--shadow-deep); }
 .close .req .q { font-family: var(--font-display); font-size: clamp(2.25rem, 2.6vw + 1rem, 3.75rem); line-height: 1.0; letter-spacing: -0.035em; font-weight: 700; margin: var(--space-sm) 0 var(--space-md); }
 .close .req p { color: var(--color-ink-2); max-width: 44ch; }
@@ -375,19 +375,19 @@ a:hover { text-decoration-thickness: 2px; }
 .relay .cc.last { border-radius: 0 0 var(--radius) var(--radius); padding-bottom: var(--space-lg); box-shadow: var(--shadow-soft); }
 .relay .cc .msg { margin-top: 0; }
 .hand .sample { margin-left: calc(5 / 12 * 100% + var(--space-3xl) * 7 / 12); }
-.teams { margin-top: var(--space-3xl); }
-.teams h3 { font-size: 1.25rem; max-width: none; }
-.teams ul { list-style: none; padding: 0; margin: var(--space-lg) 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 var(--space-lg); }
-.teams a { display: flex; align-items: center; min-height: 64px; padding-top: var(--space-sm); border-top: 2px solid var(--color-hill); font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; color: var(--color-ink); text-decoration: none; }
-.teams a:hover { color: var(--color-accent); border-top-color: var(--color-accent); }
+.teamrow { margin-top: var(--space-3xl); }
+.teamrow h3 { font-size: 1.25rem; max-width: none; }
+.teamrow ul { list-style: none; padding: 0; margin: var(--space-lg) 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 var(--space-lg); }
+.teamrow a { display: flex; align-items: center; min-height: 64px; padding-top: var(--space-sm); border-top: 2px solid var(--color-hill); font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; color: var(--color-ink); text-decoration: none; }
+.teamrow a:hover { color: var(--color-accent); border-top-color: var(--color-accent); }
 @media (max-width: 60rem) {
   .hhead, .relay > li { grid-template-columns: minmax(0, 1fr); }
   .relay .st { border-top: 0; padding: var(--space-lg) 0 var(--space-xs); }
   .relay > li:first-child .st { padding-top: 0; }
   .relay .cc { border-radius: var(--radius) !important; padding: var(--space-sm) var(--space-md); }
   .hand .sample { margin-left: 0; }
-  .teams ul { grid-template-columns: minmax(0, 1fr); }
-  .teams a { min-height: 48px; }
+  .teamrow ul { grid-template-columns: minmax(0, 1fr); }
+  .teamrow a { min-height: 48px; }
 }
 
 /* revision: the loop as stations on the slope */
@@ -398,7 +398,7 @@ a:hover { text-decoration-thickness: 2px; }
 .sta { position: relative; padding-top: calc(var(--y) + 40px); }
 .sta .pt { position: absolute; left: 0; top: calc(var(--y) - 6px); width: 12px; height: 12px; border-radius: 50%; background: var(--color-on-dark); }
 .sta .pt.stone { width: 28px; height: 28px; top: calc(var(--y) - 14px); background: var(--color-ember); }
-.s1 { --y: 128px; } .s2 { --y: 102px; } .s3 { --y: 66px; } .s4 { --y: 33px; } .s5 { --y: 10px; }
+.s1 { --y: 132px; } .s2 { --y: 108px; } .s3 { --y: 85px; } .s4 { --y: 51px; } .s5 { --y: 28px; }
 .sta h3 { font-size: 1.375rem; letter-spacing: -0.02em; }
 .sta p { margin-top: var(--space-xs); color: var(--color-on-dark-2); font-size: 0.9375rem; }
 .sta .req { margin-top: var(--space-md); }
@@ -429,10 +429,10 @@ a:hover { text-decoration-thickness: 2px; }
 .tt.dropped .tn { text-decoration: line-through; color: var(--color-on-dark-2); }
 .nowline { position: absolute; top: 0; bottom: 0; left: calc(var(--l) + (100% - var(--l) - var(--r)) * 0.64); width: 1px; background: var(--color-on-dark); }
 .nowline span { position: absolute; top: 0; left: 6px; font-size: 0.75rem; }
-.peak .over { position: static; padding-top: 0; }
-.peak .scene { height: auto; }
-.peak .scene img { height: 560px; margin-top: calc(-1 * var(--space-2xl)); }
-.inbox { margin-top: calc(-1 * var(--space-3xl)); }
+.peak .over { width: 100%; box-sizing: border-box; position: relative; z-index: 1; padding-top: 0; order: -1; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 0 var(--space-3xl); align-items: end; }
+.peak .scene { height: auto; display: flex; flex-direction: column; }
+.peak .scene img { height: 620px; object-position: 50% 40%; margin-top: calc(-1 * var(--space-xl)); -webkit-mask-image: linear-gradient(transparent, var(--color-ink) 14%, var(--color-ink) 92%, transparent); mask-image: linear-gradient(transparent, var(--color-ink) 14%, var(--color-ink) 92%, transparent); }
+.inbox { margin-top: var(--space-md); }
 .start .more { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 56px; }
 .start .more p:first-child { grid-column: 1 / span 2; max-width: 60ch; }
 @media (max-width: 60rem) {
@@ -449,7 +449,11 @@ a:hover { text-decoration-thickness: 2px; }
   .tt .ts { padding-left: 0; }
   .nowline { left: 64%; }
   .peak .scene img { height: 280px; margin-top: var(--space-lg); }
+  .peak .over { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
   .inbox { margin-top: var(--space-lg); }
   .start .more { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
   .start .more p:first-child { grid-column: auto; }
 }
+.relay .cc .bar { display: flex; justify-content: space-between; font-size: 0.875rem; color: var(--color-muted); padding-bottom: var(--space-sm); }
+.relay .cc .bar b { display: inline; color: var(--color-ink); }
+.ttgrid .axis span { white-space: nowrap; }
