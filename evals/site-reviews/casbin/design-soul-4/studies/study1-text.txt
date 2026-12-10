@@ -1,0 +1,41 @@
+
+file:///home/user/design-soul/evals/site-reviews/casbin/design-soul-4/studies/study1.html
+
+Apache Casbin
+Docs
+Download
+Plugins
+Authorization Models
+GUI Policy Editor
+Blog
+ASF
+Help
+English
+GitHub
+Discord
+Search Ctrl K
+v3.11.0 released →
+Open-source authorization for web apps
+
+Change who can do what by editing a model file, not your program.
+
+Get Started Try Online Editor
+
+OpenSSF Best Practices: Passing
+# model.conf
+[request_definition]
+r = sub, obj, act
+
+[policy_definition]
+p = sub, obj, act
+
+[policy_effect]
+e = some(where (p.eft == allow))
+
+[matchers]
+m = r.sub == p.sub && r.obj == p.obj && r.act == p.act
+
+# policy.csv
+p, alice, data1, read
+p, bob, data2, write
+e.Enforce("alice", "data1", "read") → true

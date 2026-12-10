@@ -123,3 +123,47 @@ Where the idea reaches:
 - The thing itself, seen: the real model file (`model.fga`, the `doc` type, verbatim), the real tuples with the store file's own comments, the real `check` call, and the real docker command. A real playground screenshot was tried (play.fga.dev with the gdrive store) and rejected: it loaded empty, under a cookie banner and Auth0's brand.
 - Proof kept: all 21 adopter logos as the real SVGs, the CNCF mark, the star count with its date.
 - No generated pictures. The subject draws its pictures in code; pictures.md says to extend them in code.
+
+## 4. The score
+
+Kind of page: opens with a promise that is answered by the thing itself; body is a story with three lists inside (tuples, SDKs/runtimes, adopters); rebuild. `references/score.md` sections 1–5 used for the story, section 6's "row" thinking used for the tuple rows and the logo grid.
+
+### The story
+
+1. Once, every "can this person see this?" in your app lives as an if-statement somewhere in your code.
+2. Every day a new rule (share with a whole organisation, inherit from the folder) means rewriting those checks in every service.
+3. Until OpenFGA lets you write the relationships down once, as tuples and a short model, and ask one question: does user U have relation R with object O?
+4. Because of that a permission is a path you can follow, hop by hop, and the same question can be asked from Java, .NET, JavaScript, Go or Python and answered in milliseconds.
+5. Until finally teams at Docker, Grafana Labs, Canonical, Okta, Supabase and sixteen others ask it in production, and the project itself is run in the open under the CNCF.
+6. Ever since, the question the page opened with comes back answered, and you can ask it on your own machine with one command.
+
+Source sections cut or merged, and why:
+- Hero (name, "Fine-Grained Authorization", paragraph, two buttons) → beat 1, with the store drawn as the figure. The paragraph is kept verbatim.
+- Quick start (docker command, copy button, empty animated terminal) → moved to the ending (beat 8) where it answers "now ask it yourself". The empty terminal is cut; its job (show what you get) is done by the three ports as text.
+- "Model any authorization system" → beats 2–3 (tuples and model: Zanzibar, ReBAC, RBAC, ABAC, "friendly enough for other stakeholders").
+- "Works with your code" + "Blazing fast" → beat 6 (the check call; "in milliseconds"). Merged: they swap without loss.
+- "Built in the open" + "CNCF Incubation Project" + "Get Involved" → beat 7 with the adopters. Merged: three cells saying "it's a community project".
+- "Adopted by teams at" belt → beat 7, all 21 logos on grid points.
+- ReBAC resources box → below the ending, compressed into one row of three links.
+
+Reference blocks: tuples (carried in the idea's shape: each row is a bar between two dots); SDK/runtime list (compressed: one dense block beside the check call); adopter wall (carried: logos sit on grid points of a dot field); resources (moved below the ending).
+
+### Beats
+
+| # | Sentence | Job | The idea here (motif state) | Figure | Emptiness | Ground | Density | View | Height | Hand-over |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 1–3 | promise | introduced: the whole store as a field, nothing lit; the question asked | the field (right ~58%) | left column above and below the text, ~25% of screen | slate #262a33 | open | wide | 1.0 | charles's bar runs off the field's bottom edge into beat 2 |
+| 2 | 3 | show | the field taken apart: nine tuples as rows, each row a bar from user dot to object dot, with the store file's own comment as the plain sentence | the nine-row tuple table | right third beside the rows | darker #1b1e24 (the old Quick start band's ground) | dense | medium | 0.9 | the `parent` rows' dots line up with the model line below |
+| 3 | 3 | show | the rule that makes hops: `viewer from parent`; plus one `false` (beth can_change_owner) as the hollow ring | model.fga `doc` type, verbatim | left half | slate | open | close | 0.7 | the question leads straight into the silent beat |
+| 4 | 3 | silent | one sentence: "Does user U have relation R with object O?" | that sentence, large | everything around it | slate | silent | close | 0.5 | the sentence's three letters U R O become the three hops of the peak |
+| 5 | 4 | **turn + peak** | under strain → resolved: the one path, charles → fabrikam → product-2021 → 2021-roadmap, laid across the full width, each hop with the tuple that makes it; lit end to end; `allowed: true` | the lit path, full bleed | above and below the path line, ~45% | slate, field runs edge to edge | open | close (inside one check) | 1.3 | the path's last dot drops into beat 6 as the start of the check call |
+| 6 | 4 | show | the same question from code: `fgaClient.check({ user: "user:charles", relation: "can_read", object: "doc:2021-roadmap" })`; five SDKs as five dots joined to one server dot | the check call | right of the SDK dots | darker #1b1e24 | dense | medium | 0.7 | the server dot is the first grid point of beat 7's field |
+| 7 | 5 | prove | repeated in another role: grid points that became logos; CNCF dates and star count as dated nodes; RFCs/governance/roadmap/contributing as links | the logo field | the left column below the text | slate | open-dense (fullest screen, calm) | wide | 1.1 | the field thins out towards beat 8 |
+| 8 | 6 | return | resolved: the opening composition, same type size, path lit, question answered, plus the docker command and the two buttons | the field again, lit | left column, same as beat 1 | slate | open | wide | 1.0 | footer sits on the grid |
+
+Turn is beat: 5. Kind of turn: direction (the page that read downward reads across: the store becomes one horizontal path) and viewpoint (from the whole store to inside one check).
+Peak is beat: 5. Kind of peak: the one picture at full width. Short page note: at ~7.5 screens the turn and peak share a screen; the silent beat (4) sits just before it.
+Silent beat: 4, "Does user U have relation R with object O?", the project's own sentence.
+First frame and last frame, as a pair: Beat 1: "Can user:charles read doc:2021-roadmap?" beside the unlit field, headline at 64px. Beat 8: same headline size, same field at the same size and place, now with the path lit and the answer `allowed: true` under the question, and the command to run it yourself in place of the paragraph.
+
+Tempo check: grounds slate/dark/slate/slate/slate/dark/slate/slate (two dark bands, the old page had one; second is new, recorded). Density open/dense/open/silent/open/dense/open-dense/open: no two dense together. Views wide/medium/close/close/close/medium/wide/wide — 3,4,5 share "close" but differ in density and height. Heights 1.0, 0.9, 0.7, 0.5, 1.3, 0.7, 1.1, 1.0: no three within a quarter screen. Motif states: introduced (1), dismantled (2), rule (3), absent (4), resolved (5), repeated in another role (6, 7), returned (8).

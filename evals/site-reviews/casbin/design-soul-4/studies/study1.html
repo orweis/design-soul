@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"></head><body><nav><img src="../../after4/assets/casbin.svg" alt=""><b>Apache Casbin</b><span>Docs</span><span>Download</span><span>Plugins</span><span>Authorization Models</span><span>GUI Policy Editor</span><span>Blog</span><span>ASF</span><span>Help</span><span class="r"><span>English</span><span>GitHub</span><span>Discord</span><span>Search Ctrl K</span></span></nav>
+<div style="padding:70px 120px 0;height:836px;overflow:hidden;position:relative">
+<div class="pill">v3.11.0 released →</div><h1 style="font-size:76px;max-width:13ch;margin-top:14px">Open-source authorization for <span class="w">web apps</span></h1>
+<div style="display:grid;grid-template-columns:4fr 7fr;gap:80px;margin-top:40px"><div><p style="max-width:34ch;font-size:19px;color:var(--mut)">Change who can do what by editing a model file, not your program.</p> <p style="margin-top:30px"><a class="btn">Get Started</a> <a class="btn2">Try Online Editor</a></p><div class="small">OpenSSF Best Practices: Passing</div></div><div><pre><span class="c"># model.conf</span>
+[request_definition]
+r = sub, obj, act
+
+[policy_definition]
+p = sub, obj, act
+
+[policy_effect]
+e = some(where (p.eft == allow))
+
+[matchers]
+m = r.sub == p.sub &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act
+
+<span class="c"># policy.csv</span>
+p, alice, data1, read
+p, bob, data2, write</pre><div class="ans">e.Enforce("alice", "data1", "read")  <b>→ true</b></div></div></div></div></body></html>

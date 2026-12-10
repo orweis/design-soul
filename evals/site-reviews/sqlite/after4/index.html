@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQLite Home Page</title>
+<link rel="icon" href="assets/sqlite370_banner.svg">
+<style>
+/* Hallmark · shape: one-screen index · genre: modern-minimal · theme: custom · job: try · idea: "Small, fast, reliable: the home page stays one plain screen, and only the newest release is large" · vibe: "the same switchboard, easier to read"
+ * paper: white (site) · accent: #044a64 teal (sqlite.css) · display: Verdana (site) · body: Verdana (site) · hero: the owner's statement opposite the newest release, the index beside them · nav: the site's teal band with a working search · footer: one italic line · imagery: the site's own logo and its four sponsors' marks · signature: Version 3.55.0 set large with the only filled control
+ * axes: light/humanist-sans/cool · posture: inherited brand · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E5 S4 R5 V4 · weakest: H, a restraint job has little hero; gave the newest release the size and the only filled control instead of adding a headline */
+/* Hallmark · waive 58: the index is the owner's 29 links, copy verbatim; the screen budget applies to written copy (builders.md) */
+/* Hallmark · waive fonts: Verdana is the site's own face and is not on a public font host; it is kept by the Keep list, DejaVu Sans is the named fallback */
+
+:root {
+  --space-unit: 8px;     /* inside a unit */
+  --space-group: 28px;   /* between groups */
+  --space-section: 72px; /* between sections */
+  --text-md: 16px; --text-run: 17px; --text-motto: 18px; --text-release: 56px;
+  --color-paper: #ffffff; --color-ink: #111111; --color-ink-2: #3a3a3a; --color-muted: #5b5b5b;
+  --color-band: #044a64;      /* the site's band and its links: "you can go here" */
+  --color-band-hi: #0482c4;   /* the site's band hover */
+  --color-band-ink: #ffffff;
+  --color-visited: #734559;   /* the site's visited links: "you have been here" */
+  --color-hover: wheat;       /* the site's link hover: "under the pointer" */
+  --color-rule: #d6dde0;
+  --color-focus: #0482c4;
+  --font-body: Verdana, "DejaVu Sans", "Bitstream Vera Sans", Geneva, sans-serif;
+  --container: 1440px; --gutter: 56px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.6; }
+img { display: block; max-width: 100%; height: auto; }
+.container { max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* links: the site's own three states */
+a { color: var(--color-band); text-decoration-thickness: 1px; text-underline-offset: 0.17em; }
+a:visited { color: var(--color-visited); }
+a:hover { background: var(--color-hover); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+/* header: logo left, motto right, as before */
+.top { display: flex; justify-content: space-between; align-items: flex-end; padding-top: 10px; }
+.top .home { display: block; line-height: 0; }
+.top .home:hover { background: none; }
+.top img { width: 208px; height: auto; }
+.motto { margin: 0 0 6px; font-style: italic; font-size: var(--text-motto); line-height: 1.35; text-align: right; color: var(--color-ink); }
+
+/* the band */
+.band { margin-top: 10px; background: var(--color-band); border-radius: 6px; display: flex; align-items: center; min-height: 40px; padding: 0 6px 0 4px; }
+.band ul { list-style: none; margin: 0; padding: 0; display: flex; }
+.band a { display: block; color: var(--color-band-ink); text-decoration: none; padding: 8px 12px; line-height: 24px; }
+.band a:visited { color: var(--color-band-ink); }
+.band a:hover { background: var(--color-band-hi); }
+.band a[aria-current] { text-decoration: underline; text-underline-offset: 0.3em; }
+.band a:focus-visible { outline-color: var(--color-band-ink); outline-offset: -3px; }
+.search { margin-left: auto; display: flex; gap: 4px; align-items: center; }
+.search select, .search input, .search button { font: inherit; font-size: 14px; border: 0; border-radius: 3px; height: 28px; }
+.search select { background: var(--color-band); color: var(--color-band-ink); padding: 0 4px; }
+.search input { width: 220px; padding: 0 8px; background: var(--color-paper); color: var(--color-ink); }
+.search button { background: var(--color-band-hi); color: var(--color-band-ink); padding: 0 12px; cursor: pointer; }
+.search :focus-visible { outline: 2px solid var(--color-band-ink); outline-offset: 1px; }
+.phone-only { display: none; }
+
+/* the screen: statement and release on the left, index on the right (the old side) */
+.screen { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 96px; padding-top: 48px; }
+.statement p { font-size: var(--text-run); line-height: 1.55; max-width: 36em; margin: 0 0 14px; }
+
+/* the one exception: the newest release */
+.release { margin-top: 64px; }
+.release .label { margin: 0; color: var(--color-ink-2); }
+.release .version { display: inline-block; font-size: var(--text-release); line-height: 1.1; letter-spacing: -0.01em; text-decoration: none; margin: 2px 0 4px; }
+.release .version:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.release time { display: block; color: var(--color-ink-2); font-variant-numeric: tabular-nums; }
+.release .act { margin: 20px 0 0; display: flex; align-items: center; gap: 24px; }
+.release .download { background: var(--color-band); color: var(--color-band-ink); text-decoration: none; padding: 9px 20px; border-radius: 6px; }
+.release .download:visited { color: var(--color-band-ink); }
+.release .download:hover { background: var(--color-band-hi); }
+
+/* the index: the owner's own nesting, grouped by distance */
+.index h2 { font-size: var(--text-md); font-weight: bold; margin: 0 0 var(--space-unit); color: var(--color-ink); }
+.index .cols { columns: 2; column-gap: 40px; }
+.index ul { list-style: none; margin: 0 0 var(--space-group); padding: 0; break-inside: avoid; }
+.index li { line-height: 26px; }
+.index li.head, .index li.head a { font-weight: bold; }
+.index li.head { color: var(--color-ink); }
+
+/* sponsors: one even row, the real marks */
+.sponsors { margin-top: var(--space-section); padding-bottom: 8px; }
+.sponsors p { margin: 0 0 18px; }
+.marks { list-style: none; margin: 0; padding: 0; display: flex; gap: 56px; align-items: center; flex-wrap: wrap; }
+.marks a { display: flex; align-items: center; justify-content: flex-start; width: 176px; height: 52px; }
+.marks a:hover { background: none; }
+.marks img { max-width: 176px; max-height: 44px; width: auto; height: auto; object-fit: contain; }
+.marks img.tall { max-height: 52px; }
+
+footer { margin-top: 40px; padding-block: 18px 28px; font-style: italic; color: var(--color-muted); font-size: 14px; }
+
+/* the phone */
+@media (max-width: 760px) {
+  :root { --gutter: 16px; --space-group: 20px; --space-section: 48px; --text-release: 40px; --text-run: 16px; }
+  .top { align-items: center; height: 60px; padding-top: 0; }
+  .top img { width: 112px; }
+  .motto { display: none; }
+  .phone-only { display: flex; }
+  .band { display: none; }
+  .phone-ctl { display: flex; gap: 2px; background: var(--color-band); border-radius: 6px; }
+  .phone-ctl summary { list-style: none; color: var(--color-band-ink); padding: 0 14px; line-height: 40px; cursor: pointer; }
+  .phone-ctl summary::-webkit-details-marker { display: none; }
+  .phone-ctl details[open] summary { background: var(--color-band-hi); border-radius: 6px; }
+  .drop { position: absolute; left: 16px; right: 16px; top: 64px; background: var(--color-band); border-radius: 6px; padding: 8px; z-index: 10; }
+  .drop ul { list-style: none; margin: 0; padding: 0; }
+  .drop a { display: block; color: var(--color-band-ink); text-decoration: none; padding: 10px 12px; }
+  .drop a:visited { color: var(--color-band-ink); }
+  .drop .search { margin: 0; padding: 4px; }
+  .drop .search input { flex: 1; width: auto; }
+  .container.head { position: relative; }
+  .screen { display: block; padding-top: 16px; }
+  .motto-phone { display: block; font-style: italic; margin: 0 0 14px; }
+  .release { margin-top: 28px; }
+  .index { margin-top: var(--space-section); }
+  .index .cols { columns: 1; }
+  .marks { gap: 20px 24px; }
+  .marks a { width: 150px; height: 44px; }
+  .marks img { max-width: 150px; max-height: 36px; }
+  .marks img.tall { max-height: 44px; }
+}
+.motto-phone { display: none; }
+@media (max-width: 760px) { .motto-phone { display: block; } }
+</style>
+</head>
+<body>
+
+<div class="container head">
+  <div class="top">
+    <a class="home" href="https://sqlite.org/index.html"><img src="assets/sqlite370_banner.svg" alt="SQLite" width="208" height="94"></a>
+    <p class="motto">Small. Fast. Reliable.<br>Choose any three.</p>
+    <div class="phone-only phone-ctl">
+      <details>
+        <summary>Search</summary>
+        <div class="drop">
+          <form class="search" method="get" action="https://sqlite.org/search" role="search">
+            <label class="visually-hidden" for="q2">Search</label>
+            <input id="q2" type="text" name="q" placeholder="Search documentation">
+            <input type="hidden" name="s" value="d">
+            <button type="submit">Go</button>
+          </form>
+        </div>
+      </details>
+      <details>
+        <summary>Menu</summary>
+        <div class="drop">
+          <ul>
+            <li><a href="https://sqlite.org/index.html" aria-current="page">Home</a></li>
+            <li><a href="https://sqlite.org/about.html">About</a></li>
+            <li><a href="https://sqlite.org/docs.html">Documentation</a></li>
+            <li><a href="https://sqlite.org/download.html">Download</a></li>
+            <li><a href="https://sqlite.org/copyright.html">License</a></li>
+            <li><a href="https://sqlite.org/support.html">Support</a></li>
+            <li><a href="https://sqlite.org/prosupport.html">Purchase</a></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <nav class="band" aria-label="Main">
+    <ul>
+      <li><a href="https://sqlite.org/index.html" aria-current="page">Home</a></li>
+      <li><a href="https://sqlite.org/about.html">About</a></li>
+      <li><a href="https://sqlite.org/docs.html">Documentation</a></li>
+      <li><a href="https://sqlite.org/download.html">Download</a></li>
+      <li><a href="https://sqlite.org/copyright.html">License</a></li>
+      <li><a href="https://sqlite.org/support.html">Support</a></li>
+      <li><a href="https://sqlite.org/prosupport.html">Purchase</a></li>
+    </ul>
+    <form class="search" method="get" action="https://sqlite.org/search" role="search">
+      <label class="visually-hidden" for="st">Search in</label>
+      <select id="st" name="s"><option value="d">Documentation</option><option value="c">Changelog</option></select>
+      <label class="visually-hidden" for="q">Search</label>
+      <input id="q" type="text" name="q" placeholder="Search">
+      <button type="submit">Go</button>
+    </form>
+  </nav>
+</div>
+
+<main class="container">
+  <div class="screen">
+    <div>
+      <p class="motto-phone">Small. Fast. Reliable. Choose any three.</p>
+      <div class="statement">
+        <p>SQLite is a C-language library that implements a <a href="https://sqlite.org/footprint.html">small</a>, <a href="https://sqlite.org/fasterthanfs.html">fast</a>, <a href="https://sqlite.org/selfcontained.html">self-contained</a>, <a href="https://sqlite.org/hirely.html">high-reliability</a>, <a href="https://sqlite.org/fullsql.html">full-featured</a>, SQL database engine. SQLite is the <a href="https://sqlite.org/mostdeployed.html">most used</a> database engine in the world. SQLite is built into all mobile phones and most computers and comes bundled inside countless other applications that people use every day. <a href="https://sqlite.org/about.html">More Information...</a></p>
+        <p>SQLite <a href="https://sqlite.org/src">source code</a> is in the <a href="https://sqlite.org/copyright.html">public-domain</a> and is free to everyone to use for any purpose.</p>
+      </div>
+
+      <section class="release" aria-labelledby="rel">
+        <h2 class="label" id="rel" style="font-size:inherit;font-weight:normal">Latest Release</h2>
+        <a class="version" href="https://sqlite.org/releaselog/3_55_0.html">Version 3.55.0</a>
+        <time datetime="2026-12-07">2026-12-07</time>
+        <p class="act"><a class="download" href="https://sqlite.org/download.html">Download</a> <a href="https://sqlite.org/chronology.html">Prior Releases</a></p>
+      </section>
+    </div>
+
+    <nav class="index" aria-labelledby="cl">
+      <h2 id="cl">Common Links</h2>
+      <div class="cols">
+        <ul>
+          <li><a href="https://sqlite.org/features.html">Features</a></li>
+          <li><a href="https://sqlite.org/whentouse.html">When to use SQLite</a></li>
+          <li><a href="https://sqlite.org/quickstart.html">Getting Started</a></li>
+          <li><a href="https://sqlite.org/fiddle">Try it live!</a></li>
+        </ul>
+        <ul>
+          <li class="head"><a href="https://sqlite.org/lang.html">SQL Syntax</a></li>
+          <li><a href="https://sqlite.org/pragma.html#toc">Pragmas</a></li>
+          <li><a href="https://sqlite.org/lang_corefunc.html">SQL functions</a></li>
+          <li><a href="https://sqlite.org/lang_datefunc.html">Date &amp; time functions</a></li>
+          <li><a href="https://sqlite.org/lang_aggfunc.html#aggfunclist">Aggregate functions</a></li>
+          <li><a href="https://sqlite.org/windowfunctions.html#biwinfunc">Window functions</a></li>
+          <li><a href="https://sqlite.org/lang_mathfunc.html">Math functions</a></li>
+          <li><a href="https://sqlite.org/json1.html">JSON functions</a></li>
+        </ul>
+        <ul>
+          <li class="head"><a href="https://sqlite.org/c3ref/intro.html">C/C++ Interface Spec</a></li>
+          <li><a href="https://sqlite.org/cintro.html">Introduction</a></li>
+          <li><a href="https://sqlite.org/c3ref/funclist.html">List of C-language APIs</a></li>
+        </ul>
+        <ul>
+          <li class="head">Other bindings:</li>
+          <li><a href="https://sqlite.org/tclsqlite.html">Tcl</a></li>
+          <li><a href="https://sqlite.org/android">Android</a></li>
+          <li><a href="https://system.data.sqlite.org">C#</a></li>
+          <li><a href="https://sqlite.org/wasm">JavaScript/WASM</a></li>
+        </ul>
+        <ul>
+          <li><a href="https://sqlite.org/cli.html">The CLI (Command-Line Interface)</a></li>
+          <li><a href="https://sqlite.org/quirks.html">Quirks and Gotchas</a></li>
+          <li><a href="https://sqlite.org/faq.html">Frequently Asked Questions</a></li>
+        </ul>
+        <ul>
+          <li><a href="https://www.sqlite.org/src/timeline">Commit History</a></li>
+          <li><a href="https://sqlite.org/chronology.html">Prior Releases</a></li>
+          <li><a href="https://www.sqlite.org/src/wiki?name=Bug+Reports">Bugs</a></li>
+          <li><a href="https://sqlite.org/news.html">News</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+
+  <section class="sponsors" aria-labelledby="sp">
+    <h2 id="sp" class="visually-hidden">Sponsors</h2>
+    <p>SQLite is made possible in part by sponsors and <a href="https://sqlite.org/consortium.html">SQLite Consortium</a> members, including:</p>
+    <ul class="marks" id="marks">
+      <li><a href="https://www.techatbloomberg.com/"><img class="tall" src="assets/bloomberg.png" alt="Bloomberg" width="1261" height="510"></a></li>
+      <li><a href="https://www.bentley.com/"><img src="assets/bentley.gif" alt="Bentley" width="250" height="61"></a></li>
+      <li><a href="http://www.nds-association.org/"><img src="assets/nds.png" alt="NDS" width="255" height="52"></a></li>
+      <li><a href="https://www.expensify.com/"><img src="assets/expensify.png" alt="Expensify" width="500" height="111"></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="container">Unofficial design concept. Not affiliated with SQLite.</footer>
+
+<script>
+  /* the old page shuffled its sponsors on every load; so does this one */
+  (function () {
+    var ul = document.getElementById('marks');
+    var items = Array.prototype.slice.call(ul.children);
+    for (var i = items.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = items[i]; items[i] = items[j]; items[j] = t; }
+    items.forEach(function (li) { ul.appendChild(li); });
+  })();
+</script>
+<style>.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }</style>
+</body>
+</html>
