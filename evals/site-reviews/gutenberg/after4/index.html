@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Unofficial design concept for the Project Gutenberg home page: a library of 79,824 free eBooks, read from the newest number down to No. 1.">
 <title>Free eBooks | Project Gutenberg (unofficial design concept)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,6 +14,12 @@
  * axes: light/grotesk-humanist/chromatic-gold · posture: brand-inherited · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V4 · weakest: R (the help and category block is links by nature), carried as one calm block with the promises beside it */
 /* waive 47c: the engraving is the owner's own logo file, carried, not drawn */
+/* waive 7b, 22: the ground is the site's own white, carried from the Keep list */
+/* waive 77: "Every number is free to read" is a reference block by the score: compressed, calm, links by nature */
+/* waive 78: calm-headline stance; the scale is spent on the covers and the run, section heads stay below the hero */
+/* waive 80: the zoom is a labelled chart drawn from the Top 100 data (axis, numbers, ten covers on their numbers), not an illustration */
+/* waive 49b: the owner's long link labels, kept as written */
+/* answered 58: a library home page; the content is the page; copy kept verbatim where the owner wrote it (stamp copy: verbatim for the owner's blocks) */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -37,6 +44,7 @@
   --container: 1440px; --gutter: 96px;
   --in: 8px; --between: 32px; --section: 176px;
   --run-weight: 2px;
+  --shadow-drop: 0 6px 24px oklch(25% 0.01 240 / 0.18);
   --text-h1: 3rem; --text-h2: 2.25rem; --text-body: 1.125rem; --text-small: 0.875rem;
 }
 
@@ -50,6 +58,9 @@ a:hover { text-decoration-thickness: var(--run-weight); }
 .btn { display: inline-block; background: var(--color-act); color: var(--color-accent-ink); font-weight: 700; text-decoration: none; padding: 12px 24px; border-radius: 4px; transition: background-color var(--dur-micro) var(--ease-out); }
 .btn:hover { background: var(--color-act-2); color: var(--color-accent-ink); }
 .btn:active { transform: translateY(1px); }
+.btn-line { background: transparent; color: var(--color-act-2); box-shadow: inset 0 0 0 2px var(--color-act); }
+.btn-line:hover { background: var(--color-paper-2); color: var(--color-act-2); }
+button:disabled, .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 .quiet { font-weight: 600; }
 .acts { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; }
 
@@ -59,24 +70,24 @@ a:hover { text-decoration-thickness: var(--run-weight); }
 .logo img { height: 120px; width: auto; }
 .bar { grid-row: 1; grid-column: 2; background: var(--color-band); display: flex; align-items: center; gap: 32px; padding: 0 var(--gutter) 0 32px; }
 .search { flex: 1; max-width: 620px; display: flex; height: 44px; }
-.search input { flex: 1; min-width: 0; border: 0; border-radius: 4px 0 0 4px; padding: 0 16px; background: var(--color-paper); color: var(--color-ink); }
+.search input { flex: 1; min-width: 0; border: 1px solid var(--color-act-2); border-right: 0; border-radius: 4px 0 0 4px; padding: 0 16px; background: var(--color-paper); color: var(--color-ink); }
 .search input::placeholder { color: var(--color-muted); }
-.search button { border: 0; background: var(--color-act); color: var(--color-accent-ink); font-weight: 700; padding: 0 22px; border-radius: 0 4px 4px 0; cursor: pointer; }
+.search button { border: 0; background: var(--color-act); color: var(--color-accent-ink); font-weight: 700; padding: 0 24px; border-radius: 0 4px 4px 0; cursor: pointer; }
 .search button:hover { background: var(--color-act-2); }
 .give { margin-left: auto; display: flex; align-items: center; gap: 24px; }
 .give .pp { display: block; }
 .menu { display: none; }
 .links { grid-row: 2; grid-column: 2; background: var(--color-paper-3); height: 52px; padding-right: 192px; display: flex; align-items: center; justify-content: center; gap: 40px; }
-.links > a, .links summary { color: var(--color-ink); font-weight: 600; text-decoration: none; font-size: 1rem; cursor: pointer; }
+.links > a, .links summary { color: var(--color-ink); font-weight: 600; text-decoration: none; font-size: 1rem; cursor: pointer; white-space: nowrap; }
 .links > a:hover, .links summary:hover { text-decoration: underline; }
 .about { position: relative; }
 .about summary { list-style: none; }
 .about summary::-webkit-details-marker { display: none; }
 .about summary::after { content: ""; display: inline-block; margin-left: 8px; border: 5px solid transparent; border-top-color: currentColor; transform: translateY(3px); }
-.drop { position: absolute; top: 36px; left: -16px; background: var(--color-paper); padding: 12px 0; min-width: 260px; box-shadow: 0 6px 24px oklch(25% 0.01 240 / 0.18); }
+.drop { position: absolute; top: 36px; left: -16px; background: var(--color-paper); padding: 12px 0; min-width: 260px; box-shadow: var(--shadow-drop); }
 .drop a { display: block; padding: 8px 16px; color: var(--color-ink); text-decoration: none; }
 .drop a:hover { background: var(--color-paper-2); }
-.where { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 6px var(--gutter); font-size: 0.75rem; color: var(--color-muted); border-bottom: 1px solid var(--color-rule); }
+.where { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 8px var(--gutter); font-size: 0.75rem; color: var(--color-muted); border-bottom: 1px solid var(--color-rule); }
 .where-line { position: relative; height: var(--run-weight); background: var(--color-band); overflow: hidden; }
 .where-track { position: absolute; inset: 0; transform: translateX(100%); }
 .where-tick { position: absolute; left: -3px; top: -4px; width: 6px; height: 10px; background: var(--color-accent-mark); }
@@ -123,7 +134,7 @@ h2 { font-size: var(--text-h2); line-height: 1.2; font-weight: 700; color: var(-
 .help { margin-top: 40px; font-size: 1rem; color: var(--color-ink-2); }
 .shelves { grid-column: 3; padding-top: 8px; }
 .shelves h3 { font-size: 1rem; font-weight: 700; color: var(--color-muted); margin-bottom: 16px; }
-.shelves ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.shelves ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
 .shelves li a { font-size: 1.5rem; font-weight: 600; text-decoration: none; color: var(--color-ink); line-height: 1.5; }
 .shelves li a:hover { color: var(--color-link); text-decoration: underline; }
 .shelves p { margin-top: 24px; display: flex; gap: 28px; }
@@ -147,10 +158,10 @@ h2 { font-size: var(--text-h2); line-height: 1.2; font-weight: 700; color: var(-
 .zoom { margin-top: 24px; }
 .zoom-cap { font-size: 1rem; color: var(--color-ink-2); margin-bottom: 40px; }
 .zoom-covers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 0; }
-.zoom-covers li { padding-inline: 14px; }
+.zoom-covers li { padding-inline: 16px; }
 .zoom-covers a { display: block; text-decoration: none; color: var(--color-ink); }
 .zoom-covers img { width: 100%; aspect-ratio: 96 / 148; object-fit: cover; }
-.zoom-covers .no { display: block; margin-top: 10px; font-size: 0.9375rem; }
+.zoom-covers .no { display: block; margin-top: 12px; font-size: 0.9375rem; }
 .zoom-covers .t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 0.8125rem; font-weight: 600; line-height: 1.35; }
 .zoom-covers a:hover .t { text-decoration: underline; }
 .zoom-svg { width: 100%; height: auto; margin-top: 12px; overflow: visible; }
@@ -197,6 +208,10 @@ h2 { font-size: var(--text-h2); line-height: 1.2; font-weight: 700; color: var(-
 a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; transition: none; }
 .search input:focus-visible { outline-offset: -2px; }
 
+@media (max-width: 85rem) {
+  .links { gap: 24px; padding-right: 0; }
+  .shelf { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 112px; overflow-x: auto; padding-bottom: 12px; }
+}
 /* ---------- the phone ---------- */
 @media (max-width: 60rem) {
   :root { --gutter: 24px; --section: 112px; --text-h1: 2.25rem; --text-h2: 1.75rem; }
@@ -209,12 +224,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   .bar .search { display: none; }
   .give .pp { display: none; }
   .give { gap: 12px; }
-  .give .btn { padding: 8px 14px; }
+  .give .btn { padding: 8px 16px; }
   .menu { display: block; position: relative; }
-  .menu summary { list-style: none; cursor: pointer; font-weight: 700; color: var(--color-ink); padding: 8px 10px; border: 1px solid var(--color-ink); border-radius: 4px; }
+  .menu summary { list-style: none; cursor: pointer; font-weight: 700; color: var(--color-ink); padding: 8px 12px; border: 1px solid var(--color-ink); border-radius: 4px; }
   .menu summary::-webkit-details-marker { display: none; }
-  .menu-panel { position: absolute; right: 0; top: 48px; background: var(--color-paper); width: min(84vw, 320px); padding: 12px 0; box-shadow: 0 6px 24px oklch(25% 0.01 240 / 0.2); }
-  .menu-panel a { display: block; padding: 10px 18px; color: var(--color-ink); text-decoration: none; }
+  .menu-panel { position: absolute; right: 0; top: 48px; background: var(--color-paper); width: min(84vw, 320px); padding: 12px 0; box-shadow: var(--shadow-drop); }
+  .menu-panel a { display: block; padding: 12px 20px; color: var(--color-ink); text-decoration: none; }
   .where { padding: 4px var(--gutter); }
   .open { padding-block: 0 72px; }
   .open-grid, .any-grid, .next-grid, .first-grid { grid-template-columns: minmax(0, 1fr); }
@@ -236,10 +251,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   .run-ex { top: 30px; width: 160px; font-size: 0.8125rem; }
   .run-tenth { top: -24px; left: 8px; }
   .zoom-covers { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 88px; overflow-x: auto; }
-  .zoom-covers li { padding-inline: 6px; }
+  .zoom-covers li { padding-inline: 8px; }
   .zoom-svg, .zoom-axis { display: none; }
   .silent { padding-block: 120px; }
   .silent p { font-size: 1.75rem; }
+  .shelves li a { font-size: 1.25rem; }
   .next-main { margin-top: 32px; }
   .dp { font-size: 1.25rem; }
   .first-text { padding-top: 40px; }
@@ -328,13 +344,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   <div class="container open-grid">
     <div class="open-text">
       <h1>Project Gutenberg is a library of 79,824 free eBooks</h1>
-      <p class="lead">The newest is <span class="no">No. 80,012</span>, a description of Portugal printed in Lisbon in 1706. Rita Farinha, Laura Natal and the Distributed Proofreaders made it ready, from pages the National Library of Portugal made available. It went on the shelf on 3 December.</p>
-      <p class="acts"><a class="btn" href="https://www.gutenberg.org/ebooks/80012">Read No. 80,012</a> <a class="quiet" href="https://www.gutenberg.org/browse/scores/top">Frequently downloaded</a></p>
-      <p class="back"><strong>WE'RE BAAAACK!!!!</strong> Thank you everyone for your patience; the delay in turning the site back on has been very frustrating for us. We'll have details in our next <a href="https://www.gutenberg.org/newsletter/">Newsletter</a>.</p>
+      <p class="lead">The newest is <span class="no">No. 80,012</span>, printed in Lisbon in 1706 and released on 3 December.</p>
+      <p class="acts"><a class="btn btn-line" href="https://www.gutenberg.org/ebooks/80012">Read No. 80,012</a> <a class="quiet" href="https://www.gutenberg.org/browse/scores/top">Frequently downloaded</a></p>
+      <p class="back"><strong>WE’RE BAAAACK!!!!</strong> Thank you everyone for your patience; the delay in turning the site back on has been very frustrating for us. We’ll have details in our next <a href="https://www.gutenberg.org/newsletter/">Newsletter</a>.</p>
     </div>
     <figure class="book book-open">
       <a href="https://www.gutenberg.org/ebooks/80012"><img src="assets/big80012.jpg" alt="Title page: Corografia portugueza, e descripçam topografica do famoso reyno de Portugal, tomo primeyro, by Antonio Carvalho da Costa, Lisboa, 1706" width="900" height="1459"></a>
-      <figcaption><span class="no">No. 80,012</span> Corografia portugueza, vol. I, by António Carvalho da Costa. In Portuguese.</figcaption>
+      <figcaption><span class="no">No. 80,012</span> Corografia portugueza, vol. I, by António Carvalho da Costa, in Portuguese. Proofread by Rita Farinha, Laura Natal and the Distributed Proofreaders, from pages the National Library of Portugal made available.</figcaption>
     </figure>
   </div>
 </section>
@@ -423,7 +439,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
       <ul class="next-list">
         <li><a href="https://www.gutenberg.org/help/errata.html">Fix and improve</a> Project Gutenberg by reporting errors, bugs, typos, and suggesting changes.</li>
         <li>Record audiobooks with our friends at <a href="https://librivox.org">LibriVox</a>.</li>
-        <li>New this month: we're giving out stickers! <a href="https://www.gutenberg.org/donate/">Donate</a> to keep every number free.</li>
+        <li>New this month: we’re giving out stickers! <a href="https://www.gutenberg.org/donate/">Donate</a> to keep every number free.</li>
       </ul>
       <p class="acts"><a class="btn" href="https://www.gutenberg.org/donate/">Donate</a> <a class="quiet" href="https://www.gutenberg.org/about/newby.html">Read about our late CEO, Dr. Greg Newby</a></p>
     </div>
@@ -441,7 +457,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
       <h2 id="first-h">It began with No. 1, on 1 December 1971</h2>
       <p class="lead">Michael S. Hart typed the Declaration of Independence into a mainframe at the University of Illinois and released it as the first eBook. Every book since has taken a number in the same run, and every plain-text file still opens with the same words:</p>
       <blockquote><p>This eBook is for the use of anyone anywhere in the United States and most other parts of the world at no cost and with almost no restrictions whatsoever.</p></blockquote>
-      <p class="acts"><a class="btn" href="https://www.gutenberg.org/ebooks/1">Read No. 1</a> <a class="quiet" href="https://www.gutenberg.org/about/background/history_and_philosophy.html">History and philosophy</a></p>
+      <p class="acts"><a class="btn btn-line" href="https://www.gutenberg.org/ebooks/1">Read No. 1</a> <a class="quiet" href="https://www.gutenberg.org/about/background/history_and_philosophy.html">History and philosophy</a></p>
     </div>
   </div>
 </section>
@@ -464,7 +480,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
     <div>
       <h2>Monthly newsletter</h2>
       <ul>
-        <li>View <a href="https://www.gutenberg.org/newsletter/">this month's newsletter</a>.</li>
+        <li>View <a href="https://www.gutenberg.org/newsletter/">this month’s newsletter</a>.</li>
         <li>We send out one email at the beginning of each month: every eBook we released that month, plus some editorial content.</li>
         <li><a href="https://lists.pglaf.org/mailman3/lists/gmonthly.lists.pglaf.org/">Subscribe and unsubscribe</a> whenever you like.</li>
       </ul>

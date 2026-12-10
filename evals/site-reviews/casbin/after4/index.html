@@ -65,8 +65,8 @@
    <p class="badge">OpenSSF Best Practices: <a href="https://www.bestpractices.dev/projects/15229">Passing</a></p>
   </div>
   <div>
-   <pre class="file" aria-label="model.conf and policy.csv"><span class="l"><span class="c"># model.conf</span></span><span class="l">[request_definition]</span><span class="l">r = sub, obj, act</span><span class="l"></span><span class="l">[policy_definition]</span><span class="l">p = sub, obj, act</span><span class="l"></span><span class="l">[policy_effect]</span><span class="l">e = some(where (p.eft == allow))</span><span class="l"></span><span class="l">[matchers]</span><span class="l">m = r.sub == p.sub &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</span><span class="l"></span><span class="l"><span class="c"># policy.csv</span></span><span class="l">p, alice, data1, read</span><span class="l">p, bob, data2, write</span></pre>
-   <p class="ask"><span>e.Enforce("alice", "data1", "read")</span><b>true</b></p>
+   <pre class="file" aria-label="model.conf and policy.csv"><span class="l"><span class="c"># model.conf</span></span><span class="l">[request_definition]</span><span class="l">r = sub, obj, act</span><span class="l"></span><span class="l">[policy_definition]</span><span class="l">p = sub, obj, act</span><span class="l"></span><span class="l">[policy_effect]</span><span class="l">e = some(where (p.eft == allow))</span><span class="l"></span><span class="l">[matchers]</span><span class="l wide">m = r.sub == p.sub &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</span><span class="l narrow">m = r.sub == p.sub &amp;&amp; r.obj == p.obj \</span><span class="l narrow">  &amp;&amp; r.act == p.act</span><span class="l"></span><span class="l"><span class="c"># policy.csv</span></span><span class="l">p, alice, data1, read</span><span class="l">p, bob, data2, write</span></pre>
+   <p class="ask"><span>e.Enforce("alice", "data1", "read")</span><b>→ true</b></p>
   </div>
  </div>
 </section>
@@ -75,8 +75,8 @@
  <h2 id="h-parts">Four sections decide every request.</h2>
  <div class="parts">
   <div>
-   <pre class="file" aria-label="The same model, section by section"><span class="l">[request_definition]</span><span class="l">r = sub, obj, act</span><span class="l"></span><span class="l">[policy_definition]</span><span class="l">p = sub, obj, act</span><span class="l"></span><span class="l">[policy_effect]</span><span class="l">e = some(where (p.eft == allow))</span><span class="l"></span><span class="l">[matchers]</span><span class="l">m = r.sub == p.sub &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</span><span class="l"></span><span class="l"><span class="c"># policy.csv</span></span><span class="l">p, alice, data1, read</span><span class="l">p, bob, data2, write</span></pre>
-   <p class="ask"><span>e.Enforce("alice", "data2", "read")</span><b>false</b><span class="note">No line lets alice near data2.</span></p>
+   <pre class="file" aria-label="The same model, section by section"><span class="l">[request_definition]</span><span class="l">r = sub, obj, act</span><span class="l"></span><span class="l">[policy_definition]</span><span class="l">p = sub, obj, act</span><span class="l"></span><span class="l">[policy_effect]</span><span class="l">e = some(where (p.eft == allow))</span><span class="l"></span><span class="l">[matchers]</span><span class="l wide">m = r.sub == p.sub &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</span><span class="l narrow">m = r.sub == p.sub &amp;&amp; r.obj == p.obj \</span><span class="l narrow">  &amp;&amp; r.act == p.act</span><span class="l"></span><span class="l"><span class="c"># policy.csv</span></span><span class="l">p, alice, data1, read</span><span class="l">p, bob, data2, write</span></pre>
+   <p class="ask"><span>e.Enforce("alice", "data2", "read")</span><b>→ false</b><span class="note">No line lets alice near data2.</span></p>
   </div>
   <div class="notes">
    <p style="top:28px"><b>Request</b>Who asks, for which object, to do what.</p>
@@ -101,8 +101,8 @@
    <p class="aside">Need attributes instead of roles? One matcher does it: <span class="code-inline">m = r.sub == r.obj.Owner</span></p>
   </div>
   <div>
-   <pre class="file" aria-label="The model with roles added; new lines are marked with a plus"><span class="l"><span class="c"># model.conf</span></span><span class="l">[request_definition]</span><span class="l">r = sub, obj, act</span><span class="l"></span><span class="l">[policy_definition]</span><span class="l">p = sub, obj, act</span><span class="l"></span><span class="l add">[role_definition]</span><span class="l add">g = _, _</span><span class="l"></span><span class="l">[policy_effect]</span><span class="l">e = some(where (p.eft == allow))</span><span class="l"></span><span class="l">[matchers]</span><span class="l add">m = g(r.sub, p.sub) &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</span><span class="l"></span><span class="l"><span class="c"># policy.csv</span></span><span class="l">p, alice, data1, read</span><span class="l">p, bob, data2, write</span><span class="l add">p, data2_admin, data2, read</span><span class="l add">g, alice, data2_admin</span></pre>
-   <p class="ask"><span>e.Enforce("alice", "data2", "read")</span><b>true</b><span class="note">Through data2_admin.</span></p>
+   <pre class="file" aria-label="The model with roles added; new lines are marked with a plus"><span class="l"><span class="c"># model.conf</span></span><span class="l">[request_definition]</span><span class="l">r = sub, obj, act</span><span class="l"></span><span class="l">[policy_definition]</span><span class="l">p = sub, obj, act</span><span class="l"></span><span class="l add">[role_definition]</span><span class="l add">g = _, _</span><span class="l"></span><span class="l">[policy_effect]</span><span class="l">e = some(where (p.eft == allow))</span><span class="l"></span><span class="l">[matchers]</span><span class="l add wide">m = g(r.sub, p.sub) &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</span><span class="l add narrow">m = g(r.sub, p.sub) &amp;&amp; r.obj == p.obj \</span><span class="l add narrow">  &amp;&amp; r.act == p.act</span><span class="l"></span><span class="l"><span class="c"># policy.csv</span></span><span class="l">p, alice, data1, read</span><span class="l">p, bob, data2, write</span><span class="l add">p, data2_admin, data2, read</span><span class="l add">g, alice, data2_admin</span></pre>
+   <p class="ask"><span>e.Enforce("alice", "data2", "read")</span><b>→ true</b><span class="note">Through data2_admin.</span></p>
   </div>
  </div>
 </section>
@@ -110,8 +110,8 @@
 <section class="beat wrap" aria-labelledby="h-store">
  <h2 id="h-store">Move the rules into your database.</h2>
  <div class="setup">
-  <pre class="file" aria-label="Enforcer setup, with a MySQL adapter added"><span class="l del">e, _ := casbin.NewEnforcer("model.conf", "policy.csv")</span><span class="l add">a, _ := mysqladapter.NewAdapter("mysql", "root:@tcp(127.0.0.1:3306)/")</span><span class="l add">e, _ := casbin.NewEnforcer("model.conf", a)</span></pre>
-  <p class="ask"><span>e.Enforce("alice", "data2", "read")</span><b>true</b><span class="note">Same model, same answer. The policy lines are now rows.</span></p>
+  <pre class="file" aria-label="Enforcer setup, with a MySQL adapter added"><span class="l del wide">e, _ := casbin.NewEnforcer("model.conf", "policy.csv")</span><span class="l del narrow">e, _ := casbin.NewEnforcer("model.conf",</span><span class="l del narrow">    "policy.csv")</span><span class="l add wide">a, _ := mysqladapter.NewAdapter("mysql", "root:@tcp(127.0.0.1:3306)/")</span><span class="l add narrow">a, _ := mysqladapter.NewAdapter("mysql",</span><span class="l add narrow">    "root:@tcp(127.0.0.1:3306)/")</span><span class="l add">e, _ := casbin.NewEnforcer("model.conf", a)</span></pre>
+  <p class="ask"><span>e.Enforce("alice", "data2", "read")</span><b>→ true</b><span class="note">Same model, same answer. The policy lines are now rows.</span></p>
  </div>
  <div class="stores">
   <div>
@@ -178,8 +178,8 @@
    </div>
   </div>
   <div>
-   <pre class="file" aria-label="The final model and policy; every line added on this page is marked with a plus"><span class="l"><span class="c"># model.conf</span></span><span class="l">[request_definition]</span><span class="l">r = sub, obj, act</span><span class="l"></span><span class="l">[policy_definition]</span><span class="l">p = sub, obj, act</span><span class="l"></span><span class="l add">[role_definition]</span><span class="l add">g = _, _</span><span class="l"></span><span class="l">[policy_effect]</span><span class="l">e = some(where (p.eft == allow))</span><span class="l"></span><span class="l">[matchers]</span><span class="l add">m = g(r.sub, p.sub) &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</span><span class="l"></span><span class="l"><span class="c"># policy.csv</span></span><span class="l">p, alice, data1, read</span><span class="l">p, bob, data2, write</span><span class="l add">p, data2_admin, data2, read</span><span class="l add">g, alice, data2_admin</span></pre>
-   <p class="ask"><span>e.Enforce("alice", "data2", "read")</span><b>true</b></p>
+   <pre class="file" aria-label="The final model and policy; every line added on this page is marked with a plus"><span class="l"><span class="c"># model.conf</span></span><span class="l">[request_definition]</span><span class="l">r = sub, obj, act</span><span class="l"></span><span class="l">[policy_definition]</span><span class="l">p = sub, obj, act</span><span class="l"></span><span class="l add">[role_definition]</span><span class="l add">g = _, _</span><span class="l"></span><span class="l">[policy_effect]</span><span class="l">e = some(where (p.eft == allow))</span><span class="l"></span><span class="l">[matchers]</span><span class="l add wide">m = g(r.sub, p.sub) &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</span><span class="l add narrow">m = g(r.sub, p.sub) &amp;&amp; r.obj == p.obj \</span><span class="l add narrow">  &amp;&amp; r.act == p.act</span><span class="l"></span><span class="l"><span class="c"># policy.csv</span></span><span class="l">p, alice, data1, read</span><span class="l">p, bob, data2, write</span><span class="l add">p, data2_admin, data2, read</span><span class="l add">g, alice, data2_admin</span></pre>
+   <p class="ask"><span>e.Enforce("alice", "data2", "read")</span><b>→ true</b></p>
   </div>
  </div>
 </section>

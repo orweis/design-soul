@@ -31,7 +31,7 @@
   /* the shape: two vertical lines every entry hangs from */
   --gutter: 48px;
   --code-col: 160px;             /* code line to name line */
-  --sub-code-col: 132px;
+  --sub-code-col: 148px;
   --container: 1440px;
 
   /* three tiers of distance: inside a pair / between archives / between groups */
@@ -185,7 +185,11 @@ a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; te
   .groups li { flex: none; }
   .pair.head { grid-template-columns: minmax(0, 1fr); }
   .head .code { font-size: 15px; color: var(--color-muted); }
-  .subs { margin-left: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
+  .verbs { display: block; margin-top: var(--space-2xs); }
+  .detail { margin-left: 0; }
+  .subs { margin-left: 0; grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--space-sm); grid-template-rows: none; grid-auto-flow: row; }
+  .sub, .sub a { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+  .sub .code { font-size: 12px; }
   .group h2 { margin-left: 0; }
   .foot { padding-left: var(--gutter); }
   .paper figcaption { padding-left: var(--gutter); }
