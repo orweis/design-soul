@@ -394,7 +394,7 @@
       <h3>${esc(r.q)}</h3><p class="ctx">${esc(r.ctx)}</p>${opts}
       ${r.rec ? `<p class="rec">${esc(r.rec)}</p>` : ''}
       <p class="sentline">${p != null ? `Sent to ${esc(r.who)}. It wakes in seconds.` : ''}</p>
-      <div class="dfoot"><span>Back into the session</span><span>Links to the sources</span><span>Kept on the record</span></div>`;
+      <p class="dfoot">In Phean this request also links back into the agent’s session and to its sources, and stays on the record.</p>`;
   };
   const go = (i) => { cur = (i + reqs.length) % reqs.length; renderList(); renderDetail(); };
   const pick = (j) => { const r = reqs[cur]; if (j < r.opts.length) { picked[cur] = j; renderList(); renderDetail(); } };

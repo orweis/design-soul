@@ -1,0 +1,124 @@
+{
+  "slug": "authzed",
+  "opens": "promise",
+  "body": "story with a list inside",
+  "scope": "rebuild",
+  "idea": "Access is a path through relationships, so the page draws one graph that grows section by section, a check lights its path, and at the peak the visitor deletes one edge and watches the next check say no.",
+  "rules": {
+    "shape": "the edge: a thin line between two typed nodes (type:id), labelled with its relation; no cards or boxed sections",
+    "behaviour": "things connect; every section reaches its content through an edge, and a check walks its path and lights it",
+    "limit": "Inter and JetBrains Mono only (the brand's), mono only for what SpiceDB prints; no gradient text, glow, icon grids, logo belt, eyebrows or tracked capitals",
+    "signal": "the brand's orange-coral-magenta-purple gradient means 'this path grants access' and nothing else; grey dashed means removed; Book a demo keeps the brand's orange outline",
+    "voice": "an engineer telling another engineer what happens, answer first: 'Emilia leaves the eng team. Delete the relationship, then ask again.'"
+  },
+  "story": [
+    "Once, every app decided who could see what with checks written into its own code.",
+    "Every day, teams bolt on sharing, teams, tenants, and now AI agents and retrievers that ask for access on every step.",
+    "Until SpiceDB, the open source database the AuthZed team built from Google's Zanzibar, stores permissions as relationships and answers a check by walking them.",
+    "Because of that, one schema covers sharing, teams, customer-managed roles, search, RAG and agents, and checks come back in milliseconds.",
+    "Until finally, when access is taken away, the very next check knows: no cached yes for a user who has just lost access.",
+    "Ever since, your engineers build product while AuthZed runs the graph, and every app you have checks against it."
+  ],
+  "turn": "beat 5, the thing held back: after four sections about granting access, one silent sentence on a lifted ground about taking it away",
+  "peak": "beat 6, the one thing the visitor can work: a full-width path where a button deletes team:eng#member@user:emilia, the edge goes dashed and grey and the log flips from HAS_PERMISSION to NO_PERMISSION at the delete's ZedToken",
+  "habits_used": [
+    "dark ground throughout: carried from the brand's own page (its customer marks are white files), not a cut at the turn",
+    "mono: only inside graph nodes, relation labels and the API log, because those are SpiceDB's own printed notation"
+  ],
+  "shown": {
+    "the_one_picture": "the relationship path user:emilia -> member -> team:eng -> reader -> resource:readme, drawn in SVG from the schema in AuthZed's docs, shown in a different state in seven sections",
+    "real_views": [
+      "SpiceDB Playground schema tab, captured from play.authzed.com, beat 3, bleeding off the right edge"
+    ],
+    "proof_kept": [
+      "15 customer marks as real SVG/PNG files in a still grid under the first screen",
+      "OpenAI, Reddit, Matillion, Redpanda, Turo marks beside their quotations",
+      "SOC, CNCF and KuppingerCole Rising Star 2025 marks in the footer",
+      "GitHub star count 7,270 with date"
+    ]
+  },
+  "ending": "Same 72px headline on the left and the same three-node path in the same place on the right, now joined by an agent, another user, a public share and a folder, all lit: 'Who can see this? Ask the graph.' is answered by 'Your engineers have better things to build than authorization.'",
+  "kept": [
+    "AuthZed logo (real file)",
+    "brand colours, as the one signal",
+    "dark ground",
+    "Inter and JetBrains Mono",
+    "podcast bar and GitHub star count",
+    "all nav links, Sign in, Book a demo",
+    "customer marks",
+    "all six customer quotations, verbatim",
+    "OpenAI 37 billion documents case study link",
+    "managed-cloud six benefits",
+    "services -> SpiceDB <- IdPs diagram, redrawn as graph",
+    "consistency/performance/schema claims",
+    "six use cases with links",
+    "AI agents/RAG/multi-tenant",
+    "careers line",
+    "newsletter field",
+    "full footer link map and badges"
+  ],
+  "cut_or_merged": [
+    "TypeScript code sample: replaced by the drawn check and the real Playground capture",
+    "LEARN MORE button: replaced by Try the Playground",
+    "AI section and use-case grid merged into one list of eight paths",
+    "five quotation bands merged into one proof block (Turo moved to the managed section)",
+    "'Your engineers have better things to build' moved from screen 2 to the ending",
+    "pricing summary added below the ending from the pricing page",
+    "cookie banner and chat bubble retired",
+    "nav dropdown sub-menus flattened to single links (sub-items remain in the footer)"
+  ],
+  "pictures": [
+    {
+      "file": "after4/assets/playground-schema.png",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "inline SVG graphs (hero, scatter, topology, eight paths, peak, fan, ending)",
+      "how": "drawn in code",
+      "prompt": ""
+    },
+    {
+      "file": "after4/assets/logo-*.svg/png, reddit.svg, SOC_NonCPA.svg, logo-cncf-white.svg, kuppingercole-rising-star-2025.png, authzed-logo-multi.svg",
+      "how": "real",
+      "prompt": ""
+    }
+  ],
+  "builder": "hallmark",
+  "lint": "Run 1: 82 FAIL, 63 REFLEX, 13 WARN. Run 2: 30 FAIL, 51 REFLEX, 12 WARN. Ran twice. Overrides: 16x rule 63 (arrow on link labels: the idea's edge motif), 2a (brand gradient, Keep list), 24a (~43 raw spacing values; own tier tokens), 58 (words per page/screen: customer quotations), 59 (section count), 85 (newsletter kept), 77 (peak deliberately low), 42 (footer link map kept). After run 2 two fails were fixed (input border contrast 40, 7px phone overflow 34) without a third run; look.js confirms 0px overflow.",
+  "fresh_eyes": "not run, packet ready",
+  "revision": "",
+  "not_checked": [
+    "fresh eyes (packet at design-soul-4/critique/)",
+    "Hallmark lint after the final two fixes",
+    "contrast with a measuring tool (judged from hex values)",
+    "keyboard tab order walked end to end",
+    "screen reader reading of the SVG titles",
+    "old nav dropdown sub-items only reachable via footer",
+    "example ids (user:aiko, folder:handbook, org:acme, tenant:acme, legacy_acl) are mine"
+  ],
+  "skill_notes": {
+    "helped": [
+      "Middle-frame test in step 2: the dull use-case grid killed candidate A (mono label/value rows) and proved B could carry a list",
+      "Rough pass at true size: showed six interchangeable 'headline left, box right' frames before any styling, which forced the different layouts of beats 3, 4, 6, 7, 8",
+      "Keep list with prominence: stopped me dropping the customer marks, the podcast bar and the star count",
+      "pictures.md 'the thing itself, seen': pushed me to capture the real Playground instead of leaving code as the picture",
+      "Turn kinds table: 'the thing held back' fitted a subject whose honest selling point is revocation, and produced the interactive peak",
+      "Habits list: made me justify the dark ground and keep mono inside the graph only"
+    ],
+    "unclear_or_missing": [
+      "Dark brand vs 'a hard cut to dark is a habit' and 'dark ground should mean something': the skill does not say what to do when the brand is dark everywhere; tempo by value is then impossible and look.js's value range will always read ~0",
+      "The template's score sections and the order of work disagree on when 'Space' and 'What the visitor is shown' are filled (step 3 vs step 5)",
+      "Readings ask for at most three left edges per screen, but an anatomy diagram (labelled parts) legitimately adds edges; no exception named except indented code",
+      "builders.md says run the lint twice; it does not say what to do with two small real faults found in the second run",
+      "No guidance for the case where a real product view (the Playground) is a light UI on a dark page: crop, frame, tone"
+    ],
+    "ignored": [
+      "Left-edge limit in frame 3 (7): the tuple's part labels are the native object's anatomy",
+      "Builder's spacing-token findings (24a): cosmetic",
+      "Generated pictures: none made, by the skill's own list",
+      "A where-you-are marker for a long page: none built (recorded as a gap in the reach table)"
+    ],
+    "cost": "Writing the score's tables (Keep, True, reach, beats) took the most effort and paid off; the three first-screen studies cost little but changed little (the chosen study needed reworking in the build anyway). Lint run 1's 82 FAILs were mostly the scaffold's FILL ME tokens and literal colours, a lot of noise for the gain."
+  }
+}
