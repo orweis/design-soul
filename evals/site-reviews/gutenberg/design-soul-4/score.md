@@ -206,7 +206,7 @@ Self-check (not evidence; I made the page): Q2 reach: the number is visibly at w
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run, packet ready (design-soul-4/critique/) | | | |
+| 1 | composed (overall 7; old vs new: much better) | 1. make frame 5 show what its headline claims: a real page of No. 80,012 beside its proofread text, then the DP invitation and Donate under it on white, no gap, no band. 2. make frame 3 one figure: shelves at body-link size, the four claims as one plain sentence, help links to the footer, drop the rule and the releases band. 3. put the chart on the 96 px grid, fan the leader lines near No. 1, cut the "old front page" note, and on the phone show the whole hero cover small after the headline | frame 4: the marks at their numbers, the shaded tenth, the zoom tying covers to ticks | see "Revision, round 1" below |
 
 ## 8. Finish and summary
 
@@ -223,7 +223,7 @@ Story: Once, a reader had to find, buy or borrow a copy. Every day people still 
 
 Kept, cut or merged, and why: New Releases split (newest is the opening figure, the rest a counting-down row with the two missing numbers shown as empty slots); Categories, Get Help and the checklist merged into one "how" block; Most Popular became the peak, placed on the run; How to Help and Donate became "Help with the next numbers"; Useful Links, Newsletter, Audio Books, Social and Feeds moved below the ending into the footer. Nothing cut outright. Retired: the category icons, the boxes round every block, the centred layout.
 
-What fresh eyes said, and what changed: not run; packet ready in design-soul-4/critique/.
+What fresh eyes said, and what changed: round 1, composed, 7/10, much better than the old page; protect frame 4. All three changes made, with the parts declined listed under "Revision, round 1". A second critic has not yet seen the revision.
 
 Made pictures and their prompts: none. All pictures are Project Gutenberg's own files (logo, covers, the 1706 title page scan, ibiblio mark, PayPal button); the two drawings (run, zoom) are SVG built from the Top 100 data.
 
@@ -237,3 +237,30 @@ Not checked, placeholders, and what I am unsure of:
 - Tap target sizes on the phone, screen-reader reading of the two SVG drawings, and keyboard operation of the two details menus were not tested with real assistive technology.
 - The where-you-are marker is a scroll-progress tick dressed as the run; it does not map scroll position to real book numbers.
 - Phone peak: the score asked for the run to turn vertical on the phone; it does not. It compresses horizontally, and the zoom loses its leader lines.
+
+## Revision, round 1
+
+Draft captures kept in design-soul-4/draft/. Critique at design-soul-4/critique/round-1.md.
+
+What changed, first screen first:
+- **First screen.** The critic read the 300 px block above the headline as a failed load and found the headline weak in the squint. The owner's WE'RE BAAAACK notice now sits at the top of the left column as a quiet note with a thin blue edge, in its own words, and the headline follows at 56 px (was 48). The text column is top-aligned with the cover, so the emptiness is now the lower left, beside the cover's foot. On the phone the order is headline, sentence, actions, notice, then the whole title page at 200 px wide, not a cropped slice; search placeholder shortened to "Search free eBooks" so it no longer clips.
+- **Frame 5 (change 1).** The silent sentence and the blue help band are merged into one section on white. Under "Most new numbers begin as a single page that a volunteer proofread." sits the top of No. 80,012's title page (a crop of Project Gutenberg's own image file for that book, images/cover.jpg) beside the same lines as they appear in its plain-text file (pg80012.txt, fetched; line breaks kept, the file's centring spaces removed). The caption quotes the book's own credits line. Then the Distributed Proofreaders invitation, Fix and improve, LibriVox, the stickers notice and Donate. The 300 px gap and the band are gone; look.js lists no gaps.
+- **Frame 3 (change 2).** One figure: the headline at 48 px. The four promises are one paragraph at body size in the owner's words; the nine shelves are a 3 x 3 grid of 18 px links under "Browse by shelf"; the three help links moved to the footer's Useful links; the rule above the run is gone. The releases row now sits on white (band removed); the empty slots for 80,006 and 80,005 are pale fills, not dashed boxes.
+- **Frame 4 (change 3).** The run is drawn on the container grid (96 px margins), end labels on the grid. The zoom now uses two labelled scales with a break mark (Nos. 1 to 400 on the left, 400 to 3,000 on the right) and stepped leader lines that end in a dot on their own tick, so Nos. 98 and 100 can be told apart; covers start at 96 px on a 32 px gap. "and so do the ten on the old front page" replaced by "Above them, ten of the most downloaded, each joined to its number."
+- Hero caption shortened; the production credit moved to frame 5, quoted from the book's page. My clause "to keep every number free" after the stickers notice removed (owner's notices in owner's words).
+
+Declined, with reasons:
+- "Merge the four bold claims into one plain sentence": declined as a rewrite. They are the owner's words; I set them as one paragraph, words unchanged.
+- "If true, 'the ten most-downloaded titles of all time'": not on the True list (the site gives 30-day and daily lists, not all-time), so not used.
+- The scanned page "the National Library of Portugal scan the hero caption already credits": I could not fetch the proofreaders' page scans. What is shown is the title-page image in No. 80,012's own files, which the book's page says was produced from National Library of Portugal images; the caption does not claim it is the scan the volunteers worked from.
+- Toning down the loud auto-generated covers of Rocambole 4, 5 and Ödlan: declined. They are Project Gutenberg's real covers for those numbers and keep their own look.
+- Footer columns made unequal or Follow merged: declined. The two Follow lines are different accounts (the project, and new releases).
+- The peak's planned edge-to-edge break is given up for the grid: the critic read it as misalignment, not as an event. The rule break at the peak is now only the gold filled marks and the shaded tenth.
+- The silent beat is dropped: its sentence now heads the proofreading section.
+- Limit amended: one monospace face appears once, for the plain-text excerpt, because that text is what the file prints.
+
+Readings after revision (after4/after4-*): 7.5 screens, 6 sections; first screen quiet rectangle 0.15, consolidation 0.25 (both down from 0.23 / 0.37: top-aligning the text to answer the critic spread the space; the field is now the lower left and the channel beside the cover); density range 0.22; two ground changes (header blue, footer blue); worst frame 4 left edges (footer); no dead gaps; phone header 60 px, no sideways scroll.
+
+Lint after revision (one run): 2 FAIL / 0 REFLEX / 6 WARN / 24 WAIVED. The FAILs are the same recorded overrides (dash in the title "Till death—"; 213 words in the footer reference block). The Open Sans waiver now holds because the page declares two families.
+
+Strip compared with the draft: frame 2 lost its band, frame 3 is a single headline with a quiet grid, frame 5 has a picture where it had a gap; the change is visible in the strip, not cosmetic.

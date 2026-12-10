@@ -7,7 +7,7 @@
   "rules": {
     "shape": "the run: one line from No. 1 to No. 80,012 (where-you-are marker, the peak's axis, the zoom's axis)",
     "behaviour": "everything that is a book is shelved by its number, and the page counts down from 80,012 to 1",
-    "limit": "Open Sans only; the brand's blues, white and ink; covers are the only pictures; no icons, cards, mono, gradients or generated pictures",
+    "limit": "Open Sans, plus one monospace face used once for the plain-text excerpt; the brand's blues, white and ink; covers and the title page are the only pictures; no icons, cards, gradients or generated pictures",
     "signal": "the logo's gold means an eBook number and nothing else; buttons keep the brand's teal",
     "voice": "a librarian reading out the shelf, number first: 'The newest is No. 80,012, printed in Lisbon in 1706 and released on 3 December.'"
   },
@@ -27,7 +27,8 @@
     "real_views": [
       "ten new-release covers in the counting-down row, with Nos. 80,006 and 80,005 as empty slots",
       "ten most-read covers on the zoomed run",
-      "the cover of No. 1, the Declaration of Independence, at the ending"
+      "the cover of No. 1, the Declaration of Independence, at the ending",
+      "the top of No. 80,012's title page beside the same lines from its plain-text file (frame 5)"
     ],
     "proof_kept": [
       "Project Gutenberg logo (real file)",
@@ -66,6 +67,11 @@
       "prompt": ""
     },
     {
+      "file": "after4/assets/p80012-title-top.jpg",
+      "how": "real",
+      "prompt": "crop of big80012.jpg (PG's images/cover.jpg for No. 80,012)"
+    },
+    {
       "file": "after4/assets/big1.jpg",
       "how": "real",
       "prompt": ""
@@ -87,18 +93,20 @@
     }
   ],
   "builder": "hallmark",
-  "lint": "sloplint --render run 5 times: 35 FAIL/22 REFLEX/9 WARN; 12/27/4; 4/15/7; 3/2/6; final 2 FAIL / 2 REFLEX / 6 WARN / 25 WAIVED / 1 REJECTED. Overrides: FAIL 19 (dash inside the real title 'Till death—'), FAIL 58 (206 words in the footer reference block, owner's text), REFLEX 1 (Open Sans is the brand face; waiver rejected because the guard wants two families), waived 7b/22 (site's white), 77, 78, 80 (zoom is a labelled data chart), 49b.",
-  "fresh_eyes": "not run, packet ready",
-  "revision": "",
+  "lint": "sloplint --render run 5 times: 35 FAIL/22 REFLEX/9 WARN; 12/27/4; 4/15/7; 3/2/6; final 2 FAIL / 2 REFLEX / 6 WARN / 25 WAIVED / 1 REJECTED. Overrides: FAIL 19 (dash inside the real title 'Till death—'), FAIL 58 (206 words in the footer reference block, owner's text), REFLEX 1 (Open Sans is the brand face; waiver rejected because the guard wants two families), waived 7b/22 (site's white), 77, 78, 80 (zoom is a labelled data chart), 49b. After revision, one run: 2 FAIL / 0 REFLEX / 6 WARN / 24 WAIVED (same two FAIL overrides; the Open Sans waiver now accepted because a second family is declared).",
+  "fresh_eyes": "round 1: composed, overall 7, much better than the old page; protect frame 4 (marks at their numbers and the zoom tying covers to ticks). Changes asked: show a real page with its proofread text under frame 5's headline and remove the gap and band; make frame 3 one figure; put the chart on the grid, untangle the leaders, cut the maker's note, uncrop the phone cover. Second critic not yet run.",
+  "revision": "First screen: owner's notice moved to the top of the text as a quiet note, headline 56 px, text top-aligned to the cover; phone shows headline first and the whole title page small, search placeholder no longer clipped. Frame 5: silent line and help band merged on white; under the headline, the top of No. 80,012's title page (PG's own image file) beside the same lines from pg80012.txt, captioned with the book's own credits line, then DP, fix, LibriVox, stickers, Donate. Frame 3: one headline, the promises as one paragraph in the owner's words, shelves as a 3x3 grid of body links, help links to the footer, rule and releases band removed. Frame 4: run on the 96 px grid; zoom on two labelled scales with a break and stepped leaders ending in dots; maker's note replaced. Declined: rewriting the owner's four claims, an 'all time' claim not on the True list, presenting the title-page image as the volunteers' scan, toning down real covers, merging the two different Follow lines. Silent beat dropped; mono used once for the plain-text excerpt. Lint 2 FAIL / 0 REFLEX / 6 WARN / 24 WAIVED (same two overrides). First-screen consolidation fell from 0.37 to 0.25.",
   "not_checked": [
-    "no fresh eyes yet",
     "'Most new numbers begin as a single page that a volunteer proofread' is my compression of the owner's 'main source of new eBooks ... a page a day will help'",
     "the shared plain-text header checked on two files only",
     "Nos. 80,005 and 80,006 shown as 'No page yet' from a 404 on 10 Dec 2026; reason unknown",
     "the Top 100 drawing is a dated snapshot",
     "tap targets, screen-reader reading of the SVGs and keyboard use of the details menus not tested with assistive technology",
     "the where-you-are marker is scroll progress, not a real number",
-    "the peak does not turn vertical on the phone as the score planned; it compresses"
+    "the peak does not turn vertical on the phone as the score planned; it compresses",
+    "second critic not run on the revision",
+    "the title-page image is the file PG ships as the book's cover; whether it is the exact scan the proofreaders used is not known and the page does not claim it",
+    "first-screen consolidation dropped to 0.25 after top-aligning the hero text"
   ],
   "skill_notes": {
     "helped": [
@@ -107,14 +115,16 @@
       "pictures.md's 'drawing to scale' plus fetching the real Top 100 produced the page's one new fact (77 of 100 in the first tenth) and the Gatsby exception",
       "Keep list forcing every first-screen control to be listed caught the logo shrinking from 120 to 72 px",
       "three first-screen studies: the rejected cover-left study became the ending, so the pair was decided early",
-      "look.js dead-gap listing caught the under-sized silent beat"
+      "look.js dead-gap listing caught the under-sized silent beat",
+      "critique.md's 'decline an invented fact in writing' covered the critic's 'all time' suggestion and the scan question cleanly"
     ],
     "unclear_or_missing": [
       "Where-you-are marker: the skill asks for one on long pages but gives no rule for when it must mean something real versus scroll progress; mine is honest only by being unlabelled",
       "When the brand already has a 'pale ground with one accent' look (Hallmark Spent), the skill and builder disagree on whether carrying it is fine; I relied on the Keep-list rule",
       "Packet: critique.md says give the critic fresh-eyes.md but the packet list does not include it; I left it out of the folder",
       "Whether a library home page (opens with a tool, has lists) should be scored as story or list is a judgement; I used story-with-list and the list section's 'one exception' rule did not get used",
-      "No guidance on live data in a drawing (the Top 100 changes daily): snapshot with a date, or placeholder"
+      "No guidance on live data in a drawing (the Top 100 changes daily): snapshot with a date, or placeholder",
+      "Revising can trade readings against the critic: answering 'empty block above the headline' cut consolidation from 0.37 to 0.25; the skill does not say which wins"
     ],
     "ignored": [
       "Hallmark Floor 13 (80 words a screen) for the footer: owner's reference text",
