@@ -70,7 +70,7 @@ kbd { font-family: var(--font-body); font-size: var(--text-sm); font-weight: 600
 .hero[data-state="ship"] .ask [data-when="done"], .hero[data-state="hold"] .ask [data-when="done"] { display: block; }
 
 @media (min-width: 68.75rem) {
-  .hero { aspect-ratio: 3 / 2; min-height: 760px; max-height: 1180px; }
+  .hero { aspect-ratio: 3 / 2; min-height: 760px; }
   .stage { position: absolute; inset: 0; z-index: var(--z-base); }
   /* the crest sits at 80.7% across and 47.5% down the picture; the box keeps the picture's ratio, so these hold */
   .ask { left: 80.7%; bottom: calc(52.5% + var(--space-xl)); transform: translateX(-64%); }
@@ -85,7 +85,8 @@ kbd { font-family: var(--font-body); font-size: var(--text-sm); font-weight: 600
   /* the tall picture with its empty top third cropped, so the crest sits just under the text */
   .stage { position: relative; aspect-ratio: 1024 / 1420; max-height: 1100px; }
   .stage img { object-position: 50% 100%; }
-  .stage .s-ship, .stage .s-hold { object-position: 60% 70%; }
+  .stage .s-ship { object-position: 50% 92%; }
+  .stage .s-hold { object-position: 62% 60%; }
   .stage::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 24px; background: linear-gradient(180deg, var(--color-sky-seam), transparent); z-index: 1; pointer-events: none; }
   .ask { left: var(--gutter); right: var(--gutter); width: auto; top: var(--space-md); }
   .ask::after { left: 77%; bottom: -10px; }

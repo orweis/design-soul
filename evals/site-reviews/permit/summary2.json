@@ -1,0 +1,229 @@
+{
+ "slug": "permit",
+ "name": "Permit.io",
+ "round": 2,
+ "idea": "The guard at the gate: Permit's Akita sits on the threshold of the walled harbour town and decides who passes; in this era the queue holds agents as well as people, and every decision is written in the ledger.",
+ "world": "the guard at the town gate",
+ "source": "Permit's own hero video time-march.mp4 (the same Akita before a castle harbour town, then through the eras to an AI city of glowing figures) and its painted section series, extended with three generated scenes in that style",
+ "signature": [
+  {
+   "what": "The Akita standing guard before a painted walled castle-and-harbour town",
+   "verdict": "amplify",
+   "replacement": null,
+   "shows_in": "First screen: full-bleed generated gate scene with the dog on the threshold and agents queuing with people; night-road scene with a dog at each checkpoint; owner's factory, miniature and portal scenes down the page; 404"
+  },
+  {
+   "what": "The march of eras behind one unchanging guard (time-march video)",
+   "verdict": "amplify",
+   "replacement": null,
+   "shows_in": "Section 3: five of the owner's own video frames as a frieze, captioned with the owner's escalation sentences, AI-era panel taller and ringed in collar purple"
+  },
+  {
+   "what": "Temperature: cinematic dusk violet and lantern orange, plain exact copy",
+   "verdict": "carry",
+   "replacement": null,
+   "shows_in": "Dusk ground for world sections, parchment ground for ledger sections, orange only for actions"
+  },
+  {
+   "what": "Gradient word 'the AI Era' in the headline",
+   "verdict": "retire",
+   "replacement": "the era frieze: the AI era shown as the last panel of the owner's own time-march",
+   "shows_in": "Section 3"
+  },
+  {
+   "what": "'Book a demo / Talk with our engineers' repeated 11 times",
+   "verdict": "retire",
+   "replacement": "the gate-and-ledger device recurring instead; actions in nav, hero, night road and close",
+   "shows_in": "whole page"
+  }
+ ],
+ "spectacle": "A full-bleed painted scene in which the product's job happens literally: the brand's dog guards a town gate and glowing agents queue with people, the headline in the dusk sky. No cohort site has an illustrated world, and none acts out its product in it.",
+ "direction_chosen": "A",
+ "given_up": "B (the town board: four enforcement points pinned on the night scene as the first screen, on parchment) and C (the owner's six era frames as a frieze on a collar-purple field, tagline as headline); both were taken in lower down. Also given up: the current site's front-on dog portrait at half the frame height, and round 1's decision-first clarity in the first screen.",
+ "first_screen_move": "stage the world",
+ "layout": "full-bleed painted scene with type in the sky, product in the queue",
+ "ground": "dusk violet-navy oklch(17% 0.05 290) for the world; parchment oklch(93.5% 0.032 82) for ledger sections",
+ "type": "Manrope 800 for heads, set large and tight (the brand's face pushed); Manrope 400/600 for reading and labels; IBM Plex Mono only for machine values inside the decision ledger",
+ "device": "The gate and its ledger: the dog at a gate in every world section; the example decision written as a ledger page on parchment; the collar's check tag as the mark on allowed lines",
+ "changed_from_round_1": "Round 1 opened on a white page with an 'Allow' card and moved the dog to the bottom; round 2 opens inside the subject's painted world, extended with generated scenes, and puts the decision record lower as the gatekeeper's ledger. Round 1 also cut most owner sections to fit Hallmark's budget; round 2 keeps every section in the owner's order and records the overrides.",
+ "human_marks": [
+  "Hero headline's 'A' hung a fraction outside the column (optical)",
+  "One motion: the hero scene drifts toward the gate over 30 s, once; still elsewhere; off under reduced motion",
+  "404 is the gate saying 'No entry.' with the owner's sunrise-portal dog",
+  "Owner's escalation sentences set under the owner's own era frames, one per era",
+  "AI-era panel taller and ringed in collar purple, breaking the frieze baseline; collar check tag as the list mark"
+ ],
+ "overrides": [
+  {
+   "builder_rule": "Floor 67: no capitals in labels",
+   "kept": "'HIPAA / GDPR / CCPA' as the owner writes it",
+   "reason": "names of laws, owner's content; rule 9. Reported as the one remaining FAIL"
+  },
+  {
+   "builder_rule": "58: about 450 words a page, 80 a screen",
+   "kept": "1,994 visible words, the owner's home page copy",
+   "reason": "builders.md: a long existing home page keeps its sections"
+  },
+  {
+   "builder_rule": "59: six to nine sections",
+   "kept": "14 sections in the owner's order",
+   "reason": "same"
+  },
+  {
+   "builder_rule": "80: no drawn illustration",
+   "kept": "the owner's painted Akita series plus three generated scenes in its style",
+   "reason": "the signature is an illustrated world; builders.md Pictures: extending it outranks the builder's refusal"
+  },
+  {
+   "builder_rule": "F4: one filled primary per screen",
+   "kept": "nav Book a demo (orange) and hero Start building",
+   "reason": "owner's two motions; nav is chrome"
+  },
+  {
+   "builder_rule": "42: default footer shape",
+   "kept": "six link columns, social row, compliance line",
+   "reason": "owner's footer, returning users navigate by it"
+  },
+  {
+   "builder_rule": "49b: link wraps at 320",
+   "kept": "owner's product and link names",
+   "reason": "waived"
+  },
+  {
+   "builder_rule": "54: no eyebrow",
+   "kept": "'Permit Nexus PDP' words",
+   "reason": "resolved without loss: made it the h2 and the owner's head the sub-head"
+  }
+ ],
+ "checks": {
+  "true": "pass (self): every fact traces to before-text.txt; lead-written lines are the hero caption, 404 and concept notice; generated scenes depict no product, customer or real person",
+  "decided": "pass (self): the world is the hero; decision record demoted to a ledger page",
+  "deep": "partial: idea reaches eras, ledger, factory, night road, close, 404, list marks; not the share card (untested) or the quiet RBAC/stack sections",
+  "task_walk": "pass with residuals (lead, headless Chromium): no overflow at 320 or 390@200%; fold OK at 1280x800; keyboard focus visible; reduced motion stops drift; 0 console errors; broken-image alt overlap fixed; 'Authentication' hyphenates at 200% text; external links not followed",
+  "builder": "Hallmark 2.0.0 custom: sloplint --render 1 FAIL (67, owner's 'HIPAA / GDPR / CCPA', kept by rule 9), 0 REFLEX, 0 WARN, 6 WAIVED, 2 ANSWERED, 3 DISMISSED, 4 NOTE; 404 clean; hero and finish reviews in fresh context not run (no subagents)",
+  "blind_reader": "not run, packet ready",
+  "character": "not run, packet ready"
+ },
+ "generated_images": [
+  "after2/assets/gate-dusk.webp (from design-soul-2/work/gen/hero-wide.png, 1536x1024, high): hero; walled harbour town at dusk, the Akita in purple collar with check tag sitting at the open town gate beside a lectern with an open ledger, people with a cart and two glowing violet translucent figures queuing; cinematic painterly fantasy-film style matching Permit's series, no text",
+  "after2/assets/gate-dusk-tall.webp (from work/gen/hero-tall.png, 1024x1536): phone hero; same scene vertical",
+  "after2/assets/four-gates.webp (from work/gen/four-gates.png, 1536x1024): night aerial of the walled town, one lantern-lit road from outer gate over a drawbridge to the hall and a vault door, an Akita at each checkpoint (five dogs appear), a glowing figure walking the road",
+  "Not generated, cut from owner's video: after2/assets/era-1..5.webp and owner-castle.webp from www.permit.io/video/time-march.mp4, cropped to remove the generator's watermark"
+ ],
+ "hypotheses": [
+  "The home page's main visitor is an engineer, not a security leader first",
+  "The owner accepts new scenes generated in the series style, with glowing figures standing for agents",
+  "'Authentication says who. Permit decides what.' may lead the first screen, with 'Runtime Access Control for the AI Era' in title and footer",
+  "The time-march video is the owner's intended story (one guard through the eras), not only a mood loop"
+ ],
+ "absent": [
+  "A real product screenshot (policy editor panels render empty; app and docs hosts unreachable)",
+  "Customer quotes on the home page",
+  "Any count of customers or decisions",
+  "Prices beyond Free (pricing page)",
+  "Docs content",
+  "The real URLs of product, solution and resource sub-pages (hrefs are best guesses)"
+ ],
+ "changed_copy": [
+  {
+   "before": "Runtime Access Control for the AI Era. (hero h1, gradient on 'the AI Era')",
+   "after": "Authentication says who. Permit decides what. (hero h1); tagline kept in <title> and footer"
+  },
+  {
+   "before": "Fine-grained authorization as a service — for applications, APIs, and AI agents.",
+   "after": "Fine-grained authorization as a service, for applications, APIs, and AI agents."
+  },
+  {
+   "before": "Policy as code, a no-code editor, and local PDPs. Used by teams ... (in hero)",
+   "after": "same words, moved to open the logo and trust strip"
+  },
+  {
+   "before": "Authentication says who. Permit decides what. (section head)",
+   "after": "How a permission decision is made (section head; the line moved to the hero)"
+  },
+  {
+   "before": "Stop rebuilding ...: 'Most products start with a roles table ... Then agents acting on behalf of users.' as one paragraph",
+   "after": "same five sentences, each a caption under one era frame"
+  },
+  {
+   "before": "EXAMPLE DECISION / ALLOW; EXAMPLE POLICY; HUMAN DELEGATION, SCOPED PERMISSIONS, INTENT CHECK, RUNTIME POLICY; DEVELOPERS, ARCHITECTS, SECURITY & IAM, PRODUCT & OPS; footer column heads",
+   "after": "sentence case, same words"
+  },
+  {
+   "before": "NEW · SOFTWARE FACTORY SECURITY",
+   "after": "New: Software Factory Security"
+  },
+  {
+   "before": "01 ... 04 numbered cards",
+   "after": "same, numbers in orange"
+  },
+  {
+   "before": "RBAC / Role-based access / Roles mapped to actions ...",
+   "after": "RBAC (head) / Role-based access. Roles mapped to actions ... (one paragraph)"
+  },
+  {
+   "before": "One agent action, four enforcement points / AI agent / acting for a person / Each layer asks ...",
+   "after": "One agent action, four enforcement points: an AI agent, acting for a person. Each layer asks ..."
+  },
+  {
+   "before": "PERMIT NEXUS PDP (label) / A distributed PDP for trillions of decisions. (head)",
+   "after": "Permit Nexus PDP (head) / A distributed PDP for trillions of decisions. (sub-head)"
+  },
+  {
+   "before": "MEASURED, SERVER-SIDE ... One 2 CPU pod, measured October 2026. Full methodology in the benchmark docs.",
+   "after": "Measured, server-side. One 2 CPU pod, measured October 2026. Full methodology in the benchmark docs."
+  },
+  {
+   "before": "Never build permissions again / Fine-grained authorization ... as a service. / Ship faster — without hiding access control in code.",
+   "after": "same, the last two lines as one paragraph"
+  },
+  {
+   "before": "5.5k (GitHub badge)",
+   "after": "GitHub 5.5k"
+  },
+  {
+   "before": "FAQ's",
+   "after": "FAQ’s"
+  },
+  {
+   "before": "(none)",
+   "after": "Hero caption, lead-written: 'People, services and agents queue at the same gate.'"
+  },
+  {
+   "before": "(none)",
+   "after": "404, lead-written: 'No entry.' / 'This page is not on the list. Try the home page or the docs.'"
+  },
+  {
+   "before": "(none)",
+   "after": "Footer concept notice naming the generated scenes"
+  }
+ ],
+ "dropped_content": [
+  "Book a demo / Talk with our engineers pairs after: Stop rebuilding, the decision example, Keep your IdP (Talk), Watch the decisions, Elements, Nexus, Trusted (kept in nav, hero, night road, close; Software Factory keeps its own two links)",
+  "'Talk with our engineers' after Read the architecture",
+  "'AROUND THE DECISION' label",
+  "Policy UI tab labels ('RBAC · POLICY UI', 'Policy as code', 'Policy UI') and the policy-editor panel (rendered empty in capture)",
+  "Owner's section images not placed: adopt-ai-pdp, control-plane-pillars, delegated-access-identity, legacy-iam-chaos-new, platform-chain, teams-guardian, trust-superhero, unified-control-stack, hero nature still, city-loop video",
+  "Slack icon on the Talk button, theme toggle, announcement close button"
+ ],
+ "misses": [
+  "No subagents: sketches, judge, task walk and reviews were the lead in sequence; blind judge never ran, so the direction was chosen by the lead alone",
+  "Hallmark hero review and finish review in fresh context not run",
+  "1 Floor FAIL left standing by rule (67, HIPAA / GDPR / CCPA)",
+  "Dog is smaller in the first screen than on the current site (about a third of the frame vs half); the old page may still win on memory of the mascot",
+  "The four-gates scene shows five dogs, not four; checkpoints in the image are not labelled, so the four questions are below it rather than at the gates",
+  "Generated scenes contain a ledger with illegible pseudo-writing",
+  "Generated scenes need the owner's approval; owner-art fallback page (after2/index-owner-art.html) built but uses a 720p video frame, soft at 1440",
+  "Footer and nav hrefs for sub-pages are guesses; not followed",
+  "Share card not tested; 'deep' check partial",
+  "At 1440 the harbour and sunset at the left of the hero scene are cropped by the enlargement toward the gate"
+ ],
+ "skill_feedback": [
+  "character.md's 'look for a world' should say: open the hero video. Round 1 read a still and called the world 'a castle'; the video showed the actual story (one guard through the eras, agents in the last era), which became both the device and a section",
+  "'Marks are never redrawn' (world.md) and 'extend the world with generated scenes' (character.md) collide when the mascot is the world's main character; say explicitly that the logo mark is never redrawn but an illustrated mascot already rendered differently per scene may appear in new scenes",
+  "The Floor's 'none of it waivable' meets rule 9 with no escape for owner capitals like 'HIPAA / GDPR / CCPA'; builders.md should say a Floor FAIL on owner content is reported, as it does for legal text",
+  "The deal (invite / white ground / slab type) fought the new rule that one sketch makes the world the hero and that kept faces win; deal.py could take 'world: amplify' from the ledger and deal one sketch 'stage the world' automatically",
+  "capture.js caps full-page height at 9000 px; long kept-content pages need a second capture script to review the bottom",
+  "Without subagents the sketches are not blind to each other in any real sense; the brief should expect the lead's choice to be weaker evidence than round 1 implied"
+ ]
+}
