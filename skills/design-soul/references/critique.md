@@ -1,64 +1,93 @@
-# The read-back
+# Fresh eyes, revision and finish
 
-Stage 7, and the reduced form used for a critique. The principle: a person who was not told what the piece means says what they see. The lead then compares that with what was intended. Explanations are not allowed to repair the piece.
+The person who made a page cannot see it. They see the score. Step 7 puts the page in front of someone who has only the pixels.
 
-## What each reader is given
+## The packet
 
-| Reader | Gets | Does not get |
-| --- | --- | --- |
-| Blind reader | Renders with name and logo masked: first screen at 1440 and 390, the full page. The cohort's names with the subject's among them. Later, the intent card. | The soul statement, before the first pass |
-| Task walker | The live page or file, a browser, the task in the person's words, the intent card | The rationale |
-| Builder's own reviewers | Whatever the builder gives them | Anything extra |
+Put these in `design-soul/critique/` and give the critic nothing else:
 
-Mask the name by capturing a copy with the wordmark and product name replaced by a neutral token, in text and in the title. Names also hide in content: a product screenshot, a code sample with a namespaced variable, a cover, a link title. Replace those in the masked copy too, or blur the region. If the content itself is the name (a listing of the subject's own documents), the "whose is this?" question cannot be asked fairly: say so, and ask the reader what kind of organisation made it and what it cares about. The character check in `character.md` does not need masking and always runs.
+- `fold.png`, `full.png`, `mobile.png`, `squint.png`, `strip.png` from `look.js`;
+- if this is a redesign, the same five for the old page, in a folder named `before/`;
+- one line saying what kind of thing the page is for ("the home page of an open-source authorization library"), with no description of the design.
 
-The cohort the reader chooses from must contain the subject's real competitors. If the network blocked them, name them in the list anyway and tell the reader they were not seen.
+Do not include the score, the idea, the rules, your own notes, or the readings. The critic is asked what the idea is; telling them would spoil the only test of whether it shows.
 
-## Blind reader, first pass
+## The critic's questions
 
-From the masked renders alone:
+The critic is an art director looking at screenshots. They answer each question from what they can see, pointing at frames in the strip by number.
 
-1. In one sentence, what is this and who is it for? What would you do next?
-2. Whose is it, from this list? Point to what told you.
-3. What does the maker seem to believe? What did they leave out that a typical page of this kind has?
-4. Where does the eye land first, second, third? Is that the right order?
-5. What would you remember tomorrow?
-6. Does anything look made by habit or by a machine? Give the location. Is there any fact on the page you doubt?
+1. **The idea.** Cover the first frame of the strip. In one sentence, what is this page's idea? If you can only describe a style, say so.
+2. **Reach.** In which frames is that idea visibly at work? List them. In which frames could the content be lifted onto any other site unchanged?
+3. **Figure.** In the squint, what is the one figure of the first screen? Then, for each later frame, is there one dominant thing, or several of equal weight, or none?
+4. **Emptiness.** Where is the empty space on the first screen, and is it one shape or scattered? Is there any frame that is allowed to be quiet?
+5. **Grouping.** Where are boxes, bands or rules doing what distance could do? Which rows of equal items are not really equals? How many left edges does the worst frame have?
+6. **Tempo.** Does the strip move? Point to the turn and the peak. Name any run of frames that are interchangeable.
+7. **The ending.** Put the first and last frames side by side. Does the last answer the first?
+8. **Pictures.** Is every picture made by one hand? Does each show something particular, or is it a sticker? Does any text sit on a busy picture? Any generated-image faults: stray letters, warped objects, a second style?
+9. **The mark of a person.** Point to one detail that only someone who knows this subject would have put there. If there is none, say so.
+10. **Faults.** Anything broken, clipped, colliding, unreadable, or wrong on the phone.
 
-## Blind reader, second pass
+And, for a redesign:
 
-Now with the intent card:
+11. **Against the old page.** What did the old page have that this one lost? Would a regular visitor know where they are? Which of the two looks more like one person cared about it, and which would you remember tomorrow?
 
-7. Find the idea in the first screen, in the ordinary place the lead named, and in one ordinary place of your own choosing.
-8. Find each refusal and verdict in the "Never" list on the page.
-9. Which irregularities are the sanctioned exception, and which are mistakes?
-10. Compared with the current site, if there is one: what did the old one do better?
+Then the verdict:
 
-## Task walker
+- **Three changes, in order of effect.** Each one says what to do, not what is wrong: "merge frames 4 and 5 into one comparison drawn in the motif", not "the middle is weak".
+- **One thing to protect.** The best thing on the page, which revision must not damage.
+- **One word:** *stack* (sections in a pile), *poster* (an idea in the first screen only), *composed* (idea, space and sequence all present), or *restrained* (a small change, rightly).
 
-Needs a real browser. Without one, the result is a visual read of screenshots and is labelled as that.
+A critic who finds nothing to change has not looked. Every page gets three changes.
 
-- Do the main task at 390 wide by touch targets and at desktop by keyboard only. Note where focus is lost or invisible.
-- Repeat with reduced motion, with the hero image blocked, with text enlarged to 200 percent, and with the longest plausible label or name.
-- Check 320 CSS pixels for horizontal scrolling.
-- Open the console. List errors and failed requests. Follow every link in the first screen and the footer.
-- For an app: empty, loading, invalid, success and interrupted states, and recovery after a failed save.
-- For a document: read the export in order, navigate by headings, inspect the hardest page break.
+## Revising
 
-## Sorting
+Take the three changes in order.
 
-1. A broken fact, or an invented one. Fix or remove before anything else.
-2. A blocked or misleading task.
-3. A failed read-back: the reader chose a competitor, reconstructed a category description, or could not find a decision.
-4. A craft defect with a location.
-5. A preference. Recorded, and acted on only if free.
+- A change that touches the score (merge, cut, move the turn) is made in the score first, then in the page.
+- Do not answer a structural criticism with a detail. "The middle is a pile of equal cards" is not fixed by restyling the cards.
+- Do not damage the thing to protect.
+- Run `look.js` again and compare the new strip with the old one. If you cannot see the difference in the strip, the revision was cosmetic.
 
-A failed read-back is not fixed by adding the brand name in more places or by decoration. Go back in this order of suspicion: the first screen's material, its headline, its composition, then the direction itself. One send-back per gate and two per run. After that, deliver with the miss stated.
+If the verdict was *stack* or *poster*, go round again with a new critic who has not seen the first version. Two rounds is the usual limit; say in the summary how many were run and what the last verdict was.
 
-Each finding is recorded as: where, what was observed, the consequence for a reader, the disposition, and the result of the recheck.
+If you disagree with the critic, you may decline a change, in writing, with the reason. "The score says otherwise" is not a reason: the critic was judging what the score produced.
 
-When readers disagree, a user requirement, an observed barrier or a missing fact outranks an aesthetic preference.
+## When there is no one else
 
-## Limits
+You cannot be your own fresh eyes, and a self-run critique is worth nothing as evidence. Prepare the packet, write `fresh eyes: not run, packet ready` in the summary, and tell whoever called you where the packet is. Then do the next best thing and call it by its name: leave the page, read the strip and squint cold, and answer questions 2, 3, 6 and 7 yourself. Report those answers as a self-check.
 
-The readers are the same model in fresh contexts. That removes anchoring on the brief. It does not make them people from the audience. A claim that real visitors will recognise or prefer the piece needs real visitors, and the delivery says that this was not tested.
+## Finish
+
+Before handing over, check each line and record what you found.
+
+**True**
+- Every number, name, quotation and claim on the page is on the True list with a source.
+- Dated facts carry their date. Placeholders are visible and listed.
+- No drawing passes for a screenshot. No logo was redrawn. Made pictures are listed with their prompts.
+
+**Kept**
+- Every item on the Keep list is present, at no less prominence than before, or has its named replacement.
+- Legal and licence text is whole and visible.
+- Every link and action the old page offered on its first screen is still reachable from the new first screen.
+
+**Readable**
+- Body text and its ground meet a contrast of 4.5 to 1; large type 3 to 1.
+- Keyboard focus is visible on every link and control. Headings are in order. Pictures that carry meaning have text alternatives.
+- At 390 wide: no sideways scroll, nothing clipped, tap targets at least 44 pixels, the figure still a figure.
+- With reduced motion, everything is still there.
+
+**Whole**
+- The page renders from its own folder with no missing files. Fonts load, or the fallback was chosen on purpose.
+- No leftover scaffolding: placeholder text, unused sections, default link colours, unstyled controls.
+- The builder's lint was run, and its findings are fixed or dismissed with reasons.
+
+## The summary
+
+Write `design-soul/summary.md`, short:
+
+- the idea, in one sentence, and the five rules;
+- the story's six sentences, and where the turn and the peak are;
+- what was kept, what was cut or merged, and why;
+- what the fresh eyes said (their one word, their three changes) and what you changed;
+- made pictures and their prompts;
+- what was not checked, what is a placeholder, and what you are unsure of.
