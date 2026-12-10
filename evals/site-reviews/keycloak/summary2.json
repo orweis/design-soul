@@ -1,0 +1,57 @@
+{"slug":"keycloak","name":"Keycloak","round":2,
+ "idea":"Keycloak's facets are a place: the first screen is that place, a low-poly dawn country, with the project's hexagon rising over its horizon and the owner's own headline, 'Open Source / Identity and Access Management', in its sky.",
+ "world":"a faceted country",
+ "source":"keycloak.org's low-poly facet banner (also the dark ground of the product's own sign-in page), extended with genimage.py into a landscape in the same palette",
+ "signature":[
+  {"what":"the low-poly facet field (crimson to peach to slate blue), on the site and, in grey, under the product's sign-in card","verdict":"amplify","replacement":null,"shows_in":"the whole first screen as a landscape with a horizon; the dark facet ground under the real sign-in screenshot; the real banner.svg at full colour at the close; the 404"},
+  {"what":"the hexagon mark shown at monument scale in the hero","verdict":"carry","replacement":null,"shows_in":"the supplied icon at ~320 px on desktop, ~165 px on phone, rising behind the traced ridge on load"},
+  {"what":"the plain, earnest project temperature: 'Open Source' light over a heavy category line, dated news strip under the hero, no sales register","verdict":"carry","replacement":null,"shows_in":"the owner's headline verbatim in two weights; the news strip flush under the hero; no AI, logos, figures or demo booking anywhere"}
+ ],
+ "spectacle":"a full-frame faceted landscape, built from the subject's own facet style and palette, with the project's mark rising behind a ridge traced from the picture; no peer shows a place, and none has facets",
+ "direction_chosen":"A",
+ "given_up":"B's 300 px 'Open Source' filled with facets on a pale ground (striking, but it shrinks the world to two words and drops the mark); C's home page in the shape of the product's sign-in card with a copy-the-command control in the first frame (clever, but reads as a login or phishing form and greys out the colour). From C the product's dark faceted ground was kept for the sign-in section; the copy control moved there.",
+ "first_screen_move":"stage the world",
+ "layout":"full-bleed scene with centred type in the sky and the mark off-axis on the horizon",
+ "ground":"generated low-poly dawn landscape in the banner's palette for the hero; near-black product facets for Single-Sign On; warm paper and a peach-tinted well for the owner's sections; the real banner at the close; ink footer",
+ "type":"Red Hat Display 300 for 'Open Source' and lead lines, 800 for the headline and section heads (the product's own display face); Red Hat Text for body, labels and controls; Red Hat Mono for the docker command only",
+ "device":"the facet at three sizes: the country (hero, 404), the product's dark facet ground (sign-in section), the owner's banner (close); the hexagon rising behind a ridge traced from the picture",
+ "changed_from_round_1":"Round 1 put the facet field in a half-width panel behind a sign-in screenshot, in a headline-left, panel-right split, dropped the hero mark and 'Open Source', and cut the owner's copy. Round 2 makes the facets the whole first screen as a place, restores the owner's headline, the mark at monument scale and every word of the owner's sections, and moves the sign-in screenshot to the second screen on the product's own dark facets.",
+ "human_marks":["the hexagon rises behind the actual ridge of the picture, traced facet by facet (desktop and phone crops traced separately), not behind a straight mask","one motion with a reason: the mark rises once on load, like the sun in this dawn palette; nothing else moves","the 404 stands in the same country with the mark rising and 'This page is not here. The guides and docs are.'; selection colour is the land's peach","the owner's line 'No need to deal with storing users or authenticating users.' set large in the light display weight beside 'Single-Sign On', over the real sign-in page","the mark stands off-axis right of the centred headline, so the screen reads as a landscape, not a badge"],
+ "overrides":[
+  {"builder_rule":"Hallmark 58 screen and page word budgets (house rule)","kept":"the owner's full section text, 593 visible words","reason":"copy: verbatim; the subject's words outrank the budget on a long existing home page"},
+  {"builder_rule":"Hallmark 19 stock action and stock footer line","kept":"'Get Started' and 'All rights reserved'","reason":"the owner's label and legal text"},
+  {"builder_rule":"Hallmark 80 drawn illustration","kept":"keycloak.org's banner.svg facets","reason":"the subject's own art, kept equity (waived)"},
+  {"builder_rule":"Hallmark 59 section gaps","kept":"news strip flush under the hero","reason":"owner's order, kept equity (waived)"},
+  {"builder_rule":"Hallmark 49b wrapping links","kept":"the owner's news titles","reason":"verbatim blog titles (waived)"},
+  {"builder_rule":"theme.mjs face check: Red Hat Display collides with a catalog theme","kept":"Red Hat Display","reason":"the face of the product's own sign-in and admin screens"},
+  {"builder_rule":"Hallmark imagery: no drawn illustration of the subject","kept":"generated low-poly landscape","reason":"extending the subject's illustrated world outranks the refusal (builders.md); listed, with an own-art fallback rendered"}
+ ],
+ "checks":{
+  "true":"pass: every heading and paragraph is the owner's, verbatim; command, caption, routes and 26.8.2 from keycloak.org guides and downloads; stars badge a 38.3k snapshot; the generated landscape is illustrative and shows no product, person or fact",
+  "decided":"self-review only: largest choice is the faceted country with the mark rising; absent typical element is a product panel beside the headline (and any logo wall or figures band)",
+  "deep":"self-review only: the 404 (named in advance) stands in the same country with the plain error line; the close carries 26.8.2 on the owner's banner; the middle of the page is quiet by plan and the idea does not reach it",
+  "task_walk":"pass with notes (Playwright script by the lead, not a separate walker): 24 keyboard stops, all with visible outlines; no scroll at 320 after one fix; no console errors; reduced motion and scripting-off verified; blocked hero image falls back to the land colour; 200% text no longer breaks 'Management' mid-word (fixed this run); broken-image glyph possible only with images blocked and scripting off",
+  "builder":"Hallmark 2.0.0 custom: sloplint --render 0 FAIL, 0 REFLEX, 0 WARN, 6 WAIVED, 1 ANSWERED, 3 NOTE (from 10 FAIL, 7 REFLEX on first run); hero review in-thread 'fix', 3 resolved; finish review in-thread 'fix', 2 resolved, 2 unresolved (conventional middle sections kept in the owner's order; facets absent from the middle third by plan)",
+  "blind_reader":"not run, packet ready",
+  "character":"not run, packet ready"},
+ "generated_images":[
+  "after2/assets/land-wide.webp: hero landscape at 700 px and wider, and the 404; prompt: flat-shaded low-poly landscape of large single-colour triangular facets, open faceted sky, low jagged ridge at ~60% height, palette crimson and brick at upper left, coral and pale peach in the middle, mauve, powder and slate blue at right, darker crimson-brown and slate foreground; no people, buildings, text, logos, sun or objects (gpt-image via genimage.py, 1536x1024, high)",
+  "after2/assets/land-tall.webp: the same scene in portrait for phones, horizon at ~70% (1024x1536, high, resized to 768x1152)",
+  "after2/assets/land-front-wide.webp and land-front-tall.webp: not new pictures; the ground below the ridge cut out of the two generated images (alpha traced along the ridge by work/ridge.py) so the mark can rise behind it",
+  "design-soul-2/work/gen-landscape.webp: first test of the style, used only in sketch A"
+ ],
+ "hypotheses":["the facet field carries recognition with returning visitors","a landscape extended from the banner reads as Keycloak's own rather than as stock low-poly wallpaper","Red Hat Display and Text are the product's faces","the home-page visitor is a developer who will run it","the owner accepts the mark partly occluded by scenery","the 404 line 'This page is not here. The guides and docs are.'"],
+ "absent":["customer names, logos or case studies","adoption, download or deployment figures","testimonials","any number behind 'High Performance: Lightweight, fast and scalable'","a share-card image"],
+ "changed_copy":[
+  {"before":"Hero: 'No need to deal with storing users or authenticating users.' as the second sentence","after":"the same sentence, verbatim, leads the Single-Sign On section"},
+  {"before":"(none)","after":"'Start Keycloak on Docker', the docker command and its caption, verbatim from the Docker guide, with Copy / Copied / 'The command is selected. Press Ctrl+C to copy it.'"},
+  {"before":"twelve feature tiles, no heading, icons","after":"'Features' heading; the twelve titles and lines verbatim; no icons"},
+  {"before":"(none)","after":"closing 'Start Keycloak' with OpenJDK, Docker, Podman, Kubernetes, OpenShift; 'Download Keycloak 26.8.2'; 'All guides'"},
+  {"before":"(none)","after":"404: '404 / This page is not here. / The guides and docs are.' with Guides and Docs"},
+  {"before":"straight apostrophes","after":"typographic apostrophes, wording unchanged"},
+  {"before":"(none)","after":"'Skip to content'"}
+ ],
+ "dropped_content":[],
+ "misses":["no blind judge, blind reader or character check run: packet only (design-soul-2/readback/)","both Hallmark reviews in-thread, by the builder of the page","the centred headline stack remains (the owner's composition, carried); a reader may still call the hero a familiar landing page","the middle third (brokering, federation, consoles, protocols, features) is conventional; the idea does not reach it","the mark is partly hidden behind scenery: needs the owner's brand consent","broken-image glyph possible with the hero image blocked and scripting off","first-screen weight estimated (~220 KB with fonts), not measured over a server","cohort thin: Okta the only direct identity competitor seen; Ory and Zitadel were unreachable in round 1"],
+ "skill_feedback":["character.md's spectacle rule and 'stage the world' did the work round 1 missed: they turned 'keep the banner' into 'make the banner the frame', and genimage produced on-style facets first time; say explicitly that a generated extension must be checked side by side with the subject's own art (I rendered an own-art fallback and it was close to the old page, which is the real comparison the owner will make)","The skill asks for the character ledger and a spectacle at stage 3, before the sketches; writing the spectacle line before sketching pre-steers sketch A, as round 1 noted for the device. Suggest the ledger names the signature and verdicts only, and the spectacle is written per sketch.","'Without subagents' covers the blind judge only implicitly: say whether stage 4's judge should be packaged too (I judged the sketches myself and labelled it), since the choice of direction is the most consequential unblinded step left.","An occlusion or masking trick on a supplied mark sits between 'used as supplied' and 'redrawn'; the marks rule should say whether partly hiding a logo behind scenery is allowed on an inferred run.","Hallmark's 'balance' default (text-wrap: balance on h1 in base.css) produced the bad phone break ('Identity / and Access'); worth a line in finish.md: check display heads at 390 and at 200% text, since round 1 and round 2 both hit it."]
+}
