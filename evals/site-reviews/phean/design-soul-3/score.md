@@ -172,7 +172,15 @@ Never in them: added text, frames, shadows, tilt, or a second style. No generate
 
 | Run | What the squint showed | What the strip showed | What changed |
 |---|---|---|---|
-| | | | |
+| 1 | Two masses, headline and picture; but the lede and headline ran under the picture (picture 52vw from x 691) | Day frames 2 to 7 one texture (density 0.2 to 0.4, all paper); dark turn at 8, ember peak 10 and 11, night 12 and 13; ground changes 15 | Picture narrowed to 44vw, lede held to 480px; timetable rows made taller (a close view); the five use-case lines became one display-size sentence (an open beat inside the dense fleet) |
+| 2 | Headline the figure, picture second, the ember waiting line third; consolidation 0.20 (the picture's sky is not counted as quiet) | Day half still reads as one ledger texture (frames 2, 4, 5, 7 interchangeable); density range 0.18 → 0.23; ground changes 14, most of them picture plates in the day half and the dusk/ember/night bands | Phone: fixed a grid blow-out (nowrap command widened the column); dusk picture moved under its text on the phone |
+| 3 (after lint fixes) | unchanged | unchanged; 14 screens | Hallmark lint fixes only (spacing tokens, dash, middle dots, quotes, weights, skip link, copy button height) |
+
+Self-check (not fresh eyes; questions 2, 3, 6, 7 of critique.md answered by me, cold, from the strip):
+- Reach: the ledger line is visibly at work in frames 1, 2, 4, 5, 7, 8, 11, 12, 13. Frames 6 (timetable) and 9 (Camus) are this subject's own but not in the motif.
+- Figure: 1 headline; 3 the picture; 6 the timetable; 8 the picture; 9 the sentence; 10 the question; 12 "The next one is waiting." Frames 2, 4, 5, 7 have no single dominant: they are ledger text at even weight.
+- Tempo: the turn (8) and peak (10) are findable without reading. Frames 4, 5 and 7 could be swapped without anyone noticing. That is the weakest stretch.
+- Ending: frame 12 repeats frame 1's three ledger lines with the states moved on, on night ground; the pair shows when read, less so at strip size because frame 1's figure is the morning picture and frame 13's night picture is faint.
 
 ## 7. Fresh eyes
 

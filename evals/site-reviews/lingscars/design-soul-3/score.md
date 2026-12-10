@@ -132,7 +132,7 @@ Source sections cut or merged, and why:
 | 3 | 4 | show | pillars lie in rows: each deal four equal numbers | the ledger | the left gutter beside the numbers | white | dense | close | 1.5 | the kerb runs on |
 | 4 | 2 | turn (sets up) | the motif withdrawn: one sentence | Ling's quote | everything around it | paisley | silent | wide | 1 | hard cut |
 | 5 | 5 | prove / peak | rule broken: small print at the largest size, yellow full bleed, kerb at the top | the wall of legal facts | the right edge, ragged | yellow | full | close | 1.7 | the wall's last line crosses into white |
-| 6 | 4 | answer | pillars small again, FAQ answers open | the questions | left half | white | open | medium | 1.1 | shared left edge |
+| 6 | 4 | answer | pillars small again, FAQ in details, first answer open | the questions | left half | white | open | medium | 1.1 | shared left edge |
 | 7 | 4 | orient | every make the same size | wall of 51 names | above and right | ink | dense | wide | 0.8 | kerb |
 | 8 | 6 | return | pillars hold Ling's contact, the same four as the first screen | 0191 460 9444 | upper middle | paisley | open | medium | 1 | footer |
 
@@ -159,7 +159,11 @@ Never in them: anything generated, composited or redrawn; no other company's log
 
 | Run | What the squint showed | What the strip showed | What changed |
 |---|---|---|---|
-| | | | |
+| 1 | Headline (two lines, 150px) was the figure; pillars pushed below the fold; the car hid the £222 pillar | Arc readable: paisley, white, white, paisley, yellow x3, white, ink, paisley(dark), white. Ink makes wall and dark paisley ending read as one dark run | Headline to one line at 112px; pillars 340px tall so the car sits in front of their feet, not their numbers; finder padding cut so Get deals is above the fold |
+| 2 | Figure is the pillar group with the car; the finder pillar second; headline third. Readings: consolidation 0.11-0.13, largest quiet rect 0.04, because paisley counts as busy (the emptiness I planned is the upper right paisley field, which the script cannot see as quiet) | Keyed car showed a blue sliver and the yellow pillar through its glass | Re-cut the car (flood-fill key, glass flattened to dark); makes wall moved from ink to Ling's blue so it separates from the paisley ending; paisley lightened a step |
+| 3 (after lint) | unchanged | 12 screens; value line dips at 5 (silent) then jumps at 6 (yellow peak): the turn is visible without reading; peak frames 6-8 the loudest. Ground changes 7 (reference 0-5): accepted, every change is Ling's own colour and the score's beats; recorded | Spacing onto Hallmark's scale, typographic quotes, nav hidden under 1000px, button heights 52px |
+
+Self-check (not fresh eyes, answered cold from the strip and squint): idea visible in frames 1, 2 (round-topped tiles), 3-5 (yellow money pills, equal-size numbers), 6-8 (the wall), 11 (pillars again). Frames 9 (FAQ) and 10 (makes) could be lifted onto another site with little change. Each frame has one dominant except 9, where heading and list split. The last frame answers the first (paisley, four pillars, white round-top pillar at right), but its pillars stand far below the phone number, leaving a dead band.
 
 ## 7. Fresh eyes
 

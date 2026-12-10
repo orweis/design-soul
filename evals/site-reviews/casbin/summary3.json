@@ -1,0 +1,91 @@
+{
+  "slug": "casbin",
+  "kind": "narrative",
+  "idea": "The model is a file you edit: the page edits one model.conf down the scroll, and the same question about Alice gets a new answer after each edit (false, true, false) while the code never changes.",
+  "rules": {
+    "shape": "the numbered file line, hung from one gutter hairline that runs the whole page; no boxes or cards",
+    "behaviour": "edit: lines are added (+, purple) or struck through; nothing else moves",
+    "limit": "Inter and JetBrains Mono only (mono only for machine text); one light ground and one dark screen; no icons, illustrations, logo belt, gradient, glow, rotating words or centred stacks",
+    "signal": "Casbin purple = 'this line was just edited'; red appears once, for the false at the peak",
+    "voice": "plain, second person, in edits and results: 'Add a role. Alice is an admin now.'"
+  },
+  "story": [
+    "Once you wrote who-can-do-what into your code.",
+    "Every day a new rule meant changing that code in every service and language.",
+    "Until Casbin moved the model into a four-section file and left the code one call.",
+    "Because of that, ACL becomes RBAC by adding a role, every other model is another edit, and the same file runs in every language with its policy wherever you keep data.",
+    "Until finally one changed effect line makes a deny beat a role, and Alice is refused with no code change.",
+    "Ever since, the file is yours to write."
+  ],
+  "turn": "beat 6 of 9: hard cut from the light ground to a full-screen purple-ink ground; the first edit that takes access away",
+  "peak": "beat 6: the deny-override edit and `false` at poster scale in the only red, crossing the gutter line",
+  "ending": "the first screen is a full ACL file answering false; the last is the same four section headers emptied, a caret on line 2, 'Write yours.' with the editor and go get",
+  "kept": [
+    "owl logo (real file)",
+    "Inter",
+    "Casbin purple (as edit signal and peak ground)",
+    "'Open-source authorization for web apps / clouds / AI gateway' (static)",
+    "v3.11.0 release link",
+    "OpenSSF Best Practices: passing",
+    "Try Online Editor (primary action, twice)",
+    "Get started",
+    "all old nav links incl. model gallery, GUI policy editor, Help, Discord",
+    "language list and star counts (amplified with each language's call)",
+    "adopter names (in type)",
+    "footer link columns",
+    "ASF incubation, copyright and trademark text verbatim"
+  ],
+  "cut_or_merged": [
+    "grey logo belt under the hero (cut; names in type in beat 8)",
+    "rotating-word animation (cut; words kept)",
+    "three icon feature cards (merged into beats 1-4 and 7)",
+    "persistence / scale / role manager illustration blocks (merged into beat 7, one line each)",
+    "online editor screenshot (replaced by the page behaving like an editor)",
+    "purple hero band (moved to the peak)",
+    "language switcher, theme toggle, search (not rebuilt)"
+  ],
+  "pictures": [
+    {
+      "file": "after3/assets/casbin.svg",
+      "how": "real",
+      "prompt": ""
+    }
+  ],
+  "builder": "hallmark",
+  "lint": "Hallmark sloplint --render final: 1 FAIL, 0 REFLEX, 3 WARN, 4 WAIVED. FAIL 58 = 175 words on one screen, the verbatim ASF legal footer (kept: legal text outranks budget). WARN 58 page words 953 and hero paragraph 18 words, WARN 59 10 sections (score sets length; code shown as evidence). Waived 1 (Inter, Keep list), 77 (closing empty-file section), 78 (calm-headline section heads). First run was 24 FAIL / 18 REFLEX, mostly scaffold placeholders and off-scale spacing.",
+  "fresh_eyes": "not run, packet ready",
+  "revision": "",
+  "not_checked": [
+    "Enforce answers worked by hand from the example files, not executed",
+    "star counts as shown in the site footer on 2026-12-10, not checked on GitHub",
+    "adopter display names inferred from logo file names; ambiguous ones omitted",
+    "'Hundreds of projects ... Fortune 500' is the site's claim",
+    "not every link followed",
+    "screen reader not tested; focus by CSS inspection only",
+    "no dark mode, language switcher or search"
+  ],
+  "skill_notes": {
+    "helped": [
+      "material.md's 'native object' pointed straight at model.conf, and the example files gave a true three-state story (false/true/false) instead of an invented demo",
+      "the middle-frame rule in the two-frame sketch decided the idea: candidate A (page as CONF) died on the adapters list, B survived because the language list became the same call in each language",
+      "Keep list with 'retire only with a named replacement' stopped me silently dropping the purple hero; it moved to the peak",
+      "'Yesterday's fresh move' list (split allow/deny panel) made me keep the verdict as a line in the file rather than a panel",
+      "readings: consolidation and centred share confirmed the first screen left the centred-stack range (0.12 -> 0.46, 0.85 -> 0)",
+      "builders.md conflict table made the lint overrides quick and principled (legal text, Keep-list face, code as evidence)"
+    ],
+    "unclear_or_missing": [
+      "score.md asks for a turn that 'changes register' and a peak 'at or just after' it; on a short page both landed on one beat, and the skill does not say whether that is fine",
+      "no guidance on how a redesign keeps the old first screen's link set when the new nav is reorganised; finish list catches it late (I had dropped Download, Help, Discord until step 8)",
+      "the two-frame sketch has no stated fidelity or capture tool; I wrote my own Playwright snippet",
+      "'section height variation' says check the peak is tallest but the beat table heights don't feed any check, so I only noticed at the end",
+      "the brief's footer line template '<the organisation>' is ambiguous for an incubating ASF project (Casbin vs ASF); I named both",
+      "the Write tool refused summary.md as a 'report file' in this harness; had to write it via shell"
+    ],
+    "ignored": [
+      "Hallmark's 450-word and 6-9 section budgets: the score's ledger and language table are evidence, and the legal footer is verbatim",
+      "'no three sections within a quarter-screen of the same height' not strictly checked beat by beat after build",
+      "pictures.md not read: the page has no pictures beyond the logo, which the step's 'if the page has pictures' allowed"
+    ],
+    "cost": "Hallmark lint iteration (four rounds) cost the most for the least: most findings were scaffold placeholder tokens and 2-4 px off-scale spacing. The ten-questions test on paper was cheap and the most useful."
+  }
+}

@@ -82,7 +82,7 @@ Chosen, and what it did with the middle frame: B. In A's middle frame the featur
 - Shape: the edge, a 2px line ending in a round node. The page hangs from one vertical spine on the left; every heading sits on a node.
 - Behaviour: things connect. Every fact is written user, relation, object; links are edges (`→`); sections hand over along the spine.
 - Limit: Space Grotesk and JetBrains Mono only (mono for identifiers, commands and states). No cards, no icons, no gradients, no shadows, no logo images of other companies, no centred stacks except the silent beat.
-- Signal (colour and its one meaning): green #79ED83 means connected / allowed. Coral is kept for its opposite, `allowed: false`, and appears once.
+- Signal (colour and its one meaning): green #79ED83 means connected / allowed. Coral is kept for its opposite, `allowed: false` / no path, and appears only for user:bob (the call and the ending).
 - Voice, with one sentence in it: plain questions and answers, the way a check speaks. "Anne is a member of the product team. The product team edits the roadmap. Editors can view. Allowed."
 - The one place the rules break: the peak. Green floods the whole screen as ground and `allowed: true` is set at a size nothing else reaches; the spine stops.
 
@@ -126,21 +126,20 @@ Source sections cut or merged, and why:
 
 | # | Sentence | Job | The idea here (motif state) | Figure | Emptiness | Ground | Density | View | Height | Hand-over |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 1 | promise | lattice unlit, two nodes lit, not joined | the question, 76px | right 45%, lattice dim at low contrast | dark slate | open | wide | 1 | spine starts under the actions and runs down |
+| 1 | 1 | promise | grid unlit, two nodes lit and labelled user:anne / document:roadmap, not joined | the question, 76px | right 45%, lattice dim at low contrast | dark slate | open | wide | 1 | spine starts under the actions and runs down |
 | 2 | 2 | orient | spine only, no node lit | one sentence at 32px | right two thirds | dark slate | open, short | medium | 0.5 | spine |
 | 3 | 3 | show | first node lit: the model | the model in mono, 22px, 14 lines | left of model, below | dark slate | dense | close | 1 | spine; the model's `team#member` is picked up by the tuples |
 | 4 | 4 | show | second node: three tuples written | tuple ledger, 3 rows, 26px mono | right 40% | dark slate | open | close | 0.9 | spine |
-| 5 | 4 | pause (silent) | the question, generalised | one sentence, 44px | all around | dark slate | silent | wide | 0.7 | spine ends in a node that the graph picks up |
 | 6 | 4 | turn | the lattice returns full width, the path lit from anne to roadmap | the lattice, edge to edge | above and below the band, labels small | dark slate | dense picture | wide | 1.1 | hard cut into green |
 | 7 | 5 | peak | rule broken: green ground, the answer | `allowed: true`, ~200px mono | lower right | green | silent | close | 1 | hard cut back to slate |
 | 8 | 5 | show | the call that asked; one `allowed: false` | the request and response in mono | right 35% | darker slate | dense | close | 1 | spine resumes |
-| 9 | 6 | prove | many paths: adopter tuples, the open project | ruled wall of names | left margin | dark slate | dense | wide | 1.2 | spine |
-| 10 | 6 | return | lattice fully joined; the reader's turn | the docker command | right half | dark slate | open | medium | 0.8 | spine's last node becomes footer |
+| 9 | 6 | prove | adopters as a dense run of org: objects; one link list | the paragraph and its list | right half | dark slate | dense | medium | 0.8 | spine |
+| 10 | 6 | return | the opening grid answered: anne's path lit and labelled to roadmap, bob's stopping in coral; the reader's turn | the docker command beside the answered grid | right half | dark slate | open | medium | 0.8 | spine's last node becomes footer |
 
 Turn is beat: 6 (the lattice the first screen held back returns full width, with the path drawn).
 Peak is beat: 7 (green ground, `allowed: true`).
-Silent beat: 5 (one sentence, just before the turn and peak).
-First frame and last frame, as a pair: first, "Can user:anne view document:roadmap?" beside a lattice with two lit dots and no path. Last, "Ask it on your machine." with the command, beside the same lattice fully joined.
+Silent beat: 7, the peak itself (one object, nothing else). Revision 1 cut the separate silent beat: the critic read it as a weaker, generic repeat of the opening question.
+First frame and last frame, as a pair: first, "Can user:anne view document:roadmap?" beside the grid with the two nodes lit and labelled, no path. Last, "Ask it on your own machine." with the command, beside the same grid with anne's path drawn to the roadmap and bob's stopping short.
 
 Tempo check: ground slate, slate, slate, slate, slate, slate, GREEN, deeper slate, slate, slate (two changes: into and out of the peak). Density open / open / dense / open / silent / dense / silent / dense / dense... beats 8 and 9 are both dense: 9 is set as a wall at wide view and 8 close, and 9 gets a big gap above it. Heights: 1, 0.5, 1, 0.9, 0.7, 1.1, 1, 1, 1.2, 0.8. Peak at about 5.2 to 6.2 of 9.4 screens (55 to 66%).
 
@@ -174,8 +173,14 @@ Self-check, read cold from the strip (not fresh eyes):
 - Ending (Q7): frame 9 answers frame 1: same lattice at the same side, now all lit and joined; the question became a command. The words do not repeat the question, so the pairing is carried by the drawing only.
 - Phone header takes three rows (logo, stars, nav): heavier than it should be.
 
+### Revision 1 (after fresh eyes), score changes made before the page
+- Beat 5 (silent sentence) cut; the turn follows the tuple table directly and the spine runs unbroken through the drawing.
+- Beat 1 and beat 10 made a pair in fact, not only in form: the same grid, labelled the same, unanswered then answered.
+- Beat 9 compressed: one link list under the paragraph, adopters as an unruled dense run, the gap before the ending removed; section gap 200 → 152px; target about a third shorter.
+- Heights now: 1, 0.5, 1, 0.9, 1.1, 0.9, 0.9, 0.8, 0.8. Peak at about 4.5 to 5.4 of 8 screens.
+
 ## 7. Fresh eyes
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run, packet ready | | | |
+| 1 | composed | 1. Make the ending the answer (closing grid = labelled anne path + bob stopping in red; label hero nodes). 2. Cut the generic silent interlude; turn follows tuples, rail unbroken. 3. Compress frame 7 and the gap after it; a third shorter | The turn and peak: lit path landing on the green allowed: true | All three done (see Revision 1). Also fixed: copy pill inside its rules, path labels, star count in body face, no dot bullets in buttons, phone nav and edges, Quick start now jumps to the command. Declined: adopter logo images, Ask AI, the big wordmark (reasons in summary) |

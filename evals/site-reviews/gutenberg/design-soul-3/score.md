@@ -110,6 +110,8 @@ Where the idea reaches:
 5. Until finally the line reaches No. 1: the Declaration of Independence, typed by Michael Hart in 1971, the world's first eBook.
 6. Ever since, volunteers have been making the next number, a page a day, and it has not been given yet.
 
+Revision 1 (after fresh eyes): the categories ledger leaves the middle (subjects go under the headline as one compact line; the four free statements go to the footer), so beats 1 to 5 are one unbroken descent. The help columns move to the footer; "How to help" merges into the ending caption.
+
 Source sections cut or merged, and why:
 - New Releases + headline + WE'RE BAAAACK merged into the opening (sentence 2).
 - Main Categories + the four checkmarks merged into one filed ledger (sentence 4).
@@ -122,18 +124,18 @@ Source sections cut or merged, and why:
 
 | # | Sentence | Job | The idea here (motif state) | Figure | Emptiness | Ground | Density | View | Height | Hand-over |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 2 | orient | the line introduced; newest number given | "No. 80,012" in mono, very large | right third above the shelf, full height of the headline zone | white under the carried blue band | open | medium | 1.0 | the shelf of ten covers crosses the fold |
-| 2 | 4 | orient | the line used as a ledger: kinds in the number column | the nine subjects as one filed list | left margin wide; right third of each row empty | white | dense | medium | 0.9 | shared rule: the list stands on the line |
-| 3 | 3 | turn | the numbers drop from five digits to two: order reverses to ascending | the ten most-read covers, larger, with No. 11 … No. 2701 | above the heading, a pause of 160px | white | open | close | 1.1 | the line continues; the numbers point down toward 1 |
-| 4 | 5 | (silent) | the line empty | one sentence: "Before all of them, one." | everything else | white | silent | wide | 0.6 | hard cut to dark |
+| 1 | 2 | orient | the line introduced; newest number given; the subjects as one compact line of ways in under the notice; caption says numbers are not a count | "No. 80,012" in mono, very large | upper right, beside the headline group | white under the carried blue bands | open | medium | 1.0 | the shelf crosses the fold |
+| 2 | 2 | show | the count runs unbroken 80,011 to 80,000; the two numbers with no book (80,006, 80,005) stand as drawn blanks on the line | twelve slots on one shelf filled to the measure | 160px pause below | white | dense | medium | 0.6 | the line continues into the next shelf |
+| 3 | 3 | develop | the numbers drop from five digits to four, three, two; order reverses to ascending | the ten most-read covers, larger, with 11 … 2,701 | above the heading | white | open | close | 1.0 | the numbers point down toward 1 |
+| 4 | 5 | turn (silent) | the count stops: the line empty | one sentence: "Before all of them, one." | everything else | white | silent | wide | 0.6 | hard cut to dark |
 | 5 | 5 | peak | the rule broken: line full-bleed, number at poster scale, plain text instead of cover | "No. 1", gold, poster scale | right half above the text | ink (dark) | open | close | 1.2 | hard cut back to white |
-| 6 | 6 | return | the next number not given: an empty slot on the line | "No. 80,01_" with the blank | left third | white | open | medium | 1.0 | the line runs into the footer |
-| 7 | — | (footer) | the line ends | link columns | — | pale blue (carried band colour) | dense | wide | 0.6 | end |
+| 6 | 6 | return | the next number at full size as six empty drawn cells and a drawn blank cover, both in the blank style first seen at 80,006 | the blank number, same size and place as 80,012 | right of the blank cover | white | open | medium | 0.9 | the line runs into the footer |
+| 7 | — | (footer) | the line ends; help, newsletter, audio, the four free statements, links | link columns | — | pale blue (carried band colour) | dense | wide | 1.0 | end |
 
-Turn is beat: 3 (the numbers jump from 80,0xx to two and three digits and the order reverses; scale of covers and numbers doubles).
-Peak is beat: 5 (No. 1; the only dark ground and the only hard cut, which I put at the peak rather than the turn).
+Turn is beat: 4 (revised after fresh eyes, who read it there: the count stops in silence and the hard cut follows). Beat 3 is the development: the numbers drop to two digits.
+Peak is beat: 5 (No. 1; the only dark ground; protected in revision).
 Silent beat: 4.
-First frame and last frame, as a pair: first "No. 80,012, released 3 Dec 2026, free" with its cover on the line; last "No. 80,01_ : not given yet", an empty place on the line where the cover would stand, with "a page a day" and the proofreaders link. Newest given → next not yet given.
+First frame and last frame, as a pair: first "No. 80,012" huge with its cover on the line; last "No." over six empty cells at the same size, a drawn blank cover on the line, "The next number has not been given yet", proofreaders, Donate. Newest given → next not yet given. The page ends on this, not on help columns.
 
 List anatomy (for the list half of this page):
 - The row: number (mono, gold, right-aligned in a 7ch column) · title (Literata 18/1.35) · author (Literata italic? no: same roman, ink-soft). Gap inside 4px, between rows 0 with a hairline, between groups 96px.

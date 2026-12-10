@@ -158,10 +158,20 @@ Never in them: anything that looks like a screenshot of an old archive.org page.
 
 | Run | What the squint showed | What the strip showed | What changed |
 |---|---|---|---|
-| | | | |
+| 1 | two masses: headline + Wayback box on the left, news column right; axis visible at the bottom. Quiet rect 0.15, consolidation 0.22 | light, light, dark, dark, light, yellow: one dip (the turn) and one colour rise at the end. Peak readout only ~60% wide, not obviously the loudest frame; the yellow ending was as loud as the peak. Silent beat's axis started on a different edge (figure margin) | ask strip wrapped to two lines (65ch cap from base.css); phone first screen clipped sideways (bare 1fr tracks) |
+| 2 | same; 6 type sizes on the first screen reduced to 4 (14, 17, 24, 49) | ending headline reduced below the peak; peak stamp enlarged to ~10rem so it spans the measure; silent beat axis aligned | sizes merged; figure margin removed; minmax(0,1fr); ending h2 smaller; `--display` raised |
+| 3 (after lint) | unchanged figure; the bar now carries About, Blog, Help, Donate and More, since the old first screen had those links | unchanged rhythm. Phone peak: the six digit groups were separated from their labels; regrouped as digit+label pairs that wrap | readout markup regrouped; container capped at 1248 for wide screens; focus ring light on dark bands; skip link visible on focus; lifted colour literals into tokens; spacing on the 4px scale |
+
+Readings, last run: consolidation 0.22, largest quiet rectangle 0.15 (both just under the "composed" band: the first screen is a dense tool by the Keep list, on purpose), type sizes [14,17,24,49], value range 0.87, density range 0.17, ground changes 5, section height variation 0.40, boxes in first two screens 2 (the two search fields), phone overflow 0.
+
+Self-check (not fresh eyes; my own cold read of strip and squint, per critique.md):
+- Q2 reach: the stamp/axis is visible in frames 1, 2, 3, 4, 5, 6. Frame 2's ledger could be lifted onto another library's site apart from its stamp and the axis below it: the idea is thinnest there.
+- Q3 figure: frame 1 the Wayback box with headline; 2 the large count 4,751,728; 3 the sentence; 4 the readout; 5 "Save a page now."; 6 "You scrolled past it."
+- Q6 tempo: turn at frame 3 (hard cut to dark), peak at frame 4. No two frames interchangeable; frames 3 and 4 share a ground.
+- Q7 ending: first frame has the yellow line and the axis starting at 1997; last frame is yellow and the axis ends at today plus a dashed "next" tick. They pair, but the yellow strip at the top is thin, so the echo depends on noticing it.
 
 ## 7. Fresh eyes
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run, packet ready | | | |
+| 1 | not run, packet ready (`design-soul-3/critique/`) | | | |
