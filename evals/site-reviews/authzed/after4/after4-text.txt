@@ -2,7 +2,7 @@ AuthZed: permissions as a graph you can ask (unofficial concept)
 file:///home/user/design-soul/evals/site-reviews/authzed/after4/index.html
 
 > Base Layer EP 06: Ari Shamash on Your Agent Shouldn’t Have Your Password Listen now
-> github.com/authzed/spicedb ★ 7,270 (10 Dec 2026)
+> github.com/authzed/spicedb ★ 7,270 on 10 Dec 2026
 Platform
 Deploy
 Use cases
@@ -74,22 +74,16 @@ Auth0
 Entra ID
 Cognito
 SpiceDB
-CheckPermission · LookupResources · WriteRelationships
+in-memory, Spanner, CockroachDB, PostgreSQL or MySQL
+stores relationships in
 your services ask
 your identity providers say who
 
-Define permissions once
-Every service asks the same graph. Okta, Auth0, Entra ID or Cognito still say who someone is.
-
-Never the bottleneck
-Most optimized production deployments achieve sub-25ms permission checks at millions of queries per second.
-
-Open source
-Apache-2.0. Runs on Spanner, CockroachDB, PostgreSQL or MySQL. Run locally —→
+Define permissions once; enforce them everywhere. Your services call CheckPermission, LookupResources and WriteRelationships; most optimized production deployments achieve sub-25ms permission checks at millions of queries per second. SpiceDB is Apache-2.0. Run it locally —→
 
 One schema. Every kind of access.
 
-Each use case is a path through the same graph. The ids are examples.
+Each use case is a path through the same graph. Example names, real shapes.
 
 For AI
 invoke
@@ -116,59 +110,52 @@ Multi-tenant AI
 Build AI features without mixing customer data across tenants. One schema handles ten tenants or ten thousand.
 
 How it works —→
-
-How ChatGPT enforces permissions across 37 billion documents —→
-
 For the product you already have
-Sharing and link access
 viewer
 user:*
 document:readme
+Sharing and link access
 Users share with individuals, teams, or by link. Permissions just work.
-Team-based access
 reader
 team:eng#member
 resource:readme
+Team-based access
 Join a team and you get access. Leave it and access goes.
-Customer-managed permissions
 admin
 user:aiko
 org:acme
+Customer-managed permissions
 Enterprise customers manage their own access.
-Permission-aware lists and search
 view
 user:emilia
 document:*
+Permission-aware lists and search
 LookupResources returns only what this user may see.
-Replacing legacy authorization
 replaced_by
 legacy_acl
 schema
+Replacing legacy authorization
 Stop maintaining authorization code and build features instead.
-
 Take someone’s access away, and the very next check knows.
 
-Try it. Emilia leaves the eng team. Delete the relationship, then ask again.
-Remove emilia from team:eng
-member
-reader
-deleted
-user:emilia
-team:eng
-resource:readme
-CheckPermission resource:readme view user:emilia
-→ HAS_PERMISSION
+Emilia leaves the eng team. Cut her edge, and ask again.
 
 No stale permissions. The delete returns a ZedToken. Pass it with the next check and SpiceDB answers from at least that moment, so a user who just lost access cannot slip through on a cached result.
 
-An example, played in your browser.
-
+Example
+reader
+user:emilia
+team:eng
+resource:readme
+view → HAS_PERMISSION
+cut member
+CheckPermission resource:readme view user:emilia
+→ HAS_PERMISSION
 You own the product.
 We run the authorization.
 
 AuthZed Cloud is SpiceDB operated by the people who write it. What we carry, so your team doesn’t:
 
-authzed
 A proven engine
 
 Built on the same principles that power Google Drive and Cloud IAM. You don't build it, and you don't maintain it.
@@ -193,9 +180,6 @@ The pager
 
 AuthZed operates your permissions system in production, so your team stops owning authorization operations.
 
-“One of the beautiful things about SpiceDB is that we’re using the SaaS option so that we’re not carrying the pagers for the authorization itself.”
-Adam Safran, API Services Team Lead, Turo ·
-Read the story —→
 Teams who stopped building it themselves.
 “We’re ingesting billions of documents from our customers, and every single document needs its own very fine-grained permission. The volume of data we are materializing is very, very high.”
 Member of Technical Staff, OpenAI
@@ -229,11 +213,16 @@ Option	What it is	Pricing
 Action
 
 Open source	Self-service SpiceDB, deployable anywhere	Free, Apache-2.0	Get started —→
-AuthZed Cloud	Managed SpiceDB, self-service resources	Deploy a permissions system for $2/hr	See Cloud —→
+AuthZed Cloud	Managed SpiceDB, self-service resources	Deploy a permissions system for $2/hr	See Cloud —→
+	
+“One of the beautiful things about SpiceDB is that we’re using the SaaS option so that we’re not carrying the pagers for the authorization itself.”
+Adam Safran, API Services Team Lead, Turo ·
+Read the story —→
+
 AuthZed Dedicated	Private managed infrastructure, multi-region	Tailored, reserved capacity	Schedule a consult —→
 Self-Hosted	Enterprise SpiceDB in your environment, with support	Annual licence per region and vCPU	Request a quote —→
 
-Pricing as listed on 10 December 2026. Compare plans —→
+Prices as of 10 December 2026. Compare plans —→
 
 New releases, features and announcements, by email.
 Subscribe

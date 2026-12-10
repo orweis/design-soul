@@ -119,6 +119,7 @@ details.menu{display:none}
 .shot figcaption b{display:block;font-weight:500;color:var(--color-ink);margin-bottom:var(--in)}
 .shot figcaption p+p{margin-top:var(--in)}
 .topo{margin-top:140px}
+.topo-cap{max-width:72ch;margin:40px auto 0;color:var(--color-ink-2);font-size:17px;text-align:left}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--between);margin-top:80px;color:var(--color-ink-2);font-size:16px}
 .facts b{display:block;color:var(--color-ink);font-weight:500;font-size:18px;margin-bottom:6px}
 
@@ -143,29 +144,22 @@ details.menu{display:none}
 .uc-prod .edge.plain{stroke:var(--c-line-2)}
 .casebar{margin-top:16px;font-size:16px;color:var(--color-ink-2)}
 
-/* ---------- 5. silent ---------- */
-.silent{margin-top:var(--section);background:var(--color-paper-2);min-height:620px;display:flex;align-items:center}
-.silent p{font-size:64px;line-height:1.06;letter-spacing:-.025em;font-weight:500;max-width:17ch;padding-left:var(--l1)}
-
-/* ---------- 6. peak ---------- */
-.peak{background:var(--color-paper-2);padding:40px 0 120px}
-.peak .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px}
-.peak .ask{font-weight:400;line-height:1.5;font-size:21px;color:var(--color-ink-2);max-width:40ch}
-.peak .ask b{color:var(--color-ink);font-weight:500}
-.peak .ctrl{display:flex;gap:16px;align-items:center;justify-content:flex-end}
-.peak-graph{margin:72px auto 0;max-width:1320px;display:block;padding-inline:60px}
-.peak .gone{opacity:0;fill:var(--denied)}
+/* ---------- 5+6. turn and peak, one figure ---------- */
+.peak{margin-top:var(--section);background:var(--color-paper-2);padding:140px 0 140px}
+.peak .wrap{display:grid;grid-template-columns:minmax(0,1fr) 500px;gap:60px;align-items:start}
+.peak h2{font-size:64px;line-height:1.06;letter-spacing:-.025em;font-weight:500;max-width:15ch}
+.peak .say p{color:var(--color-ink-2);max-width:44ch;margin-top:28px}
+.peak .say p b{color:var(--color-ink);font-weight:500}
+.cutfig{margin:0;position:relative}
+.cutfig .tag{position:absolute;left:0;top:-36px;font-size:14px;color:var(--color-muted)}
+.peak .gone{opacity:0}
 .peak.cut .edge.lit{stroke:var(--c-line-2)}
-.peak.cut #pk-e1{stroke:var(--denied);stroke-dasharray:10 12;stroke-width:3px}
-.peak.cut .gone{opacity:1}
-.peak .verdict{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px}
-.log{font:15px/1.9 var(--font-machine);color:var(--color-ink-2);margin:0;white-space:pre-wrap}
-.log .ok{color:var(--color-accent)}
-.log .no{color:var(--c-refused)}
-.log .dim{color:var(--color-muted)}
-.peak .why p{color:var(--color-ink-2)}
-.peak .why p+p{margin-top:16px}
-.peak .why b{color:var(--color-ink);font-weight:500}
+.peak.cut #pk-e1{stroke:var(--denied);stroke-dasharray:8 10;stroke-width:2.5px}
+.peak.cut #pk-ans{fill:var(--c-refused)}
+.edgebtn{position:absolute;left:50%;top:28.9%;transform:translate(-50%,-50%);min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--color-accent);background:var(--color-paper-2);color:var(--color-ink);font:500 14px var(--font-machine);cursor:pointer;white-space:nowrap}
+.edgebtn:hover{background:var(--c-node)}
+.edgebtn:active{transform:translate(-50%,-50%) translateY(1px)}
+.cutfig .log{margin-top:20px;padding-left:6%}
 .edge,.peak .gone{transition:stroke .3s,opacity .3s}
 
 /* ---------- 7. we carry ---------- */
@@ -173,29 +167,31 @@ details.menu{display:none}
 .carry .head{display:flex;justify-content:space-between;align-items:end;gap:60px}
 .carry h2{font-size:48px;line-height:1.08;letter-spacing:-.02em;font-weight:500}
 .carry .head p{color:var(--color-ink-2);max-width:40ch}
-.carry .body{display:grid;grid-template-columns:300px minmax(0,1fr);gap:0;margin-top:80px;align-items:stretch}
-.carry ul{list-style:none;margin:0;padding:0 0 0 24px;display:flex;flex-direction:column;justify-content:space-between}
-.carry li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:baseline}
+.carry .body{margin-top:80px}
+.carry ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 120px}
+.carry li{display:block}
+.carry li h3{margin-bottom:8px}
 .carry li h3{font-size:19px;font-weight:500}
 .carry li p{color:var(--color-ink-2);font-size:16px;max-width:60ch}
-.turo{margin:72px 0 0 324px;max-width:62ch}
-.turo blockquote{margin:0;font-size:22px;line-height:1.45;color:var(--color-ink)}
+.turo{margin:4px 0 12px;max-width:62ch}
+.ways .evid td{padding-top:8px}
+.turo blockquote{margin:0;font-size:19px;line-height:1.45;color:var(--color-ink);padding-left:20px;border-left:2.5px solid var(--c-coral)}
 .turo figcaption{margin-top:16px;color:var(--color-muted);font-size:15px;display:flex;gap:16px;align-items:center}
 .turo img{height:22px;width:auto;filter:grayscale(1) brightness(0) invert(.86)}
 
 /* ---------- 8. proof ---------- */
 .proof{padding:150px var(--l1) 0;max-width:1440px;margin-inline:auto}
 .proof h2{font-size:48px;line-height:1.08;letter-spacing:-.02em;font-weight:500}
-.proof .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:120px;margin-top:88px}
+.proof .grid{margin-top:88px}
 .q{margin:0}
 .q .who{display:flex;align-items:center;gap:0}
 .q .who img{height:26px;width:auto;filter:grayscale(1) brightness(0) invert(.86)}
 .q .who::after{content:"";flex:0 0 48px;height:var(--edge-thin);background:var(--node-line);margin-left:16px}
 .q blockquote{margin:20px 0 0;color:var(--color-ink)}
 .q figcaption{margin-top:12px;color:var(--color-muted);font-size:15px}
-.q-big blockquote{font-size:30px;line-height:1.3;letter-spacing:-.01em}
+.q-big blockquote{font-size:36px;line-height:1.25;letter-spacing:-.015em;max-width:38ch}
 .q-big .follow{display:inline-block;margin-top:28px}
-.proof .side{display:flex;flex-direction:column;gap:56px}
+.proof .side{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px;margin-top:96px}
 .q-small blockquote{font-size:18px;line-height:1.5;color:var(--color-ink-2)}
 .q-small .follow{font-size:15px;display:inline-block;margin-top:8px}
 
@@ -226,7 +222,8 @@ footer input{flex:1;min-height:44px;background:var(--c-node);border:1px solid va
 footer .cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px 24px;font-size:14px}
 footer .cols h3{font:500 14px var(--font-body);color:var(--color-ink);margin-bottom:10px}
 footer .cols h3:not(:first-child){margin-top:24px}
-footer .cols ul{list-style:none;margin:0;padding:0;line-height:2}
+footer .cols ul{list-style:none;margin:0;padding:0;line-height:1.35}
+footer .cols li{margin-bottom:10px}
 footer .cols a{color:var(--color-muted);text-decoration:none}
 footer .cols a:hover{color:var(--color-ink);text-decoration:underline}
 footer .badges{display:flex;gap:28px;align-items:center;margin-top:64px}
@@ -268,7 +265,7 @@ footer .fine{display:flex;justify-content:space-between;gap:24px;margin-top:40px
   .marks{grid-template-columns:minmax(0,1fr);padding-top:72px;gap:20px}
   .marks ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}
   .marks img{height:20px}
-  .everyday,.spicedb .head,.paths .cols,.proof .grid,.peak .wrap,.peak .verdict,footer .top{grid-template-columns:minmax(0,1fr);gap:32px}
+  .everyday,.spicedb .head,.paths .cols,.proof .grid,.peak .wrap,footer .top{grid-template-columns:minmax(0,1fr);gap:32px}
   .everyday h2,.spicedb h2,.paths h2,.carry h2,.proof h2{font-size:34px}
   .tuple{font-size:22px;margin-top:56px;row-gap:12px}
   .shot{grid-template-columns:minmax(0,1fr);margin:56px 0 0;gap:16px}
@@ -277,10 +274,14 @@ footer .fine{display:flex;justify-content:space-between;gap:24px;margin-top:40px
   .topo svg{min-width:700px}
   .facts{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:40px}
   .paths .cols{margin-top:48px}
-  .silent{min-height:420px}
-  .silent p{font-size:38px;padding-right:20px}
-  .peak .ctrl{justify-content:flex-start;flex-wrap:wrap}
-  .peak-graph{padding-inline:0}
+  .peak{padding:80px 0}
+  .peak .wrap{grid-template-columns:minmax(0,1fr)}
+  .peak h2{font-size:38px}
+  .cutfig{max-width:340px;margin:40px auto 0;width:100%}
+  .cutfig .log{font-size:12px;padding-left:0}
+  .carry ul{grid-template-columns:minmax(0,1fr)}
+  .proof .side{grid-template-columns:minmax(0,1fr);gap:40px;margin-top:56px}
+  .ways tr.evid td:first-child{display:none}
   .carry .head{flex-direction:column;align-items:start}
   .carry .body{grid-template-columns:minmax(0,1fr)}
   .carry .fan{display:none}
@@ -302,7 +303,7 @@ footer .fine{display:flex;justify-content:space-between;gap:24px;margin-top:40px
 
 <div class="topbar">
   <a href="https://authzed.com/base-layer/ari-shamash"><span class="p">&gt;</span> Base Layer EP 06: Ari Shamash on Your Agent Shouldn’t Have Your Password <u>Listen now</u></a>
-  <a href="https://github.com/authzed/spicedb"><span class="p">&gt;</span> github.com/authzed/spicedb ★ 7,270 <span style="color:var(--color-muted)">(10 Dec 2026)</span></a>
+  <a href="https://github.com/authzed/spicedb"><span class="p">&gt;</span> github.com/authzed/spicedb ★ 7,270 <span style="color:var(--color-muted)">on 10 Dec 2026</span></a>
 </div>
 
 <header class="site">
@@ -353,7 +354,7 @@ footer .fine{display:flex;justify-content:space-between;gap:24px;margin-top:40px
     </div>
   </div>
   <figure>
-    <svg class="graph hero-graph" viewBox="0 0 560 640" role="img" aria-labelledby="hg-t"><title id="hg-t">Example check: user emilia is a member of team eng, which is a reader of resource readme, so emilia may view readme.</title><defs><linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="150" y1="70" x2="190" y2="530"><stop offset="0" stop-color="#ffb471"/><stop offset=".38" stop-color="#f0546c"/><stop offset=".7" stop-color="#c0399a"/><stop offset="1" stop-color="#8b6cf0"/></linearGradient></defs><path class="edge lit" d="M150 70 L410 300 L190 530" stroke="url(#g1)" fill="none"/><text class="rel" x="300" y="170" font-size="14" text-anchor="start">member</text><text class="rel" x="318" y="440" font-size="14" text-anchor="start">reader</text><g class="node"><rect x="68.6" y="46.6" width="162.8" height="46.8" rx="23.4"/><text x="150" y="76.1" font-size="18" text-anchor="middle">user:emilia</text></g><g class="node"><rect x="344.8" y="276.6" width="130.4" height="46.8" rx="23.4"/><text x="410" y="306.1" font-size="18" text-anchor="middle">team:eng</text></g><g class="node"><rect x="87.0" y="506.6" width="206.0" height="46.8" rx="23.4"/><text x="190" y="536.1" font-size="18" text-anchor="middle">resource:readme</text></g><path class="edge" d="M190 556 L190 640" stroke="#8b6cf0" fill="none"/><text class="answer" x="214" y="604" font-size="17">view → HAS_PERMISSION</text></svg>
+    <svg class="graph hero-graph" viewBox="0 0 560 640" role="img" aria-labelledby="hg-t"><title id="hg-t">Example check: user emilia is a member of team eng, which is a reader of resource readme, so emilia may view readme.</title><defs><linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="150" y1="70" x2="190" y2="530"><stop offset="0" stop-color="#ffb471"/><stop offset=".38" stop-color="#f0546c"/><stop offset=".7" stop-color="#c0399a"/><stop offset="1" stop-color="#8b6cf0"/></linearGradient></defs><path class="edge lit" d="M150 70 L410 300 L190 530" stroke="url(#g1)" fill="none"/><text class="rel" x="300" y="170" font-size="14" text-anchor="start">member</text><text class="rel" x="318" y="440" font-size="14" text-anchor="start">reader</text><g class="node"><rect x="68.6" y="46.6" width="162.8" height="46.8" rx="23.4"/><text x="150" y="76.1" font-size="18" text-anchor="middle">user:emilia</text></g><g class="node"><rect x="344.8" y="276.6" width="130.4" height="46.8" rx="23.4"/><text x="410" y="306.1" font-size="18" text-anchor="middle">team:eng</text></g><g class="node"><rect x="87.0" y="506.6" width="206.0" height="46.8" rx="23.4"/><text x="190" y="536.1" font-size="18" text-anchor="middle">resource:readme</text></g><text class="answer" x="190" y="600" font-size="17" text-anchor="middle">view → HAS_PERMISSION</text></svg>
     <figcaption class="caption">Example: emilia is on the eng team, the team reads the readme, so emilia may view it.</figcaption>
   </figure>
 </section>
@@ -388,50 +389,40 @@ footer .fine{display:flex;justify-content:space-between;gap:24px;margin-top:40px
     </figcaption>
   </figure>
   <figure class="topo" style="margin-inline:0">
-    <svg class="graph topo" viewBox="0 0 1200 330" role="img" aria-labelledby="tp-t"><title id="tp-t">Your services call SpiceDB for every check; identity comes from your identity providers.</title><defs><linearGradient id="g3" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0"><stop offset="0" stop-color="#ffb471"/><stop offset=".38" stop-color="#f0546c"/><stop offset=".7" stop-color="#c0399a"/><stop offset="1" stop-color="#8b6cf0"/></linearGradient></defs><path class="edge lit thin" d="M150 25 L480 165" stroke="url(#g3)" fill="none"/><path class="edge lit thin" d="M150 81 L480 165" stroke="url(#g3)" fill="none"/><path class="edge lit thin" d="M150 137 L480 165" stroke="url(#g3)" fill="none"/><path class="edge lit thin" d="M150 193 L480 165" stroke="url(#g3)" fill="none"/><path class="edge lit thin" d="M150 249 L480 165" stroke="url(#g3)" fill="none"/><path class="edge lit thin" d="M150 305 L480 165" stroke="url(#g3)" fill="none"/><path class="edge plain" d="M1060 60 L720 165" stroke="currentColor" fill="none"/><path class="edge plain" d="M1060 130 L720 165" stroke="currentColor" fill="none"/><path class="edge plain" d="M1060 200 L720 165" stroke="currentColor" fill="none"/><path class="edge plain" d="M1060 270 L720 165" stroke="currentColor" fill="none"/><text class="lbl" x="140" y="31" text-anchor="end" font-size="17">Web app</text><text class="lbl" x="140" y="87" text-anchor="end" font-size="17">API</text><text class="lbl" x="140" y="143" text-anchor="end" font-size="17">Search</text><text class="lbl" x="140" y="199" text-anchor="end" font-size="17">AI agents</text><text class="lbl" x="140" y="255" text-anchor="end" font-size="17">MCP servers</text><text class="lbl" x="140" y="311" text-anchor="end" font-size="17">Admin UI</text><text class="lbl" x="1072" y="66" font-size="17">Okta</text><text class="lbl" x="1072" y="136" font-size="17">Auth0</text><text class="lbl" x="1072" y="206" font-size="17">Entra ID</text><text class="lbl" x="1072" y="276" font-size="17">Cognito</text><g class="node core"><rect x="480" y="129" width="240" height="72" rx="36"/><text x="600" y="172" font-size="22" text-anchor="middle">SpiceDB</text></g><text class="rel" x="600" y="231" font-size="13" text-anchor="middle">CheckPermission · LookupResources · WriteRelationships</text><text class="rel" x="330" y="16" font-size="13" text-anchor="middle">your services ask</text><text class="rel" x="880" y="16" font-size="13" text-anchor="middle">your identity providers say who</text></svg>
+    <svg class="graph topo" viewBox="0 0 1200 370" role="img" aria-labelledby="tp-t"><title id="tp-t">Your services call SpiceDB for every check; identity comes from your identity providers.</title><defs><linearGradient id="g3" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0"><stop offset="0" stop-color="#ffb471"/><stop offset=".38" stop-color="#f0546c"/><stop offset=".7" stop-color="#c0399a"/><stop offset="1" stop-color="#8b6cf0"/></linearGradient></defs><path class="edge lit thin" d="M150 25 L480 165" stroke="url(#g3)" fill="none"/><path class="edge lit thin" d="M150 81 L480 165" stroke="url(#g3)" fill="none"/><path class="edge lit thin" d="M150 137 L480 165" stroke="url(#g3)" fill="none"/><path class="edge lit thin" d="M150 193 L480 165" stroke="url(#g3)" fill="none"/><path class="edge lit thin" d="M150 249 L480 165" stroke="url(#g3)" fill="none"/><path class="edge lit thin" d="M150 305 L480 165" stroke="url(#g3)" fill="none"/><path class="edge plain" d="M1060 60 L720 165" stroke="currentColor" fill="none"/><path class="edge plain" d="M1060 130 L720 165" stroke="currentColor" fill="none"/><path class="edge plain" d="M1060 200 L720 165" stroke="currentColor" fill="none"/><path class="edge plain" d="M1060 270 L720 165" stroke="currentColor" fill="none"/><text class="lbl" x="140" y="31" text-anchor="end" font-size="17">Web app</text><text class="lbl" x="140" y="87" text-anchor="end" font-size="17">API</text><text class="lbl" x="140" y="143" text-anchor="end" font-size="17">Search</text><text class="lbl" x="140" y="199" text-anchor="end" font-size="17">AI agents</text><text class="lbl" x="140" y="255" text-anchor="end" font-size="17">MCP servers</text><text class="lbl" x="140" y="311" text-anchor="end" font-size="17">Admin UI</text><text class="lbl" x="1072" y="66" font-size="17">Okta</text><text class="lbl" x="1072" y="136" font-size="17">Auth0</text><text class="lbl" x="1072" y="206" font-size="17">Entra ID</text><text class="lbl" x="1072" y="276" font-size="17">Cognito</text><g class="node core"><rect x="480" y="129" width="240" height="72" rx="36"/><text x="600" y="172" font-size="22" text-anchor="middle">SpiceDB</text></g><path class="edge plain" d="M600 201 L600 315" stroke="currentColor" fill="none"/><text class="lbl" x="600" y="345" text-anchor="middle" font-size="17">in-memory, Spanner, CockroachDB, PostgreSQL or MySQL</text><text class="rel" x="614" y="265" font-size="13" text-anchor="start">stores relationships in</text><text class="rel" x="330" y="16" font-size="13" text-anchor="middle">your services ask</text><text class="rel" x="880" y="16" font-size="13" text-anchor="middle">your identity providers say who</text></svg>
   </figure>
-  <div class="facts">
-    <p><b>Define permissions once</b>Every service asks the same graph. Okta, Auth0, Entra ID or Cognito still say who someone is.</p>
-    <p><b>Never the bottleneck</b>Most optimized production deployments achieve sub-25ms permission checks at millions of queries per second.</p>
-    <p><b>Open source</b>Apache-2.0. Runs on Spanner, CockroachDB, PostgreSQL or MySQL. <a class="follow" href="https://github.com/authzed/spicedb">Run locally <span aria-hidden="true">—→</span></a></p>
-  </div>
+  <p class="topo-cap">Define permissions once; enforce them everywhere. Your services call CheckPermission, LookupResources and WriteRelationships; most optimized production deployments achieve sub-25ms permission checks at millions of queries per second. SpiceDB is Apache-2.0. <a class="follow" href="https://authzed.com/docs/spicedb/getting-started/first-steps">Run it locally <span aria-hidden="true">—→</span></a></p>
 </section>
 
 <section class="paths" id="use-cases" aria-labelledby="h-paths">
   <h2 id="h-paths">One schema. Every kind of access.</h2>
-  <p class="lede">Each use case is a path through the same graph. The ids are examples.</p>
+  <p class="lede">Each use case is a path through the same graph. Example names, real shapes.</p>
   <div class="cols">
     <div>
       <h3 class="grp">For AI</h3>
       <ul><li class="uc uc-ai"><svg class="graph mini" viewBox="0 0 560 52" aria-hidden="true"><defs><linearGradient id="g4" gradientUnits="userSpaceOnUse" x1="105.60000000000001" y1="0" x2="459.2" y2="0"><stop offset="0" stop-color="#ffb471"/><stop offset=".38" stop-color="#f0546c"/><stop offset=".7" stop-color="#c0399a"/><stop offset="1" stop-color="#8b6cf0"/></linearGradient></defs><path class="edge lit" d="M105.60000000000001 26 L459.2 26" stroke="url(#g4)" fill="none"/><text class="rel" x="284.79999999999995" y="18" font-size="13" text-anchor="middle">invoke</text><g class="node"><rect x="2.0" y="5.2" width="207.2" height="41.6" rx="20.8"/><text x="105.60000000000001" y="31.4" font-size="16" text-anchor="middle">agent:support-bot</text></g><g class="node"><rect x="360.4" y="5.2" width="197.6" height="41.6" rx="20.8"/><text x="459.2" y="31.4" font-size="16" text-anchor="middle">tool:search_docs</text></g></svg><h3>AI agents</h3><p>Define and enforce what agents can do before they act. Agents are subjects with scoped, time-bound, audited access.</p><a class="follow" href="https://authzed.com/ai-authorization">How it works <span aria-hidden="true">—→</span></a></li><li class="uc uc-ai"><svg class="graph mini" viewBox="0 0 560 52" aria-hidden="true"><defs><linearGradient id="g5" gradientUnits="userSpaceOnUse" x1="76.80000000000001" y1="0" x2="464.0" y2="0"><stop offset="0" stop-color="#ffb471"/><stop offset=".38" stop-color="#f0546c"/><stop offset=".7" stop-color="#c0399a"/><stop offset="1" stop-color="#8b6cf0"/></linearGradient></defs><path class="edge lit" d="M76.80000000000001 26 L464.0 26" stroke="url(#g5)" fill="none"/><text class="rel" x="260.8" y="18" font-size="13" text-anchor="middle">view</text><g class="node"><rect x="2.0" y="5.2" width="149.6" height="41.6" rx="20.8"/><text x="76.80000000000001" y="31.4" font-size="16" text-anchor="middle">user:emilia</text></g><g class="node"><rect x="370.0" y="5.2" width="188.0" height="41.6" rx="20.8"/><text x="464.0" y="31.4" font-size="16" text-anchor="middle">document:readme</text></g></svg><h3>Retrieval-augmented generation</h3><p>The retriever only fetches what the asker may read. Revocations are reflected immediately, not minutes or hours later.</p><a class="follow" href="https://authzed.com/use-cases/ai-retrieval-augmented-generation">How it works <span aria-hidden="true">—→</span></a></li><li class="uc uc-ai"><svg class="graph mini" viewBox="0 0 560 52" aria-hidden="true"><defs><linearGradient id="g6" gradientUnits="userSpaceOnUse" x1="76.80000000000001" y1="0" x2="483.2" y2="0"><stop offset="0" stop-color="#ffb471"/><stop offset=".38" stop-color="#f0546c"/><stop offset=".7" stop-color="#c0399a"/><stop offset="1" stop-color="#8b6cf0"/></linearGradient></defs><path class="edge lit" d="M76.80000000000001 26 L483.2 26" stroke="url(#g6)" fill="none"/><text class="rel" x="280.0" y="18" font-size="13" text-anchor="middle">member</text><g class="node"><rect x="2.0" y="5.2" width="149.6" height="41.6" rx="20.8"/><text x="76.80000000000001" y="31.4" font-size="16" text-anchor="middle">user:emilia</text></g><g class="node"><rect x="408.4" y="5.2" width="149.6" height="41.6" rx="20.8"/><text x="483.2" y="31.4" font-size="16" text-anchor="middle">tenant:acme</text></g></svg><h3>Multi-tenant AI</h3><p>Build AI features without mixing customer data across tenants. One schema handles ten tenants or ten thousand.</p><a class="follow" href="https://authzed.com/industries/ai-platforms">How it works <span aria-hidden="true">—→</span></a></li></ul>
-      <p class="casebar"><a class="follow" href="https://authzed.com/customers/openai">How ChatGPT enforces permissions across 37 billion documents <span aria-hidden="true">—→</span></a></p>
     </div>
     <div>
       <h3 class="grp">For the product you already have</h3>
-      <ul><li class="uc uc-prod"><a href="https://authzed.com/use-cases/sharing-link-access"><span class="uc-t">Sharing and link access</span><svg class="graph mini" viewBox="0 0 420 52" aria-hidden="true"><defs><linearGradient id="g7" gradientUnits="userSpaceOnUse" x1="49.2" y1="0" x2="333.0" y2="0"><stop offset="0" stop-color="#ffb471"/><stop offset=".38" stop-color="#f0546c"/><stop offset=".7" stop-color="#c0399a"/><stop offset="1" stop-color="#8b6cf0"/></linearGradient></defs><path class="edge lit" d="M49.2 26 L333.0 26" stroke="url(#g7)" fill="none"/><text class="rel" x="172.2" y="18" font-size="13" text-anchor="middle">viewer</text><g class="node"><rect x="2.0" y="7.8" width="94.4" height="36.4" rx="18.2"/><text x="49.2" y="30.8" font-size="14" text-anchor="middle">user:*</text></g><g class="node"><rect x="248.0" y="7.8" width="170.0" height="36.4" rx="18.2"/><text x="333.0" y="30.8" font-size="14" text-anchor="middle">document:readme</text></g></svg><span class="uc-d">Users share with individuals, teams, or by link. Permissions just work.</span></a></li><li class="uc uc-prod"><a href="https://authzed.com/use-cases/team-based-access-control"><span class="uc-t">Team-based access</span><svg class="graph mini" viewBox="0 0 420 52" aria-hidden="true"><defs><linearGradient id="g8" gradientUnits="userSpaceOnUse" x1="87.0" y1="0" x2="333.0" y2="0"><stop offset="0" stop-color="#ffb471"/><stop offset=".38" stop-color="#f0546c"/><stop offset=".7" stop-color="#c0399a"/><stop offset="1" stop-color="#8b6cf0"/></linearGradient></defs><path class="edge lit" d="M87.0 26 L333.0 26" stroke="url(#g8)" fill="none"/><text class="rel" x="210.0" y="18" font-size="13" text-anchor="middle">reader</text><g class="node"><rect x="2.0" y="7.8" width="170.0" height="36.4" rx="18.2"/><text x="87.0" y="30.8" font-size="14" text-anchor="middle">team:eng#member</text></g><g class="node"><rect x="248.0" y="7.8" width="170.0" height="36.4" rx="18.2"/><text x="333.0" y="30.8" font-size="14" text-anchor="middle">resource:readme</text></g></svg><span class="uc-d">Join a team and you get access. Leave it and access goes.</span></a></li><li class="uc uc-prod"><a href="https://authzed.com/use-cases/customer-managed-permissions"><span class="uc-t">Customer-managed permissions</span><svg class="graph mini" viewBox="0 0 420 52" aria-hidden="true"><defs><linearGradient id="g9" gradientUnits="userSpaceOnUse" x1="61.8" y1="0" x2="362.4" y2="0"><stop offset="0" stop-color="#ffb471"/><stop offset=".38" stop-color="#f0546c"/><stop offset=".7" stop-color="#c0399a"/><stop offset="1" stop-color="#8b6cf0"/></linearGradient></defs><path class="edge lit" d="M61.8 26 L362.4 26" stroke="url(#g9)" fill="none"/><text class="rel" x="214.2" y="18" font-size="13" text-anchor="middle">admin</text><g class="node"><rect x="2.0" y="7.8" width="119.6" height="36.4" rx="18.2"/><text x="61.8" y="30.8" font-size="14" text-anchor="middle">user:aiko</text></g><g class="node"><rect x="306.8" y="7.8" width="111.2" height="36.4" rx="18.2"/><text x="362.4" y="30.8" font-size="14" text-anchor="middle">org:acme</text></g></svg><span class="uc-d">Enterprise customers manage their own access.</span></a></li><li class="uc uc-prod"><a href="https://authzed.com/use-cases/permission-aware-lists-search"><span class="uc-t">Permission-aware lists and search</span><svg class="graph mini" viewBox="0 0 420 52" aria-hidden="true"><defs><linearGradient id="g10" gradientUnits="userSpaceOnUse" x1="70.20000000000002" y1="0" x2="354.0" y2="0"><stop offset="0" stop-color="#ffb471"/><stop offset=".38" stop-color="#f0546c"/><stop offset=".7" stop-color="#c0399a"/><stop offset="1" stop-color="#8b6cf0"/></linearGradient></defs><path class="edge lit" d="M70.20000000000002 26 L354.0 26" stroke="url(#g10)" fill="none"/><text class="rel" x="214.20000000000002" y="18" font-size="13" text-anchor="middle">view</text><g class="node"><rect x="2.0" y="7.8" width="136.4" height="36.4" rx="18.2"/><text x="70.20000000000002" y="30.8" font-size="14" text-anchor="middle">user:emilia</text></g><g class="node"><rect x="290.0" y="7.8" width="128.0" height="36.4" rx="18.2"/><text x="354.0" y="30.8" font-size="14" text-anchor="middle">document:*</text></g></svg><span class="uc-d">LookupResources returns only what this user may see.</span></a></li><li class="uc uc-prod"><a href="https://authzed.com/use-cases/replacing-legacy-authorization"><span class="uc-t">Replacing legacy authorization</span><svg class="graph mini" viewBox="0 0 420 52" aria-hidden="true"><defs><linearGradient id="g11" gradientUnits="userSpaceOnUse" x1="66.0" y1="0" x2="370.8" y2="0"><stop offset="0" stop-color="#ffb471"/><stop offset=".38" stop-color="#f0546c"/><stop offset=".7" stop-color="#c0399a"/><stop offset="1" stop-color="#8b6cf0"/></linearGradient></defs><path class="edge lit" d="M66.0 26 L370.8 26" stroke="url(#g11)" fill="none"/><text class="rel" x="226.8" y="18" font-size="13" text-anchor="middle">replaced_by</text><g class="node"><rect x="2.0" y="7.8" width="128.0" height="36.4" rx="18.2"/><text x="66.0" y="30.8" font-size="14" text-anchor="middle">legacy_acl</text></g><g class="node"><rect x="323.6" y="7.8" width="94.4" height="36.4" rx="18.2"/><text x="370.8" y="30.8" font-size="14" text-anchor="middle">schema</text></g></svg><span class="uc-d">Stop maintaining authorization code and build features instead.</span></a></li></ul>
+      <ul><li class="uc uc-prod"><a href="https://authzed.com/use-cases/sharing-link-access"><svg class="graph mini" viewBox="0 0 420 52" aria-hidden="true"><defs><linearGradient id="g7" gradientUnits="userSpaceOnUse" x1="49.2" y1="0" x2="333.0" y2="0"><stop offset="0" stop-color="#ffb471"/><stop offset=".38" stop-color="#f0546c"/><stop offset=".7" stop-color="#c0399a"/><stop offset="1" stop-color="#8b6cf0"/></linearGradient></defs><path class="edge lit" d="M49.2 26 L333.0 26" stroke="url(#g7)" fill="none"/><text class="rel" x="172.2" y="18" font-size="13" text-anchor="middle">viewer</text><g class="node"><rect x="2.0" y="7.8" width="94.4" height="36.4" rx="18.2"/><text x="49.2" y="30.8" font-size="14" text-anchor="middle">user:*</text></g><g class="node"><rect x="248.0" y="7.8" width="170.0" height="36.4" rx="18.2"/><text x="333.0" y="30.8" font-size="14" text-anchor="middle">document:readme</text></g></svg><span class="uc-t">Sharing and link access</span><span class="uc-d">Users share with individuals, teams, or by link. Permissions just work.</span></a></li><li class="uc uc-prod"><a href="https://authzed.com/use-cases/team-based-access-control"><svg class="graph mini" viewBox="0 0 420 52" aria-hidden="true"><defs><linearGradient id="g8" gradientUnits="userSpaceOnUse" x1="87.0" y1="0" x2="333.0" y2="0"><stop offset="0" stop-color="#ffb471"/><stop offset=".38" stop-color="#f0546c"/><stop offset=".7" stop-color="#c0399a"/><stop offset="1" stop-color="#8b6cf0"/></linearGradient></defs><path class="edge lit" d="M87.0 26 L333.0 26" stroke="url(#g8)" fill="none"/><text class="rel" x="210.0" y="18" font-size="13" text-anchor="middle">reader</text><g class="node"><rect x="2.0" y="7.8" width="170.0" height="36.4" rx="18.2"/><text x="87.0" y="30.8" font-size="14" text-anchor="middle">team:eng#member</text></g><g class="node"><rect x="248.0" y="7.8" width="170.0" height="36.4" rx="18.2"/><text x="333.0" y="30.8" font-size="14" text-anchor="middle">resource:readme</text></g></svg><span class="uc-t">Team-based access</span><span class="uc-d">Join a team and you get access. Leave it and access goes.</span></a></li><li class="uc uc-prod"><a href="https://authzed.com/use-cases/customer-managed-permissions"><svg class="graph mini" viewBox="0 0 420 52" aria-hidden="true"><defs><linearGradient id="g9" gradientUnits="userSpaceOnUse" x1="61.8" y1="0" x2="362.4" y2="0"><stop offset="0" stop-color="#ffb471"/><stop offset=".38" stop-color="#f0546c"/><stop offset=".7" stop-color="#c0399a"/><stop offset="1" stop-color="#8b6cf0"/></linearGradient></defs><path class="edge lit" d="M61.8 26 L362.4 26" stroke="url(#g9)" fill="none"/><text class="rel" x="214.2" y="18" font-size="13" text-anchor="middle">admin</text><g class="node"><rect x="2.0" y="7.8" width="119.6" height="36.4" rx="18.2"/><text x="61.8" y="30.8" font-size="14" text-anchor="middle">user:aiko</text></g><g class="node"><rect x="306.8" y="7.8" width="111.2" height="36.4" rx="18.2"/><text x="362.4" y="30.8" font-size="14" text-anchor="middle">org:acme</text></g></svg><span class="uc-t">Customer-managed permissions</span><span class="uc-d">Enterprise customers manage their own access.</span></a></li><li class="uc uc-prod"><a href="https://authzed.com/use-cases/permission-aware-lists-search"><svg class="graph mini" viewBox="0 0 420 52" aria-hidden="true"><defs><linearGradient id="g10" gradientUnits="userSpaceOnUse" x1="70.20000000000002" y1="0" x2="354.0" y2="0"><stop offset="0" stop-color="#ffb471"/><stop offset=".38" stop-color="#f0546c"/><stop offset=".7" stop-color="#c0399a"/><stop offset="1" stop-color="#8b6cf0"/></linearGradient></defs><path class="edge lit" d="M70.20000000000002 26 L354.0 26" stroke="url(#g10)" fill="none"/><text class="rel" x="214.20000000000002" y="18" font-size="13" text-anchor="middle">view</text><g class="node"><rect x="2.0" y="7.8" width="136.4" height="36.4" rx="18.2"/><text x="70.20000000000002" y="30.8" font-size="14" text-anchor="middle">user:emilia</text></g><g class="node"><rect x="290.0" y="7.8" width="128.0" height="36.4" rx="18.2"/><text x="354.0" y="30.8" font-size="14" text-anchor="middle">document:*</text></g></svg><span class="uc-t">Permission-aware lists and search</span><span class="uc-d">LookupResources returns only what this user may see.</span></a></li><li class="uc uc-prod"><a href="https://authzed.com/use-cases/replacing-legacy-authorization"><svg class="graph mini" viewBox="0 0 420 52" aria-hidden="true"><defs><linearGradient id="g11" gradientUnits="userSpaceOnUse" x1="66.0" y1="0" x2="370.8" y2="0"><stop offset="0" stop-color="#ffb471"/><stop offset=".38" stop-color="#f0546c"/><stop offset=".7" stop-color="#c0399a"/><stop offset="1" stop-color="#8b6cf0"/></linearGradient></defs><path class="edge lit" d="M66.0 26 L370.8 26" stroke="url(#g11)" fill="none"/><text class="rel" x="226.8" y="18" font-size="13" text-anchor="middle">replaced_by</text><g class="node"><rect x="2.0" y="7.8" width="128.0" height="36.4" rx="18.2"/><text x="66.0" y="30.8" font-size="14" text-anchor="middle">legacy_acl</text></g><g class="node"><rect x="323.6" y="7.8" width="94.4" height="36.4" rx="18.2"/><text x="370.8" y="30.8" font-size="14" text-anchor="middle">schema</text></g></svg><span class="uc-t">Replacing legacy authorization</span><span class="uc-d">Stop maintaining authorization code and build features instead.</span></a></li></ul>
     </div>
   </div>
-</section>
-
-<section class="silent" aria-label="Revocation">
-  <p>Take someone’s access away, and the very next check knows.</p>
 </section>
 
 <section class="peak" id="peak" aria-labelledby="h-peak">
   <div class="wrap">
-    <h2 class="ask" id="h-peak"><b>Try it.</b> Emilia leaves the eng team. Delete the relationship, then ask again.</h2>
-    <div class="ctrl">
-      <button class="btn" id="cut" type="button" aria-pressed="false">Remove emilia from team:eng</button>
-    </div>
-  </div>
-  <svg class="graph peak-graph" viewBox="0 0 1200 220" role="img" aria-labelledby="pk-t"><title id="pk-t">Example: user emilia, member of team eng, reader of resource readme.</title><defs><linearGradient id="g12" gradientUnits="userSpaceOnUse" x1="130" y1="0" x2="1070" y2="0"><stop offset="0" stop-color="#ffb471"/><stop offset=".38" stop-color="#f0546c"/><stop offset=".7" stop-color="#c0399a"/><stop offset="1" stop-color="#8b6cf0"/></linearGradient></defs><path id="pk-e1" class="edge lit fat" d="M130 110 L600 110" stroke="url(#g12)" fill="none"/><path class="edge lit fat" d="M600 110 L1070 110" stroke="url(#g12)" fill="none"/><text class="rel big" x="365.0" y="86" font-size="17" text-anchor="middle">member</text><text class="rel big" x="835.0" y="86" font-size="17" text-anchor="middle">reader</text><text id="pk-gone" class="rel gone" x="365.0" y="152" font-size="15" text-anchor="middle">deleted</text><g class="node"><rect x="35.4" y="81.4" width="189.2" height="57.2" rx="28.6"/><text x="130" y="117.5" font-size="22" text-anchor="middle">user:emilia</text></g><g class="node"><rect x="525.2" y="81.4" width="149.6" height="57.2" rx="28.6"/><text x="600" y="117.5" font-size="22" text-anchor="middle">team:eng</text></g><g class="node"><rect x="949.0" y="81.4" width="242.0" height="57.2" rx="28.6"/><text x="1070" y="117.5" font-size="22" text-anchor="middle">resource:readme</text></g></svg>
-  <div class="wrap verdict">
-    <pre class="log" aria-live="polite" id="log"><span class="dim">CheckPermission</span> resource:readme view user:emilia
-<span class="ok">→ HAS_PERMISSION</span></pre>
-    <div class="why">
+    <div class="say">
+      <h2 id="h-peak">Take someone’s access away, and the very next check knows.</h2>
+      <p>Emilia leaves the eng team. Cut her edge, and ask again.</p>
       <p><b>No stale permissions.</b> The delete returns a ZedToken. Pass it with the next check and SpiceDB answers from at least that moment, so a user who just lost access cannot slip through on a cached result.</p>
-      <p>An example, played in your browser.</p>
     </div>
+    <figure class="cutfig">
+      <span class="tag">Example</span>
+      <svg class="graph peak-graph" viewBox="0 0 560 640" role="img" aria-labelledby="pk-t"><title id="pk-t">Example: user emilia, member of team eng; team eng, reader of resource readme.</title><defs><linearGradient id="g12" gradientUnits="userSpaceOnUse" x1="150" y1="70" x2="190" y2="530"><stop offset="0" stop-color="#ffb471"/><stop offset=".38" stop-color="#f0546c"/><stop offset=".7" stop-color="#c0399a"/><stop offset="1" stop-color="#8b6cf0"/></linearGradient></defs><path id="pk-e1" class="edge lit" d="M150 70 L410 300" stroke="url(#g12)" fill="none"/><path class="edge lit" d="M410 300 L190 530" stroke="url(#g12)" fill="none"/><text class="rel" x="318" y="440" font-size="14" text-anchor="start">reader</text><g class="node"><rect x="68.6" y="46.6" width="162.8" height="46.8" rx="23.4"/><text x="150" y="76.1" font-size="18" text-anchor="middle">user:emilia</text></g><g class="node"><rect x="344.8" y="276.6" width="130.4" height="46.8" rx="23.4"/><text x="410" y="306.1" font-size="18" text-anchor="middle">team:eng</text></g><g class="node"><rect x="87.0" y="506.6" width="206.0" height="46.8" rx="23.4"/><text x="190" y="536.1" font-size="18" text-anchor="middle">resource:readme</text></g><text id="pk-ans" class="answer" x="190" y="600" font-size="17" text-anchor="middle">view → HAS_PERMISSION</text></svg>
+      <button class="edgebtn" id="cut" type="button" aria-pressed="false" aria-label="Remove emilia from team:eng">cut member</button>
+      <pre class="log" aria-live="polite" id="log"><span class="dim">CheckPermission</span> resource:readme view user:emilia
+<span class="ok">→ HAS_PERMISSION</span></pre>
+    </figure>
   </div>
 </section>
 
@@ -441,13 +432,9 @@ footer .fine{display:flex;justify-content:space-between;gap:24px;margin-top:40px
     <p>AuthZed Cloud is SpiceDB operated by the people who write it. What we carry, so your team doesn’t:</p>
   </div>
   <div class="body">
-    <svg class="graph fan" viewBox="0 0 300 560" aria-hidden="true"><defs><linearGradient id="g13" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="300" y2="560"><stop offset="0" stop-color="#ffb471"/><stop offset=".38" stop-color="#f0546c"/><stop offset=".7" stop-color="#c0399a"/><stop offset="1" stop-color="#8b6cf0"/></linearGradient></defs><path class="edge lit thin" d="M70 280.0 L300 40.0" stroke="url(#g13)" fill="none"/><path class="edge lit thin" d="M70 280.0 L300 136.0" stroke="url(#g13)" fill="none"/><path class="edge lit thin" d="M70 280.0 L300 232.0" stroke="url(#g13)" fill="none"/><path class="edge lit thin" d="M70 280.0 L300 328.0" stroke="url(#g13)" fill="none"/><path class="edge lit thin" d="M70 280.0 L300 424.0" stroke="url(#g13)" fill="none"/><path class="edge lit thin" d="M70 280.0 L300 520.0" stroke="url(#g13)" fill="none"/><g class="node core"><rect x="0" y="250.0" width="140" height="60" rx="30"/><text x="70" y="287.0" font-size="19" text-anchor="middle">authzed</text></g></svg>
+    
     <ul><li><h3>A proven engine</h3><p>Built on the same principles that power Google Drive and Cloud IAM. You don't build it, and you don't maintain it.</p></li><li><h3>Scale</h3><p>Millions of queries per second. Authorization never becomes the bottleneck.</p></li><li><h3>Updates</h3><p>Automated updates and datastore migrations, run by AuthZed. No change-window war room.</p></li><li><h3>Audit logs</h3><p>Every permission check and policy change is logged, so compliance gets its evidence without instrumenting each service.</p></li><li><h3>Security patches</h3><p>AuthZed applies critical security patches for you.</p></li><li><h3>The pager</h3><p>AuthZed operates your permissions system in production, so your team stops owning authorization operations.</p></li></ul>
   </div>
-  <figure class="turo">
-    <blockquote>“One of the beautiful things about SpiceDB is that we’re using the SaaS option so that we’re not carrying the pagers for the authorization itself.”</blockquote>
-    <figcaption><img src="assets/logo-Turo.svg" alt="Turo">Adam Safran, API Services Team Lead, Turo · <a class="follow" href="https://authzed.com/customers/turo">Read the story <span aria-hidden="true">—→</span></a></figcaption>
-  </figure>
 </section>
 
 <section class="proof" aria-labelledby="h-proof">
@@ -500,12 +487,16 @@ footer .fine{display:flex;justify-content:space-between;gap:24px;margin-top:40px
     <thead><tr><th scope="col">Option</th><th scope="col">What it is</th><th scope="col">Pricing</th><th scope="col"><span class="visually-hidden">Action</span></th></tr></thead>
     <tbody>
       <tr><td>Open source</td><td>Self-service SpiceDB, deployable anywhere</td><td>Free, Apache-2.0</td><td><a class="follow" href="https://github.com/authzed/spicedb">Get started <span aria-hidden="true">—→</span></a></td></tr>
-      <tr><td>AuthZed Cloud</td><td>Managed SpiceDB, self-service resources</td><td>Deploy a permissions system for $2/hr</td><td><a class="follow" href="https://authzed.com/products/authzed-cloud">See Cloud <span aria-hidden="true">—→</span></a></td></tr>
+      <tr><td>AuthZed Cloud</td><td>Managed SpiceDB, self-service resources</td><td>Deploy a permissions system for&nbsp;$2/hr</td><td><a class="follow" href="https://authzed.com/products/authzed-cloud">See Cloud <span aria-hidden="true">—→</span></a></td></tr>
+      <tr class="evid"><td></td><td colspan="3"><figure class="turo">
+    <blockquote>“One of the beautiful things about SpiceDB is that we’re using the SaaS option so that we’re not carrying the pagers for the authorization itself.”</blockquote>
+    <figcaption><img src="assets/logo-Turo.svg" alt="Turo">Adam Safran, API Services Team Lead, Turo · <a class="follow" href="https://authzed.com/customers/turo">Read the story <span aria-hidden="true">—→</span></a></figcaption>
+  </figure></td></tr>
       <tr><td>AuthZed Dedicated</td><td>Private managed infrastructure, multi-region</td><td>Tailored, reserved capacity</td><td><a class="follow" href="https://authzed.com/products/authzed-dedicated">Schedule a consult <span aria-hidden="true">—→</span></a></td></tr>
       <tr><td>Self-Hosted</td><td>Enterprise SpiceDB in your environment, with support</td><td>Annual licence per region and vCPU</td><td><a class="follow" href="https://authzed.com/products/self-hosted">Request a quote <span aria-hidden="true">—→</span></a></td></tr>
     </tbody>
   </table>
-  <p class="stamp">Pricing as listed on 10 December 2026. <a class="follow" href="https://authzed.com/pricing">Compare plans <span aria-hidden="true">—→</span></a></p>
+  <p class="stamp">Prices as of 10 December 2026. <a class="follow" href="https://authzed.com/pricing">Compare plans <span aria-hidden="true">—→</span></a></p>
 </section>
 
 </main>
@@ -546,14 +537,16 @@ footer .fine{display:flex;justify-content:space-between;gap:24px;margin-top:40px
 
 <script>
 (function(){
-  var peak=document.getElementById('peak'),b=document.getElementById('cut'),log=document.getElementById('log');
+  var peak=document.getElementById('peak'),b=document.getElementById('cut'),log=document.getElementById('log'),ans=document.getElementById('pk-ans');
   var yes='<span class="dim">CheckPermission</span> resource:readme view user:emilia\n<span class="ok">→ HAS_PERMISSION</span>';
   var no='<span class="dim">WriteRelationships</span> DELETE team:eng#member@user:emilia\n<span class="dim">→ written_at: ZedToken</span>\n<span class="dim">CheckPermission</span> resource:readme view user:emilia\n<span class="dim">  consistency: at_least_as_fresh(ZedToken)</span>\n<span class="no">→ NO_PERMISSION</span>';
   b.addEventListener('click',function(){
     var cut=!peak.classList.contains('cut');
     peak.classList.toggle('cut',cut);
     b.setAttribute('aria-pressed',cut);
-    b.textContent=cut?'Put emilia back on team:eng':'Remove emilia from team:eng';
+    b.setAttribute('aria-label',cut?'Put emilia back on team:eng':'Remove emilia from team:eng');
+    b.textContent=cut?'restore member':'cut member';
+    ans.textContent=cut?'view → NO_PERMISSION':'view → HAS_PERMISSION';
     log.innerHTML=cut?no:yes;
   });
 })();

@@ -30,51 +30,28 @@ OpenSSF Best Practices: Passing
 
 # model.conf
 [request_definition]
+Who asks, for what, to do what.
 r = sub, obj, act
 [policy_definition]
+The shape of a rule.
 p = sub, obj, act
 [policy_effect]
+Allow if any rule allows.
 e = some(where (p.eft == allow))
 [matchers]
+When a request matches a rule.
 m = r.sub == p.sub && r.obj == p.obj && r.act == p.act
 # policy.csv
+One rule per line.
 p, alice, data1, read
 p, bob, data2, write
 
 e.Enforce("alice", "data1", "read")
 → true
 
-Four sections decide every request.
-[request_definition]
-r = sub, obj, act
-[policy_definition]
-p = sub, obj, act
-[policy_effect]
-e = some(where (p.eft == allow))
-[matchers]
-m = r.sub == p.sub && r.obj == p.obj && r.act == p.act
-# policy.csv
-p, alice, data1, read
-p, bob, data2, write
-
 e.Enforce("alice", "data2", "read")
 → false
 No line lets alice near data2.
-
-Request
-Who asks, for which object, to do what.
-
-Policy
-The shape of a rule. Each line of policy.csv fills it.
-
-Effect
-How matched rules combine. Here: allow if any rule allows.
-
-Matchers
-When a request matches a rule.
-
-Policy lines
-alice may read data1. bob may write data2.
 
 That is the whole of it. Casbin does not check passwords or keep your user list; it answers one question before your code touches a resource.
 
@@ -205,8 +182,6 @@ Every implementation aims at the same API and behaviour; a few features are not 
 
 Every edit on this page, you can make in your browser.
 
-The Online Editor
-
 The Online Editor. Write a model and its policy, list requests, and read the answer to each, with the role graph drawn as you type.
 
 Open the Online Editor
@@ -222,25 +197,17 @@ $ go get github.com/casbin/casbin/v3
 
 Get Started
 Try Online Editor
-# model.conf
-[request_definition]
-r = sub, obj, act
-[policy_definition]
-p = sub, obj, act
+# model.conf, added and changed
 [role_definition]
 g = _, _
-[policy_effect]
-e = some(where (p.eft == allow))
-[matchers]
 m = g(r.sub, p.sub) && r.obj == p.obj && r.act == p.act
-# policy.csv
-p, alice, data1, read
-p, bob, data2, write
+# policy.csv, added
 p, data2_admin, data2, read
 g, alice, data2_admin
 
 e.Enforce("alice", "data2", "read")
 → true
+The one call your program makes, unchanged since the first line.
 
 Docs
 Download

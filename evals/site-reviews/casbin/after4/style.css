@@ -82,7 +82,7 @@ h2 { font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 70
 .lede { font-size: 19px; color: var(--color-ink-2); max-width: 32ch; }
 .prose p + p { margin-top: 16px; }
 .prose p { max-width: 34ch; }
-.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 760px); gap: 0 80px; }
+.split { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 0 80px; }
 .code-inline { font-family: var(--font-mono); font-size: 0.92em; }
 
 /* the rotating word: edited in place */
@@ -96,7 +96,7 @@ h2 { font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 70
 .news span { color: var(--color-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .open h1 { margin-top: 16px; max-width: 440px; margin-bottom: 40px; }
 .open .left { padding-top: 0; }
-.open .split > div:last-child, .end .split > div:last-child { padding-top: 200px; }
+.open .split > div:last-child, .end .split > div:last-child { padding-top: 0; }
 .actions { display: flex; align-items: center; gap: 28px; margin-top: var(--t-between); flex-wrap: wrap; }
 .btn { background: var(--color-accent); color: var(--color-accent-ink); text-decoration: none; padding: 12px 24px; font-weight: 600; white-space: nowrap; transition: background-color var(--dur-micro); }
 .btn:hover { background: var(--color-ink); }
@@ -107,12 +107,6 @@ h2 { font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 70
 .badge { margin-top: var(--t-between); font-size: 14px; color: var(--color-muted); }
 .badge a { color: var(--color-ink); }
 
-/* beat 2: close view, notes beside each section */
-.parts { display: grid; grid-template-columns: minmax(0, 700px) minmax(0, 1fr); gap: 0 56px; margin-top: 56px; }
-.parts .file { font-size: 17px; padding-block: 28px; }
-.notes { position: relative; font-size: 16px; }
-.notes p { position: absolute; left: 0; max-width: 30ch; }
-.notes b { display: block; font-weight: 600; }
 .limit { margin-top: 64px; max-width: 56ch; font-size: 19px; }
 
 /* beat 3: the first edit */
@@ -151,7 +145,7 @@ h2 { font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 70
 
 /* beat 7: the peak, the one place indigo is ground */
 .peak { background: var(--color-accent); color: var(--color-accent-ink); padding-block: 96px 104px; }
-.peak .wrap { max-width: 1376px; }
+.peak h2 { color: var(--color-accent-ink); max-width: 20ch; margin-bottom: 48px; }
 .peak figure { margin: 0; }
 .peak img { width: 100%; border: 1px solid var(--color-peak-rule); }
 .peak figcaption { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: start; margin-top: 32px; }
@@ -163,10 +157,10 @@ h2 { font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 70
 
 /* beat 8: proof */
 .users h2 { max-width: 20ch; }
-.users .split { align-items: end; }
+.users .split { align-items: baseline; }
 .wall { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 40px 32px; margin-top: 64px; list-style: none; padding: 0; }
 .wall li { height: 64px; display: flex; align-items: center; justify-content: center; }
-.wall img { max-height: 56px; max-width: 120px; width: auto; height: auto; object-fit: contain; }
+.wall img { object-fit: contain; }
 
 /* beat 9: the ending, paired with the opening */
 .end { padding-bottom: 176px; }
@@ -198,11 +192,9 @@ footer :focus-visible { outline-color: var(--color-footer-ink); }
   .menu { display: block; }
 }
 @media (max-width: 1100px) {
-  .split, .parts, .stores, .across .head { grid-template-columns: minmax(0, 1fr); }
+  .split, .stores, .across .head { grid-template-columns: minmax(0, 1fr); }
   .open .split, .end .split { margin-top: 0; }
   .open .split > div:last-child, .end .split > div:last-child { margin-top: 48px; padding-top: 0; }
-  .notes p { position: static; margin-top: 16px; }
-  .notes { margin-top: 24px; }
   .langs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .lang:nth-child(4) { border-left: 0; padding-left: 0; }
   .lang { padding-bottom: 32px; }
@@ -227,7 +219,7 @@ footer :focus-visible { outline-color: var(--color-footer-ink); }
   .file { font-size: 13px; padding-right: 16px; }
   .file span.l { padding-left: 32px; }
   .file .add::before, .file .del::before { left: 9px; }
-  .parts .file, .setup .file { font-size: 13px; }
+  .setup .file { font-size: 13px; }
   .ask { padding-left: 0; font-size: 14px; }
   .stores ul { columns: 2; font-size: 20px; }
   .langs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -239,7 +231,7 @@ footer :focus-visible { outline-color: var(--color-footer-ink); }
   .peak { padding-block: 64px; }
   .peak figcaption { grid-template-columns: minmax(0, 1fr); }
   .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; }
-  .wall img { max-width: 92px; max-height: 44px; }
+  .wall img { transform: scale(0.8); }
   .fcols { grid-template-columns: minmax(0, 1fr); }
   .legal { grid-template-columns: minmax(0, 1fr); }
   .end { padding-bottom: 112px; }
@@ -257,3 +249,14 @@ footer :focus-visible { outline-color: var(--color-footer-ink); }
 
 /* machine text: no ligatures, so == reads as two characters */
 pre, code, .file span.l, kbd, .file, .ask, .install, .code-inline, .unchanged .code, .lang code { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+
+/* revision 1: notes in the file's margin, the answer under the opening */
+.file .gloss { position: absolute; right: 28px; top: 0; font-family: var(--font-body); font-size: 14px; color: var(--color-muted); white-space: nowrap; }
+.after-open { padding-top: 40px; }
+.after-open .limit { margin-top: 24px; padding-left: 44px; font-size: 18px; max-width: calc(52ch + 44px); }
+@media (max-width: 1100px) { .after-open .split > div:first-child { display: none; } }
+@media (max-width: 640px) {
+  .file .gloss { position: static; display: block; white-space: normal; font-size: 13px; }
+  .after-open .limit { padding-left: 0; font-size: 16px; }
+  .peak h2 { font-size: 28px; }
+}

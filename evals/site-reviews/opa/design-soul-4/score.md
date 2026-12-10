@@ -91,7 +91,7 @@ Chosen, and what it did with the middle frame: A. In C's middle frame the three 
 - Shape: the seam, one vertical hairline at 5/12 of the width (moved from 7/12 at build: the decide side holds the code and needs the room), from first screen to footer. Left of it: what asks and enforces (your service, the proxy, the cluster, the agent, the visitor). Right of it: what OPA decides (policy, decision).
 - Behaviour: things cross the seam. A query crosses rightwards as a short arrow; the answer comes back on OPA's side in the signal colour. Every section's hand-over is a crossing.
 - Limit: one text family (Public Sans, the US government's open face, chosen because policy is an institution's word and the face reads as plain administration; Hallmark has no theme using it) and one mono (JetBrains Mono) for Rego, JSON and results only. Ink, paper, OPA blue, one refusal red. No cards, no icons, no shadows, no gradients, no dark band, no carousel.
-- Signal: OPA blue #306cce means "OPA's answer" (decision values, and the Evaluate control that asks for one). Refusal red #b3261e only for a deny reason or `false`. Links are ink, underlined.
+- Signal: OPA blue (#306cce, darkened to #2a62bd for contrast) means OPA allowing (`true`) and is the colour of the Evaluate control that asks; refusal red #b3261e only for a deny reason or `false`. Links are ink, underlined; the three doors at the end are blue because each is an answer.
 - Voice: plain, present tense, OPA's docs voice, the asking side and the answering side named. "Your service asks. OPA decides. Your service enforces." used once, as the hand-over sentence of the orient beat.
 - The one place the rules break: the peak (agent tool calls). The refusal reasons cross the seam and run the full width, at display size: the only time OPA's answer is set on the asking side.
 
@@ -137,18 +137,18 @@ Reference blocks: the logo wall is compressed into one still row at the foot of 
 
 | # | Sentence | Job | The idea here (motif state) | Figure | Emptiness | Ground | Density | View | Height | Hand-over |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 3 | promise + tool | seam introduced; one query crosses, answer `{"allow": true}` in blue | the payments policy and its answer, right | lower left under the headline, to the marks | paper | open | medium | 1 | the marks row sits across the seam at the foot |
+| 1 | 3 | promise + tool | seam introduced; one query crosses, answer `{"allow": true}` in blue | the headline, with the payments policy and its answer opposite | upper right, beside the seam above the policy | paper | open | medium | 1 | the marks row sits across the seam at the foot |
 | 2 | 1, 2 | orient | the decide side is empty: policy still inside the code | one sentence on the ask side | the whole decide side | paper | silent-open | wide | 0.6 | the line "Your service asks. OPA decides. Your service enforces." ends with the arrow crossing |
 | 3 | 4 | show (list of peers) | three layers cross the seam; answers `{"allow": false}`, `true`, then a message | each row's answer | right margin of each row and row gaps | paper | dense | close | 1.6 | Kubernetes row's message ends long and leans into the next |
 | 4 | 5 (lead-in) | silent beat | the seam alone with one sentence on it | "Policy decisions are not limited to simple yes/no or allow/deny answers." | everything around it | paper | silent | wide | 0.6 | the sentence sits on the seam, the peak's tint starts right under it |
 | 5 | 5 | peak (turn just before it) | rule broken: refusal reasons cross to the ask side, full width, large; the tool calls can be toggled and re-evaluated | the two refusal reasons | below the tool-call list | pale OPA blue tint | full | close | 1.2 | the tint stops at a hard edge (the one cut) |
 | 6 | 4 | prove | the owner's three claims split across the seam; video on the ask side | the video thumbnail | right of the claims | paper | medium | medium | 1 | the KubeCon session link crosses the seam |
-| 7 | 6 | return | first frame answered: visitor on the ask side; three doors as answers | the headline "Write your first policy." at hero size | lower right under the doors | paper | open | wide | 0.8 | footer |
+| 7 | 6 | return | first frame answered: visitor on the ask side; three doors as answers | the headline "Now write the first policy for your own software." at hero size | lower right under the doors | paper | open | wide | 0.8 | footer |
 
 Turn is beat: 3→4 (the Kubernetes row). Kind of turn: the thing held back. Until the Kubernetes row every answer is a boolean; from there the answer is a sentence, then a set of sentences.
 Peak is beat: 5. Kind of peak: the one thing the visitor can work (the agent's tool calls, evaluated live), plus the rule break.
 Silent beat: 4.
-First frame and last frame, as a pair, at the same weight: first: "Open Policy Agent decides for your software, at every layer of the stack." with OPA's answer on the right. Last: "Write your first policy." at the same size and same position, the right side holding three answers (Playground, Slack, GitHub) where the first had one.
+First frame and last frame, as a pair, at the same weight: first: "Open Policy Agent decides for your software, at every layer of the stack." with OPA's answer on the right. Last: "Now write the first policy for your own software." at the same size and same position, the right side holding three answers (Playground, Slack, GitHub) where the first had one.
 
 ### Space
 
@@ -157,6 +157,16 @@ Grid: ask | crossing | decide = 5fr | 128px | 7fr. Three vertical lines: the ask
 Distance tiers (inside a unit / between units / between sections): 8 / 24 / 64-112, beats 160 (20x the unit tier).
 Type stance (one size / two far apart / calm headline) and the sizes: calm headline. 48px headline, 34px section heads, 17px body, 13px code, the answer 36px in mono. Public Sans and JetBrains Mono, ligatures off in code.
 First screen: figure is the headline mass with the answer opposite it across the seam; emptiness upper right; order: headline, answer, Evaluate and the input, the marks.
+
+### What the visitor is shown
+
+The one picture only this subject could have: the decision itself drawn as the page's structure: query in, policy, answer out, across the PEP/PDP seam, with real policies and real answers from the Playground.
+Real views of the thing itself, and where each sits: the payments policy and live result (first screen); the API, Envoy, Kubernetes and agent policies with their real outputs (beats 3 and 5); the OPA Introduction video thumbnail (beat 6).
+Proof marks kept (logos, badges, faces), as real files: sixteen organisation SVGs, CNCF mark, OPA mark and wordmark PNGs, the maintainer's face in the real video thumbnail.
+Medium and line: HTML type and one hairline; arrows are the seam's own short strokes. No generated pictures.
+Palette: paper #fcfcfb, ink #1d2327, OPA slate #566366 (from the mark), OPA blue #306cce, refusal red #b3261e, peak tint #ebf2fc (OPA's own contrast background).
+Crop and frame: code at true size, unframed except a single paper-tint field; thumbnail at 16:9, unframed.
+Never in them: generated faces, redrawn logos, fake screenshots, invented outputs.
 
 ## 5. Build
 
@@ -213,13 +223,3 @@ Kept, cut or merged, and why: kept every control, the survey bar, the KubeCon li
 What fresh eyes said, and what changed: not run, packet ready (`design-soul-4/critique/`).
 Made pictures and their prompts: none. Real files only: OPA mark, sixteen organisation SVGs, CNCF SVGs, GitHub and Slack PNGs, the YouTube thumbnail of the OPA Introduction.
 Not checked, placeholders, and what I am unsure of: no fresh eyes yet; the Search and Ask AI controls link to the docs instead of opening their widgets (pagefind and kapa cannot run in a concept); the dropdown lists under Resources and Projects hold only the links found in the home page markup, and the live menus may have more; the theme toggle stores a choice in localStorage; screen-reader pass not done; no test in Safari or Firefox; the logos are unlabelled as on the old page, and I did not verify every organisation against ADOPTERS.md (ten of sixteen appear there); the agent example's third tool call (WebSearch) is taken from the agent docs page, not the home page.
-
-### What the visitor is shown
-
-The one picture only this subject could have: the decision itself drawn as the page's structure: query in, policy, answer out, across the PEP/PDP seam, with real policies and real answers from the Playground.
-Real views of the thing itself, and where each sits: the payments policy and live result (first screen); the API, Envoy, Kubernetes and agent policies with their real outputs (beats 3 and 5); the OPA Introduction video thumbnail (beat 6).
-Proof marks kept (logos, badges, faces), as real files: sixteen organisation SVGs, CNCF mark, OPA mark and wordmark PNGs, the maintainer's face in the real video thumbnail.
-Medium and line: HTML type and one hairline; arrows are the seam's own short strokes. No generated pictures.
-Palette: paper #fcfcfb, ink #1d2327, OPA slate #566366 (from the mark), OPA blue #306cce, refusal red #b3261e, peak tint #ebf2fc (OPA's own contrast background).
-Crop and frame: code at true size, unframed except a single paper-tint field; thumbnail at 16:9, unframed.
-Never in them: generated faces, redrawn logos, fake screenshots, invented outputs.

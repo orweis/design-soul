@@ -1,0 +1,127 @@
+{
+  "slug": "archive",
+  "opens": "tool",
+  "body": "story with a list inside",
+  "scope": "rebuild",
+  "idea": "Everything the Archive holds has two dates, made and saved, so the page goes back along the years the Archive began saving each kind of thing (today, 2005 books, 2000 television, 1996 the web) and ends by saving a page today.",
+  "rules": {
+    "shape": "a sticky strip of 31 years, 1996-2026, its bars drawn from real items-added-per-year counts; every section hangs from one year on it",
+    "behaviour": "everything is dated (counts as of 10 Dec 2026, pictures with made and added dates); scrolling moves the red marker back along the strip, and the last screen returns it to 2026",
+    "limit": "one face (Atkinson Hyperlegible Next); the Archive's own logos and media icons only; no cards with shadows, gradients, stamps, mono or carousels",
+    "signal": "Wayback red #ab2e33 means 'the moment you are looking at' (today's date, the marked year); links stay the Archive's blue",
+    "voice": "a librarian's plain present tense with the date: 'We began a program to digitize books in 2005 and today we scan 3,700 books per day.'"
+  },
+  "story": [
+    "Once a page you relied on was there; then the site changed, or closed.",
+    "Every day people come looking for a book, a broadcast, a program or a page that exists nowhere else now.",
+    "Until the Internet Archive kept a copy, and dated it: more than 1 trillion web pages, 53 million texts, 17 million videos.",
+    "Because of that, it is still being added to today (13,975,421 items so far this year), and it reaches back: books from 2005, television from 2000.",
+    "Until finally you reach 1996, when nobody was saving the web, and see its size against everything else the Archive holds.",
+    "Ever since, the question 'what was there?' has a second half: save what is here now."
+  ],
+  "turn": "Beat 4 (2005, Books): a time turn; the page stops being today and the strip's marker leaves 2026 for the first time, with a full-height real scan of the 1846 Principia title page.",
+  "peak": "Beat 7: the one picture at full width, a drawing to scale: more than 1 trillion web pages as a 702 px dark square beside all 130,272,696 catalogue items as an 8 px square; the only solid field on the page (the rule break).",
+  "habits_used": [
+    "a time line, but horizontal at the top as the where-you-are marker, not a left line with dots: the Wayback Machine's own interface is a year strip with capture bars"
+  ],
+  "shown": {
+    "the_one_picture": "the to-scale squares: 1 trillion web pages vs 130,272,696 catalogue items (archive.org search, 10 Dec 2026)",
+    "real_views": [
+      "working Wayback and catalogue searches in the first screen",
+      "24 real Top Collection images with counts",
+      "Principia 1846 title page scan (item newtonspmathema00newtrich)",
+      "five real 11 September 2001 TV thumbnails from Understanding 9/11",
+      "Save Page Now form in the ending"
+    ],
+    "proof_kept": [
+      "Internet Archive columns logo and wordmark (site SVGs)",
+      "Wayback Machine logo (site SVG)",
+      "nine media icons with counts (site SVGs)"
+    ]
+  },
+  "ending": "The last frame is the first frame's cream Wayback panel again, same red date, logo, headline size and field position: 'See a web page as it was' becomes 'Save a web page as it is' with Save Page Now, and the donate block stands where the catalogue search stood; the strip marker returns to 2026.",
+  "kept": [
+    "header bar with logo, media links, Donate with heart, Sign up, Log in, Upload",
+    "Wayback logo and URL field (amplified to the figure)",
+    "catalogue search with the full category select and Advanced Search",
+    "one-sentence description, verbatim",
+    "nine media counts (amplified)",
+    "Archive News, three dated posts + More posts",
+    "all eight 'New to the Archive?' help links",
+    "all 25 Top Collections with real images and counts",
+    "Save Page Now, Wayback apps and extensions, Archive-It links",
+    "About/Blog/Events/Projects/Help/Donate/Contact/Jobs/Volunteer (moved to footer and phone menu)",
+    "Terms of Service (last updated 12/31/2014), verbatim"
+  ],
+  "cut_or_merged": [
+    "yellow fundraising banner -> header Donate plus the ending's donate block with the $14 fact (seasonal overlay, not the page's design)",
+    "second link bar -> footer and phone menu",
+    "big columns logo in the white box -> cut (repeated the header mark, a second figure)",
+    "help carousel -> plain list merged with Archive News as 'This week' (the carousel hid six of eight links)",
+    "Top Collections wall -> regrouped by medium with the largest collection drawn as the one exception"
+  ],
+  "pictures": [
+    {
+      "file": "after4/assets/c-*.jpg (25)",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after4/assets/principia-1846-title.jpg",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after4/assets/tv-*.jpg (5)",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after4/assets/wayback-logo.svg, ia-columns.svg, ia-wordmark.svg, m-*.svg",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "year strip and peak squares (inline HTML/CSS)",
+      "how": "drawn in code",
+      "prompt": ""
+    }
+  ],
+  "builder": "hallmark",
+  "lint": "Hallmark sloplint --render: first composed run 75 FAIL, 46 REFLEX, 8 WARN; after one fix pass 2 FAIL, 36 REFLEX, 7 WARN (FAIL 26a year-bar focus, since given a 28 px hit area but not re-linted; FAIL 58 words on one screen, overridden: the words are the Archive's list content). Invoked 4 times: 3 on the first state (to read its output grouped), 1 after the fix pass. Overrides recorded in score section 5: 58, 59, 78, 39b, F4, 49b, 25, F15, 26b; the 23 REFLEX 24b spacing findings are left (values with no matching token).",
+  "fresh_eyes": "not run, packet ready",
+  "revision": "",
+  "not_checked": [
+    "web.archive.org unreachable from here: Wayback search and Save Page Now target URLs untested",
+    "catalogue form 'sin' parameter values guessed from the old select labels",
+    "per-year bars use addeddate, which equals air date on some TV records",
+    "screen reader pass",
+    "lint not re-run after the last two small CSS fixes",
+    "before/full.png in the packet has empty ground below about 3,000 px (capture of a shadow-DOM page), not a design gap"
+  ],
+  "skill_notes": {
+    "helped": [
+      "Material step's 'native object and its states' led to the record with two dates (date vs addeddate), which became the idea; the API made it checkable",
+      "'Draw it to scale from the True list' produced the peak (1T vs 130M squares) and kept it honest",
+      "Two-frame sketch judged on the middle frame killed the covers idea quickly: it had to pair help links with unrelated covers",
+      "pictures.md's 'thing itself before the midpoint' pushed me to fetch a real scanned title page and real TV records instead of typesetting the history",
+      "Keep list with prominence forced explicit decisions on the banner, the second link bar and the Terms line",
+      "Rough pass caught the orphaned 2005 heading and the missing strip labels before polishing"
+    ],
+    "unclear_or_missing": [
+      "score.md says a list page has no turn, but 'opens with a tool, story with a list inside' leaves unclear whether the list's own anatomy or the story beats govern tempo in frames 2-4; I did both and frames 2-4 still read as one white texture",
+      "No guidance for a subject whose 'native object' fits two very different things (the Wayback capture vs the library item); I had to merge them",
+      "space.md demands the first screen's open side be 'a planned field the headline faces into', but gives no test of when a field is planned versus bare; my right five columns are probably bare",
+      "look.js returned empty text for a shadow-DOM page and the live strip showed 4 empty frames; the skill does not warn about this",
+      "The rule 'fix lint once, run once more' conflicts with Hallmark's 'fix every FAIL and re-run until clean'; I followed the skill",
+      "'Signal colour has one meaning' vs the Wayback logo's own red: had to decide that a kept mark's colour doesn't count"
+    ],
+    "ignored": [
+      "Hallmark's hero word and word budgets (owner's list content, recorded)",
+      "Hallmark's fresh-context hero and finish reviews (step 7 is the review)",
+      "Hallmark log entry (theme.mjs log writes to .hallmark/; brief forbids writing outside my folders, so skipped)",
+      "Did not run a second rough-pass look.js separately; the first build render served as the rough pass and was saved as studies/rough-*"
+    ],
+    "cost": "Hallmark lint's colour-literal and spacing-token findings (about 40 FAILs) took a full pass for no visible change. Getting facts out of a shadow-DOM site took real effort that the skill's look step assumes is free. Three first-screen studies were cheap and useful."
+  }
+}
