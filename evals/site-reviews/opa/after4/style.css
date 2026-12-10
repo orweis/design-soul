@@ -144,6 +144,9 @@ code { font-size: 0.9em; }
 .side-label .q { font-weight: 400; color: var(--color-ink-2); }
 .hint { font-size: var(--size-small); color: var(--color-muted); margin-top: var(--gap-unit); }
 
+pre.rego, pre.json, .kv, code, .q, .answer {
+  font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0;
+}
 pre.rego, pre.json {
   font-size: var(--size-code); line-height: 1.6; tab-size: 4; color: var(--color-ink);
   overflow-x: auto; white-space: pre; padding: 0;
@@ -203,7 +206,9 @@ pre.json { color: var(--color-ink-2); }
 .layers-head { grid-row: 1; margin-bottom: 96px; }
 .layers-head p { margin-top: var(--gap-group); color: var(--color-ink-2); max-width: 32em; }
 .layers .cross { grid-row: 1 / span 4; }
-.layer { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; padding-bottom: 112px; }
+.layer { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; padding-bottom: 80px; }
+.layer + .layer-turn { padding-top: 64px; }
+.layer-turn { padding-bottom: 48px; }
 .layer > .ask { grid-column: 1; }
 .layer > .decide { grid-column: 3; }
 .layer > .cross { grid-row: 1; margin-top: 0; }
@@ -212,10 +217,10 @@ pre.json { color: var(--color-ink-2); }
 .layer .layer-name { margin-bottom: var(--gap-unit); }
 .layer .ask > p:not(.layer-name):not(.side-label) { color: var(--color-ink-2); margin-bottom: var(--gap-group); max-width: 30em; }
 .layer-name { font-size: 1.25rem; font-weight: 700; color: var(--color-ink); }
-.layer-turn .answer-msg { font-size: 1.375rem; line-height: 1.35; }
+.layer-turn .answer-msg { font-size: 1.75rem; line-height: 1.25; font-family: var(--font-body); font-weight: 700; letter-spacing: -0.01em; }
 
 /* 4. Silent beat */
-.silent { padding-block: 112px 176px; }
+.silent { padding-block: 96px 160px; }
 .silent-line { grid-column: 3; font-size: 2.75rem; line-height: 1.12; font-weight: 600; letter-spacing: -0.015em; max-width: 14em; }
 .silent .cross { grid-row: 1; }
 
@@ -287,7 +292,8 @@ pre.json { color: var(--color-ink-2); }
 
 /* The phone: the seam turns horizontal, ask above, answer below */
 @media (max-width: 860px) {
-  :root { --gutter: 20px; --gap-beat: 96px; --size-xl: 2.25rem; --size-l: 1.625rem; }
+  :root { --gutter: 20px; --gap-beat: 96px; --size-xl: 2rem; --size-l: 1.625rem; }
+  .opening .lede { font-size: 1rem; margin-top: 12px; }
   .nav { display: none; }
   .menu { display: block; margin-left: auto; position: relative; }
   .menu summary { list-style: none; cursor: pointer; border: 1px solid var(--color-rule); padding: 6px 14px; font-size: var(--size-small); font-weight: 600; }
@@ -297,7 +303,7 @@ pre.json { color: var(--color-ink-2); }
   .beat, .foot-row { grid-template-columns: minmax(0, 1fr); }
   .beat > .ask, .beat > .decide, .layer > .ask, .layer > .decide, .foot-legal, .foot-cncf, .silent-line { grid-column: 1; }
   .layer { grid-template-columns: minmax(0, 1fr); padding-bottom: 72px; }
-  .cross, .layer > .cross { grid-column: 1; grid-row: auto; margin: 0; height: 56px; align-self: auto; }
+  .beat .cross, .opening .cross, .peak .cross, .layer > .cross { grid-column: 1; grid-row: auto; margin: 0; height: 56px; align-self: auto; }
   .cross::before { left: 0; right: 0; top: 50%; bottom: auto; border-left: 0; border-top: var(--seam-line) solid var(--color-rule); }
   .cross .arrow, .opening .cross .arrow, .peak .cross .arrow, .layer > .cross .arrow { left: 0; top: 22px; transform: rotate(90deg); transform-origin: 6px 6px; width: 34px; }
   .layers .cross, .silent .cross { display: none; }
