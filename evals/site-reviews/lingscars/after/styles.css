@@ -43,7 +43,7 @@ body { font-feature-settings: "tnum" 0; }
 .board { padding-block: var(--space-xl) var(--space-3xl); }
 .board-in { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: var(--space-2xl); align-items: start; }
 .board-side { position: sticky; top: var(--space-lg); display: grid; gap: var(--space-md); }
-h1 { font-weight: 900; font-size: clamp(2.75rem, 3.2vw + 1.2rem, 4.5rem); line-height: 0.98; letter-spacing: -0.025em; max-width: 9ch; color: var(--color-ink); }
+h1 { font-weight: 900; font-size: clamp(2.75rem, 3.2vw + 1.2rem, 4.5rem); line-height: 0.98; letter-spacing: -0.025em; max-width: 12ch; color: var(--color-ink); }
 .lede { font-size: var(--text-lead); color: var(--color-ink-2); }
 
 .search { display: grid; gap: var(--space-sm); margin-top: var(--space-xs); }
@@ -68,6 +68,10 @@ h1 { font-weight: 900; font-size: clamp(2.75rem, 3.2vw + 1.2rem, 4.5rem); line-h
 .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 .result { min-height: 1lh; color: var(--color-ink-2); font-size: var(--text-sm); }
 .result a { color: var(--color-money); font-weight: 600; }
+.lead-slide { margin: 0; }
+.lead-slide a { display: block; border-radius: var(--radius-block); }
+.lead-slide a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.lead-slide img { width: 100%; height: auto; }
 
 /* One offer row: car, name, price, then the term blocks */
 .offers { list-style: none; margin: 0; padding: 0; display: grid; }
@@ -103,7 +107,7 @@ h1 { font-weight: 900; font-size: clamp(2.75rem, 3.2vw + 1.2rem, 4.5rem); line-h
 .slides { padding-block: var(--space-3xl); background: var(--color-paper) url("assets/paisley.webp") center / 960px auto repeat; }
 .slides h2, .ways h2, .faq h2, .brands h2 { font-weight: 900; font-size: var(--text-section); line-height: 1.02; letter-spacing: -0.02em; max-width: 20ch; }
 .slides h2 { display: inline-block; background: var(--color-paper); padding: var(--space-xs) var(--space-md); border-radius: var(--radius-block); }
-.slide-grid { margin-top: var(--space-xl); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); }
+.slide-grid { margin-top: var(--space-xl); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); }
 .slide { margin: 0; display: grid; gap: var(--space-sm); }
 .slide img { width: 100%; height: auto; }
 .slide figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-xs) var(--space-md); background: var(--color-paper); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-block); }
@@ -187,8 +191,9 @@ h1 { font-weight: 900; font-size: clamp(2.75rem, 3.2vw + 1.2rem, 4.5rem); line-h
   .menu ul { position: absolute; z-index: var(--z-dropdown); top: calc(100% + var(--space-xs)); left: 0; min-width: 14rem; list-style: none; margin: 0; padding: var(--space-xs) 0; background: var(--color-sheet); border: 1px solid var(--color-sheet-rule); border-radius: var(--radius-block); }
   .menu li a { display: block; padding: var(--space-sm) var(--space-md); }
   .board-in { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
-  .board-side { position: static; }
-  .slide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .board-side { display: contents; }
+  .board-side h1 { order: 1; } .board-side .lede { order: 2; } .search { order: 3; } .offers { order: 4; } .lead-slide { order: 5; }
+  .board-in { gap: var(--space-md); }
   .offers-more { grid-template-columns: minmax(0, 1fr); }
   h1 { max-width: 14ch; }
   .people-in, .faq-in { grid-template-columns: minmax(0, 1fr); }
@@ -196,10 +201,10 @@ h1 { font-weight: 900; font-size: clamp(2.75rem, 3.2vw + 1.2rem, 4.5rem); line-h
   .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 40rem) {
-  .mast-in { gap: var(--space-xs) var(--space-sm); min-height: 72px; flex-wrap: wrap; }
+  .mast-in { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "logo phone" "menu wa"; align-items: center; gap: var(--space-xs) var(--space-sm); min-height: 72px; }
+  .logo { grid-area: logo; } .nav { grid-area: menu; } .call { display: contents; }
+  .call-phone { grid-area: phone; justify-self: end; } .call-wa { grid-area: wa; justify-self: end; }
   .logo img { width: 132px; }
-  .nav { order: 3; flex: 0 0 auto; }
-  .call { margin-left: auto; }
   .call-phone { font-size: var(--text-lg); }
   .call-wa { font-size: var(--text-xs); }
   .board { padding-top: var(--space-lg); }

@@ -6,6 +6,7 @@
 /* Hallmark · dismissed 3 · the border-left on .tuple .edge is the drawn link between two graph nodes in the tuple diagram, not a card stripe */
 /* Hallmark · dismissed 19 · "All rights reserved" is the Linux Foundation legal sentence carried verbatim from the site */
 /* Hallmark · answered F1 · the straight quotes are inside JSON code, {"allowed":true}, where typographic quotes would be wrong */
+/* Hallmark · dismissed 58 · the 88-word window straddles the facts list and the CNCF statement, two sections counted together across one seam */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -194,3 +195,12 @@ section { scroll-margin-top: var(--space-xl); }
 }
 .steps a { white-space: nowrap; }
 @media (max-width: 40rem) { .steps a { font-size: var(--text-md); } }
+.diagram .chain { display: none; }
+@media (max-width: 40rem) {
+  .diagram svg { display: none; }
+  .diagram .chain { display: grid; color: var(--color-ink); }
+  .diagram .chain .node::before, .diagram .chain .edge { background-color: transparent; }
+  .diagram .chain .node::before { background: var(--color-ink); }
+  .diagram .chain .edge { border-left-color: var(--color-ink); }
+  .quick .code { padding-right: var(--space-lg); padding-top: var(--space-3xl); }
+}
