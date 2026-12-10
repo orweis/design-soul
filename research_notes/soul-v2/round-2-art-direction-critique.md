@@ -1,8 +1,8 @@
 # Round 2: art direction critique
 
-Method: I looked only at the pixels. For each site I compared `before/` and `after2/` desktop folds, cut the full-page renders into two-viewport slices, made 220px strips of before and after side by side, and put all twelve mobile folds on two contact sheets. Hacker News and Berkshire were left alone on purpose and are not reviewed. Lingscars and Gutenberg get shorter entries.
+Method: pixels only. For each site I looked at the before and after folds, two-viewport slices of the full renders, 220px before/after strips, and contact sheets of the mobile folds. Hacker News and Berkshire were left alone on purpose and are not reviewed.
 
-The short version: the owner is right. Every page has a good first screen. Almost no page has a second act. The redesigns are **a hero with a strong idea, followed by the original site's section inventory set in a neat house template**. The idea is decided once, at the top, and the rest of the page is "lay out the content". That is the whole soul problem in one sentence, and most of the other faults follow from it.
+The short version: the owner is right. Every page has a good first screen, and almost none has a second act. Each redesign is **a hero with a strong idea, followed by the original site's section inventory set in a neat house template**. The idea is decided once, at the top, and the rest of the page is "lay out the content". Most of the other faults follow from that.
 
 ---
 
@@ -64,11 +64,11 @@ The short version: the owner is right. Every page has a good first screen. Almos
 
 ### Keycloak
 
-1. **Gestalt.** Centered hero over the original low-poly gradient, with a 3D Keycloak mark in the lower right that is clipped and smeared along its bottom edge (an image artefact in the most visible spot). The page is the classic zig-zag: text left / picture right, then picture left / text right, five times. I count at least seven left edges in the strip (52, 72, 115, 293, 323, 471, 486 in half-scale pixels).
-2. **Negative space.** Each feature block is sized to its content, so space is whatever is left over. The "Standard Protocols" light-weight large paragraph is the one place with scale contrast.
-3. **Theme.** None beyond "low-poly at the top and bottom". The redesign kept the original's content and order and changed its type and padding.
-4. **Arc.** Bookended (low-poly hero, low-poly "Start Keycloak" panel), with a feature list in between. The bookend is the only intentional shape.
-5. **Finish.** The nav logo icon overlaps the wordmark. Old flat diagrams (server icons, "Sign in with Google+" buttons) sit beside crisp new type. Product screenshots have three different shadow treatments.
+1. **Gestalt.** A centered hero over the original low-poly gradient, with a 3D mark in the lower right that is clipped and smeared along its bottom edge, an artefact in the most visible spot. Then the classic zig-zag (text/picture, picture/text) five times. I count at least seven left edges.
+2. **Negative space.** Each block is sized to its content, so space is what is left over. Only the light-weight "Standard Protocols" paragraph has scale contrast.
+3. **Theme.** None beyond low-poly at the top and bottom. The content and order are the original's.
+4. **Arc.** A bookend around a feature list.
+5. **Finish.** The nav icon overlaps the wordmark. Old flat diagrams ("Sign in with Google+") sit beside crisp new type. The screenshots have three different shadow treatments.
 6. **Verdict.** A careful tidy-up, not a redesign. *For soul, the page needs one idea at all, for example the single sign-in screen as the hero object, with each section showing what that one login now unlocks.*
 
 ### OpenFGA
@@ -100,7 +100,7 @@ The short version: the owner is right. Every page has a good first screen. Almos
 
 ### Gutenberg (shorter)
 
-The hero has a genuine idea: the shelf along the bottom runs from **No. 1, Dec 1, 1971** to **No. 80012, Dec 3, 2026** with a gap between them, so the archive's whole history fits in one line. But the headline is centered over a busy engraved library, a white notice box floats under the search, and the original logo sits in a pale box glued to a light-blue nav band. The "Most Popular" dark band of real covers is strong. Then the page reverts to boxed links, a bordered sticker panel, a small bookcase engraving and a three-column footer. On mobile the nav wraps to three lines. *For soul: let the numbered shelf be the page's measuring line and end at No. 80012 with "add the next one" (volunteer).*
+A genuine idea: the shelf runs from **No. 1, Dec 1, 1971** to **No. 80012, Dec 3, 2026**, the archive's history in one line. But the headline is centered over a busy engraving, a notice box floats under the search, and the old logo sits in a pale box on a light-blue band. The dark "Most Popular" band of real covers is strong, and then the page reverts to boxes, a small engraving and a footer. *For soul: let the numbered shelf be the page's measuring line and end at No. 80012 with "add the next one" (volunteer).*
 
 ### Lingscars (shorter)
 
@@ -188,12 +188,7 @@ Keeping the maximalism was the right call, and the paisley, the Ling cut-outs an
 
 ### 8. Finish faults (cost: medium, cumulatively this is what makes it feel "AI")
 
-- Multiple left edges: Keycloak about 7, Phean about 5, Casbin's logo grid inset about 10px.
-- Default or fallback rendering: SQLite browser buttons and a DejaVu-like body, Casbin's wrapped "Ctrl K", Gutenberg's three-line mobile nav.
-- Tiny grey meta text (12–13px) in long runs (Permit's dark sections).
-- Pill badges in many colours (Phean). Spell-check-like squiggle underlines (Casbin).
-- Picture artefacts in prominent positions (the Keycloak logo smear) and collisions (the Cerbos chip).
-- **Render checks:** count distinct x-positions of left text edges at the 1440 width, aiming for 3 or fewer. Compute rendered font-family to catch fallbacks. List font sizes in use, aiming for 6 or fewer. Check unstyled form controls. Inspect the fold at 2× for artefacts. Check the 390px fold for nav wrapping.
+Evidence: multiple left edges (Keycloak about 7, Casbin's grid inset about 10px), fallback rendering (SQLite's buttons and body font, Casbin's wrapped "Ctrl K", Gutenberg's three-line mobile nav), long runs of 12–13px grey text (Permit), artefacts and collisions (the Keycloak smear, the Cerbos chip). **Render checks:** 3 or fewer left-edge x-positions at 1440, 6 or fewer font sizes, computed font-family to catch fallbacks, no unstyled controls, the fold inspected at 2×, and the 390px nav checked for wrapping.
 
 ---
 
@@ -209,27 +204,11 @@ Keeping the maximalism was the right call, and the paisley, the Ling cut-outs an
 
 ## What it should check on the render
 
-- Narrow strip (220px) of the full page: can a viewer point to the turn and the climax? Are the section heights varied?
-- Theme presence count per screen (≥60%).
-- Containers per screen (≤3), equal-weight grids per page (≤2), band changes (≤5).
-- One dominant mass per screen, named and verified.
-- Luminance variance under display type. Element collisions.
-- Left-edge count, font-size count, font fallback, unstyled controls.
-- All generated pictures on one contact sheet for style consistency, plus artefact inspection at 2×.
-- Fold and last screen side by side.
-- 390px fold: nav wrap, type over picture, cropped marks.
+Use the 220px strip to find the turn and the climax and to see whether section heights vary. Check theme presence per screen (≥60%), containers per screen (≤3), equal grids (≤2), band changes (≤5), one named dominant mass per screen, luminance under display type, collisions, left edges, font sizes and fallbacks, unstyled controls, a contact sheet of all pictures, the fold beside the last screen, and the 390px fold.
 
 ## What it should forbid
 
-- Copying the source's section order and count unchanged.
-- A theme that appears only in the hero and one other place.
-- More than two consecutive sections with the same opening pattern.
-- Equal-weight grids of 3+ items with no dominant item, more than twice per page.
-- Logo tiles. Bordered FAQ stacks. Cards laid over a picture's focal point.
-- Inset rounded pictures inside text sections. Mixed picture grammars.
-- Headlines that repeat the nav brand. Mission copy above the headline.
-- Stock tech textures (plexus networks, low-poly gradients) unless they are the brand's existing asset *and* are used as the device.
-- Ending on a generic CTA band that does not answer the opening.
+Copying the source section list unchanged. A hero-only theme. Three consecutive sections with the same opening. Logo tiles, bordered FAQ stacks, and cards over a picture's focal point. Inset pictures in text sections and mixed picture grammars. Headlines that repeat the nav brand, and mission copy above the headline. Stock tech textures (plexus, low-poly) unless they are the brand's asset *and* the device. A generic CTA ending.
 
 ---
 

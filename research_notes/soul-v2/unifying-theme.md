@@ -8,17 +8,15 @@ Research note for the Design Soul rewrite. Claims are marked **[read]** where I 
 
 **Ogilvy's test for a big idea** has five questions: "Did it make me gasp when I first saw it? Do I wish I had thought of it myself? Is it unique? Does it fit the strategy to perfection? Could it be used for 30 years?" ([Goodreads, *Ogilvy on Advertising*](https://www.goodreads.com/work/quotes/627791)) **[read]**. Alex Murrell restates it as reach: big ideas "go long, spreading across campaigns... go wide, spreading across channels". He quotes Ryan and Montague, "Big ideas sprawl" ([alexmurrell.co.uk](https://alexmurrell.co.uk/articles/whats-the-big-idea)) **[read]**. Applied to a web page, "wide" means the idea reaches every component and not only the hero.
 
-**George Lois** puts the words first. NPR's coverage of *Damn Good Advice* says that for Lois "the words must come first", and a big idea must be expressed in words that "bristle with visual possibilities" ([NPR](https://www.npr.org/2012/03/19/148764719/damn-good-advice-from-one-of-the-real-mad-men); [Philstar](https://philstar.com/lifestyle/business-life/2014/01/20/1280265/only-good-thing-do-good-advice-pass-it-on)) **[summary]**.
+**George Lois:** "the words must come first", in words that "bristle with visual possibilities" ([NPR](https://www.npr.org/2012/03/19/148764719/damn-good-advice-from-one-of-the-real-mad-men)) **[summary]**. **Paul Rand:** "A logo derives its meaning from the quality of the thing it symbolizes, not the other way around... what it means is more important than what it looks like" ([paulrand.design](https://www.paulrand.design/writing/articles/1991-logos-flags-and-escutcheons.html)) **[read]**. So the idea has to come from the subject's truth; a clever form attached to nothing is not an idea.
 
-**Paul Rand** adds a caution: "A logo derives its meaning from the quality of the thing it symbolizes, not the other way around... what it means is more important than what it looks like." He also writes that "simple ideas, as well as simple designs are, ironically, the products of circuitous mental purposes" ([paulrand.design](https://www.paulrand.design/writing/articles/1991-logos-flags-and-escutcheons.html)) **[read]**. For the skill, this means the idea has to come from the subject's truth. A clever form attached to nothing does not count as an idea.
+**Michael Bierut on the Hillary for America mark.** The goal was "a symbol that you could change every day", which "requires something very simple": "a very simple H with an arrow going through it... giving us a way to kind of point that H at other things", "just some straight lines, some 90-degree angles, some 45-degree angles and two primary colors" ([99% Invisible transcript](https://99percentinvisible.org/episode/negative-space-logo-design-michael-bierut/transcript)) **[read]**. In the same interview he defends the idiosyncratic Met logo because the museum "is a big complicated, idiosyncratic place... Something clean and simple wouldn't be doing it justice". The right amount of simplicity depends on the subject.
 
-**Michael Bierut on the Hillary for America mark.** The goal was "a symbol that you could change every day", which "requires something very simple". The result was "a very simple H with an arrow going through it... giving us a way to kind of point that H at other things". He wanted it "so simple that a first grader could do it with construction paper". He describes it as "just some straight lines, some 90-degree angles, some 45-degree angles and two primary colors" ([99% Invisible transcript](https://99percentinvisible.org/episode/negative-space-logo-design-michael-bierut/transcript)) **[read]**. In the same interview he defends the idiosyncratic Met logo: the museum "is a big complicated, idiosyncratic place... Something clean and simple wouldn't be doing it justice." In other words, the right amount of simplicity depends on the subject. Bierut's advice from a lecture is that when an idea isn't working, "push it further" instead of starting another ([Azure](https://www.azuremagazine.com/article/the-lazy-designers-guide-to-success/)) **[summary]**.
-
-**How agencies reach the idea.** The Collins and Instrument cases follow the same steps: find a product truth, widen it into a value, and turn that value into a visual behaviour.
-- **Collins for Dropbox.** "extrapolate a beloved characteristic in the product into a larger value": syncing files became "syncing teams". This was visualised as "unexpected combinations", a system that "emphasizes non-conventional collisions" of colour, type, art and photography ([Collins](https://wearecollins.com/work/dropbox)) **[read]**.
-- **Instrument for Dropbox.** The team went "back to basics: finding the essential truth about Dropbox". The insight was that customers "care about their files". The platform became "For All Things Worth [Blank]", delivered with "a simple and scalable design language" and a playbook ([Instrument](https://instrument.com/work/dropbox-brand-campaign)) **[read]**.
-- **Collins for Mailchimp.** The firm held every element to one balance, "between the sophisticated and the surreal", and based the illustration on outsider art because Mailchimp was an outsider in Silicon Valley ([Collins](https://wearecollins.com/work/mailchimp)) **[read]**.
-- **Wolff Olins for Unilever.** The agency drove the brand from one idea, "adding vitality to life". For Tate it made an identity that is "changing but always" recognisable ([search summary](https://www.wolffolins.com/about)) **[summary]**.
+**How agencies reach the idea.** The cases follow the same steps: find a product truth, widen it into a value, and turn that value into a visual behaviour.
+- **Collins for Dropbox:** "extrapolate a beloved characteristic in the product into a larger value". Syncing files became "syncing teams", visualised as a system that "emphasizes non-conventional collisions" of colour, type, art and photography ([Collins](https://wearecollins.com/work/dropbox)) **[read]**.
+- **Instrument for Dropbox:** "finding the essential truth" (customers "care about their files") became "For All Things Worth [Blank]", delivered with "a simple and scalable design language" and a playbook ([Instrument](https://instrument.com/work/dropbox-brand-campaign)) **[read]**.
+- **Collins for Mailchimp:** every element holds one balance, "between the sophisticated and the surreal" ([Collins](https://wearecollins.com/work/mailchimp)) **[read]**.
+- **Wolff Olins for Unilever:** one idea, "adding vitality to life" ([search summary](https://www.wolffolins.com/about)) **[summary]**.
 
 ## 2. Concept, style and mood board
 
@@ -37,12 +35,7 @@ Phillips and McQuarrie's 2004 typology sorts visual metaphor by structure ([summ
 - **Fusion.** Two things are merged into one image. It is the hardest to comprehend in tests ([Marketing Management Journal](https://marketingmanagementjournal.scholasticahq.com/article/151065.pdf)) **[summary]**.
 - **Replacement.** One thing appears where the other is expected. Tilburg found that a replacement placed in the target's own context (a diamond on a toothbrush) scored highest on fluency and pleasure.
 
-For a web page I add three kinds by what the metaphor governs (synthesis):
-- **Structural.** The layout is the metaphor. Examples: the page is a container, a timeline, a map.
-- **Material.** The surfaces are the metaphor: paper, wood type, water, glass.
-- **Behavioural.** The motion and interaction are the metaphor. Examples: things collide, sync, point, fill. Isabel Moranta's portfolio used blur as a metaphor for the uncertainty of going independent ([Codrops](https://tympanus.net/codrops/?p=83094)) **[summary]**.
-
-Behavioural metaphors reach the most components, because buttons, loaders and hovers all behave. This makes them the best choice for a page.
+For a web page I add three kinds by what the metaphor governs (synthesis): **structural** (the layout is the metaphor: container, timeline, map), **material** (the surfaces: paper, wood type, water) and **behavioural** (motion and interaction: things collide, point, fill). Isabel Moranta's portfolio used blur as a metaphor for the uncertainty of going independent ([Codrops](https://tympanus.net/codrops/?p=83094)) **[summary]**. Behavioural metaphors reach the most components, because buttons, loaders and hovers all behave.
 
 ## 4. A design language as a few generative rules
 
@@ -51,19 +44,16 @@ The strongest identities are short rule sets, not asset lists.
 - **MIT Media Lab (Pentagram).** One 7×7 grid generates the ML monogram and glyphs for 23 research groups, "an interrelated system of glyphs that at once establishes a fixed identity... but celebrates the diversity" ([Pentagram](https://www.pentagram.com/work/mit-media-lab)) **[read]**.
 - **Mastercard (Pentagram).** "The entire identity is built using the core elements found in the logo: geometry and color". Graphic shapes have "parameters that enable the creation of an infinite series of varied yet connected graphic patterns". Even the wordmark's letters "each contain a portion of the circle (even 'm' and 't')". The orange overlap is the midpoint of the palette ([Pentagram](https://www.pentagram.com/work/mastercard)) **[read]**. That is three rules (circle, overlap, warm grey ground) reaching down to letterforms.
 - **Boxy (Koto).** The team "ignored the brutal beauty of the corrugated metal" and took "the overall form, a bright red rectangle", which they put "at the centre of every piece of branded communication" ([Creative Boom](https://www.creativeboom.com/work/koto-rebrands-boxy/)) **[read]**. Discarding the tempting secondary motif is part of the discipline.
-- **Coda (Koto).** The "C" of the logomark is woven "through almost every aspect of the identity" ([Branding in Asia](https://www.brandinginasia.com/how-koto-partnered-with-coda-to-reposition-the-brand-to-reflect-its-growth/)) **[summary]**.
-- **Martin Lorenz (TwoPoints).** He designs "systems made from rules that could be adapted and manipulated", and says "a visual system can be turned into a program... which generates the deliverables for you". His argument for code is that a manual "can always be misinterpreted or even ignored, whereas a program just generates what it's told" ([Eye on Design](https://eyeondesign.aiga.org/what-the-heck-are-flexible-visual-identities-will-they-replace-logo-centric-design/)) **[read]**. For an AI agent this means writing the concept as CSS custom properties and component rules, not as prose.
-- **Dynamic Identities** (van Nes et al.) sorts flexible systems into six types: Container, Wallpaper, DNA, Formula, Customised and Generative ([issuu](https://issuu.com/bis_publishers/docs/dynamic_identities/7)) **[summary]**. For web pages, Formula (one rule with variable inputs) and DNA (a small toolbox recombined) are the useful types.
+- **Martin Lorenz (TwoPoints).** He builds "systems made from rules that could be adapted and manipulated": "a visual system can be turned into a program... which generates the deliverables for you", because a manual "can always be misinterpreted or even ignored, whereas a program just generates what it's told" ([Eye on Design](https://eyeondesign.aiga.org/what-the-heck-are-flexible-visual-identities-will-they-replace-logo-centric-design/)) **[read]**. For an agent: write the concept as CSS tokens and component rules, not prose. *Dynamic Identities* (van Nes et al.) names six system types (Container, Wallpaper, DNA, Formula, Customised, Generative); Formula and DNA suit web pages ([issuu](https://issuu.com/bis_publishers/docs/dynamic_identities/7)) **[summary]**.
 
 The pattern across these cases (synthesis): a working language has **one shape, one behaviour, one constraint**, and sometimes a signature material. Each is written as a rule with an input: "every container is the red rectangle, at any size", "the arrow points at the subject of this section", "only two colours plus the ground".
 
 ## 5. One idea, everywhere: the red thread through a site
 
 What the cases show for digital work:
-- **Collins' Dropbox case** lists pressure-testing "across every touchpoint and context—from app tiles to billboards". It names a "logic function embedded in the identity system to ensure brand coherence" and a "signature animation style" as a consistent motion language ([Collins](https://wearecollins.com/work/dropbox)) **[read]**. Motion is treated as part of the idea, not added on top.
-- **Mailchimp's Collins system** includes a "logic of function that translates identity components built for marketing communications into elements engineered for product interfaces" ([Collins](https://wearecollins.com/work/mailchimp)) **[read]**. Here the idea is required to reach the UI, not only the marketing.
-- **Locomotive's "Au fil de l'eau"** for Longueuil takes water as both subject and structure. It is a three-part past/present/future flow where "transitions... naturally guide the user through the centuries" and the end is a pledge ([Locomotive](https://locomotive.ca/en/work/au-fil-de-l-eau)) **[read]**. Here the idea also drives the arc.
-- **Linear's design lead on incremental redesigns:** "If you update just one module or view at a time, the overall experience becomes more disjointed... you have to consider all the needs simultaneously" ([Linear](https://linear.app/now/a-design-reset)) **[read]**. This is the product version of the failure where each section is decorated separately.
+- **Collins for Dropbox** pressure-tests "across every touchpoint and context—from app tiles to billboards" and treats a "signature animation style" as part of the system ([Collins](https://wearecollins.com/work/dropbox)) **[read]**. For Mailchimp, a "logic of function... translates identity components built for marketing communications into elements engineered for product interfaces" ([Collins](https://wearecollins.com/work/mailchimp)) **[read]**. In both, the idea has to reach motion and UI, not only marketing.
+- **Locomotive's "Au fil de l'eau"** takes water as both subject and structure: a past/present/future flow where "transitions... naturally guide the user through the centuries" ([Locomotive](https://locomotive.ca/en/work/au-fil-de-l-eau)) **[read]**.
+- **Linear:** "If you update just one module or view at a time, the overall experience becomes more disjointed" ([Linear](https://linear.app/now/a-design-reset)) **[read]**. This is the product version of decorating each section separately.
 
 **Where the thread must run** (synthesis, each a checkable slot):
 1. Hero.
@@ -85,9 +75,9 @@ The small slots (10–13) are where amateurs stop. Bierut's point about the FedE
 
 ## 6. Unity with variety, and the surprise that proves the rule
 
-The Public Theater shows the mechanism. The rule (wood type, active juxtaposition, few colours) stays fixed while each season changes one parameter: handwriting mixed in, a fluorescent red on three words, an all-pastel year ([Pentagram](https://www.pentagram.com/work/the-public-theater)) **[read]**. Mastercard: "infinite arrangements, each different from the next, though all part of the same visual system" ([Pentagram](https://www.pentagram.com/work/mastercard)) **[read]**. Murrell: "The familiar is kept fresh. The same idea is pushed in different directions" ([alexmurrell.co.uk](https://alexmurrell.co.uk/articles/whats-the-big-idea)) **[read]**.
+At the Public Theater the rule (wood type, active juxtaposition, few colours) stays fixed while each season changes one parameter: handwriting mixed in, fluorescent red on three words, an all-pastel year ([Pentagram](https://www.pentagram.com/work/the-public-theater)) **[read]**. Mastercard: "infinite arrangements, each different from the next, though all part of the same visual system" ([Pentagram](https://www.pentagram.com/work/mastercard)) **[read]**.
 
-Operational form (synthesis): vary **one parameter per section** (scale, colour, density, direction) and keep the rule. Once per page, break the rule visibly: one deliberate exception at the climax. Example: the only full-bleed instance of the shape, or the only place the arrow turns back. The exception only reads as a surprise if the rule was obeyed everywhere else. With no rule there is nothing to break, and with constant exceptions the page has no rule.
+Operational form (synthesis): vary **one parameter per section** (scale, colour, density, direction) and keep the rule. Break the rule visibly once, at the climax: the only full-bleed instance of the shape, or the only place the arrow turns back. The exception reads as a surprise only if the rule held everywhere else.
 
 ## 7. Constraint produces identity
 
@@ -99,63 +89,49 @@ The Public's limit of two or three colours, Bierut's "two primary colors" and 45
 
 ## 8. Naming the concept and using it as a decision rule
 
-Write the concept as a two-part phrase: **subject truth + visual verb**. Examples:
-- "Teams in sync → things that collide and combine" (Dropbox).
-- "Pointing forward → an H that points" (Hillary).
-- "Street noise → type that jostles" (Public).
-- "Always there → the red box, everywhere" (Boxy).
-
-Then turn it into a gatekeeper question for every choice: "Would the jostling-type theatre do a centred, polite card grid?" If the answer is no, the choice changes. Gill: "No image or color or typeface is always good or always bad. What makes it good is if it's the best... that says exactly what you want to say. Otherwise forget it" ([designmanifestos.org](https://designmanifestos.org/bob-gill-otherwise-forget-it)) **[read]**.
+Write the concept as **subject truth → visual verb**: "teams in sync → things that collide" (Dropbox), "forward → an H that points" (Hillary), "street noise → type that jostles" (Public), "always there → the red box" (Boxy). Then use it as a gatekeeper question for every choice: "Would the jostling-type theatre do a centred, polite card grid?" If not, the choice changes. Gill: "No image or color or typeface is always good or always bad. What makes it good is if it's the best... that says exactly what you want to say. Otherwise forget it" ([designmanifestos.org](https://designmanifestos.org/bob-gill-otherwise-forget-it)) **[read]**.
 
 ## 9. Testing whether a concept is real
 
-1. **Phone test (Gill).** Can the idea be explained in one sentence, without the image, to someone who has never seen it? ([Eye on Design](https://eyeondesign.aiga.org/what-made-bob-gill-so-brilliant/)) **[read]**
-2. **Generativity test (synthesis, after Lorenz and Mastercard).** Ask the concept the next ten questions: button, empty state, 404, table, testimonial, pricing, footer, favicon, loader, image crop. If it answers fewer than eight without help, it is a theme, not a concept.
-3. **Stranger test.** Show the rendered page and ask for the idea in five words. Pass if the answer matches the stated phrase in meaning.
-4. **Removal test.** Delete the motif rule from the CSS. If fewer than half the components change, the idea was decoration.
-5. **Swap test.** Apply the concept to a competitor's content. If it fits as well, it is a style.
-6. **Ogilvy's 30-year question, scaled down.** Could the rule generate next year's campaign page without being redesigned? ([Goodreads](https://www.goodreads.com/work/quotes/627791)) **[read]**
+1. **Phone test (Gill):** one sentence, without the image, to someone who has never seen it.
+2. **Generativity test (synthesis):** ask the concept the next ten questions (button, empty state, 404, table, testimonial, pricing, footer, favicon, loader, image crop). Fewer than eight answers means it is a theme, not a concept.
+3. **Stranger test:** show the render and ask for the idea in five words.
+4. **Removal test:** delete the motif rule from the CSS. If fewer than half the components change, it was decoration.
+5. **Swap test:** apply the concept to a competitor's content. If it fits as well, it is a style.
+6. **Ogilvy's 30-year question, scaled down:** could the rule generate next year's page without a redesign?
 
 ## 10. The AI failure
 
 The default output has a name now. A developer survey describes "purple gradient, Inter font, rounded cards with subtle shadows, and three feature boxes with icons arranged in a grid", and says: "The AI isn't designing. It's averaging" ([DEV](https://dev.to/alanwest/why-every-ai-built-website-looks-the-same-blame-tailwinds-indigo-500-3h2p)) **[read]**. A 2026 arXiv paper argues that vibe coding gives "a direct pathway from a model's latent biases to finished creative work". Its fix is "productive friction", where the model questions design assumptions and offers alternatives before it builds ([arXiv 2603.13036](https://arxiv.org/html/2603.13036v1)) **[read]**.
 
-The specific failures on a unifying theme (synthesis, consistent with what the first two Design Soul rounds produced):
-- **Strong hero, ordinary page.** All the conceptual effort goes into the first screen. From section 2 on, the page falls back to generic cards. Covering the hero makes the page anonymous.
-- **Decoration per section.** Each section gets its own flourish (a blob here, a grain there, a tilted card there). The page has many ideas, so it has none. This is Linear's "disjointed" result, produced on purpose.
-- **Theme equals colour.** The "concept" is a brand hue applied to buttons and headings. A colour is a constraint, not an idea. It fails the phone test.
-- **Borrowed style with no idea.** "Swiss", "brutalist" or "editorial" is applied without a claim about the subject. It fails the swap test.
-- **The idea stops at the edges.** Hero and headers carry the motif, but the 404, form fields, empty states and favicon are framework defaults.
-- **Literal metaphor.** The subject is illustrated (a coffee site with coffee beans) instead of enacted (a page that drips or steeps or fills). Juxtaposition used where replacement or a behavioural metaphor would hold the page together.
+The specific failures (synthesis):
+- **Strong hero, ordinary page.** From section 2 on, generic cards. Cover the hero and the page is anonymous.
+- **Decoration per section.** A blob here, grain there, a tilted card there: many ideas, so none.
+- **Theme equals colour.** A brand hue on buttons and headings is a constraint, not an idea. It fails the phone test.
+- **Borrowed style.** "Swiss", "brutalist" or "editorial" with no claim about the subject. It fails the swap test.
+- **The idea stops at the edges.** 404, form fields, empty states and favicon are framework defaults.
+- **Literal metaphor.** The subject is illustrated (coffee beans on a coffee site) instead of enacted (a page that steeps or fills).
 
 ## 11. Procedure for an agent
 
 **A. Derive (before any layout)**
-1. Collect ten facts about the subject from its own material: product behaviour, history, place, materials, a customer quote. No style words allowed in this list.
-2. Mark the one fact that is true of this subject and not of its competitors (Collins: "a beloved characteristic in the product").
+1. Collect ten facts about the subject from its own material (product behaviour, history, place, materials, a customer quote). No style words.
+2. Mark the one fact true of this subject and not of its competitors.
 3. Widen it into a value a visitor cares about (file sync becomes team sync).
-4. Find a visual verb or object that enacts that value: point, collide, stack, flow, enclose, reveal, wear, fill. Write three candidates, each in a different metaphor kind (structural, material, behavioural).
-5. Run the phone, swap and generativity tests on each candidate and keep the one that answers the most of the ten questions.
-6. Name it: "[truth] → [visual verb]". Fifteen words at most.
+4. Write three candidate visual verbs or objects that enact it (point, collide, stack, flow, enclose, reveal, fill), one per metaphor kind: structural, material, behavioural.
+5. Run the phone, swap and generativity tests; keep the candidate that answers the most of the ten questions.
+6. Name it: "[truth] → [visual verb]", 15 words at most.
 
-**B. Write the generative rule set (as code, per Lorenz)**
-- **Shape rule:** the one form, its proportions, and the sizes allowed.
-- **Behaviour rule:** what moves and how. One verb, used on hover, transition, loader and reveal.
-- **Constraint rule:** hue count, type families, the banned elements (for example "no rounded cards, no gradient").
-- **Variation parameter:** the one property that changes section by section.
-- **The exception:** where the single rule-break happens and why.
-- **Slot map:** for each of the 14 slots in section 5, one line saying how the rule applies there.
-
-Encode these as CSS custom properties and reusable classes (`--motif-*`, `.motif-*`), so that removing them is a real test.
+**B. Write the rule set as code (per Lorenz)**: shape rule (form, proportions, sizes); behaviour rule (one verb for hover, transition, loader, reveal); constraint rule (hue count, families, banned elements such as "no rounded cards, no gradient"); the one variation parameter; the one exception and where it sits; a slot map with one line for each of the 14 slots. Encode as `--motif-*` custom properties and `.motif-*` classes so the removal test is real.
 
 **C. Audit a render**
-1. List every component on the page and mark Y/N for whether the rule visibly touches it. Report the share.
-2. Count the sections that contain the motif, divided by total sections.
-3. Cover the hero (crop the first viewport off the full screenshot) and ask for the idea in five words. Compare with the named phrase.
-4. Render the 404, an empty state, a form with errors and the favicon at 16px. Mark each Y/N.
-5. Count distinct decorative devices (shapes, textures, effects not derived from the rule). Each one counts as a competing idea.
-6. Disable the `--motif-*` variables and diff the screenshots. Report the share of components that changed.
-7. Find the exception: there should be exactly one, and it should sit at the climax.
+1. List every component; mark Y/N whether the rule visibly touches it; report the share.
+2. Sections containing the motif ÷ total sections.
+3. Crop the first viewport off the full screenshot; ask for the idea in five words; compare with the named phrase.
+4. Render the 404, an empty state, a form error and the favicon at 16px; mark each Y/N.
+5. Count decorative devices not derived from the rule; each is a competing idea.
+6. Disable `--motif-*` and diff the screenshots; report the share of components that changed.
+7. Find the exception: exactly one, at the climax.
 
 ## Twelve rules for the skill
 
