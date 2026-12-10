@@ -12,7 +12,12 @@
 /* Hallmark · shape: a timeline of saves, one axis from 1996 to today · genre: editorial · theme: custom · job: visit · idea: "Every saved page carries the second it was saved, so every part of the page is stamped and hangs on one axis from 1996 to today" · vibe: "a library that dates everything it keeps"
  * paper: oklch(97.4% 0.003 250) · accent: oklch(49% 0.165 24), the Wayback Machine logo red, meaning saved · display: Archivo condensed · body: Archivo · hero: the Wayback Machine box, working, with the axis starting at the oldest copy of this page · nav: the archive's black bar with media links · footer: the black bar again, links and the terms line · imagery: none; the archive's own logo and media icons · signature: the 14-digit capture stamp 19970126045828, read out at display size
  * axes: light/grotesk-condensed/warm · posture: restrained, one red for saved, the carried donation yellow only for the ask · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · copy: the first screen carries the owner's words and counts as found (headline, definition, media counts, news titles); the rest is written from the True list in the score */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a home page that is mostly a tool; the argument is carried by the turn and the peak, the first screen stays a tool on purpose */
+/* Hallmark · waive 39b · the Wayback Machine URL field stands 72px tall · it is the figure of the first screen and the archive's main tool, so it is sized as the figure */
+/* Hallmark · waive 49b · the three news links are the archive blog's own post titles, kept whole rather than shortened */
+/* Hallmark · dismissed F4 · the archive search button is outlined in CSS after the filled rule; only Go is filled */
+/* Hallmark · answered F15 · column gaps differ because each section hangs on the same three vertical lines, not on one gap */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -68,7 +73,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* ---------- the ask, as found: one line ---------- */
 .ask-strip { background: var(--ask); color: var(--color-ink); font-size: 1.0625rem; }
-.ask-strip .wrap { display: flex; gap: var(--space-lg); align-items: center; min-height: 44px; padding-block: var(--space-xs); }
+.ask-strip .wrap { display: flex; gap: var(--space-lg); align-items: center; min-height: 44px; padding-block: 0; }
 .ask-strip p { max-width: none; }
 .ask-strip strong { font-weight: 600; }
 .ask-strip a { font-weight: 600; }
@@ -84,7 +89,7 @@ a:hover { text-decoration-thickness: 2px; }
 .bar nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: 1.0625rem; }
 .bar nav a { text-decoration: none; }
 .bar nav a:hover { text-decoration: underline; }
-.bar .acct { margin-left: auto; display: flex; gap: 20px; font-size: 1.0625rem; }
+.bar .acct { margin-left: auto; display: flex; white-space: nowrap; gap: 20px; font-size: 1.0625rem; }
 .bar .acct a { text-decoration: none; }
 .bar .acct a:hover { text-decoration: underline; }
 
@@ -235,7 +240,7 @@ footer .small { grid-column: 1 / -1; display: flex; justify-content: space-betwe
   /* on the phone the axis stands up: a left-hand line with the captures on it */
   .peak .axis.full { display: none; }
   .caps { height: auto; margin-top: var(--space-2xl); border-left: 1px solid var(--night-axis); }
-  .caps li { position: static; transform: none !important; text-align: left !important; padding: 0 0 28px 20px; max-width: none; position: relative; }
+  .caps li { left: auto !important; transform: none !important; text-align: left !important; padding: 0 0 28px 20px; max-width: none; position: relative; }
   .caps li::before { content: ""; position: absolute; left: -7px; top: 9px; width: 14px; height: 1px; background: var(--saved-on-dark); }
   .save { padding-block: 120px; }
   .help { margin-top: 72px; }
