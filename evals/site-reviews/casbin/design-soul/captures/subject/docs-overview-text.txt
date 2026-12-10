@@ -1,0 +1,224 @@
+Overview | Apache Casbin (Incubating)
+https://casbin.apache.org/docs/overview/
+
+Skip to main content
+Apache Casbin
+Docs
+Download
+Plugins
+Authorization Models
+GUI Policy Editor
+Blog
+ASF
+Help
+English
+Search
+Ctrl
+K
+Apache Casbin
+Download
+Basics
+Overview
+Get Started
+How It Works
+Tutorials
+Guides
+RBAC in Go with Gin
+RBAC in Node.js with Express
+RBAC in Python with FastAPI
+RBAC in Java with Spring Boot
+RBAC in NestJS
+RBAC in Rust with Axum
+gRPC Authorization in Go
+ABAC in Go
+ABAC in Node.js with Express
+ABAC in Python with Flask
+Authorization for AI Agents and MCP Tools
+Whitepapers
+Zero Trust Authorization for AI Agents
+Access Control Models
+Choosing a Model
+Supported Models
+Model Syntax
+Effector
+Functions
+RBAC
+RBAC
+RBAC with Pattern
+RBAC with Domains
+RBAC with Conditions
+RBAC vs. RBAC96
+ReBAC
+ABAC
+PBAC
+MAC
+BLP
+Biba Integrity Model: No Read Down, No Write Up
+What is LBAC? Lattice-Based Access Control in Casbin
+OrBAC
+Priority Model
+What is Usage Control (UCON)? Continuous Authorization
+Super Administrator in Casbin: Bypass Policy Checks
+Storage
+Model Storage
+Policy Storage
+Loading Policy Subsets
+Use Cases
+Data Permissions
+Nested Organizations
+List Filtering
+Menu Permissions
+Plugins
+Enforcers
+Adapters
+Watchers
+Dispatchers
+Role Managers
+Middleware
+Kong Authorization
+GraphQL Middleware
+Cloud Native
+API
+API Overview
+Management API
+RBAC API
+RBAC with Domains API
+RBAC with Conditions API
+Role Manager API
+Advanced Usage
+Production Deployment
+Multithreading
+Benchmarks
+Performance Optimization
+Kubernetes Admission Webhook
+Envoy (Service Mesh Authorization)
+Management
+Admin Portal
+Casbin Service
+Command-line Tools
+Logging & Error Handling
+Frontend Integration
+Editors & Tools
+Online Editor
+IDE Plugins
+Comparisons
+Casbin vs. OpenFGA
+Casbin vs. Open Policy Agent (OPA)
+Casbin vs. CASL
+Casbin vs. Cedar
+About & More
+Adopters
+Contributing
+Privacy Policy
+Terms of Service
+BasicsOverview
+Overview
+
+Casbin is an efficient, open-source access control library that enforces authorization and supports multiple access control models.
+
+Implementing rule-based access control is straightforward: define subjects, objects, and permitted actions in a policy file in any format that fits your needs. This pattern is consistent across all Casbin implementations. The model file gives developers and administrators full control over authorization logic—layout, execution flow, and conditions. The Enforcer component evaluates incoming requests against your model and policy.
+
+Languages Supported by Casbin​
+
+Casbin provides native support for multiple programming languages so you can integrate it into a wide range of projects and workflows:
+
+			
+Casbin	jCasbin	node-Casbin	PHP-Casbin
+Production-ready	Production-ready	Production-ready	Production-ready
+			
+PyCasbin	Casbin.NET	Casbin-CPP	Casbin-RS
+Production-ready	Production-ready	Production-ready	Production-ready
+Feature Set by Language​
+
+We aim for feature parity across all language implementations; complete uniformity is not yet achieved.
+
+Feature	Go	Java	Node.js	PHP	Python	C#	Delphi	Rust	C++	Lua	Dart	Elixir
+Enforcement	✅	✅	✅	✅	✅	✅	✅	✅	✅	✅	✅	✅
+RBAC	✅	✅	✅	✅	✅	✅	✅	✅	✅	✅	✅	✅
+ABAC	✅	✅	✅	✅	✅	✅	✅	✅	✅	✅	✅	✅
+Scaling ABAC (eval())	✅	✅	✅	✅	✅	✅	❌	✅	✅	✅	✅	✅
+Adapter	✅	✅	✅	✅	✅	✅	✅	✅	✅	✅	✅	❌
+Management API	✅	✅	✅	✅	✅	✅	✅	✅	✅	✅	✅	✅
+RBAC API	✅	✅	✅	✅	✅	✅	✅	✅	✅	✅	✅	✅
+Batch API	✅	✅	✅	✅	✅	✅	❌	✅	✅	✅	❌	❌
+Filtered Adapter	✅	✅	✅	✅	✅	✅	❌	✅	✅	✅	❌	❌
+Watcher	✅	✅	✅	✅	✅	✅	✅	✅	✅	✅	❌	❌
+Role Manager	✅	✅	✅	✅	✅	✅	❌	✅	✅	✅	✅	❌
+Multi-Threading	✅	✅	✅	❌	✅	❌	❌	✅	❌	❌	❌	❌
+'in' of matcher	✅	✅	✅	✅	✅	❌	✅	❌	❌	❌	✅	✅
+NOTE
+
+A checkmark (✅) for Watcher or Role Manager means the interface exists in the core library; it does not guarantee that an implementation is available for that language.
+
+What is Casbin?​
+
+Casbin is an authorization library for applications that need controlled access to resources. Typically, a subject (user or service) requests access to an object (resource or entity) to perform an action (e.g. read, write, or delete). You define these actions to match your application. This is the standard { subject, object, action } flow that Casbin handles most often.
+
+Casbin also supports more complex scenarios through roles (RBAC), attributes (ABAC), relationships (ReBAC), and other patterns. See choosing an access control model for how they compare and how to combine them.
+
+What Casbin Does​
+Enforces policy in the classic { subject, object, action } format or any custom format you define, including both allow and deny.
+Manages storage for the access control model and policies.
+Handles user–role and role–role relationships (RBAC role hierarchy).
+Supports built-in superusers (e.g. root, administrator) with unrestricted access without explicit rules.
+Provides built-in operators for pattern matching (e.g. keyMatch matches /foo/bar against /foo*).
+What Casbin Does Not Do​
+User authentication — validating usernames and passwords at login.
+User or role list management — maintaining the list of users or roles.
+
+Most applications already manage users, roles, and credentials. Casbin focuses only on authorization and does not store or verify passwords. In RBAC mode, it does maintain user–role associations.
+
+Next steps​
+Build a working example in Go, Node.js, Python, or Java.
+See how Casbin compares with OpenFGA, OPA, CASL, and Cedar.
+Edit this page
+Previous
+Basics
+Next
+Get Started
+
+Comments are powered by giscus and GitHub Discussions. They load from giscus.app and GitHub only after you click the button below.
+
+Show comments
+Languages Supported by Casbin
+Feature Set by Language
+What is Casbin?
+What Casbin Does
+What Casbin Does Not Do
+Next steps
+Docs
+Download
+Getting Started
+Management API
+RBAC API
+Middlewares
+Community
+Discord
+Stack Overflow
+Google Groups
+More
+Casbin
+20.5k
+jCasbin
+2.7k
+Node-Casbin
+2.9k
+PHP-Casbin
+1.3k
+PyCasbin
+1.8k
+Casbin.NET
+1.3k
+Casbin-CPP
+258
+Casbin-RS
+1.2k
+Follow @casbinHQ
+Privacy Policy
+Terms of Service
+
+Apache Casbin (Incubating) is an effort undergoing incubation at The Apache Software Foundation (ASF), sponsored by the Apache Incubator. Incubation is required of all newly accepted projects until a further review indicates that the infrastructure, communications, and decision making process have stabilized in a manner consistent with other successful ASF projects. While incubation status is not necessarily a reflection of the completeness or stability of the code, it does indicate that the project has yet to be fully endorsed by the ASF.
+
+Copyright © 2026 The Apache Software Foundation, Licensed under the Apache License, Version 2.0.
+
+Apache, the names of Apache projects, and the feather logo are either registered trademarks or trademarks of the Apache Software Foundation in the United States and/or other countries. All other marks mentioned may be trademarks or registered trademarks of their respective owners.

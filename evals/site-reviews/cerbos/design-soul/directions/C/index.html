@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sketch C: Call sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hepta+Slab:wght@500;800&family=Fira+Code:wght@400;600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:oklch(17% .008 80);--ink:oklch(94% .01 85);--muted:oklch(72% .01 85);--rule:oklch(32% .01 85);--yellow:oklch(84.5% .17 85);
+--slab:"Hepta Slab",serif;--mono:"Fira Code",monospace;--sans:"Figtree",sans-serif}
+*{box-sizing:border-box;margin:0}html,body{overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans)}
+nav{display:flex;align-items:center;gap:20px;padding:14px 20px;border-bottom:1px solid var(--rule)}
+nav img{height:26px;filter:invert(1)}nav .links{display:none;gap:24px;margin-left:auto}
+main{display:grid;gap:24px;padding:24px 20px;max-width:1360px;margin:0 auto}
+h1{font:800 38px/1.02 var(--slab);letter-spacing:-.01em}
+.lede{color:var(--muted);margin-top:10px;max-width:40ch}
+.acts{display:flex;gap:10px;margin-top:18px}
+.btn{padding:12px 18px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600}
+.btn.p{background:var(--yellow);color:oklch(20% .01 85);border-color:var(--yellow)}
+.sheet{border:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:92px minmax(0,1fr);border-bottom:1px solid var(--rule)}
+.row>span{padding:10px 12px;font-size:13px;color:var(--muted);border-right:1px solid var(--rule)}
+.row select{background:transparent;color:var(--ink);font:15px var(--mono);border:0;padding:10px 12px}
+.out{padding:14px 12px;font:14px/1.6 var(--mono)}
+.out b{display:inline-block;padding:2px 8px;background:var(--yellow);color:oklch(20% .01 85)}
+.out b.no{background:transparent;color:var(--yellow);outline:1px solid var(--yellow)}
+pre{font:13px/1.5 var(--mono);color:var(--muted);padding:12px;border-top:1px solid var(--rule);overflow:auto}
+@media(min-width:900px){nav{padding:18px 40px}nav .links{display:flex}main{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;padding:64px 40px}h1{font-size:64px}}
+</style></head><body>
+<nav><img src="../../../after/assets/cerbos.svg" alt="Cerbos"><span class="links"><span>Solutions</span><span>Product</span><span>Resources</span><span>Pricing</span><span>GitHub 4.7k</span></span></nav>
+<main>
+<section><h1>Authorize every identity. Govern every action.</h1>
+<p class="lede">Fine-grained, continuous authorization across applications, gateways, workloads and AI agents.</p>
+<div class="acts"><a class="btn p" href="#">Book a demo</a><a class="btn" href="#">Try Cerbos</a></div></section>
+<section class="sheet" aria-label="Try a decision">
+<div class="row"><span>Principal</span><select id="r"><option value="user">role: user</option><option value="admin">role: admin</option></select></div>
+<div class="row"><span>Action</span><select id="a"><option>read</option><option>create</option></select></div>
+<div class="row"><span>Resource</span><select disabled><option>document</option></select></div>
+<p class="out" id="o"></p>
+<pre>apiVersion: api.cerbos.dev/v1
+resourcePolicy:
+  resource: document
+  version: default
+  rules:
+    - actions: [create]
+      effect: EFFECT_ALLOW
+      roles: [admin]
+    - actions: [read]
+      effect: EFFECT_ALLOW
+      roles: [user, admin]</pre>
+</section></main>
+<script>
+const r=document.getElementById('r'),a=document.getElementById('a'),o=document.getElementById('o');
+function run(){const ok=a.value==='read'||(a.value==='create'&&r.value==='admin');o.innerHTML=ok?'<b>EFFECT_ALLOW</b> by rule '+(a.value==='read'?'2':'1'):'<b class="no">EFFECT_DENY</b> no rule allows '+r.value+' to '+a.value}
+r.onchange=a.onchange=run;run();
+</script></body></html>

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQLite: small, fast, reliable. Choose any three.</title>
+<meta name="description" content="SQLite is a C-language library that implements a small, fast, self-contained, high-reliability, full-featured SQL database engine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="banner">
+  <div class="container">
+    <p>Version 3.55.0 came out on <time datetime="2026-12-07">2026-12-07</time>. <a href="https://sqlite.org/releaselog/3_55_0.html">Read the release log</a></p>
+  </div>
+</div>
+
+<header class="bar" data-bar>
+  <div class="container">
+    <a class="bar__logo" href="https://sqlite.org/index.html" aria-label="SQLite home"><img src="assets/sqlite370_banner.svg" width="222" height="100" alt="SQLite"></a>
+    <nav aria-label="Main">
+      <ul class="bar__links">
+        <li><a href="https://sqlite.org/about.html">About</a></li>
+        <li><a href="https://sqlite.org/docs.html">Documentation</a></li>
+        <li><a href="https://sqlite.org/download.html">Download</a></li>
+        <li><a href="https://sqlite.org/copyright.html">License</a></li>
+        <li><a href="https://sqlite.org/support.html">Support</a></li>
+        <li><a href="https://sqlite.org/prosupport.html">Purchase</a></li>
+      </ul>
+    </nav>
+    <form class="bar__search" method="get" action="https://sqlite.org/search" role="search">
+      <input type="hidden" name="s" value="d">
+      <label class="visually-hidden" for="q">Search the documentation</label>
+      <input id="q" name="q" type="search" placeholder="Search the documentation" autocomplete="off">
+    </form>
+    <details class="bar__menu">
+      <summary>Menu</summary>
+      <ul>
+        <li><a href="https://sqlite.org/about.html">About</a></li>
+        <li><a href="https://sqlite.org/docs.html">Documentation</a></li>
+        <li><a href="https://sqlite.org/download.html">Download</a></li>
+        <li><a href="https://sqlite.org/copyright.html">License</a></li>
+        <li><a href="https://sqlite.org/support.html">Support</a></li>
+        <li><a href="https://sqlite.org/prosupport.html">Purchase</a></li>
+      </ul>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="field" data-field="light" aria-hidden="true"></div>
+    <div class="container">
+      <h1 id="hero-title">Small. Fast. Reliable.<br>Choose any three.</h1>
+      <p class="lead">SQLite is a C library that implements a self-contained SQL database engine.</p>
+      <div class="hero__actions">
+        <a class="key key--primary" href="https://sqlite.org/download.html">Download SQLite</a>
+        <a class="key" href="https://sqlite.org/fiddle">Try it live</a>
+      </div>
+      <p class="hero__terms">The source code is in the <a href="https://sqlite.org/copyright.html">public domain</a>, free to everyone for any purpose.</p>
+    </div>
+  </section>
+
+  <section class="pinned" id="try" aria-labelledby="try-title">
+    <div class="container grid12">
+      <figure class="pinned__frame" data-on="1" data-pin>
+        <div class="shot" data-slot="fiddle" data-kind="product" data-alt="The SQLite Fiddle shell in a browser tab, running a short session">
+          <img src="assets/fiddle-session.png" width="2000" height="1280" alt="The SQLite Fiddle shell, version 3.55.0, after creating a table of fruit, listing it in box mode and folding it into JSON" fetchpriority="high">
+          <span class="shot__mark" data-step="1" data-keep aria-hidden="true"></span>
+          <span class="shot__mark" data-step="2" data-keep aria-hidden="true"></span>
+          <span class="shot__mark" data-step="3" data-keep aria-hidden="true"></span>
+        </div>
+        <figcaption class="caption">SQLite 3.55.0 in the Fiddle, with sample rows.</figcaption>
+      </figure>
+      <div class="pinned__text">
+        <h2 id="try-title">Try it live, in the browser</h2>
+        <p class="lead">The Fiddle is the SQLite shell, built for WebAssembly.</p>
+        <article class="panel" data-step="1">
+          <h3>Make a table</h3>
+          <p><code>CREATE TABLE</code> and <code>INSERT</code>, typed at the prompt.</p>
+        </article>
+        <article class="panel" data-step="2">
+          <h3>Read it back as a box</h3>
+          <p><code>.mode box</code> draws the result as a ruled table.</p>
+        </article>
+        <article class="panel panel--last" data-step="3">
+          <h3>Ask for JSON</h3>
+          <p><code>json_group_object</code> folds the rows into one object.</p>
+          <p><a class="key key--small" href="https://sqlite.org/fiddle">Open the Fiddle</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--rule" id="about" aria-labelledby="about-title">
+    <div class="container">
+      <h2 class="bento__head" id="about-title">A full SQL engine in C</h2>
+      <div class="grid12 bento">
+        <article class="tile tile--lead">
+          <p class="statement">The most used database engine in the world.</p>
+          <p>Built into all mobile phones and most computers, and bundled inside countless other applications people use every day. <a href="https://sqlite.org/mostdeployed.html">Where it runs</a></p>
+          <div class="field" data-field="dark" aria-hidden="true"></div>
+        </article>
+        <article class="tile tile--release">
+          <h3>Latest release</h3>
+          <p class="release">3.55.0</p>
+          <time datetime="2026-12-07">Released 2026-12-07</time>
+          <ul class="links tile__foot">
+            <li><a href="https://sqlite.org/releaselog/3_55_0.html">Release log</a></li>
+            <li><a href="https://sqlite.org/chronology.html">Prior releases</a></li>
+          </ul>
+        </article>
+        <article class="tile tile--words">
+          <h3>Each word has its own page</h3>
+          <ul class="links links--keys">
+            <li><a class="key key--small" href="https://sqlite.org/footprint.html">Small</a></li>
+            <li><a class="key key--small" href="https://sqlite.org/fasterthanfs.html">Fast</a></li>
+            <li><a class="key key--small" href="https://sqlite.org/selfcontained.html">Self-contained</a></li>
+            <li><a class="key key--small" href="https://sqlite.org/hirely.html">High-reliability</a></li>
+            <li><a class="key key--small" href="https://sqlite.org/fullsql.html">Full-featured</a></li>
+          </ul>
+        </article>
+        <article class="tile tile--third">
+          <h3>SQL syntax</h3>
+          <ul class="links links--cols">
+            <li><a href="https://sqlite.org/lang.html">The language</a></li>
+            <li><a href="https://sqlite.org/pragma.html#toc">Pragmas</a></li>
+            <li><a href="https://sqlite.org/lang_corefunc.html">SQL functions</a></li>
+            <li><a href="https://sqlite.org/lang_datefunc.html">Date and time</a></li>
+            <li><a href="https://sqlite.org/lang_aggfunc.html#aggfunclist">Aggregate</a></li>
+            <li><a href="https://sqlite.org/windowfunctions.html#biwinfunc">Window</a></li>
+            <li><a href="https://sqlite.org/lang_mathfunc.html">Math</a></li>
+            <li><a href="https://sqlite.org/json1.html">JSON</a></li>
+          </ul>
+        </article>
+        <article class="tile tile--third">
+          <h3>The C/C++ interface</h3>
+          <ul class="links links--cols">
+            <li><a href="https://sqlite.org/c3ref/intro.html">Interface spec</a></li>
+            <li><a href="https://sqlite.org/cintro.html">Introduction</a></li>
+            <li><a href="https://sqlite.org/c3ref/funclist.html">List of C APIs</a></li>
+            <li><a href="https://sqlite.org/cli.html">The CLI</a></li>
+          </ul>
+        </article>
+        <article class="tile tile--third">
+          <h3>Other bindings</h3>
+          <ul class="links links--cols">
+            <li><a href="https://sqlite.org/tclsqlite.html">Tcl</a></li>
+            <li><a href="https://sqlite.org/android">Android</a></li>
+            <li><a href="https://system.data.sqlite.org">C#</a></li>
+            <li><a href="https://sqlite.org/wasm">JavaScript and WASM</a></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--rule" id="questions" aria-labelledby="questions-title">
+    <div class="container grid12 rows-wrap">
+      <h2 id="questions-title">Questions, and where they are answered</h2>
+      <ul class="rows">
+        <li class="row">
+          <h3>Is SQLite right for this job?</h3>
+          <ul class="links"><li><a href="https://sqlite.org/whentouse.html">When to use SQLite</a></li><li><a href="https://sqlite.org/features.html">Features</a></li></ul>
+        </li>
+        <li class="row">
+          <h3>How do I start?</h3>
+          <ul class="links"><li><a href="https://sqlite.org/quickstart.html">Getting started</a></li><li><a href="https://sqlite.org/cli.html">The CLI</a></li></ul>
+        </li>
+        <li class="row">
+          <h3>What catches people out?</h3>
+          <ul class="links"><li><a href="https://sqlite.org/quirks.html">Quirks and gotchas</a></li><li><a href="https://sqlite.org/faq.html">FAQ</a></li></ul>
+        </li>
+        <li class="row">
+          <h3>What changed lately?</h3>
+          <ul class="links"><li><a href="https://sqlite.org/news.html">News</a></li><li><a href="https://www.sqlite.org/src/timeline">Commit history</a></li></ul>
+        </li>
+        <li class="row">
+          <h3>Found a problem?</h3>
+          <ul class="links"><li><a href="https://www.sqlite.org/src/wiki?name=Bug+Reports">Bugs</a></li><li><a href="https://sqlite.org/support.html">Support</a></li></ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sponsors" aria-label="Sponsors">
+    <div class="container">
+      <p>SQLite is made possible in part by sponsors and <a href="https://sqlite.org/consortium.html">SQLite Consortium</a> members, including:</p>
+      <ul class="logos">
+        <li><a href="https://www.techatbloomberg.com/"><img src="assets/sponsor-bloomberg.png" width="1261" height="510" alt="Bloomberg" loading="lazy"></a></li>
+        <li><a href="https://www.bentley.com/"><img src="assets/sponsor-bentley.gif" width="250" height="61" alt="Bentley" loading="lazy"></a></li>
+        <li><a href="http://www.nds-association.org/"><img src="assets/sponsor-nds.png" width="255" height="52" alt="Navigation Data Standard" loading="lazy"></a></li>
+        <li><a href="https://www.expensify.com/"><img src="assets/sponsor-expensify.png" width="500" height="111" alt="Expensify" loading="lazy"></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="code" aria-labelledby="code-title">
+    <div class="container">
+      <div class="grid12 code-head">
+        <h2 id="code-title">Open, query, close</h2>
+        <p class="lead">A whole program against the <a href="https://sqlite.org/c3ref/intro.html">C interface</a>: one database file, one SQL string.</p>
+      </div>
+      <div class="code">
+        <div class="code__strip"><span>query.c</span><button class="copy" type="button" data-copy="code-c">Copy</button></div>
+<pre id="code-c" tabindex="0"><code><span class="token">#include</span> &lt;stdio.h&gt;
+<span class="token">#include</span> &lt;sqlite3.h&gt;
+
+<span class="token">static int</span> row(void *arg, int n, char **val, char **col){
+  for(int i=0; i&lt;n; i++) printf("%s = %s\n", col[i], val[i] ? val[i] : "NULL");
+  return 0;
+}
+
+<span class="token">int</span> main(int argc, char **argv){
+  sqlite3 *db;
+  char *err = 0;
+  if( argc!=3 ){ fprintf(stderr, "usage: %s DATABASE SQL\n", argv[0]); return 1; }
+  if( sqlite3_open(argv[1], &amp;db) ){
+    fprintf(stderr, "%s\n", sqlite3_errmsg(db));
+    sqlite3_close(db);
+    return 1;
+  }
+  if( sqlite3_exec(db, argv[2], row, 0, &amp;err)!=SQLITE_OK ){
+    fprintf(stderr, "%s\n", err);
+    sqlite3_free(err);
+  }
+  sqlite3_close(db);
+  return 0;
+}</code></pre>
+      </div>
+      <div class="code-actions">
+        <a class="key" href="https://sqlite.org/download.html">Download the source</a>
+        <a href="https://sqlite.org/c3ref/funclist.html">Every C function, listed</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <a class="footer__logo" href="https://sqlite.org/index.html" aria-label="SQLite home"><img src="assets/sqlite370_banner.svg" width="222" height="100" alt="SQLite"></a>
+    <p class="footer__text">SQLite, at <a href="https://sqlite.org/">sqlite.org</a>. Read <a href="https://sqlite.org/about.html">about SQLite</a> and the <a href="https://sqlite.org/docs.html">documentation</a>, take a <a href="https://sqlite.org/download.html">download</a>, read the <a href="https://sqlite.org/copyright.html">license</a>, browse the <a href="https://sqlite.org/src">source code</a>, ask for <a href="https://sqlite.org/support.html">support</a> or <a href="https://sqlite.org/prosupport.html">purchase</a> it.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // the bar tucks away on scroll down and returns on scroll up
+  const bar = document.querySelector('[data-bar]');
+  let last = window.scrollY, ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY;
+      bar.classList.toggle('is-tucked', y > last && y > 240 && !bar.contains(document.activeElement));
+      last = y; ticking = false;
+    });
+  }, { passive: true });
+  bar.addEventListener('focusin', () => bar.classList.remove('is-tucked'));
+
+  // the pinned frame marks the move each panel names
+  const frame = document.querySelector('[data-pin]');
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) frame.dataset.on = e.target.dataset.step; }), { rootMargin: '-45% 0px -45% 0px' });
+  document.querySelectorAll('.panel[data-step]').forEach((p) => io.observe(p));
+
+  // copy key
+  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => {
+    const t = document.getElementById(b.dataset.copy).innerText;
+    navigator.clipboard.writeText(t).then(() => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 1600); }, () => { b.textContent = 'Select and copy'; });
+  }));
+
+  // the ASCII field: one composed still, raw characters on the left resolving into SQLite's own words on the right
+  const words = ['CREATE TABLE', 'SELECT', 'json_group_object', 'PRAGMA', 'date(\'now\')', 'INSERT INTO', 'WINDOW', 'sqlite3_open', 'VACUUM', 'sqlite3_exec', 'ORDER BY', '.mode box'];
+  const ramp = ' .:-=+*#%@';
+  const css = getComputedStyle(document.documentElement);
+  const tone = (n) => css.getPropertyValue(n).trim();
+  const draw = (host) => {
+    host.innerHTML = '';
+    const dark = host.dataset.field === 'dark';
+    const tints = dark ? ['--color-graphite-glyph-1', '--color-graphite-glyph-2', '--color-graphite-glyph-3', '--color-graphite-glyph-3'] : ['--color-glyph-1', '--color-glyph-2', '--color-glyph-3', '--color-glyph-4'];
+    const deep = tone(dark ? '--color-graphite-glyph-3' : '--color-accent-deep');
+    const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
+    const c = document.createElement('canvas'), dpr = Math.min(2, window.devicePixelRatio || 1);
+    c.width = w * dpr; c.height = h * dpr; host.appendChild(c);
+    const g = c.getContext('2d'); g.scale(dpr, dpr);
+    g.font = '12px "JetBrains Mono", ui-monospace, monospace'; g.textBaseline = 'top';
+    const cw = 8, ch = 16, cols = Math.ceil(w / cw), rows = Math.ceil(h / ch);
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let r = 0; r < rows; r++) {
+      const wave = Math.sin(r * 0.45) * 0.5 + 0.5;
+      const lane = r % 3 === 1 && !dark ? words[(r / 3 | 0) % words.length] : null;
+      for (let x = 0; x < cols; x++) {
+        const t = x / cols;
+        const d = Math.max(0, Math.min(1, (dark ? (r / rows) : Math.min(1, t / 0.6)) * (0.45 + 0.4 * wave) + (rnd() - 0.5) * 0.45));
+        let chr = ramp[Math.floor(d * (ramp.length - 1))];
+        const start = Math.ceil(cols * 0.62);
+        if (lane && x >= start) { const i = x - start; chr = i < lane.length ? lane[i] : (i === lane.length + 1 ? ';' : ' '); }
+        if (chr === ' ') continue;
+        const k = Math.min(3, Math.floor(d * 4));
+        g.fillStyle = d > 0.92 ? deep : tone(tints[k]);
+        if (lane && x >= start) g.fillStyle = tone(tints[2]);
+        g.fillText(chr, x * cw, r * ch + 2);
+      }
+    }
+  };
+  const fields = document.querySelectorAll('[data-field]');
+  const paint = () => fields.forEach(draw);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(paint);
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(paint, 150); });
+})();
+</script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>

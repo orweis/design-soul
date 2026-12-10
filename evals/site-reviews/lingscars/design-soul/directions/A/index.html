@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sketch A: deal board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:oklch(24% 0.06 255);--navy2:oklch(30% 0.07 255);--ink:oklch(97% 0.01 255);--blue:oklch(45% 0.3 264);--mag:oklch(55% 0.24 345);--yel:oklch(87% 0.17 92);--f:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--navy);color:var(--ink);font:400 16px/1.45 var(--f)}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:oklch(98% 0.005 255);color:var(--navy)}
+header img{height:52px}
+header a{color:var(--blue);font-weight:900;font-size:20px;text-decoration:none}
+.top{padding:20px 16px 12px;display:grid;gap:12px}
+h1{font-weight:900;font-size:40px;line-height:1;letter-spacing:-.02em}
+.lede{font-size:17px}
+.search{display:flex;gap:8px;flex-wrap:wrap}
+.search select,.search button{height:46px;border-radius:6px;border:0;font:600 16px var(--f);padding:0 12px}
+.search button{background:var(--mag);color:white}
+table{width:100%;border-collapse:collapse}
+tr{border-top:1px solid oklch(40% 0.05 255)}
+td{padding:8px 6px;vertical-align:middle}
+td.car img{width:96px;display:block}
+.name b{display:block;font-weight:900;font-size:17px}
+.name span{font-size:13px;opacity:.85}
+.blocks{display:flex;gap:3px}
+.blocks i{font-style:normal;font-size:12px;font-weight:600;padding:4px 5px;border-radius:4px;line-height:1.1;text-align:center;min-width:46px}
+.b1{background:var(--blue)}.b2{background:var(--mag)}.b3{background:var(--yel);color:var(--navy)}
+.price{font-weight:900;font-size:30px;color:var(--yel);text-align:right;white-space:nowrap}
+.price small{display:block;font-size:11px;font-weight:400;color:var(--ink)}
+.blocks-col{display:none}
+@media(max-width:700px){td.blocks-cell{display:none} .name .blocks{margin-top:4px}}
+@media(min-width:701px){.name .blocks{display:none}
+ .wrap{display:grid;grid-template-columns:420px 1fr;gap:28px;padding:0 40px;max-width:1440px;margin:auto}
+ .top{padding:28px 0}
+ h1{font-size:64px}
+ header{padding:8px 40px} header img{height:70px}
+ td.car img{width:150px} .price{font-size:40px} .blocks i{font-size:14px;min-width:84px;padding:8px}
+}
+</style></head><body>
+<header><img src="../../../after/assets/lingscars-logo.webp" alt="LINGsCARS.com no-nonsense car leasing"><a href="tel:01914609444">0191 460 9444</a></header>
+<div class="wrap">
+<div class="top">
+<h1>Ling’s special offers</h1>
+<p class="lede">UK car leasing deals from Newcastle.</p>
+<div class="search"><select><option>I want a car</option></select><select><option>Any budget</option></select><button>Get deals</button></div>
+<img src="../../../after/assets/slide-mazda-6e.webp" alt="Mazda 6E slide" style="width:100%">
+</div>
+<table>
+<tr><td class="car"><img src="../../../after/assets/omoda-7.webp" alt=""></td><td class="name"><b>Omoda 7</b><span>SUV 1.5T SHS-P Noble Tech</span><div class="blocks"><i class="b1">60 mo</i><i class="b2">£4,087</i><i class="b3">5,000 mi</i></div></td><td class="blocks-cell"><div class="blocks"><i class="b1">60 month contract</i><i class="b2">£4,087 initial</i><i class="b3">5,000 miles a year</i></div></td><td class="price">£341<small>per month inc VAT</small></td></tr>
+<tr><td class="car"><img src="../../../after/assets/audi-a3.webp" alt=""></td><td class="name"><b>Audi A3</b><span>Saloon 1.5 TFSI 150 Black Edition</span><div class="blocks"><i class="b1">60 mo</i><i class="b2">£4,244</i><i class="b3">5,000 mi</i></div></td><td class="blocks-cell"><div class="blocks"><i class="b1">60 month contract</i><i class="b2">£4,244 initial</i><i class="b3">5,000 miles a year</i></div></td><td class="price">£354<small>per month inc VAT</small></td></tr>
+<tr><td class="car"><img src="../../../after/assets/renault-5.webp" alt=""></td><td class="name"><b>Renault 5</b><span>110kW Roland Garros + Comfort Range</span><div class="blocks"><i class="b1">48 mo</i><i class="b2">£3,374</i><i class="b3">5,000 mi</i></div></td><td class="blocks-cell"><div class="blocks"><i class="b1">48 month contract</i><i class="b2">£3,374 initial</i><i class="b3">5,000 miles a year</i></div></td><td class="price">£281<small>per month inc VAT</small></td></tr>
+<tr><td class="car"><img src="../../../after/assets/cupra-tavascan.webp" alt=""></td><td class="name"><b>Cupra Tavascan</b><span>SUV 210kW V2 77kWh</span><div class="blocks"><i class="b1">60 mo</i><i class="b2">£5,194</i><i class="b3">5,000 mi</i></div></td><td class="blocks-cell"><div class="blocks"><i class="b1">60 month contract</i><i class="b2">£5,194 initial</i><i class="b3">5,000 miles a year</i></div></td><td class="price">£433<small>per month inc VAT</small></td></tr>
+<tr><td class="car"><img src="../../../after/assets/vw-tiguan.webp" alt=""></td><td class="name"><b>Volkswagen Tiguan</b><span>SUV 1.5 eTSI 150 Black Edition</span><div class="blocks"><i class="b1">24 mo</i><i class="b2">£3,801</i><i class="b3">5,000 mi</i></div></td><td class="blocks-cell"><div class="blocks"><i class="b1">24 month contract</i><i class="b2">£3,801 initial</i><i class="b3">5,000 miles a year</i></div></td><td class="price">£317<small>per month inc VAT</small></td></tr>
+</table>
+</div>
+</body></html>

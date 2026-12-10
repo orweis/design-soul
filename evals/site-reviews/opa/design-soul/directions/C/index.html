@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sketch C: The decision slip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Besley:wght@500;700&family=Public+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--field:oklch(66% .035 215);--fieldInk:oklch(18% .02 215);--dark:oklch(40% .02 210);--slip:oklch(98% .004 215);--slipInk:oklch(25% .02 215);--slipDim:oklch(48% .02 215);--serif:"Besley",ui-serif,serif;--sans:"Public Sans",ui-sans-serif,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}html,body{overflow-x:clip}
+body{background:var(--field);color:var(--fieldInk);font:16px/1.5 var(--sans)}
+nav{display:flex;align-items:center;gap:18px;padding:12px 18px}
+nav .b{display:flex;gap:8px;align-items:center;font-weight:600;margin-right:auto}nav img{width:26px}nav a{color:var(--fieldInk);text-decoration:none}nav .l{display:none;gap:20px}
+main{display:grid;gap:22px;padding:14px 18px 30px;max-width:1360px;margin:0 auto}
+h1{font:700 38px/1.04 var(--serif);max-width:12ch}
+.lede{margin-top:10px;max-width:34ch;font-size:17px}
+.acts{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}.acts a{padding:12px 16px;text-decoration:none;font-weight:600;border-radius:4px;border:1px solid var(--fieldInk);color:var(--fieldInk)}.acts a.p{background:var(--fieldInk);color:var(--slip)}
+.slip{background:var(--slip);color:var(--slipInk);padding:18px;font:13px/1.5 var(--mono);max-width:460px}
+.slip h2{font:600 13px/1.3 var(--sans);color:var(--slipDim);margin:10px 0 4px}
+.slip h2:first-child{margin-top:0}
+.line{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted var(--slipDim);padding:2px 0}
+.line span:last-child{text-align:right}
+.total{margin-top:14px;border-top:2px solid var(--slipInk);padding-top:10px;display:flex;justify-content:space-between;align-items:baseline}
+.total b{font:700 44px/1 var(--mono);}
+.total small{font:600 13px var(--sans)}
+@media(min-width:1000px){nav{padding:18px 48px}nav .l{display:flex}
+ main{grid-template-columns:minmax(0,6fr) minmax(0,5fr);padding:64px 48px;gap:64px;align-items:start}
+ h1{font-size:76px}.lede{font-size:20px}.slip{padding:28px;font-size:15px}.total b{font-size:64px}}
+</style></head><body>
+<nav><span class="b"><img src="../opa-logo.png" alt="">Open Policy Agent</span><span class="l"><a href="#">Docs</a><a href="#">Resources</a><a href="#">Projects</a><a href="#">Ecosystem</a><a href="#">Play</a></span></nav>
+<main>
+<div><h1>OPA decides; your software enforces.</h1>
+<p class="lede">Your software queries OPA with JSON and gets a decision back.</p>
+<div class="acts"><a class="p" href="#">Open in the Playground</a><a href="#">Read the docs</a></div></div>
+<div class="slip" aria-label="A policy decision itemised">
+<h2>Input</h2>
+<div class="line"><span>user</span><span>alice@example.com</span></div>
+<div class="line"><span>owner</span><span>bob@example.com</span></div>
+<div class="line"><span>path</span><span>pets, pet113-987</span></div>
+<div class="line"><span>role</span><span>staff</span></div>
+<h2>Policy application.authz</h2>
+<div class="line"><span>default allow</span><span>false</span></div>
+<div class="line"><span>input.method == "PUT"</span><span></span></div>
+<div class="line"><span>input.user == input.owner</span><span>no</span></div>
+<div class="total"><small>Decision</small><b>allow: false</b></div>
+</div>
+</main></body></html>

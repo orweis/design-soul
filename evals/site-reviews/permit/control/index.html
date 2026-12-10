@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permit.io: fine-grained authorization for apps, APIs and AI agents</title>
+<meta name="description" content="Permit.io is fine-grained authorization as a service: one policy decision point for every human, service and AI agent, with every decision logged.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container nav__in">
+    <a class="brand" href="https://www.permit.io/" aria-label="Permit.io home">
+      <img src="assets/permit-logo.svg" width="76" height="107" alt="">
+      Permit.io
+    </a>
+    <details class="jump">
+      <summary>
+        jump to a section
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <ul>
+        <li><a href="#path">how a decision is made</a></li>
+        <li><a href="#models">rbac, abac and rebac</a></li>
+        <li><a href="#agents">agents and tool calls</a></li>
+        <li><a href="#factory">software factory security</a></li>
+        <li><a href="#trust">trust and deployment</a></li>
+      </ul>
+    </details>
+    <div class="nav__end">
+      <a href="https://docs.permit.io">docs</a>
+      <a href="https://www.permit.io/pricing">pricing</a>
+      <a href="https://github.com/permitio" aria-label="Permit.io on GitHub, 5.5k stars">github 5.5k</a>
+      <a class="btn btn--primary" href="https://app.permit.io/">start building</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <h1 id="hero-title"><span class="line">authentication says who.</span> <span class="line">permit <span class="verb">decides</span> what.</span></h1>
+        <p class="lead">Fine-grained authorization as a service, for applications, APIs, and AI agents.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="https://app.permit.io/">start building</a>
+          <a class="btn btn--secondary" href="https://io.permit.io/slack">talk with our engineers</a>
+        </div>
+      </div>
+      <figure class="decision blueprint" data-slot="hero" data-kind="product" data-alt="A decision trace from the Permit audit log: subject, action, resource, reason and the PDP that decided">
+        <div class="decision__head">
+          <figcaption>example decision</figcaption>
+          <span class="verdict" role="status">allow</span>
+        </div>
+        <dl>
+          <dt>subject</dt><dd>agent:invoice-assistant for user:dana@example.com</dd>
+          <dt>action</dt><dd>approve</dd>
+          <dt>resource</dt><dd>invoice:8841 (tenant: example-co)</dd>
+          <dt>reason</dt><dd class="reason">dana is finance-approver on example-co; amount 4,200 is under her 10,000 limit</dd>
+          <dt>decided by</dt><dd>PDP in your VPC</dd>
+        </dl>
+      </figure>
+    </div>
+  </section>
+
+  <section class="customers" aria-label="Customers">
+    <div class="container">
+      <figure>
+        <ul class="logos">
+          <li><img src="assets/customers/cisco.svg" width="150" height="38" alt="Cisco" loading="lazy"></li>
+          <li><img src="assets/customers/intel.svg" width="150" height="38" alt="Intel" loading="lazy"></li>
+          <li><img src="assets/customers/bp.svg" width="151" height="42" alt="BP" loading="lazy"></li>
+          <li><img src="assets/customers/honeycomb.svg" width="150" height="38" alt="Honeycomb" loading="lazy"></li>
+          <li><img src="assets/customers/paloalto.svg" width="150" height="36" alt="Palo Alto" loading="lazy"></li>
+          <li><img src="assets/customers/rhapsody.svg" width="150" height="38" alt="Rhapsody Health" loading="lazy"></li>
+          <li><img src="assets/customers/stigg.svg" width="150" height="38" alt="Stigg" loading="lazy"></li>
+          <li><img src="assets/customers/foxit.svg" width="150" height="38" alt="Foxit" loading="lazy"></li>
+          <li><img src="assets/customers/salt.svg" width="151" height="38" alt="SALT Security" loading="lazy"></li>
+          <li><img src="assets/customers/risksmart.svg" width="150" height="38" alt="RiskSmart" loading="lazy"></li>
+          <li><img src="assets/customers/wingwork.svg" width="150" height="38" alt="WingWork" loading="lazy"></li>
+          <li><img src="assets/customers/granulate.svg" width="151" height="38" alt="Granulate" loading="lazy"></li>
+          <li><img src="assets/customers/oec.svg" width="150" height="38" alt="OEC" loading="lazy"></li>
+          <li><img src="assets/customers/nebula.svg" width="151" height="38" alt="Nebula" loading="lazy"></li>
+        </ul>
+        <figcaption>Shipped by developers at the world’s leading products.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="path" id="path" aria-labelledby="path-title">
+    <div class="container">
+      <div class="head">
+        <h2 id="path-title">how a permission decision is made</h2>
+        <p class="lead">Keep your identity provider for sign-in. Permit is the authorization layer behind it.</p>
+      </div>
+      <div class="pinned">
+        <div class="pinned__visual">
+          <ol class="flow" aria-label="Diagram of the decision path">
+            <li data-node="1"><b>identity</b></li>
+            <li data-node="2"><b>request</b></li>
+            <li data-node="3"><b>policy decision point</b><span>in your network</span></li>
+            <li data-node="4"><b>decision</b></li>
+            <li data-node="5"><b>audit</b></li>
+          </ol>
+        </div>
+        <div class="panels">
+          <div class="panel" data-step="1">
+            <h3>identity</h3>
+            <p>A human, service, or AI agent, signed in by your identity provider.</p>
+          </div>
+          <div class="panel" data-step="2">
+            <h3>request</h3>
+            <p>Can this identity perform this action on this resource, right now?</p>
+          </div>
+          <div class="panel" data-step="3">
+            <h3>policy decision point</h3>
+            <p>RBAC, ABAC, and ReBAC, evaluated by OPA or Cedar in your network.</p>
+          </div>
+          <div class="panel" data-step="5">
+            <h3>decision and audit</h3>
+            <p>Allow or deny with the reason, logged for your SIEM.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="models" id="models" aria-labelledby="models-title">
+    <div class="container">
+      <div class="head">
+        <h2 id="models-title">rbac, abac and rebac. one check api.</h2>
+        <p class="lead">Humans, services, and agents hit the same policy engine.</p>
+      </div>
+      <div class="bento">
+        <article class="tile tile--lead">
+          <div class="tile__name">
+            <h3>rbac</h3>
+            <p>Role-based access. Roles mapped to actions on resource types.</p>
+          </div>
+          <figure class="shot" data-kind="product">
+            <img src="assets/policy-editor.svg" width="295" height="146" alt="Permit policy editor showing a Banker role with View, Approve, and Decline on Loan" loading="lazy">
+          </figure>
+          <a class="link" href="https://app.permit.io/">open the policy editor</a>
+        </article>
+        <article class="tile tile--abac">
+          <h3>abac</h3>
+          <p>Attribute-based access, for when context matters.</p>
+        </article>
+        <article class="tile tile--rebac">
+          <h3>rebac</h3>
+          <p>Relationship-based access, for when the graph matters.</p>
+        </article>
+        <article class="tile tile--nexus">
+          <h3>a distributed pdp, measured</h3>
+          <dl class="figs">
+            <div><dd>5.6<small>ms</small></dd><dt>P99, RBAC check</dt></div>
+            <div><dd>11.3<small>ms</small></dd><dt>P99, three-hop ReBAC</dt></div>
+            <div><dd>658<small>/s</small></dd><dt>RBAC checks, one pod</dt></div>
+          </dl>
+          <p class="note">One 2 CPU pod, October 2026. <a class="link" href="https://docs.permit.io/concepts/pdp/nexus-pdp-benchmarks">methodology</a></p>
+        </article>
+        <article class="tile tile--pdp">
+          <h3>a local pdp</h3>
+          <p>OPA or Cedar in your VPC, updated by OPAL.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="agents" id="agents" aria-labelledby="agents-title">
+    <div class="container">
+      <div class="head">
+        <h2 id="agents-title">one agent action, four enforcement points</h2>
+        <p class="lead">A prompt injection that slips past one check still meets the next.</p>
+      </div>
+      <ul class="checks">
+        <li><h3>mcp gateway</h3><p>May this agent call this tool, with these arguments?</p><span class="readout">policy check</span></li>
+        <li><h3>api gateway</h3><p>May this delegated token reach this endpoint?</p><span class="readout">policy check</span></li>
+        <li><h3>application</h3><p>May this user approve this record in this tenant?</p><span class="readout">policy check</span></li>
+        <li><h3>database</h3><p>May this query read this column?</p><span class="readout">policy check</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="factory" id="factory" aria-labelledby="factory-title">
+    <div class="container">
+      <div class="head">
+        <h2 id="factory-title">your coding agents became a factory</h2>
+      </div>
+      <ol class="steps">
+        <li><h3>every agent gets an identity</h3><p>Bound to the human who delegated it.</p></li>
+        <li><h3>deny by default</h3><p>Every call checked before it runs.</p></li>
+        <li><h3>humans at the risky checkpoints</h3><p>Merge and deploy stop for an approver.</p></li>
+        <li><h3>one decision log</h3><p>Every allow and deny, explained.</p></li>
+      </ol>
+      <div class="actions">
+        <a class="btn btn--secondary" href="https://www.permit.io/software-factory-security">explore software factory security</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" id="trust" aria-labelledby="close-title">
+    <div class="container close__grid">
+      <div>
+        <h2 id="close-title">never build permissions again</h2>
+        <div class="actions">
+          <a class="btn btn--primary" href="https://app.permit.io/">start building</a>
+        </div>
+      </div>
+      <dl class="trust">
+        <div><dt>SOC 2 Type II attested</dt><dd>Security, availability, confidentiality</dd></div>
+        <div><dt>Cloud, hybrid, or on-prem</dt><dd>Decisions in your network</dd></div>
+        <div><dt>Built on open standards</dt><dd>OPA, Cedar, OPAL</dd></div>
+        <div><dt>HIPAA BAA available</dt><dd>GDPR and CCPA</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <div class="foot__grid">
+      <div>
+        <a class="brand" href="https://www.permit.io/" aria-label="Permit.io home"><img src="assets/permit-logo.svg" width="76" height="107" alt="">Permit.io</a>
+        <p class="foot__line">Runtime access control for the AI era.</p>
+      </div>
+      <nav aria-labelledby="f-products"><h2 id="f-products">products</h2><ul>
+        <li><a href="https://www.permit.io/mcp-gateway">MCP Gateway</a></li>
+        <li><a href="https://www.permit.io/elements">Elements</a></li>
+        <li><a href="https://www.permit.io/pricing">Pricing</a></li>
+      </ul></nav>
+      <nav aria-labelledby="f-dev"><h2 id="f-dev">developers</h2><ul>
+        <li><a href="https://docs.permit.io">Docs</a></li>
+        <li><a href="https://www.permit.io/cli">CLI</a></li>
+        <li><a href="https://www.permit.io/open-source">Open source</a></li>
+      </ul></nav>
+      <nav aria-labelledby="f-co"><h2 id="f-co">company</h2><ul>
+        <li><a href="https://www.permit.io/about">About</a></li>
+        <li><a href="https://www.permit.io/trust">Trust Center</a></li>
+        <li><a href="https://io.permit.io/slack">Slack</a></li>
+      </ul></nav>
+    </div>
+    <div class="legal">
+      <span>© 2026 Permit Inc.</span>
+      <span>CNCF Silver Member</span>
+      <span><a class="link" href="https://www.permit.io/legal/privacy-policy">Privacy</a> <a class="link" href="https://www.permit.io/legal/terms-and-conditions">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const nodes = document.querySelectorAll('.flow li');
+  const panels = document.querySelectorAll('.panel[data-step]');
+  if (!nodes.length || !('IntersectionObserver' in window)) return;
+  const light = (n) => nodes.forEach((li) => { const k = +li.dataset.node; li.classList.toggle('is-on', n === 5 ? k >= 4 : k === n); });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) light(+e.target.dataset.step); }), { rootMargin: '-45% 0px -45% 0px' });
+  panels.forEach((p) => io.observe(p));
+  document.querySelectorAll('.jump a').forEach((a) => a.addEventListener('click', () => a.closest('details').removeAttribute('open')));
+})();
+</script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>

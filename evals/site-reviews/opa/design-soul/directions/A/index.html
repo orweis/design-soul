@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sketch A: The question list</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:oklch(97% .006 220);--ink:oklch(28% .02 220);--muted:oklch(48% .02 220);--rule:oklch(86% .01 220);--link:oklch(45% .09 240);--font:"Alegreya Sans",ui-sans-serif,sans-serif}
+*{box-sizing:border-box;margin:0}html,body{overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font:18px/1.45 var(--font)}
+nav{display:flex;align-items:center;gap:20px;padding:14px 20px;border-bottom:1px solid var(--rule)}
+nav .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;margin-right:auto}
+nav img{width:28px;height:28px}nav a{color:var(--ink);text-decoration:none}
+nav .links{display:none;gap:22px}
+main{padding:28px 20px 40px;max-width:1360px;margin:0 auto}
+h1{font-size:22px;font-weight:500;color:var(--muted);max-width:30ch}
+h1 b{display:block;color:var(--ink);font-weight:800;font-size:40px;line-height:1.02;margin-bottom:10px}
+.acts{display:flex;gap:12px;margin:18px 0 26px;flex-wrap:wrap}
+.acts a{padding:12px 18px;border-radius:6px;text-decoration:none;font-weight:800}
+.p{background:var(--ink);color:var(--paper)}.s{border:1px solid var(--ink);color:var(--ink)}
+ol{list-style:none;padding:0;border-top:2px solid var(--ink)}
+li{border-bottom:1px solid var(--rule);padding:12px 0}
+li a{color:var(--ink);text-decoration:none;font-size:24px;line-height:1.15;font-weight:500;display:block}
+li small{display:block;color:var(--muted);font-size:15px;margin-top:2px}
+@media(min-width:1000px){
+ nav{padding:18px 48px}nav .links{display:flex}
+ main{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;padding:72px 48px}
+ h1 b{font-size:64px}
+ li{padding:18px 0}li a{font-size:44px}
+}
+</style></head><body>
+<nav><span class="brand"><img src="../opa-logo.png" alt="">Open Policy Agent</span><span class="links"><a href="#">Docs</a><a href="#">Resources</a><a href="#">Projects</a><a href="#">Ecosystem</a><a href="#">Play</a></span></nav>
+<main>
+<div>
+<h1><b>A general-purpose policy engine.</b>OPA decouples policy decision-making from policy enforcement.</h1>
+<div class="acts"><a class="p" href="#">Read the docs</a><a class="s" href="#">Play with Rego</a></div>
+</div>
+<ol>
+<li><a href="#">What roles must a user have to access a particular resource<small>HTTP APIs</small></a></li>
+<li><a href="#">Which network ranges egress traffic is allowed to<small>Envoy &amp; Istio</small></a></li>
+<li><a href="#">Allowed registries to source container images<small>Kubernetes</small></a></li>
+<li><a href="#">When during the day the system can be accessed<small>SSH and sudo</small></a></li>
+<li><a href="#">The system calls a binary in a container can make<small>Docker</small></a></li>
+</ol>
+</main></body></html>

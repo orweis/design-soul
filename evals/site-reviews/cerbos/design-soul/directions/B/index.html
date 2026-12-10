@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sketch B: The gate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Fira+Code&display=swap" rel="stylesheet">
+<style>
+:root{--paper:oklch(98.5% .004 90);--ink:oklch(21% .006 270);--muted:oklch(46% .01 90);--yellow:oklch(84.5% .17 85);--sans:"Archivo",system-ui,sans-serif;--mono:"Fira Code",monospace}
+*{box-sizing:border-box;margin:0}html,body{overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans)}
+nav{display:flex;align-items:center;gap:20px;padding:16px 20px}nav img{height:28px}nav .links{display:none;gap:28px;margin-left:auto;font-weight:500}
+.gh{font-size:14px;color:var(--muted)}
+.btn{display:inline-block;padding:13px 22px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;border-radius:6px}
+.btn.p{background:var(--ink);color:var(--paper)}
+.hero{display:grid;max-width:1440px;margin:0 auto}
+.copy{padding:28px 20px 32px}
+h1{font-stretch:75%;font-weight:850;font-size:56px;line-height:.95;letter-spacing:-.01em;max-width:9ch}
+.lede{font-size:18px;max-width:34ch;margin-top:16px;font-stretch:100%}
+.acts{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.gate{background:var(--yellow);padding:28px 20px;display:grid;gap:14px;align-content:end;position:relative}
+.gate img{width:96px;position:absolute;top:-48px;right:20px}
+.req{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font:14px/1.4 var(--mono);border-top:1.5px solid var(--ink);padding-top:10px}
+.req b{font:700 15px var(--sans);font-stretch:110%}
+.ans{font:900 15px var(--sans);font-stretch:125%;background:var(--ink);color:var(--yellow);padding:3px 8px;justify-self:start}
+.ans.ok{background:var(--paper);color:var(--ink)}
+.cap{font-size:14px}
+@media(min-width:900px){nav{padding:22px 48px}nav .links{display:flex}
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100svh - 80px)}
+.copy{padding:72px 48px;align-self:center}h1{font-size:104px}
+.gate{padding:64px 56px;align-content:center}.gate img{position:static;width:160px;margin-bottom:12px}}
+</style></head><body>
+<nav><img src="../../../after/assets/cerbos.svg" alt="Cerbos"><span class="gh">GitHub 4.7k</span><span class="links"><span>Solutions</span><span>Product</span><span>Resources</span><span>Pricing</span></span></nav>
+<div class="hero">
+<section class="copy"><h1>Authorize every identity. Govern every action.</h1>
+<p class="lede">Fine-grained, continuous authorization across applications, gateways, workloads and AI agents.</p>
+<div class="acts"><a class="btn p" href="#">Book a demo</a><a class="btn" href="#">Try Cerbos</a></div></section>
+<section class="gate" aria-label="Decisions at the gate">
+<img src="../../../after/assets/cerbos-logo.svg" alt="">
+<div class="req"><b>User</b><span>sally · view · expense1</span><span></span><span class="ans ok">ALLOW</span></div>
+<div class="req"><b>AI agent</b><span>acting for sally · approve · expense1</span><span></span><span class="ans">DENY</span></div>
+<div class="req"><b>MCP client</b><span>read · document</span><span></span><span class="ans ok">ALLOW</span></div>
+<p class="cap">Every decision logged with the exact policy behind it.</p>
+</section></div></body></html>

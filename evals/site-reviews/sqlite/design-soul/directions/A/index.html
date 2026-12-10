@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sketch A: the shell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#044a64;--teal-2:#06607f;--ink-on:#eaf4f8;--muted-on:#a9cbd8;--paper:#ffffff;--ink:#0d1f27;--f:"Archivo",sans-serif;--m:"JetBrains Mono",monospace}
+*{box-sizing:border-box;margin:0}html,body{overflow-x:clip}
+body{font-family:var(--f);background:var(--teal);color:var(--ink-on)}
+.top{background:var(--paper);display:flex;align-items:center;justify-content:space-between;padding:10px 20px}
+.top img{height:56px}.top nav{display:flex;gap:18px;font-size:15px}.top nav a{color:var(--teal)}
+.field{padding:28px 20px 32px;max-width:1360px;margin:0 auto;display:grid;gap:28px}
+h1{font-stretch:62%;font-weight:800;font-size:clamp(44px,8vw,104px);line-height:.95;letter-spacing:-.01em}
+.lede{font-size:18px;max-width:46ch;color:var(--ink-on)}
+.shell{background:#022f40;border-radius:10px;padding:16px;font-family:var(--m);font-size:15px}
+.shell .row{display:flex;gap:8px;align-items:center}.shell input{flex:1;min-width:0;font:inherit;background:transparent;border:0;color:var(--ink-on);border-bottom:1px solid var(--muted-on);padding:6px 0}
+.shell button{font:600 15px var(--f);background:var(--ink-on);color:var(--teal);border:0;border-radius:6px;padding:10px 16px}
+.shell pre{color:var(--muted-on);margin-top:10px;white-space:pre-wrap}
+.release{font-size:17px}.release a{color:#fff;font-weight:700}
+.index{columns:2;column-gap:24px;font-size:14px;line-height:1.55;font-stretch:87%}
+.index a{color:var(--ink-on)}.index b{display:block;color:var(--muted-on);font-weight:600;margin-top:6px}
+.note{font-size:12px;color:var(--muted-on)}
+@media(min-width:960px){.field{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start;padding:44px 40px}.index{columns:3}.span{grid-column:1/-1}}
+@media(max-width:700px){.top nav{display:none}.top img{height:44px}}
+</style></head><body>
+<header class="top"><img src="sqlite370_banner.svg" alt="SQLite"><nav><a href="#">About</a><a href="#">Documentation</a><a href="#">Download</a><a href="#">License</a><a href="#">Support</a><a href="#">Purchase</a><a href="#">Search</a></nav></header>
+<main class="field">
+ <div>
+  <h1>Small. Fast. Reliable.<br>Choose any three.</h1>
+  <p class="lede" style="margin-top:16px">SQLite is the most used database engine in the world. Try it here.</p>
+  <div class="shell" style="margin-top:18px" aria-label="SQLite shell (sketch)">
+   <div class="row"><span>sqlite&gt;</span><input value="select sqlite_version();" aria-label="SQL"><button>Run</button></div>
+   <pre>3.55.0</pre>
+  </div>
+  <p class="note" style="margin-top:6px">Sketch: the build runs this on sqlite3.wasm from the 3.55.0 download. The output shown is the release number from the home page.</p>
+  <p class="release" style="margin-top:18px">Latest release: <a href="#">Version 3.55.0</a> (2026-12-07). <a href="#">Download</a> or <a href="#">Prior Releases</a></p>
+ </div>
+ <nav class="index" aria-label="Common links">
+  <a href="#">Features</a><br><a href="#">When to use SQLite</a><br><a href="#">Getting Started</a><br><a href="#">Try it live!</a><br>
+  <b>SQL Syntax</b><a href="#">Pragmas</a><br><a href="#">SQL functions</a><br><a href="#">Date &amp; time functions</a><br><a href="#">Aggregate functions</a><br><a href="#">Window functions</a><br><a href="#">Math functions</a><br><a href="#">JSON functions</a><br>
+  <b>C/C++ Interface Spec</b><a href="#">Introduction</a><br><a href="#">List of C-language APIs</a><br>
+  <b>Other bindings</b><a href="#">Tcl</a><br><a href="#">Android</a><br><a href="#">C#</a><br><a href="#">JavaScript/WASM</a><br>
+  <b>More</b><a href="#">The CLI</a><br><a href="#">Quirks and Gotchas</a><br><a href="#">FAQ</a><br><a href="#">Commit History</a><br><a href="#">Prior Releases</a><br><a href="#">Bugs</a><br><a href="#">News</a>
+ </nav>
+</main></body></html>

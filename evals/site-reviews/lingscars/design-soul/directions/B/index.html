@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sketch B: rate card with a legend</title>
+<link href="https://fonts.googleapis.com/css2?family=Hepta+Slab:wght@400;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:oklch(98.5% 0.004 264);--ink:oklch(22% 0.03 264);--blue:oklch(45% 0.3 264);--mag:oklch(55% 0.24 345);--yel:oklch(87% 0.17 92);--f:"Hepta Slab",Georgia,serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--f)}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid oklch(85% 0.01 264)}
+header img{height:50px} header a{font-weight:800;color:var(--blue);text-decoration:none}
+.block{background:var(--blue);color:white;padding:20px 16px}
+h1{font-weight:800;font-size:38px;line-height:1.05}
+.block p{margin-top:8px}
+.seg{display:inline-flex;margin-top:14px;border:2px solid white;border-radius:999px;overflow:hidden}
+.seg button{font:800 17px var(--f);padding:10px 18px;border:0;background:transparent;color:white}
+.seg button[aria-pressed=true]{background:white;color:var(--blue)}
+.legend{display:flex;gap:14px;padding:12px 16px;font-size:14px;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;border-radius:2px;background:var(--c)}
+.cols{display:grid;gap:0;padding:0 16px}
+.deal{border-top:2px solid var(--ink);padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+.deal h2{font-size:20px;font-weight:800}
+.deal .p{font-size:34px;font-weight:800;text-align:right;grid-row:span 2}
+.deal .p small{display:block;font-size:12px;font-weight:400}
+.terms{display:flex;gap:4px}
+.terms i{width:28px;height:10px;border-radius:2px}
+.cta{margin:12px 16px;display:block;text-align:center;background:var(--mag);color:white;padding:12px;border-radius:999px;font-weight:800;text-decoration:none}
+@media(min-width:900px){header{padding:10px 48px}header img{height:68px}
+ .page{display:grid;grid-template-columns:5fr 7fr;max-width:1440px;margin:auto}
+ .block{padding:56px 48px;min-height:640px} h1{font-size:68px}
+ .right{padding:32px 48px}.cols{grid-template-columns:1fr 1fr;gap:0 40px;padding:0}.legend{padding:0 0 16px}
+ .cta{display:inline-block;margin:24px 0 0;padding:12px 32px}}
+</style></head><body>
+<header><img src="../../../after/assets/lingscars-logo.webp" alt="LINGsCARS.com"><a href="tel:01914609444">0191 460 9444</a></header>
+<div class="page">
+<section class="block"><h1>Personal or business?</h1><p>The same four cars, priced both ways.</p>
+<div class="seg"><button aria-pressed="true" onclick="flip(0,this)">Personal</button><button aria-pressed="false" onclick="flip(1,this)">Business</button></div></section>
+<div class="right">
+<div class="legend"><span style="--c:var(--blue)">contract</span><span style="--c:var(--mag)">months upfront</span><span style="--c:var(--yel)">miles a year</span></div>
+<div class="cols">
+<div class="deal"><h2>Mazda 6E</h2><div class="p" data-p="£280|£233"><b>£280</b><small>a month inc VAT</small></div><div class="terms"><i style="background:var(--blue)"></i><i style="background:var(--mag)"></i><i style="background:var(--yel)"></i> 24 · 9 · 8000</div></div>
+<div class="deal"><h2>BYD Dolphin G</h2><div class="p" data-p="£222|£185"><b>£222</b><small>a month inc VAT</small></div><div class="terms"><i style="background:var(--blue)"></i><i style="background:var(--mag)"></i><i style="background:var(--yel)"></i> 36 · 9 · 8000</div></div>
+<div class="deal"><h2>LEAPMOTOR B10</h2><div class="p" data-p="£237|£193"><b>£237</b><small>a month inc VAT</small></div><div class="terms"><i style="background:var(--blue)"></i><i style="background:var(--mag)"></i><i style="background:var(--yel)"></i> 24 · 9 · 8000</div></div>
+<div class="deal"><h2>Abarth 500e</h2><div class="p" data-p="£264|£220"><b>£264</b><small>a month inc VAT</small></div><div class="terms"><i style="background:var(--blue)"></i><i style="background:var(--mag)"></i><i style="background:var(--yel)"></i> 24 · 9 · 8000</div></div>
+</div>
+<a class="cta" href="#">Get deals</a>
+</div></div>
+<script>function flip(i,b){document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.p').forEach(p=>{p.querySelector('b').textContent=p.dataset.p.split('|')[i];p.querySelector('small').textContent=i?'a month + VAT':'a month inc VAT'})}</script>
+</body></html>

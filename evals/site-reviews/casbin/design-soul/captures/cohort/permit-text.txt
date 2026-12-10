@@ -1,0 +1,416 @@
+Fine-Grained Authorization for Apps and AI Agents | Permit.io
+https://www.permit.io/
+
+NEW
+Software Factory Security for fleets of AI coding agents is live
+Learn more
+Permit.io
+Products
+Solutions
+Developers
+Resources
+Trust
+Pricing
+5.5k
+Get Started
+Book a demo
+Runtime Access
+Control
+for the AI Era.
+
+Fine-grained authorization as a service —
+for applications, APIs, and AI agents.
+
+Policy as code, a no-code editor, and local PDPs. Used by teams shipping permissions in enterprise, fintech, healthcare, and government.
+
+Start building
+Securing AI coding agents? See how
+Talk with our engineers
+Shipped by developers at the world's leading products
+SOC 2 Type II attested
+Security, Availability, Confidentiality
+Cloud, hybrid, or on-prem
+Decisions run in your network
+Every decision logged
+Explained, and forwardable to your SIEM
+Built on open standards
+OPA, Cedar, and OPAL
+Review our security program in the Trust Center
+→
+Stop rebuilding permissions in application code
+
+Most products start with a roles table and a pile of if statements. Then tenants show up. Then attributes. Then relationship graphs. Then agents acting on behalf of users.
+
+Fine-grained authorization is infrastructure — RBAC, ABAC, and ReBAC with an audit trail — not a feature you rewrite every quarter.
+
+Role explosion: Static roles cannot express tenancy, ownership, or context without multiplying forever.
+Checks in code: if/else authorization cannot be reviewed by security, reused by agents, or proven in an audit.
+Missing models: ABAC and ReBAC get bolted on too late, after the roles table has already calcified.
+New subjects: Services and AI agents need the same policy as users — not a second permission system.
+Book a demo
+Talk with our engineers
+Authentication says who. Permit decides what.
+
+Keep your identity provider for sign-in. Permit is the authorization layer behind it: a policy decision point that answers one question for every human, service, and agent, and logs why.
+
+How a permission decision is made
+
+Identity
+A human, service, or AI agent, authenticated by your identity provider.
+Request
+Can this identity perform this action on this resource, right now?
+Policy decision point
+Evaluates RBAC, ABAC, and ReBAC policy with OPA or Cedar, in your network.
+Decision
+Allow or deny, returned to your code with the reason attached.
+Audit
+Every decision logged, explained, and forwardable to your SIEM.
+EXAMPLE DECISION
+ALLOW
+subject
+agent:invoice-assistant for user:dana@example.com
+action
+approve
+resource
+invoice:8841 (tenant: example-co)
+reason
+dana is finance-approver on example-co; amount 4,200 is under her 10,000 limit
+decided by
+PDP in your VPC
+The same five steps apply whether the caller is a person clicking a button or an agent calling a tool. Only the identity changes.
+Talk with our engineers
+Book a demo
+
+NEW · SOFTWARE FACTORY SECURITY
+
+Your coding agents became a factory. Secure the factory.
+
+Fleets of Claude Code, Cursor, Codex, and background agents now pick up tickets, write code, and open pull requests while people approve at checkpoints. Most of them still run as the developer, with the developer's tokens, and nothing in between asks whether an action should happen.
+
+Software Factory Security puts one chain of control around the whole fleet: the Coding Agents Gateway on the endpoint, the MCP Gateway at the tools, and the Permit platform in your apps, APIs, and data. Same identities, same policy, same audit trail.
+
+Explore Software Factory Security
+Read the blueprint
+01
+Every agent gets an identity
+
+Bound to the human who delegated the task, the client it runs as, the workflow, and its declared intent. Revoke the human, and every agent acting for them stops.
+
+02
+Deny by default, check every call
+
+Egress, MCP tools, APIs, apps, and data each ask the same policy the same question, outside the model, before the action runs.
+
+03
+Humans at the risky checkpoints
+
+Merge, deploy, secrets, production data, and publishing stop for an approver in the dashboard or Slack. Everything else runs on trust levels.
+
+04
+One decision log
+
+Every allow and deny with the human, the agent, the action, and the reason. The audit trail for code your agents wrote.
+
+Hosted, customer-controlled, or fully on-premises for an air-gapped dark factory. Start with one team, tune on real blocks and approvals, then expand.
+
+Book a demo
+Talk with our engineers
+RBAC, ABAC, and ReBAC. One check API.
+
+Fine-grained authorization is a set of models, not a roles table. Start with RBAC, add attributes when context matters, model relationships when the graph matters. Humans, services, and agents hit the same policy engine.
+
+RBAC
+
+Role-based access
+
+Roles mapped to actions on resource types. Start here, then layer tenancy, conditions, and relationships without changing your check API.
+
+ABAC
+
+Attribute-based access
+
+REBAC
+
+Relationship-based access
+
+EXAMPLE POLICY
+
+“Banker can Approve Loan”
+
+Start with RBAC
+Open the policy editor
+
+RBAC · POLICY UI
+
+Policy as code
+Policy UI
+
+When an agent calls a tool, it is still a subject, an action, and a resource. MCP Gateway applies the same RBAC, ABAC, and ReBAC policies at the edge — it does not invent a second permission system.
+
+Authorization as infrastructure
+
+Policy UI + policy as code: the whole team can edit permissions; Git still owns the source of truth.
+
+Local PDP: OPA or Cedar in your VPC, updated by OPAL, decisions next to the workload.
+
+Any model: RBAC, ABAC, and ReBAC in one engine — not three products to stitch together.
+
+Any subject: users, services, and agents evaluated with the same check API.
+
+Permit.io is the control, data, and enforcement plane — not a dashboard in front of someone else's PDP. Author policy in the editor or Git, keep users, roles, and relationships in the graph, and enforce every check locally. Same stack for the software you already ship and the agents you add to it.
+
+Read the architecture
+Talk with our engineers
+The same policies follow agents to every tool they call.
+
+Put the MCP Gateway URL in front of an upstream server and enforce the same RBAC, ABAC, and ReBAC graph you already use in APIs and data. One policy plane — session, service, row.
+
+One agent action, four enforcement points
+
+AI agent
+acting for a person
+MCP gateway
+May this agent call this tool, with these arguments?
+policy check
+API gateway
+May this delegated token reach this endpoint?
+policy check
+Application
+May this user approve this record in this tenant?
+policy check
+Database
+May this query read this column?
+policy check
+Each layer asks its own question of the same policy and the same identity. A prompt injection that slips past one check still meets the next.
+Gateway
+
+Identify the agent, bind human delegation, and authorize each tool call against policy — not a standing API key.
+
+Application
+
+Enforce the same fine-grained policy in APIs and services with a low-latency PDP next to the workload.
+
+Data
+
+Push the decision down to queries, rows, and columns so an allowed tool call still cannot over-read.
+
+The gateway applies the same fine-grained authorization as your APIs — RBAC, ABAC, and ReBAC on each tool call, not a second permission system.
+
+Start building
+Book a demo
+Talk with our engineers
+Delegate access. Bind it to intent. Enforce it at runtime.
+
+Agents are first-class subjects in the same policy model. You delegate a human's permissions, scope them with attributes and relationships, and re-check every action — including when prompt injection tries to change the job.
+
+HUMAN DELEGATION
+
+Bring your own IdP. Grant an agent a subset of a user's permissions — never a standing god key.
+
+SCOPED PERMISSIONS
+
+Map trust to real FGA: read-only exploration, a single tenant, a relationship on a record, a write that needs approval.
+
+INTENT CHECK
+
+Interrogate the agent at the gateway. If the requested action drifts from the delegated intent, deny it.
+
+RUNTIME POLICY
+
+Evaluate identity, attributes, relationships, and context at decision time — the same PDP path as any other request.
+
+Keep your IdP. Add authorization.
+
+Authentication stays where it is. Permit.io is the missing layer: fine-grained authorization as a service — SDKs, CLI, Terraform, GitOps, and a PDP beside your code.
+
+Distributed: Decisions happen in-VPC at the edge.
+
+Fast: Low-latency decisions from a PDP running next to your services.
+
+Flexible: RBAC, ABAC, and ReBAC out of the box.
+
+Open: Built on OPA, Cedar, and OPAL.
+
+Works with your identity provider, gateways, APIs, cloud, and policy engines. Managed or self-hosted. Hybrid by design — including when the caller is an agent.
+
+Read the docs
+Talk with our engineers
+Developers first. The rest of the company can finally help.
+DEVELOPERS
+
+SDKs, APIs, Terraform, GitOps, and a local PDP. Policy as code you can review in a pull request — including when the subject is an agent.
+
+ARCHITECTS
+
+One authorization plane across apps, APIs, data, and MCP. RBAC, ABAC, and ReBAC without stitching point products.
+
+SECURITY & IAM
+
+Least privilege, human delegation, decision traces, and a path to AI features that does not bypass the policy you already wrote.
+
+PRODUCT & OPS
+
+A no-code policy editor, embedded Elements, and approval flows so support and customers can manage access without a deploy.
+
+Watch the decisions, not just the logs
+Monitor
+
+Agents that watch authorization decisions and audit logs.
+
+Detect
+
+Spot anomalies static roles miss — including agent drift.
+
+Recommend
+
+Propose tighter policies back into the same GitOps flow.
+
+Start building
+Book a demo
+Talk with our engineers
+Control, data, and enforcement in one stack
+
+Authorization is more than a yes/no. Permit.io is the control, data, and enforcement plane: you author policy in the editor or Git, users, roles, and relationships live in the graph, and a local PDP enforces every check — from the API call to the row, including the agent tool call in between.
+
+One platform for application permissions and agent permissions. Same models. Same check. Same logs.
+
+RBAC, ABAC, and ReBAC
+Policy as code
+Embedded approval & access UIs
+Audit logs & decision traces
+Hybrid PDP deployment
+Apps, APIs, agents, and data
+
+AROUND THE DECISION
+
+Elements, GitOps, and audit in one flow
+
+Embed user management, approval flows, and audit logs in your product. Manage policy in Git. Propagate every decision to the logger you already use.
+
+Book a demo
+Talk with our engineers
+
+PERMIT NEXUS PDP
+
+A distributed PDP for trillions of decisions.
+
+When agents multiply, so do permission checks. Nexus PDP is built on SurrealDB, NATS, and OPA, and deploys next to your enforcement points so decisions stay fast as your relationship graph grows.
+
+Relationships in a graph. ReBAC data lives in an embedded on-disk graph store, so memory stays bounded as identities and relationships grow.
+No network in the decision path. Nexus runs beside the service that asks, so the check stays a local hop instead of a round trip.
+Built for agent-scale traffic. Every agent call is a permission check. Nexus is the PDP designed for trillions of decisions and billions of identities.
+
+MEASURED, SERVER-SIDE
+
+P99 for an RBAC check
+5.6 ms
+P99 for a three-hop ReBAC check
+11.3 ms
+RBAC checks on one 2 CPU pod
+658/s
+
+One 2 CPU pod, measured October 2026. Full methodology in the benchmark docs.
+
+See the Nexus PDP benchmarks
+Book a demo
+Talk with our engineers
+Trusted where access control is mission-critical
+
+From regulated workloads to high-scale product platforms, Permit.io is the authorization layer developers put in front of apps, APIs, and agents — without giving up speed, control, or where the PDP runs. Built for production scale, with every decision made next to your services.
+
+SOC 2 Type II
+HIPAA / GDPR / CCPA
+Low-latency PDP
+Hybrid deployment
+GitOps-ready
+Fine-grained policy
+Human-to-agent delegation
+High availability
+Book a demo
+Talk with our engineers
+Never build permissions again
+
+Fine-grained authorization for your application, your APIs, and your agents. RBAC, ABAC, and ReBAC — as a service.
+
+Ship faster — without hiding access control in code.
+
+Start building
+Book a demo
+Talk with our engineers
+Or explore the docs
+
+Permit.io
+
+Runtime Access Control for the AI Era
+
+GitHub
+Slack
+X
+YouTube
+LinkedIn
+
+PRODUCTS
+
+App and API Permissions
+Nexus PDP
+MCP Gateway
+Coding Agents Gateway
+Software Factory Security
+AI Access Control
+Elements
+Pricing
+
+SOLUTIONS
+
+Finance
+Insurance
+Healthcare
+Government
+Cybersecurity
+RBAC
+ABAC
+ReBAC
+PBAC
+Access Control Compliance
+
+TEAMS
+
+Developers
+Security
+Compliance
+Identity
+Product
+
+DEVELOPERS
+
+Docs
+Policy Engine
+Audit Logs
+CLI
+Open Source
+Service Status
+
+RESOURCES
+
+Blog
+AI Access Control Center
+Customers
+Videos
+FAQ's
+
+COMPANY
+
+About
+Trust Center
+Contact sales
+Community Slack
+Email
+Privacy Policy
+Terms & Conditions
+SOC 2 Type II attested
+HIPAA BAA available
+GDPR
+CCPA
+CNCF Silver Member
+
+© 2026 Permit Inc.

@@ -1,0 +1,154 @@
+OpenFGA Blog — ReBAC, Fine-Grained Authorization & CNCF Updates | OpenFGA
+https://openfga.dev/blog
+
+Skip to main content
+Home
+Docs
+API
+Project
+Blog
+GitHub | 6267
+Twitter
+CNCF Slack
+Ask AI
+All posts
+2026
+Dynamic Conditions: Bringing Runtime ABAC Expressions to OpenFGA
+OpenFGA's Move to Weighted Graph Resolution: What's Changing
+OpenFGA Accepted into CNCF Incubation 🎉
+2025
+Ignore Duplicate Tuples On Write
+Fine-Grained News - October 2025
+Fine Grained News - September 2025
+Fine-Grained News - February 2025
+Fine-Grained News - January 2025
+2024
+Fine-Grained News - November 2024
+Fine-Grained News - October 2024
+Fine-Grained News - September 2024
+Fine-Grained News - August 2024
+Fine-Grained News - July 2024
+Query Consistency Options in OpenFGA
+Fine-Grained News - June 2024
+Fine-Grained News - May 2024
+List Users API
+Fine-Grained News - April 2024
+Modular Models
+Fine-Grained News - March 2024
+Fine-Grained News - February 2024
+Fine-Grained News - January 2024
+2023
+Fine-Grained News - December 2023
+Conditional Relationship Tuples for OpenFGA
+Join the OpenFGA team at KubeCon NA 2023
+Dynamic Conditions: Bringing Runtime ABAC Expressions to OpenFGA
+September 21, 2026 · 5 min read
+Andres Aguiar
+Product Manager
+
+MCP agents are becoming capable of calling an increasingly broad range of tools. That creates a corresponding authorization challenge. It is not enough to know whether an agent can call a tool. In many cases, authorization also depends on the request's runtime context.
+
+For example, an agent might be allowed to send Slack messages, but only to the #product-announcements channel.
+
+OpenFGA is well-suited to model relationships between users, groups, roles, agents, tools, and resources. MCP gateways can use those relationships as an enforcement point for deciding which agents are allowed to invoke which tools.
+
+However, highly dynamic policies can be difficult to represent using a traditional OpenFGA model. If every possible runtime constraint requires a schema change, authorization logic becomes harder to maintain, especially when MCP servers and their tools change frequently.
+
+Today, we are introducing Dynamic Conditions, an experimental OpenFGA feature that lets you attach CEL expressions directly to authorization tuples and evaluate them at runtime.
+
+Tags:openfgafeaturesagentsmcp
+Read more
+OpenFGA's Move to Weighted Graph Resolution: What's Changing
+July 21, 2026 · 12 min read
+Tyler Nix
+Product Manager
+
+OpenFGA is continuing to roll out a weighted graph-based resolution algorithm across its core query endpoints: Check, BatchCheck, ListObjects, Expand, and ListUsers. ListObjects already runs on this updated algorithm by default, and Check and BatchCheck can opt in with the weighted_graph_check experimental flag. As a precaution, all core query endpoints currently fall back to the legacy algorithm for models that are incompatible with the weighted graph, but that fallback option will be removed soon. A date for the final changeover has not been set at this time.
+
+This post explains which modeling and check patterns are incompatible with the weighted graph algorithm, and how to migrate before the fallback is removed.
+
+Tags:announcementcheckmigration
+Read more
+OpenFGA Accepted into CNCF Incubation 🎉
+January 7, 2026 · 6 min read
+Andres Aguiar
+Product Manager
+Jakub Hertyk
+
+OpenFGA has been accepted as a CNCF Incubation project! The Cloud Native Computing Foundation (CNCF) Technical Oversight Committee (TOC) voted to advance OpenFGA from Sandbox to Incubation status, recognizing years of community work and real-world adoption. This places OpenFGA on the same maturity path as other CNCF projects like OpenTelemetry, Keycloak, Artifact Hub, and Backstage. Learn more at the CNCF joint announcement: OpenFGA becomes a CNCF Incubating Project.
+
+Tags:announcement
+Read more
+Ignore Duplicate Tuples On Write
+October 31, 2025 · 3 min read
+Tyler Nix
+Product Manager
+
+We've added two new optional parameters to the Write API endpoint to improve the experience of writing data to FGA. You can now gracefully "ignore" duplicate writes and missing deletes.
+
+Tags:openfgafeaturesapi
+Read more
+Fine-Grained News - October 2025
+October 23, 2025 · 5 min read
+Andres Aguiar
+Product Manager
+
+Welcome to OpenFGA's Fine-Grained News, October edition!
+
+Tags:newsletter
+Read more
+Fine Grained News - September 2025
+September 5, 2025 · 6 min read
+Andres Aguiar
+Product Manager
+
+After a long hiatus, we are back with Fine Grained News! The best way to keep up to date with the OpenFGA community!
+
+First of all, we want to thank the OpenFGA community for helping the OpenFGA Repository get beyond 4k stars!
+
+Tags:newsletter
+Read more
+Fine-Grained News - February 2025
+February 26, 2025 · 5 min read
+Andres Aguiar
+Product Manager
+
+Welcome to the second Fine-Grained News edition of 2025!
+
+Tags:newsletter
+Read more
+Fine-Grained News - January 2025
+January 29, 2025 · 6 min read
+Andres Aguiar
+Product Manager
+
+Welcome to the first Fine-Grained News edition of 2025! January is always a good month to look back at what the OpenFGA community accomplished over the past year.
+
+Tags:newsletter
+Read more
+Fine-Grained News - November 2024
+November 30, 2024 · 6 min read
+Caleb Hunter
+Community Engagement
+
+Welcome to the November edition of Fine-Grained News! As we enter the final stretch of 2024, there are exciting developments in the OpenFGA to share.
+
+Tags:newsletter
+Read more
+Fine-Grained News - October 2024
+October 30, 2024 · 6 min read
+Caleb Hunter
+Community Engagement
+
+Welcome to the October edition of Fine-Grained News! As we approach the end of the year, we're excited to bring you the latest updates, improvements, and community contributions shaping the future of OpenFGA.
+
+As always, if you’re finding the OpenFGA project to be a valuable resource, we would greatly appreciate if you would star our repo on GitHub to show your support!⭐
+
+Tags:newsletter
+Read more
+Older entries
+Twitter
+CNCF Slack
+GitHub
+Mastodon
+ © 2026 The Linux Foundation®. All rights reserved. For a list of trademarks of The Linux Foundation, see our Trademark Usage page.

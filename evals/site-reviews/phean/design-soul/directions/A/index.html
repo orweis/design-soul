@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sketch A: The uphill field</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--field:#414c9c;--field-2:#333c84;--ink:#f6f2ec;--ember:#f7a55f;--ember-2:#d96533;--paper:#f3efea;--dark:#151820;--display:"Antonio",sans-serif;--body:"Hanken Grotesk",sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:clip}
+body{background:var(--field);color:var(--ink);font-family:var(--body);min-height:100svh;display:flex;flex-direction:column}
+nav{display:flex;align-items:center;gap:24px;padding:20px 24px;font-size:15px}
+nav .mark{display:flex;align-items:center;gap:8px;font-weight:600;font-size:18px;color:var(--ink);text-decoration:none}
+nav .links{display:none;gap:22px}
+nav a{color:var(--ink);text-decoration:none}
+nav .cta{margin-left:auto;background:var(--paper);color:var(--dark);padding:10px 16px;border-radius:999px;font-weight:600}
+main{flex:1;position:relative;padding:24px;display:grid;align-content:end;padding-bottom:40px;overflow:hidden}
+h1{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(5.2rem,21vw,16rem);line-height:.86;letter-spacing:-.01em;position:relative;z-index:2}
+.slope{position:absolute;inset:auto 0 0 0;height:62%;background:var(--field-2);clip-path:polygon(0 100%,100% 0,100% 100%);z-index:1}
+.boulder{position:absolute;width:38vw;max-width:420px;aspect-ratio:1;border-radius:50%;background:var(--ember);right:6vw;top:16%;z-index:1;box-shadow:inset -30px -30px 0 var(--ember-2)}
+.lede{position:relative;z-index:2;max-width:30ch;font-size:19px;line-height:1.45;margin-top:24px}
+.act{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.act a{padding:14px 20px;border-radius:999px;font-weight:600;text-decoration:none}
+.p{background:var(--ember);color:var(--dark)}.s{border:1.5px solid var(--ink);color:var(--ink)}
+.cmd{position:relative;z-index:2;margin-top:18px;font:14px ui-monospace,monospace;opacity:.85}
+@media(min-width:900px){nav{padding:24px 64px}nav .links{display:flex}main{padding:40px 64px 64px}.lede{font-size:21px}.boulder{top:8%}}
+</style></head><body>
+<nav><a class="mark" href="#"><img src="phean-icon.svg" width="28" height="28" alt="">Phean</a><div class="links"><a href="#">Product</a><a href="#">Use cases</a><a href="#">Agents</a><a href="#">Docs</a><a href="#">Blog</a></div><a class="cta" href="#">Get started</a></nav>
+<main>
+<div class="slope" aria-hidden="true"></div><div class="boulder" aria-hidden="true"></div>
+<h1>You make<br>the calls.</h1>
+<p class="lede">AI agents do the tasks. Every call that needs you waits in one place.</p>
+<div class="act"><a class="p" href="#">Create a workspace</a><a class="s" href="#">See how decisions work</a></div>
+<p class="cmd">claude mcp add --transport http phean https://phean.ai/mcp</p>
+</main>
+</body></html>

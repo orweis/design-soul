@@ -1,0 +1,27 @@
+Sketch B: The specimen record
+file:///home/user/design-soul/evals/site-reviews/opa/design-soul/directions/B/index.html
+
+Open Policy Agent
+Docs
+Resources
+Projects
+Ecosystem
+Play
+An audit trail for every decision.
+
+OPA decouples policy from application logic and generates audit trails.
+
+Play with Rego
+Docs
+package
+application.authz
+rule
+input.method == "PUT"
+input.path = ["pets", petid]
+input.user == input.owner
+input
+user  alice@example.com
+owner bob@example.com
+path  pets / pet113-987
+result
+{"allow": false}

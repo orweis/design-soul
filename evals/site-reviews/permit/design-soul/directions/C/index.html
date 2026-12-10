@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sketch C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Sofia+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ground:#050816;--ink:oklch(95% 0.01 280);--muted:oklch(72% 0.02 280);--rule:oklch(34% 0.03 280);--orange:#F76808;--purple:#974EF2;--sans:"Sofia Sans",sans-serif;--cond:"Sofia Sans Condensed",sans-serif}
+*{box-sizing:border-box;margin:0}html,body{overflow-x:clip}
+body{background:var(--ground);color:var(--ink);font:16px/1.5 var(--sans)}
+nav{display:flex;align-items:center;gap:24px;padding:14px 24px;font-size:14px;border-bottom:1px solid var(--rule)}
+nav .mark{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px}nav .mark img{height:30px}
+nav .links{display:none;gap:20px}nav .demo{margin-left:auto;background:var(--orange);color:#fff;padding:8px 14px;border-radius:8px;font-weight:600}
+.wrap{max-width:1360px;margin:auto;padding:24px}
+h1{font:800 46px/.95 var(--cond);text-transform:none;max-width:16ch}
+.lede{color:var(--muted);margin:12px 0 18px;max-width:40ch}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}.act a{padding:12px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.p{background:var(--purple);color:#fff}.s{border:1px solid var(--muted);color:var(--ink)}
+ol{list-style:none;padding:0;display:grid;border-top:1px solid var(--rule)}
+li{display:grid;grid-template-columns:2.2em 1fr;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+li .n{font:800 28px/1 var(--cond);color:var(--purple)}li b{font-size:18px}li span.q{grid-column:2;color:var(--muted);font-size:15px}
+li.agent .n{color:var(--orange)}
+@media(min-width:1000px){nav .links{display:flex}.wrap{padding:48px;display:grid;grid-template-columns:4fr 8fr;gap:48px}h1{font-size:92px}ol{grid-template-columns:repeat(5,1fr);border-top:0;align-self:end}li{grid-template-columns:1fr;border:0;border-left:1px solid var(--rule);padding:0 16px 0;align-content:start}li span.q{grid-column:1}li .n{font-size:64px;margin-bottom:12px}}
+</style></head><body>
+<nav><span class="mark"><img src="../../../after/assets/permit-logo.svg" alt="">Permit.io</span><span class="links"><span>Products</span><span>Solutions</span><span>Developers</span><span>Resources</span><span>Trust</span><span>Pricing</span></span><span class="demo">Book a demo</span></nav>
+<main class="wrap">
+ <div><h1>One agent action, four enforcement points.</h1><p class="lede">Each layer asks its own question of the same policy and the same identity.</p>
+ <div class="act"><a class="p" href="#">Start building</a><a class="s" href="#">Talk with our engineers</a></div></div>
+ <ol>
+  <li class="agent"><span class="n">0</span><b>AI agent</b><span class="q">acting for a person</span></li>
+  <li><span class="n">1</span><b>MCP gateway</b><span class="q">May this agent call this tool, with these arguments?</span></li>
+  <li><span class="n">2</span><b>API gateway</b><span class="q">May this delegated token reach this endpoint?</span></li>
+  <li><span class="n">3</span><b>Application</b><span class="q">May this user approve this record in this tenant?</span></li>
+  <li><span class="n">4</span><b>Database</b><span class="q">May this query read this column?</span></li>
+ </ol>
+</main></body></html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sketch C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hepta+Slab:wght@400;600;800&family=Fira+Code:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--field:#b5433f;--ink:#fff;--sheet:#fffdfa;--sheet-ink:#1f2326;--muted:#5b6166;--rule:#d9d4cc;--slab:"Hepta Slab",serif;--mono:"Fira Code",monospace}
+*{box-sizing:border-box}html,body{margin:0;overflow-x:clip}
+body{font:16px/1.55 var(--slab);color:var(--ink);background:var(--field) url(assets/banner.svg) center/cover fixed}
+nav{display:flex;align-items:center;padding:14px 20px;background:#fffffff0}nav img{height:26px}
+nav ul{display:none;list-style:none;margin:0 0 0 auto;padding:0;gap:22px}nav a{color:var(--sheet-ink);text-decoration:none}
+.wrap{display:grid;gap:20px;padding:28px 16px}
+.intro h1{font:800 clamp(40px,7vw,76px)/1 var(--slab);margin:0 0 12px;text-shadow:0 1px 12px #0005}
+.intro p{margin:0 0 18px;font-size:18px;max-width:30ch;text-shadow:0 1px 8px #0006}
+.acts a{display:inline-block;margin-right:8px;padding:10px 16px;background:var(--sheet);color:var(--sheet-ink);font-weight:600;text-decoration:none}
+.sheet{background:var(--sheet);color:var(--sheet-ink);padding:18px}
+.sheet h2{font:600 15px/1.3 var(--slab);margin:0 0 10px;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:2px solid var(--sheet-ink)}
+.tabs label{padding:8px 12px;cursor:pointer;font-weight:600}
+input{position:absolute;opacity:0}
+.panel{display:none;padding:14px 0 0}
+#t1:checked~.tabs [for=t1],#t2:checked~.tabs [for=t2],#t3:checked~.tabs [for=t3]{background:var(--sheet-ink);color:var(--sheet)}
+#t1:checked~#p1,#t2:checked~#p2,#t3:checked~#p3{display:block}
+pre{font:13px/1.6 var(--mono);white-space:pre-wrap;word-break:break-all;margin:0 0 8px;background:#f1ede6;padding:10px}
+.panel p{margin:0;color:var(--muted);font-size:14px}
+@media(min-width:1000px){nav{padding:16px 64px}nav ul{display:flex}
+.wrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr);padding:80px 64px;gap:56px;align-items:start;min-height:calc(100vh - 58px)}
+.sheet{padding:28px 32px}}
+</style></head><body>
+<nav><img src="assets/logo.svg" alt="Keycloak"><ul><li><a href="#">Guides</a><li><a href="#">Docs</a><li><a href="#">Downloads</a><li><a href="#">Community</a><li><a href="#">Blog</a></ul></nav>
+<main class="wrap">
+<div class="intro"><h1>Get started with Keycloak</h1><p>Add authentication to applications and secure services with minimum effort.</p>
+<div class="acts"><a href="#">Get Started</a><a href="#">Download</a></div></div>
+<div class="sheet"><h2>Start Keycloak on</h2>
+<input type="radio" name="t" id="t1" checked><input type="radio" name="t" id="t2"><input type="radio" name="t" id="t3">
+<div class="tabs"><label for="t1">Docker</label><label for="t2">Podman</label><label for="t3">OpenJDK</label></div>
+<div class="panel" id="p1"><pre>docker run -p 127.0.0.1:8080:8080 -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin quay.io/keycloak/keycloak:26.8.2 start-dev</pre><p>Starts Keycloak on local port 8080 with an initial admin user.</p></div>
+<div class="panel" id="p2"><pre>podman run -p 127.0.0.1:8080:8080 -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin quay.io/keycloak/keycloak:26.8.2 start-dev</pre><p>Starts Keycloak on local port 8080 with an initial admin user.</p></div>
+<div class="panel" id="p3"><pre>bin/kc.sh start-dev</pre><p>From the extracted distribution. Windows: bin\kc.bat start-dev</p></div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sketch B: the scorecard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#044a64;--paper:#fbfdfe;--ink:#102229;--on:#f1f8fb;--rule:#c9d8de;--d:"Antonio",sans-serif;--t:"Public Sans",sans-serif}
+*{box-sizing:border-box;margin:0}html,body{overflow-x:clip}
+body{font-family:var(--t);background:var(--paper);color:var(--ink)}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--rule)}
+header img{height:52px}header nav{display:flex;gap:18px;font-size:15px}header nav a{color:var(--teal)}
+.wrap{max-width:1360px;margin:0 auto;padding:24px 20px;display:grid;gap:24px}
+.col{max-width:60ch}
+h1{font-family:var(--d);font-weight:700;font-size:clamp(52px,9vw,120px);line-height:1;color:var(--teal)}
+.lede{font-size:18px;line-height:1.5;margin-top:14px}
+.release{margin-top:18px;font-size:16px}.release a{color:var(--teal);font-weight:600}
+.card{background:var(--teal);color:var(--on);border-radius:6px;padding:20px 22px}
+.card table{width:100%;border-collapse:collapse}
+.card th{font-family:var(--d);font-weight:600;font-size:clamp(34px,4.5vw,64px);text-align:left;padding:8px 0;line-height:1}
+.card td{font-size:16px;padding:8px 0 8px 14px;vertical-align:middle}.card tr+tr{border-top:1px solid #2e6d84}
+.card td.chk{font-family:var(--d);font-size:40px;width:1ch;padding-left:0}
+.card a{color:var(--on)}
+.card caption{caption-side:bottom;text-align:left;font-size:13px;padding-top:10px;color:#b9d3dd}
+@media(min-width:960px){.wrap{grid-template-columns:minmax(0,6fr) minmax(0,6fr);align-items:center;padding:56px 40px}}
+@media(max-width:700px){header nav{display:none}header img{height:42px}}
+</style></head><body>
+<header><img src="sqlite370_banner.svg" alt="SQLite"><nav><a href="#">About</a><a href="#">Documentation</a><a href="#">Download</a><a href="#">License</a><a href="#">Support</a><a href="#">Purchase</a><a href="#">Search</a></nav></header>
+<main class="wrap">
+ <div class="col">
+  <h1>Choose any three.</h1>
+  <p class="lede">SQLite is a C-language library that implements an SQL database engine.</p>
+  <p class="release"><a href="#">Download version 3.55.0</a>, released 2026-12-07.</p>
+ </div>
+ <div class="card">
+  <table>
+   <tr><td class="chk" aria-hidden="true">&#10003;</td><th>Small</th><td><a href="#">less than 900KiB</a> with all features enabled</td></tr>
+   <tr><td class="chk" aria-hidden="true">&#10003;</td><th>Fast</th><td><a href="#">faster than direct file I/O</a>, depending on how it is used</td></tr>
+   <tr><td class="chk" aria-hidden="true">&#10003;</td><th>Reliable</th><td><a href="#">100% branch test coverage</a></td></tr>
+   <caption>Each line is quoted from about.html and links to its page.</caption>
+  </table>
+ </div>
+</main></body></html>

@@ -1,0 +1,134 @@
+SQLite: small, fast, reliable. Choose any three.
+file:///home/user/design-soul/evals/site-reviews/sqlite/control/index.html
+
+Skip to content
+
+Version 3.55.0 came out on 2026-12-07. Read the release log
+
+About
+Documentation
+Download
+License
+Support
+Purchase
+Search the documentation
+Small. Fast. Reliable.
+Choose any three.
+
+SQLite is a C library that implements a self-contained SQL database engine.
+
+Download SQLite
+Try it live
+
+The source code is in the public domain, free to everyone for any purpose.
+
+SQLite 3.55.0 in the Fiddle, with sample rows.
+Try it live, in the browser
+
+The Fiddle is the SQLite shell, built for WebAssembly.
+
+Make a table
+
+CREATE TABLE and INSERT, typed at the prompt.
+
+Read it back as a box
+
+.mode box draws the result as a ruled table.
+
+Ask for JSON
+
+json_group_object folds the rows into one object.
+
+Open the Fiddle
+
+A full SQL engine in C
+
+The most used database engine in the world.
+
+Built into all mobile phones and most computers, and bundled inside countless other applications people use every day. Where it runs
+
+Latest release
+
+3.55.0
+
+Released 2026-12-07
+Release log
+Prior releases
+Each word has its own page
+Small
+Fast
+Self-contained
+High-reliability
+Full-featured
+SQL syntax
+The language
+Pragmas
+SQL functions
+Date and time
+Aggregate
+Window
+Math
+JSON
+The C/C++ interface
+Interface spec
+Introduction
+List of C APIs
+The CLI
+Other bindings
+Tcl
+Android
+C#
+JavaScript and WASM
+Questions, and where they are answered
+Is SQLite right for this job?
+When to use SQLite
+Features
+How do I start?
+Getting started
+The CLI
+What catches people out?
+Quirks and gotchas
+FAQ
+What changed lately?
+News
+Commit history
+Found a problem?
+Bugs
+Support
+
+SQLite is made possible in part by sponsors and SQLite Consortium members, including:
+
+Open, query, close
+
+A whole program against the C interface: one database file, one SQL string.
+
+query.c
+Copy
+#include <stdio.h>
+#include <sqlite3.h>
+
+static int row(void *arg, int n, char **val, char **col){
+  for(int i=0; i<n; i++) printf("%s = %s\n", col[i], val[i] ? val[i] : "NULL");
+  return 0;
+}
+
+int main(int argc, char **argv){
+  sqlite3 *db;
+  char *err = 0;
+  if( argc!=3 ){ fprintf(stderr, "usage: %s DATABASE SQL\n", argv[0]); return 1; }
+  if( sqlite3_open(argv[1], &db) ){
+    fprintf(stderr, "%s\n", sqlite3_errmsg(db));
+    sqlite3_close(db);
+    return 1;
+  }
+  if( sqlite3_exec(db, argv[2], row, 0, &err)!=SQLITE_OK ){
+    fprintf(stderr, "%s\n", err);
+    sqlite3_free(err);
+  }
+  sqlite3_close(db);
+  return 0;
+}
+Download the source
+Every C function, listed
+
+SQLite, at sqlite.org. Read about SQLite and the documentation, take a download, read the license, browse the source code, ask for support or purchase it.

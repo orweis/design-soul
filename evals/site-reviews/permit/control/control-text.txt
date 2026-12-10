@@ -1,0 +1,158 @@
+Permit.io: fine-grained authorization for apps, APIs and AI agents
+file:///home/user/design-soul/evals/site-reviews/permit/control/index.html
+
+Skip to content
+Permit.io
+jump to a section
+docs
+pricing
+github 5.5k
+start building
+authentication says who.
+permit decides what.
+
+Fine-grained authorization as a service, for applications, APIs, and AI agents.
+
+start building
+talk with our engineers
+example decision
+allow
+subject
+agent:invoice-assistant for user:dana@example.com
+action
+approve
+resource
+invoice:8841 (tenant: example-co)
+reason
+dana is finance-approver on example-co; amount 4,200 is under her 10,000 limit
+decided by
+PDP in your VPC
+Shipped by developers at the world’s leading products.
+how a permission decision is made
+
+Keep your identity provider for sign-in. Permit is the authorization layer behind it.
+
+identity
+request
+policy decision point
+in your network
+decision
+audit
+identity
+
+A human, service, or AI agent, signed in by your identity provider.
+
+request
+
+Can this identity perform this action on this resource, right now?
+
+policy decision point
+
+RBAC, ABAC, and ReBAC, evaluated by OPA or Cedar in your network.
+
+decision and audit
+
+Allow or deny with the reason, logged for your SIEM.
+
+rbac, abac and rebac. one check api.
+
+Humans, services, and agents hit the same policy engine.
+
+rbac
+
+Role-based access. Roles mapped to actions on resource types.
+
+open the policy editor
+abac
+
+Attribute-based access, for when context matters.
+
+rebac
+
+Relationship-based access, for when the graph matters.
+
+a distributed pdp, measured
+5.6ms
+P99, RBAC check
+11.3ms
+P99, three-hop ReBAC
+658/s
+RBAC checks, one pod
+
+One 2 CPU pod, October 2026. methodology
+
+a local pdp
+
+OPA or Cedar in your VPC, updated by OPAL.
+
+one agent action, four enforcement points
+
+A prompt injection that slips past one check still meets the next.
+
+mcp gateway
+
+May this agent call this tool, with these arguments?
+
+policy check
+api gateway
+
+May this delegated token reach this endpoint?
+
+policy check
+application
+
+May this user approve this record in this tenant?
+
+policy check
+database
+
+May this query read this column?
+
+policy check
+your coding agents became a factory
+every agent gets an identity
+
+Bound to the human who delegated it.
+
+deny by default
+
+Every call checked before it runs.
+
+humans at the risky checkpoints
+
+Merge and deploy stop for an approver.
+
+one decision log
+
+Every allow and deny, explained.
+
+explore software factory security
+never build permissions again
+start building
+SOC 2 Type II attested
+Security, availability, confidentiality
+Cloud, hybrid, or on-prem
+Decisions in your network
+Built on open standards
+OPA, Cedar, OPAL
+HIPAA BAA available
+GDPR and CCPA
+Permit.io
+
+Runtime access control for the AI era.
+
+products
+MCP Gateway
+Elements
+Pricing
+developers
+Docs
+CLI
+Open source
+company
+About
+Trust Center
+Slack
+© 2026 Permit Inc.
+CNCF Silver Member
+Privacy Terms

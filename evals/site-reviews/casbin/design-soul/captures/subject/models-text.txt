@@ -1,0 +1,204 @@
+Supported Models | Apache Casbin (Incubating)
+https://casbin.apache.org/docs/supported-models/
+
+Skip to main content
+Apache Casbin
+Docs
+Download
+Plugins
+Authorization Models
+GUI Policy Editor
+Blog
+ASF
+Help
+English
+Search
+Ctrl
+K
+Apache Casbin
+Download
+Basics
+Overview
+Get Started
+How It Works
+Tutorials
+Guides
+RBAC in Go with Gin
+RBAC in Node.js with Express
+RBAC in Python with FastAPI
+RBAC in Java with Spring Boot
+RBAC in NestJS
+RBAC in Rust with Axum
+gRPC Authorization in Go
+ABAC in Go
+ABAC in Node.js with Express
+ABAC in Python with Flask
+Authorization for AI Agents and MCP Tools
+Whitepapers
+Zero Trust Authorization for AI Agents
+Access Control Models
+Choosing a Model
+Supported Models
+Model Syntax
+Effector
+Functions
+RBAC
+RBAC
+RBAC with Pattern
+RBAC with Domains
+RBAC with Conditions
+RBAC vs. RBAC96
+ReBAC
+ABAC
+PBAC
+MAC
+BLP
+Biba Integrity Model: No Read Down, No Write Up
+What is LBAC? Lattice-Based Access Control in Casbin
+OrBAC
+Priority Model
+What is Usage Control (UCON)? Continuous Authorization
+Super Administrator in Casbin: Bypass Policy Checks
+Storage
+Model Storage
+Policy Storage
+Loading Policy Subsets
+Use Cases
+Data Permissions
+Nested Organizations
+List Filtering
+Menu Permissions
+Plugins
+Enforcers
+Adapters
+Watchers
+Dispatchers
+Role Managers
+Middleware
+Kong Authorization
+GraphQL Middleware
+Cloud Native
+API
+API Overview
+Management API
+RBAC API
+RBAC with Domains API
+RBAC with Conditions API
+Role Manager API
+Advanced Usage
+Production Deployment
+Multithreading
+Benchmarks
+Performance Optimization
+Kubernetes Admission Webhook
+Envoy (Service Mesh Authorization)
+Management
+Admin Portal
+Casbin Service
+Command-line Tools
+Logging & Error Handling
+Frontend Integration
+Editors & Tools
+Online Editor
+IDE Plugins
+Comparisons
+Casbin vs. OpenFGA
+Casbin vs. Open Policy Agent (OPA)
+Casbin vs. CASL
+Casbin vs. Cedar
+About & More
+Adopters
+Contributing
+Privacy Policy
+Terms of Service
+Access Control ModelsSupported Models
+Supported Models
+
+Casbin supports the following access control models and patterns. If you are not sure which one you need, start with Choosing an access control model.
+
+ACL (Access Control List)
+ACL with superuser
+ACL without users — For systems without authentication or user identity (e.g. API-only or device access).
+ACL without resources — When permissions apply to resource types rather than specific instances (e.g. "write-article", "read-log").
+RBAC (Role-Based Access Control)
+RBAC with resource roles — Both users and resources can have roles (or group memberships).
+RBAC with domains/tenants — Users can have different roles in different domains or tenants.
+ABAC (Attribute-Based Access Control) — Uses attributes (e.g. resource.Owner) in rules.
+PBAC (Policy-Based Access Control) — Authorization is driven by rule-based policies for dynamic, context-aware decisions.
+BLP (Bell–LaPadula) — Formal model with security labels and clearances.
+Biba — Integrity model that restricts information flow to prevent unauthorized changes.
+LBAC (Lattice-Based Access Control) — Combines confidentiality and integrity in a lattice-based framework.
+OrBAC (Organisation-Based Access Control) — RBAC extended with abstraction layers for multi-organization policies.
+UCON (Usage Control) — Covers ongoing authorization, mutable attributes, obligations, and conditions.
+RESTful — Path patterns (e.g. /res/*, /res/:id) and HTTP methods (GET, POST, PUT, DELETE).
+IP Match — Match by IP address or CIDR for network-level control.
+Deny-override — Both allow and deny policies; deny overrides allow.
+Priority — Policy rules are ordered (e.g. like firewall rules); first match wins.
+Examples​
+Model	Model file	Policy file
+ACL	basic_model.conf	basic_policy.csv
+ACL with superuser	basic_with_root_model.conf	basic_policy.csv
+ACL without users	basic_without_users_model.conf	basic_without_users_policy.csv
+ACL without resources	basic_without_resources_model.conf	basic_without_resources_policy.csv
+RBAC	rbac_model.conf	rbac_policy.csv
+RBAC with resource roles	rbac_with_resource_roles_model.conf	rbac_with_resource_roles_policy.csv
+RBAC with domains/tenants	rbac_with_domains_model.conf	rbac_with_domains_policy.csv
+ReBAC	rebac_model.conf	rebac_policy.csv
+ABAC	abac_model.conf	N/A
+BLP	blp_model.conf	N/A
+Biba	biba_model.conf	N/A
+LBAC	lbac_model.conf	N/A
+OrBAC	orbac_model.conf	orbac_policy.csv
+IP Match	ipmatch_model.conf	ipmatch_policy.csv
+RESTful	keymatch_model.conf	keymatch_policy.csv
+Deny-override	rbac_with_not_deny_model.conf	rbac_with_deny_policy.csv
+Allow-and-deny	rbac_with_deny_model.conf	rbac_with_deny_policy.csv
+Priority	priority_model.conf	priority_policy.csv
+Explicit Priority	priority_model_explicit	priority_policy_explicit.csv
+Subject-Priority	subject_priority_model.conf	subject_priority_policyl.csv
+Edit this page
+Previous
+Choosing a Model
+Next
+Model Syntax
+
+Comments are powered by giscus and GitHub Discussions. They load from giscus.app and GitHub only after you click the button below.
+
+Show comments
+Examples
+Docs
+Download
+Getting Started
+Management API
+RBAC API
+Middlewares
+Community
+Discord
+Stack Overflow
+Google Groups
+More
+Casbin
+20.5k
+jCasbin
+2.7k
+Node-Casbin
+2.9k
+PHP-Casbin
+1.3k
+PyCasbin
+1.8k
+Casbin.NET
+1.3k
+Casbin-CPP
+258
+Casbin-RS
+1.2k
+Follow @casbinHQ
+Privacy Policy
+Terms of Service
+
+Apache Casbin (Incubating) is an effort undergoing incubation at The Apache Software Foundation (ASF), sponsored by the Apache Incubator. Incubation is required of all newly accepted projects until a further review indicates that the infrastructure, communications, and decision making process have stabilized in a manner consistent with other successful ASF projects. While incubation status is not necessarily a reflection of the completeness or stability of the code, it does indicate that the project has yet to be fully endorsed by the ASF.
+
+Copyright © 2026 The Apache Software Foundation, Licensed under the Apache License, Version 2.0.
+
+Apache, the names of Apache projects, and the feather logo are either registered trademarks or trademarks of the Apache Software Foundation in the United States and/or other countries. All other marks mentioned may be trademarks or registered trademarks of their respective owners.

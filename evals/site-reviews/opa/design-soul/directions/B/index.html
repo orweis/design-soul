@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sketch B: The specimen record</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hepta+Slab:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ground:oklch(24% .015 215);--ink:oklch(94% .008 215);--dim:oklch(72% .02 215);--rule:oklch(38% .02 215);--slateL:oklch(62% .03 215);--deny:oklch(78% .12 60);--slab:"Hepta Slab",ui-serif,serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}html,body{overflow-x:clip}
+body{background:var(--ground);color:var(--ink);font:16px/1.45 var(--slab)}
+nav{display:flex;align-items:center;gap:18px;padding:12px 18px;border-bottom:1px solid var(--rule);font-size:15px}
+nav .b{display:flex;gap:8px;align-items:center;font-weight:800;margin-right:auto}nav img{width:24px}nav a{color:var(--ink);text-decoration:none}
+nav .l{display:none;gap:20px}
+main{padding:18px;display:grid;gap:18px;max-width:1360px;margin:0 auto}
+.mark{width:150px;justify-self:center}
+h1{font-size:34px;line-height:1.04;font-weight:800}
+p.lede{color:var(--dim);margin-top:8px;max-width:40ch}
+.acts{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.acts a{padding:11px 16px;text-decoration:none;font-weight:600;border:1px solid var(--ink);color:var(--ink)}.acts a.p{background:var(--ink);color:var(--ground)}
+.rec{border:1px solid var(--rule);font:13px/1.45 var(--mono)}
+.rec div{display:grid;grid-template-columns:7.5em minmax(0,1fr);border-bottom:1px solid var(--rule)}
+.rec dt,.rec span.k{padding:6px 8px;color:var(--dim);border-right:1px solid var(--rule);font-family:var(--slab);font-size:13px}
+.rec pre{padding:6px 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.rec .res pre{color:var(--deny);font-size:22px;font-weight:500}
+@media(min-width:1000px){nav{padding:16px 40px}nav .l{display:flex}
+ main{grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,5fr);align-items:center;padding:56px 40px;gap:40px}
+ .mark{width:100%;max-width:320px}h1{font-size:56px}.rec{font-size:14px}.rec .res pre{font-size:34px}}
+</style></head><body>
+<nav><span class="b"><img src="../opa-logo.png" alt="">Open Policy Agent</span><span class="l"><a href="#">Docs</a><a href="#">Resources</a><a href="#">Projects</a><a href="#">Ecosystem</a><a href="#">Play</a></span></nav>
+<main>
+<img class="mark" src="../opa-logo.png" alt="Open Policy Agent mark">
+<div><h1>An audit trail for every decision.</h1>
+<p class="lede">OPA decouples policy from application logic and generates audit trails.</p>
+<div class="acts"><a class="p" href="#">Play with Rego</a><a href="#">Docs</a></div></div>
+<dl class="rec">
+<div><span class="k">package</span><pre>application.authz</pre></div>
+<div><span class="k">rule</span><pre>input.method == "PUT"
+input.path = ["pets", petid]
+input.user == input.owner</pre></div>
+<div><span class="k">input</span><pre>user  alice@example.com
+owner bob@example.com
+path  pets / pet113-987</pre></div>
+<div class="res"><span class="k">result</span><pre>{"allow": false}</pre></div>
+</dl>
+</main></body></html>

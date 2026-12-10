@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sketch A: The policy reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Hanken+Grotesk:wght@400;600&family=Fira+Code:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:oklch(97% .006 90);--ink:oklch(20% .01 90);--muted:oklch(45% .01 90);--rule:oklch(85% .01 90);--yellow:oklch(85% .17 85);
+--serif:"Newsreader",Georgia,serif;--sans:"Hanken Grotesk",system-ui,sans-serif;--mono:"Fira Code",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}html,body{overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+nav{display:flex;align-items:center;gap:24px;padding:16px 20px;border-bottom:1px solid var(--rule)}
+nav img{height:28px}nav .links{display:none;gap:24px;margin-left:auto}nav .gh{font-size:14px;color:var(--muted)}
+.btn{display:inline-block;padding:12px 20px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600}
+.btn.p{background:var(--ink);color:var(--paper)}
+main{display:grid;gap:28px;padding:32px 20px;max-width:1360px;margin:0 auto}
+h1{font:600 44px/1.02 var(--serif);letter-spacing:-.02em}
+.lede{font-size:18px;max-width:36ch;margin-top:14px}
+.acts{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.index{border-top:2px solid var(--ink)}
+.index caption{text-align:left;font:600 15px var(--sans);padding:10px 0;color:var(--muted)}
+table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid var(--rule);padding:12px 0;vertical-align:top;text-align:left;font-weight:400}
+th{font:600 20px/1.2 var(--serif);width:42%;padding-right:16px}
+td small{display:block;color:var(--muted);font-size:14px}
+code{font:14px var(--mono)}
+.decision{background:var(--yellow);padding:2px 6px}
+@media(min-width:900px){nav{padding:20px 40px}nav .links{display:flex}main{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:80px;padding:72px 40px}
+h1{font-size:76px}}
+</style></head><body>
+<nav><img src="../../../after/assets/cerbos.svg" alt="Cerbos"><span class="gh">GitHub 4.7k</span><span class="links"><span>Solutions</span><span>Product</span><span>Resources</span><span>Pricing</span></span></nav>
+<main>
+<section><h1>Authorize every identity. Govern every action.</h1>
+<p class="lede">Fine-grained, continuous authorization across applications, gateways, workloads and AI agents.</p>
+<div class="acts"><a class="btn p" href="#">Book a demo</a><a class="btn" href="#">Try Cerbos</a></div></section>
+<section class="index"><table><caption>Every decision, from request to record</caption>
+<tr><th>Who is asking</th><td><code>principal: sally</code><small>Users, service accounts, NHIs and AI agents.</small></td></tr>
+<tr><th>What they want to do</th><td><code>action: view</code><small>Any action you name in policy.</small></td></tr>
+<tr><th>To what</th><td><code>resource: expense1</code><small>Checked against human-readable YAML policy.</small></td></tr>
+<tr><th>The answer</th><td><code class="decision">EFFECT_ALLOW</code><small>Cerbos PDP, &lt; 1 ms decision time.</small></td></tr>
+<tr><th>The reason</th><td><code>resource.expense.vdefault</code><small>Every decision logged with its policy version.</small></td></tr>
+</table></section>
+</main></body></html>
