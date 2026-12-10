@@ -44,6 +44,7 @@
   payForm.addEventListener('submit', function (e) {
     e.preventDefault();
     payOut.dataset.busy = 'true';
+    var btn = document.getElementById('pay-eval'); btn.disabled = true;
     evaluate('data.payments', payInput(), payRego).then(function (v) {
       payOut.textContent = pretty(v);
       payOut.dataset.kind = v && v.allow ? 'allow' : 'deny';
@@ -52,6 +53,7 @@
       payHint.textContent = 'The Rego Playground could not be reached. Open the policy in the Playground instead.';
     }).finally(function () {
       delete payOut.dataset.busy;
+      btn.disabled = false;
       delete payOut.dataset.stale;
     });
   });

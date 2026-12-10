@@ -87,7 +87,7 @@ Hallmark's Spent list, read before the rules: "a pale ground with one timid acce
 
 ## 3. The rules
 
-- Shape: the bare link in a column, pitched evenly; groups made by distance, never by a box or a rule.
+- Shape: the bare link in a column, pitched evenly, under a group head that is itself a door (19 px, one rule under it, added in revision 1); groups made by distance and the head, never by a box or a rule on a row.
 - Behaviour: every word is a door: links underline on hover and focus and go purple once visited; nothing else moves.
 - Limit: Open Sans for everything; Times only for the wordmark and the region name, as on the old page; no boxes, bands, cards, shadows or rules on rows (the owner's grey rails, lighter, are the one enclosure, restored after the rough pass); no icons except the owner's emoji; no pictures; no new words.
 - Signal (colour and its one meaning): green #090 means "put something on the board" (post an ad, post). Link blue and visited purple are conventions kept in their own territory; the calendar's yellow means today and is the owner's.
@@ -190,7 +190,34 @@ Self-check, cold, questions 2, 3, 6, 7 (not fresh eyes, and not evidence):
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run | | | packet ready in `design-soul-4/critique/` (after and before captures, one-line description, fresh-eyes.md) |
+| 1 | restrained (overall 4; old vs new about the same, desktop slightly worse, phone slightly better) | 1. bring the category heads back as the page's structure: about 19 to 20 px, blue, links to each group's "all" listing, one hairline under each; give "resumes" its real role as a door, not an empty heading. 2. make the side rails end where the page ends and close the gap above the footer; on the phone restore the "all jobs" first row (and "all" for each group) and the footer links. 3. put the body on one grid of column edges: forums sharing community/services' column edges; faves/post/acct lined up with the jobs column's right edge | the event calendar (today boxed in yellow, past days grey) and the phone header's subarea codes under the city name | see "Revision, round 1" below |
+
+### Revision, round 1
+
+Draft captures kept in `design-soul-4/draft/`; revised captures in `after4/after4-*` and `design-soul-4/critique/revision/`. Critic's file: `design-soul-4/critique/round-1.md`.
+
+First screen first, then the rest:
+1. **Group heads are the structure again** (score changed first: the Shape rule now reads "the bare link in a column, under a group head that is a door"). Each head is 19 px bold, link blue (purple once visited), a link to the group's whole listing (the owner's own hrefs, `cat=ccc`, `cat=hhh` ...), with its emoji and one 1 px #ccc rule under it. A rule at the head of a group is the one rule the space reference allows; rows stay unruled. "post an ad" moved to the same 19 px, so the first screen has five sizes (12 / 15 / 19 / 28 / 36). **resumes** is now a door: the same head, no rule under it, so it reads as a link to all resumes, not as a list that failed to load.
+2. **Rails end where the page ends.** The grid now stretches both grey rails to the bottom of the longest column; the footer sits 32 px under it (was 64 px under short rails). **Phone:** each group's panel opens with its "all" row, using the owner's own `data-alltitle` strings from the home page HTML ("all jobs", "all community", "all housing", "all for sale", "all services", "all gigs", "all resumes"). autos and discussion forums have no `data-alltitle` in the source, so their first row is their own head ("🚗 autos", "☕ discussion forums") linking to the same listing; I did not write "all autos". The footer links were already on the phone, at the end of the page under the calendar and places; the phone capture only shows the first screen. Kept where it was.
+3. **One grid of column edges.** discussion forums now runs in two columns on the same two edges as community and services above it (was three columns on their own edges), and gigs is a single column under jobs (was two). Frame 1 by the critic's count goes from about 11 left edges to 8: rail, community/services/forums ×2, housing/autos/for sale ×2, jobs/gigs, the header icons, right rail. The cost: column 1 is now the longest, about 250 px longer than the jobs column, so the board ends ragged at the bottom right. I accepted that over a third set of forum edges.
+
+Declined, in writing:
+- **faves/post/acct lined up with the jobs column's right edge:** they already end on the right edge of the board's grid; the jobs links are ragged-right, so there is no visible edge to meet. Left as is.
+- **"SF bay area" serif not matching the wordmark:** the old page sets the region in Times, as I do; the critic's alternative (one face) would change the owner's header. Kept.
+- **The footer disclaimer "reads as the maker talking":** required by the trial brief. Kept.
+- **Old phone's location pin, "location ▾" control and the faint vertical craigslist watermark:** the pin and dropdown are script-built and their target is not in the fetched HTML, so I have no real address for them; the subarea links under the city do the same job with real hrefs. The watermark (`/images/cl_logo-vert.png`, the owner's file) is a decoration behind the list, not a control; not restored in this round. Named here as a loss.
+- **Run the rails to the footer *or* remove the grey:** I took the first.
+
+Link targets, following the coordinator's rule (no guessed targets):
+- **faves:** the live faves link has an empty href (script-driven). It now points at `https://www.craigslist.org/account`, the acct address taken from the live DOM, the nearest real address I fetched. (The draft pointed at `/favorites`, a guess; removed.)
+- **us cities / us states / ca cities / ca provs / cl worldwide:** the live page shows these as script-expanded headings. They point at `https://www.craigslist.org/about/sites#US`, `#CA` and `/about/sites`, addresses that appear as links in the fetched home page HTML ("united states", "canada").
+- **search:** the form sends `cat=sss&query=` to `https://www.craigslist.org/search/area/sfbay`, the SearchAction target declared in the home page's own JSON-LD.
+
+Looked again (look.js on the revision): type sizes 12 / 15 / 19 / 28 / 36; no dead gaps; no ruled rows; boxes in first two screens 2 (the rails); phone overflow 0, header 62 px; density range 0.26 (draft 0.2). The strip now shows the group heads as dark bars in both frames and the rails running full height. The squint shows nine dark head bars over the columns; the board is still one mass with no single figure, which is the nature of the index.
+
+Hallmark lint after revision (third run overall, one after revising): 15 FAIL (all 30a, the owner's emoji, unchanged), 2 REFLEX (79 hero-to-fold, 49b the philanthropies label break; both wrong readings for this page), 0 WARN, 6 WAIVED (7b white, now accepted), 2 DISMISSED, 2 NOTE (58 word counts, copy verbatim).
+
+Second critic: not run by me; for the coordinator.
 
 ## 8. Finish and summary
 
@@ -208,15 +235,15 @@ Story: none; a list page (score reference section 6). No turn, no silent beat. P
 
 Kept, cut or merged, and why: everything kept. Retired: grey header band behind each group name, hairline under every row (211 rows), the long empty grey stretches in the left rail. Replaced by: a 36 px gap and bold emoji heading per group, a 24 px row pitch, rail blocks 44 px apart.
 
-What fresh eyes said, and what changed: not run, packet ready.
+What fresh eyes said, and what changed: round 1, "restrained", overall 4. Changed: group heads restored as 19 px blue door links with one rule each, resumes as a door; rails run to the end of the page, footer closer; phone panels open with the owner's "all ..." row; forums and gigs put on the shared column edges (about 11 left edges to 8). Declined: icon alignment, a single face for the region name, removing the disclaimer, the old phone pin/dropdown and watermark (see Revision, round 1). Second critic pending.
 
 Made pictures and their prompts: none. No picture was generated; the page shows the directory itself, as the old page does.
 
 Not checked, placeholders, and what I am unsure of:
-- Fresh eyes not run (step 7 pending).
-- Link targets for us cities / us states / ca cities / ca provs / cl worldwide point at craigslist.org/about/sites anchors (#US, #CA); on the live page these are expanding headings whose targets I did not confirm. faves points at craigslist.org/favorites, a guess; the live faves link has no href.
+- One round of fresh eyes run and answered; the second critic has not seen the revision.
+- us cities / us states / ca cities / ca provs / cl worldwide point at about/sites addresses found in the fetched HTML, and faves at the acct address, because their live targets are script-driven; see Revision, round 1.
 - The language select navigates with a one-line inline script using the owner's option values; not tested against the live site.
-- Search posts to /search/area/sfbay with cat=sss and query; the live search widget is script-built and may use different parameters.
+- Search sends cat=sss and query to /search/area/sfbay, the home page's own JSON-LD SearchAction target; not tested by submitting.
 - Phone subarea codes are 20 px tap targets, below the 44 px rule.
 - Hallmark 7b waiver was rejected on the second lint run for a missing stamp field; I added the field and did not run the lint a third time.
 - Not tested in Safari or Firefox, or with a screen reader. The emoji render as the system's emoji font.

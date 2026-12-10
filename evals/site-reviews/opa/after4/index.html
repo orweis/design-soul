@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open Policy Agent: policy decisions for every layer of the stack (unofficial concept)</title>
+<meta name="description" content="Open Policy Agent decouples policy decisions from the software that enforces them. Write policy in Rego and ask OPA for decisions in applications, Envoy, Kubernetes and AI agents. Unofficial design concept.">
 <link rel="icon" href="assets/opa-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -175,7 +176,7 @@ allow if {
 
     <article class="layer" aria-labelledby="h-api">
       <div class="ask">
-        <p class="layer-name" id="h-api">In your application</p>
+        <h3 class="layer-name" id="h-api">In your application</h3>
         <p>Applications can directly integrate with OPA using the <a href="https://www.openpolicyagent.org/docs/rest-api">REST API</a> or SDKs. This is great when your application needs to make domain specific runtime decisions.</p>
         <p class="side-label">The application sends</p>
 <pre class="json">{
@@ -209,7 +210,7 @@ allow if {
 
     <article class="layer" aria-labelledby="h-envoy">
       <div class="ask">
-        <p class="layer-name" id="h-envoy">At the proxy, with Envoy</p>
+        <h3 class="layer-name" id="h-envoy">At the proxy, with Envoy</h3>
         <p>OPA has a native integration with the <a href="https://www.openpolicyagent.org/docs/envoy">Envoy External Authorization API</a>. This example shows a simple policy using the input document supplied from that API to authorize requests.</p>
         <p class="side-label">Envoy sends</p>
 <pre class="json">{"attributes": {"request": {"http": {
@@ -242,7 +243,7 @@ allow if headers.authorization == "Basic charlie"</pre>
 
     <article class="layer layer-turn" aria-labelledby="h-k8s">
       <div class="ask">
-        <p class="layer-name" id="h-k8s">In the cluster, with Kubernetes</p>
+        <h3 class="layer-name" id="h-k8s">In the cluster, with Kubernetes</h3>
         <p>OPA can be used to control which Kubernetes resources can be created in a given cluster. By configuring the Kubernetes API to send admission requests to OPA, you can create custom policies to enforce your organization's rules.</p>
         <p class="side-label">The Kubernetes API sends</p>
 <pre class="json">{"kind": "AdmissionReview",
@@ -283,7 +284,7 @@ deny contains msg if {
   <!-- 5. Peak: the agent's tool calls -->
   <section class="beat peak" aria-labelledby="h-agent">
     <div class="ask">
-      <p class="layer-name">Before an AI agent runs a tool</p>
+      <p class="layer-name kicker">Before an AI agent runs a tool</p>
       <h2 id="h-agent" class="head-l">The harness asks OPA first, and gets back the reasons to refuse.</h2>
       <p>The harness is the Policy Enforcement Point. Before it runs a tool call, it asks OPA, the Policy Decision Point, for a decision. If the set of reasons is empty, the harness runs the tools.</p>
 

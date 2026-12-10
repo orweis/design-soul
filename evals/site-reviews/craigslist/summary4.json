@@ -5,7 +5,7 @@
   "scope": "restraint",
   "idea": "craigslist's home page is its own index, so every category stays a bare link in the same places, grouped by distance instead of rules and bands, with the search field as the one box on the page.",
   "rules": {
-    "shape": "the bare link in a column on a 24 px pitch; groups made by a 36 px gap and a bold emoji heading, never a box or a row rule (the owner's grey rails, lighter, are the one enclosure)",
+    "shape": "the bare link in a column on a 24 px pitch, under a 19 px group head that is itself a link with one rule under it; groups made by distance and the head, never a box or a row rule (the owner's grey rails, lighter and now full height, are the one enclosure)",
     "behaviour": "every word is a door: underline on hover and focus, purple once visited; nothing else moves",
     "limit": "Open Sans for all text, Times only for the wordmark and region name as before; no cards, bands, shadows or row rules; no icons but the owner's emoji; no pictures; no new words",
     "signal": "green (#008a00, the owner's #090 darkened for contrast) means post; link blue, visited purple and today's yellow are the owner's conventions in their own territory",
@@ -27,7 +27,7 @@
       "the owner's emoji on group headings, header and charitable link"
     ]
   },
-  "ending": "as the old page ends: the forums wall and the tail of for sale, then one line of footer links, the © line and the disclaimer; a list's end, not a designed answer to the first frame",
+  "ending": "as the old page ends: the board's columns close at different depths inside rails that now run to the bottom, then one line of footer links, the © line and the disclaimer; a list's end, not a designed answer to the first frame",
   "kept": [
     "three-rail layout in the same places: tools left, board centre, places right",
     "wordmark, post an ad in green above search",
@@ -43,22 +43,24 @@
     "phone tab picker with jobs open, rebuilt as radio tabs that work without script"
   ],
   "cut_or_merged": [
-    "grey band behind each group heading: replaced by a larger gap above a bold emoji heading",
+    "grey band behind each group heading: replaced in the draft by a gap only, which the critic found too weak; in the revision by a 19 px blue head link with one rule under it",
     "hairline under every row (211 rows): replaced by an even 24 px pitch",
     "long empty grey stretches in the left rail: closed to 44 px between blocks"
   ],
   "pictures": [],
   "builder": "hallmark",
-  "lint": "Hallmark sloplint --render run twice. Run 1: 17 FAIL, 46 REFLEX, 6 WARN, 2 NOTE. Run 2: 15 FAIL (all 30a, the owner's emoji, Floor 11, kept on record), 8 REFLEX (6x 7b pure white, waiver rejected for a missing stamp field which I added afterwards without a third run; 79 hero-to-fold gap and 49b a label wrap, both wrong readings for a list), 0 WARN, 1 REJECTED, 2 DISMISSED (77, F25), 2 NOTE (58 word counts; copy: verbatim). Fixed between runs: skip link offset (34), select border contrast (40), 4 px scale (24b x31), :active/:disabled (26b), text-wrap balance, one column gap, themed selection/scrollbar/caret, meta description, tablet layout.",
-  "fresh_eyes": "not run, packet ready",
-  "revision": "",
+  "lint": "Hallmark sloplint --render run twice. Run 1: 17 FAIL, 46 REFLEX, 6 WARN, 2 NOTE. Run 2: 15 FAIL (all 30a, the owner's emoji, Floor 11, kept on record), 8 REFLEX (6x 7b pure white, waiver rejected for a missing stamp field which I added afterwards without a third run; 79 hero-to-fold gap and 49b a label wrap, both wrong readings for a list), 0 WARN, 1 REJECTED, 2 DISMISSED (77, F25), 2 NOTE (58 word counts; copy: verbatim). Fixed between runs: skip link offset (34), select border contrast (40), 4 px scale (24b x31), :active/:disabled (26b), text-wrap balance, one column gap, themed selection/scrollbar/caret, meta description, tablet layout. Run 3 (after revision): 15 FAIL (30a), 2 REFLEX (79, 49b), 0 WARN, 6 WAIVED (7b), 2 DISMISSED, 2 NOTE.",
+  "fresh_eyes": "round 1 run: word 'restrained', overall 4, old vs new about the same (desktop slightly worse, phone slightly better). Three changes: restore group heads as structure and make resumes a door; rails to the end of the page and phone 'all' rows plus footer; one grid of column edges. Protect: the event calendar and the phone header's subarea codes. Second critic not yet run.",
+  "revision": "Group heads restored at 19 px, link blue, each a link to its group's listing with one rule under it; resumes is a head with no rule (a door). post an ad to 19 px (five type sizes). Both grey rails now run to the bottom of the longest column; footer 32 px under it. Phone panels open with the owner's data-alltitle row ('all jobs' etc.; autos and forums have none in the source, so their own head is used). Forums now two columns on community/services' edges and gigs one column, about 11 left edges to 8, at the cost of a ragged bottom (column 1 about 250 px longer). faves now points at the real acct address instead of a guessed /favorites. Declined: icons aligned to jobs' right edge (no visible edge to meet), one face for the region name (owner's Times kept), dropping the disclaimer (brief requires it), the old phone pin/dropdown (no real target) and watermark (decoration). Lint after revision: 15 FAIL (30a owner's emoji), 2 REFLEX, 0 WARN, 6 WAIVED, 2 DISMISSED, 2 NOTE.",
   "not_checked": [
-    "fresh eyes (step 7) pending",
-    "targets for us cities / us states / ca cities / ca provs / cl worldwide (pointed at craigslist.org/about/sites anchors) and faves (craigslist.org/favorites) are my guesses; the live versions are script-driven",
     "language select navigation and search parameters not tested against the live site",
     "phone subarea codes are 20 px tap targets, under 44",
     "Safari, Firefox and screen readers not tested",
-    "whether the search exception is strong enough: second thing in the squint, not first"
+    "whether the search exception is strong enough: second thing in the squint, not first",
+    "second critic has not seen the revision",
+    "faves points at the acct page and the five place links at about/sites addresses from the fetched HTML, because the live targets are script-driven",
+    "the old phone watermark and location dropdown are not restored",
+    "the board now ends ragged: column 1 runs about 250 px past jobs"
   ],
   "skill_notes": {
     "helped": [
