@@ -1,0 +1,138 @@
+{
+ "slug": "arxiv",
+ "name": "arXiv",
+ "url": "https://arxiv.org",
+ "idea": "The archive code is the door: every field set as one aligned column of its own codes, each one step from new, recent and search.",
+ "world": "arXiv's own catalogue codes",
+ "source": "the subject's own vocabulary (astro-ph, hep-th, CoRR) and its design-system faces and colours (IBM Plex, Repository Brown, Link Blue), read from arXiv's CSS",
+ "for_whom": "A researcher starting the day in their own archive's new listing, with search or submit close behind (inferred-high).",
+ "kept": [
+  "logo as supplied",
+  "Repository Brown bar with Search, Submit, Donate, Log in",
+  "intro sentence and peer-review disclaimer verbatim",
+  "every group, archive and category with every link, id and aria-labelledby",
+  "new / recent / search on every archive",
+  "subject search form with Search, Form Interface, Catchup and its wiring",
+  "About arXiv list",
+  "acknowledgement line and footer links",
+  "text-only page",
+  "link blue"
+ ],
+ "broken": "The bullet paragraph with the archive code buried in parentheses after the name; replaced by ruled rows with the code first, in Plex Mono, in its own column, and new / recent / search in fixed columns.",
+ "verdicts": [
+  {
+   "current": "discovery hero (search pill, trending cards)",
+   "verdict": "refuse",
+   "shows_in": "first screen: the form and the board start under one sentence"
+  },
+  {
+   "current": "plain text-list archive page",
+   "verdict": "keep",
+   "shows_in": "the whole board"
+  },
+  {
+   "current": "mono type as brand voice",
+   "verdict": "bend",
+   "shows_in": "mono only on archive codes; every label and head in Plex Sans"
+  },
+  {
+   "current": "cream paper, serif, clay accent academic look",
+   "verdict": "refuse",
+   "shows_in": "white paper, sans heads, link blue only on links"
+  },
+  {
+   "current": "reduced motion, fast first paint",
+   "verdict": "ride",
+   "shows_in": "no motion, no images, one 2 KB SVG"
+  },
+  {
+   "current": "full-strength colour",
+   "verdict": "ignore",
+   "shows_in": "none"
+  }
+ ],
+ "direction_chosen": "C",
+ "given_up": "B's whole taxonomy on one Open Blue sheet with large condensed codes (the strongest shape, but 11px type and wrapping codes); A's address-line demonstration arxiv.org/list/<code>/new on a dark Repository Brown ground; C's own giant field list.",
+ "first_screen_move": "index",
+ "ground": "white tinted toward Repository Brown, oklch(99.4% 0.002 78)",
+ "type": "IBM Plex Sans for everything read (heads, names, links, form); IBM Plex Mono for the archive codes only",
+ "device": "the code column: archive codes in Plex Mono on a hard left edge, one per ruled row",
+ "blind_reader": {
+  "picked": "not run blind: no subagent available; the lead's self-read named arXiv, which is not a valid test",
+  "correct": null,
+  "quote": "not available: no blind reader ran (masked renders prepared in design-soul/captures/masked/)"
+ },
+ "checks": {
+  "true": "pass: every fact traced to the current home page; no number beyond '3.2 million'; no images (lead inspection)",
+  "particular": "not run validly: reader was not blind (self-review only)",
+  "decided": "self-review only: largest choice = the mono code column; typical thing left out = discovery hero and featured papers",
+  "deep": "self-review: idea found in the Economics row named in advance (econ in the same column, size and weight as hep-th)",
+  "task_walk": "pass with notes (scripted Playwright, not a person): no overflow at 320/390/1440 or at 200% text, no console errors, visible 2px focus on every stop, 41px action targets at 390; logo alt 'archive' fixed to 'arXiv'; subject-form Search needs JS (carried from live page); links not followed live",
+  "builder": "Hallmark 2.0.0 custom route: sloplint --render 0 FAIL, 0 WARN, 1 WAIVED (77), 1 DISMISSED (77), 2 NOTE (58, copy: verbatim); hero and finish reviews done as self-review, not fresh context"
+ },
+ "hypotheses": [
+  "Most visitors come to read one archive's new listing rather than browse the catalogue",
+  "The archive codes are recognised identity for this audience",
+  "The plain, link-dense page reads as trustworthy rather than neglected",
+  "arXiv's absence of featured or ranked papers is a held value of neutrality, not only a disclaimer"
+ ],
+ "absent": [
+  "per-category counts and submission statistics",
+  "today's listing totals on the home page",
+  "funder and member names (only linked)",
+  "usage or referrer data",
+  "anything from info.arxiv.org (unreachable)"
+ ],
+ "generated_images": [],
+ "changed_copy": [
+  {
+   "before": "Subject search and browse: (form label)",
+   "after": "Subject search and browse (page h1)"
+  },
+  {
+   "before": "select with title 'Search in', no visible label",
+   "after": "visible label 'Search in'"
+  },
+  {
+   "before": "logo alt 'archive', link aria-label 'archive home'",
+   "after": "alt 'arXiv', aria-label 'arXiv home'"
+  },
+  {
+   "before": "Astrophysics (astro-ph new, recent, search)",
+   "after": "astro-ph | Astrophysics | new | recent | search, in columns (same words)"
+  },
+  {
+   "before": "footer links joined by middle dots",
+   "after": "same links separated by space"
+  },
+  {
+   "before": "(none)",
+   "after": "field jump list of the eight group names as in-page links (desktop and tablet)"
+  },
+  {
+   "before": "header search icon 'Search'",
+   "after": "header search field with the site's own placeholder on wide screens; 'Search' link on narrow screens"
+  }
+ ],
+ "agents_used": 0,
+ "subagents_available": false,
+ "misses": [
+  "Blind reader did not run blind: the lead read its own masked renders; the particular check is therefore unproven",
+  "Blind judge was the lead (self-review), so the direction choice was not independently judged",
+  "Hallmark hero and finish reviews were not in a fresh context",
+  "Cohort is three substitutes only (Gutenberg, Hacker News, SQLite); direct competitors (bioRxiv, SSRN, OpenReview, Semantic Scholar) were outside the allowlist, so the only-ness line is unchecked against them",
+  "info.arxiv.org unreachable: about, help, submit and reports pages not read",
+  "Hallmark gate 58 (80 words per screen) cannot be met by an index page; reported as NOTE via copy: verbatim rather than passed",
+  "Desktop viewports under 760px tall get no sticky rail, leaving white space under the rail",
+  "Subject-form Search still needs JavaScript (carried from the live page)",
+  "Links not followed live from this environment",
+  "Shared ledger not found; result logged to design-soul/ledger.json in this folder only"
+ ],
+ "skill_feedback": [
+  "The skill does not say what to do when a builder's word budget (Hallmark 58, 7-word headline, 12-word sentence) collides with an index-first subject whose content is the owner's taxonomy; copy: verbatim was the only route and it is buried in Hallmark's gates.md",
+  "Without subagents the 'Without subagents' section accepts self-review, but the brief's summary schema expects a blind_reader pick and boolean; there should be an explicit 'not run' value",
+  "deal.py log defaults to ~/.design-soul/ledger.json, outside the trial folder; the brief says a ledger is shared but gives no path for logging",
+  "The 'index' first-screen move and the zeitgeist 'mono as brand voice' refusal pull against each other for subjects whose identifiers are code; a line saying identifiers are not costume would help",
+  "Stage 2 asks for six to eight cohort sites, but under a network allowlist there is no guidance on whether to attempt the natural cohort or record it as not attempted"
+ ]
+}
