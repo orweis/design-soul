@@ -134,6 +134,28 @@ First screen: figure is the clock numerals (by contrast) with the tagline second
 
 None. The page has no pictures today and the idea needs none. `pictures.md` not read for that reason.
 
+
+## Revision 1 (after fresh eyes round 1: "stack") — score changes made before the build
+
+1. Catalogue to about three frames, with rhythm.
+   - Container widened to 1440 max with 48px gutters, margin narrowed to 120px plus 24px gap. The four category columns now span the whole content width, so names wrap less.
+   - In Physics, the nine one-line archives (gr-qc, hep-ex, hep-lat, hep-ph, hep-th, math-ph, nucl-ex, nucl-th, quant-ph) are set as one compact block in two columns with tight leading. They stay in source order relative to each other. The four archives with categories (astro-ph, cond-mat, nlin, physics) keep their source order around the block. Order change: nlin now comes after the block, not between math-ph and nucl-ex. Recorded as a Keep cost.
+   - Single-archive groups (Mathematics to Economics) merge the group head and the archive row. The code sits in the margin on the head's line, and the head carries the doors. Where the archive name differs, it stays as a link (Computing Research Repository (CoRR)). The margin now holds codes at group heads too.
+   - Group gaps scale with size: 72px before the three large groups, 48px before the short ones.
+2. The ending answers the opening.
+   - A closing band, "The week at arXiv", runs full content width in the same mono and red. It draws the cycle as seven day columns: deadline 14:00 ET Monday to Friday, announcement 20:00 ET Sunday to Thursday, Friday and Saturday struck through. The last announcement is marked and the next one is in red.
+   - "1991" stays in the margin above it. The page ends on the clock it opened with. True list: the schedule as read; nothing new.
+3. One shape of emptiness in the first screen.
+   - The opening uses the same four-column grid as the category lists. The tagline and form take columns 1 to 3, and the clock takes column 4, so the clock's left edge is the fourth category column's edge all the way down.
+   - The band above Physics is closed from about 100px to 40px.
+   - Phone: the deadline sentence is restored, and the date sits on its own line without breaking.
+
+Protected: the clock (size, red 20:00, the time left, the struck Friday and Saturday). It is not boxed, not shrunk on desktop, and not moved below the search.
+
+Declined:
+- "detailed description" on Physics. The source has no such link for the Physics archives; adding one would invent a link target.
+- A phone header with icons. The four links fit at 390, the Keep list carries them, and an icon menu would hide Submit and Donate.
+
 ## 6. Look again
 
 | Run | What the squint showed | What the strip showed | What changed |
