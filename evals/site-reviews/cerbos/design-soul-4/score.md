@@ -236,7 +236,22 @@ Self-check, not fresh eyes (critique.md "when there is no one else"), read cold 
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run, packet ready | | | Packet in `design-soul-4/critique/` (five captures, the old page's five in `before/`, `fresh-eyes.md`, a one-line description) |
+| 1 | composed (overall 7; better than the old page) | 1. End on the gate: move the comparison up under the architecture, make the closing gate answer frame 1 (rerun the denied AI-agent request beside "You → Try Cerbos"), fix the third connector. 2. Collapse the quotations into one ranked block: drop the repeated Rob Crowe pull quote, Chuck Hardy large, the other five as a two-column list without portraits; put awards and AuthZEN beside the badges. 3. Keep the gate whole on the phone (a narrow bar through the rows, "Your IdP says who" above them); give the use-case list a right half (models/when/where as the gate's outputs); remove the stray yellow tick; fix the YAML overflow. | The thread through frames 1 → 3 → 5 → 8 (gate, gate missing, gate as PDP, the log answering the same requests) | See revision below |
+
+Revision 1 (draft captures kept in `design-soul-4/draft/`):
+- **First screen first.** The critic's squint found two equal figures and scattered emptiness, with the empty top of the band framing nothing. Now the band starts at the requests (rows 2–4), so the gate and its wires are one figure with the mascot at 152 px. The top-left is one quiet field facing the headline. The example label sits above the rows on one line, and "Your IdP says who…" moved to the bottom of the who column. Consolidation went from 0.24 to 0.26, the largest quiet rectangle from 0.18 to 0.20.
+- **Change 1, taken.** The comparison moved to sit directly after the platform/use-case beat (beat 4b). The closing gate is now the last section before the footer. Its three rows are: "AI agent → Transfer approve" (red cross, the opening's denied request still denied), "You → Try Cerbos" (the button is the action), and "You → Book a demo / See pricing". The caption reads "The same example request, still denied by policy. Yours, allowed." The mascot is centred on the rows.
+- **Change 2, mostly taken.** The pull-quote heading that repeated Rob Crowe is removed (the h2 is now visually hidden). Chuck Hardy's quotation is the one large figure, word for word with his name, role and company mark. The other five are a two-column list with yellow rules, followed by "More success stories". Awards and the AuthZEN line now sit under the compliance badges in the peak, so trust is one group.
+- **Change 3, taken.** On the phone the detached band is gone. A 12 px yellow bar with the mascot at its head runs through the request rows (opening, use cases), the missing gate is a dashed line through the four rows, and the ending has an ink line with the mascot. "Your IdP says who" now comes before the rows. The notice bar shows a short variant so it no longer truncates mid-word. On desktop the use-case list has a right half (Models / When / Where, with a yellow rule). The stray tick in the customer row is removed. The YAML column is widened to 480 px and the code is 13 px, so no line overflows.
+- **Also from the critique:** the near-duplicate IAM line ("Secure AI agents with guardrails") is cut from the team columns. The scattered-code indents remain, because they are the point of that block.
+
+Declined, with reasons:
+- **Portraits on the five smaller quotations:** declined. Portraits are proof on the Keep list and the trial's truth limits keep them as the real files. They stay, small (40 px), so Hardy still leads.
+- **Removing the example labels and the dated star note as "maker's notes":** declined. The labels are required so a visitor reads the requests and log as examples. They were reworded into the page's voice ("Three example requests, three answers:", "Example code.", "An example log", "Four example requests, and nothing in the way."). "GitHub stars as of 10 December 2026." dates a changing number. The unofficial-concept footer line is required by the brief.
+- **The Santa-hat logo:** not restored. It is seasonal; the plain wordmark from the same site is used.
+- **Tabbed audience switcher and a separate integrations heading:** not restored. The tabs' content is in beat 2, and the integrations are placed by side of the gate in beat 4.
+
+Score changes: the beat order is now 1, 1b, 2, 3, 4, 4b (comparison, compare/dense, medium), 5 turn, 6 silent, 7 peak (with awards), 8 voices (one large + five small), 9 ending. Beats 4 and 4b are both dense, which breaks the "never two dense together" tempo rule; I accept that because the critic's structural point was that the ending must close the page.
 
 ## 8. Finish and summary
 
@@ -254,7 +269,7 @@ Story: 1 Your IdP said who and your IGA gave roles. 2 Every day the answer lives
 
 Kept, cut or merged, and why: see Keep table and section 4. Ten source sections were merged into seven story beats; the comparison table moved below the ending.
 
-What fresh eyes said, and what changed: not run, packet ready. This is a draft until step 7 runs.
+What fresh eyes said, and what changed: round 1 critic said *composed*, overall 7, better than the old page; protect the 1 → 3 → 5 → 8 thread. Three changes taken (ending last and answering the opening, ranked quotations with trust grouped, gate whole on the phone + use-case right half + faults). Portraits and visitor-facing example labels kept (declined). A second critic has not yet seen the revision.
 
 Made pictures and their prompts: none.
 
@@ -265,3 +280,8 @@ Not checked, placeholders, and what I am unsure of:
 - Turn and peak are both yellow grounds two screens apart; the peak may not read as the strongest contrast.
 - The first screen's consolidation (0.24) is just below the composed range.
 - Example policy names on four log rows are invented in Cerbos's naming pattern, inside a block captioned "example".
+
+### After revision 1 (look.js, final)
+
+11.8 screens, 10 sections. First screen: consolidation 0.26, largest quiet rectangle 0.20, 2 masses. Ground changes 7 (the same as before). Density range 0.13 and section height variation 0.26: both fell, because the back half is now more even. One gap, frame 7, which is the silent beat. Phone: no overflow, header row 60 px (95 px including the kept notice bar). Hallmark lint, run 4 (once after the revision): 5 FAIL, 46 REFLEX, 12 WARN. The same five recorded overrides: 54 eyebrow ×2, 58 hero blocks, 58 words on the teams screen (now 185), 67 PCI DSS.
+Not checked after revision: screen reader; non-Chromium browsers; that the phone ending's button rows meet 44 px targets on every device (they are 44 px min-height in CSS).

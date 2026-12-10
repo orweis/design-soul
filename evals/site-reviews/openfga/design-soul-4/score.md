@@ -230,7 +230,28 @@ Self-check (not fresh eyes; critique.md's "next best thing", questions 2, 3, 6, 
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run, packet ready (`design-soul-4/critique/`) | | | |
+| 1 | composed (overall 8; against the old page: much better) | 1. Give the phone its own hero graph: Charles's path only, every node labelled clear of lines, no break inside `doc:2021-roadmap`, description above the graph. 2. Tighten the turn into the peak: cut the dead space after the model and around the silent line, make "Does user U…" the peak's heading with "OpenFGA answers by following the path" as subhead, centre each hop caption under its own segment, delete or fold the stranded "Powerful enough…" line. 3. Make the proof band quiet and correct: "adopted by", even logo sizes, no clipped grid dots, no band colour; and remove the eight unexplained dots by the nav logo. | The bookend (unlit store with the question; the same store lit with `true`) and the walked path in the middle | See "Revision 1" below |
+
+### Revision 1
+
+Draft captures copied to `design-soul-4/draft/` before any change. Changes, first screen first:
+
+- **Phone first screen (change 1).** Below 820px the hero now draws only Charles's path from the store: four objects (`user:charles`, `group:fabrikam`, `folder:product-2021`, `doc:2021-roadmap`) and the three tuples between them, as a staircase on the same dot grid. Each label sits to the right of its node on a cleared patch, so no label touches a line. All of it is in the store; the five other objects are simply not drawn on the phone, and the phone caption says so ("the four objects on Charles's path, and the three relationships that join them") so the desktop caption's "each named dot" claim is not made there. The question breaks before `doc:2021-roadmap`, never inside it. The description sentence now comes above the graph. The ending uses the same phone drawing, lit.
+- **Desktop first screen.** Protected, as the critic asked. Two small changes from the "what was lost" answer: the name is back in the headline (`OpenFGA` at 64px, "Fine-Grained Authorization" under it at 40px), because the old page's giant wordmark was a kept thing I had dropped without saying so; and the store's lines are a little brighter (#3f6f63 → #468271) so the graph outweighs the text block in the squint.
+- **Turn into peak (change 2).** The separate silent beat is merged into the peak: "Does user U have relation R with object O?" is now the peak's heading on the 128px edge, with "OpenFGA answers by following the path…" as its subhead. The model section's bottom padding is gone. Hop captions are now centred under their own segments (desktop); the phone keeps them under each node. "Powerful enough for engineers…" moved into the beat 2 paragraph as part of the Zanzibar sentence.
+- **Proof band (change 3).** The heading is now "Built in the open." and the logos carry the owner's own wording above them: "Adopted by teams at". Logos are sized from each file's aspect ratio to one optical area, with hand corrections for Grafana, eternal, zuplo, flex, EarthScope, Platform Mesh, OpenObserve and Canonical. The background grid dots behind the logos are removed.
+- **Bands.** The dark band behind beat 6 (code), which I had added, is removed: the code card now has an edge against the ground, which answers the critic's "box without its use" point. The dark band behind the tuples (beat 2) stays: it is the old page's own darker band (Keep list).
+- **Nav.** The eight-dot where-you-are chain is removed. The "where-you-are marker" row in section 3 is now empty on purpose: on a seven-screen page the critic read it as a carousel, and the chain did not earn its place.
+- **Smaller.** SDK diagram labels to 22px in full ink; the server label shortened to "OpenFGA" and moved to a clear spot. On the phone the docker command no longer runs under the Copy button.
+
+Declined, in part:
+- "Draw the two or three edges it crosses" on the phone graph: not drawn. Charles's path crosses no other tuple in my layout of the store, and drawing extra edges would mean drawing objects without their labels, the fault the critic named.
+- "Drop the band colour change" for the proof section: that section was already on the page ground (the dark band the critic saw was the code section above it, now removed). Beat 2's band is kept as the old page's own.
+- The old saturated dot field as the hero picture: not restored at full saturation. The store's unlit state is the opening question, and the saturated gradient is kept for the lit path (peak and ending). Brightening it all would spend the signal before the answer.
+
+Score changes: beats renumbered to seven (the silent beat is now the peak's heading, so the page has no separate silent screen; on a 6.7-screen page score.md allows that). The beat 6 ground changed from dark to slate. The "where-you-are marker" slot is now empty.
+
+Look again after revision: 6.7 screens, 7 sections, no dead gaps (the draft had none either, but the slack before the peak is gone by eye), phone header 61px, 0px overflow. Density range fell from 0.12 to 0.11 because a dark band was removed; the strip still moves through the tuple band, the horizontal lit path and the ending. Left edges: worst frame is 5 with 8. That frame holds the SDK diagram's right-aligned labels and the first row of logos, each logo counting as an edge. I checked it by eye and left it. Hallmark lint after revision: 1 FAIL (58, the tuple screen, unchanged reason), 40 REFLEX, 3 WARN, 2 WAIVED, 1 REJECTED. A FAIL 73 that the revision introduced (the caption layer covered the hop labels) was fixed before the final run.
 
 ## 8. Finish and summary
 
@@ -243,7 +264,7 @@ The idea in one sentence: access in OpenFGA is a path of relationships, so the p
 
 Kept, cut or merged, and why: see Keep table and "Source sections cut or merged" in section 4.
 
-What fresh eyes said, and what changed: not run, packet ready. This page is a draft until step 7 has been run.
+What fresh eyes said, and what changed: round 1 said *composed*, overall 8, much better than the old page; protect the bookend and the walked path. I made all three changes and declined three parts (see Revision 1). A second critic has not yet seen the revision.
 
 Made pictures and their prompts: none. Drawn in code: the store field (x2 states, desktop and phone), the peak path, the SDK diagram.
 
@@ -254,4 +275,5 @@ Not checked, placeholders, and what I am unsure of:
 - Hero field labels on the phone are about 11px when scaled; legible on a 3x screen but small.
 - Not tested with a screen reader; not tested in Safari or Firefox; `text-wrap` and `svh` fall back gracefully but were not seen there.
 - The second dark band (beat 6) is new; the old page had one.
-- Fresh eyes not run.
+- Second fresh-eyes round not yet run.
+- The phone path drawing was checked at 390px only, not at 320px.
