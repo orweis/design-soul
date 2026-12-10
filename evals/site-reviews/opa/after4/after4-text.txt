@@ -95,7 +95,6 @@ allow if {
 Alice is not the owner, and no method was sent.
 
 Open in Playground
-
 At the proxy, with Envoy
 
 OPA has a native integration with the Envoy External Authorization API. This example shows a simple policy using the input document supplied from that API to authorize requests.
@@ -128,7 +127,6 @@ true
 A GET to the root path is public, whoever sends it.
 
 Open in Playground
-
 In the cluster, with Kubernetes
 
 OPA can be used to control which Kubernetes resources can be created in a given cluster. By configuring the Kubernetes API to send admission requests to OPA, you can create custom policies to enforce your organization's rules.
@@ -162,9 +160,7 @@ Open in Playground
 
 Policy decisions are not limited to simple yes/no or allow/deny answers.
 
-Before an AI agent runs a tool
-
-The harness asks OPA first, and gets back the reasons to refuse.
+Before an AI agent runs a tool, its harness asks OPA, and gets back the reasons to refuse.
 
 The harness is the Policy Enforcement Point. Before it runs a tool call, it asks OPA, the Policy Decision Point, for a decision. If the set of reasons is empty, the harness runs the tools.
 

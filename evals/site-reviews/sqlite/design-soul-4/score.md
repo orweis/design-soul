@@ -181,7 +181,23 @@ Self-check (not fresh eyes; questions 2, 3, 6, 7 read cold from the strip and sq
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run, packet ready (`critique/`) | | | |
+| 1 | restrained (overall 5; better than the old page, not much better) | 1. Rebuild the index as one grid: one head style, plain labels for the two unheaded groups, column 2 on column 1's rows, drop the duplicate Prior Releases. 2. Finish the bottom: close the gap under Download, restore a "Sponsors" heading, logos at one optical height across the measure, disclaimer in a real footer row. 3. One figure and a finished surface: quiet the search to one field, load a real face, thinner underlines, bind "high-reliability". | the release block | see "Revision 1" below |
+
+### Revision 1
+
+Draft captures kept in `design-soul-4/draft/`. Changes, first screen first:
+- **Index (change 1, taken in part).** One rule for every group instead of four: the owner's own nesting, shown as the old page showed it, with children indented one step under their parent (SQL Syntax, C/C++ Interface Spec, Other bindings) and no bold anywhere. The critic also said the old page's visible nesting was lost; this restores it. Groups sit in a grid with shared rows ("Features" beside "Other bindings", "SQL Syntax" beside "The CLI"), on one 28px row pitch with one-row gaps. The duplicate "Prior Releases" left the index; it stays beside Download.
+  *Declined:* new labels such as "Help" and "Project" for the two unheaded groups, and turning "SQL Syntax" and "C/C++ Interface Spec" into plain bold text. The copy is fixed as the owner wrote it; these are the owner's top-level items, and both parents are links on the old page. Making them plain text would add words the owner never wrote and drop two links.
+- **Bottom (change 2, taken).** The sponsors moved into the left column directly under the release, closing the 145px gap. They have their own "Sponsors" heading back, as on the old page. The four marks are set to one optical height (Bloomberg 46, Bentley 38, NDS 34, Expensify 28px tall) in one row across the column, still shuffled on load. The disclaimer is now a footer row under a full-width hairline. Spreading the marks across the full 1328px measure was declined: under the index column they would sit apart from their sentence.
+- **First screen (change 3, taken in part).** The search is one white field: the scope choice is joined to its left end and "Go" is gone (Enter submits; a visually hidden submit button remains for assistive tech). The version is now bold, so it is the darkest mass after the band. Underlines in the statement are thinner in tone and offset further. Inline links in the statement no longer break, so "high-reliability" stays whole.
+  *Declined:* dropping the Documentation/Changelog scope, because it is a working control on the old page (Keep list); it was quieted instead. *Declined:* loading a different web face. Verdana is the site's own face (sqlite.css), it renders on the platforms most visitors use, and no public font host serves it. The capture machine lacks it, which is why the critic saw a DejaVu fallback. Replacing it with a hosted look-alike would retire a Keep item to fix a property of the test machine. *Declined:* a "Release notes" link, because "Version 3.55.0" already links to the release notes.
+- **Not changed:** the teal band still outweighs the version in the squint. The band is the site's oldest mark and is kept at its height and colour; the version was made heavier instead.
+- **Mid widths and phone:** at 921 to 1180px the release stands beside the statement, then the index, then the sponsors. On the phone the order is statement, release, index, sponsors, footer.
+
+| Run | What the squint showed | What the strip showed | What changed |
+|---|---|---|---|
+| revision 1 | band first, bold version second, index a calm two-column block with indented children; one mass (masses 1) | one frame, 1.1 screens; footer row under a hairline | as above |
+
 
 ## 8. Finish and summary
 
@@ -195,6 +211,6 @@ The idea in one sentence: Small, fast, reliable: the home page stays one plain s
 Rules: shape, the teal band and plain columns on three vertical lines, no boxes below the band; behaviour, links in the site's three states (teal, plum visited, wheat hover) and groups gathered by distance under the owner's own parent links; limit, one family, no cards, icons, shadows, gradients, motion or made pictures; signal, teal means "you can go here" and the one filled teal control is Download; voice, the owner's own sentences, unchanged.
 Story: none, a list page. Peak (the one exception): the newest release, at 56px with the only filled control, picked by the rule "newest in the release log".
 Kept, cut or merged, and why: nothing cut. The release moved opposite the statement as the exception. Common Links lost its box and gained width. Sponsors compressed to one even row.
-What fresh eyes said, and what changed: not run, packet ready in `design-soul-4/critique/`. The page is a draft until a critic has seen it.
+What fresh eyes said, and what changed: round 1 said "restrained", overall 5, better than the old page but not much better. Taken: one rule for the index (owner's nesting by indent, shared rows), sponsors moved up with their heading restored, logos at one optical size, a footer row, a single search field, a bold version, quieter underlines, unbroken link words. Declined: invented group labels, demoting the parent links, dropping the Changelog search scope, and a substitute web face (see Revision 1). A second critic has not yet seen the revision.
 Made pictures and their prompts: none.
 Not checked, placeholders, and what I am unsure of: Verdana itself was never rendered (the capture machine has no Verdana; every capture shows DejaVu Sans, which is close in width but not the same face). The site's search endpoint was not exercised from the concept. No screen reader pass. Old browsers (the real site serves very old clients) not checked; the page uses CSS grid and `:has()` for one sponsor box size. Unsure whether a regular visitor wants the version number this large, or would rather see the link index first on the phone.
