@@ -10,17 +10,15 @@ Playground
 GitHub
 Slack
 1
-# Open Policy Agent, pronounced “oh-pa”
-3
 false
-
+Open Policy Agent.
 default allow := false
 
 OPA decouples policy decision-making from policy enforcement.
 
-Write a policy in the Playground
+Open the Playground
 Read the docs
-4
+2
 
 allow if {
 
@@ -56,38 +54,36 @@ true
 data.payments.allow
 true
 
-Every line must hold for allow to be true. Change the input and watch which line fails.
-
-Open in the Rego Playground
+Every line must hold. Change the input.
 
 Why decouple policy
-5
+3
 true
 decoupled
 
-OPA helps teams focus on delivering business value by decoupling policy from application logic. Security and platform teams centrally manage shared policies, while developer teams extend them as needed within the policy system.
+Policy lives apart from application logic. Security and platform teams centrally manage shared policies; developer teams extend them as needed.
 
-6
+4
 true
 in_memory
 
 Rego is built for speed. By operating on pre-loaded, in-memory data, OPA acts as a fast policy decision point for your applications.
 
-7
+5
 true
 audited
 
 OPA generates audit trails for every policy decision, which supports auditing and compliance and lets decisions be replayed for analysis or debugging.
 
-Watch the OPA introduction
-Watch the Maintainer Track Session from KubeCon
-8
+OPA introduction video
+KubeCon maintainer talk
+6
 
 Policy decisions are not limited to simple yes/no or allow/deny answers.
 
 The same engine answers every point that enforces.
 
-You can use OPA to enforce policies in applications, proxies, Kubernetes, CI/CD pipelines, API gateways, and more. Each example below is from openpolicyagent.org, with the decision it prints.
+You can use OPA to enforce policies in applications, proxies, Kubernetes, CI/CD pipelines, API gateways, and more. Examples from openpolicyagent.org.
 
 Agent tool calling
 Kubernetes
@@ -110,11 +106,6 @@ deny contains $"WebFetch can only load from HTTPS URLs" if {
 	not startswith(tc.params.url, "https://")
 }
 
-deny contains $"Tool timeout cannot be more than 10s" if {
-	some tc in input.tool_calls
-	tc.params.timeout > 10000
-}
-
 _disallowed_tools := {"Bash", "Write", "Edit"}
 input.json
 {
@@ -135,11 +126,11 @@ input.json
     }
   ]
 }
-Open this example in the Playground
+Open in the Playground
 
-Excerpt: the full policy on the source page also limits WebSearch results.
+Excerpt: the full policy also limits WebSearch results and timeouts.
 
-9
+7
 Open Policy Agent is a Cloud Native Computing Foundation Graduated project.
 Allstate
 Atlassian
@@ -162,24 +153,24 @@ The organisations whose logos appear on the openpolicyagent.org home page, read 
 
 OPA at KubeCon + CloudNativeCon North America 2026. See the schedule
 
-10
+8
 allow if {
-11
+9
 play_with_rego
 
 Write your first Rego policy in the Playground.
 
-12
+10
 join_slack
 
 Talk to other users and maintainers.
 
-13
+11
 contribute
 
 Get involved with the project on GitHub.
 
-14
+12
 
 }
 

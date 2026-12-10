@@ -43,7 +43,7 @@
     <div class="wrap">
       <span class="node asked" aria-hidden="true"></span>
       <h1 id="h-open">AuthZ infrastructure for the AI era</h1>
-      <p class="question" aria-label="Can agent support-bot invoke tool search_docs?"><span class="ln">can agent:support-bot</span> <span class="ln">invoke tool:search_docs <span class="q">?</span></span></p>
+      <p class="question" aria-label="Can agent support-bot invoke tool search_docs?"><span class="ln">can <span class="tk">agent:support-bot</span></span> <span class="ln">invoke <span class="tk">tool:search_docs</span> <span class="q">?</span></span></p>
       <p class="question-sub">Fine-grained permissions and infrastructure for AI and modern apps. Fully managed by the team that built SpiceDB.</p>
       <div class="actions">
         <a class="hop-link" href="https://authzed.com/call">Book a demo <span class="fill" aria-hidden="true"></span></a>
@@ -191,6 +191,17 @@ document:readme#editor@team:engineering#member</pre>
       </ul>
       <p class="answer">HAS_PERMISSION</p>
       <p class="answer-note">A path exists, so the agent may act. Where none exists the answer is NO_PERMISSION, and the tool does not run.</p>
+
+      <div class="case-study">
+        <div>
+          <h3>How ChatGPT enforces permissions across 37 billion documents</h3>
+          <a class="text-link" href="https://authzed.com/customers/openai">Read the case study</a>
+        </div>
+        <blockquote>
+          <p>“We're ingesting billions of documents from our customers, and every single document needs its own very fine-grained permission. The volume of data we are materializing is very, very high.”</p>
+          <footer>Member of Technical Staff, OpenAI</footer>
+        </blockquote>
+      </div>
     </div>
   </section>
 
@@ -230,16 +241,6 @@ if (permissionship !== HAS_PERMISSION) {
   );
 }</pre>
         <span class="cap">Shortened from the code sample on authzed.com</span>
-      </div>
-      <div class="case-study">
-        <div>
-          <h3>How ChatGPT enforces permissions across 37 billion documents</h3>
-          <a class="text-link" href="https://authzed.com/customers/openai">Read the case study</a>
-        </div>
-        <blockquote>
-          <p>“We're ingesting billions of documents from our customers, and every single document needs its own very fine-grained permission. The volume of data we are materializing is very, very high.”</p>
-          <footer>Member of Technical Staff, OpenAI</footer>
-        </blockquote>
       </div>
     </div>
   </section>
@@ -304,7 +305,7 @@ if (permissionship !== HAS_PERMISSION) {
     <div class="wrap">
       <span class="node found" aria-hidden="true"></span>
       <h2 id="h-end" class="mission">We're on a mission to fix access control.</h2>
-      <p class="question" aria-label="Can agent support-bot invoke tool search_docs? Has permission."><span class="ln">can agent:support-bot</span> <span class="ln">invoke tool:search_docs <span class="yes"><span class="bar" aria-hidden="true"></span>yes</span></span></p>
+      <p class="question" aria-label="Can agent support-bot invoke tool search_docs? Has permission."><span class="ln">can <span class="tk">agent:support-bot</span></span> <span class="ln">invoke <span class="tk">tool:search_docs</span> <span class="yes"><span class="bar" aria-hidden="true"></span>yes</span></span></p>
       <p class="question-sub">Your services ask. SpiceDB walks the path. AuthZed runs it in production.</p>
       <div class="actions">
         <a class="hop-link" href="https://authzed.com/call">Book a demo <span class="fill" aria-hidden="true"></span></a>

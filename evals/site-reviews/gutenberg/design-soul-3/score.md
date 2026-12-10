@@ -158,10 +158,11 @@ Never in them: anything not on the site. No overlay, no caption over the cover.
 
 | Run | What the squint showed | What the strip showed | What changed |
 |---|---|---|---|
-| | | | |
+| 1 | One figure: "80,012". Emptiness right of the headline, one shape (largest quiet rectangle 0.24, consolidation 0.31). | Moves: open, ledger, larger shelf with big numbers (turn, frame 3), silent sentence (4), dark No. 1 (5), the blank number (6). | The big number was a link and drew an underline under it and under "No."; the header had merged PG's two bands into one. Fixed both; made the blank slot's underline thinner. |
+| 2 | Same. | Same; value range 0.2, density range 0.19, longest pause : median 2.2, 4 ground changes. | Phone: the Declaration wrapped raggedly in pre-wrap, the "1" touched the etext; set the Declaration to reflow on phones, added space. Lint fixes: spacing tokens, input edge, :active/:disabled, meta description, typographic apostrophes; removed coloured spans from headings (the 79,824 in the headline is a count, not a catalogue number, so it should never have been gold). Phone tap targets raised. |
 
 ## 7. Fresh eyes
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run, packet ready | | | |
+| 1 | not run, packet ready (critique/) | | | |

@@ -87,7 +87,7 @@ a { color: inherit; }
 .register caption { caption-side: bottom; text-align: left; padding-top: var(--space-md); font-size: 0.8125rem; color: var(--muted-c); }
 .register th { text-align: left; font-weight: 400; font-size: 0.8125rem; color: var(--muted-c); padding: 0 var(--space-md) var(--space-sm) 0; }
 .register td { padding: var(--space-sm) var(--space-md) var(--space-sm) 0; border-top: var(--line); vertical-align: baseline; }
-.register tr.unnamed td { border-top: var(--line-unnamed); color: var(--muted-c); }
+.register tr.unnamed td { border-top: var(--line-unnamed); color: color-mix(in oklab, var(--muted-c) 82%, var(--g)); }
 .register td:first-child { width: 28px; }
 .register .who { font-family: var(--font-outlier); }
 .open .register { margin-bottom: 28px; }
@@ -122,7 +122,7 @@ a { color: inherit; }
 .kind .mono { color: var(--muted-c); }
 
 /* beat 4: proof, compressed */
-.proof { padding-block: 88px 88px; }
+.proof { padding-block: var(--space-2xl) var(--space-2xl); }
 .proof .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); }
 .proof h2 { font-weight: 300; font-size: var(--text-2xl); line-height: 1.15; max-width: 18ch; }
 .proof .big { font-family: var(--font-outlier); font-weight: 400; font-size: clamp(4.5rem, 9vw, 8.5rem); line-height: 0.9; letter-spacing: -0.04em; margin-top: 48px; }
@@ -136,7 +136,7 @@ a { color: inherit; }
 .pline .src { color: var(--muted-c); text-align: right; }
 
 /* beat 5: the refusal. The rules break here: red, edge to edge, larger than the headline */
-.refusal { padding-block: 168px 120px; overflow: clip; }
+.refusal { padding-block: 200px 200px; overflow: clip; }
 .refusal .lead { font-size: 1.3125rem; max-width: 34ch; color: var(--muted-c); }
 .refusal .lead strong { color: var(--ink-c); font-weight: 500; }
 .ask { margin-top: var(--space-3xl); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 2fr); gap: var(--space-lg); }
@@ -145,7 +145,7 @@ a { color: inherit; }
 .denied-line { margin-top: 28px; border: 0; border-top: 2px solid var(--color-deny); width: 100%; }
 .denied { display: flex; align-items: baseline; gap: 28px; margin-top: var(--space-xs); }
 .denied .dot { background: var(--color-deny) !important; box-shadow: 0 0 18px 3px color-mix(in oklab, var(--color-deny) 45%, transparent) !important; width: 16px; height: 16px; transform: translateY(-0.6em); }
-.denied p { font-weight: 300; font-size: clamp(5rem, 17vw, 16rem); line-height: 0.95; letter-spacing: -0.05em; color: var(--color-deny); }
+.denied p { font-weight: 300; font-size: clamp(5rem, 21vw, 20rem); line-height: 0.95; letter-spacing: -0.05em; color: var(--color-deny); }
 .refusal .why { margin-top: 32px; max-width: 46ch; color: var(--muted-c); }
 
 /* beat 6: silent */
@@ -197,7 +197,8 @@ a { color: inherit; }
 @media (max-width: 40rem) {
   :root { --tier-3: 88px; --gutter: 20px; }
   .promo { display: none; }
-  .nav .right .login, .nav .right .trial { display: none; }
+  .nav .right .trial { display: none; }
+  .nav .right { gap: var(--space-md); }
   .open h1 { font-size: 3.25rem; }
   .open .hero { padding-block: var(--space-lg) var(--space-xl); }
   .register thead { display: none; }

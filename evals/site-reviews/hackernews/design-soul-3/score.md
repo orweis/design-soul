@@ -78,7 +78,7 @@ Chosen: B. In the middle frame A turns the titles into the last column of a spre
 - Voice: the FAQ's plain voice, quoted rather than paraphrased. In it: "You can't derive rank from votes and time alone."
 - The one place the rules break: beside row 28, the only large type on the page ("988 points, ranked 28.") and the only orange inside the list, with the FAQ sentence under it.
 
-CSS: `--tab-points`, `--tab-age`, `--tab-comments` set the ledger stops; `--gap-unit` 3px / `--gap-row` 11px / `--gap-ten` 26px / `--gap-end` 64px are the tiers; `--color-house` is the signal. Classes: `.row`, `.ledger`, `.force`, `.house`.
+CSS: `--tab-points`, `--tab-age`, `--tab-comments` set the ledger stops; `--gap-unit` 2px / `--gap-row` 8px / `--gap-ten` 22px / `--gap-end` 64px (96px on desktop, to give the note room) are the tiers; `--color-house` is the signal. Classes: `.row`, `.ledger`, `.force`, `.house`.
 
 Where the idea reaches:
 
@@ -86,7 +86,7 @@ Where the idea reaches:
 |---|---|
 | First screen | rows 1 to about 18, the bar above, the right half of the sheet empty; the points column already visible as a line of figures |
 | Section headings | none; the rank numbers are the only headings, and every tenth rank is followed by a wider gap |
-| Break between sections | a 26 px gap after ranks 10 and 20 (more than twice a row gap); no label, no rule |
+| Break between sections | a 22 px gap after ranks 10 and 20 (2.75 times a row gap); no label, no rule |
 | List or table row | rank, arrow, title, domain; ledger line on tab stops: points, age, comments, by user |
 | Buttons and links | text links as on HN; the arrow is a link with a 24 px target; focus is a black outline; hover underlines; visited titles grey |
 | Numbers and data | tabular figures, right-aligned points so the units line up; age in its own column; comment counts in a third |
@@ -115,12 +115,12 @@ Source sections cut or merged, and why: none cut. Pipes in the second line retir
 
 - Largest: the title, 15 px ink. Smallest: the domain and the ledger line, 12 px grey #6b6b6b.
 - Eye lands on the title, then drops to the points figure, which is ink (the only ink on the second line), then runs down the points column.
-- Inside the row: 3 px between title and ledger. Between rows: 11 px (3.7 times). After every tenth rank: 26 px (2.4 times the row gap). List to end: 64 px.
+- Inside the row: 2 px between title and ledger. Between rows: 8 px (4 times). After every tenth rank: 22 px (2.75 times the row gap). List to footer: 96 px on desktop, 64 on the phone. Row pitch about 42 px against Hacker News' 34 (25% looser).
 - Tab stops (desktop): points right-aligned in 11ch, age from 13ch to 28ch, comments from 28ch to 42ch, user after.
 
 ### The groups
 
-Three groups of ten by rank, gathered by space only (26 px after 10 and 20). Nothing else groups: no rules, no tint. One way of grouping across the page.
+Three groups of ten by rank, gathered by space only (22 px after 10 and 20). Nothing else groups: no rules, no tint. One way of grouping across the page.
 
 ### The opening
 
@@ -128,7 +128,7 @@ The bar, then row 1 at 14 px below it. No headline, no promise. The first screen
 
 ### The one exception (the peak)
 
-Beside row 28, in the empty right half of the sheet: "988 points, ranked 28." set at 40 px (the only large type), an orange 2 px rule at its left (the only orange inside the list), then the FAQ's two sentences at 13 px with a link to the FAQ, and "as read 10:44 UTC". Row 28 is the row whose numbers most plainly disagree with its rank: it has the second-highest points on the page and sits near the bottom. It is placed where the data put it, 90% down the list. On the phone it sits after row 28 as a block in the column.
+Beside row 28, in the empty right half of the sheet: "988 points, ranked 28." set at 40 px (the only large type), an orange 2 px rule at its left (the only orange inside the list), then two FAQ sentences quoted verbatim at 13 px, and a source line linking the FAQ ("which lists the other factors") with "Numbers as read at 10:44 UTC". Row 28 is the row whose numbers most plainly disagree with its rank: it has the second-highest points on the page and sits near the bottom. It is placed where the data put it, 90% down the list. On the phone it sits after row 28 as a block in the column.
 
 ### The ends
 
@@ -136,8 +136,8 @@ Top: the orange bar, then "1." Bottom: "31. More" in the row shape, the date lin
 
 ### Space
 
-Grid: three vertical lines: the rank gutter's right edge (40 px), the title's left edge (62 px), and the exception's left edge (about 880 px, the start of the empty right half).
-Distance tiers: 3 / 11 / 26 / 64 px.
+Grid: three vertical lines: the rank gutter's right edge (40 px), the title's left edge (62 px), and the exception's left edge (846 px into the sheet at 1440: gutter + 760 px title measure + 24).
+Distance tiers: 2 / 8 / 22 / 96 px.
 Type stance: one size, with weight replaced by ink against grey; the single break is the 40 px figure at the peak.
 First screen: figure is the comb of titles hung on the left; emptiness is the right 40% of the sheet, full height; order of seeing: orange bar, the title column, the points column.
 
@@ -149,10 +149,25 @@ None. Medium and line: not applicable. Never in them: n/a.
 
 | Run | What the squint showed | What the strip showed | What changed |
 |---|---|---|---|
-| | | | |
+| 1 | one comb of rows hung left; the bar a dark band on top; right 40% empty | row 28's note invisible: it had collapsed to one word per line and ran through the footer; page 3.1 screens (rows 50 px apart); usernames missing (parse bug) | fixed the parser; tightened tiers 3/11/26 to 2/8/22 and line height 1.35 to 1.2; gave the note a fixed 340 px width; cut the quote to two sentences; measure 800 to 760 |
+| 2 | same: one comb, emptiness right, bar first | 2 frames. Frame 1 is the comb; frame 2 carries the 40 px "988 points, ranked 28." beside the last rows, then "31. More", the orange rule and the footer. The peak is findable without reading. First frame opens on the orange bar, last on the orange rule. Density range 0.05: one texture, as a list should be, with the note as the one event | lint fixes (spacing tokens, z-index on the note, 12 px footer line, 32 px input, :active), 44 px-ish hit areas on the phone for arrows and ledger links |
+| 3 (final) | unchanged | unchanged; 1.9 screens against 1.3 before; phone 0 px overflow; the note sits in the column after row 28 on the phone | none |
+
+Self-check (not fresh eyes; questions 2, 3, 6, 7 of critique.md, read cold from the strip and squint):
+- Reach: the aligned points column is visible in every row of both frames; nothing in either frame could be lifted onto another site except the footer links, which are Hacker News' own.
+- Figure: frame 1, the comb of titles; frame 2, the 40 px note. Frame 1 has no single dominant beyond the list itself, which is right for a list.
+- Tempo: two frames; the only event is the note in frame 2. The groups of ten are hard to see at strip size; the gap may be too timid.
+- Ending: orange bar and "1." at the top, "31. More" and the orange rule at the bottom. It answers, quietly.
 
 ## 7. Fresh eyes
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run, packet ready | | | |
+| 1 | not run, packet ready (`design-soul-3/critique/`) | | | |
+
+## 8. Finish
+
+- True: every row value is from the 10:44 UTC read and the page says so twice (under row 31 and in the note). The two quoted sentences are verbatim from the FAQ. The note does not say why row 28 sits at 28. Logo is the site's own y18.svg file. No pictures.
+- Kept: bar, Y, nav order, login, beige sheet in white, Verdana, rank gutter, arrow, grey second line, visited grey, "discuss", "More", orange footer rule, footer links in order, search. Pipes in the second line retired, replaced by tab stops.
+- Readable: grey #6b6b6b on #f6f6ef is 4.91:1 (Hacker News' #828282 is 3.54:1). Orange is never text on beige. Focus: 2 px black outline, checked by tabbing. One h1 (visually hidden). Phone: no overflow; arrows and ledger links have enlarged hit areas (about 44 by 30 px), titles are full-width lines, but ledger links are still below 44 px tall. No motion.
+- Whole: renders from `after3/` (style.css, tokens.css, base.css, assets/y18.svg). No web font: Verdana where installed, DejaVu Sans here. Hallmark sloplint: 0 FAIL, 0 WARN, 45 WAIVED, 2 DISMISSED, 5 NOTE.

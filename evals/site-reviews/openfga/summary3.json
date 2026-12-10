@@ -1,0 +1,56 @@
+{
+  "slug": "openfga",
+  "kind": "narrative",
+  "idea": "Every answer is a path through relationships, so the page is one check walked from user:anne to document:roadmap, ending in allowed: true.",
+  "rules": {
+    "shape": "The edge: a 2px line ending in a round node; the page hangs from one vertical spine and every heading sits on a node.",
+    "behaviour": "Things connect: facts are written user, relation, object; links end in an edge arrow; sections hand over along the spine.",
+    "limit": "Space Grotesk and JetBrains Mono only; no cards, icons, gradients, shadows or third-party logo images.",
+    "signal": "Green #79ED83 means allowed / go; coral appears once, for allowed: false.",
+    "voice": "Plain questions and answers, the way a check speaks: 'Anne is a member of the product team. The product team edits the roadmap. Editors can view. Allowed.'"
+  },
+  "story": [
+    "Once, every app has to answer the same question: can this user do this to this thing?",
+    "Every day the answer is scattered through application code, a role check here and an owner check there.",
+    "Until you write it down once, as a model of types and relations anyone on the team can read.",
+    "Because of that, each fact is one tuple, and the question becomes 'does user U have relation R with object O?', a path you can walk.",
+    "Until finally the check walks from Anne to the roadmap and answers allowed: true, from whichever language you call it.",
+    "Ever since, teams run it in the open with a CNCF community, and the question is yours to ask with one command."
+  ],
+  "turn": "Beat 6: the dot lattice the first screen held back unlit returns full width with the path from user:anne through team:product to document:roadmap drawn in green.",
+  "peak": "Beat 7: the only green ground on the page, with allowed: true set at about 200px in mono.",
+  "ending": "The last screen puts the same lattice in the same place as the first, now fully lit and joined, beside the Docker command: the question becomes the reader's to ask.",
+  "kept": ["OpenFGA logo SVGs from openfga.dev", "dot lattice artwork (amplified, three states)", "brand green as the signal", "dark slate ground", "Space Grotesk", "Quick start and Join us on GitHub in the first screen", "nav links and dated star count", "every feature claim in the owner's words", "adopter names", "ReBAC resources links", "Docker one-liner with copy button", "Linux Foundation legal line verbatim"],
+  "cut_or_merged": ["empty fake terminal, replaced by the real request and response as text", "icon-card feature grid, claims placed at their step of the check", "sliding grey logo belt, replaced by a ruled wall of names in type", "green-to-cyan gradient", "Ask AI widget, replaced by Docs link", "Adopted by, Built in the open, CNCF, Get involved and ReBAC resources merged into one open-source beat"],
+  "pictures": [
+    {"file": "after3/assets/lattice-question.svg", "how": "drawn in code", "prompt": ""},
+    {"file": "after3/assets/lattice-path.svg", "how": "drawn in code", "prompt": ""},
+    {"file": "after3/assets/lattice-joined.svg", "how": "drawn in code", "prompt": ""}
+  ],
+  "builder": "hallmark",
+  "lint": "First run 18 FAIL, 15 REFLEX, 4 WARN, 3 NOTE; final 0 FAIL, 6 REFLEX, 2 WARN, 3 NOTE. Overrides: 80 drawn illustration (subject's own code-drawn lattice), 77 thin sections (planned silent beat; evidence section), 79 space under hero (planned emptiness), 26b no disabled controls, 49b link wraps at 320px, WARN 19 legal line verbatim, F1 quotes inside JSON, NOTE 58 word counts (owner's sentences). Stamp waivers: near-black with one neon accent and mono labels (Keep list / material).",
+  "fresh_eyes": "not run, packet ready",
+  "revision": "",
+  "not_checked": ["check API request/response shape not re-read this session (shown abridged)", "example model and tuples not validated with the FGA CLI", "star count is as read on 2026-12-10", "no screen reader pass", "clipboard copy not tested by hand"],
+  "skill_notes": {
+    "helped": [
+      "The two-frame sketch judged on the middle frame killed candidate A: dressing features as a model file needed fake define lines, which the True rule forbids.",
+      "Keep list with 'amplify' made the existing dot lattice the page's one drawing instead of a hero ornament; pictures.md 'if the subject draws in code, extend it in code' confirmed it.",
+      "The six-sentence story forced the merge of five end-of-page sections into one beat and moved the Docker command to the ending.",
+      "Signal with one meaning plus 'break the rule once' produced the green peak, the strongest screen.",
+      "The finish list caught that hiding the phone nav made Docs unreachable from the first screen."
+    ],
+    "unclear_or_missing": [
+      "look.js counts a deliberately dim background drawing as mass, so quiet-rectangle and consolidation stay low however composed the screen; there is no guidance for a figure-plus-ground-texture first screen.",
+      "Signal 'one meaning' versus a brand whose primary button is the accent colour: I had to stretch the meaning to 'allowed / go'.",
+      "builders.md says take Hallmark's custom route but Hallmark's own rules (Spent list: near-black with neon accent, mono labels, drawn illustration) collide with the Keep list on almost every developer-tool brand; the override table covers it in principle but every run will repeat these waivers.",
+      "Where the score's spine (a structural element across sections) should stop and restart around full-bleed beats is not covered by space.md."
+    ],
+    "ignored": [
+      "Hallmark's hero review and finish review in fresh context: cannot start agents here.",
+      "Hallmark's 450-word and 12-word hero budgets: the owner's sentences carry the facts; noted as overrides.",
+      "Hallmark log (theme.mjs log): not written, it would land outside the site folder by default."
+    ],
+    "cost": "Hallmark lint round trip (24a spacing-token FAILs, about 40 findings) took real effort and changed nothing visible. The beat table's eleven columns cost more than they returned once the story was written; Height, Hand-over and Emptiness were useful, View and Job less so."
+  }
+}

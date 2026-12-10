@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keycloak · Open Source Identity and Access Management (unofficial concept)</title>
+<title>Keycloak: Open Source Identity and Access Management (unofficial concept)</title>
+<meta name="description" content="Unofficial concept for the Keycloak home page: open source identity and access management, followed from your application to the sign-in page and back.">
 <link rel="icon" href="assets/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,13 +23,13 @@
       <a href="https://www.keycloak.org/community">Community</a>
       <a href="https://www.keycloak.org/blog">Blog</a>
     </nav>
-    <a class="stars" href="https://github.com/keycloak/keycloak">GitHub <b>38.3k</b> stars <span class="mono">· 10 Dec 2026</span></a>
+    <a class="stars" href="https://github.com/keycloak/keycloak">GitHub <b>38.3k</b> stars <span class="mono">(10 Dec 2026)</span></a>
   </div>
 </header>
 
 <main>
 
-<!-- 1. Once: the opening, on Keycloak's field -->
+<!-- 1. Once: the opening, on Keycloak’s field -->
 <section class="field open" aria-labelledby="h-open">
   <div class="wrap">
     <div class="open-col">
@@ -60,7 +61,7 @@
 <section class="beat" aria-labelledby="h-app">
   <div class="wrap nolonger">
     <span class="addr">your application</span>
-    <h2 id="h-app">Your applications don't have to deal with</h2>
+    <h2 id="h-app">Your applications don’t have to deal with</h2>
     <ul class="struck">
       <li>login forms,</li>
       <li>authenticating users,</li>
@@ -82,11 +83,11 @@
 <section class="turn" aria-labelledby="h-signin">
   <div class="wrap">
     <figure class="shot">
-      <img src="assets/screen-login.png" alt="Keycloak's sign-in page in a browser: 'Sign in to your account', fields for username or email and password, and a Sign In button. The address bar reads localhost:8080/realms/master/protocol/openid-connect/auth?client_id=myclient." width="811" height="496">
-      <figcaption>Fig. 1 · Keycloak's own capture of its sign-in page. State: <span class="mono">not signed in</span>. Address: <span class="mono">/realms/master/protocol/openid-connect/auth?client_id=myclient</span></figcaption>
+      <img src="assets/screen-login.png" alt="Keycloak’s sign-in page in a browser: 'Sign in to your account', fields for username or email and password, and a Sign In button. The address bar reads localhost:8080/realms/master/protocol/openid-connect/auth?client_id=myclient." width="811" height="496">
+      <figcaption>Fig. 1. Keycloak’s own capture of its sign-in page.<br>State: <span class="mono">not signed in</span>. Address: <span class="mono">/realms/master/protocol/openid-connect/auth?client_id=myclient</span></figcaption>
     </figure>
     <div>
-      <span class="addr addr--live">/realms/myrealm · sign-in page</span>
+      <span class="addr addr--live">/realms/myrealm, the sign-in page</span>
       <h2 id="h-signin">Sign in to your account</h2>
       <p class="intro">One page, for every application in the realm. Every way in is added here, in the admin console. No code or changes to your application is required.</p>
       <ul class="ways">
@@ -104,12 +105,12 @@
 <!-- 5. Until finally: the peak, single sign-on. The one full-bleed path. -->
 <section class="peak" aria-labelledby="h-sso">
   <div class="wrap">
-    <span class="addr addr--live">one session · /realms/myrealm</span>
+    <span class="addr addr--live">one session in /realms/myrealm</span>
     <h2 id="h-sso">Login once to multiple applications.</h2>
-    <p class="lead">Once logged-in to Keycloak, users don't have to login again to access a different application.</p>
+    <p class="lead">Once logged-in to Keycloak, users don’t have to login again to access a different application.</p>
     <ol class="fan-list" aria-label="Applications reached by one sign-in">
-      <li>myclient<span>the guide's test application, www.keycloak.org/app/</span></li>
-      <li>account-console<span>the user's own account, /realms/myrealm/account</span></li>
+      <li>myclient<span>the guide’s test application, www.keycloak.org/app/</span></li>
+      <li>account-console<span>the user’s own account, /realms/myrealm/account</span></li>
       <li>your next application<span>no login form of its own</span></li>
       <li>a service it calls<span>secured by the same realm</span></li>
     </ol>
@@ -122,12 +123,12 @@
       <path d="M300,280 C640,280 700,368 1060,368"/>
       <path d="M300,280 C640,280 700,544 1060,544"/>
     </svg>
-    <span class="origin"><b>signed in</b>myuser · myrealm</span>
+    <span class="origin"><b>signed in</b>myuser in myrealm</span>
     <ol>
-      <li>myclient <span class="state">· signed in</span><span>the guide's test application</span></li>
-      <li>account-console <span class="state">· signed in</span><span>the user's own account</span></li>
-      <li>your next application <span class="state">· signed in</span><span>no login form of its own</span></li>
-      <li>a service it calls <span class="state">· signed in</span><span>secured by the same realm</span></li>
+      <li>myclient <span class="state">signed in</span><span>the guide’s test application</span></li>
+      <li>account-console <span class="state">signed in</span><span>the user’s own account</span></li>
+      <li>your next application <span class="state">signed in</span><span>no login form of its own</span></li>
+      <li>a service it calls <span class="state">signed in</span><span>secured by the same realm</span></li>
     </ol>
   </div>
 </section>
@@ -143,12 +144,12 @@
     </div>
     <div class="pair">
       <figure class="shot">
-        <img src="assets/screen-admin.png" alt="Keycloak admin console showing Realm settings for the master realm, with the menu: Manage realms, Clients, Client scopes, Realm roles, Users, Groups." width="920" height="433" loading="lazy">
-        <figcaption>Fig. 2 · Admin console. State: <span class="mono">Current realm: master · Realm settings › General</span></figcaption>
+        <img src="assets/screen-admin.png" alt="Keycloak admin console showing Realm settings for the master realm, with the menu: Manage realms, Clients, Client scopes, Realm roles, Users, Groups." width="920" height="433">
+        <figcaption>Fig. 2. Admin console.<br>State: <span class="mono">Current realm: master, Realm settings › General</span></figcaption>
       </figure>
       <figure class="shot shot--small">
-        <img src="assets/screen-account.png" alt="Keycloak account console, Device activity page, listing a signed in device marked Current session." width="896" height="413" loading="lazy">
-        <figcaption>Fig. 3 · Account console, at <span class="mono">/realms/{realm-name}/account</span>. State: <span class="mono">Signed in devices · Current session</span></figcaption>
+        <img src="assets/screen-account.png" alt="Keycloak account console, Device activity page, listing a signed in device marked Current session." width="896" height="413">
+        <figcaption>Fig. 3. Account console, at <span class="mono">/realms/{realm-name}/account</span>.<br>State: <span class="mono">Signed in devices, Current session</span></figcaption>
       </figure>
     </div>
   </div>
@@ -166,7 +167,7 @@
       <div class="group">
         <h3>In the admin console</h3>
         <div class="row"><b>Single-Sign On</b><span class="txt">Login once to multiple applications</span><span class="where">Sessions</span></div>
-        <div class="row"><b>Centralized Management</b><span class="txt">For admins and users</span><span class="where">/admin · /realms/{realm}/account</span></div>
+        <div class="row"><b>Centralized Management</b><span class="txt">For admins and users</span><span class="where">/admin and /realms/{realm}/account</span></div>
         <div class="row"><b>Social Login</b><span class="txt">Easily enable social login</span><span class="where">Identity providers</span></div>
         <div class="row"><b>Identity Brokering</b><span class="txt">OpenID Connect or SAML 2.0 IdPs</span><span class="where">Identity providers</span></div>
         <div class="row"><b>LDAP and Active Directory</b><span class="txt">Connect to existing user directories</span><span class="where">User Federation</span></div>
@@ -201,7 +202,7 @@
       <div class="cmd">
         <span class="addr">and it starts with one command</span>
         <pre><code>docker run -p 127.0.0.1:8080:8080 -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin quay.io/keycloak/keycloak:26.8.2 start-dev</code></pre>
-        <p class="then">→ localhost:8080 · version 26.8.2, read 10 Dec 2026</p>
+        <p class="then">→ localhost:8080. Version 26.8.2, read 10 Dec 2026</p>
       </div>
       <div class="actions">
         <a class="btn btn--go" href="https://www.keycloak.org/getting-started/getting-started-docker">Get Started</a>

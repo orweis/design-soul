@@ -49,8 +49,9 @@ a:hover { text-decoration-thickness: 2px; }
 .axis .label.end { right: 0; text-align: right; }
 
 /* ---------- the ask, as found: one line ---------- */
-.ask-strip { background: var(--ask); color: var(--color-ink); font-size: 0.9375rem; }
+.ask-strip { background: var(--ask); color: var(--color-ink); font-size: 1.0625rem; }
 .ask-strip .wrap { display: flex; gap: 24px; align-items: center; min-height: 44px; padding-block: 8px; }
+.ask-strip p { max-width: none; }
 .ask-strip strong { font-weight: 700; }
 .ask-strip a { font-weight: 600; }
 .ask-strip .close { margin-left: auto; background: none; border: 0; width: 32px; height: 32px; cursor: pointer; font-size: 1.25rem; line-height: 1; color: inherit; border-radius: 50%; }
@@ -62,10 +63,10 @@ a:hover { text-decoration-thickness: 2px; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
 .brand img { width: 28px; height: auto; filter: invert(1); }
 .brand span { font-family: var(--font-body); font-variation-settings: "wdth" 110; font-weight: 500; letter-spacing: 0.12em; font-size: 0.8125rem; line-height: 1.1; text-transform: uppercase; }
-.bar nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: 0.9375rem; }
+.bar nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: 1.0625rem; }
 .bar nav a { text-decoration: none; }
 .bar nav a:hover { text-decoration: underline; }
-.bar .acct { margin-left: auto; display: flex; gap: 20px; font-size: 0.9375rem; }
+.bar .acct { margin-left: auto; display: flex; gap: 20px; font-size: 1.0625rem; }
 .bar .acct a { text-decoration: none; }
 .bar .acct a:hover { text-decoration: underline; }
 
@@ -93,7 +94,7 @@ a:hover { text-decoration-thickness: 2px; }
 .kinds a:hover span:last-child { text-decoration: underline; }
 .kinds img { width: 22px; height: 22px; }
 .kinds b { font-weight: 600; font-variant-numeric: tabular-nums; }
-.kinds span:last-child { color: var(--color-muted); font-size: 0.9375rem; }
+.kinds span:last-child { color: var(--color-muted); }
 .news h2 { font-size: 1.5rem; margin-bottom: 20px; font-variation-settings: "wdth" 90; }
 .news ul { list-style: none; margin: 0; padding: 0; }
 .news li { padding: 14px 0; border-top: 1px solid var(--color-rule); }
@@ -122,7 +123,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* ---------- 3 and 4. dark: the turn and the peak ---------- */
 .dark { background: var(--night); color: oklch(93% 0.004 250); }
-.silent { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; padding-top: 56px; padding-bottom: 0; }
+.silent { margin: 0; min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; padding-top: 56px; padding-bottom: 0; }
 .silent .axis { color: oklch(55% 0.005 250); }
 .silent blockquote { margin: 0; align-self: center; max-width: 21ch; font-size: clamp(2.25rem, 4.6vw, 4.5rem); font-weight: 500; font-variation-settings: "wdth" 76; line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; }
 .silent figcaption { padding-bottom: 72px; color: oklch(72% 0.005 250); font-size: 0.9375rem; }
@@ -165,7 +166,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* ---------- 6. the ask, answered ---------- */
 .answer { background: var(--ask); color: var(--color-ink); min-height: 100vh; display: grid; grid-template-rows: 1fr auto; padding-top: 168px; padding-bottom: 72px; }
-.answer h2 { font-size: var(--display); font-variation-settings: "wdth" 66; max-width: 9ch; line-height: 0.95; }
+.answer h2 { font-size: clamp(3.25rem, 6.4vw, 6.25rem); font-variation-settings: "wdth" 66; max-width: 9ch; line-height: 0.95; }
 .answer p { margin-top: 36px; max-width: 46ch; font-size: 1.1875rem; }
 .amounts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
 .amounts a { display: inline-flex; align-items: center; justify-content: center; min-width: 96px; height: 52px; padding: 0 20px; border: 1.5px solid var(--color-ink); text-decoration: none; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -174,7 +175,8 @@ a:hover { text-decoration-thickness: 2px; }
 .amounts a.main:hover { background: var(--color-ink-2); }
 .answer .axis { margin-top: 120px; color: var(--color-ink); }
 .answer .axis .tick { background: var(--color-ink); }
-.answer .axis .next { position: absolute; right: -40px; top: -7px; width: 14px; height: 14px; border: 1.5px dashed var(--color-ink); border-radius: 50%; }
+.answer .axis .next { position: absolute; right: -48px; top: -7px; width: 0; height: 14px; border-left: 1.5px dashed var(--color-ink); }
+.answer .axis .next-label { position: absolute; right: -48px; top: 12px; transform: translateX(50%); }
 .answer .axis .label { color: var(--color-ink); }
 .answer .stamp { color: var(--color-ink); }
 
@@ -191,10 +193,12 @@ footer .small { grid-column: 1 / -1; display: flex; justify-content: space-betwe
   :root { --m: 22px; }
   .bar nav, .bar .acct .opt { display: none; }
   .bar .wrap { gap: 16px; }
-  .ask-strip .wrap { font-size: 0.875rem; }
+  .ask-strip .wrap { font-size: 0.9375rem; }
+  .lib select { width: 84px; flex: 0 0 auto; }
   .open { min-height: 0; padding-top: 36px; }
-  .open-grid, .ledger-grid, .save-grid { grid-template-columns: 1fr; }
-  .wb { grid-template-columns: 1fr; gap: 16px; }
+  .open-grid, .ledger-grid, .save-grid { grid-template-columns: minmax(0, 1fr); }
+  .wb { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .kinds { gap: 6px 22px; }
   .wb img { width: 180px; }
   .wb .field { height: 60px; font-size: 1.125rem; }
   .field button { padding: 0 16px; }
@@ -215,8 +219,7 @@ footer .small { grid-column: 1 / -1; display: flex; justify-content: space-betwe
   .save { padding-block: 120px; }
   .help { margin-top: 72px; }
   .answer { padding-top: 120px; }
-  .answer .axis .next { right: 0; }
-  .answer .axis .label.end { right: 24px; }
+  .answer .axis .next, .answer .axis .next-label { display: none; }
   footer .wrap { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
@@ -425,6 +428,7 @@ footer .small { grid-column: 1 / -1; display: flex; justify-content: space-betwe
     <span class="tick" style="right:0"></span>
     <span class="label end stamp">today</span>
     <span class="next"></span>
+    <span class="next-label stamp">next</span>
   </div>
 </section>
 

@@ -2,6 +2,9 @@
  * paper: oklch(97.2% 0.006 210) with Descope ink oklch(15.6% 0.022 258) · accent: oklch(87% 0.14 192) on ink, oklch(52% 0.105 218) on paper, means the travelled path · display: Rethink Sans · body: Rethink Sans · hero: the start node, headline hanging off the rail, the three real hero nodes on a branch running off the right edge · nav: wordmark left, five links, log in, sign up, book a demo · footer: the flow's exits, sitemap as branches off the end node · imagery: Flow drawings in code, real customer logo files · signature: one connector line that runs the whole page and splits into four lanes at "Who is arriving?"
  * axes: mixed/grotesk-sans/chromatic-cyan · posture: Restrained · contrast: pass · fold: pass · copy: verbatim · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, the argument is the product's own (draw the journey); kept the founders' marathon line to give it an opponent */
+/* Hallmark · dismissed 42 · the footer is the flow's exits, named in the stamp; its five columns are Descope's own sitemap including the comparison pages */
+/* Hallmark · dismissed 59 · ten sections set by the score: a silent beat and a turn of one sentence each are planned, not padding */
+/* Hallmark · answered F15 · each column gap belongs to a different object: lanes, run log, notes, exits */
 /* Hallmark · waive 64 · mono only on node types and node names inside the Flow drawings · those strings are what the Flows editor prints */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -99,7 +102,7 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--color-focus); out
 .notes .actions { margin-top: var(--space-md); gap: var(--space-lg); }
 
 /* 4 palette */
-.palette { padding-bottom: var(--space-5xl); }
+.palette { padding-bottom: var(--space-4xl); }
 .palette .lead { margin-top: var(--space-md); }
 .rows { list-style: none; margin: var(--space-2xl) 0 0 0; padding: 0; max-width: 1040px; }
 .rows li { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto; gap: var(--space-lg); align-items: baseline; padding-block: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
@@ -110,7 +113,15 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--color-focus); out
 .rows a { font-size: var(--text-sm); }
 
 /* 5 turn */
-.turn { padding-top: var(--space-5xl); padding-bottom: var(--space-4xl); }
+.turn { padding-top: var(--space-4xl); padding-bottom: var(--section-gap-s); }
+.cond { margin: 0; }
+.who { max-width: none; }
+.bare { margin: 0; }
+.one { max-width: 17ch; }
+.one > .port { top: 0.35em; }
+.use { margin: 0; }
+b { font-weight: 600; }
+.fine a { white-space: nowrap; }
 .cond { display: inline-block; border: var(--line) solid var(--color-accent); border-radius: var(--radius-card); padding: var(--space-lg) var(--space-xl) var(--space-xl); background: var(--color-paper); position: relative; }
 .cond .t { display: block; color: var(--color-muted); margin-bottom: var(--space-sm); }
 .cond-port { position: absolute; top: 50%; transform: translateY(-50%); }
@@ -125,7 +136,7 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--color-focus); out
 .lane { position: relative; padding: var(--space-3xl) var(--space-xl) var(--space-3xl) var(--space-xl); }
 .lane::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--line); background: var(--color-accent); }
 .lane > .lp { position: absolute; left: calc(var(--port) / -2 + var(--line) / 2); top: calc(var(--space-3xl) + 0.35em); width: var(--port); height: var(--port); border-radius: 50%; border: var(--line) solid var(--color-accent); background: var(--color-paper); }
-.lane h3 { font-size: var(--text-2xl); }
+.lane h3 { font-size: var(--text-3xl); line-height: 1.05; letter-spacing: -0.02em; }
 .lane > p { margin-top: var(--space-sm); color: var(--color-muted); }
 .uses { list-style: none; margin: var(--space-xl) 0 0 0; padding: 0; }
 .uses li { padding-top: var(--space-md); margin-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
@@ -138,7 +149,7 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--color-focus); out
 .check .lanes-thru span { border-left: var(--line) solid var(--color-accent); }
 
 /* 7 silent */
-.silent { padding-top: var(--space-5xl); padding-bottom: var(--space-5xl); }
+.silent { padding-top: var(--space-6xl); padding-bottom: var(--space-6xl); }
 
 /* 8 run log */
 .runs { padding-bottom: var(--space-5xl); }
@@ -224,8 +235,12 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--color-focus); out
   .check .lanes-thru { grid-template-columns: minmax(0, 1fr); }
   .check-box { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); margin-left: var(--space-lg); padding: var(--space-md) var(--space-lg); }
   .log { grid-template-columns: minmax(0, 1fr); }
+  .log li.first blockquote p { font-size: var(--text-lg); }
   .fw dl { grid-template-columns: minmax(0, 1fr); }
   .fw dd { border-top: 0; padding-top: 0; }
   .exit-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cond { padding: var(--space-md) var(--space-lg) var(--space-lg); }
+}
+@media (max-width: 440px) {
+  .exit-cols { grid-template-columns: minmax(0, 1fr); }
 }

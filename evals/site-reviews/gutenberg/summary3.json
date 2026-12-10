@@ -1,0 +1,86 @@
+{
+  "slug": "gutenberg",
+  "kind": "list",
+  "idea": "The catalogue runs from No. 1 to No. 80,012, so the page walks down the numbers from the newest book to the first.",
+  "rules": {
+    "shape": "the shelf line: one hairline every book stands on, its number written under it",
+    "behaviour": "everything is filed by number; books carry No. and their number, non-book entries carry none",
+    "limit": "Literata for words, IBM Plex Mono for numbers only; near-white ground, PG blues only in the carried bands and footer; no cards, icons, shadows or generated pictures",
+    "signal": "PG's headline gold, darkened: a catalogue number, nothing else",
+    "voice": "a librarian with the ledger open: 'Released 3 December 2026, free like every number before it.'"
+  },
+  "story": [
+    "Once, a reader wanted a book and met fees, accounts and apps.",
+    "Every day, Project Gutenberg gives the next book its number, free; this week it reached No. 80,012.",
+    "Until you walk down the numbers and find that the books everyone reads carry some of the smallest.",
+    "Because of that, any of them can be found by subject and read in a browser, no app, no registration.",
+    "Until finally the line reaches No. 1, the Declaration of Independence, typed by Michael Hart in 1971.",
+    "Ever since, volunteers make the next number a page a day, and it has not been given yet."
+  ],
+  "turn": "beat 3 (third screen): the ten most-downloaded books set in catalogue order; numbers drop from five digits to 11...2,701, covers and numbers double in size",
+  "peak": "beat 5: No. 1 on the only dark ground, number at poster scale, full-bleed line, the book shown as its plain text; preceded by the silent beat 'Before all of them, one.'",
+  "ending": "the opening's composition repeated empty: 'No.' over a blank gold underline and an empty dashed cover place on the line, 'The next number has not been given yet', then Distributed Proofreaders",
+  "kept": [
+    "real PG logo file, same corner and size",
+    "both blue top bands with search, Donate, five menu items",
+    "headline sentence",
+    "WE'RE BAAAACK!!!! notice verbatim",
+    "New Releases covers (amplified into the opening)",
+    "Most Popular covers (amplified into the turn)",
+    "nine categories",
+    "four checkmarks and Greg Newby link",
+    "Get Help, How to Help, Newsletter, Audio Books lines",
+    "useful links, social and feed links, footer links, ibiblio",
+    "stickers line"
+  ],
+  "cut_or_merged": [
+    "PayPal button retired; Donate carries it",
+    "headline + notice + New Releases merged into the opening",
+    "categories + checkmarks merged into one ledger",
+    "help, volunteering, newsletter, audio merged into the ending",
+    "useful links + social + feeds merged into footer",
+    "About dropdown items moved off the first screen (About page and footer)",
+    "Most Popular moved after categories to sit before the peak"
+  ],
+  "pictures": [
+    {
+      "file": "after3/assets/pg*.jpg (21 covers) and pg-logo.jpg",
+      "how": "real",
+      "prompt": ""
+    }
+  ],
+  "builder": "hallmark",
+  "lint": "sloplint --render final: 2 FAIL, 4 REFLEX, 8 WARN. Overrides: FAIL 19 (dash is in the book title 'Till death—'), FAIL 58 (178 words on the ending screen: owner's help/newsletter text, Keep list), REFLEX 23 (gold 80,012 is the figure, 10.5% of viewport), REFLEX 49b x3 (long owner link labels wrap), WARN 58/77 budgets dismissed as list/verbatim content, WARN 41 accent-ink vs accent never paired. Earlier run was 12 FAIL, 42 REFLEX; fixed spacing tokens, input edge, states, meta, quotes, accented heading spans, pure white.",
+  "fresh_eyes": "not run, packet ready",
+  "revision": "",
+  "not_checked": [
+    "fresh eyes critique",
+    "screen reader pass",
+    "hand-measured contrast of gold on dark",
+    "Hallmark hero review, finish review and log step",
+    "reuse terms of the cover images off-site",
+    "fonts offline (fallback Georgia/system mono)"
+  ],
+  "skill_notes": {
+    "helped": [
+      "material.md's 'native object' and 'states' pushed straight to the catalogue number and its four states (just given, worn by reading, first, not yet given); that gave the opening, the turn, the peak and the ending",
+      "'Choose by the middle frame' made me add the rule for non-book entries and give the help links a job in the ending",
+      "The Keep list stopped me from choosing the plain-ASCII candidate, which would have cut the covers",
+      "True list with sources caught that 79,824 is a count, not a catalogue number, so it must not wear the signal colour",
+      "The first/last frame pair produced the blank next-number ending, which I would not have invented otherwise"
+    ],
+    "unclear_or_missing": [
+      "idea.md's own example line is almost exactly this site ('The catalogue began at No. 1 and has not stopped → one shelf'), which made the 'find the idea' step feel pre-answered; unclear whether to avoid it or take it",
+      "score.md says the only hard cut belongs to the turn and the peak sits at or after it; for a list page with an exception it is unclear whether turn and peak can be one beat. I split them and put the hard cut at the peak",
+      "Kind 'list' vs narrative: the list section tells me there is no story, yet step 4 and the brief ask for six sentences, a turn and a peak. I did both",
+      "The template's Space section sits in step 4 but space.md is to be read at step 5",
+      "No guidance on how a summary file should be written when a harness blocks writing .md reports"
+    ],
+    "ignored": [
+      "Did not run Hallmark's hero review, finish review or theme.mjs log: they need fresh-context reviewers or add cost with no effect on the page",
+      "Did not write Hallmark waivers for the remaining FAIL 19/58: Hallmark rejects waivers on its floor, and builders.md says to record the override, so I recorded it in the summary only",
+      "'Hard cut only at the turn': the cut is at the peak"
+    ],
+    "cost": "Hallmark lint round trips (spacing-token FAILs and 4px-scale reflexes) took the most effort for the least visible gain. The sketches were cheap and useful. Reading Hallmark selectively was fine once direction.md was found."
+  }
+}

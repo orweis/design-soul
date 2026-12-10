@@ -146,7 +146,15 @@ None. Medium: type only. The owner's emoji are carried where they were. Declined
 
 | Run | What the squint showed | What the strip showed | What changed |
 |---|---|---|---|
-| | | | |
+| 1 | The board is one field; the darkest single mark is today's square in the calendar, then the name. 7 type sizes (13 to 34). | Two frames: dense board, then the white ending with "deal locally". "missed connections", "motorcycle parts", "computer parts" wrapped in their sub-columns; the phone group heads sat out of line with their words (a hanging indent leaking into inline-blocks). | Container 1240 to 1320 px, column ratios changed, hanging indent removed, sizes cut to four (14, 15, 28, 34): post an ad, heads, weekday letters and small labels moved onto 14 or 15. |
+| 2 | Same: one field, today's square reads first, the purple name second. Largest quiet rectangle 0.05, consolidation 0.10: far under the "composed" range, as expected for a list page that fills its first screen edge to edge with one mass (space.md, the second honest way to be bold). The quiet is the white under the short columns and the grey under the far margin. | Unchanged in shape: frame 1 dense, frame 2 open with the closing line. Density range 0.25. | Hallmark lint fixes: field borders to #767676 (3:1), 44 px search field, untracked emoji line, :active and :disabled states, breakpoint for the tab layout moved from 760 to 900 px so the 768 px tablet does not crush the board, middle widths narrowed to keep names on one line. |
+| 3 | Same. | Same. Phone full page checked by hand: header, tabs with jobs open, then calendar, help, nearby cl, the world, the closing line. | Nearby cl on the phone set in two columns to halve its length. |
+
+Self-check (not fresh eyes; questions 2, 3, 6 and 7 of critique.md, read cold from the strip and squint):
+- Reach: frame 1 is entirely the board between its margins; frame 2 is the far end of the margins and the closing line. Nothing on either frame could be lifted onto another site.
+- Figure: the board is the mass; the one figure inside it is today's purple square. Frame 2: the closing line, alone in white.
+- Tempo: two frames, dense then open. No turn, by design (list page). The exception is in frame 1, not between half and three quarters down; on a 1.5-screen index that is where it has to be.
+- Ending: "SF bay area" in purple Times at top left of the board; "rule #1 is "deal locally"" in the same face, colour and left edge at the bottom. They pair.
 
 ## 7. Fresh eyes
 

@@ -134,14 +134,14 @@ if (await sharesParentFolder(user, doc)) return true;
   </div></div>
   <div class="rows" role="table" aria-label="Who may do what with Permit">
     <div class="rows__head" role="row"><span role="columnheader">subject</span><span role="columnheader">action</span><span role="columnheader">resource</span><span role="columnheader">decision</span><span role="columnheader">because</span></div>
-    <div class="row" role="row"><span class="subj" role="cell">developer</span><span class="verb" role="cell">review</span><span class="res" role="cell">policy as code, in a pull request</span><span role="cell"><span class="stamp stamp--allow">ALLOW</span></span><span class="because" role="cell">SDKs, CLI, Terraform and GitOps. Git stays the source of truth.</span></div>
-    <div class="row" role="row"><span class="subj" role="cell">product &amp; ops</span><span class="verb" role="cell">edit</span><span class="res" role="cell">roles and approvals, without a deploy</span><span role="cell"><span class="stamp stamp--allow">ALLOW</span></span><span class="because" role="cell">A no-code policy editor, embedded Elements and approval flows.</span></div>
-    <div class="row" role="row"><span class="subj" role="cell">architect</span><span class="verb" role="cell">combine</span><span class="res" role="cell">RBAC, ABAC and ReBAC</span><span role="cell"><span class="stamp stamp--allow">ALLOW</span></span><span class="because" role="cell">One engine and one check API, not three products to stitch together.</span></div>
-    <div class="row" role="row"><span class="subj" role="cell">security &amp; IAM</span><span class="verb" role="cell">read</span><span class="res" role="cell">why any decision was made</span><span role="cell"><span class="stamp stamp--allow">ALLOW</span></span><span class="because" role="cell">Decision traces and audit logs, forwardable to the logger you already use.</span></div>
-    <div class="row" role="row"><span class="subj" role="cell">AI agent</span><span class="verb" role="cell">call</span><span class="res" role="cell">a tool, for a person</span><span role="cell"><span class="stamp stamp--allow">ALLOW</span></span><span class="because" role="cell">The same check as a user, inside what that person delegated.</span></div>
+    <div class="row" role="row"><span class="subj" role="cell">developer</span><span class="verb" role="cell">review</span><span class="res" role="cell">policy as code, in a pull request</span><span role="cell"><span class="stamp stamp--allow">ALLOW</span></span><span class="because" role="cell">Git stays the source of truth.</span></div>
+    <div class="row" role="row"><span class="subj" role="cell">product &amp; ops</span><span class="verb" role="cell">edit</span><span class="res" role="cell">roles and approvals, without a deploy</span><span role="cell"><span class="stamp stamp--allow">ALLOW</span></span><span class="because" role="cell">A no-code editor and embedded Elements.</span></div>
+    <div class="row" role="row"><span class="subj" role="cell">architect</span><span class="verb" role="cell">combine</span><span class="res" role="cell">RBAC, ABAC and ReBAC</span><span role="cell"><span class="stamp stamp--allow">ALLOW</span></span><span class="because" role="cell">One engine, one check API.</span></div>
+    <div class="row" role="row"><span class="subj" role="cell">security &amp; IAM</span><span class="verb" role="cell">read</span><span class="res" role="cell">why any decision was made</span><span role="cell"><span class="stamp stamp--allow">ALLOW</span></span><span class="because" role="cell">Every decision traced and logged.</span></div>
+    <div class="row" role="row"><span class="subj" role="cell">AI agent</span><span class="verb" role="cell">call</span><span class="res" role="cell">a tool, for a person</span><span role="cell"><span class="stamp stamp--allow">ALLOW</span></span><span class="because" role="cell">Same check as a user, inside what they delegated.</span></div>
   </div>
   <div class="team__foot">
-    <p>Permit is the control, data and enforcement plane: author policy in the editor or in Git, keep users, roles and relationships in the graph, enforce every check locally.</p>
+    <p>Author policy in the editor or in Git; enforce every check locally.</p>
     <a class="textlink" href="https://docs.permit.io/">Read the docs</a>
   </div>
 </section>
@@ -191,12 +191,12 @@ if (await sharesParentFolder(user, doc)) return true;
 <!-- 9. the peak: the one DENY -->
 <section class="deny" aria-labelledby="h-deny">
   <div class="wrap">
-    <p class="deny__label">door 4, database (example)</p>
-    <h2 id="h-deny" class="deny__word">DENY</h2>
+        <h2 id="h-deny" class="deny__word">DENY</h2>
     <dl class="slip">
+      <div class="slip__field"><dt>door</dt><dd>4, the database (an example)</dd></div>
       <div class="slip__field"><dt>identity</dt><dd>agent:invoice-assistant for user:dana@example.com</dd></div>
       <div class="slip__field"><dt>request</dt><dd>read column payroll.salary (tenant: example-co)</dd></div>
-      <div class="slip__field"><dt>because</dt><dd>dana delegated "approve invoices". Reading salaries is not that job.</dd></div>
+      <div class="slip__field"><dt>because</dt><dd>dana delegated “approve invoices”. Reading salaries is not that job.</dd></div>
       <div class="slip__field"><dt>logged</dt><dd>with the human, the agent, the action and the reason</dd></div>
     </dl>
   </div>
@@ -225,7 +225,7 @@ if (await sharesParentFolder(user, doc)) return true;
 <!-- 11. the answer -->
 <section class="answer" aria-labelledby="h-answer">
   <figure class="answer__picture">
-    <img src="assets/akita-gate.jpg" alt="The Permit Akita, seen from behind, walks toward a lit gate that opens onto a city at sunrise." width="1376" height="768" loading="lazy">
+    <img src="assets/akita-gate.jpg" alt="The Permit Akita, seen from behind, walks toward a lit gate that opens onto a city at sunrise." width="1376" height="768">
   </figure>
   <div class="wrap grid12 answer__body">
     <div class="answer__head">

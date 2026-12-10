@@ -1,0 +1,83 @@
+{
+  "slug": "hackernews",
+  "kind": "list",
+  "idea": "Rank is points weighed against age, so every row sets its points and its age in the same columns and the order explains itself.",
+  "rules": {
+    "shape": "The row: rank gutter, arrow, title, then a ledger line on fixed tab stops; no boxes, no rules between rows.",
+    "behaviour": "Every row states its two forces, points and age, in the same columns, so they run straight down the page.",
+    "limit": "One family (Verdana stack), three sizes, ink/one grey/beige/white/orange; no pictures, icons beyond the arrow, cards, shadows, bold titles or motion.",
+    "signal": "Orange #ff6600 means the house speaking: top bar, footer rule, and the rule beside the FAQ note; nothing a submitter wrote is orange.",
+    "voice": "The FAQ's plain voice, quoted not paraphrased: \"You can't derive rank from votes and time alone.\""
+  },
+  "story": [
+    "List page: no story told on the page. For the record:",
+    "Once you open the page to see what moved.",
+    "Every day it is thirty rows.",
+    "Until now you could not see at a glance why a row sits where it does.",
+    "Because of that, the two forces of rank line up in columns; until finally one row's numbers do not explain it, and the house says why in its own words.",
+    "Ever since, row 31: More."
+  ],
+  "turn": "No turn (list page). The row is the unit: title 15px ink; ledger line 12px grey with points (ink figure, right-aligned), age, comments and user on fixed tab stops; groups of ten separated by space alone.",
+  "peak": "The one exception beside row 28 (988 points, ranked 28), 90% down the list: the only large type (40px) and the only orange inside the list, with two verbatim FAQ sentences on ranking.",
+  "ending": "The page opens on the orange bar and rank 1, and closes on rank 31 ('More') in the row shape, a dated read line, and the orange rule above the footer.",
+  "kept": [
+    "orange #ff6600 bar, real Y logo file, nav order, login",
+    "beige #f6f6ef sheet 85% wide in white",
+    "Verdana, one family",
+    "rank gutter and small up-arrow",
+    "grey second line (amplified into aligned columns)",
+    "grey visited titles",
+    "'discuss' for zero comments",
+    "'More'",
+    "orange rule above footer, centred footer links in order, search box",
+    "thirty rows, no pictures, density within ~25% of original row pitch"
+  ],
+  "cut_or_merged": [
+    "pipes in the second line retired, replaced by tab stops",
+    "'More' merged into the list as row 31",
+    "grey darkened #828282 -> #6b6b6b for contrast",
+    "added: one dated read line and the row-28 note"
+  ],
+  "pictures": [
+    {
+      "file": "after3/assets/y18.svg",
+      "how": "real",
+      "prompt": ""
+    }
+  ],
+  "builder": "hallmark",
+  "lint": "sloplint --render final: 0 FAIL, 0 WARN, 45 WAIVED, 2 DISMISSED, 5 NOTE. First run: 10 FAIL (24a raw spacing, 73 note painted under rows), 52 REFLEX. Waived 7b (HN's own pure black/white, surface: absolute), 79 (no hero, list), 49b (verbatim titles wrap), 39b (small footer search), 26b (no disabled controls); dismissed 77 (one section by design) and 23 (brand bar); notes 19 and 58 under copy: verbatim. Overrides: body 16px (titles 15px for density), hero/section/word budgets.",
+  "fresh_eyes": "not run, packet ready",
+  "revision": "",
+  "not_checked": [
+    "real Verdana rendering (DejaVu Sans fallback here)",
+    "how a live version would pick the exception row, or a day with no such row",
+    "YC job-row state (none on the page that morning)",
+    "logged-in states: voted, hide, flag, own-post asterisk, green new-account names",
+    "screen reader pass",
+    "phone ledger-link targets below 44px tall"
+  ],
+  "skill_notes": {
+    "helped": [
+      "The list-page branch of score.md (row, groups, one exception, ends) gave a real structure instead of forcing a story; 'the one exception is the peak' produced the row-28 note, which is the only new thing on the page.",
+      "Material + True lists sent me to the FAQ, which supplied both the idea (points against time) and the only copy I added, verbatim.",
+      "Choosing by the middle frame killed the ledger-table candidate quickly: it demoted titles.",
+      "Keep with 'amplify/carry/retire, replaced by' forced the pipes-to-tab-stops trade to be named.",
+      "'Signal: one colour, one meaning' made orange = the house, which tied bar, footer rule and note together."
+    ],
+    "unclear_or_missing": [
+      "Restraint and list are presented as different things, but a board like HN is both. Restraint says 'add nothing' while the list score demands an exception and a peak. I had to guess how much exception restraint allows.",
+      "For a live list the exception is data-dependent; the skill has no guidance on designing the rule that picks it versus freezing a snapshot.",
+      "The template still forces the six-sentence story and turn fields on list pages; summary3.json asks for story/turn too. I wrote filler.",
+      "The ten-questions test (price, quotation, picture...) fits marketing pages; for a list half the questions answer 'none', and it is unclear whether that counts.",
+      "Hallmark's waiver syntax and guard (7b needs 'surface: absolute' in the stamp) are not mentioned in builders.md; my first waivers were silently ignored.",
+      "Tap targets of 44px on a dense link board conflict with Keep (density); no guidance on which wins."
+    ],
+    "ignored": [
+      "Hallmark hero rule, six-to-nine sections, 450-word budget and 16px body: overridden for a list page as builders.md allows.",
+      "Hallmark hero review, finish review and log: no subagents and no second context; log skipped to stay inside my folder.",
+      "Readings ranges (consolidation 0.61 above the 'composed' 0.25-0.45; density range 0.05): ignored, they describe narrative pages, not a list."
+    ],
+    "cost": "The Hallmark lint loop (spacing tokens, waiver syntax and guards, three reruns) took the most effort for the least visible change. The two-frame sketches were cheap and decisive. Filling story/turn fields for a list was pure overhead."
+  }
+}

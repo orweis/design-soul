@@ -163,7 +163,16 @@ No generated pictures: pictures.md stops at step 2 (a drawing made from the mate
 
 | Run | What the squint showed | What the strip showed | What changed |
 |---|---|---|---|
-| | | | |
+| 1 | The question is the figure; the two lit dots read second. Quiet rectangle 0.15, consolidation 0.19: the unlit lattice counts as mass | Moves: green peak in frame 5 to 6, the drawn path in frame 4 visible without reading. Beat 2 text sat at x=0 (padding override bug); "user:anne" label clipped at the left edge of the turn drawing | Fixed beat 2 padding; moved the anne label under its node; phone headline kept "document:roadmap?" on one line |
+| 2 | Lattice dimmed further so it reads as ground; readings barely moved (0.15 / 0.18). Left as is: the lattice is a Keep item and the squint still names one figure | Unchanged shape | Hallmark lint fixes (svh, tokens, colour tokens, skip link, middle-dot strings replaced by tuple form, peak answer made an h2, wall 3 columns so no orphan) |
+| 3 | same | same | Phone: main nav restored (it was hidden, so Docs was not reachable from the phone first screen) |
+
+Self-check, read cold from the strip (not fresh eyes):
+- Reach (Q2): the idea is visibly at work in frames 1, 3, 4, 5, 6, 9 (question, tuple ledger, drawn path, answer, request/response, joined lattice). Frame 7 to 8 (Built in the open, links, adopter wall) is the weakest: the `org:` prefixes are the only trace; the links list could sit on any site.
+- Figure (Q3): one figure in frames 1, 3, 4, 5, 9. Frame 2 splits between the heading and the model; frame 7 has none.
+- Tempo (Q6): turn at frame 4 (lattice full width, path lit), peak at frames 5 to 6 (green ground). Frames 2 and 3 are close in register (dark, spine, heading left, mono figure right).
+- Ending (Q7): frame 9 answers frame 1: same lattice at the same side, now all lit and joined; the question became a command. The words do not repeat the question, so the pairing is carried by the drawing only.
+- Phone header takes three rows (logo, stars, nav): heavier than it should be.
 
 ## 7. Fresh eyes
 

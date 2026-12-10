@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="craigslist: SF bay area jobs, apartments, for sale, services, community, and events. Unofficial design concept.">
 <title>craigslist: SF bay area jobs, apartments, for sale, services, community, and events</title>
 <style>
 /* Hallmark · shape: one region's board between two margins, here in the middle and elsewhere at the edges · genre: editorial · theme: custom · redesign: polish · job: visit · idea: "deal locally: the page reads from here outward, the bay area's board in the middle and every other place in the margin" · vibe: "the same board, easier to read"
@@ -12,6 +13,7 @@
 /* Hallmark · waive 7b · paper and today's numeral are #ffffff · craigslist's board has been plain white for decades; the white middle is the "here" of the idea, kept from the live page */
 /* Hallmark · waive 49b · long verbatim category names on a 320px phone · craigslist names like "salon / spa / fitness" are the owner's fixed labels; at the narrowest phones they wrap under themselves rather than being cut or shortened */
 /* Hallmark · waive 38iii · the emoji before each group head · the emoji are craigslist's own group marks on the live board, carried by the Keep list, not an accent word */
+/* Hallmark · dismissed F25 · on the phone the groups sit behind tabs, every word is one tap away and all are shown with scripting off */
 /* Design Soul overrides, recorded not waived (Floor gates): 30a emoji are craigslist's own marks (Keep list wins); 44b and 58 a category index opens on its ~190 verbatim category names, not a headline */
 
 :root {
@@ -70,7 +72,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 ul { list-style: none; margin: 0; padding: 0; }
-h1, h2 { margin: 0; font-weight: inherit; font-size: inherit; }
+h1, h2 { margin: 0; font-weight: inherit; font-size: inherit; text-wrap: balance; }
+::selection { background: color-mix(in oklab, var(--color-accent) 20%, transparent); color: var(--color-ink); }
+html { scrollbar-color: var(--color-muted) var(--color-paper-2); }
+body { caret-color: var(--color-accent); }
 p { margin: 0; }
 
 /* links: blue at rest; purple means here (hover, focus, visited) */
@@ -152,7 +157,7 @@ a:focus-visible, input:focus-visible, select:focus-visible, button:focus-visible
 
 .groups {
   display: grid;
-  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1.08fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.2fr) minmax(0, 0.8fr);
   column-gap: var(--gap-col);
 }
 .col { min-width: 0; }
@@ -181,6 +186,9 @@ a:hover { color: var(--color-accent); }
 .legal ul { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .unofficial { margin-top: 14px; font-size: 14px; color: var(--color-muted); }
 
+@media (min-width: 901px) { .words a { white-space: nowrap; } }
+@media (max-width: 1360px) { .board { padding-inline: 32px; } :root { --gap-col: 32px; } }
+
 /* tabs exist only for the phone; hidden elsewhere */
 .tabs { display: none; }
 
@@ -207,6 +215,9 @@ a:hover { color: var(--color-accent); }
   .cal td { height: 40px; font-size: 16px; }
   .cal td a { line-height: 40px; }
   .quiet-links a, .far-list a { display: inline-block; padding: 6px 0; }
+  .far-list { display: block; columns: 2; column-gap: 16px; }
+  .far-list li { break-inside: avoid; }
+  .lang { max-width: 220px; }
 
   .here { background: var(--color-paper-2); margin: 0; padding: 12px 16px 0; gap: 0 14px; align-items: center; }
   .here::before { content: "\ED00"; font-family: var(--font-icons); color: var(--color-accent); font-size: 30px; line-height: 1; }
@@ -276,7 +287,7 @@ a:hover { color: var(--color-accent); }
       <li><a href="https://www.craigslist.org/about">about craigslist</a></li>
       <li><a href="https://www.craigslist.org/about/best/all">best-of-craigslist</a></li>
       <li><a href="https://www.craigslist.org/about/craigslist_is_hiring">craigslist is hiring</a></li>
-      <li><a href="https://www.craigslist.org/about/whats-new">what's new</a></li>
+      <li><a href="https://www.craigslist.org/about/whats-new">what’s new</a></li>
       <li><a href="https://www.craigslist.org/about/help/system-status">system status</a></li>
     </ul>
     <ul class="quiet-links charity">

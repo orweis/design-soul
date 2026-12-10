@@ -46,7 +46,9 @@ The sentence only they say: "May you do good and not evil. May you find forgiven
 | Version 3.55.0 (2026-12-07) | sqlite.org home | 2026-12-10 |
 | Header string "SQLite format 3\000", offset 0, size 16 | sqlite.org/fileformat2.html | 2026-12-10 |
 | Offset 96, size 4: SQLITE_VERSION_NUMBER; 3.55.0 → 3055000 (encoding X*1000000+Y*1000+Z, from the same spec) | fileformat2.html | 2026-12-10 |
-| Default page size 4096 bytes (used only as the page's section addressing conceit, not stated as a claim) | known SQLite default since 3.12.0; not re-verified on a fetched page | not verified |
+| Default page size 4096 bytes since 3.12.0 (used only for the section offsets 4096, 8192 …; the page does not state it as a claim) | sqlite.org/pragma.html | 2026-12-10 |
+| "Every valid SQLite database file begins with the following 16 bytes (in hex): 53 51 4c 69 74 65 20 66 6f 72 6d 61 74 20 33 00" | fileformat2.html §1.3.1 | 2026-12-10 |
+| "SQLite does not need to be installed before it is used" (paraphrased as "Nothing to install, configure or administer") | zeroconf.html | 2026-12-10 |
 | Opening paragraph, verbatim | sqlite.org home | 2026-12-10 |
 | "Think of SQLite not as a replacement for Oracle but as a replacement for fopen()" | about.html | 2026-12-10 |
 | No separate server process; reads and writes ordinary disk files; one file holds tables, indices, triggers, views | about.html | 2026-12-10 |
@@ -154,14 +156,34 @@ Palette: paper, ink, SQLite blue, and on the dark band a deep blue-ink ground wi
 Crop and frame: none; the hex field and the bar run to the screen edge.
 Never in them: generated imagery, icons, people, redrawn logos. (Declined generation: the material is type.)
 
+## 5. Compose (notes)
+
+Builder: Hallmark 2.0.0, custom route (`theme.mjs scaffold --custom`), tokens filled from the rules. Read only SKILL.md steps 4 to 7, direction.md, gates.md §1 to §4. Did not read layout, genre, theme, patterns, craft, fonts (custom run; no web fonts by choice).
+Build order: header rows of page 1 first (it is both the first frame and the shape every other row copies), then page 7 as its pair, then the turn and peak, then pages 2, 3, 6.
+Overrides recorded in the CSS stamp: waive 64 (mono gutter is the file's byte addresses), waive 77 (page 2 at a reading measure beside an empty right third), dismissed 23 (accent area is SQLite's own nav bar, a Keep item), dismissed 25 (silent beat at 28ch), answered F2 ("More Information..." is the owner's link text), 58 notes left as notes (copy carried verbatim; the page is 733 words against a 450 budget, the Common Links list alone is a fifth of it).
+
 ## 6. Look again
 
 | Run | What the squint showed | What the strip showed | What changed |
 |---|---|---|---|
-| | | | |
+| 1 | the bytes read as the figure but the Common Links column ran off the right edge (the nowrap headline pushed the grid) | turn (4) and peak (5) visible as the only dark frames; the 590 bar began at the outer margin instead of the content line; the peak sentence was smaller than the silent beat's | headline capped at 74px, right column 270px, grid minmax(0,1fr); bar moved to line B; peak sentence raised to 84px; silent sentence lowered to 48px; hex rows set larger |
+| 2 (after lint) | one figure (the bytes), paragraph block second, release row third: matches the score's order; emptiness is the lower-left below the release row, one shape but modest (largest quiet rect 0.21, consolidation 0.32) | value line has one dip (frames 4 to 5) and comes back; density range 0.35; height variation 0.54; the peak is the tallest section | lint fixes: spacing to tokens, byte colour raised to 3:1, container capped at 1520, buttons 44px, :active states, meta description; phone nav and sponsor logos reduced |
+
+Self-check (not fresh eyes; read cold from the strip and squint, as critique.md allows):
+- Q2 reach: the gutter address is visible in frames 1, 2, 3, 4, 6, 7, 8; frame 5 drops it on purpose. Lift-able frames: the sponsor row in 7 is generic.
+- Q3 figure: 1 the bytes; 2 the fopen sentence; 3 the 590 bar; 4 the wall of names; 5 the trillion sentence over bytes; 6 the public-domain sentence; 7 the blessing. Frame 1's paragraph block is close to the bytes in weight.
+- Q6 tempo: moves; turn at 4, peak at 5. Frames 2 and 3 are the most alike (both light, sentence then ruled rows); the bar is what separates them.
+- Q7 ending: first frame's mono header line and last content frame's mono blessing read as a pair in type; the repeated 3055000 row at the end makes the pair literal.
 
 ## 7. Fresh eyes
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run, packet ready | | | |
+| 1 | not run, packet ready (`design-soul-3/critique/`) | | | |
+
+## 8. Finish
+
+- True: every number and quotation on the page is in the True table with its source; changing numbers carry dates (3.55.0 2026-12-07; mostdeployed updated 2026-04-21; test counts as of 3.42.0, 2023-05-16). No placeholders needed. No made pictures. Logos are the real files from sqlite.org (feather SVG, four sponsor files), not redrawn.
+- Kept: logo, motto, blue bar, every Common Link, release line with both buttons, the opening paragraph and its links, the public-domain sentence, sponsors. Sponsors moved from the first screen to the last: a loss of prominence, recorded. The Common Links box is replaced by a hairline.
+- Readable: lint render tier reports no contrast failures (the decorative byte field raised to 3:1); focus ring from base.css on every link and button, inverted inside the nav bar; headings h1 then h2 in order; phone at 375 and 390: no sideways scroll, buttons 44px; no motion used.
+- Whole: renders from its own folder; no web fonts (Verdana / DejaVu Sans and Menlo / DejaVu Sans Mono stacks, on purpose: zero-configuration). Hallmark lint: 0 FAIL, 0 WARN, 1 WAIVED, 1 ANSWERED, 2 DISMISSED, 4 NOTE.

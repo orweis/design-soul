@@ -87,29 +87,29 @@ developer
 review
 policy as code, in a pull request
 ALLOW
-SDKs, CLI, Terraform and GitOps. Git stays the source of truth.
+Git stays the source of truth.
 product & ops
 edit
 roles and approvals, without a deploy
 ALLOW
-A no-code policy editor, embedded Elements and approval flows.
+A no-code editor and embedded Elements.
 architect
 combine
 RBAC, ABAC and ReBAC
 ALLOW
-One engine and one check API, not three products to stitch together.
+One engine, one check API.
 security & IAM
 read
 why any decision was made
 ALLOW
-Decision traces and audit logs, forwardable to the logger you already use.
+Every decision traced and logged.
 AI agent
 call
 a tool, for a person
 ALLOW
-The same check as a user, inside what that person delegated.
+Same check as a user, inside what they delegated.
 
-Permit is the control, data and enforcement plane: author policy in the editor or in Git, keep users, roles and relationships in the graph, enforce every check locally.
+Author policy in the editor or in Git; enforce every check locally.
 
 Read the docs
 Decided beside your service, not across the internet.
@@ -158,15 +158,15 @@ ASKING
 
 A prompt injection that slips past one check still meets the next.
 
-door 4, database (example)
-
 DENY
+door
+4, the database (an example)
 identity
 agent:invoice-assistant for user:dana@example.com
 request
 read column payroll.salary (tenant: example-co)
 because
-dana delegated "approve invoices". Reading salaries is not that job.
+dana delegated “approve invoices”. Reading salaries is not that job.
 logged
 with the human, the agent, the action and the reason
 Your coding agents became a factory. Secure the factory.

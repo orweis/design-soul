@@ -1,0 +1,84 @@
+{
+  "slug": "arxiv",
+  "kind": "list",
+  "idea": "Researchers know their fields by arXiv's codes, so every row of the directory hangs from its code, like the identifier stamped in a paper's margin.",
+  "rules": {
+    "shape": "the code margin: one right-aligned column of codes; every row hangs from one line to its right; no boxes, no rules between rows",
+    "behaviour": "every archive offers the same three doors (new, recent, search); every category shows its code before its name",
+    "limit": "IBM Plex Sans + Plex Mono (arXiv's design-system faces), mono only for codes and times; ink, white, link blue, one red; no pictures, cards, icons, gradients",
+    "signal": "arXiv red from the logo's X means 'new' only: the new door and the next announcement",
+    "voice": "arXiv's own words, verbatim and procedural: 'New submissions are announced Sunday through Thursday at 20:00 Eastern.'"
+  },
+  "story": [
+    "List page: no story told. Row: code in the margin, archive name, new / recent / search, categories as code + name in flowing columns.",
+    "Groups: eight, in the source order, separated by space only (80px vs 16-24px between rows), margin empty at each group head.",
+    "Opening: the tagline verbatim and the subject browse form, real entries (Physics) inside the first screen.",
+    "Exception: the next-announcement clock in the right column the old page reserves for messages.",
+    "Tempo comes from content: dense Physics rows, two tall category tables (Mathematics, Computer Science), five short groups.",
+    "Ending: '1991' sits in the code margin beside arXiv's founding sentence, answering '3.2 million' at the top."
+  ],
+  "turn": "none (list page); the one exception is the announcement clock in frame 1",
+  "peak": "the announcement clock: large red 20:00 ET, computed next weekday and date, Sun-Thu strip with Fri/Sat struck",
+  "ending": "top says 'more than 3.2 million scholarly articles'; the last row puts 1991 in the code margin with 'founded by Paul Ginsparg in 1991'",
+  "kept": [
+    "every archive, category and new/recent/search link",
+    "logo file from static.arxiv.org",
+    "dark header with Search, Submit, Donate, Log in",
+    "tagline verbatim incl. 'not peer-reviewed by arXiv'",
+    "Subject search and browse form with Search, Form Interface, Catchup",
+    "archive codes (amplified into the margin)",
+    "category codes (were only in link addresses, now shown)",
+    "the empty right column (now the clock)",
+    "About arXiv links, funders sentence, footer links incl. Operational Status",
+    "plainness: no pictures, no boxes"
+  ],
+  "cut_or_merged": [
+    "list bullets",
+    "'includes:' prefix (indentation does it)",
+    "'(see detailed description)' shortened to a muted 'detailed description' link on the archive line",
+    "run-on category paragraphs replaced by code+name columns (page grew from 1.8 to 4.5 screens)",
+    "archive counts in the margin (built, then cut: lint read them as eyebrows and '1 archive' said nothing)"
+  ],
+  "pictures": [
+    {
+      "file": "after3/assets/arxiv-logo.svg",
+      "how": "real",
+      "prompt": ""
+    }
+  ],
+  "builder": "hallmark",
+  "lint": "final: 0 FAIL, 44 REFLEX, 2 WARN, 2 NOTE (first run 14 FAIL, 167 REFLEX). Waived: 49b x40 (real category names wrap on phone), 39b (40px form buttons, app UI), 59/77/78 (index, not landing strip), WARN 23 (red display numerals are the planned break), WARN 77 and NOTE 58 (directory word count, copy verbatim)",
+  "fresh_eyes": "not run, packet ready",
+  "revision": "",
+  "not_checked": [
+    "fresh-eyes critique",
+    "whether listed holidays mean 'no announcement that evening' (assumed)",
+    "tap targets under 44px for inline links on phone (as on the old page)",
+    "screen readers, Safari, offline font fallback",
+    "header Search links to the search page instead of the live site's overlay"
+  ],
+  "skill_notes": {
+    "helped": [
+      "Material step: finding the codes and the 20:00 schedule in arXiv's own help pages gave both the idea and the exception",
+      "the two-frame sketch judged by the middle frame (Computer Science, 40 categories) killed the 'tonight's edition' idea cleanly: it had nothing to say without invented counts",
+      "Keep list with prominence made me reuse the reserved empty right column instead of inventing a hero",
+      "list-page score section (row, groups, one exception, ends) fit this page; the narrative beat table would have forced a fake story",
+      "True list with dates stopped me adding today's paper counts"
+    ],
+    "unclear_or_missing": [
+      "for a list page, where the exception may sit: score.md says it is the peak, but the narrative rule says the peak is not the first screen; I put it in the first screen and guessed that was allowed",
+      "summary3.json asks for six story sentences and a turn even for kind=list; I filled them with the list anatomy",
+      "readings ranges (consolidation, density range) are calibrated on narrative pages; for a directory they read as failures and the skill does not say which to ignore",
+      "material.md's restraint job and the idea step pull opposite ways: the idea grew the page from 1.8 to 4.5 screens, which a restraint job would forbid; no guidance on trading density for an idea",
+      "Hallmark scaffold writes tokens.css/base.css into the CWD (it wrote into .upstream/hallmark when I ran it from there); builders.md should say where to run it",
+      "the scratchpad is shared across parallel sessions: another session overwrote my build.py; the brief should say to use a per-site scratch folder"
+    ],
+    "ignored": [
+      "pictures.md not read: the page has no pictures and the idea needs none",
+      "Hallmark's hero rules (headline in fold, 80 words a screen, 52px section heads, 120px section gaps) waived for a directory, as builders.md allows",
+      "Hallmark's finish review and hero review subagents: cannot start agents",
+      "'never mono labels' (Hallmark Spent): mono kept for identifiers, as space.md allows"
+    ],
+    "cost": "The Hallmark lint sweep took the most effort for the least gain: 167 REFLEX on a directory, most of them link-wrap warnings and 4px-scale nudges. The two-frame sketches were cheap and decisive."
+  }
+}

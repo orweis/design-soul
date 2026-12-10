@@ -1,4 +1,4 @@
-Keycloak · Open Source Identity and Access Management (unofficial concept)
+Keycloak: Open Source Identity and Access Management (unofficial concept)
 file:///home/user/design-soul/evals/site-reviews/keycloak/after3/index.html
 
 Guides
@@ -6,7 +6,7 @@ Docs
 Downloads
 Community
 Blog
-GitHub 38.3k stars · 10 Dec 2026
+GitHub 38.3k stars (10 Dec 2026)
 Open Source
 Identity and Access Management
 
@@ -24,7 +24,7 @@ Keycloak Workflows in Practice, Part 1: Automating Identity Lifecycle
 20 Nov
 Meet Keycloak at FOSDEM on Jan 30/31!
 your application
-Your applications don't have to deal with
+Your applications don’t have to deal with
 login forms,
 authenticating users,
 storing users.
@@ -35,8 +35,9 @@ localhost:8080/realms/myrealm/protocol/openid-connect/auth?client_id=myclient
 
 Users authenticate with Keycloak rather than individual applications.
 
-Fig. 1 · Keycloak's own capture of its sign-in page. State: not signed in. Address: /realms/master/protocol/openid-connect/auth?client_id=myclient
-/realms/myrealm · sign-in page
+Fig. 1. Keycloak’s own capture of its sign-in page.
+State: not signed in. Address: /realms/master/protocol/openid-connect/auth?client_id=myclient
+/realms/myrealm, the sign-in page
 Sign in to your account
 
 One page, for every application in the realm. Every way in is added here, in the admin console. No code or changes to your application is required.
@@ -59,20 +60,20 @@ Customize look and feel, this page included.
 
 Based on standard protocols: OpenID Connect, OAuth 2.0 and SAML 2.0.
 
-one session · /realms/myrealm
+one session in /realms/myrealm
 Login once to multiple applications.
 
-Once logged-in to Keycloak, users don't have to login again to access a different application.
+Once logged-in to Keycloak, users don’t have to login again to access a different application.
 
 signed in
-myuser · myrealm
-myclient · signed in
-the guide's test application
-account-console · signed in
-the user's own account
-your next application · signed in
+myuser in myrealm
+myclient signed in
+the guide’s test application
+account-console signed in
+the user’s own account
+your next application signed in
 no login form of its own
-a service it calls · signed in
+a service it calls signed in
 secured by the same realm
 localhost:8080/admin
 Configured in a console, not in code.
@@ -81,8 +82,10 @@ Through the admin console administrators can centrally manage all aspects of the
 
 Through the account management console users manage their own accounts: profile, passwords, two-factor authentication, sessions, history and linked providers.
 
-Fig. 2 · Admin console. State: Current realm: master · Realm settings › General
-Fig. 3 · Account console, at /realms/{realm-name}/account. State: Signed in devices · Current session
+Fig. 2. Admin console.
+State: Current realm: master, Realm settings › General
+Fig. 3. Account console, at /realms/{realm-name}/account.
+State: Signed in devices, Current session
 where it lives
 Everything Keycloak does, and where you set it.
 
@@ -94,7 +97,7 @@ Login once to multiple applications
 Sessions
 Centralized Management
 For admins and users
-/admin · /realms/{realm}/account
+/admin and /realms/{realm}/account
 Social Login
 Easily enable social login
 Identity providers
@@ -140,7 +143,7 @@ your next application
 and it starts with one command
 docker run -p 127.0.0.1:8080:8080 -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin quay.io/keycloak/keycloak:26.8.2 start-dev
 
-→ localhost:8080 · version 26.8.2, read 10 Dec 2026
+→ localhost:8080. Version 26.8.2, read 10 Dec 2026
 
 Get Started
 Download

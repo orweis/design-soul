@@ -15,7 +15,8 @@ Sign in
 BOOK A DEMO
 AuthZ infrastructure for the AI era
 
-can agent:support-bot invoke tool:search_docs ?
+can agent:support-bot
+invoke tool:search_docs ?
 
 Fine-grained permissions and infrastructure for AI and modern apps. Fully managed by the team that built SpiceDB.
 
@@ -163,6 +164,12 @@ HAS_PERMISSION
 
 A path exists, so the agent may act. Where none exists the answer is NO_PERMISSION, and the tool does not run.
 
+How ChatGPT enforces permissions across 37 billion documents
+Read the case study
+
+“We're ingesting billions of documents from our customers, and every single document needs its own very fine-grained permission. The volume of data we are materializing is very, very high.”
+
+Member of Technical Staff, OpenAI
 #authorizes
 Authorization infrastructure that scales with your AI.
 
@@ -201,12 +208,6 @@ if (permissionship !== HAS_PERMISSION) {
   );
 }
 Shortened from the code sample on authzed.com
-How ChatGPT enforces permissions across 37 billion documents
-Read the case study
-
-“We're ingesting billions of documents from our customers, and every single document needs its own very fine-grained permission. The volume of data we are materializing is very, very high.”
-
-Member of Technical Staff, OpenAI
 #runs
 You own the product. We run the authorization.
 
@@ -263,7 +264,8 @@ Teams named on authzed.com: OpenAI, Zoom, Workday, Reddit, Turo, Redpanda, Matil
 
 We're on a mission to fix access control.
 
-can agent:support-bot invoke tool:search_docs 
+can agent:support-bot
+invoke tool:search_docs 
 yes
 
 Your services ask. SpiceDB walks the path. AuthZed runs it in production.

@@ -149,4 +149,4 @@ Readings against the list score: a list page has no turn, so the flat strip is e
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run, packet ready | | | |
+| 1 | not run, packet ready | | | Self-check in summary.md (reach frames 1-5, no single figure after frame 1, flat strip expected for a list, ending thin) |
