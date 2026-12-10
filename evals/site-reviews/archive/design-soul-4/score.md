@@ -226,7 +226,34 @@ Self-check (not fresh eyes; I made the page): Q2 the idea is visible in frames 1
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run | packet ready at `design-soul-4/critique/` | | |
+| 1 | composed (barely); overall 6; better than the old page | 1. Show a real web page in the 1996 chapter (a Wayback capture) beside the trillion block; tie the small square to the block. 2. Replace the two-column thumbnail directory with one full-width ranked list with count bars; put the year chart beside each year heading. 3. Finish pass: Donate not blue, no slashed zeros, cream not cutting the stat box, stats unboxed with web pages first and largest, no maker's notes, "More posts" as a link, phone placeholder clipped | the bookend "See a web page as it was." / "Save a web page as it is." | see Revision 1 below |
+
+### Revision 1 (draft captures kept in `design-soul-4/draft/`)
+
+First screen first:
+- The nine counts left their bordered box below the panel and became a ranked column in the panel's right four columns, the field the critic called unused width: "Held today", 1T web pages set at 64 px, then the media in size order, collections last because it is not a medium, "As of 10 December 2026." The cream panel now ends below everything, so no seam cuts the counts. Consolidation fell from 0.45 to 0.25 (masses 4): the right field is now a column and not emptiness; the squint still has the Wayback logo as figure.
+- Catalogue placeholder shortened to "Search" (it was clipped on the phone; the label for screen readers is unchanged).
+
+Change 2, made:
+- "2026 · Being added now" was wrong about the counts (they are all-time); renamed "2026 · The collections, today". The two-column grouped directory, the Government Documents photo panel and the empty left shaft are gone. All 25 collections are now one full-width ranked list: 48 px picture, name, a horizontal bar of its item count drawn to scale, the count. The largest bar is ink; the rest grey. Counts are archive.org's own, dated in plain words in the intro.
+- Each year heading (2026, 2005, 2000, 1996) now carries a small copy of the masthead year chart with that year in red, so the motif runs down the page (hidden on the phone, where the sticky strip does the same job).
+- Declined in part: the critic asked for Government Documents as "the one red bar". Red on this page means only "the moment you are looking at"; the exception is drawn in ink instead.
+
+Change 1, made in part:
+- A real Wayback capture image could not be fetched: every connection to web.archive.org failed from here. I did not draw, rebuild or imitate one. Instead the trillion block now holds two real records, set as type: the item `IA-000001-c` (file IA-000001.arc.gz, "Crawldata from Alexa Internet ... to 26 October 1996", 2,452 files, 36 GB, record added 13 July 2012; from archive.org/metadata), and the Wayback Machine's capture of www.archive.org on 26 January 1997 at 04:58:28 (from archive.org's wayback/available API), linked to the capture. Both use the double-date caption.
+- The 8 px square is now tied to the block's edge with a 64 px rule at its level, and its caption says it is drawn at the block's scale.
+
+Change 3, finish:
+- Donate button: ink, not blue. Apps and extensions links: ink, not a column of blue.
+- "More posts" is now a link (a selector bug had set it as a headline).
+- Maker's notes: "Holdings as shown on archive.org" deleted; the peak's note rewritten for the visitor: "A web page and a catalogue item are different things; this compares how many, not how big. Counts on 10 December 2026."
+- Dash: the owner's hyphen is now an en dash, as the critic asked. Hallmark rule 19 (no dashes) is overridden: the sentence is the owner's.
+- Declined: slashed zeros. They are the default 0 in Atkinson Hyperlegible Next, a face drawn for low-vision readers to tell 0 from O; the face was chosen for that reason (the Archive serves readers with print disabilities). I tried the font's stylistic alternate (`salt`): it removed the slash at regular weight but not at bold in the Google-served file. Changing the face would undo a reason from the subject. The headings are the same face; they look different only because "1996" has no zero.
+- Not taken from section 12: the old page's full-colour media icons (the site serves them as black SVGs; colouring them would be my invention) and the large columns emblem as a figure (it would be a second figure beside the Wayback logo).
+
+| Run | What the squint showed | What the strip showed | What changed |
+|---|---|---|---|
+| revision 1 | Wayback logo still the figure; the right field now holds the 1T column; consolidation 0.25 | frames 2-4 now one ranked chart instead of a pile of thumbnails, density range 0.17; year chart visible beside every year heading; peak 7 with records in the block; 8 frames, cream pair at 1 and 8 | as listed above |
 
 ## 8. Finish and summary
 
@@ -239,6 +266,6 @@ The idea in one sentence: everything the Archive holds has two dates, made and s
 Rules: shape, the 31-year strip drawn from real items-per-year; behaviour, everything dated, scrolling moves the red marker back; limit, one face, the Archive's own marks only, no cards, stamps, mono or carousels; signal, Wayback red = the moment you are looking at; voice, a librarian's plain present tense with the date.
 Story: the six sentences in section 4. Turn at 2005 (time); peak at the web drawn to scale (frame 7); silent beat 1996; ending Save Page Now on the first frame's panel.
 Kept, cut or merged, and why: see Keep table and section 4. Cut: the big columns logo in the white box (a second figure repeating the header mark); the help carousel became a list (it hid six of eight links).
-What fresh eyes said, and what changed: not run, packet ready (`design-soul-4/critique/`). This page is a draft until it has been through step 7.
+What fresh eyes said, and what changed: round 1 said "composed", only just; overall 6; better than the old page; protect the see/save bookend. Changes made: counts moved into the first screen's right field and unboxed; the directory became one full-width ranked list with count bars; the year chart repeats beside each year heading; real 1996 records set in the trillion block, and the small square tied to it; finish fixes. Declined: a real Wayback capture image (web.archive.org was unreachable, so none was drawn or imitated), a red bar for the largest collection (red keeps its one meaning), and removing the slashed zero (the face's legibility glyph). The second critic has not reviewed the revision yet.
 Made pictures and their prompts: none. Pictures are real (24 collection images, Principia title page scan, five 9/11 TV thumbnails, the Archive's logos and media icons) or drawn in code from real counts (the strip, the peak squares).
-Not checked, placeholders, and what I am unsure of: web.archive.org could not be reached from here, so the Wayback and Save Page Now forms' target URLs (`/web/*/<url>`, `/save/<url>`) are from knowledge of the service, not tested; the catalogue form's `sin` values are guessed from the old select's labels and not tested; `addeddate` on TV items equals air date for some records, so the per-year bars mean "by the date each record says it was added", which may differ from upload date; the 1T/130M ratio compares unlike units (said on the page); TV thumbnails are 180 px originals shown at about 240 px and are soft; no screen reader pass; lint not re-run after the last two small CSS fixes; the right five columns of the first screen are empty cream, which a critic may read as unfinished; frames 2-4 are one white texture.
+Not checked, placeholders, and what I am unsure of: web.archive.org could not be reached from here, so the Wayback and Save Page Now forms' target URLs (`/web/*/<url>`, `/save/<url>`) are from knowledge of the service, not tested; the catalogue form's `sin` values are guessed from the old select's labels and not tested; `addeddate` on TV items equals air date for some records, so the per-year bars mean "by the date each record says it was added", which may differ from upload date; the 1T/130M ratio compares unlike units (said on the page); TV thumbnails are 180 px originals shown at about 240 px and are soft; no screen reader pass;  the right five columns of the first screen are empty cream, which a critic may read as unfinished; frames 2-4 are one white texture.

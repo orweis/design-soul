@@ -217,7 +217,26 @@ Self-check (not fresh eyes; questions 2, 3, 6, 7 answered cold from the strip):
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run | not run, packet ready (`design-soul-4/critique/`) | | |
+| 1 | composed (overall 7; old vs new: better) | 1. Make the hero one figure: raise the hill into the empty lower left, put the "Waits on you" card at the crest by the boulder, pull the command up under its label in a container with a Copy chip. 2. Rebuild the handoffs (frames 5-6) as one relay, each step beside the chat message it produces, ending with the chat; turn "For every team" into a proper row. 3. Lay the features out as stations on the frame-3 hill line in the loop's order (capture, claim, ask, complete, remember) and fold the inbox's four-property row into "ask". Also: lost product views (hero product window, full timeline, phone mock-up), clipped dot under the nav, misaligned footnote in frame 11, notes that read as the maker's | the "Waits on you" card with its ember rule as the recurring object; the one-hand clay pictures; the Camus screen | see Revision below |
+
+### Revision (round 1)
+
+Draft captures kept in `design-soul-4/draft/`. Changes, first screen first:
+
+1. **Hero.** Text is now one left column (headline, lede, buttons, command). The picture starts at 110 px instead of 290 px, so the hill fills the lower left and the boulder sits bottom right. The request card grew into a sample fragment of the Decisions page ("Decisions, 2 waiting on you"; the launch request; "Builder agent asked: cursor or offset pagination?", both from the old hero and Sisyphus scene), labelled "Sample". It sits at the crest, just above the boulder, so card and boulder read as one figure on the right. The command sits in a white pill directly under its label, with a Copy chip. Phone: the picture comes under the headline and the card overlaps only the plain foot of the hill, no longer the agents. This answers the critic's "hero product window". The squint now reads two masses (text column, boulder with card) instead of three; the quiet-rectangle reading fell to 0.14 because the hill now fills what was empty sky. That is the trade the critic asked for.
+2. **Handoffs.** Rebuilt as one relay: six rows, each with its step on the left and the chat message it produces on the right, in one continuous chat column. Steps 3 and 4 have Phean system lines rather than bubbles; the old page's own thread had the same lines. The section ends on the chat, and the five use cases are a row of five named links under a hill-coloured rule.
+3. **Features.** Now five stations on a rising line, in the loop's order (capture, claim, ask, complete, remember), with the ember stone at "ask". "Ask" holds the goal request and the four properties that used to sit under the inbox. "Remember" holds the memory chips and the assistants' remembered preferences. Under the stations, the **full timeline** is back as a sample: both goal groups, all six tasks, due ticks, done and dropped dots, the late row raised, and a Now line. It is drawn from the old page's sample data only.
+4. **Peak.** The heading and lede now sit above the dusk picture, not on it. The inbox starts below the picture instead of cutting through the figures' heads.
+5. **Smaller fixes.** The slope marker's dot is inset so it is no longer clipped. The trademark and Codicons lines moved from the marks row to the footer, still whole and visible. The goal card's note is now just "Sample". The "Or skip the steps" and "Every workspace is isolated" notes now sit on the three-step grid. The ending is cropped closer and higher on the boulder, one step further up the hill.
+
+Declined, in writing:
+- **The personal-assistant phone mock-up.** Its three requests (7:40 or 9:15, Dana's dinner, gifts for Mom) are live in the peak inbox and its memory line is at "remember". Drawing a phone frame around them would be a hand-drawn device window, which Hallmark's floor forbids. It would also add a third drawn product view of the same content.
+- **The footer line "Unofficial design concept. Not affiliated with Phean."** The trial brief requires it.
+- **The webhook JSON snippet.** Folded into "Answers that arrive" as the owner's sentence. The snippet's own text is no longer shown; I judged it a code sample on a page about decisions.
+- **Frames 3-4 "one idea told twice"** (the flipped section's picture with the before/after). Not changed: the picture is the owner's capture scene, and the before/after is the one comparison on the page.
+- **The critic's "frame 11 template 1-2-3"** (connect in three steps). The steps are the owner's real onboarding. Only the misaligned notes were fixed.
+
+Readings after revision: 13.3 screens, no dead gaps, value range 0.81, density range 0.19, section height variation 0.42, worst frame 10 left edges (frame 2, the marks row, and frame 6, the stations). Hallmark lint run twice in the revision: 3 FAIL / 29 REFLEX / 17 WARN, then 1 / 29 / 17. The one FAIL is the same words-per-screen finding on the morning beat, overridden as before. The relay rows, stations and timeline were checked on the phone capture.
 
 ## 8. Finish and summary
 
@@ -235,8 +254,8 @@ Story: (1) you run agents, each in its own window; (2) the work comes back like 
 
 Kept, cut or merged, and why: see Keep and the cut list in section 4. In short: 13 source sections became 10 beats; personal assistants, use cases and the fleet section were merged into the peak and the morning; the timeline was compressed into the features; the appearance picker was retired.
 
-What fresh eyes said, and what changed: not run, packet ready.
+What fresh eyes said, and what changed: round 1 said *composed*, overall 7, better than the old page. I made the three changes (hero as one figure with a sample Decisions fragment at the crest, handoff as one relay, features as stations on the hill with the full timeline restored) and the smaller fixes. I declined the phone mock-up, the footer note and the webhook snippet, with reasons in section 7. A second critic has not yet seen the revision.
 
 Made pictures and their prompts: none. All pictures are the owner's.
 
-Not checked, placeholders, and what I am unsure of: no fresh-eyes critique yet. Not checked in Safari or Firefox, or with a screen reader. Not checked at 1920 beyond the container cap. look.js reports the display font as not loaded (contradicted by the font check). The opening picture is used twice (open and close) by design; a critic may read it as repetition. The handoffs beat is long and is the frame I would cut first. Ground-change count reads 16 because each gradient is counted; I believe it reads as one continuous travel, but that is my eye, not a test. The goal request in the features beat is my composition of owner facts.
+Not checked, placeholders, and what I am unsure of: the second critic has not seen the revision. Not checked in Safari or Firefox, or with a screen reader. Not checked at 1920 beyond the container cap. look.js reports the display font as not loaded (contradicted by the font check). The opening picture is used twice (open and close) by design; a critic may read it as repetition. The handoffs beat is long and is the frame I would cut first. Ground-change count reads 16 because each gradient is counted; I believe it reads as one continuous travel, but that is my eye, not a test. The goal request in the features beat is my composition of owner facts.

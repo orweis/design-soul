@@ -172,7 +172,7 @@
     buttons.forEach(function (b) { b.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false'); });
     try { localStorage.setItem('opa-theme', t); } catch (err) {}
   }
-  setTheme(document.documentElement.dataset.theme || 'light');
+  buttons.forEach(function (b) { b.setAttribute('aria-pressed', document.documentElement.dataset.theme === 'dark' ? 'true' : 'false'); });
   buttons.forEach(function (b) {
     b.addEventListener('click', function () {
       setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');

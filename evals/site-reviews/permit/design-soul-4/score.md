@@ -241,7 +241,46 @@ Self-check (not fresh eyes; read cold from the strip and squint):
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run, packet ready (`critique/`) | — | — | — |
+| 1 | composed (overall 6/10; old vs new: better) | 1. Make the bar mean only the check: drop the pale rail, end the hero and ending bars at the picture's edge, step the segment across the four rows, set the MCP row to deny in orange. 2. Put every second column on one line and close the dead left columns (sticky titles; quote under the stats). 3. One hand for pictures: merge the two agent frames, keep the magnifier dog, drop the ghost workshop, remove the closing portal's garbled lettering. | the decision-record thread (ALLOW → DENY → the two-line log) | see "Revision 1" below |
+
+### Revision 1 (after round-1.md)
+
+Draft captures copied to `design-soul-4/draft/` before any change.
+
+Taken, first screen first:
+- **The bar.** The 10 px pale rail is gone. A gate is now a 1 px dim hairline with a gap, and the 4 px purple sill sits in the gap. The rule reads: the purple segment is the check, and the gap is the gate. The hero bar is now the hero's bottom edge, so the photo ends at it and nothing hangs below. The ending's bar is the section's bottom edge.
+- **Phone first screen.** The announcement now shows "Software Factory Security is live." between New and Learn more. The painting is cut to 240 px, so the headline, lede and Start building all sit in the first 844 px.
+- **The MCP row (frames 6 and 10).** Each row now names the request it passed ("approve invoice:8841: allow"). The MCP gateway row adds, in the refusal colour, "approve invoice:8842: deny, outside delegated intent (below)". Frames 6 and 10 now tell one story. Score change: orange means refused, and it appears where the refusal happens, small on the MCP row and large at the peak.
+- **The segment steps.** It moves left to right row by row (30%, 46%, 62%, 78%).
+- **One second column.** Every two-column section now uses one split (5fr / 7fr, gap 72 px), so the second column starts at x = 655 px at 1440 everywhere. That covers the marks, the code, the ALLOW and DENY records, the policy body, the layer questions, the agents text, the silent sentence, the teams list, the stats and quote, and the closing copy. The hero picture also starts on that line. Left-column titles stick while their right-hand content scrolls: code, the factory block, teams, and the agents picture. The quote now hangs under the stats in the second column.
+- **The ALLOW chip.** It now sits beside its label, at the head of the record.
+- **Light bands.** The four ground changes in frames 2–5 are now one light ground for the three app-layer beats. The policy editor runs the full container width below them.
+- **The policy editor.** It is a new frame from the same docs video, at 13.5 s, with the whole window and sidebar down to "Connect" and the SDK note. The avatar and cursor are cropped off at the right edge. It is shown at 1280 px wide, where the labels are readable.
+- **ABAC and ReBAC wording.** My lines are replaced by the owner's: "User, resource, and environment attributes when a role is too blunt. Time of day, tenant, region, data classification — evaluated at decision time." and "Graphs instead of flat roles: owner, member, parent, caregiver. Policy follows the relationship, including when the subject is an agent acting for a user." Both were read from the live home page's tabs on 10 Dec 2026.
+- **One hand.** The fleet beat and the delegation beat are merged into one agents section (the turn). The magnifier dog is kept, held beside the delegation text. The storybook ghost workshop is dropped. The neon three-gate painting (platform-chain) is dropped too: it shows three gates for four points, and I may not repaint it. The four rows are now the figure of the descent.
+- **The closing portal.** It is cropped to the inside of the ring, with the sunrise city and the dog walking up the steps (pixels 482–902 × 150–698 of the owner's file). That removes every glyph and the stray neon tube. It is shown at that size beside the closing copy, not enlarged. The dog paintings that remain are the dusk portrait, the magnifier and the portal interior: three near-photographic paintings in the owner's one series.
+
+Declined, with reasons:
+- **"Drop the pale rail entirely, keep only the purple segment."** Taken only in part. A 1 px dim hairline stays, because without it there is no gap and so no gate. It is now dimmer than the text, as the critic wanted.
+- **"Redraw the frame 6 gates as four gates."** Declined. The truth limits forbid repainting the owner's art, and I may not generate the mascot. The picture is dropped instead.
+- **Restore orange on Book a demo** (noted as lost in Q12). Declined. Orange is the refusal signal, and the button keeps its filled weight in ink-white.
+- **Restore step icons and the full-bleed story world** (Q12 losses). Declined. Icons are outside the limit rule, and the hero keeps the owner's own still of the dog in its landscape.
+- **Frame 4's seven left edges.** Kept. The five stages of a decision are true peers.
+
+Readings after revision (`after4/after4-*`):
+- value range 0.95 (was 0.93);
+- density range 0.34;
+- ground changes 3 (was 5);
+- section height variation 0.67 (was 0.27);
+- no dead gaps (was one);
+- worst frame 7 left edges, frame 4 (the five steps); every other frame has 1–4;
+- page 12,339 px, with the ending and decision log inside the strip;
+- phone: no overflow, one-row nav, announcement with its message, Start building on the first screen.
+
+Lint (Hallmark sloplint --render), two runs in the revision:
+- Run 1: 9 FAIL, 64 REFLEX, 10 WARN.
+- Run 2: 3 FAIL, 64 REFLEX, 10 WARN. The three FAILs are the recorded overrides: 19 (dashes, the owner's sentences), 54 (ALLOW as verdict) and 58 (219 words on the agents screen, which is the owner's copy of two merged sections).
+- After run 2, two CSS-only changes were made without a third run: the phone message's display order, and the agents section's bottom padding.
 
 ## 8. Finish and summary
 
@@ -259,16 +298,16 @@ Story: (1) permissions lived in a roles table and if statements; (2) tenants, at
 
 Kept, cut or merged, and why: see Keep table and "Source sections cut or merged" above. In short: everything the old first screen offered is kept; the mascot and its world are amplified into a sequence; the eleven CTA pairs, the duplicated "Keep your IdP" and "Authorization as infrastructure"/"one stack" sections and the chip wall are merged or cut because each repeated a sentence another beat already completes.
 
-What fresh eyes said, and what changed: not run; packet ready in `critique/`.
+What fresh eyes said, and what changed: round 1 said *composed* (6/10, better than the old page). Its three changes were: the bar should mean only the check, every second column should sit on one line, and the pictures should be in one hand. To protect: the decision-record thread. All three changes were taken, within the truth limits, as set out in "Revision 1" above; declined parts are listed there with reasons. A second critic has not yet seen the revision.
 
 Made pictures and their prompts: none. All pictures are the owner's own paintings (nature, platform-chain, software-factory, delegated-access-identity, cta-portal-sunrise) and one real screen from the docs. `pictures.md` led to the subject's own illustrated world first, and it was enough.
 
 Not checked, placeholders, and what I am unsure of:
 - Nav dropdowns not rebuilt; the six nav links point at one representative page each (Products → App and API Permissions, Solutions → Developers, Developers → docs, Resources → blog).
-- The ABAC and ReBAC one-line descriptions are my wording (the old page's text for those tabs was collapsed in the capture).
 - The DENY example (invoice:8842, intent "summarize") is constructed for the page; it is labelled Example, but I have not confirmed that Permit's MCP gateway reports intent denials in that exact form.
 - "The Community plan is free forever" is from /pricing; "No Blackout Features" and plan limits not used.
 - Screen readers not tested; keyboard order checked only by reading the markup; the layer strip in the header is aria-hidden and JS-only (decorative position marker).
 - Light theme checked on two screens only.
 - The painting in the ending contains lettering/runes in the portal ring (owner's art, kept as is).
-- Fresh eyes not run.
+- Second fresh-eyes round not run yet.
+- The sticky left columns were checked only in static captures, not while scrolling.

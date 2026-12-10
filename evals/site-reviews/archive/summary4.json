@@ -31,7 +31,8 @@
       "24 real Top Collection images with counts",
       "Principia 1846 title page scan (item newtonspmathema00newtrich)",
       "five real 11 September 2001 TV thumbnails from Understanding 9/11",
-      "Save Page Now form in the ending"
+      "Save Page Now form in the ending",
+      "two real 1996 web records set as type in the peak: item IA-000001-c and the Wayback capture of www.archive.org on 26 Jan 1997"
     ],
     "proof_kept": [
       "Internet Archive columns logo and wordmark (site SVGs)",
@@ -45,7 +46,7 @@
     "Wayback logo and URL field (amplified to the figure)",
     "catalogue search with the full category select and Advanced Search",
     "one-sentence description, verbatim",
-    "nine media counts (amplified)",
+    "nine media counts (amplified: a ranked column in the first screen, web pages largest)",
     "Archive News, three dated posts + More posts",
     "all eight 'New to the Archive?' help links",
     "all 25 Top Collections with real images and counts",
@@ -58,7 +59,7 @@
     "second link bar -> footer and phone menu",
     "big columns logo in the white box -> cut (repeated the header mark, a second figure)",
     "help carousel -> plain list merged with Archive News as 'This week' (the carousel hid six of eight links)",
-    "Top Collections wall -> regrouped by medium with the largest collection drawn as the one exception"
+    "Top Collections wall -> one full-width ranked list with count bars (revision 1; the first version grouped them by medium)"
   ],
   "pictures": [
     {
@@ -85,19 +86,25 @@
       "file": "year strip and peak squares (inline HTML/CSS)",
       "how": "drawn in code",
       "prompt": ""
+    },
+    {
+      "file": "collection count bars and per-heading year charts (inline HTML/CSS)",
+      "how": "drawn in code",
+      "prompt": ""
     }
   ],
   "builder": "hallmark",
-  "lint": "Hallmark sloplint --render: first composed run 75 FAIL, 46 REFLEX, 8 WARN; after one fix pass 2 FAIL, 36 REFLEX, 7 WARN (FAIL 26a year-bar focus, since given a 28 px hit area but not re-linted; FAIL 58 words on one screen, overridden: the words are the Archive's list content). Invoked 4 times: 3 on the first state (to read its output grouped), 1 after the fix pass. Overrides recorded in score section 5: 58, 59, 78, 39b, F4, 49b, 25, F15, 26b; the 23 REFLEX 24b spacing findings are left (values with no matching token).",
-  "fresh_eyes": "not run, packet ready",
-  "revision": "",
+  "lint": "Hallmark sloplint --render. Draft: 75 FAIL / 46 REFLEX / 8 WARN, then 2 FAIL / 36 REFLEX / 7 WARN after one fix pass. Revision: 10 FAIL / 32 REFLEX / 7 WARN, then 3 FAIL / 32 REFLEX / 7 WARN after one fix pass. The 3 left: 19, the dash in the owner's sentence (overridden); 26a, focus on the year-strip links (each has a 28 px hit area and a 2 px focus ring, but the lint reads the 1 px bars; not resolved); 58, words on one screen (the Archive's own list content, overridden). Invoked 6 times in all. Other overrides are in the score, section 5.",
+  "fresh_eyes": "round 1: composed (barely), overall 6, better than the old page; protect the see/save bookend. Round 2 not yet run.",
+  "revision": "First screen: the nine counts left their box and became a ranked column in the panel's empty right field (1T web pages at 64 px, collections last); the cream panel now ends below them; catalogue placeholder shortened for the phone. Middle: the two-column thumbnail directory became one full-width ranked list of all 25 collections with count bars to scale (largest in ink, counts dated 10 Dec 2026), and the heading no longer calls all-time counts 'being added now'; a small copy of the masthead year chart with that year in red sits beside every year heading. Peak: two real 1996 records set in the trillion block (item IA-000001-c, crawled to 26 Oct 1996, added 13 Jul 2012; Wayback capture of www.archive.org, 26 Jan 1997 04:58:28), and the 8 px square tied to the block by a rule. Finish: ink Donate button and ink app links, 'More posts' fixed as a link, maker's notes removed or rewritten for visitors, en dash in the owner's sentence. Declined: a Wayback capture image (web.archive.org unreachable, none imitated), a red bar for the largest collection (red keeps one meaning), and unslashed zeros (the face's legibility glyph; its stylistic alternate fails at bold).",
   "not_checked": [
     "web.archive.org unreachable from here: Wayback search and Save Page Now target URLs untested",
     "catalogue form 'sin' parameter values guessed from the old select labels",
     "per-year bars use addeddate, which equals air date on some TV records",
     "screen reader pass",
-    "lint not re-run after the last two small CSS fixes",
-    "before/full.png in the packet has empty ground below about 3,000 px (capture of a shadow-DOM page), not a design gap"
+    "before/full.png in the packet has empty ground below about 3,000 px (capture of a shadow-DOM page), not a design gap",
+    "the Wayback capture of www.archive.org (26 Jan 1997) is linked from its API record; the capture itself was not seen",
+    "focus on the year-strip links still FAILs lint rule 26a"
   ],
   "skill_notes": {
     "helped": [
@@ -106,7 +113,8 @@
       "Two-frame sketch judged on the middle frame killed the covers idea quickly: it had to pair help links with unrelated covers",
       "pictures.md's 'thing itself before the midpoint' pushed me to fetch a real scanned title page and real TV records instead of typesetting the history",
       "Keep list with prominence forced explicit decisions on the banner, the second link bar and the Terms line",
-      "Rough pass caught the orphaned 2005 heading and the missing strip labels before polishing"
+      "Rough pass caught the orphaned 2005 heading and the missing strip labels before polishing",
+      "critique.md's 'first screen first' and 'decline invented facts in writing' made the revision fast and honest: the critic asked for a Wayback screenshot I could not fetch, and the rule gave a clear alternative (real records as type)"
     ],
     "unclear_or_missing": [
       "score.md says a list page has no turn, but 'opens with a tool, story with a list inside' leaves unclear whether the list's own anatomy or the story beats govern tempo in frames 2-4; I did both and frames 2-4 still read as one white texture",
@@ -114,7 +122,8 @@
       "space.md demands the first screen's open side be 'a planned field the headline faces into', but gives no test of when a field is planned versus bare; my right five columns are probably bare",
       "look.js returned empty text for a shadow-DOM page and the live strip showed 4 empty frames; the skill does not warn about this",
       "The rule 'fix lint once, run once more' conflicts with Hallmark's 'fix every FAIL and re-run until clean'; I followed the skill",
-      "'Signal colour has one meaning' vs the Wayback logo's own red: had to decide that a kept mark's colour doesn't count"
+      "'Signal colour has one meaning' vs the Wayback logo's own red: had to decide that a kept mark's colour doesn't count",
+      "The step-5 reading 'consolidation' rewards an empty field. Filling that field because the critic called it unused width dropped consolidation from 0.45 to 0.25. The skill does not say which to trust when they conflict"
     ],
     "ignored": [
       "Hallmark's hero word and word budgets (owner's list content, recorded)",
