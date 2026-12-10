@@ -40,11 +40,17 @@ For each item write one of:
 - **carry:** keep it as it is, in the same place and at no less prominence;
 - **retire, replaced by …:** only with a named replacement that does the same job with at least as much character.
 
+Three kinds of thing are kept unless the score gives a reason, because earlier pages made with this skill dropped them without noticing and were marked down for it:
+
+- **Working controls:** search, sign-in, language, theme, download. List every link and control in the old first screen now, and tick them off when the new one is built.
+- **Proof:** customers' marks, certification badges, portraits beside quotations, the star count. Kept as the real files.
+- **The view of the thing:** the product screenshot, the diagram of where it sits, the photograph of the place.
+
 Prominence is part of what you keep. A mascot that filled the old first screen and is a thumbnail in the new one has been retired without anyone saying so.
 
 ### When the right change is small
 
-Some pages are their character: a board of plain links, a letter-like company page, a classified listing. Their visitors chose them for it. For these, the idea is usually already there and the work is to serve it better: fix the measure, the spacing tiers, the phone layout and the contrast, and add nothing. Say in the score that this is a restraint job, and hold yourself to it. A restrained redesign is judged on whether a regular visitor would say "same place, easier to use".
+Some pages are their character: a board of plain links, a letter-like company page, a classified listing. Their visitors chose them for it. For these, the idea is usually already there and the work is to serve it better: fix the measure, the spacing tiers, the phone layout and the contrast, and add nothing. Say in the score that this is a restraint job, and hold yourself to it. A restraint job may still have one small exception, a single thing made clearer or larger than the old page had it, if a regular visitor would thank you for it. It adds no section and no new device. A restrained redesign is judged on whether a regular visitor would say "same place, easier to use".
 
 ## True: the facts you may use
 

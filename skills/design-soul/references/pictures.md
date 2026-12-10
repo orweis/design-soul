@@ -1,6 +1,14 @@
-# Pictures
+# Pictures: what the visitor is shown
 
 A picture earns its place by being evidence or by carrying the idea. A picture that is neither is a sticker.
+
+Read this file for every page, including the ones you expect to have no pictures. On pages made with this skill, pictures were the weakest part by a distance: most had none, and critics missed the product, the customers' marks and the old page's faces more than anything else that was lost. "The code is the picture" was true on perhaps a third of the pages that claimed it.
+
+## Three things to settle before building
+
+1. **The one picture only this subject could have.** A real view of the thing, a drawing made from its real data, or its own artwork. Name it in the score. If you cannot name one, say why the page is better without, in a sentence someone could disagree with.
+2. **The thing itself, seen.** A page about a product shows the product: a real view from the live site, the documentation or the repository, at a size where it can be read, before the midpoint of the page. A page that describes an editor, a console or a diagram and never shows one has withheld the evidence.
+3. **Proof that was on the old page.** Customers' marks, certification badges, portraits beside quotations, award marks. These are kept by default, as the real files, in one calm row or grid in the idea's manner. Setting customers' names as a paragraph of type loses the half-second recognition the marks gave. Drop them only with a reason from the subject.
 
 ## What to show
 
@@ -16,6 +24,8 @@ Rules for anything that shows the product:
 - **Flat and at true scale.** No tilt, no glow behind it, no reflection.
 - **Caption it like evidence.** A figure label or one sentence saying what it shows. A caption turns decoration into proof.
 - **Drawings are plainly drawings.** A drawing never imitates a screenshot. Real captures are real.
+- **Code and data on the page are correct.** A block of the subject's language parses. Line numbers count. An answer shown for a query is the answer the tool gives: run it, or say on the page that it is an illustration.
+- **A drawing to scale is worth ten adjectives.** If the subject has a striking ratio, count or path (one square for the library beside 590 for its tests; a path through real relationships), draw it from the numbers on the True list.
 - **Diagrams belong to the type system:** the page's mono, one or two line weights, and one signal colour kept for the failure or the refusal.
 
 Names inside pictures matter. A demo project called "Maze War" and instances named "mumble" and "cassette-1" tell the reader a person built this. Placeholder names tell them the opposite. Use real names from the True list, or names with some life in them.
@@ -31,7 +41,15 @@ Every picture on the page is made the same way: one medium, one palette, one kin
 
 A page with a painted scene at the top, line icons in the middle and a photograph at the end has three hands.
 
-Logos of other organisations: either refuse them, or make them part of the design (a ruled table that is one mass), or show five or fewer. Never a grey belt sliding sideways under the first screen.
+Logos of other organisations are evidence, not pictures in the page's hand, and they do not break "one hand". Use the real files the subject's own page uses. Show them still, in one row or one grid, at even visual weight, in one tone if the subject's own page shows them that way. What to avoid is the belt sliding sideways under the first screen and the wall placed there because walls are usual. Where they sit and how many is a decision from the score.
+
+Real screenshots and photographs the subject already uses are evidence too. "One hand" governs what you make: the drawings, the diagrams, the generated pictures, and how the evidence is framed and captioned.
+
+## Labels the visitor reads
+
+Honest labelling is required, and it is written for the visitor. "Example" beside an example record. "Illustration" under a drawing. "Prices as of 10 December" under a price. Once, near the first place it matters, in the page's voice.
+
+What does not go on the page: your sourcing notes. "Not a real log." "Read from the home page on 10 December 2026." "Shortened from the sample in the docs." "A drawing, not a screenshot; the first three nodes are the ones on the current site." Critics read every one of these as a draft left in. Sources go in the True list.
 
 ## Pictures and space
 
@@ -49,6 +67,7 @@ Logos of other organisations: either refuse them, or make them part of the desig
 - No real person's face. No imitation of a named living artist. No remade logo. No picture that could pass for a product screenshot or a photograph of a real event.
 - If the subject already has an illustrated world, extend that world in its own manner; do not start a second one.
 - If the subject draws its pictures in code (a lattice, a graph, a diagram language), extend them in code.
-- **Declining is a result.** If nothing you can make serves the idea better than type and space, use type and space, and say so. A full-bleed painted scene with the headline in the sky is not a default.
+- Ask for no lettering, signs, runes or interface text in a generated picture, and reject any result that has them.
+- **Declining to generate is a result.** If nothing you can make serves the idea better than the subject's own material, use that, and say so. A full-bleed painted scene with the headline in the sky is not a default. Declining to generate is not the same as showing nothing: the three things at the top of this file still apply.
 
 List every made picture in the summary, with its prompt.

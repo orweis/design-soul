@@ -35,15 +35,20 @@ function domReadings() {
 
   // ---- text blocks: elements that own real text
   const blocks = [];
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   const seen = new Map();
-  while (walker.nextNode()) {
-    const t = walker.currentNode.nodeValue.replace(/\s+/g, ' ').trim();
-    if (!t) continue;
-    const el = walker.currentNode.parentElement;
-    if (!el || ['SCRIPT', 'STYLE', 'NOSCRIPT', 'TITLE'].includes(el.tagName)) continue;
-    seen.set(el, (seen.get(el) || '') + ' ' + t);
-  }
+  const walk = (root) => {            // text nodes, including those inside open shadow roots
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    while (walker.nextNode()) {
+      const n = walker.currentNode;
+      if (n.nodeType === 1) { if (n.shadowRoot) walk(n.shadowRoot); continue; }
+      const t = n.nodeValue.replace(/\s+/g, ' ').trim();
+      if (!t) continue;
+      const el = n.parentElement;
+      if (!el || ['SCRIPT', 'STYLE', 'NOSCRIPT', 'TITLE'].includes(el.tagName)) continue;
+      seen.set(el, (seen.get(el) || '') + ' ' + t);
+    }
+  };
+  walk(document.body);
   for (const [el, text] of seen) {
     const v = vis(el);
     if (!v) continue;
@@ -53,6 +58,7 @@ function domReadings() {
       family: v.s.fontFamily.split(',')[0].replace(/["']/g, '').trim().toLowerCase(),
       align: v.s.textAlign, top: v.top, left: Math.round(v.left), w: v.r.width, h: v.r.height,
       lh: parseFloat(v.s.lineHeight) || parseFloat(v.s.fontSize) * 1.3, tag: el.tagName,
+      code: !!el.closest('pre, code, textarea'),
     });
   }
   const totalChars = blocks.reduce((a, b) => a + b.chars, 0) || 1;
@@ -61,11 +67,11 @@ function domReadings() {
   const long = blocks.filter((b) => b.chars >= 80);
   const bodyTally = {};
   for (const b of (long.length ? long : blocks)) bodyTally[b.size] = (bodyTally[b.size] || 0) + b.chars;
-  const body = +Object.entries(bodyTally).sort((a, b) => b[1] - a[1])[0][0];
+  const body = +((Object.entries(bodyTally).sort((a, b) => b[1] - a[1])[0] || [16])[0]);
   const fold = blocks.filter((b) => b.top < vh && b.top + b.h > 0);
   const foldSizes = [...new Set(fold.filter((b) => b.chars >= 3).map((b) => b.size))].sort((a, b) => a - b);
   const largestFold = fold.length ? Math.max(...fold.map((b) => b.size)) : 0;
-  const largestPage = Math.max(...blocks.map((b) => b.size));
+  const largestPage = blocks.length ? Math.max(...blocks.map((b) => b.size)) : 0;
   const pageSizes = Object.entries(bySize).filter(([, c]) => c >= 12).map(([s]) => +s).sort((a, b) => a - b);
   const famTally = {};
   for (const b of blocks) famTally[b.family] = (famTally[b.family] || 0) + b.chars;
@@ -85,12 +91,42 @@ function domReadings() {
   const edgesPerScreen = [];
   for (let y = 0; y < pageH; y += vh) {
     if (pageH - y < vh / 3) break;
-    const xs = blocks.filter((b) => b.top >= y && b.top < y + vh && (b.chars >= 40 || b.size >= body * 1.3) && b.align !== 'center' && b.align !== 'right')
+    const xs = blocks.filter((b) => !b.code && b.top >= y && b.top < y + vh && (b.chars >= 40 || b.size >= body * 1.3) && b.align !== 'center' && b.align !== 'right')
       .map((b) => b.left).sort((a, b) => a - b);
     const clusters = [];
     for (const x of xs) { if (!clusters.length || x - clusters[clusters.length - 1] > 10) clusters.push(x); }
     edgesPerScreen.push(clusters.length);
   }
+  const worstEdges = edgesPerScreen.length ? Math.max(...edgesPerScreen) : 0;
+
+  // dead gaps: vertical bands of a third of a screen or more with no text and no picture in them
+  const spans = blocks.map((b) => [b.top, b.top + b.h]);
+  for (const el of document.querySelectorAll('img, svg, video, canvas, picture, iframe, input, select, button')) {
+    const v = vis(el); if (v && v.r.width >= 24 && v.r.height >= 24) spans.push([v.top, v.top + v.r.height]);
+  }
+  spans.sort((a, b) => a[0] - b[0]);
+  const deadGaps = []; let reach = 0;
+  for (const [a, z] of spans) {
+    if (a - reach >= vh / 3 && reach > 0) deadGaps.push({ frame: Math.floor(reach / vh) + 1, from_px: Math.round(reach), height_px: Math.round(a - reach) });
+    reach = Math.max(reach, z);
+  }
+
+  // ruled rows: lists where every row carries its own hairline
+  let ruledLists = 0, ruledRows = 0;
+  for (const el of document.querySelectorAll('body *')) {
+    const kids = [...el.children]; if (kids.length < 4) continue;
+    let ruled = 0;
+    for (const k of kids) {
+      const c = k.tagName === 'TR' && k.firstElementChild ? k.firstElementChild : k;
+      const ks = getComputedStyle(c);
+      if (parseFloat(ks.borderBottomWidth) >= 1 && ks.borderBottomStyle !== 'none' || parseFloat(ks.borderTopWidth) >= 1 && ks.borderTopStyle !== 'none') ruled++;
+    }
+    if (ruled >= 4 && ruled / kids.length >= 0.8) { ruledLists++; ruledRows += ruled; }
+  }
+
+  // fonts that were asked for and did not load
+  const notLoaded = [];
+  for (const f of families) { try { if (!document.fonts.check(`16px "${f}"`)) notLoaded.push(f); } catch (e) {} }
 
   // ---- boxes: things drawn as containers (border, shadow, or own fill)
   const bgOf = (el) => {
@@ -151,7 +187,8 @@ function domReadings() {
       sizes_first_screen: foldSizes, sizes_page: pageSizes, families,
       measure_chars: measure, centred_text_share: +centredShare.toFixed(2), headline_offset: +headOffset.toFixed(2),
     },
-    edges_per_screen: edgesPerScreen,
+    edges_per_screen: edgesPerScreen, edges_worst: { count: worstEdges, frame: edgesPerScreen.indexOf(worstEdges) + 1 },
+    dead_gaps: deadGaps, ruled: { lists: ruledLists, rows: ruledRows }, fonts_not_loaded: notLoaded,
     boxes: { first_two_screens: boxesFirstTwo, per_screen: boxesPerScreen },
     equal_rows: grids.length, equal_rows_detail: grids.slice(0, 12),
     sections: { count: sections.length, heights: hs, height_cv: +cv.toFixed(2) },
@@ -294,6 +331,8 @@ const REF = {
   'page.ground_changes': 'reference pages: 0-5; each change is a place to stop reading',
   'sections.height_cv': 'under 0.3 the sections are near-equal heights',
   'edges_per_screen': 'two or three on most screens',
+  'edges_worst': 'five or more: go to that frame',
+  'ruled': 'rows on an even pitch rarely need a rule each',
   'type.centred_text_share': 'share of text set centred',
 };
 
@@ -328,6 +367,20 @@ const REF = {
   const m = await open({ width: 390, height: 844 }, 2);
   await m.p.screenshot({ path: `${out}-mobile.png` });
   const overflow = await m.p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  const phone = await m.p.evaluate(() => {
+    const shown = (el) => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 2 && r.height > 2 && s.visibility !== 'hidden' && s.display !== 'none' && r.top < innerHeight && r.left < innerWidth && r.right > 0; };
+    const head = document.querySelector('header, [role=banner]') || document.querySelector('nav');
+    if (!head) return { header_px: null, links_visible: 0, menu_control: false };
+    let bottom = head.getBoundingClientRect().bottom;
+    const prev = head.previousElementSibling; // an announcement bar above the header counts
+    const top = prev && shown(prev) ? Math.min(prev.getBoundingClientRect().top, head.getBoundingClientRect().top) : head.getBoundingClientRect().top;
+    const links = [...head.querySelectorAll('a')].filter(shown).length;
+    const menu = [...head.querySelectorAll('button, summary, [aria-expanded], [role=button]')].filter(shown)
+      .some((el) => /menu|nav|more/i.test((el.getAttribute('aria-label') || '') + ' ' + el.textContent) || el.hasAttribute('aria-expanded') || el.tagName === 'SUMMARY');
+    const nav = head.matches('nav') ? head : head.querySelector('nav');
+    const scrolls = !!nav && nav.scrollWidth > nav.clientWidth + 8 && /auto|scroll/.test(getComputedStyle(nav).overflowX);
+    return { header_px: Math.round(bottom - top), links_visible: links, menu_control: menu || scrolls };
+  });
   await m.ctx.close();
 
   const lab = await (await b.newContext({ viewport: { width: 2400, height: 1200 } })).newPage();
@@ -337,7 +390,7 @@ const REF = {
   await lab.locator('#strip').screenshot({ path: `${out}-strip.png` });
   await b.close();
 
-  const readings = { target, ...dom, fold: px.fold, page: px.page, mobile_overflow_px: overflow };
+  const readings = { target, ...dom, fold: px.fold, page: px.page, mobile_overflow_px: overflow, phone, capture_cut_at_px: dom.page_height > CAP ? CAP : null };
   fs.writeFileSync(`${out}-readings.json`, JSON.stringify(readings, null, 1));
 
   const get = (k) => k.split('.').reduce((o, x) => (o == null ? o : o[x]), readings);
@@ -364,8 +417,18 @@ const REF = {
   line('boxes.per_screen', 'boxes per screen');
   line('equal_rows', 'rows of equal items');
   line('edges_per_screen', 'left edges per screen');
+  line('edges_worst', 'most left edges in one frame');
+  line('ruled', 'lists with a rule on every row');
   line('type.centred_text_share', 'centred text share');
   line('type.measure_chars', 'characters per line');
   line('type.families', 'type families');
-  console.log(`  mobile sideways overflow           ${overflow}px`);
+  if (readings.fonts_not_loaded.length) console.log(`  FONTS NOT LOADED                   ${readings.fonts_not_loaded.join(', ')}`);
+  console.log(`\nGAPS (bands of a third of a screen or more with nothing in them; name what each one frames)`);
+  if (!readings.dead_gaps.length) console.log('  none');
+  for (const g of readings.dead_gaps) console.log(`  frame ${g.frame}: ${g.height_px}px empty from ${g.from_px}px`);
+  console.log(`\nPHONE (look at ${path.basename(out)}-mobile.png)`);
+  console.log(`  sideways overflow                  ${overflow}px`);
+  console.log(`  header height                      ${phone.header_px}px ${phone.header_px > 80 ? '· over 80: rebuild as one row' : ''}`);
+  console.log(`  links shown / menu or scrolling row ${phone.links_visible} / ${phone.menu_control}`);
+  if (readings.capture_cut_at_px) console.log(`\nNOTE: the page is ${readings.page_height}px tall; full capture and strip stop at ${CAP}px.`);
 })();

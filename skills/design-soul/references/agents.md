@@ -26,7 +26,7 @@ Ask for: the sections named, obeying the beat table row by row, and a `look.js` 
 
 One critic per round. A new one for each round.
 
-Give them: the packet in `design-soul/critique/` and the questions in `critique.md`. Nothing else. No score, no idea, no rules, no readings, and no word from you about what you were trying to do.
+Give them: the packet in `design-soul/critique/` and the file `references/fresh-eyes.md`. Nothing else. No score, no idea, no rules, no readings, no other file of this skill, and no word from you about what you were trying to do. Give each critic an empty folder of their own for crops.
 
 Ask for: answers to the questions with frame numbers, three changes in order of effect, one thing to protect, and one word. Tell them a review that finds nothing to change will be discarded.
 
@@ -37,6 +37,10 @@ The critic should be at least as capable a model as the lead. A weaker critic pr
 A reader is not a designer. They are shown the old first screen and the new one, unlabelled and in random order, and asked: what is this site, which looks more as though one person cared about it, which would you remember tomorrow, and which could belong to any company? They are not told which is new.
 
 Mask nothing that a real visitor would see. Do tell the reader nothing about the project.
+
+## Many pages at once
+
+When one lead is making several pages, or several leads are working side by side, each page gets its own working folder and nothing is written to a shared one. When the pages are done, lay their first screens and strips side by side and look for the family resemblance: the same layout, the same typeface, the same big move at the same place. What recurs came from the method, not from the subjects. Send those pages back with that one note.
 
 ## If you were started by another agent
 

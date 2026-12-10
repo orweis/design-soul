@@ -14,30 +14,7 @@ Do not include the score, the idea, the rules, your own notes, or the readings. 
 
 ## The critic's questions
 
-The critic is an art director looking at screenshots. They answer each question from what they can see, pointing at frames in the strip by number.
-
-1. **The idea.** Cover the first frame of the strip. In one sentence, what is this page's idea? If you can only describe a style, say so.
-2. **Reach.** In which frames is that idea visibly at work? List them. In which frames could the content be lifted onto any other site unchanged?
-3. **Figure.** In the squint, what is the one figure of the first screen? Then, for each later frame, is there one dominant thing, or several of equal weight, or none?
-4. **Emptiness.** Where is the empty space on the first screen, and is it one shape or scattered? Is there any frame that is allowed to be quiet?
-5. **Grouping.** Where are boxes, bands or rules doing what distance could do? Which rows of equal items are not really equals? How many left edges does the worst frame have?
-6. **Tempo.** Does the strip move? Point to the turn and the peak. Name any run of frames that are interchangeable.
-7. **The ending.** Put the first and last frames side by side. Does the last answer the first?
-8. **Pictures.** Is every picture made by one hand? Does each show something particular, or is it a sticker? Does any text sit on a busy picture? Any generated-image faults: stray letters, warped objects, a second style?
-9. **The mark of a person.** Point to one detail that only someone who knows this subject would have put there. If there is none, say so.
-10. **Faults.** Anything broken, clipped, colliding, unreadable, or wrong on the phone.
-
-And, for a redesign:
-
-11. **Against the old page.** What did the old page have that this one lost? Would a regular visitor know where they are? Which of the two looks more like one person cared about it, and which would you remember tomorrow?
-
-Then the verdict:
-
-- **Three changes, in order of effect.** Each one says what to do, not what is wrong: "merge frames 4 and 5 into one comparison drawn in the motif", not "the middle is weak".
-- **One thing to protect.** The best thing on the page, which revision must not damage.
-- **One word:** *stack* (sections in a pile), *poster* (an idea in the first screen only), *composed* (idea, space and sequence all present), or *restrained* (a small change, rightly).
-
-A critic who finds nothing to change has not looked. Every page gets three changes.
+They are in `references/fresh-eyes.md`, a file written to be handed to the critic whole. Give the critic that file and the packet, and nothing else from this skill.
 
 ## Revising
 
@@ -48,7 +25,14 @@ Take the three changes in order.
 - Do not damage the thing to protect.
 - Run `look.js` again and compare the new strip with the old one. If you cannot see the difference in the strip, the revision was cosmetic.
 
-If the verdict was *stack* or *poster*, go round again with a new critic who has not seen the first version. Two rounds is the usual limit; say in the summary how many were run and what the last verdict was.
+The usual faults of a revision, from the pages revised so far:
+
+- **The first screen is left alone.** It is the hardest thing to recompose and the critic's first change is usually about it. Do it first.
+- **A cut leaves a hole.** After merging or removing a section, read the strip for the gap it left.
+- **The fix moves the fault.** Bringing a list into the first screen to shorten the middle scatters the first screen's emptiness. Check the squint after every structural change.
+- **An invented fact is slipped in to satisfy the critic.** A critic sees only pixels and may ask for a date, a count or a picture you do not have. Decline that part, in writing.
+
+Then a second critic, who has not seen the first version, looks at the revised page. They answer the same questions. If their word is *stack* or *poster*, or their first change is structural, revise once more. Two rounds is the usual limit; say in the summary how many were run and what the last verdict was.
 
 If you disagree with the critic, you may decline a change, in writing, with the reason. "The score says otherwise" is not a reason: the critic was judging what the score produced.
 
@@ -68,22 +52,26 @@ Before handing over, check each line and record what you found.
 **Kept**
 - Every item on the Keep list is present, at no less prominence than before, or has its named replacement.
 - Legal and licence text is whole and visible.
-- Every link and action the old page offered on its first screen is still reachable from the new first screen.
+- Every link and action the old page offered on its first screen is still reachable from the new first screen. Check this against the capture when the score is written, not only now: search, language, sign-in and download are the ones that go missing.
+- Proof the old page showed (customers' marks, badges, portraits) is present as the real files, or its removal has a reason in the score.
 
 **Readable**
 - Body text and its ground meet a contrast of 4.5 to 1; large type 3 to 1.
 - Keyboard focus is visible on every link and control. Headings are in order. Pictures that carry meaning have text alternatives.
-- At 390 wide: no sideways scroll, nothing clipped, tap targets at least 44 pixels, the figure still a figure.
+- At 390 wide: no sideways scroll, nothing clipped, tap targets at least 44 pixels, the figure still a figure. The header is one row and every main link can be reached from it.
 - With reduced motion, everything is still there.
 
 **Whole**
 - The page renders from its own folder with no missing files. Fonts load, or the fallback was chosen on purpose.
 - No leftover scaffolding: placeholder text, unused sections, default link colours, unstyled controls.
+- No notes to yourself on the page. Search the text for "not a real", "read on", "as read", "shortened from", "illustrative", "a drawing, not". Each is either rewritten as a label for the visitor or moved to the True list.
+- Code and data shown are correct: blocks parse, line numbers count, answers were run or are labelled as illustrations.
+- No gap of a third of a screen or more that frames nothing. No screen with more than three left edges, indented code aside.
 - The builder's lint was run, and its findings are fixed or dismissed with reasons.
 
 ## The summary
 
-Write `design-soul/summary.md`, short:
+Write it as the last section of `design-soul/score.md`, short:
 
 - the idea, in one sentence, and the five rules;
 - the story's six sentences, and where the turn and the peak are;

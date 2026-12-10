@@ -52,6 +52,21 @@ The ranges below were measured with this script in December 2026 on nineteen ref
 | Characters per line | running text | 37 to 94 | Outside 45 to 90, fix the measure. |
 | Phone overflow | sideways scroll at 390 wide | 0 | Anything else is a bug. |
 
+| Left edges, worst frame | the most distinct left starts of text in any one screen of the page, and which frame | 2 to 4 | Five or more: go to that frame. Indented code is not counted. |
+| Dead gaps | bands of a third of a screen or more with nothing in them, and where | 0 to 2, each beside a large figure | For each: what is it framing? If nothing, close it. |
+| Ruled rows | lists whose every row carries its own hairline | few | Rows on an even pitch do not need a rule each. |
+| Phone header | its height at 390 wide, and whether a menu control or a scrolling row of links is present | under 80 pixels, links reachable | Taller, or links missing: rebuild the header. |
+| Faces | the font families the first screen actually rendered in | the ones you chose | If a system fallback is listed, the web font did not load. |
+
+### Reading them for the kind of page
+
+The ranges above came mostly from story pages. For other kinds:
+
+- **A list or index page** reads low on consolidation and density range and high on ruled rows, and that is its nature. Read left edges, characters per line, the phone readings and the squint. Ignore the rest.
+- **A page with a full or half-width picture, a pattern ground or a dim background drawing** reads as busy where a person sees calm. Consolidation and the quiet rectangle are unreliable there: use the squint.
+- **A page with no pictures** has a density that hardly moves. Its tempo has to come from scale and from how full each screen is; check that in the strip.
+- **Ground changes** count picture panels and grounds the old page already had. Count the ones you added.
+
 ## What the script cannot see
 
 - Whether the idea is there. No number detects an idea.
