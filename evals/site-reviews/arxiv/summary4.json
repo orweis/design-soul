@@ -1,0 +1,96 @@
+{
+  "slug": "arxiv",
+  "opens": "tool",
+  "body": "list",
+  "scope": "restraint",
+  "idea": "Readers know arXiv by its class codes (hep-th, cs.LG), so the home page is the index filed by those codes, every row hung from its code, and the one picture is a real paper with its class stamped up the margin.",
+  "rules": {
+    "shape": "the code column: every entry is a code/name pair hung from two fixed vertical lines, at three scales (archive, subject class, the stamp on a paper)",
+    "behaviour": "things are filed: each subject sits under its code; pointing at or targeting a pair lights its code",
+    "limit": "IBM Plex Sans and Plex Mono only; white ground, Repository Brown ink, Archival Blue links, Library Grey codes; no boxes, cards, icons, shadows or rules; grouping by distance; no new sections",
+    "signal": "the logo's red (#aa142d) means 'this class': the code under pointer, focus or :target, and the bracketed class in the paper's caption; nothing else is red",
+    "voice": "arXiv's own, direct and short: 'New submissions are announced at 20:00 ET, Sunday to Thursday.'"
+  },
+  "story": null,
+  "turn": null,
+  "peak": "The one exception, in the first screen: the top of the real first page of arXiv:0704.0001v1 at the left screen edge, its stamp 'arXiv:0704.0001v1 [hep-ph] 2 Apr 2007' up the margin, captioned with [hep-ph] linking to its row. Rule that picks it: the first paper given the identifier scheme still in use.",
+  "habits_used": [
+    "mono for the codes: arXiv's brand sets identifiers in IBM Plex Mono and the codes are typed into URLs; all prose, names, headings and navigation are in Plex Sans"
+  ],
+  "shown": {
+    "the_one_picture": "after4/assets/arxiv-0704.0001v1-p1.png: the top of page 1 of arXiv:0704.0001v1, rendered from the real PDF, cropped above the footnotes",
+    "real_views": [
+      "the same paper page, first screen on desktop (left edge) and phone (cropped on the stamp, after the search)"
+    ],
+    "proof_kept": [
+      "the acknowledgement of major funders, member institutions and contributors, verbatim (the old page had no proof marks)",
+      "the real arXiv logo SVG"
+    ]
+  },
+  "ending": "About arXiv is set as the last filed group, its four links hung from arXiv's own URL paths in the code column, at the same 30 px group weight as Physics at the top; then the acknowledgement and footer. It answers the index's opening, not the paper in frame 1.",
+  "kept": [
+    "the whole index: 8 groups, 20 archives, 146 subject classes, every link",
+    "new, recent, search on every archive (commas as on the old page)",
+    "subject search and browse: group select, Search, Form Interface, Catchup, working",
+    "header: logo, Search, Submit, Donate, Log in (dark bar carried)",
+    "tagline paragraph verbatim, including 'not peer-reviewed by arXiv'",
+    "detailed description links",
+    "About arXiv's four links",
+    "acknowledgement and all eight footer links",
+    "skip link",
+    "density: the index starts on the first screen"
+  ],
+  "cut_or_merged": [
+    "header search and home search merged into one tools block, adding a real full-text search field and Advanced search",
+    "About arXiv moved from a bullet list to the last filed group",
+    "the word 'includes:' before subject lists dropped; the grid does its job",
+    "footer middle dots replaced by spacing (Hallmark floor 10)"
+  ],
+  "pictures": [
+    {
+      "file": "after4/assets/arxiv-0704.0001v1-p1.png",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after4/assets/arxiv-logo.svg",
+      "how": "real",
+      "prompt": ""
+    }
+  ],
+  "builder": "hallmark",
+  "lint": "Hallmark sloplint --render, 6 runs: 24 FAIL/20 REFLEX/2 WARN/2 NOTE -> 8 FAIL/2 REFLEX -> 0 FAIL/2 REFLEX/1 WARN/2 NOTE (x2) -> 1 FAIL (44d, hidden h1 at screen edge) -> 0 FAIL/2 REFLEX/1 WARN/2 NOTE. Overrides: 58 word budgets (copy verbatim, list page), 59 section gaps, 78 head size, 77 section count; 64 answered (mono is the material).",
+  "fresh_eyes": "not run, packet ready",
+  "revision": "",
+  "not_checked": [
+    "fresh eyes (packet at design-soul-4/critique/)",
+    "Safari and Firefox (phone subject lists use CSS subgrid)",
+    "screen reader",
+    "tablet widths 600-960 px, not captured",
+    "subject links on the phone are 26 px rows, under 44 px tap targets (same as the old page)",
+    "whether the first screen has one figure: the squint shows two masses (tools and paper), consolidation 0.16"
+  ],
+  "skill_notes": {
+    "helped": [
+      "Choosing by the middle frame: the 'next announcement' candidate looked strong in the first screen and was dead on the 40-class Computer Science frame; the code index was alive there. That decided the page.",
+      "Material step pushed me to the markup, where every subject link carries its class code as an id: the codes were on the old page all along, unseen. Showing them is the whole redesign.",
+      "pictures.md 'the thing itself': without it a directory page would have had no picture; it led to rendering a real paper's first page with arXiv's own margin stamp, which ties the index codes to the papers.",
+      "The Keep list's 'what the first screen lets you do' made me shrink the paper to bring the index back above the fold, against the squint numbers.",
+      "score.md section 6 (lists): telling me to drop the story, turn and silent beat saved effort and kept me from inventing a narrative for a directory.",
+      "The phone rule 'two-column things stay two-column when the pairing is the point' fixed the broken code wrapping."
+    ],
+    "unclear_or_missing": [
+      "Restraint job vs 'show the thing itself': material.md says a restraint job adds no device; pictures.md says every page shows the real thing before the midpoint. For a directory that never showed a paper these conflict; I guessed in favour of one picture as the 'one exception'.",
+      "The template's beat table and story fields have no list-page alternative for 'first frame and last frame as a pair'; for a list with its exception in frame 1, it is unclear what the ending should answer.",
+      "Space.md's 'one figure, one emptiness' and the readings disagree for a tool-first index: readings.md says ignore consolidation for list pages, but the three-studies step selects by squint. I used the squint to choose the study and then overrode it for the Keep list. Say which wins.",
+      "Hallmark's floor 10 bans middle-dot strings; the old page's footer and the natural 'new · recent · search' use them. builders.md covers kept things against unwaivable gates, but not whether a separator is a 'kept thing'.",
+      "No guidance on the 'Signal' colour when the brand's logo already holds the only red; I took the logo's red as the signal, which may be stretching it."
+    ],
+    "ignored": [
+      "The beat table, six-sentence story, turn and silent beat: not used, because score.md section 6 says a list page has none.",
+      "Hallmark's direction step, hero review, log and finish reviewer: replaced by Design Soul steps 2-4 and 7, as builders.md says.",
+      "The lint's 'about 80 words a screen' and 'six to nine sections': overridden for a verbatim index."
+    ],
+    "cost": "The three first-screen studies cost the most for the least: the chosen study's composition was then undone by the Keep list (index above the fold). For a tool-first list page the studies should be run with the index's first rows fixed in place. Hallmark's lint also took six runs because it reports spacing-token faults in batches, not all at once."
+  }
+}

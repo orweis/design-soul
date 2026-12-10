@@ -33,7 +33,8 @@
   --group: 36px;        /* group to group */
   --block: 44px;        /* rail block to rail block */
   --col-gap: 40px;
-  --size: 15px;         /* the one size */
+  --size: 15px;         /* the one size for rows */
+  --head: 19px;         /* group heads, post an ad */
   --container: 1280px;
 }
 
@@ -64,7 +65,7 @@ a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 0.
 /* ---------- the three rails ---------- */
 .page {
   max-width: var(--container); margin-inline: auto; padding: 20px 32px 0;
-  display: grid; grid-template-columns: 250px minmax(0, 1fr) 170px; column-gap: var(--col-gap); align-items: start;
+  display: grid; grid-template-columns: 250px minmax(0, 1fr) 170px; column-gap: var(--col-gap); align-items: stretch;
 }
 
 /* the rails keep the owner's grey, lighter, as the one enclosure on the page */
@@ -85,7 +86,7 @@ a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 0.
 .search input::placeholder { color: var(--color-muted); }
 .search input:focus-visible { outline-offset: 1px; }
 
-.left .post-ad { display: inline-block; margin-top: 24px; font-size: 18px; font-weight: 700; color: var(--color-post); }
+.left .post-ad { display: inline-block; margin-top: 24px; font-size: var(--head); font-weight: 700; color: var(--color-post); }
 .left .post-ad:visited { color: var(--color-post); }
 
 .cal-block h2 { font-weight: 700; margin-bottom: var(--near); }
@@ -113,9 +114,10 @@ a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 0.
 
 .cols { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.3fr) minmax(0, 0.95fr); column-gap: var(--col-gap); }
 .grp + .grp { margin-top: var(--group); }
-.grp h2 { font-weight: 700; margin-bottom: var(--near); }
-.grp h2 a { color: var(--color-ink); }
-.grp h2 a:visited { color: var(--color-ink); }
+/* the group head: a door to the whole group, a step above its links, one rule under it */
+.grp h2 { font-size: var(--head); line-height: 28px; font-weight: 700; padding-bottom: var(--near); border-bottom: 1px solid var(--color-line); margin-bottom: 8px; }
+.grp.door h2 { border-bottom: 0; padding-bottom: 0; }
+.grp h2 .m { display: none; }
 .emo { margin-right: 8px; font-weight: 400; }
 .cats { columns: var(--n); column-gap: 16px; }
 .cats a { white-space: nowrap; }
@@ -131,7 +133,7 @@ a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 0.
 .places { font-weight: 700; }
 
 /* footer: one line, as before */
-.foot { max-width: var(--container); margin: 64px auto 0; padding: 24px 40px 40px; font-size: 14px; text-align: center; }
+.foot { max-width: var(--container); margin: 32px auto 0; padding: 24px 40px 40px; font-size: 14px; text-align: center; }
 .foot-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 24px; }
 .foot .copy { color: var(--color-ink); }
 .disclaimer { margin: 16px 0 0; color: var(--color-muted); font-size: 13px; }
@@ -166,7 +168,9 @@ a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 0.
   .col { display: contents; }
   .grp { display: none; }
   .grp + .grp { margin-top: 0; }
-  .grp h2 { line-height: 44px; margin: 0; }
+  .grp h2 { font-size: 17px; line-height: 44px; margin: 0; padding: 0; border: 0; }
+  .grp h2 .d { display: none; }
+  .grp h2 .m { display: inline; }
   .cats { columns: 1; font-size: 17px; }
   .cats li a { display: block; line-height: 44px; }
   .left .post-ad { order: 4; margin: 24px 12px 0; }

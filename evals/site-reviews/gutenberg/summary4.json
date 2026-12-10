@@ -1,0 +1,126 @@
+{
+  "slug": "gutenberg",
+  "opens": "tool",
+  "body": "story with a list inside",
+  "scope": "rebuild",
+  "idea": "Every book here is given the next number in one run that began with No. 1 in 1971, so the page reads that run backwards, from this week's No. 80,012 down to No. 1.",
+  "rules": {
+    "shape": "the run: one line from No. 1 to No. 80,012 (where-you-are marker, the peak's axis, the zoom's axis)",
+    "behaviour": "everything that is a book is shelved by its number, and the page counts down from 80,012 to 1",
+    "limit": "Open Sans only; the brand's blues, white and ink; covers are the only pictures; no icons, cards, mono, gradients or generated pictures",
+    "signal": "the logo's gold means an eBook number and nothing else; buttons keep the brand's teal",
+    "voice": "a librarian reading out the shelf, number first: 'The newest is No. 80,012, printed in Lisbon in 1706 and released on 3 December.'"
+  },
+  "story": [
+    "Once, a reader who wanted a book had to find, buy or borrow a copy.",
+    "Every day, people still come here looking for one particular book.",
+    "Until in 1971 Michael Hart typed in the Declaration and called it No. 1, and every book since has taken a number in the same run, free.",
+    "Because of that, this month's numbers are books printed centuries ago and proofread by volunteers, and any of the 79,824 can be read in a browser or on a reader.",
+    "Until finally the whole run is seen at once: the books read most are the earliest numbers, with one late exception.",
+    "Ever since, the run grows a page at a time, and it still begins at No. 1."
+  ],
+  "turn": "beat 4; scale and direction: from a handful of covers counting down to all 80,012 numbers at once, read left to right on one edge-to-edge line",
+  "peak": "beat 4; the one picture at full width: a drawing from the Top 100 data with each of the hundred most-downloaded books standing at its number (77 in the first tenth), the Gatsby exception labelled, then the first 3,000 numbers with ten covers pointing to theirs",
+  "habits_used": [],
+  "shown": {
+    "the_one_picture": "the 1706 Lisbon title page of No. 80,012 (Project Gutenberg's own cover scan), released 3 December 2026",
+    "real_views": [
+      "ten new-release covers in the counting-down row, with Nos. 80,006 and 80,005 as empty slots",
+      "ten most-read covers on the zoomed run",
+      "the cover of No. 1, the Declaration of Independence, at the ending"
+    ],
+    "proof_kept": [
+      "Project Gutenberg logo (real file)",
+      "ibiblio mark (real file)",
+      "PayPal donate button (real file)"
+    ]
+  },
+  "ending": "No. 1 mirrors No. 80,012: cover left instead of right, gold headline at the same 48 px, 'It began with No. 1, on 1 December 1971', with the plain-text header sentence every file opens with",
+  "kept": [
+    "logo at its old 120 px spanning both header rows",
+    "blue header band and pale-blue nav row",
+    "Quick search + Go! (widest thing in the header, placeholder names the count)",
+    "PayPal and Donate",
+    "About menu with all seven links and the four nav links",
+    "the headline sentence word for word",
+    "WE'RE BAAAACK note with Newsletter link",
+    "New Releases (amplified)",
+    "nine categories",
+    "four checkmark promises, stickers line, late CEO link",
+    "Get Help and How to Help links",
+    "Most Popular (amplified into the peak)",
+    "useful links, newsletter, audio books, social, feeds, footer links",
+    "Open Sans and the gold headline colour"
+  ],
+  "cut_or_merged": [
+    "New Releases split into the opening figure and a counting-down row",
+    "Categories, Get Help and the checklist merged into one block",
+    "How to Help and Donate merged into 'Help with the next numbers'",
+    "Useful Links, Newsletter, Audio, Social, Feeds moved below the ending into the footer",
+    "category icons and all the boxes retired"
+  ],
+  "pictures": [
+    {
+      "file": "after4/assets/big80012.jpg",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after4/assets/big1.jpg",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after4/assets/pg*.jpg (19 covers)",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after4/assets/pg-logo-new.jpg, ibiblio-logo.png, paypal-donate.gif",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "inline SVG: the run and the zoom",
+      "how": "drawn in code",
+      "prompt": "from Project Gutenberg's Top 100 (30 days to 10 Dec 2026)"
+    }
+  ],
+  "builder": "hallmark",
+  "lint": "sloplint --render run 5 times: 35 FAIL/22 REFLEX/9 WARN; 12/27/4; 4/15/7; 3/2/6; final 2 FAIL / 2 REFLEX / 6 WARN / 25 WAIVED / 1 REJECTED. Overrides: FAIL 19 (dash inside the real title 'Till death—'), FAIL 58 (206 words in the footer reference block, owner's text), REFLEX 1 (Open Sans is the brand face; waiver rejected because the guard wants two families), waived 7b/22 (site's white), 77, 78, 80 (zoom is a labelled data chart), 49b.",
+  "fresh_eyes": "not run, packet ready",
+  "revision": "",
+  "not_checked": [
+    "no fresh eyes yet",
+    "'Most new numbers begin as a single page that a volunteer proofread' is my compression of the owner's 'main source of new eBooks ... a page a day will help'",
+    "the shared plain-text header checked on two files only",
+    "Nos. 80,005 and 80,006 shown as 'No page yet' from a 404 on 10 Dec 2026; reason unknown",
+    "the Top 100 drawing is a dated snapshot",
+    "tap targets, screen-reader reading of the SVGs and keyboard use of the details menus not tested with assistive technology",
+    "the where-you-are marker is scroll progress, not a real number",
+    "the peak does not turn vertical on the phone as the score planned; it compresses"
+  ],
+  "skill_notes": {
+    "helped": [
+      "Material's 'native object' and 'states' led straight to the eBook number and to No. 1 versus No. 80,012, which became the first/last pair",
+      "'Choose by the middle frame' killed the front-matter idea (B) and kept the run, because the run turned the dullest block (Most Popular) into the peak",
+      "pictures.md's 'drawing to scale' plus fetching the real Top 100 produced the page's one new fact (77 of 100 in the first tenth) and the Gatsby exception",
+      "Keep list forcing every first-screen control to be listed caught the logo shrinking from 120 to 72 px",
+      "three first-screen studies: the rejected cover-left study became the ending, so the pair was decided early",
+      "look.js dead-gap listing caught the under-sized silent beat"
+    ],
+    "unclear_or_missing": [
+      "Where-you-are marker: the skill asks for one on long pages but gives no rule for when it must mean something real versus scroll progress; mine is honest only by being unlabelled",
+      "When the brand already has a 'pale ground with one accent' look (Hallmark Spent), the skill and builder disagree on whether carrying it is fine; I relied on the Keep-list rule",
+      "Packet: critique.md says give the critic fresh-eyes.md but the packet list does not include it; I left it out of the folder",
+      "Whether a library home page (opens with a tool, has lists) should be scored as story or list is a judgement; I used story-with-list and the list section's 'one exception' rule did not get used",
+      "No guidance on live data in a drawing (the Top 100 changes daily): snapshot with a date, or placeholder"
+    ],
+    "ignored": [
+      "Hallmark Floor 13 (80 words a screen) for the footer: owner's reference text",
+      "Hallmark's two-family expectation: the brand has one face",
+      "Score said the run turns vertical on the phone; not built for time"
+    ],
+    "cost": "Hallmark lint took five runs instead of two: three were spent on the waiver syntax (guard evidence, 'surface: absolute', reasons sharing a word) and on 50+ spacing-token FAILs that change nothing a visitor sees. The rough pass and the build were nearly the same file; a separate rough pass would have cost more than it showed."
+  }
+}

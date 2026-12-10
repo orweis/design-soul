@@ -188,3 +188,57 @@ Palette: the page's grounds, ink #191919 / #fbfbfa, Okta blue, orange for unmana
 Crop and frame: product views at true proportions, square corners, no added shadow or tilt; marks at even optical size in one tone (as they come).
 Never in them: generated people, glows I add, fake UI.
 Generated pictures: none. Declining is the result: Okta's site already has the real views the idea needs.
+
+## 5. Build
+
+Rough pass (whole page, real headings, blocks at true size): `studies/rough-*`. The strip moved: night, navy, blue, blue, the peak, then daylight, then paper; the turn could be found without reading (the frame the single huge console view fills). What it showed and what moved: (1) every product view was squashed to the wrong ratio on the hero and the phone (a missing `height:auto`), fixed; (2) the peak's caption sat over the picture's two toast messages, moved below the picture onto the first dawn colour; (3) a 320px gap above the held question read as empty, not as an approach: the pair's bottom padding cut from 200 to 40 so the question owns the space; (4) the phone hero caption ran off the right edge, fixed.
+
+Builder: Hallmark 2.0.0, custom route (only `direction.md` and `fonts.md` read; its Spent list was read before the rules were fixed). Lint run three times: on the composed page (48 FAIL, 30 REFLEX, 9 WARN); after one fixing pass (9 FAIL, 20 REFLEX, 6 WARN); after fixing the stamp, the phone menu measurement and two image tracks (5 FAIL, 20 REFLEX, 6 WARN). Fixed in the pass: every colour literal lifted into tokens, the stamp written, `overflow-x: clip`, a 1024px overflow from fixed-width columns, the 1920px measure (content capped at 1440 and centred), control heights, `:active` states, `text-wrap: balance`, meta description, typographic apostrophes, real link targets taken from the live page.
+
+| Builder finding | Why the subject wins |
+|---|---|
+| 19 buzzword "Empower" | Okta's own product line: "Empower your workforce, human and non-human." |
+| 19 buzzword "seamless" | Okta's own McLaren line. |
+| 63 arrow glued to "Watch now →" (x2) | Okta's own promo label, carried from the old first screen. |
+| 58 103 words on one screen (questions 2 and 3) | Two answers plus captions on two product views, which are evidence. Q1's text was cut once already. |
+| WARN 19 "Read more" x2, "All rights reserved" | Okta's own labels and copyright line. |
+| WARN 46a metric 100% | On the True list (McLaren, okta.com). |
+| WARN 58 639 words / hero paragraph 14 words | Owner's hero sentence; the score sets the length. |
+| WARN 77 "4 sections" | The lint counts wrappers; the score has nine beats inside two travelling grounds. |
+| REFLEX 7b pure #000 | The shadows: the darkest frame is the idea's starting state, and Okta's agent view is published on pure black. |
+| REFLEX 24b spacing off the 4px scale (17 places) | Not fixed; optical spacing in type, no effect on the score. |
+
+## 6. Look again
+
+| Run | What the squint showed | What the strip showed | What changed |
+|---|---|---|---|
+| rough (`studies/rough-*`) | headline left, directory view right, but the view distorted | moves dark to light; peak findable; caption over picture at the peak; 320px dead gap above the held question | ratio fix, caption moved, gap closed, phone caption |
+| build (`after4/after4-*`) | one figure (the directory view), headline second; quiet field lower left. Consolidation 0.18 reads low because of the half-width picture; readings.md says use the squint | night → navy → blue → peak → dawn → paper; no dead gaps; worst frame 3 left edges; phone header 60px, one row | lint pass; skip link moved inside the header (look.js had counted it as an announcement bar, 133px) |
+
+Self-check, cold, on the strip and squint (not fresh eyes, not evidence):
+- Reach: idea visible in frames 1 (shadows, agents with an issue), 2 (the four questions), 3 to 6 (questions answered, ground lightening), 7 (daylight directory), 8 (the opening answered on paper). The news rows and the footer (frames 9 to 10) could sit on any site.
+- Figure: frames 1, 3, 5, 6 have one dominant thing; frame 4 has two equal product views (planned: the dense pair); frame 8 has the marks row and the 100% competing.
+- Tempo: it moves; the turn is frame 5, the huge console view after the blue frames. Frames 3 and 4 are similar (question plus product view on blue): the run a critic may call interchangeable.
+- Ending: the last headline is at the opening's size and position, on paper instead of black, but its right half holds three text entries where the opening held a picture, so it is lighter than the opening.
+
+## 7. Fresh eyes
+
+| Round | Their word | Three changes | Thing to protect | What I did |
+|---|---|---|---|---|
+| 1 | not run, packet ready (`critique/`) | | | |
+
+## 8. Finish and summary
+
+True / Kept / Readable / Whole, with what was found:
+- True: every sentence on the page is Okta's own (home, secure-ai, blueprint-alliance, company, integrations pages) or a close shortening of it. The counts inside the product views (532 agents, 72% managed) are Okta's example data in its own marketing images and are captioned "Example inventory". The deactivation caption ("revokes its tokens and ends its sessions") is shortened from the kill-switch FAQ. No invented numbers, customers or quotations; no drawings; no logo redrawn (the footer uses the same white SVG, inverted to dark by a CSS filter).
+- Kept: every first-screen control of the old page is on the new first screen (promo and Watch now, phone, Search, region, Login, six menus, Free trial, Contact us, Dive deeper, Contact sales, the three campaign links); on the phone, Search and Login are in the row and the rest are behind Menu (checked open). The carousel play button retired with the carousel. Customers' marks, Gartner and Forrester marks and the Blueprint lockup are the real files. The Midjourney hero is retired, replaced by Okta's own product view; the news tabs were cut (three rows and a newsroom link remain).
+- Readable: ink on paper and light text on black, navy and #0131ff meet 4.5:1 by value (white on #0131ff about 6:1); focus ring on every link (light blue on dark grounds, Okta blue on light); headings in order; every product view has alt text naming its state; no motion, reduced-motion rule present. Phone: no sideways scroll, header one row at 60px.
+- Whole: renders from its own folder; General Sans loaded from Fontshare (look.js lists it as rendered). No placeholders, no notes to self. Lint run three times; remaining findings dismissed above.
+
+The idea in one sentence: Okta's own line, "Bring agents out of the shadows", taken literally: the page starts in the dark with Okta's agent directory, asks the blueprint's four questions and answers each with Okta's own console, peaks on an agent being deactivated at full width, and ends in daylight with every kind of identity in one directory.
+Rules: shape, the directory entry; behaviour, the ground comes out of the shadows; limit, one family, no cards, no icons, no carousel, no generated pictures, the brand glow once; signal, Okta blue = managed by Okta (and the brand button), orange = still in the shadows; voice, Okta's own questions answered in the present tense.
+Story: section 4. Turn and peak at beat 6 (the deactivated agent, full width); silent beat 5 ("How do I respond?").
+Kept, cut or merged, and why: the Keep table and section 4.
+What fresh eyes said, and what changed: not run, packet ready in `critique/`. Until step 7 runs, this page is a draft.
+Made pictures and their prompts: none. Six product views and nine marks are real files from okta.com.
+Not checked, placeholders, and what I am unsure of: the link targets for Workforce and Customer Identity, the webinars page and the YouTube and X profiles were inferred from Okta's URL pattern, not read from the page. No screen-reader pass. Contrast judged by value, not measured with a tool. Not checked in Safari or Firefox. General Sans stands in for Aeonik, which is not on a public host. The product views are Okta's marketing renders of its console (the hero one is tilted 3D); they show the product as Okta presents it, not raw screenshots. Frames 3 and 4 may read as two versions of one frame.

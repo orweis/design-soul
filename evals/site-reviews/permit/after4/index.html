@@ -88,7 +88,7 @@
 <section class="proof" aria-labelledby="h-proof">
   <div class="container grid">
     <div>
-      <h2 id="h-proof">Shipped by developers at the world's leading products</h2>
+      <h2 id="h-proof">Shipped by developers at the world’s leading products</h2>
       <div class="marks">
         <img src="assets/logos/cisco.svg" alt="Cisco">
         <img src="assets/logos/intel.svg" alt="Intel">
@@ -194,14 +194,14 @@
       <p class="body">Fine-grained authorization is a set of models, not a roles table. Start with RBAC, add attributes when context matters, model relationships when the graph matters.</p>
       <div class="models">
         <p><b>Role-based access</b>Roles mapped to actions on resource types. Start here, then layer tenancy, conditions, and relationships without changing your check API.</p>
-        <p><b>Attribute-based access</b>Context — tenant, amount, time, device — decides alongside the role.</p>
-        <p><b>Relationship-based access</b>Ownership and membership in a graph: the folder's editor can edit the file.</p>
+        <p><b>Attribute-based access</b>Context decides alongside the role: tenant, amount, time, device.</p>
+        <p><b>Relationship-based access</b>Ownership and membership in a graph: the folder’s editor can edit the file.</p>
       </div>
     </div>
     <div>
       <figure class="shot" style="margin:0">
         <img src="assets/policy-editor.png" alt="Permit's policy editor. The Admin role on the Document resource has create, delete and publish ticked; read and update are not." width="1820" height="770" loading="lazy">
-        <figcaption><b>The policy editor.</b> The Admin role may create, delete and publish a Document; read and update stay unticked. The same policy can live in Git as code — the whole team edits it, Git stays the source of truth.</figcaption>
+        <figcaption><b>The policy editor.</b> The Admin role may create, delete and publish a Document; read and update stay unticked. The same policy can live in Git as code: the whole team edits it, and Git stays the source of truth.</figcaption>
       </figure>
       <div class="acts">
         <a class="go" href="https://www.permit.io/rbac">Start with RBAC</a>
@@ -250,10 +250,9 @@
 <section class="fleet" aria-labelledby="h-fleet">
   <div class="container grid">
     <div>
-      <p class="tag">New: Software Factory Security</p>
       <h2 id="h-fleet">Your coding agents became a factory. Secure the factory.</h2>
       <div class="body">
-        <p>Fleets of Claude Code, Cursor, Codex, and background agents now pick up tickets, write code, and open pull requests. Most of them still run as the developer, with the developer's tokens, and nothing in between asks whether an action should happen.</p>
+        <p>Fleets of Claude Code, Cursor, Codex, and background agents now pick up tickets, write code, and open pull requests. Most of them still run as the developer, with the developer’s tokens, and nothing in between asks whether an action should happen.</p>
         <p>Software Factory Security puts one chain of control around the whole fleet: the Coding Agents Gateway on the endpoint, the MCP Gateway at the tools, and the Permit platform in your apps, APIs, and data.</p>
       </div>
       <div class="acts">
@@ -279,9 +278,9 @@
     <figure class="pic"><img src="assets/delegated-access-identity.webp" alt="The Akita studies a glowing identity card through a magnifying glass while a translucent figure, the agent, waits beside it." width="1376" height="768" loading="lazy"></figure>
     <div class="words">
       <h2 id="h-delegate">Delegate access. Bind it to intent. Enforce it at runtime.</h2>
-      <p class="body">Agents are first-class subjects in the same policy model. You delegate a human's permissions, scope them, and re-check every action — including when prompt injection tries to change the job.</p>
+      <p class="body">Agents are first-class subjects in the same policy model. You delegate a human’s permissions, scope them, and re-check every action — including when prompt injection tries to change the job.</p>
       <div class="terms">
-        <p><b>Human delegation</b>Grant an agent a subset of a user's permissions — never a standing god key.</p>
+        <p><b>Human delegation</b>Grant an agent a subset of a user’s permissions — never a standing god key.</p>
         <p><b>Scoped permissions</b>Read-only exploration, a single tenant, a relationship on a record, a write that needs approval.</p>
         <p><b>Intent check</b>Interrogate the agent at the gateway. If the requested action drifts from the delegated intent, deny it.</p>
         <p><b>Runtime policy</b>Identity, attributes, relationships, and context, evaluated at decision time.</p>
@@ -312,8 +311,8 @@
   </div>
   <div class="gate held"></div>
   <div class="container after">
-    <h2 id="h-held"><span class="stopped">Denied</span> at the gateway, with the reason.</h2>
-    <p>The agent still holds Dana's identity. It does not hold her intent. The request stops on the gate, and the decision log says exactly why.</p>
+    <h2 id="h-held">Denied at the gateway, with the reason.</h2>
+    <p>The agent still holds Dana’s identity. It does not hold her intent. The request stops on the gate, and the decision log says exactly why.</p>
   </div>
 </section>
 
@@ -358,7 +357,7 @@
     </div>
     <div class="gate" style="margin-inline:calc(-1 * var(--gutter)); width:calc(100% + 2 * var(--gutter))"><span class="sill"></span></div>
     <figure class="voice" style="margin-bottom:0">
-      <blockquote>“At Granulate we optimize our customers' most critical systems; as a result, getting access control right is of the highest importance. Full stack permissions as a service allows our developers to focus on their core product.”</blockquote>
+      <blockquote>“At Granulate we optimize our customers’ most critical systems; as a result, getting access control right is of the highest importance. Full stack permissions as a service allows our developers to focus on their core product.”</blockquote>
       <figcaption><b>Tal Saiag</b>, Granulate Founder &amp; CTO</figcaption>
     </figure>
   </div>
@@ -386,7 +385,7 @@
 <footer class="foot">
   <div class="container">
     <div class="log" aria-label="Decision log">
-      <h2>Decision log for this page's two examples</h2>
+      <h2>Decision log for this page’s two examples</h2>
       <div class="line"><span class="a">allow</span><span>agent:invoice-assistant for dana</span><span>approve invoice:8841, PDP in your VPC</span></div>
       <div class="line"><span class="d">deny</span><span>agent:invoice-assistant for dana</span><span>approve invoice:8842, outside delegated intent, MCP gateway</span></div>
     </div>

@@ -141,7 +141,7 @@ Reference blocks: categories compressed into one block of nine links (no icons, 
 | 1 | 3/4 | promise | the run introduced: No. 80,012, the newest | title page of No. 80,012, tall, right | left-lower field under the headline, ~40% | white | open | close | 1 | its number repeats as the first on the ruler below |
 | 2 | 4 | show | counting down: 80,011 to 80,001, gaps where numbers are missing | row of nine covers, each with gold number | above the row, wide | pale blue | dense | medium | 0.6 | the row ends at 80,001; ruler continues |
 | 3 | 4b | orient | any number, any way: shelves and reading help; numbers absent (this is the how) | the headline "Read any of them" + nine shelves set large | right third | white | open | wide | 0.8 | ruler goes from short to full width: the turn |
-| 4 | 5 | turn+peak | the whole run, 1 to 80,012, full bleed; 100 marks; zoom into 1-3,000 with ten covers pointing to their numbers; Gatsby exception | the full-bleed run with 100 gold marks | above and below the line, wide bands | white | dense in the zoom, open around the line | wide then close | 1.4 | silent beat |
+| 4 | 5 | turn+peak | the whole run, 1 to 80,012, full bleed; 100 marks; zoom into 1-3,000 with ten covers pointing to their numbers; Gatsby exception (phone: the run stays horizontal and compresses; the zoom keeps its covers and drops its leader lines) | the full-bleed run with 100 gold marks | above and below the line, wide bands | white | dense in the zoom, open around the line | wide then close | 1.4 | silent beat |
 | 5 | 6 | silent | "Most new numbers begin as a page a volunteer proofread." | one sentence | everything else | white | silent | - | 0.5 | the sentence leads into its links |
 | 6 | 6 | decide | where the next number comes from: proofread, fix, record, donate | the Distributed Proofreaders line, larger | left third | pale blue | open | medium | 0.7 | run marker nearly at 1 |
 | 7 | 6 | return | No. 1, the Declaration, 1971, the mirror of beat 1 | No. 1 cover, tall, left | right-lower field, ~40% | white | open | close | 1 | below the ending: footer |
@@ -156,7 +156,7 @@ Tempo check: grounds white / blue / white / white / white / blue / white / blue 
 
 ### Space
 
-First-screen studies made (three arrangements), and the one chosen: see studies/ and section 5.
+First-screen studies made (three arrangements), and the one chosen: studies/s1-right, s2-left, s3-bottom (squints side by side in studies/squints-side-by-side.png). s1 (cover right, headline left) kept: one figure, one field lower left. s3 (cover cropped across the bottom) had the strongest figure but no emptiness at all. s2 (cover left) was kept for the ending, so the first and last frames mirror each other.
 Grid: 12 columns in a 1248 px container (96 px margins at 1440). Vertical lines: column 1 (x=96), column 7 (x=720), right edge.
 Distance tiers: inside a unit 8 px; between units 32 px; between sections 160-200 px (20x the inside tier).
 Type stance: calm headline. 48 px headline (gold), 18 px body, 14 px captions; numbers 14-18 px gold bold. Three sizes per screen.
@@ -173,3 +173,67 @@ Crop and frame: covers uncropped at true proportion, no shadow, no tilt, a 1 px 
 Never in them: generated pictures, people's faces, icons, redrawn logos.
 
 ## 5. Build
+Rough pass (whole page, real headings, blocks at true size): studies/rough-*. The strip moved (blue row, open block, the run, silent line, blue band, No. 1) and the turn was findable without reading. Found and fixed: (1) the silent beat was a small sentence in a large field and look.js listed two dead gaps around it: the sentence went from 40 to 56 px and the padding was cut, gaps gone; (2) the hero text floated mid-height with space scattered above and beside it (consolidation 0.23): bottom-aligned to the cover's foot, consolidation 0.37, quiet rectangle 0.23; (3) the logo had shrunk to 72 px in a one-row bar: rebuilt as the old site's two-row header with the logo spanning both rows at its old 120 px; (4) phone header 88 px: run marker hidden on the phone, header one row of 60 px.
+
+Builder: Hallmark 2.0.0, custom route (direction.md read for its Spent list before the rules were fixed; scaffold --custom for tokens.css and base.css; stamp and critique line at the top of the CSS). No theme dealt, no draw, no hero review subagent (step 7 is the review here). Lint run five times (35 FAIL / 22 REFLEX / 9 WARN, then 12/27/4 after the tokens were filled, then 4 FAIL / 15 REFLEX / 7 WARN after waiver formatting, then 3/2/6, final 2 FAIL / 2 REFLEX / 6 WARN / 25 WAIVED / 1 REJECTED). Fixed for real: placeholder tokens, oklch literals in shadows, search field edge contrast, nav wrapping at 1024, spacing tokens, skip link off-screen, CTA below the 1280x800 fold, text overlap in the release row, two filled buttons in the hero (Read is now an outline), straight quotes, meta description, disabled state.
+
+| Builder finding | Why the subject wins |
+|---|---|
+| FAIL 19, a dash in copy | The dash is inside a real book title, No. 80,003 "Till death—" by Helen R. Hull. Titles are set as the library catalogues them. |
+| FAIL 58 (Floor 13), 206 words on one screen | The footer's reference block: useful links, newsletter, audio books, social, all the owner's own sentences, moved below the ending as the score says. A library home page keeps its signposts. |
+| REFLEX 1, display face Open Sans (waiver rejected: guard wants two families) | Open Sans is the site's own face (gutenberg-globals.css). Keep list. The page uses one family on purpose. |
+| REFLEX 7b / 22, pure white | The site's ground is #fff. Waived with surface: absolute. |
+| REFLEX 77, thin section | Beat 3 is a compressed reference block by design (promises, help, nine shelves). |
+| REFLEX 78, section heads below hero size | Calm-headline stance; scale is spent on covers and the run. |
+| REFLEX 80, drawn illustration | The zoom is a labelled chart of real Top 100 data with an axis and numbers. |
+| REFLEX 49b, long link labels wrap | The owner's labels. |
+| WARN 58, h1 9 words, 2,055 words on the page | The h1 is the owner's sentence, carried word for word. The word count is the library's content. |
+| WARN 42, four-column footer | Reference block below the ending; a footer a regular visitor scans by habit. |
+| WARN F17, release row items 99 px wide | The row of eleven is the dense beat; titles wrap rather than truncate. |
+
+## 6. Look again
+
+| Run | What the squint showed | What the strip showed | What changed |
+|---|---|---|---|
+| rough (studies/rough-*) | two masses (headline block, cover), space scattered above the text and in the middle channel; consolidation 0.19 | moves; turn findable; two dead gaps around the silent sentence | silent sentence enlarged, gaps closed; hero text bottom-aligned |
+| 2 | logo cropped (it was inside the bar, not spanning the rows) | same | logo moved out of the bar, header rebuilt as two rows with logo spanning |
+| 3 (after lint fixes) | one figure (cover), one field upper-left running into the middle; quiet rectangle 0.23, consolidation 0.37 | 7.2 screens; density range 0.2; two ground changes (both the brand's own blues); no dead gaps; worst frame 4 left edges (footer) | phone header 124 px was a look.js artefact (the skip link counted as an announcement bar above the header); skip link moved inside the header, reads 60 px |
+| final (after4/after4-*) | as run 3 | as run 3 | dated the download figures on the page; softened two claims (see summary) |
+
+Self-check (not evidence; I made the page): Q2 reach: the number is visibly at work in frames 1 (No. 80,012), 2 (counting down), 4 (the run, the peak), 6 (No. 1); frame 3 (promises, shelves, help) could be lifted onto another library's site, and so could the footer. Q3: frame 1 one figure (the title page); frame 2 the row of covers; frame 4 the run; frame 5 the sentence; frame 6 the cover of No. 1. Q6: the turn and peak are frame 3-4 (the edge-to-edge line with marks); frames 5 and 6 (silent sentence, blue help band) are the weakest pair and nearly interchangeable in weight. Q7: frame 1 and frame 6 mirror (cover right / cover left, gold headline at the same 48 px); the ending's headline sits lower in its frame than the opening's.
+
+## 7. Fresh eyes
+
+| Round | Their word | Three changes | Thing to protect | What I did |
+|---|---|---|---|---|
+| 1 | not run, packet ready (design-soul-4/critique/) | | | |
+
+## 8. Finish and summary
+
+True: every number, name and quotation on the page is on the True list; download figures carry "the 30 days to 10 December 2026" on the page; the 79,824 count is the owner's headline and carries no date (as on the old page). Two sentences are my paraphrase of the owner's words and are flagged below. No made pictures, no drawing passes for a screenshot, the logo is the real file.
+Kept: every link and control in the old first screen is in the new one (logo, search + Go!, PayPal, Donate, About menu with its seven links, four nav links, headline, WE'RE BAAAACK with Newsletter link, new releases with "All new releases" in place of "find more"). The ibiblio mark is the real file. Most Popular's "find more" became "The full Top 100, updated daily". Category icons were dropped (Limit: no icons); the nine categories stay as links.
+Readable: body ink on white 15.7:1; gold text #86661f 5.3:1 on white (numbers), #9a772b 4.2:1 only at 48 px; teal button 4.5:1; focus outline on every control (base.css); headings in order h1, h2, h3; covers that carry meaning have alt text (the two large ones), row covers are alt="" with the title in the link text; phone: no sideways scroll, one-row header with a menu; reduced motion: nothing animates except colour transitions, and the run marker only moves with scroll.
+Whole: renders from after4/ (tokens.css, base.css, assets/); Open Sans from Google Fonts, falls back to system sans; no notes to self on the page; no dead gaps; lint run and findings fixed or overridden above.
+
+The idea in one sentence: Every book here is given the next number in one run that began with No. 1 in 1971, so the page reads that run backwards, from this week's No. 80,012 down to No. 1.
+
+Rules: shape, the run (one line from No. 1 to No. 80,012: the where-you-are marker, the peak's axis, the zoom's axis); behaviour, everything that is a book is shelved by its number and the page counts down; limit, Open Sans only, the brand's blues, white, ink, covers as the only pictures, no icons, cards, shadows (except the menus), mono or gradients; signal, the logo's gold means an eBook number; voice, a librarian reading out the shelf, number first.
+
+Story: Once, a reader had to find, buy or borrow a copy. Every day people still come here for one particular book. Until: in 1971 Michael Hart typed in the Declaration and called it No. 1, and every book since has taken the next number, free. Because of that, this month's numbers are books printed centuries ago and proofread by volunteers; and any of the 79,824 can be read in a browser or on a reader. Until finally, the whole run seen at once: the books read most are the earliest numbers, with one late exception (Gatsby, No. 64,317). Ever since, the run grows a page at a time, and it still begins at No. 1. Turn and peak: beat 4 (scale and direction, a drawing from data at full width). Silent beat: beat 5.
+
+Kept, cut or merged, and why: New Releases split (newest is the opening figure, the rest a counting-down row with the two missing numbers shown as empty slots); Categories, Get Help and the checklist merged into one "how" block; Most Popular became the peak, placed on the run; How to Help and Donate became "Help with the next numbers"; Useful Links, Newsletter, Audio Books, Social and Feeds moved below the ending into the footer. Nothing cut outright. Retired: the category icons, the boxes round every block, the centred layout.
+
+What fresh eyes said, and what changed: not run; packet ready in design-soul-4/critique/.
+
+Made pictures and their prompts: none. All pictures are Project Gutenberg's own files (logo, covers, the 1706 title page scan, ibiblio mark, PayPal button); the two drawings (run, zoom) are SVG built from the Top 100 data.
+
+Not checked, placeholders, and what I am unsure of:
+- No fresh eyes yet.
+- "Most new numbers begin as a single page that a volunteer proofread" is my compression of the owner's "Distributed Proofreaders ... is the main source of new Project Gutenberg eBooks ... a page a day will help". "Most" rests on "main source".
+- "The plain-text files still open with the same words" checked on two files (No. 1 and No. 80,012) only.
+- Nos. 80,005 and 80,006 are shown as "No page yet": both returned 404 on 10 December 2026. Why they are missing is not known and the page does not say.
+- The Top 100 is a live list; the drawing is a snapshot of 10 December 2026 and would need regenerating (or wiring to the list) in production.
+- The WE'RE BAAAACK note is a temporary notice carried as found.
+- Tap target sizes on the phone, screen-reader reading of the two SVG drawings, and keyboard operation of the two details menus were not tested with real assistive technology.
+- The where-you-are marker is a scroll-progress tick dressed as the run; it does not map scroll position to real book numbers.
+- Phone peak: the score asked for the run to turn vertical on the phone; it does not. It compresses horizontally, and the zoom loses its leader lines.

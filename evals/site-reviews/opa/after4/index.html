@@ -104,6 +104,7 @@
           <label for="pay-amount">input.transaction.amount</label>
           <input id="pay-amount" name="amount" type="number" value="950" min="0" step="50" inputmode="numeric">
         </div>
+        <button class="evaluate" type="submit" id="pay-eval">Evaluate</button>
       </form>
     </div>
 
@@ -121,33 +122,32 @@ allow if {
     input.user.risk_score in ["low", "medium"]
     input.transaction.amount &lt;= 1000
 }</pre>
-      <div class="act">
-        <button class="evaluate" type="submit" form="pay-form">Evaluate</button>
-        <a href="https://play.openpolicyagent.org/?state=eyJpIjoie1xuICBcImFjY291bnRcIjoge1xuICAgIFwic3RhdGVcIjogXCJvcGVuXCJcbiAgfSxcbiAgXCJ1c2VyXCI6IHtcbiAgICBcInJpc2tfc2NvcmVcIjogXCJsb3dcIlxuICB9LFxuICBcInRyYW5zYWN0aW9uXCI6IHtcbiAgICBcImFtb3VudFwiOiA5NTBcbiAgfVxufSIsImQiOiJ7fSIsInAiOiIjIFJ1biB5b3VyIGZpcnN0IFJlZ28gcG9saWN5IVxucGFja2FnZSBwYXltZW50c1xuXG5kZWZhdWx0IGFsbG93IDo9IGZhbHNlXG5cbmFsbG93IGlmIHtcblx0aW5wdXQuYWNjb3VudC5zdGF0ZSA9PSBcIm9wZW5cIlxuXHRpbnB1dC51c2VyLnJpc2tfc2NvcmUgaW4gW1wibG93XCIsIFwibWVkaXVtXCJdXG5cdGlucHV0LnRyYW5zYWN0aW9uLmFtb3VudCA8PSAxMDAwXG59XG5cbiMgT3BlbiBpbiB0aGUgUmVnbyBQbGF5Z3JvdW5kIHRvIHNlZSB0aGUgZnVsbCBleGFtcGxlLlxuIn0=">Open in Playground</a>
-      </div>
       <output class="answer answer-lg" id="pay-out" for="pay-form" data-kind="allow" aria-live="polite">{"allow": true}</output>
       <p class="hint" id="pay-hint">Change the amount above 1000 and evaluate again.</p>
+      <div class="act">
+        <a href="https://play.openpolicyagent.org/?state=eyJpIjoie1xuICBcImFjY291bnRcIjoge1xuICAgIFwic3RhdGVcIjogXCJvcGVuXCJcbiAgfSxcbiAgXCJ1c2VyXCI6IHtcbiAgICBcInJpc2tfc2NvcmVcIjogXCJsb3dcIlxuICB9LFxuICBcInRyYW5zYWN0aW9uXCI6IHtcbiAgICBcImFtb3VudFwiOiA5NTBcbiAgfVxufSIsImQiOiJ7fSIsInAiOiIjIFJ1biB5b3VyIGZpcnN0IFJlZ28gcG9saWN5IVxucGFja2FnZSBwYXltZW50c1xuXG5kZWZhdWx0IGFsbG93IDo9IGZhbHNlXG5cbmFsbG93IGlmIHtcblx0aW5wdXQuYWNjb3VudC5zdGF0ZSA9PSBcIm9wZW5cIlxuXHRpbnB1dC51c2VyLnJpc2tfc2NvcmUgaW4gW1wibG93XCIsIFwibWVkaXVtXCJdXG5cdGlucHV0LnRyYW5zYWN0aW9uLmFtb3VudCA8PSAxMDAwXG59XG5cbiMgT3BlbiBpbiB0aGUgUmVnbyBQbGF5Z3JvdW5kIHRvIHNlZSB0aGUgZnVsbCBleGFtcGxlLlxuIn0=">Open in Playground</a>
+      </div>
     </div>
 
     <div class="proof">
       <p class="event"><a href="https://www.openpolicyagent.org/events/2026-kubecon-na">OPA at KubeCon + CloudNativeCon North America 2026: see the schedule</a></p>
       <ul class="marks" aria-label="Organisations shown on the OPA home page">
-        <li><img src="assets/logo-allstate.svg" alt="Allstate" class="m-wide"></li>
+        <li><img src="assets/logo-allstate.svg" alt="Allstate" class="m-l"></li>
         <li><img src="assets/logo-atlassian.svg" alt="Atlassian"></li>
-        <li><img src="assets/logo-bankdata.svg" alt="Bankdata" class="m-wide"></li>
+        <li><img src="assets/logo-bankdata.svg" alt="Bankdata" class="m-l"></li>
         <li><img src="assets/logo-bloomberg.svg" alt="Bloomberg"></li>
-        <li><img src="assets/logo-bny.svg" alt="BNY"></li>
-        <li><img src="assets/logo-capitalone.svg" alt="Capital One"></li>
-        <li><img src="assets/logo-cisco.svg" alt="Cisco"></li>
+        <li><img src="assets/logo-bny.svg" alt="BNY" class="m-s"></li>
+        <li><img src="assets/logo-capitalone.svg" alt="Capital One" class="m-xl"></li>
+        <li><img src="assets/logo-cisco.svg" alt="Cisco" class="m-l"></li>
         <li><img src="assets/logo-goldman-sachs.svg" alt="Goldman Sachs"></li>
-        <li><img src="assets/logo-intuit.svg" alt="Intuit"></li>
+        <li><img src="assets/logo-intuit.svg" alt="Intuit" class="m-s"></li>
         <li><img src="assets/logo-marsh-mclennan.svg" alt="Marsh McLennan" class="m-long"></li>
-        <li><img src="assets/logo-pinterest.svg" alt="Pinterest"></li>
+        <li><img src="assets/logo-pinterest.svg" alt="Pinterest" class="m-s"></li>
         <li><img src="assets/logo-sugarcrm.svg" alt="SugarCRM"></li>
-        <li><img src="assets/logo-t-mobile.svg" alt="T-Mobile"></li>
+        <li><img src="assets/logo-t-mobile.svg" alt="T-Mobile" class="m-l"></li>
         <li><img src="assets/logo-tripadvisor.svg" alt="Tripadvisor"></li>
-        <li><img src="assets/logo-vodafone.svg" alt="Vodafone"></li>
-        <li><img src="assets/logo-zalando.svg" alt="Zalando" class="m-wide"></li>
+        <li><img src="assets/logo-vodafone.svg" alt="Vodafone" class="m-s"></li>
+        <li><img src="assets/logo-zalando.svg" alt="Zalando" class="m-xl"></li>
       </ul>
       <p class="cncf-line">Open Policy Agent is a <a href="https://www.cncf.io/">Cloud Native Computing Foundation</a> Graduated project.</p>
     </div>

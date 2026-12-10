@@ -13,7 +13,7 @@
   --link: #3347d1;                /* the Archive's blue, darkened for contrast on cream */
   --bar: #222222;                 /* the Archive's own dark bar */
   --cream: #fcf5e6;               /* the Wayback panel */
-  --strip-h: 40px;
+  --strip-h: 54px;
   --t-in: 8px; --t-between: 24px; --t-section: 144px;
   --year-size: 3.5rem;
   --gutter: 64px;
@@ -41,13 +41,14 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* the strip: 31 years, where you are */
 .strip { position: sticky; top: 0; z-index: var(--z-sticky); background: #fff; border-bottom: 1px solid var(--color-rule); }
-.strip .wrap { display: grid; grid-template-columns: 120px 1fr; gap: 24px; align-items: end; height: var(--strip-h); padding-bottom: 6px; }
+.strip .wrap { display: grid; grid-template-columns: 120px 1fr; gap: 24px; align-items: end; height: var(--strip-h); padding-bottom: 20px; }
 .strip .lbl { font-size: 0.8125rem; color: var(--color-muted); line-height: 1.1; }
 .years { display: grid; grid-template-columns: repeat(var(--year-count), 1fr); gap: 2px; align-items: end; height: 28px; position: relative; }
 .years > * { display: block; background: #bdbdbd; min-height: 1px; position: relative; text-decoration: none; }
 .years > a { background: #8a8a8a; }
 .years > .is-now { background: var(--now); }
-.years .yl { position: absolute; bottom: -18px; left: 0; font-size: 0.6875rem; color: var(--color-muted); display: none; }
+.years .yl { position: absolute; top: calc(100% + 3px); left: 0; font-size: 0.75rem; line-height: 1; color: var(--color-muted); }
+.years > .is-now .yl { color: var(--now); font-weight: 700; }
 .years > a:focus-visible { outline-offset: 1px; }
 
 /* first and last frames: the cream panel */
@@ -121,11 +122,11 @@ section { scroll-margin-top: 60px; }
 .all { display: inline-block; margin-top: 40px; }
 
 /* 2005: books, the turn */
-.books .txt { grid-column: 1 / 6; align-self: center; }
+.books .txt { grid-column: 1 / 6; align-self: start; }
 .books .txt p + p { margin-top: 18px; }
 .books .big { font-size: 1.75rem; line-height: 1.25; font-weight: 700; }
 .books figure { grid-column: 7 / 13; margin: 0; }
-.books figure img { width: 100%; max-width: 560px; height: auto; border: 1px solid var(--color-rule); }
+.books figure img { width: auto; max-width: 100%; max-height: 760px; height: auto; border: 1px solid var(--color-rule); }
 figcaption { font-size: 0.9375rem; color: var(--color-muted); margin-top: 12px; max-width: 56ch; }
 figcaption b { color: var(--color-ink); font-weight: 700; }
 .links { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 1rem; }
@@ -141,7 +142,7 @@ figcaption b { color: var(--color-ink); font-weight: 700; }
 .reel .d { display: block; font-size: 0.875rem; color: var(--color-muted); margin-top: 4px; }
 
 /* 1996: the silent beat */
-.quiet { padding-top: 200px; padding-bottom: 120px; }
+.quiet { padding-top: 220px; padding-bottom: 96px; }
 .quiet .y { grid-column: 1 / -1; font-size: var(--year-size); font-weight: 700; line-height: 1; margin-bottom: 40px; }
 .quiet blockquote { grid-column: 1 / 10; margin: 0; font-size: 3rem; line-height: 1.15; font-weight: 400; letter-spacing: -0.01em; }
 
@@ -153,7 +154,7 @@ figcaption b { color: var(--color-ink); font-weight: 700; }
 .web-sq p { font-size: 1.125rem; max-width: 30ch; }
 .web-sq a { color: #fff; }
 .items { align-self: end; }
-.items .sq { width: 8px; height: 8px; background: var(--bar); margin-bottom: 20px; }
+.items .sq { width: calc(702px / 87.6); height: calc(702px / 87.6); background: var(--bar); margin-bottom: 20px; }
 .items .n { font-size: 1.75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .items p { font-size: 1rem; max-width: 34ch; margin-top: 6px; }
 .items .fine { color: var(--color-muted); font-size: 0.9375rem; margin-top: 18px; }
@@ -187,7 +188,7 @@ figcaption b { color: var(--color-ink); font-weight: 700; }
   .menu nav { position: absolute; top: 46px; left: 0; background: var(--bar); padding: 16px 20px; width: 260px; z-index: var(--z-dropdown); display: grid; gap: 10px; }
   .grid { grid-template-columns: 1fr; }
   .grid > * { grid-column: 1 / -1 !important; }
-  .strip .wrap { grid-template-columns: 1fr; height: 30px; }
+  .strip .wrap { grid-template-columns: 1fr; }
   .strip .lbl { display: none; }
   .years { height: 22px; }
   .frame { padding-top: 40px; min-height: 0; padding-bottom: 88px; }
@@ -212,6 +213,9 @@ figcaption b { color: var(--color-ink); font-weight: 700; }
   .scale .field { grid-template-columns: 1fr; gap: 32px; }
   .web-sq { width: calc(100% + var(--gutter)); height: auto; aspect-ratio: 1; padding: 22px; }
   .web-sq .n { font-size: 1.75rem; }
+  .items .sq { width: calc((100vw - var(--gutter)) / 87.6); height: calc((100vw - var(--gutter)) / 87.6); }
+  .years .yl { font-size: 0.625rem; }
+  .strip .wrap { height: 44px; padding-bottom: 16px; }
   .web-sq p { font-size: 1rem; }
   .apps { margin-top: 40px; }
 }

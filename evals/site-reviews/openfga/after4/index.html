@@ -7,14 +7,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+<meta name="description" content="Unofficial design concept for the OpenFGA home page: fine-grained authorization drawn as the relationships it follows.">
 <link rel="icon" href="assets/openfga-icon.svg">
 <style>
 /* Hallmark · custom · idea: access is a path of tuples, drawn on OpenFGA's own dot field from the gdrive sample store · brand inherited: slate ground, green-to-cyan, Space Grotesk + Inter · signature: the store drawn as the brand's dot field, lit at the peak */
+/* Hallmark · waive 80 · the drawing is built from the gdrive sample store's nine tuples, a labelled diagram · OpenFGA's own home page art is this dot field, so the store is drawn in it */
+/* Hallmark · waive 82 · each bar is one tuple of the sample store and each node a named object · the marks are the store's relationships, not a count of anything */
+/* Hallmark · waive 64 · the labels are object ids such as user:charles copied from store.fga.yaml · these strings are what OpenFGA itself prints and accepts */
 /* critique: the field is the figure on the first and last screens; the peak is the only full-bleed, fully lit path; proof is the real adopter files */
 :root{
   --ground:#262a33; --ground-deep:#1c1f26; --ink:#eef2f4; --ink-2:#b9c3ca; --ink-3:#97a1a9;
   --dot:#2f3540; --tuple:#3f6f63; --node:#6fdcb5; --signal:#79ed83; --cyan:#20f1f5; --on-signal:#0d1a10;
-  --line:#4a5260; --code-bg:#1a1d23; --mark:#79ed83;
+  --line:#4a5260; --code-bg:#1a1d23; --mark:#79ed83; --rule:#313743; --go-hover:#9af5a2; --code-ink:#d6dde2; --mark-under:rgba(121,237,131,.35); --chip:#2c323c; --chip-hover:#38404c;
   --font-display:'Space Grotesk', 'Inter', sans-serif;
   --font-text:'Inter', system-ui, sans-serif;
   --font-mono:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
@@ -31,16 +35,16 @@ a{color:var(--ink);text-decoration-color:var(--line);text-underline-offset:4px;t
 a:hover{text-decoration-color:var(--signal)}
 :focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:4px;transition:none}
 code,pre{font-family:var(--font-mono)}
-h1,h2,.h1{font-family:var(--font-display);font-weight:500;margin:0;overflow-wrap:break-word;min-width:0;letter-spacing:-0.01em}
+h1,h2,.h1{text-wrap:balance;font-family:var(--font-display);font-weight:500;margin:0;overflow-wrap:break-word;min-width:0;letter-spacing:-0.01em}
 h1,.h1{font-size:var(--t-display);line-height:1.02}
 h2{font-size:var(--t-head);line-height:1.1}
 p{margin:0}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
-.skip{position:absolute;left:-999px;top:8px;background:var(--signal);color:var(--on-signal);padding:8px 12px;z-index:9}
-.skip:focus{left:8px}
+.skip{position:absolute;left:8px;top:8px;transform:translateY(-200%);background:var(--signal);color:var(--on-signal);padding:8px 12px;z-index:9}
+.skip:focus{transform:none}
 
 /* header */
-.hd{position:sticky;top:0;z-index:5;background:var(--ground);border-bottom:1px solid #313743}
+.hd{position:sticky;top:0;z-index:5;background:var(--ground);border-bottom:1px solid var(--rule)}
 .hd-in{max-width:1440px;margin:0 auto;padding:0 var(--gut);height:72px;display:flex;align-items:center;gap:28px}
 .hd-logo img{display:block;height:30px;width:auto}
 .chain{list-style:none;display:flex;align-items:center;gap:0;margin:0 8px 0 -6px;padding:0}
@@ -55,14 +59,14 @@ p{margin:0}
 .hd-nav a:not([aria-current])::after{content:"";position:absolute;left:0;bottom:-4px;height:3px;width:100%;border-radius:2px;background:var(--signal);transform:scaleX(0);transform-origin:left;transition:transform .18s ease}
 .hd-nav a:hover::after{transform:scaleX(1)}
 .ext{width:9px;height:9px;margin-left:4px;vertical-align:1px;opacity:.7}
-.hd-side{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:var(--t-small);font-weight:500}
+.hd-side{white-space:nowrap;margin-left:auto;display:flex;align-items:center;gap:22px;font-size:var(--t-small);font-weight:500}
 .hd-gh span{color:var(--ink);margin-left:4px}
 .menu{display:none}
 
 /* buttons: a bar with round ends */
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:500;font-size:16px;text-decoration:none;transition:background-color .15s ease, box-shadow .15s ease}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:500;font-size:16px;text-decoration:none;transition:background-color .15s ease, box-shadow .15s ease}
 .btn--go{background:var(--signal);color:var(--on-signal)}
-.btn--go:hover{background:#9af5a2}
+.btn--go:hover{background:var(--go-hover)}
 .btn--line{box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink)}
 .btn--line:hover{box-shadow:inset 0 0 0 1.5px var(--signal)}
 .btn--sm{min-height:38px;padding:0 16px;font-size:14px}
@@ -115,10 +119,10 @@ p{margin:0}
 /* 3: model */
 .b3{padding:var(--s-3) 0 96px}
 .mdl{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:96px;align-items:end}
-.code{margin:0;background:var(--code-bg);border-radius:14px;padding:26px 30px;font-size:16px;line-height:1.7;color:#d6dde2;overflow-x:auto}
+.code{margin:0;background:var(--code-bg);border-radius:14px;padding:26px 30px;font-size:16px;line-height:1.7;color:var(--code-ink);overflow-x:auto}
 .mdl-code h2{margin-bottom:var(--s-2)}
-.code mark{background:none;color:var(--mark);box-shadow:inset 0 -3px 0 rgba(121,237,131,.35)}
-.mdl-lead{font-family:var(--font-display);font-size:26px;line-height:1.3}
+.code mark{background:none;color:var(--mark);box-shadow:inset 0 -3px 0 var(--mark-under)}
+.mdl-lead{font-family:var(--font-display);font-size:26px;line-height:1.35}
 .mdl-lead code{color:var(--signal);font-size:23px}
 .states{list-style:none;padding:0;margin:var(--s-2) 0;display:grid;gap:18px;font-size:16px;color:var(--ink-2)}
 .states li{display:grid;grid-template-columns:22px 1fr;gap:14px}
@@ -192,7 +196,7 @@ p{margin:0}
 .ft{padding:56px 0 48px;color:var(--ink-3);font-size:var(--t-small)}
 .ft a{color:var(--ink-2)}
 .more{padding-bottom:40px;max-width:60em}
-.ft-row{display:flex;gap:20px;align-items:center;padding-top:28px;border-top:1px solid #313743}
+.ft-row{display:flex;gap:20px;align-items:center;padding-top:28px;border-top:1px solid var(--rule)}
 .ft-legal{flex:1}
 .ft-social{display:flex;gap:20px}
 .ft-note{margin-top:20px;font-size:13px}
@@ -200,10 +204,10 @@ p{margin:0}
 
 .hop--4 .hop-why{right:auto;left:auto;right:calc(50% + 0px)}
 .cmd{position:relative;margin:0 0 36px}
-.copy{position:absolute;top:12px;right:12px;min-height:36px;padding:0 14px;border-radius:999px;border:0;background:#2c323c;color:var(--ink);font:500 14px var(--font-text);cursor:pointer}
-.copy:hover{background:#38404c}
+.copy{position:absolute;top:12px;right:12px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--chip);color:var(--ink);font:500 14px var(--font-text);cursor:pointer}
+.copy:hover{background:var(--chip-hover)}
 .b8 .lede{margin:24px 0 28px}
-.b4{min-height:62vh;display:flex;align-items:center;padding:80px 0}
+.b4{min-height:62svh;display:flex;align-items:center;padding:80px 0}
 .b5{padding-top:40px}
 .hops{position:absolute;left:0;right:0;top:0;aspect-ratio:1560/240}
 .hop{top:75%}
@@ -267,6 +271,17 @@ p{margin:0}
   .logos li{height:80px}
   .b7{padding-top:96px}
 }
+
+.btn--go:active{background:var(--signal);transform:translateY(1px)}
+.btn--line:active,.copy:active{transform:translateY(1px)}
+.lede,.peak-head p,.code6-say p,.open-say p{text-wrap:pretty}
+@media (max-width:1180px){.hd-side a:not(.btn):not(.hd-gh){display:none}
+  .menu{display:block;position:relative}
+  .menu summary{list-style:none;cursor:pointer;width:44px;height:44px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu summary span{display:block;width:22px;height:3px;border-radius:2px;background:var(--ink)}
+  .menu-list{position:absolute;right:0;top:52px;background:var(--ground-deep);border-radius:12px;padding:12px 0;width:240px;display:grid}
+  .menu-list a{padding:8px 20px;text-decoration:none;color:var(--ink)}}
 
 </style>
 </head>
@@ -416,27 +431,27 @@ p{margin:0}
       <p class="acts"><a class="btn btn--line" href="https://github.com/openfga/.github/blob/main/CONTRIBUTING.md#contribution-process">Learn how to get involved</a><a class="lnk" href="https://openfga.dev/community">Join the Slack and GitHub community</a></p>
     </div>
     <ul class="logos" aria-label="Teams that have adopted OpenFGA">
-      <li><img src="assets/adopter-agicap.svg" alt="Agicap" loading="lazy"></li>
-      <li><img src="assets/adopter-appscode.svg" alt="AppsCode" loading="lazy"></li>
-      <li><img src="assets/adopter-auth0.svg" alt="Auth0" loading="lazy"></li>
-      <li><img src="assets/adopter-canonical.svg" alt="Canonical" loading="lazy"></li>
-      <li><img src="assets/adopter-distyl.svg" alt="Distyl" loading="lazy"></li>
-      <li><img src="assets/adopter-docker.svg" alt="Docker" loading="lazy"></li>
-      <li><img src="assets/adopter-earthscope.svg" alt="EarthScope Consortium" loading="lazy"></li>
-      <li><img src="assets/adopter-eternal.svg" alt="Eternal" loading="lazy"></li>
-      <li><img src="assets/adopter-flex.svg" alt="Flex" loading="lazy"></li>
-      <li><img src="assets/adopter-grafana.svg" alt="Grafana Labs" loading="lazy"></li>
-      <li><img src="assets/adopter-headspace.svg" alt="Headspace" loading="lazy"></li>
-      <li><img src="assets/adopter-linuxfoundation.svg" alt="Linux Foundation" loading="lazy"></li>
-      <li><img src="assets/adopter-okta.svg" alt="Okta" loading="lazy"></li>
-      <li><img src="assets/adopter-openobserve.svg" alt="OpenObserve" loading="lazy"></li>
-      <li><img src="assets/adopter-platformmesh.svg" alt="Platform Mesh" loading="lazy"></li>
-      <li><img src="assets/adopter-readai.svg" alt="Read AI" loading="lazy"></li>
-      <li><img src="assets/adopter-signoz.svg" alt="SigNoz" loading="lazy"></li>
-      <li><img src="assets/adopter-skyral.svg" alt="Skyral" loading="lazy"></li>
-      <li><img src="assets/adopter-sourcegraph.svg" alt="Sourcegraph" loading="lazy"></li>
-      <li><img src="assets/adopter-supabase.svg" alt="Supabase" loading="lazy"></li>
-      <li><img src="assets/adopter-zuplo.svg" alt="Zuplo" loading="lazy"></li>
+      <li><img src="assets/adopter-agicap.svg" alt="Agicap"></li>
+      <li><img src="assets/adopter-appscode.svg" alt="AppsCode"></li>
+      <li><img src="assets/adopter-auth0.svg" alt="Auth0"></li>
+      <li><img src="assets/adopter-canonical.svg" alt="Canonical"></li>
+      <li><img src="assets/adopter-distyl.svg" alt="Distyl"></li>
+      <li><img src="assets/adopter-docker.svg" alt="Docker"></li>
+      <li><img src="assets/adopter-earthscope.svg" alt="EarthScope Consortium"></li>
+      <li><img src="assets/adopter-eternal.svg" alt="Eternal"></li>
+      <li><img src="assets/adopter-flex.svg" alt="Flex"></li>
+      <li><img src="assets/adopter-grafana.svg" alt="Grafana Labs"></li>
+      <li><img src="assets/adopter-headspace.svg" alt="Headspace"></li>
+      <li><img src="assets/adopter-linuxfoundation.svg" alt="Linux Foundation"></li>
+      <li><img src="assets/adopter-okta.svg" alt="Okta"></li>
+      <li><img src="assets/adopter-openobserve.svg" alt="OpenObserve"></li>
+      <li><img src="assets/adopter-platformmesh.svg" alt="Platform Mesh"></li>
+      <li><img src="assets/adopter-readai.svg" alt="Read AI"></li>
+      <li><img src="assets/adopter-signoz.svg" alt="SigNoz"></li>
+      <li><img src="assets/adopter-skyral.svg" alt="Skyral"></li>
+      <li><img src="assets/adopter-sourcegraph.svg" alt="Sourcegraph"></li>
+      <li><img src="assets/adopter-supabase.svg" alt="Supabase"></li>
+      <li><img src="assets/adopter-zuplo.svg" alt="Zuplo"></li>
     </ul>
   </div>
 </section>

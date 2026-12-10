@@ -46,7 +46,7 @@ Old first screen, every control: logo + "Apache Casbin" (home), Docs (menu), Dow
 | Three feature cards (models / storage / languages) | merge into the story beats; the icon drawings retire, replaced by the model file itself |
 | Online editor screenshot (real) | amplify: the one real view of the product, large, at the peak |
 | Three illustrated bands (Policy Persistence, Enforcement at Scale, Role Manager) with stock-style drawings | facts carried into the storage beat; drawings retire, replaced by the policy lines and adapter names they describe |
-| Wall of 35 user logos | carry as real files, all of them, compressed into one calm block after the peak |
+| Wall of 34 user logos | carry as real files, all of them, compressed into one calm block after the peak |
 | Footer: Docs/Download/Getting Started/Management API/RBAC API/Middlewares; Discord/Stack Overflow/Google Groups; star counts per implementation; Follow @casbinHQ; Privacy; Terms; Incubator disclaimer; ASF trademark text; Incubator logo | carry all; star counts carry with date read; legal text verbatim |
 
 ### True
@@ -69,7 +69,7 @@ Old first screen, every control: logo + "Apache Casbin" (home), Docs (menu), Dow
 | "All implementations share the same API and behavior." / docs: "We aim for feature parity ... complete uniformity is not yet achieved." | home page / docs | 2026-12-10 |
 | Casbin does not do authentication | docs/overview | 2026-12-10 |
 | "Hundreds of projects use Apache Casbin, from Fortune 500 companies to new startups." | home page | 2026-12-10 |
-| User logos (35 files under /img/users/) | home page | 2026-12-10 |
+| User logos (34 files under /img/users/) | home page | 2026-12-10 |
 | Stars: Casbin 20.5k, jCasbin 2.7k, Node-Casbin 2.9k, PHP-Casbin 1.3k, PyCasbin 1.8k, Casbin.NET 1.3k, Casbin-CPP 258, Casbin-RS 1.2k | home page footer badges | 2026-12-10 |
 | Incubator disclaimer, ASF copyright, trademark text | home page footer, verbatim | 2026-12-10 |
 
@@ -110,14 +110,14 @@ Where the idea reaches:
 |---|---|
 | First screen | The ACL model and two policy lines, and `Enforce("alice", "data1", "read")` answered `true`. The headline's rotating word (web apps / clouds / AI gateway) is replaced in place with the gutter-mark underline: the headline is itself being edited. |
 | Navigation and its smallest control | One row. The current-page marker and the hover on each link is the same 3px indigo bar as the gutter mark, under the link. Search keeps its Ctrl K key cap. |
-| Where-you-are marker (long pages) | A thin gutter at the left of the viewport on desktop lists the edits as `+1 +2 +3` ... no: rejected as a left line with dots (skill habit). Instead each edit section heading carries its count, "Edit 1 of 2", in prose. |
+| Where-you-are marker (long pages) | Considered a gutter of edit marks down the viewport edge and rejected it (the skill's left-line-with-dots habit). The sticky header stays; the file's own state (unmarked, then marked, then fully marked) tells the reader how far the story has gone. Weakest slot. |
 | Section headings | Imperatives naming the edit: "Add roles.", "Move the rules to a database." Inter, calm size. |
 | Break between sections | The file hands over: the last state of the file in one section is the first state of the next (motif hand-over); no rules between sections. |
 | List or table row | A policy line is the row (`p, alice, data1, read`). The adapter list is set as the values one argument can take; the language list is the one line that differs per language. |
 | Buttons and links | Indigo button with the gutter mark's square edge; focus is a 3px indigo outline offset 3px; link hover draws the 3px underline mark. |
 | Numbers and data | Star counts per implementation, in mono, dated "as of 10 Dec 2026", beside the language line they belong to. |
 | Pictures | One real picture (Online Editor) at true proportions, captioned with what it is answering. Logos and language icons are real files. |
-| Quotations and proof | None exist on the True list; proof is the users' marks (35 real files, one tone, calm grid) and OpenSSF Passing, Incubator mark. |
+| Quotations and proof | None exist on the True list; proof is the users' marks (34 real files, one tone, calm grid) and OpenSSF Passing, Incubator mark. |
 | Footer | Carried whole; the dark footer of the old page kept. The disclaimer line set as the file's last comment in the page's prose face (not mono). |
 | Phone layout | One column; the file scrolls sideways inside its panel only if a line is longer than the screen (matcher line wraps with Casbin's own `\` continuation instead). Header one row: logo, Search, menu. |
 | Last screen | The file in its final state with every edited line marked, the same request answered, and the install line with Get Started. |
@@ -160,7 +160,7 @@ Reference blocks: the language list is carried in the idea's shape (one line per
 | 5 | 4b | compare (TURN) | the file held still; only the loading line differs, read across languages; marks absent on the file | a row of language lines with real icons | above, a band of air | pale | medium | wide | 1 | silent sentence |
 | 6 | 5 (lead) | pause (SILENT) | one sentence: "Every edit above, you can make yourself." | the sentence | all around | light | silent | wide | 0.6 | the sentence sits right above the indigo edge |
 | 7 | 5 | peak | broken: indigo is the ground; the real editor full width | Online Editor screenshot | above and below the picture inside the indigo | indigo (picture) | dense | wide | 1.3 | hard cut in and out (the one added ground change) |
-| 8 | 6a | prove | marks at rest: logos in one tone | the wall of 35 marks | margins | light | dense, calm | wide | 1 | the sentence "Hundreds of projects..." then the final file |
+| 8 | 6a | prove | marks at rest: logos in one tone | the wall of 34 marks | margins | light | dense, calm | wide | 1 | the sentence "Hundreds of projects..." then the final file |
 | 9 | 6b | return | resolved: every line edited down the page is marked; the same request answered | the final file + answer | same place as beat 1 | light | open | medium | 1 | footer |
 
 Turn is beat: 5. Kind of turn: direction — the page that read down the file reads across it; the column of edits becomes a row of languages, and for the first time nothing in the file changes.
@@ -180,8 +180,63 @@ First screen: figure = the model file with its answer; emptiness = the field abo
 
 The one picture only this subject could have: the real Online Editor screenshot (`assets/online_editor_homepage_preview.png`), at the peak, true proportions.
 Real views of the thing itself, and where each sits: the model file and policy in type at beats 1, 2, 3, 4, 9 (a drawing in type of the real syntax, which is what the product is); the editor at beat 7.
-Proof marks kept: 35 users' logos (real files), 17 language icons (real files), OpenSSF Passing (as text, as on the old page), Apache Incubator logo (real file), star counts.
+Proof marks kept: 34 users' logos (real files), 17 language icons (real files), OpenSSF Passing (as text, as on the old page), Apache Incubator logo (real file), star counts.
 Medium and line: everything made for the page is type: the file in JetBrains Mono on a pale panel, marks as 3px indigo bars. No generated pictures: the material (the file and the real editor) serves the idea better than any made picture. Declining to generate is recorded.
 Palette: white ground, ink #1b1930, muted #5b5873, pale panel #f6f5fa, indigo #443d80 (signal), footer dark #1b1930.
 Crop and frame: the screenshot uncropped, flat, no tilt, no glow; logos in one tone (greyscale at 60% ink) at even visual weight.
 Never in them: gradients, drawn icons, illustrations, faces.
+
+## 5. Build
+
+Rough pass (whole page, real headings, blocks at true size): `studies/rough-*`. The strip showed frames 1 to 4 as the same frame four times: heading on the left, pale panel on the right. Frames 2 to 4 were swappable. Moved: beat 2 became a close view with the file on the left and the four sections' notes on the right, set against the lines they explain; beat 4 became a change of scale, the setup diff set full width at 21px with the storage names in a dense block under it; beat 5 kept its pale ground and six columns. Beats 1, 3 and 9 keep the rule's composition (prose left, file right) so that it reads as the rule. Two dead gaps in the rough (after beat 4, inside beat 5) were closed by tightening the approach to the pale band.
+
+Builder: Hallmark 2.0.0, custom route (`direction.md`, scaffold `theme.mjs scaffold --custom` run in scratch; its `base.css` copied into `after4/`; tokens written into `style.css` with the stamp, critique line and waivers in its first lines). Its Spent list was read before the rules were fixed (step 2). Lint run twice.
+
+Run 1: 4 FAIL, 23 REFLEX, 12 WARN (3 waivers rejected as malformed). Fixed: skip link with no visible focus (26a), the headline painted under the negative-margin column (73, a real collision: the opening and ending were restructured so the heading sits in the left column), a literal OKLCH outside tokens (48), button height 54px (39b), seventeen off-scale spacings (24b), no :active state (26b), missing meta description.
+Run 2: 1 FAIL, 1 REFLEX, 7 WARN, 5 WAIVED, 4 DISMISSED.
+
+| Builder finding | Why the subject wins |
+|---|---|
+| FAIL 58: 186 words on one screen (the footer) | The ASF incubation disclaimer, copyright and trademark text are legal text, verbatim and visible. Reported, not fixed. |
+| REFLEX 1: Inter as display | Inter is the face casbin.apache.org sets. Brand inherited (Keep). Waived. |
+| REFLEX 38iii: accented word in a heading | The old hero's rotating word is a Keep item; here it is the one edited word, marked with the signal's underline, once. Waived. |
+| REFLEX 77: thin silent section | It is the score's silent beat. Waived. |
+| REFLEX 49b: "Cloud Native (Kubernetes, Istio, Envoy, KubeSphere)" wraps at 320 | The owner's own label for the icon. Waived. |
+| REFLEX 72: code lines crowd their box | Lines of a code file on the file's own pitch; the panel is padded, the line spans are not boxes. Dismissal did not register with the lint; still reported. |
+| WARN 59: 10 sections | The score has nine beats plus the footer. Kept. |
+| WARN 42: four-column footer | The live site's footer carried (Keep). |
+| WARN F4: two filled buttons | The second is on the indigo peak, inverted; it is the peak's one action. Kept. |
+| WARN F15: two container widths, four column gaps | Header and peak run wider (1376) than the text measure (1200) on purpose; the gaps are the three distance tiers plus the language grid. Not changed. |
+| WARN F1: straight quotes | They are in code. Dismissed. |
+| Gate 19 "Get started" as a stock action | Did not fire; would have been overridden: it is the owner's own label. |
+
+## 6. Look again
+
+| Run | What the squint showed | What the strip showed | What changed |
+|---|---|---|---|
+| 1 | Headline the heaviest mass; file faint; quiet field upper right (0.22 / 0.28) | 9.4 screens, moves at 5 (pale), 7 (indigo), footer; frames 1, 3, 9 a deliberate trio. Headline wrapped into the file at the ending. Logos in grey read as grey squares. JetBrains Mono ligatures turned `==` into one long bar: the code no longer looked like Casbin's. | Ligatures off for all machine text; narrow variants of the three long code lines with Casbin's own `\` continuation for the phone (they had first leaked onto desktop: fixed); language lines broken by hand at `=` and `,`; logos back in their own colours as on the live page; answers set with an arrow. |
+| 2 (after lint fixes) | Headline in its own column; it wrapped "authorizatio-n" at 360px | same | Left column widened to 440, headline 58px. |
+| 3 | Headline and file a pair; headline still slightly heavier in the squint. Quiet field upper right, one shape (0.22 / 0.27). Phone header 61px one row, no overflow. | Turn (5, pale, read across) and peak (7, indigo, real editor) findable without reading. First and last frames a pair at the same size. Density range 0.16. Worst frame for left edges: 4 and 5 (8): the storage list in three columns beside two facts, and the six language columns. | File panel one step darker so the file gains weight. Left edges in frames 4 and 5 left as they are: the six columns are true peers, and the storage names are one list. |
+
+Code checked: the ACL and RBAC model and policy on the page were loaded in PyCasbin (scratch venv) and the four answers shown were run: alice/data1/read true, alice/data2/read false (ACL), alice/data2/read true and bob/data2/write true (RBAC); the `\` continuation form parses. The MySQL adapter line is from the docs and was not run.
+
+Self-check, read cold (not evidence, see step 7): Q2 reach: frames 1, 2, 3, 4, 9 carry the file and its marks; 5 carries it by holding the file still; 6 and 8 could be anyone's; 7 is the product itself. Q3 figure: frame 1 headline and file nearly level (the weak point); 3, 4, 7, 8 one dominant thing each. Q6 tempo: moves at 5 and 7; frames 1, 3, 9 are kin by design but 2 and 3 are close enough that a reader may feel a repeat. Q7 ending: last frame matches the first in composition and size, and the file now carries five marks.
+
+## 7. Fresh eyes
+
+| Round | Their word | Three changes | Thing to protect | What I did |
+|---|---|---|---|---|
+| 1 | not run, packet ready (`critique/`) | | | |
+
+## 8. Finish and summary
+
+True: every fact on the page is on the True list. Star counts and the date read are on the page (beat 5 and footer). Code and answers were run (above). No drawing passes for a screenshot; the one screenshot is the live site's own. No logo redrawn. No generated pictures. One sentence of mine summarises the docs ("Every implementation aims at the same API and behaviour; a few features are not in every language yet"): it softens the home page's "All implementations share the same API and behavior" toward the docs' own caveat. "Casbin does not check passwords or keep your user list" paraphrases the docs' "What Casbin Does Not Do".
+Kept: every first-screen link and control of the old page is reachable from the new first screen (Docs, Download, Plugins, Authorization Models, GUI Policy Editor, Blog, ASF, Help, English, GitHub, Discord, Search, news, Get Started, Try Online Editor, OpenSSF). Lost: the theme toggle (named in Keep); the language switcher is a plain "English" link, not the 19-language menu (the menu would only point at the live site's language paths; not built). The Docs and ASF dropdown menus are flattened to single links. The hero logo belt is replaced by the full wall below. Legal text whole.
+Readable: body text ink on near-white and muted #5b5873 on pale pass 4.5:1 by construction (muted measures about 6.4:1 on white); focus ring 3px indigo, inverted on the peak and footer; reduced motion stops the word rotation and leaves "web apps"; phone header one row 61px with a Menu (details/summary, works without script); no sideways overflow at 390.
+Whole: renders from its own folder; fonts from Google Fonts (Inter, JetBrains Mono) and the capture shows them loaded; no notes to self on the page.
+
+The idea in one sentence: you upgrade authorization by editing a few lines of a model file, so the page edits one model down its length, and every edit is marked in Casbin's indigo and answered by the same `Enforce` call.
+Kept, cut or merged, and why: see Keep and "Source sections cut or merged". The three stock-drawing bands and three icon cards were merged into the edit beats (their facts kept, their drawings had none); the hero logo belt was cut as a duplicate of the wall.
+What fresh eyes said, and what changed: not run, packet ready in `design-soul-4/critique/`. This page is a draft until it has been through step 7.
+Made pictures and their prompts: none. The real Online Editor capture and the real file carry the page.
+Not checked, placeholders, and what I am unsure of: the MySQL adapter line was not run; links to live-site paths were taken from the captured page and not each opened; contrast measured by construction and lint, not with a separate checker; keyboard path not walked by hand; screen-reader reading of the rotating word not tested (a visually hidden full phrase is provided). Unsure: the first screen's figure is a pair (headline and file) rather than one thing; frames 2 and 3 may read as a repeat; the logos keep their own uneven weights and colours, so the wall is busy.

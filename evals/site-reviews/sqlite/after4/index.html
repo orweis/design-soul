@@ -63,22 +63,24 @@ button:active { filter: brightness(0.92); }
 .band a:hover { background: var(--color-band-hi); }
 .band a[aria-current] { text-decoration: underline; text-underline-offset: 0.3em; }
 .band a:focus-visible { outline-color: var(--color-band-ink); outline-offset: -3px; }
-.search { margin-left: auto; display: flex; gap: var(--space-1); align-items: center; }
-.search select, .search input, .search button { font: inherit; font-size: 14px; border: 0; border-radius: 3px; height: 28px; }
-.search select { background: var(--color-band); color: var(--color-band-ink); padding: 0 var(--space-1); border: 1px solid var(--color-band-ink); }
-.search input { width: 220px; min-width: 0; padding: 0 var(--space-unit); background: var(--color-paper); color: var(--color-ink); }
-.search button { background: var(--color-band); color: var(--color-band-ink); border: 1px solid var(--color-band-ink); padding: 0 var(--space-3); cursor: pointer; }
-.search :focus-visible { outline: 2px solid var(--color-band-ink); outline-offset: 1px; }
+.search { margin-left: auto; display: flex; align-items: center; background: var(--color-paper); border-radius: 4px; height: 30px; margin-right: var(--space-1); }
+.search select, .search input { font: inherit; font-size: 14px; border: 0; height: 30px; background: transparent; }
+.search select { color: var(--color-band); padding: 0 var(--space-1) 0 var(--space-unit); border-right: 1px solid var(--color-muted); border-radius: 4px 0 0 4px; height: 20px; }
+.search input { width: 220px; min-width: 0; padding: 0 var(--space-unit); color: var(--color-ink); border-radius: 0 4px 4px 0; }
+.search input::placeholder { color: var(--color-muted); }
+.search :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 0; }
 .phone-only { display: none; }
 
 /* the screen: statement and release on the left, index on the right (the old side) */
 .screen { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-section); padding-top: var(--space-12); }
+.statement a { white-space: nowrap; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 0.22em; }
+.statement a:hover { text-decoration-color: currentColor; }
 .statement p { font-size: var(--text-run); line-height: 1.55; max-width: 41em; margin: 0 0 var(--space-3); hyphens: manual; }
 
 /* the one exception: the newest release */
-.release { margin-top: var(--space-16); }
+.release { margin-top: var(--space-12); }
 .release .label { margin: 0; color: var(--color-ink-2); }
-.release .version { display: inline-block; white-space: nowrap; font-size: var(--text-release); line-height: 1.1; letter-spacing: -0.01em; text-decoration: none; margin: 0 0 var(--space-1); }
+.release .version { display: inline-block; white-space: nowrap; font-weight: bold; font-size: var(--text-release); line-height: 1.1; letter-spacing: -0.01em; text-decoration: none; margin: 0 0 var(--space-1); }
 .release .version:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .release time { display: block; color: var(--color-ink-2); font-variant-numeric: tabular-nums; }
 .release .act { margin: var(--space-5) 0 0; display: flex; align-items: center; gap: var(--space-6); }
@@ -88,27 +90,33 @@ button:active { filter: brightness(0.92); }
 
 /* the index: the owner's own nesting, grouped by distance */
 .index h2 { text-wrap: balance; font-size: var(--text-md); font-weight: bold; margin: 0 0 var(--space-unit); color: var(--color-ink); }
-.index .cols { display: grid; grid-template-columns: auto auto; column-gap: var(--space-12); }
-.index ul { list-style: none; margin: 0 0 var(--space-group); padding: 0; }
-.index li { white-space: nowrap; }
-.index li { line-height: 26px; }
-.index li.head, .index li.head a { font-weight: bold; }
-.index li.head { color: var(--color-ink); }
+.index .cols { display: grid; grid-template-columns: auto auto; grid-template-areas: "feat bind" "sql help" "sql proj" "capi ."; column-gap: var(--space-12); align-items: start; }
+.index ul { list-style: none; margin: 0 0 26px; padding: 0; }
+.index li { white-space: nowrap; line-height: 26px; }
+.index li li { padding-left: 22px; }
+.index ul ul { margin: 0; }
+.g-feat { grid-area: feat; } .g-sql { grid-area: sql; } .g-capi { grid-area: capi; } .g-bind { grid-area: bind; } .g-help { grid-area: help; } .g-proj { grid-area: proj; }
 
-/* sponsors: one even row, the real marks */
-.sponsors { margin-top: var(--space-section); padding-bottom: var(--space-unit); }
-.sponsors p { margin: 0 0 var(--space-5); }
-.marks { list-style: none; margin: 0; padding: 0; display: flex; gap: 56px; align-items: center; flex-wrap: wrap; }
-.marks a { display: flex; align-items: center; justify-content: flex-start; width: 176px; height: 52px; }
+/* sponsors: the old page's heading and sentence, the real marks at one optical size */
+.sponsors { margin-top: var(--space-12); }
+.sponsors h2 { font-size: var(--text-md); font-weight: bold; margin: 0 0 var(--space-unit); }
+.sponsors p { margin: 0 0 var(--space-3); }
+.marks { list-style: none; margin: 0; padding: 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: nowrap; gap: var(--space-5) var(--space-6); max-width: 41em; }
+.marks a { display: flex; align-items: center; height: 56px; }
 .marks a:hover { background: none; }
-.marks img { max-width: 176px; max-height: 44px; width: auto; height: auto; object-fit: contain; }
-.marks img.tall { max-height: 60px; }
-.marks a:has(.tall) { height: 60px; }
+.marks img { width: auto; object-fit: contain; }
+.marks img[alt="Bloomberg"] { height: 50px; }
+.marks img[alt="Bentley"] { height: 34px; }
+.marks img[alt="NDS"] { height: 30px; }
+.marks img[alt="Expensify"] { height: 28px; }
 
 footer { margin-top: var(--space-12); padding-block: var(--space-5) var(--space-group); font-style: italic; color: var(--color-muted); font-size: 14px; }
+footer p { margin: 0; border-top: 1px solid var(--color-rule); padding-top: var(--space-5); }
 
-@media (max-width: 1180px) { .search select { display: none; } .search input { width: 150px; } .band a { padding-inline: var(--space-unit); } .screen { display: block; } .index { margin-top: var(--space-section); } .index .cols { justify-content: start; } .statement p { max-width: 38em; } .screen > .lead { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-12); align-items: start; } .lead .release { margin-top: 0; } }
-@media (max-width: 920px) { .screen > .lead { display: block; } .lead .release { margin-top: var(--space-group); } }
+@media (max-width: 1180px) { .search select { display: none; } .search input { width: 150px; } .band a { padding-inline: var(--space-unit); } .screen { display: block; } .index { margin-top: var(--space-section); } .index .cols { justify-content: start; } .statement a { white-space: nowrap; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 0.22em; }
+.statement a:hover { text-decoration-color: currentColor; }
+.statement p { max-width: 38em; } .screen > .lead { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-12); align-items: start; } .lead .release { margin-top: 0; } .lead .sponsors { grid-column: 1 / -1; } }
+@media (max-width: 920px) { .screen { display: flex; flex-direction: column; } .screen > .lead { display: contents; } .lead .release { margin-top: var(--space-group); } .index { order: 2; } .sponsors { order: 3; } }
 
 /* the phone */
 @media (max-width: 920px) {
@@ -134,14 +142,11 @@ footer { margin-top: var(--space-12); padding-block: var(--space-5) var(--space-
   .release { margin-top: var(--space-group); }
   .index { margin-top: var(--space-section); }
   .index .cols { columns: 1; }
-  .marks { gap: var(--space-5) var(--space-6); }
-  .marks a { width: 150px; height: 44px; }
-  .marks img { max-width: 150px; max-height: 36px; }
-  .marks img.tall { max-height: 44px; }
+  .marks { justify-content: flex-start; flex-wrap: wrap; gap: var(--space-3) var(--space-12); }
 }
 .motto-phone { display: none; }
 @media (max-width: 920px) { .motto-phone { display: block; } }
-@media (max-width: 600px) { .index .cols { grid-template-columns: 1fr; } .index li { white-space: normal; } .index li a { display: inline-block; padding-block: 9px; } .index li.head { padding-block: 9px; } .index li.head a { padding-block: 0; } .index ul { margin-bottom: var(--space-unit); } }
+@media (max-width: 600px) { .index .cols { grid-template-columns: 1fr; grid-template-areas: none; } .index .cols > ul { grid-area: auto; } .index li { white-space: normal; } .index li a { display: inline-block; padding-block: 9px; } .index li { white-space: normal; } .index ul { margin-bottom: var(--space-unit); } }
 </style>
 </head>
 <body>
@@ -156,9 +161,9 @@ footer { margin-top: var(--space-12); padding-block: var(--space-5) var(--space-
         <div class="drop">
           <form class="search" method="get" action="https://sqlite.org/search" role="search">
             <label class="visually-hidden" for="q2">Search</label>
-            <input id="q2" type="text" name="q" placeholder="Search documentation">
+            <input id="q2" type="search" name="q" placeholder="Search documentation">
             <input type="hidden" name="s" value="d">
-            <button type="submit">Go</button>
+            <button type="submit" class="visually-hidden">Search</button>
           </form>
         </div>
       </details>
@@ -193,8 +198,8 @@ footer { margin-top: var(--space-12); padding-block: var(--space-5) var(--space-
       <label class="visually-hidden" for="st">Search in</label>
       <select id="st" name="s"><option value="d">Documentation</option><option value="c">Changelog</option></select>
       <label class="visually-hidden" for="q">Search</label>
-      <input id="q" type="text" name="q" placeholder="Search">
-      <button type="submit">Go</button>
+      <input id="q" type="search" name="q" placeholder="Search">
+      <button type="submit" class="visually-hidden">Search</button>
     </form>
   </nav>
 </header>
@@ -214,71 +219,73 @@ footer { margin-top: var(--space-12); padding-block: var(--space-5) var(--space-
         <time datetime="2026-12-07">2026-12-07</time>
         <p class="act"><a class="download" href="https://sqlite.org/download.html">Download</a> <a href="https://sqlite.org/chronology.html">Prior Releases</a></p>
       </section>
+
+      <section class="sponsors" aria-labelledby="sp">
+        <h2 id="sp">Sponsors</h2>
+        <p>SQLite is made possible in part by sponsors and <a href="https://sqlite.org/consortium.html">SQLite Consortium</a> members, including:</p>
+        <ul class="marks" id="marks">
+          <li><a href="https://www.techatbloomberg.com/"><img class="tall" src="assets/bloomberg.png" alt="Bloomberg" width="1261" height="510"></a></li>
+          <li><a href="https://www.bentley.com/"><img src="assets/bentley.gif" alt="Bentley" width="250" height="61"></a></li>
+          <li><a href="http://www.nds-association.org/"><img src="assets/nds.png" alt="NDS" width="255" height="52"></a></li>
+          <li><a href="https://www.expensify.com/"><img src="assets/expensify.png" alt="Expensify" width="500" height="111"></a></li>
+        </ul>
+      </section>
     </div>
 
     <nav class="index" aria-labelledby="cl">
       <h2 id="cl">Common Links</h2>
       <div class="cols">
-        <div>
-        <ul>
+        <ul class="g-feat">
           <li><a href="https://sqlite.org/features.html">Features</a></li>
           <li><a href="https://sqlite.org/whentouse.html">When to use SQLite</a></li>
           <li><a href="https://sqlite.org/quickstart.html">Getting Started</a></li>
           <li><a href="https://sqlite.org/fiddle">Try it live!</a></li>
         </ul>
-        <ul>
-          <li class="head"><a href="https://sqlite.org/lang.html">SQL Syntax</a></li>
-          <li><a href="https://sqlite.org/pragma.html#toc">Pragmas</a></li>
-          <li><a href="https://sqlite.org/lang_corefunc.html">SQL functions</a></li>
-          <li><a href="https://sqlite.org/lang_datefunc.html">Date &amp; time functions</a></li>
-          <li><a href="https://sqlite.org/lang_aggfunc.html#aggfunclist">Aggregate functions</a></li>
-          <li><a href="https://sqlite.org/windowfunctions.html#biwinfunc">Window functions</a></li>
-          <li><a href="https://sqlite.org/lang_mathfunc.html">Math functions</a></li>
-          <li><a href="https://sqlite.org/json1.html">JSON functions</a></li>
+        <ul class="g-sql">
+          <li><a href="https://sqlite.org/lang.html">SQL Syntax</a>
+            <ul>
+              <li><a href="https://sqlite.org/pragma.html#toc">Pragmas</a></li>
+              <li><a href="https://sqlite.org/lang_corefunc.html">SQL functions</a></li>
+              <li><a href="https://sqlite.org/lang_datefunc.html">Date &amp; time functions</a></li>
+              <li><a href="https://sqlite.org/lang_aggfunc.html#aggfunclist">Aggregate functions</a></li>
+              <li><a href="https://sqlite.org/windowfunctions.html#biwinfunc">Window functions</a></li>
+              <li><a href="https://sqlite.org/lang_mathfunc.html">Math functions</a></li>
+              <li><a href="https://sqlite.org/json1.html">JSON functions</a></li>
+            </ul></li>
         </ul>
-        <ul>
-          <li class="head"><a href="https://sqlite.org/c3ref/intro.html">C/C++ Interface Spec</a></li>
-          <li><a href="https://sqlite.org/cintro.html">Introduction</a></li>
-          <li><a href="https://sqlite.org/c3ref/funclist.html">List of C-language APIs</a></li>
+        <ul class="g-capi">
+          <li><a href="https://sqlite.org/c3ref/intro.html">C/C++ Interface Spec</a>
+            <ul>
+              <li><a href="https://sqlite.org/cintro.html">Introduction</a></li>
+              <li><a href="https://sqlite.org/c3ref/funclist.html">List of C-language APIs</a></li>
+            </ul></li>
         </ul>
-        </div>
-        <div>
-        <ul>
-          <li class="head">Other bindings:</li>
-          <li><a href="https://sqlite.org/tclsqlite.html">Tcl</a></li>
-          <li><a href="https://sqlite.org/android">Android</a></li>
-          <li><a href="https://system.data.sqlite.org">C#</a></li>
-          <li><a href="https://sqlite.org/wasm">JavaScript/WASM</a></li>
+        <ul class="g-bind">
+          <li>Other bindings:
+            <ul>
+              <li><a href="https://sqlite.org/tclsqlite.html">Tcl</a></li>
+              <li><a href="https://sqlite.org/android">Android</a></li>
+              <li><a href="https://system.data.sqlite.org">C#</a></li>
+              <li><a href="https://sqlite.org/wasm">JavaScript/WASM</a></li>
+            </ul></li>
         </ul>
-        <ul>
+        <ul class="g-help">
           <li><a href="https://sqlite.org/cli.html">The CLI (Command-Line Interface)</a></li>
           <li><a href="https://sqlite.org/quirks.html">Quirks and Gotchas</a></li>
           <li><a href="https://sqlite.org/faq.html">Frequently Asked Questions</a></li>
         </ul>
-        <ul>
+        <ul class="g-proj">
           <li><a href="https://www.sqlite.org/src/timeline">Commit History</a></li>
-          <li><a href="https://sqlite.org/chronology.html">Prior Releases</a></li>
           <li><a href="https://www.sqlite.org/src/wiki?name=Bug+Reports">Bugs</a></li>
           <li><a href="https://sqlite.org/news.html">News</a></li>
         </ul>
-        </div>
       </div>
     </nav>
   </div>
 
-  <section class="sponsors" aria-labelledby="sp">
-    <h2 id="sp" class="visually-hidden">Sponsors</h2>
-    <p>SQLite is made possible in part by sponsors and <a href="https://sqlite.org/consortium.html">SQLite Consortium</a> members, including:</p>
-    <ul class="marks" id="marks">
-      <li><a href="https://www.techatbloomberg.com/"><img class="tall" src="assets/bloomberg.png" alt="Bloomberg" width="1261" height="510"></a></li>
-      <li><a href="https://www.bentley.com/"><img src="assets/bentley.gif" alt="Bentley" width="250" height="61"></a></li>
-      <li><a href="http://www.nds-association.org/"><img src="assets/nds.png" alt="NDS" width="255" height="52"></a></li>
-      <li><a href="https://www.expensify.com/"><img src="assets/expensify.png" alt="Expensify" width="500" height="111"></a></li>
-    </ul>
-  </section>
 </main>
 
-<footer class="container">Unofficial design concept. Not affiliated with SQLite.</footer>
+<footer class="container"><p>Unofficial design concept. Not affiliated with SQLite.</p></footer>
 
 <script>
   /* the old page shuffled its sponsors on every load; so does this one */

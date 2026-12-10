@@ -32,6 +32,7 @@
   --color-yellow: oklch(88% 0.18 95);
   --color-black: oklch(19% 0.01 285);
   --color-white: oklch(100% 0 0);
+  --color-legal: oklch(88% 0 0); --color-legal-2: oklch(80% 0 0);
   --font-display: "Lilita One", ui-rounded, system-ui, sans-serif; --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
   --radius-card: 0; --radius-pill: 999px; --rule-hair: 2px; --shadow-card: none;
   --tracking-display: 0;
@@ -70,9 +71,10 @@ h4 { font-family: var(--font-body); font-weight: 800; font-size: var(--text-lg);
 .top__logo img { height: 58px; width: auto; }
 .nav { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-weight: 600; }
 .nav a { text-decoration: none; padding: 8px 0; position: relative; display: inline-block; }
-.nav a::after { content: ""; position: absolute; left: 50%; bottom: -2px; width: 12px; height: 0; margin-left: -6px; border-radius: var(--pillar-top); background: var(--color-magenta); transition: height var(--dur-short) var(--ease-out); }
-.nav a:hover::after, .nav a:focus-visible::after { height: 10px; }
-.top__call { margin-left: auto; text-align: right; line-height: 1.25; }
+.nav a { white-space: nowrap; }
+.nav a::after { content: ""; position: absolute; left: 50%; bottom: -2px; width: 12px; height: 10px; margin-left: -6px; border-radius: var(--pillar-top); background: var(--color-magenta); transform: scaleY(0); transform-origin: bottom; transition: transform var(--dur-short) var(--ease-out); }
+.nav a:hover::after, .nav a:focus-visible::after { transform: scaleY(1); }
+.top__call { margin-left: auto; text-align: right; line-height: 1.25; white-space: nowrap; }
 .top__call a { text-decoration: none; }
 .top__phone { font-weight: 800; font-size: var(--text-xl); }
 .top__wa { font-size: var(--text-sm); text-decoration: underline !important; }
@@ -80,7 +82,7 @@ h4 { font-family: var(--font-body); font-weight: 800; font-size: var(--text-lg);
 
 /* beat 1: the lead deal on paisley, the search standing under it */
 .paisley { background: var(--color-black) var(--paisley) center / 960px repeat; }
-.hero { position: relative; min-height: calc(100vh - 88px); max-height: 812px; display: grid; grid-template-rows: 1fr auto; }
+.hero { position: relative; display: grid; grid-template-rows: auto auto; }
 .hero__lead { display: grid; grid-template-columns: minmax(0, 66%) minmax(0, 1fr); align-items: start; padding-top: 8px; }
 .hero__lead img { width: auto; max-width: 100%; max-height: max(360px, calc(100svh - 318px)); }
 .hero__lead a { display: block; border-radius: 12px; }
@@ -103,6 +105,8 @@ h4 { font-family: var(--font-body); font-weight: 800; font-size: var(--text-lg);
 .search__row > * { min-width: 0; }
 .field select { width: 100%; min-width: 0; appearance: none; height: 52px; border: 2px solid var(--color-black); border-radius: 26px 26px 6px 6px; padding: 0 40px 0 18px; background: var(--color-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0h12L6 8z' fill='%23cf1c97'/%3E%3C/svg%3E") right 18px center no-repeat; color: var(--color-ink); font-size: var(--text-md); cursor: pointer; }
 .field select:hover { border-color: var(--color-magenta); }
+.field select:focus-visible { outline: 3px solid var(--color-magenta); outline-offset: 2px; }
+.skip:focus { position: absolute; left: 16px; top: 16px; width: auto; height: auto; clip-path: none; z-index: 400; background: var(--color-white); color: var(--color-ink); padding: 12px 16px; outline: 3px solid var(--color-magenta); }
 .search .pill { height: 52px; font-size: var(--text-lg); }
 
 /* section heads */
@@ -225,11 +229,11 @@ details p { padding: 0 0 18px; color: var(--color-ink-2); }
 
 /* footer */
 .foot { padding: 72px 0; }
-.foot__panel { background: var(--color-black); color: var(--color-white); padding: 48px; border-radius: 40px 40px 0 0; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; }
+.foot__panel { background: var(--color-black); color: var(--color-white); padding: 48px; border-radius: 40px 40px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
 .foot__panel h2 { font-family: var(--font-body); font-weight: 800; font-size: var(--text-md); margin-bottom: 10px; }
 .foot__panel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: var(--text-sm); }
-.foot__legal { grid-column: 1 / -1; font-size: var(--text-xs); line-height: 1.55; max-width: none; color: oklch(88% 0 0); }
-.foot__unofficial { grid-column: 1 / -1; font-size: var(--text-xs); color: oklch(80% 0 0); }
+.foot__legal { grid-column: 1 / -1; font-size: var(--text-xs); line-height: 1.55; max-width: none; color: var(--color-legal); }
+.foot__unofficial { grid-column: 1 / -1; font-size: var(--text-xs); color: var(--color-legal-2); }
 
 /* rough pass: headings and figures only */
 .rough .support, .rough .callbox__panel p, .rough .ling blockquote { visibility: hidden; }
@@ -244,6 +248,18 @@ details p { padding: 0 0 18px; color: var(--color-ink-2); }
   .peak .container { grid-template-columns: 380px minmax(0, 1fr); gap: 48px; }
 }
 
+/* header collapses below the width six links and the phone fit in */
+@media (max-width: 68rem) {
+  .nav, .top__call { display: none; }
+  .menu { display: flex; margin-left: auto; align-items: center; gap: 10px; }
+  .top { position: relative; }
+  .menu__call { display: inline-grid; place-items: center; height: 44px; padding: 0 14px; border-radius: 22px 22px 6px 6px; background: var(--color-magenta); color: var(--color-white); font-weight: 800; text-decoration: none; }
+  .menu details { border: 0; }
+  .menu summary { height: 44px; padding: 0 14px; border: 2px solid var(--color-black); border-radius: 22px 22px 6px 6px; font-weight: 800; align-items: center; }
+  .menu summary::after { display: none; }
+  .menu ul { position: absolute; left: 0; right: 0; top: 100%; z-index: 100; background: var(--color-white); list-style: none; margin: 0; padding: 12px var(--gutter) 20px; display: grid; gap: 2px; border-bottom: var(--baseline); }
+  .menu ul a { display: block; padding: 12px 0; font-weight: 700; text-decoration: none; }
+}
 /* phone */
 @media (max-width: 47.5rem) {
   :root { --gutter: 18px; --bar-h: 96px; --bar-w: 56px; --gap-section: 96px; }
@@ -252,8 +268,7 @@ details p { padding: 0 0 18px; color: var(--color-ink-2); }
   .price--giant { font-size: 3.1rem; }
   .top .container { height: 64px; gap: 12px; }
   .top__logo img { height: 40px; }
-  .nav, .top__call { display: none; }
-  .menu { display: flex; margin-left: auto; align-items: center; gap: 10px; }
+
   .menu__call { display: inline-grid; place-items: center; height: 44px; padding: 0 14px; border-radius: 22px 22px 6px 6px; background: var(--color-magenta); color: var(--color-white); font-weight: 800; text-decoration: none; }
   .menu details { border: 0; position: static; }
   .menu summary { height: 44px; padding: 0 14px; border: 2px solid var(--color-black); border-radius: 22px 22px 6px 6px; font-weight: 800; align-items: center; }
@@ -262,20 +277,20 @@ details p { padding: 0 0 18px; color: var(--color-ink-2); }
   .menu ul a { display: block; padding: 10px 0; font-weight: 700; text-decoration: none; }
   .top { position: relative; }
   .hero { min-height: 0; max-height: none; }
-  .hero__lead { grid-template-columns: 1fr; padding-top: 12px; }
+  .hero__lead { grid-template-columns: minmax(0, 1fr); padding-top: 12px; }
   .hero__note { justify-self: start; justify-items: start; text-align: left; margin: 8px 0 60px; }
   .hero__note img { width: 158px; height: auto; }
   .search { padding: 0 18px 24px; border-radius: 28px 28px 0 0; }
   .search__tabs { left: 18px; }
   .search__tabs label { padding: 10px 18px 8px; font-size: var(--text-md); }
-  .search__row { grid-template-columns: 1fr 1fr; }
+  .search__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .search__row .toggle, .search .pill { grid-column: 1 / -1; }
-  .head { grid-template-columns: 1fr; gap: 16px; }
+  .head { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .key { flex-wrap: wrap; gap: 12px 18px; }
   .lanes { padding-top: 72px; }
-  .lanes ul, .lanes .lane__line { grid-template-columns: 1fr; }
+  .lanes ul, .lanes .lane__line { grid-template-columns: minmax(0, 1fr); }
   .lanes .lane__line { display: none; }
-  .headline-deals ul { grid-template-columns: 1fr; }
+  .headline-deals ul { grid-template-columns: minmax(0, 1fr); }
   .deal { grid-template-columns: 112px minmax(0, 1fr) auto; grid-template-areas: "car name price" "bars bars bars" "go go go"; gap: 0 12px; padding-top: 28px; }
   .deal__car { grid-area: car; width: 112px; margin: 0; align-self: center; }
   .deal__name { grid-area: name; padding: 0; }
@@ -287,33 +302,33 @@ details p { padding: 0 0 18px; color: var(--color-ink-2); }
   .bars .tick { width: calc(var(--bar-w) + 48px); }
   .bars::after { left: 0; right: 0; }
   .deal .pill { grid-area: go; margin: 14px 0 0; justify-self: start; }
-  .dealist--c { grid-template-columns: 1fr; }
+  .dealist--c { grid-template-columns: minmax(0, 1fr); }
   .deal--c { grid-template-columns: 96px minmax(0, 1fr) auto; grid-template-areas: "car name price" "bars bars bars"; }
   .deal--c .deal__car { width: 96px; margin: 0; }
   .deal--c .deal__name, .deal--c .deal__price { padding: 0; }
   .bars--c { --bar-h: 72px; }
   .silent .container { min-height: 0; padding-block: 72px; }
   .peak { padding-top: 72px; }
-  .peak .container { grid-template-columns: 1fr; gap: 40px; }
+  .peak .container { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .ling { border-radius: 180px 180px 0 0; padding: 72px 28px 32px; }
-  .callbox__panel { grid-template-columns: 1fr; padding: 28px 22px; }
+  .callbox__panel { grid-template-columns: minmax(0, 1fr); padding: 28px 22px; }
   .proof { flex-wrap: wrap; gap: 20px; }
-  .road__wrap { grid-template-columns: 1fr; gap: 40px; }
+  .road__wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .steps { height: 420px; gap: 8px; margin-top: 120px; }
   .step { padding: 22px 8px 12px; border-radius: 60px 60px 0 0; }
   .step b { font-size: 1.125rem; }
   .step span { display: none; }
   .step--4 img { width: 170px; left: auto; right: 0; transform: none; }
-  .ref { grid-template-columns: 1fr; gap: 64px; padding-block: 88px; }
+  .ref { grid-template-columns: minmax(0, 1fr); gap: 64px; padding-block: 88px; }
   .brands { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .foot__panel { grid-template-columns: 1fr; padding: 32px 22px; }
+  .foot__panel { grid-template-columns: minmax(0, 1fr); padding: 32px 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .pill:hover, .lanes li a:hover img { transform: none; } }
 
 </style>
 </head>
 <body class="">
-<a class="visually-hidden" href="#search">Skip to the deal search</a>
+<a class="visually-hidden skip" href="#search">Skip to the deal search</a>
 <header class="top">
   <div class="container">
     <a class="top__logo" href="https://www.lingscars.com/"><img src="assets/logo.png" alt="LINGsCARS.com, no-nonsense car leasing" width="800" height="255"></a>

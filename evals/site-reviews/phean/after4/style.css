@@ -217,7 +217,7 @@ a:hover { text-decoration-thickness: 2px; }
 .lit .why { color: var(--color-on-dark-2); font-size: 0.9375rem; }
 
 /* ---------- 7. the peak: decisions at dusk ---------- */
-.peak { background: var(--color-dusk-2); position: relative; padding-top: 96px; padding-bottom: 120px; }
+.peak { background: linear-gradient(var(--color-dusk-2) 75%, var(--color-night)); position: relative; padding-top: 96px; padding-bottom: 120px; }
 .peak .scene { position: relative; height: 760px; }
 .peak .scene img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; -webkit-mask-image: linear-gradient(transparent, var(--color-ink) 10%, var(--color-ink) 80%, transparent); mask-image: linear-gradient(transparent, var(--color-ink) 10%, var(--color-ink) 80%, transparent); }
 .peak .over { position: absolute; inset: 0 0 auto 0; padding-top: 32px; }
@@ -303,6 +303,7 @@ a:hover { text-decoration-thickness: 2px; }
 .close .opt.first { background: var(--color-accent); color: var(--color-accent-ink); }
 .close .opt.first b { color: var(--color-accent-ink); }
 .close .opt.first:hover { background: var(--color-ink); }
+.close .opt span { white-space: nowrap; }
 .close .opt code { font-size: 0.8125rem; color: var(--color-muted); margin-left: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ---------- footer ---------- */
@@ -368,7 +369,8 @@ a:hover { text-decoration-thickness: 2px; }
   .close { height: 820px; }
   .close .scene img { transform: scale(1.4); transform-origin: 92% 40%; object-position: 85% 30%; }
   .close .req { top: 56px; padding: 24px 20px; }
-  .close .opt code { display: none; }
+  .close .opt span { white-space: nowrap; }
+.close .opt code { display: none; }
   .foot .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .foot .about { grid-column: 1 / -1; }
   .foot .blog { grid-template-columns: minmax(0, 1fr); }

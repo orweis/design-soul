@@ -34,7 +34,7 @@
   --gap-block: 64px;
   --gap-beat: 160px;
 
-  --size-xl: 3.25rem;
+  --size-xl: 3rem;
   --size-l: 2.125rem;
   --size-body: 1.0625rem;
   --size-small: 0.875rem;
@@ -172,11 +172,12 @@ pre.json { color: var(--color-ink-2); }
 .act { display: flex; align-items: center; gap: var(--gap-group); margin-top: var(--gap-group); font-size: var(--size-small); }
 
 /* 1. Opening */
-.opening { padding-top: 72px; }
-.opening .cross { --cross-y: 368px; margin-top: -72px; }
-.opening .cross .arrow { top: calc(72px + var(--cross-y)); }
+.opening { padding-top: 48px; }
+.request .evaluate { margin-top: 20px; }
+.opening .cross { margin-top: -48px; }
+.opening .cross .arrow { top: var(--open-arrow, 640px); }
 .opening .lede { margin-top: var(--gap-group); }
-.request { margin-top: 48px; }
+.request { margin-top: 32px; }
 .kv { display: grid; grid-template-columns: max-content max-content; gap: 6px 20px; align-items: center; font-family: var(--font-mono); font-size: var(--size-code); }
 .kv label { color: var(--color-ink-2); }
 .kv select, .kv input, .inline {
@@ -184,14 +185,16 @@ pre.json { color: var(--color-ink-2); }
   border: 1px solid var(--color-rule); padding: 3px 6px; min-height: 30px;
 }
 .kv input { width: 7.5em; }
-.opening .decide { padding-top: 8px; }
-.proof { grid-column: 1 / -1; grid-row: 2; position: relative; z-index: 1; background: var(--color-paper); margin-top: 56px; padding-block: 20px 8px; }
+.opening .decide { padding-top: 250px; }
+.proof { grid-column: 1 / -1; grid-row: 2; position: relative; z-index: 1; background: var(--color-paper); margin-top: 40px; padding-block: 16px 8px; }
 .event { font-size: 0.9375rem; font-weight: 600; margin-bottom: 20px; }
 .marks { list-style: none; padding: 12px 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 18px 28px; align-items: center; background: var(--color-marks-ground); }
 .marks li { display: flex; justify-content: center; }
 .marks img { height: 26px; width: auto; max-width: 112px; object-fit: contain; }
-.marks img.m-wide { height: 44px; }
-.marks img.m-long { height: 16px; max-width: 120px; }
+.marks img.m-s { height: 22px; }
+.marks img.m-l { height: 34px; }
+.marks img.m-xl { height: 44px; }
+.marks img.m-long { height: 15px; max-width: 120px; }
 .cncf-line { font-size: var(--size-small); color: var(--color-muted); margin-top: 16px; }
 
 /* 2. Before */
@@ -263,7 +266,7 @@ pre.json { color: var(--color-ink-2); }
 /* 7. Ending: the first frame answered */
 .ending { padding-block: 176px 160px; }
 .ending .lede { margin-top: var(--gap-group); }
-.ending .cross { --cross-y: 92px; }
+.ending .cross { --cross-y: 64px; }
 .doors { list-style: none; padding: 0; display: grid; gap: 36px; padding-top: 52px; }
 .doors li { display: grid; grid-template-columns: 28px minmax(0, 1fr) max-content; gap: 18px; align-items: start; }
 .doors li img { width: 28px; height: 28px; margin-top: 2px; }
@@ -315,7 +318,7 @@ pre.json { color: var(--color-ink-2); }
   .proof { grid-row: auto; margin-top: 48px; }
   .marks { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 18px; }
   .marks img { height: 20px; max-width: 76px; }
-  .marks img.m-wide { height: 34px; }
+  .marks img.m-s { height: 17px; } .marks img.m-l { height: 26px; } .marks img.m-xl { height: 34px; }
   .marks img.m-long { height: 11px; }
   .layers-head { margin-bottom: 56px; }
   .silent { padding-block: 64px 96px; }

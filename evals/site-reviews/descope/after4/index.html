@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Descope — Identity journeys for customers and AI agents (unofficial concept)</title>
+<title>Descope: identity journeys for customers and AI agents (unofficial concept)</title>
+<meta name="description" content="Unofficial redesign concept of the Descope home page: identity journeys drawn as one flow of screens, conditions, actions and connectors.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* Hallmark · shape: one sign-in flow, top to bottom · genre: developer product · theme: custom · job: sign up · idea: "The flow is the orchestration: the page is one Descope flow, each section a typed block wired to the next, ending where a session is issued." · vibe: "a flow you can read from Start to End"
  * paper: oklch(97.2% 0.006 240) and oklch(15.5% 0.02 255) (Descope's own navy, from the logo ink) · accent: oklch(88% 0.11 190) (Descope's button cyan) · display: Inter · body: Inter · hero: the headline as the flow's Start, the page's own flow drawn whole beneath it · nav: brand header with banner · footer: full link columns · imagery: the product (Descope's own canvas renders), customers' marks, G2 badges · signature: the page's flow map, lit to End at the bottom
@@ -31,7 +32,7 @@
   --live-on-light:#007FA8;   /* the same signal on the light ground */
   --wire:#8A9AB0;            /* an idle wire on light */
   --wire-dark:#3E5070;       /* an idle wire on dark */
-  --k-screen:#2F6FEB; --k-action:#8B5CF6; --k-condition:#14A36A; --k-connector:#E07B12;
+  --k-screen:#2F6FEB; --k-action:oklch(56% 0.2 295); --k-condition:#14A36A; --k-connector:#E07B12;
   --k-screen-d:#5B92FF; --k-action-d:#A98BFF; --k-condition-d:#3DD68C; --k-connector-d:#FF9F43;
   --port:10px;
   --blk-r:16px; --blk-border:1.5px;
@@ -45,8 +46,9 @@ html{scroll-padding-top:120px}
 body{font-size:var(--size-body);line-height:1.5;background:var(--canvas);color:var(--canvas-ink)}
 a{color:inherit}
 .wrap{max-width:1440px;margin-inline:auto;padding-inline:var(--gutter);position:relative}
-.skip{position:absolute;left:-9999px;top:0}
-.skip:focus{left:16px;top:8px;z-index:999;background:#fff;color:#000;padding:8px 12px;border-radius:8px}
+.skip{position:absolute;left:16px;top:8px;z-index:999;background:#FBFCFD;color:#0A101A;padding:8px 12px;border-radius:8px;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.skip:focus{clip-path:none;width:auto;height:auto}
+b,strong{font-weight:600}
 
 /* ---------- banner and header ---------- */
 .banner{background:var(--canvas);color:var(--canvas-muted);font-size:var(--size-small);text-align:center;padding:10px 16px;border-bottom:1px solid #1B2738}
@@ -58,15 +60,16 @@ a{color:inherit}
 .hdr .logo img{height:34px;width:auto}
 .nav{display:flex;gap:28px;font-size:15px;color:#C9D3E0;white-space:nowrap}
 .nav a{text-decoration:none}
-.nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:6px}
+.nav a:hover{color:#FBFCFD;text-decoration:underline;text-underline-offset:6px}
 .hdr .sp{flex:1}
 .login{font-size:15px;text-decoration:none;color:#C9D3E0;white-space:nowrap}
-.login:hover{color:#fff;text-decoration:underline}
+.login:hover{color:#FBFCFD;text-decoration:underline}
 .pill{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;transition:background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out)}
 .pill .arr{display:inline-block;transition:transform var(--dur-short) var(--ease-out)}
 .pill:hover .arr{transform:translateX(3px)}
 .pill.go{background:var(--live);color:var(--canvas)}
 .pill.go:hover{background:#B5F7F2}
+.pill:active{transform:translateY(1px)}
 .pill.ghost{border:1px solid var(--canvas-line);color:var(--canvas-ink)}
 .pill.ghost:hover{border-color:var(--canvas-muted)}
 .light .pill.ghost{border-color:var(--color-rule);color:var(--color-ink)}
@@ -83,7 +86,8 @@ a{color:inherit}
 /* ---------- the block: the page's one shape ---------- */
 .blk{position:relative;border:var(--blk-border) solid var(--kc, var(--canvas-line));border-radius:var(--blk-r);background:var(--canvas-2)}
 .light .blk{background:var(--color-paper-2)}
-.blk-kind{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--kc)}
+.blk-kind{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;color:var(--color-ink)}
+.dark .blk-kind{color:var(--canvas-ink)}
 .blk-kind .sq{width:22px;height:22px;border-radius:6px;background:var(--kc);display:inline-grid;place-items:center}
 .blk-kind .sq svg{width:13px;height:13px}
 .blk-kind .no{font-weight:500;color:var(--canvas-muted)}
@@ -138,17 +142,17 @@ h2{font-size:var(--size-head);line-height:1.08;letter-spacing:-0.02em;font-weigh
 .map.done a{border-color:var(--live)}
 
 /* ---------- 2. marks ---------- */
-.marks-band{position:relative;z-index:3;background:var(--canvas)}
-.marks{padding:72px 0 120px;display:grid;grid-template-columns:4fr 8fr;gap:64px;align-items:start}
+.marks-band{position:relative;z-index:3;background:var(--canvas);color:var(--canvas-ink)}
+.marks{padding:72px 0 120px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:start}
 .marks p{font-size:20px;color:var(--canvas-muted);max-width:14em}
 .marks p b{color:var(--canvas-ink);font-weight:600}
-.marks ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:44px 40px;align-items:center}
+.marks ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:44px 40px;align-items:center}
 .marks li{display:flex;align-items:center;justify-content:center;height:40px}
 .marks img{max-height:30px;max-width:118px;width:auto;opacity:.82}
 
 /* ---------- 3. canvas (Screen) ---------- */
 .canvas{padding:var(--t3) 0 96px}
-.canvas .wrap{display:grid;grid-template-columns:600px 1fr;gap:72px;align-items:start}
+.canvas .wrap{display:grid;grid-template-columns:600px minmax(0,1fr);gap:72px;align-items:start}
 .canvas .blk{padding:44px 48px 48px}
 .canvas h2{margin-top:24px}
 .canvas .lede{margin-top:20px}
@@ -193,7 +197,7 @@ h2{font-size:var(--size-head);line-height:1.08;letter-spacing:-0.02em;font-weigh
 
 /* ---------- 5. Action ---------- */
 .act{padding:var(--t3) 0 140px}
-.act .wrap{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:start}
+.act .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:start}
 .act .intro h2{max-width:10em}
 .act .intro .lede{margin-top:20px}
 .act .intro .fig{margin-top:56px}
@@ -210,7 +214,7 @@ h2{font-size:var(--size-head);line-height:1.08;letter-spacing:-0.02em;font-weigh
 
 /* ---------- 6. Connector ---------- */
 .con{padding:var(--t3) 0 150px}
-.con .wrap{display:grid;grid-template-columns:7fr 5fr;gap:72px;align-items:start}
+.con .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px;align-items:start}
 .con .blk{padding:44px 48px 48px}
 .con h2{margin-top:24px;max-width:13em}
 .con .lede{margin-top:20px}
@@ -220,13 +224,13 @@ h2{font-size:var(--size-head);line-height:1.08;letter-spacing:-0.02em;font-weigh
 .con .uses p{color:var(--color-muted);font-size:16px;margin-top:6px}
 .con .uses a{display:inline-block;margin-top:10px;font-size:16px}
 .con .side{padding-top:40px}
-.con .num{font-size:var(--size-display);font-weight:600;letter-spacing:-0.03em;line-height:1;color:var(--color-ink)}
+.con .num{font-variant-numeric:tabular-nums;font-size:var(--size-display);font-weight:600;letter-spacing:-0.03em;line-height:1;color:var(--color-ink)}
 .con .side p{color:var(--color-muted);margin-top:12px;max-width:18em}
 .con .fig{margin-top:56px}
 
 /* ---------- 7. In your app ---------- */
 .dev{padding:var(--t3) 0 170px}
-.dev .wrap{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:start}
+.dev .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:start}
 .dev .lede{margin-top:20px}
 .ways{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:28px}
 .ways b{display:block;font-size:18px}
@@ -281,11 +285,11 @@ h2{font-size:var(--size-head);line-height:1.08;letter-spacing:-0.02em;font-weigh
 
 /* ---------- footer ---------- */
 footer{background:#070B12;color:var(--canvas-muted);padding:120px 0 48px;font-size:15px}
-footer .cols{display:grid;grid-template-columns:2.2fr 1.4fr 1fr 1fr 1fr 1fr 1fr;gap:32px}
+footer .cols{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.4fr) repeat(5,minmax(0,1fr));gap:32px}
 footer h3{font-size:14px;color:var(--canvas-ink);font-weight:600}
 footer ul{list-style:none;margin:14px 0 0;padding:0;line-height:2}
 footer a{text-decoration:none}
-footer a:hover{color:#fff;text-decoration:underline}
+footer a:hover{color:#FBFCFD;text-decoration:underline}
 footer .chat{display:inline-flex;margin-top:24px}
 footer .base{margin-top:80px;padding-top:28px;border-top:1px solid #1B2738;display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
 footer .soc{display:flex;gap:18px}
@@ -293,7 +297,7 @@ footer .soc{display:flex;gap:18px}
 
 .fab{opacity:0;visibility:hidden;transition:opacity var(--dur-short)}
 .fab.on{opacity:1;visibility:visible}
-.fab{position:fixed;right:20px;bottom:20px;z-index:250;display:inline-flex;align-items:center;gap:10px;background:#fff;color:#0A101A;border-radius:999px;padding:10px 16px 10px 12px;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.fab{position:fixed;right:20px;bottom:20px;z-index:250;display:inline-flex;align-items:center;gap:10px;background:#FBFCFD;color:#0A101A;border-radius:999px;padding:10px 16px 10px 12px;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 1px 0 rgba(0,0,0,.2)}
 .fab img{width:22px;height:22px}
 
 /* ---------- phone ---------- */
@@ -310,7 +314,7 @@ footer .soc{display:flex;gap:18px}
   .canvas .wrap,.act .wrap,.con .wrap,.dev .wrap{grid-template-columns:1fr}
   .canvas .fig{margin-top:0}
   .marks{grid-template-columns:1fr}
-  .marks ul{grid-template-columns:repeat(3,1fr)}
+  .marks ul{grid-template-columns:repeat(3,minmax(0,1fr))}
   .voices .field{columns:2}
   footer .cols{grid-template-columns:1fr 1fr 1fr}
 }
@@ -327,7 +331,7 @@ footer .soc{display:flex;gap:18px}
   .map-wrap{overflow-x:auto;margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);scrollbar-width:none}
   .map-1{margin-top:56px}
   .map a{padding:10px 12px;font-size:14px}
-  .marks ul{grid-template-columns:repeat(3,1fr);gap:28px 20px}
+  .marks ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}
   .marks img{max-width:92px;max-height:24px}
   .canvas .blk,.cond .blk,.act .blk,.con .blk{padding:28px 22px 32px}
   .branches svg.split{display:none}
@@ -351,6 +355,7 @@ footer .soc{display:flex;gap:18px}
   .fab span{display:none}
   .fab{padding:10px}
 }
+@media (max-width: 400px){ .hdr .pill{padding:0 12px;font-size:14px} .hdr .pill .arr{display:none} }
 @media (prefers-reduced-motion: reduce){ .pill .arr{transition:none} }
 </style>
 </head>
@@ -399,7 +404,7 @@ footer .soc{display:flex;gap:18px}
 <section class="dark start" id="start" aria-labelledby="h-start">
   <div class="wrap">
     <h1 id="h-start">Identity journeys for customers and AI agents</h1>
-    <p class="lede">Draw sign-up, login, MFA, SSO and step-up as one flow of screens, conditions, actions and connectors, for your customers, partners, AI agents and MCP servers. Then change it without touching your codebase.</p>
+    <p class="lede">Draw sign-up, login, MFA and SSO as one flow for your customers, partners and AI agents. Change it without touching your codebase.</p>
     <div class="acts">
       <a class="pill go" href="https://www.descope.com/sign-up">Sign up <span class="arr" aria-hidden="true">→</span></a>
       <a class="pill ghost" href="https://www.youtube.com/@descope">Video overview <span class="arr" aria-hidden="true">→</span></a>
@@ -454,7 +459,7 @@ footer .soc{display:flex;gap:18px}
   <div class="wrap">
     <div class="blk k-screen" data-in="0.18" data-out="0.82">
       <span class="port in" style="left:18%"></span>
-      <div class="blk-kind"><span class="sq"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="2.5" width="11" height="9" rx="1.5" fill="none" stroke="#fff" stroke-width="1.6"/></svg></span>Screen <span class="no">01</span></div>
+      <div class="blk-kind"><span class="sq"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="2.5" width="11" height="9" rx="1.5" fill="none" stroke="#FBFCFD" stroke-width="1.6"/></svg></span>Screen <span class="no">01</span></div>
       <h2 id="h-canvas">Draw the journey. The flow is the orchestration.</h2>
       <p class="lede">Add signup, login, MFA, SSO, step-up and a whole lot more by joining blocks on one canvas. The same flow governs the screens your users see and the logic behind them.</p>
       <ul class="kinds">
@@ -483,7 +488,7 @@ footer .soc{display:flex;gap:18px}
   <div class="wrap">
     <div class="blk k-condition">
       <span class="port in" style="left:62%"></span>
-      <div class="blk-kind"><span class="sq"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V7M7 7L2.5 2.5M7 7l4.5-4.5M1.8 5V1.8H5M12.2 5V1.8H9" fill="none" stroke="#fff" stroke-width="1.6"/></svg></span>Condition <span class="no">02</span></div>
+      <div class="blk-kind"><span class="sq"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V7M7 7L2.5 2.5M7 7l4.5-4.5M1.8 5V1.8H5M12.2 5V1.8H9" fill="none" stroke="#FBFCFD" stroke-width="1.6"/></svg></span>Condition <span class="no">02</span></div>
       <h2 id="h-who">One platform for all your external identities. Who is signing in?</h2>
       <div class="branches">
         <svg class="split" viewBox="0 0 1240 110" preserveAspectRatio="none" aria-hidden="true">
@@ -535,7 +540,7 @@ footer .soc{display:flex;gap:18px}
     </div>
     <div class="blk k-action">
       <span class="port in" style="left:30%"></span>
-      <div class="blk-kind"><span class="sq"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M8 1L3 8h4l-1 5 5-7H7l1-5z" fill="#fff"/></svg></span>Action <span class="no">03</span> · choose a method</div>
+      <div class="blk-kind"><span class="sq"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M8 1L3 8h4l-1 5 5-7H7l1-5z" fill="#FBFCFD"/></svg></span>Action <span class="no">03</span> · choose a method</div>
       <ul class="methods">
         <li><a href="https://www.descope.com/use-cases/magic-links"><b>Magic links</b><i>Take me there</i><span>One-click signup and login over email or SMS.</span></a></li>
         <li class="on"><a href="https://www.descope.com/use-cases/passkeys"><b>Passkeys</b><i>Take me there</i><span>Let users log in the same way they unlock their device.</span></a></li>
@@ -559,7 +564,7 @@ footer .soc{display:flex;gap:18px}
   <div class="wrap">
     <div class="blk k-connector">
       <span class="port in" style="left:22%"></span>
-      <div class="blk-kind"><span class="sq"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2h4v3h3v4H9v3H5V9H2V5h3z" fill="none" stroke="#fff" stroke-width="1.5"/></svg></span>Connector <span class="no">04</span></div>
+      <div class="blk-kind"><span class="sq"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2h4v3h3v4H9v3H5V9H2V5h3z" fill="none" stroke="#FBFCFD" stroke-width="1.5"/></svg></span>Connector <span class="no">04</span></div>
       <h2 id="h-tools">We play well with others</h2>
       <p class="lede">Enrich and secure your user journeys with third-party connectors. Go passwordless without changing your primary IdP using OIDC federated authentication.</p>
       <div class="acts">
