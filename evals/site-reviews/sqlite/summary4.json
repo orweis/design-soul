@@ -1,0 +1,112 @@
+{
+  "slug": "sqlite",
+  "opens": "tool",
+  "body": "list",
+  "scope": "restraint",
+  "idea": "Small, fast, reliable: the home page stays one plain screen of the owner's words and links, and only the newest release is large.",
+  "rules": {
+    "shape": "the site's teal band and plain columns of text on three vertical lines; no boxes below the band",
+    "behaviour": "links keep the site's three states (teal, plum when visited, wheat ground on hover); groups gather by distance under the owner's own parent links",
+    "limit": "one family (Verdana stack); no cards, icons, shadows, gradients, motion, dark grounds or made pictures",
+    "signal": "teal #044a64 means 'you can go here'; the only filled teal control below the band is Download",
+    "voice": "the owner's sentences, unchanged: 'SQLite source code is in the public-domain and is free to everyone to use for any purpose.'"
+  },
+  "story": null,
+  "turn": null,
+  "peak": "the one exception: the newest release, 'Version 3.55.0' at 56px with the only filled control (Download), picked by the rule 'newest entry in the release log'",
+  "habits_used": [
+    "no made pictures: only the site's own feather logo and its four sponsors' real marks, because any made picture would be the first non-text, non-logo thing on the SQLite home page in its history and would read as the site changing hands",
+    "one large word-like element (the version number) at the exception, kept to 56px, because the newest release is what most visitors came for"
+  ],
+  "shown": {
+    "the_one_picture": "the site's own feather logo (real SVG), kept at the old size and place",
+    "real_views": [
+      "the real index to the documentation, all 26 Common Links, in the first screen",
+      "the newest release line with working Download and Prior Releases links"
+    ],
+    "proof_kept": [
+      "Bloomberg, Bentley, NDS and Expensify marks as the site's own files, in one even row, still shuffled on each load"
+    ]
+  },
+  "ending": "the screen opens on the real feather mark top left and closes on the four real sponsor marks in one row at the same left edge, then a one-line footer; on a one-screen list page this is an end, not an answer",
+  "kept": [
+    "feather logo, same place and size",
+    "motto 'Small. Fast. Reliable. Choose any three.' in italic at top right",
+    "teal nav band with all seven links",
+    "search, now a working field in the band with Documentation/Changelog choice (phone: documentation only)",
+    "the owner's statement and its nine inline links, verbatim",
+    "latest release line with Download and Prior Releases (amplified)",
+    "Common Links on the right, all 26 links in the owner's nesting (amplified: more width, no box)",
+    "sponsor line, Consortium link and four marks, shuffled on load",
+    "Verdana, teal links, plum visited, wheat hover",
+    "one-screen page on desktop"
+  ],
+  "cut_or_merged": [
+    "the box around Common Links, replaced by distance and its own heading",
+    "the grey system buttons, replaced by one filled Download and a plain Prior Releases link",
+    "bullets in the link list, replaced by group spacing and bold parent links",
+    "'Latest Release' and 'Sponsors' as bold h3 headings: the first is now a small label over the version, the second is visually hidden (the sentence above the marks does the job)"
+  ],
+  "pictures": [
+    {
+      "file": "after4/assets/sqlite370_banner.svg",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after4/assets/bloomberg.png",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after4/assets/bentley.gif",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after4/assets/nds.png",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after4/assets/expensify.png",
+      "how": "real",
+      "prompt": ""
+    }
+  ],
+  "builder": "hallmark",
+  "lint": "Hallmark sloplint --render, run 4 times (one more than builders.md asks; one run only re-listed the same build's FAILs). First: 34 FAIL, 32 REFLEX, 6 WARN, 2 REJECTED (malformed waivers). Last: 0 FAIL, 1 REFLEX (26b, no disabled controls exist), 1 WARN (F2, owner's 'More Information...'), 19 WAIVED, 1 REJECTED (58 is Floor; owner's verbatim index, kept as override), 2 NOTE. Overrides: 58, 7b, 78, 77, 59, fonts (Verdana not hosted).",
+  "fresh_eyes": "not run, packet ready",
+  "revision": "",
+  "not_checked": [
+    "Verdana never rendered: the capture machine has no Verdana, so every capture shows DejaVu Sans",
+    "the site's search endpoint was not exercised from the concept",
+    "no screen-reader pass",
+    "old browsers not checked (grid, :has() used)",
+    "the version and date are as read on 2026-12-10 and will go stale; on the live site the rule 'newest release' would pick them"
+  ],
+  "skill_notes": {
+    "helped": [
+      "material.md's restraint clause: it named this page exactly (a board of plain links visitors chose) and stopped me rebuilding it as a story",
+      "the Keep list with 'list every link and control in the old first screen' caught the Docs/Changelog search choice and the sponsor shuffle, both easy to lose",
+      "the two-frame sketch judged by the middle frame: the 'page is one database file' idea looked clever on the opening and turned the link index into 24 boxed cells in the middle; it was dropped for that reason",
+      "the three first-screen studies: S3 (keep the index on its old side, release as figure) was not my first instinct and was clearly better in the squint",
+      "readings.md's 'reading them for the kind of page' stopped me chasing consolidation on an index"
+    ],
+    "unclear_or_missing": [
+      "restraint vs. the rest of the order of work: steps 2 to 4 ask for three ideas, the ten questions, a story, a beat table, turn, peak and silent beat; for a restraint job most of that is ceremony, and the skill does not say which parts to skip beyond score.md section 6",
+      "pictures.md asks for 'the one picture only this subject could have' and 'the thing itself, seen' on every page, while material.md says a restraint job 'adds no section and no new device'; the two pull against each other and I had to choose",
+      "'load the face as a real web font' assumes the brand face is hosted; Verdana is not, and the skill has no line for a system-font brand",
+      "the phone rule 'header is one row' against a Keep item (old phone header was logo row plus band row); I chose one row and moved the band colour into the controls, but the skill gives no tie-break",
+      "the Hallmark custom route expects six to nine sections and 80 words a screen; builders.md covers the words but not the section count for a one-screen page, so 77 and 59 had to be waived by judgment",
+      "the brief asks for 'the rough pass's strip' in studies/, but on a one-screen page the rough pass and the build are nearly the same file"
+    ],
+    "ignored": [
+      "the story's six sentences, turn and silent beat: a list page, per score.md section 6",
+      "pictures.md's suggestion of a to-scale drawing (library vs. 590x test code): true and SQLite's own, but it is a new device on a restraint job and belongs on the testing page",
+      "Hallmark's 'full is the floor, six to nine sections' and its ~52px section heads: the subject's one-screen habit wins",
+      "Hallmark's web-font and OKLCH guidance: brand hex values and the system face kept"
+    ],
+    "cost": "Hallmark's lint took the most effort for the least gain: most of its first 66 findings were spacing-token bookkeeping and gates that assume a marketing page (section count, head size, pure white). The idea step (three candidates, ten questions, two sketches) was also heavy for a page that was always going to be a restraint job; it did confirm that, but a one-line 'is this a restraint job?' check before step 2 would have saved most of it."
+  }
+}
