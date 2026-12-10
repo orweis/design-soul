@@ -50,3 +50,14 @@ RBAC/ABAC/ReBAC explainer and "Banker can Approve Loan" policy panel; "Authoriza
 Links and buttons: hover, focus-visible (instant, purple ring), active. Images: alt text; if an image fails, the section still reads (text beside, not on top). The ordinary place chosen in advance for the read-back: **the footer**, where the tagline and attestation line sit, and the five-step list (each step names its record field). No forms, so no empty, loading or error states on this page.
 
 Motion: none authored.
+
+## Hallmark Picks block (custom run)
+**Hallmark · v2.0.0**
+- **Idea**: the product's answer is the picture; one decision with its reason opens the page.
+- **Look**: ground oklch(97.6% 0.006 290), a violet-tinted light neutral (from the collar); ink the brand navy (#050816 in its CSS); accent the brand orange (#F76808 in its CSS) for actions only, navy ink on it; allow-green from the site's own ALLOW chip; faces Manrope (brand CSS) and IBM Plex Mono (brand CSS). Genre modern-minimal. Job: sign up (Start building), with Book a demo as the second motion.
+- **Chrome**: nav as the brand's (wordmark, six items, GitHub stars, Get Started, Book a demo); a `<details>` menu under 64rem. Footer: navy, tagline beside link columns from the current footer.
+- **Hero**: headline and sentence left, the example decision right at display size; stacked on the phone.
+- **Signature**: "Allow", huge, over "dana is finance-approver on example-co; amount 4,200 is under her 10,000 limit".
+- **Sections**: hero · proof (logos, trust facts) · why (staircase) · how (five steps) · agents (factory illustration, four rules) · route (four enforcement points) · figures (Nexus PDP) · close (Akita portrait) · footer.
+- **Material**: real: the example decision, 14 logos, trust facts, Nexus figures, product names. Pictures: two of the brand's own Akita illustrations. Absent: product screenshots, quotes on the home page, counts, prices.
+- **Sweep**: 0 FAIL · 0 REFLEX · 1 waived (49b) · 1 answered (F20) · 3 dismissed (42, 58 ×2) · hero-review in-thread 2 resolved · finish-review in-thread ship.
