@@ -1,0 +1,123 @@
+{
+  "slug": "descope",
+  "opens": "promise",
+  "body": "story with a list inside",
+  "scope": "rebuild",
+  "idea": "The flow is the orchestration: the page is one Descope flow, each section a typed block (Screen, Condition, Action, Connector) wired to the next, ending where a session token is issued.",
+  "rules": {
+    "shape": "the block: a rounded frame with the product's kind-square, an in-port and an out-port, and one curved wire to the next block",
+    "behaviour": "every section is entered by a wire, does one job of its kind (show, branch, act, connect), and passes on",
+    "limit": "Inter only (JetBrains Mono for code and the token); no icons but the four kind-squares; no glow, tilt, gradient type or sliding logo belt",
+    "signal": "cyan (the brand's button cyan; #007FA8 on light) means the path being taken: the scroll trail, the chosen branch, the completed map, the go buttons",
+    "voice": "plain second person in the owner's nouns: 'Draw the journey. The flow is the orchestration.'"
+  },
+  "story": [
+    "Once, every app that signs people in needs a journey: sign-up, login, MFA, SSO, for users, business customers, partners and now AI agents.",
+    "Every day that journey lives in code, so a new method, a tenant's SSO demand or a bot attack means a ticket and a redeploy.",
+    "Until Descope made the journey something you draw: screens, actions, conditions and connectors joined by arrows; the flow is the orchestration.",
+    "Because of that one flow can branch for each kind of identity, offer any method, call any outside tool, and run in any framework with as much or as little code as a team wants.",
+    "Until finally the teams running it say it themselves: done in 15 minutes, small talk included.",
+    "Ever since, every journey ends where this page ends: a session issued and a customer, partner or agent signed in."
+  ],
+  "turn": "beat 8, speaker: the blocks stop and one customer sentence (David Li, You.com) holds a dark screen alone",
+  "peak": "beat 9, the fullest screen: nine quotations with real marks and six G2 badges on a full dark field, the one place with no block and no wire",
+  "habits_used": [
+    "hard cut to dark at the turn: the old page already set its quotations on its dark navy, and the Console canvas is dark"
+  ],
+  "shown": {
+    "the_one_picture": "the page's own flow map in Descope's block vocabulary (Start → Screen → Condition → Action → Connector → app → customers → End), drawn in code, shown open at the top and completed at the end",
+    "real_views": [
+      "Bot_check render: the flow editor with the add-block menu (Screen/Action/Condition/Connector), beat 3, Fig. 1",
+      "Magic_link render: a magic-link flow on the canvas, beat 5, Fig. 2",
+      "React SDK call <Descope flowId=…/> from the descope-js README, beat 7"
+    ],
+    "proof_kept": [
+      "18 customer marks (real files) as a still grid",
+      "9 quotations with each company's mark and case-study link",
+      "6 G2 Spring 2026 badge files + Read our reviews on G2"
+    ]
+  },
+  "ending": "'Ready for liftoff?' at the opening headline's size and place, on the same dark ground, over the same flow map now lit cyan from Start to End with the output 'session token (JWT)'",
+  "kept": [
+    "logo (real SVG)",
+    "post-quantum banner",
+    "all nav items, Log In, Sign up, Book a demo",
+    "Video overview (now a link to Descope's YouTube channel)",
+    "dark navy + cyan buttons",
+    "18 customer marks",
+    "four audiences and six use cases with links",
+    "eleven auth methods with links and the passwords joke",
+    "integrations, Explore Integrations / OIDC",
+    "Flows / SDKs / API with first-person lines",
+    "20 frameworks + View all",
+    "nine quotations, G2 badges",
+    "Ready for liftoff / Speak with us",
+    "Chat with Sales (footer + fixed pill)",
+    "full footer incl. nine 'Descope vs' pages"
+  ],
+  "cut_or_merged": [
+    "audiences + use cases merged into one Condition the visitor can work (radio branches)",
+    "Build tab + 'Why customers choose' merged into the canvas beat",
+    "Manage/Secure tabs retired (contents never captured)",
+    "ATO prevention + orchestration moved under the Connector beat",
+    "devs + frameworks merged into one beat around the SDK call",
+    "old section order replaced by the flow's order",
+    "hero video modal replaced by a link"
+  ],
+  "pictures": [
+    {
+      "file": "assets/Bot_check_-_dark__-_720x540_PNG.png",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "assets/Magic_link_-__dark_-_01_-_720x540_PNG.png",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "flow map, wires, Condition branches (inline HTML/SVG)",
+      "how": "drawn in code",
+      "prompt": ""
+    }
+  ],
+  "builder": "hallmark",
+  "lint": "run 1: 90 FAIL, 64 REFLEX, 13 WARN; run 2: 65 FAIL, 64 REFLEX, 8 WARN (most remaining FAILs are 24a raw spacing). Fixed between runs: placeholder tokens, pure white, em dash, skip link, kind-label contrast, Tailwind purple, fr tracks, meta description, :active, font weights. Overrides: 58 words (verbatim quotations, page length from score), 59 section count, 63 owner's arrowed buttons and banner, 19 owner's 'Future-proof', 42 kept footer, 80 the wires are the idea, 24a/24b/F15 spacing scale left, F20 owner's eleven methods. Three small fixes after run 2 not re-linted.",
+  "fresh_eyes": "not run, packet ready",
+  "revision": "",
+  "not_checked": [
+    "fresh eyes (packet at design-soul-4/critique/)",
+    "post-run-2 fixes not re-linted",
+    "screen reader and real keyboard pass",
+    "Safari/Firefox; :has() drives the Condition panels (fallback shows Users only)",
+    "wires need JavaScript; page whole without them",
+    "quotation-to-company mapping taken from markup order, not checked against each case study",
+    "Partners branch links to Identity federation (no Partners page on the old home)",
+    "look.js phone header 96 px includes the kept banner; the header row itself is 60 px"
+  ],
+  "skill_notes": {
+    "helped": [
+      "Material step pushed me into the docs, where 'the flow is the orchestration' and the four block kinds were: the idea came from there, not the home page",
+      "Choosing by the middle frame: the auth-methods list as an Action block decided A over C",
+      "Keep list with 'every first-screen control' caught the banner, Log In and Video overview",
+      "Hallmark's Spent list read before the rules moved block labels out of mono capitals",
+      "Reference-block rule forced a decision for each list (methods carried, frameworks compressed, quotes as turn/peak)",
+      "Three first-screen studies: quick, and clearly ruled out the split layout",
+      "Rough pass found the wire running through text and the lost gutter before polish"
+    ],
+    "unclear_or_missing": [
+      "What counts as a 'section' to look.js: a page wrapped in one <main> reads as 1 section and height variation 0, so that reading was useless",
+      "Phone header height includes a kept announcement banner; the skill says keep banners and also 'header under 80' with no guidance on which wins",
+      "Score template asks for kind of turn per subject but a dark-ground speaker turn is both 'speaker' and the 'dark cut' habit; unclear how to count it",
+      "builders.md says lint twice, then also 'a fix after the sweep is not covered, run again' — contradictory for small fixes",
+      "No guidance on interactive elements that need :has()/JS fallbacks",
+      "How to treat a brand that is itself 'near-black with neon accent' (Hallmark Spent) beyond 'Keep wins'"
+    ],
+    "ignored": [
+      "24a spacing tokens: left raw; the distance tiers come from the score and the gain was cosmetic",
+      "'Header is one row ~60px' counted with the banner: kept the banner (Keep list)",
+      "Section count budget of the builder (score decides)"
+    ],
+    "cost": "Writing the long score tables (Where the idea reaches, beat table) took the most time for the least change to the page; the Hallmark lint's 60+ spacing REFLEX/FAIL lines cost reading time for no design gain. Asset harvesting (mapping quotes to logos from markup) was necessary but slow."
+  }
+}

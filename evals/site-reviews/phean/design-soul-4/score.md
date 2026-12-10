@@ -161,7 +161,7 @@ First frame and last frame, as a pair: first, wide: agents push the boulder up; 
 
 ### Space
 
-First-screen studies made (three arrangements), and the one chosen: see step 5.
+First-screen studies made (three arrangements), and the one chosen: `studies/study-1-sky` (headline in the art's sky, the old page's arrangement: quiet rectangle 0.13, consolidation 0.18, the request card sat on the boulder), `study-2-bottom` (headline and lede in a band across the top, the hill across the lower two thirds: 0.25 / 0.34, one figure, one sky-shaped emptiness between), `study-3-split` (paper left, art right: 0.14 / 0.17, two halves of equal weight). Chosen: 2. Compare sheet: `studies/studies-compare.png`.
 Grid: 12 columns in 1232 px, margins 104 (the old page's). Lines: 104 (text, headings), 720 (the second column), 1336 (right edge for pictures that do not bleed).
 Distance tiers: 8 inside a unit / 24-32 between units / 160-200 between sections (20×).
 Type stance: calm headline: 76 px display over 18 px text on desktop (about 4:1), 13 px for state words. Sizes 13, 15, 18, 32, 76.
@@ -176,3 +176,67 @@ Medium and line: the owner's clay-render illustrations, untouched; product drawi
 Palette: paper `#f4f1ea`, ink `#17141f`, indigo `#3f4a9c`, ember `#fa934e`, hill violet `#8d71e6`, dusk `#3b296b`, night `#1b1336`.
 Crop and frame: art full-bleed or bleeding off one edge; never in a rounded card.
 Never in them: text over a figure's face, a card over the boulder, new generated pictures (none needed).
+
+## 5. Build
+
+Rough pass (whole page, real headings, blocks at true size): `studies/rough-strip.png`. What the strip showed: frames 2-4 were three open paper frames of equal weight (marks, the name, flipped) and every section edge was a flat band (11 ground changes). What moved: the name beat was shortened and given the slope drawing as its figure; flipped became the dense frame (rows large, the old form small and dim); every ground change became a gradient that runs one way (paper → lavender → dusk → night → first light → paper) so the bands read as a day passing; the marks row stayed short under the opening.
+
+Builder, and its findings that were overridden: Hallmark 2.0.0, custom route (`theme.mjs scaffold --custom`, tokens filled with the brand's own faces and colours, stamp in `after4/style.css`). Lint run three times: first 48 FAIL / 82 REFLEX / 19 WARN (almost all scaffold placeholders and raw spacing values), then 5 / 31 / 18, then 1 / 31 / 18 after the 2px tokens. Small edits after the last run (removing two unused selectors, a 7px gap, the middle dot in "answered", the morning gradient) are not covered by it.
+
+| Builder finding | Why the subject wins |
+|---|---|
+| FAIL 58: 234 words on one screen (morning beat at 1440) | The words are the owner's sample morning (five timed entries) and the three steps: evidence and instructions, not copy to trim. The beat is planned as the dense return. |
+| WARN 58 / 59: 1768 words, 11 sections, h1 9 words, hero paragraph 35 words | The score sets length; the headline and lede are the owner's words, kept. |
+| REFLEX 38iii: coloured words inside the h1 | Keep list: "You make the calls." in the brand indigo is the owner's mark. |
+| REFLEX 23: accent paints 10% of the first screen | Same kept headline plus the brand buttons. |
+| REFLEX 39b: 69px controls | The inbox list items are app UI rows with two lines (agent, question), not marketing buttons. |
+| WARN F4: two filled primary recipes | The second is the selected row in the inbox (a state, not a button). |
+| WARN 40: contrast over gradient behind the features heading | Checked by eye and by position: the heading starts 176px down, where the gradient has reached the dusk colour; the lint samples the gradient's light end. |
+| WARN 42: six link columns in the footer | Keep list: the owner's footer lists, carried. |
+| REFLEX 49b: footer links wrap at 320 and 1024 | Long owner link labels in narrow columns; tap targets intact. |
+| REFLEX 1: Inter used for small headings | Labels set in the text face on purpose (Floor 9 asks for that). |
+| WARN F15: five column gaps | Not fixed; noted. |
+
+## 6. Look again
+
+| Run | What the squint showed | What the strip showed | What changed |
+|---|---|---|---|
+| 1 | headline low, lede column on the boulder, request card over the command line: three masses fighting | arc present; name beat's drawing squeezed into one column; inbox options broken (a selector caught them); dead gaps at 3175 and 4708 | hero re-laid as study 2 really is (text band on top, picture from 290px), loop drawn full width with steps under their points, gaps closed, selectors fixed, Camus line's second sentence taken out of ember (ember means waits on you) |
+| 2 | headline top-left, boulder bottom-right, sky between: quiet rectangle 0.28, consolidation 0.39, 3 masses | moves day → dusk → night → morning; peak readable; no gaps | phone: picture moved up under the headline with the request on its sky; card nested in the scene |
+| 3 (final) | same | 13 frames, value range 0.82, density range 0.25, longest:median pause 5, section height variation 0.37; ground changes read as 16 because every gradient counts | phone "Why Phean" stayed two columns (selector specificity) and the morning heading sat on mid-purple: both fixed |
+
+Readings checked against the eye: "FONTS NOT LOADED bricolage grotesque" is reported by look.js, but `document.fonts.check('700 40px "Bricolage Grotesque"')` returns true after load and the captures show it; I take it as the script measuring before the web font settles. Frame 2 has 10 left edges: the marks row is a row of nine peer marks plus the group labels; left as is.
+
+Self-check (not fresh eyes; questions 2, 3, 6, 7 answered cold from the strip):
+- Reach: the idea shows in frames 1 (the small request at the summit), 3 (the slope with the ember stone at the top), 4 (task rows all quiet, "nothing on this list needs you"), 7-8 (the one lit request among done features; the inbox where ember fills the answered request), 10 (the digest's ember count), 12 (the request to you). Liftable onto another site: frame 2 (marks row), frames 5-6 (the handoff thread is a generic chat drawing), the four properties under the inbox.
+- Figure: frame 1 the boulder scene with the headline; later frames mostly one figure each; frame 5-6 has two of equal weight (steps column and chat).
+- Tempo: it moves. Turn at 7 (dusk), peak at 8 (inbox over the full-width scene), silent at 9 (Camus at night). Frames 4-6 (flipped and handoffs) are the most interchangeable run.
+- Ending: frame 12 answers frame 1 with the same picture, closer, and the request now at headline size. Same weight.
+
+## 7. Fresh eyes
+
+| Round | Their word | Three changes | Thing to protect | What I did |
+|---|---|---|---|---|
+| 1 | not run | not run, packet ready (`design-soul-4/critique/`) | | |
+
+## 8. Finish and summary
+
+True / Kept / Readable / Whole, with what was found:
+- True: every sentence on the page is the owner's or a rewording of an owner's sentence with the same facts; all sample requests, tasks, the handoff, timeline and morning are the owner's sample data and are labelled "Sample" on the page. One construction of mine: the sample goal request "Approve the goal 'Hire a support lead'?" combines the owner's goal name and the owner's rule (only a person can approve a goal) into a request; it is labelled Sample data. No numbers, customers or quotations were added. No picture was generated; all art is the owner's files from phean.ai/marketing/. Logo is the real icon.svg.
+- Kept: every first-screen control (Product, Use cases, Agents as anchor links; Docs, Blog, GitHub, Sign in, Get started, Create a workspace, See how decisions work, the command with Copy). Menus' dropdown descriptions are gone; their destinations are in the footer. Marks row kept as the real SVGs except Instinct (no mark found in the page's markup; set in type). Trademark and MIT text whole. Retired: the theme/appearance picker (reason in Keep); the use-case tabs (destinations kept as links); the personal-assistant section as its own block (its content is in the peak and the morning).
+- Readable: focus ring on every link and control (skip link shows on focus); text contrast checked on paper, card, dusk and night; ember-ink text on paper and card is darker than the fill. Phone at 390: no sideways overflow, header one row with a menu that reaches every header link, the first screen shows the headline and the hill with the request. Reduced motion: no animation on the page except colour transitions; the slope marker is positional. The inbox is fully keyboard operable (1-3, J, K, and buttons), with an aria-live detail pane; with scripts off it is hidden (noscript) and the rest of the page stands.
+- Whole: renders from its own folder (assets/, tokens.css, base.css, style.css; fonts from Google Fonts). No console errors or failed requests in a headless run.
+
+The idea in one sentence: agents push and you only decide, so on every screen the agents' work is shown done and quiet and the one lit (ember) thing is the call waiting for you, while the page's ground runs as one day of the boulder: day, dusk at the top, night, the next morning.
+
+Rules: shape the slope (header marker, the loop drawing, the timeline axis, the ground's gradient edges); behaviour done-and-quiet vs. the one request that waits; limit Bricolage + Inter + mono for commands, no icon set, no card grids, art only the owner's; signal ember = waits on you; voice plain present tense, agents as the subject. Break: at the peak ember fills a whole request and the page answers keys.
+
+Story: (1) you run agents, each in its own window; (2) the work comes back like Sisyphus's boulder and each agent asks in its own app; (3) in Phean agents write, claim and close tasks; (4) they hand work to each other and share memory, goals and access; (5) every question waits on one page and you answer in a tap; (6) the work still comes back each morning, but it is not you pushing. Turn at beat 7 (time: dusk), peak at beat 7 (the working inbox on the full-width dusk scene), silent beat 8 (Camus at night).
+
+Kept, cut or merged, and why: see Keep and the cut list in section 4. In short: 13 source sections became 10 beats; personal assistants, use cases and the fleet section were merged into the peak and the morning; the timeline was compressed into the features; the appearance picker was retired.
+
+What fresh eyes said, and what changed: not run, packet ready.
+
+Made pictures and their prompts: none. All pictures are the owner's.
+
+Not checked, placeholders, and what I am unsure of: no fresh-eyes critique yet. Not checked in Safari or Firefox, or with a screen reader. Not checked at 1920 beyond the container cap. look.js reports the display font as not loaded (contradicted by the font check). The opening picture is used twice (open and close) by design; a critic may read it as repetition. The handoffs beat is long and is the frame I would cut first. Ground-change count reads 16 because each gradient is counted; I believe it reads as one continuous travel, but that is my eye, not a test. The goal request in the features beat is my composition of owner facts.

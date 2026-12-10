@@ -191,3 +191,84 @@ Medium and line: the owner's painted scenes only; diagrams are type and bars in 
 Palette: indigo ground, ink white, purple for permitted, orange once for refused.
 Crop and frame: paintings full-bleed or cropped to the column with square corners and no frame or glow; the screenshot flat, true proportion, with a hairline.
 Never in them: new generated pictures, faces of real people (the screenshot's avatar is cropped out), the ISO/compliance-badge painting (it shows an ISO 27001 badge the site does not claim).
+
+### Space (filled after the studies)
+
+First-screen studies made (three arrangements), and the one chosen: `studies/s1` (painting full-bleed, headline in the sky, bar across the bottom), `s2` (painting on the right 57%, headline on the plain indigo field on the left, one bar crossing both halves with its opening under the dog), `s3` (painting as a band across the top, bar as its lower edge, headline and question below). Squints side by side in `studies/studies-sheet.png`. Chosen: s2. In s1 the headline sits on painted sky (text on texture, and "headline in the sky" is the worn move); in s3 the dog shrinks to a band and the headline loses its field. In s2 the dog is the one figure and the left field is one connected quiet shape; the bar is what joins the halves, so it is not just a split hero (Hallmark's "page you would make anyway" lists the split hero; the crossing bar is the reason it stays).
+Readings of the three: consolidation 0.20 / 0.14 / 0.21, masses 2 / 2 / 1 — all read low because the painting counts as busy; chosen by eye.
+
+## 5. Build
+
+Rough pass (whole page, real headings, blocks at true size): `studies/rough.html`, strip `studies/rough-strip.png`. What the strip showed: value range 0.14 and density range 0.11 — one dark texture top to bottom, and frames 6 to 9 (descent, fleet, delegation, silence) interchangeable. What moved:
+- beats 3–5 (the code, the first gate, the policy editor) moved onto a light ground: "the app layer", where people work, and the policy editor screenshot is itself a light interface. The dark begins when the page goes down the stack with the agent (beat 6), deepens to the peak and lifts toward the sunrise. Value range in the build: 0.93.
+- gate bars kept only at layer boundaries (hero, first gate, four layers, peak, speed, ending); rows inside sections grouped by distance (the A sketch's bar-per-row was the ruled-row fault).
+- section heights varied (silent beat 0.6 screen, descent 1.5).
+
+Builder: Hallmark 2.0.0, custom route (`theme.mjs scaffold --custom` in `after4/`; tokens.css filled with the brand's indigo, purple and Manrope). Read: SKILL.md, direction.md (incl. Spent). Not read: layout/genre/theme files (custom route replaces them), gates.md, patterns.md. Hallmark's hero-review and finish-review subagents not run (step 7 of this skill is the review).
+
+| Builder finding | Why the subject wins |
+|---|---|
+| FAIL 19, dash in copy | the em dashes are in the owner's own sentences, kept verbatim; my own copy's dashes were replaced |
+| FAIL 58, 177 words on one screen (fleet section) and WARN 1,545 words on the page | owner's copy carried as evidence (the four Software Factory controls, the four layers); the score sets the length |
+| FAIL 54, "ALLOW" before the ending's h2 read as an eyebrow | it is the verdict answering the first screen's question: the idea's last beat |
+| WARN 59, 14 sections (6–9 advised) | the score sets thirteen beats; three of them are short by design (proof, silence, numbers) |
+| REFLEX 77, thin section .hush | it is the silent beat |
+| REFLEX 24b, spacing off the 4px scale (54) | spacing follows the score's three distance tiers; waived in the stamp |
+| WARN 42, five link columns in the footer | the owner's footer columns are kept (Keep list) |
+| REFLEX 49b, long footer link labels wrap at 320–1024 px | the owner's product names; left to wrap |
+| Spent: "near-black with one neon accent" | the dark indigo and the purple are the brand's (Keep list); purple is given one meaning, and the page travels light→dark→dawn instead of sitting in one dark |
+| Spent: mono labels | mono is used only in the two decision records, the code, the "policy check: allow" marks and the footer log — things a PDP prints |
+
+Fixed from the lint in one pass: tokens.css placeholders filled; every colour literal moved into tokens; accent darkened from #974ef2 to #8f45ef so white on purple passes 4.5:1 (4.82); hero no longer sized in vh; 1920 px alignment (content now caps at 1440 and centres); phone menu panel no longer laid out off-screen when closed; toggle 44 px; weights cut to 400/600/800; typographic apostrophes; the "New: Software Factory Security" eyebrow cut (the announcement bar carries it); the peak heading set wholly in the refusal colour instead of one coloured word.
+
+## 6. Look again
+
+| Run | What the squint showed | What the strip showed | What changed |
+|---|---|---|---|
+| 1 (first build) | dog is the figure; text block second; quiet field small (headline + lede + buttons + see-how + question fill the left) | it moves: light band 3–5, dark descent 6–10, orange bar at 10, dawn at the end; but the ending fell beyond the 12,000 px capture; gaps of 300–360 px between sections in frames 3, 5, 7, 11, 12; customer marks half invisible (dark SVGs on dark) | marks set to one tone (white at 78%), section paddings tightened, code font fixed (fallback monospace), toggle icon replaced |
+| 2 (after lint fixes) | unchanged | one gap left (frame 11, beside the teams list, framing it); page 13,023 px, ending still past the capture | heights trimmed ~440 px so the ending lands inside the strip (frame 13) |
+| 3 (final) | same figure; consolidation 0.14 because the painting reads busy to the script | 13 frames; value range 0.93, density range 0.37, 5 ground changes, no dead gaps; first and last frames mirror (dog facing us on the right at dusk / dog walking away through the gate on the left at sunrise) | — |
+
+Remaining: frame 4 has 7 left edges (the five-step decision flow, each step its own column); left as it is because the five columns are the decision's five stages, true peers. Phone header 100 px is the kept announcement bar (40) plus a one-row 60 px nav.
+
+Self-check (not fresh eyes; read cold from the strip and squint):
+- Q2 reach: the gate is visibly at work in frames 1, 4, 6, 7, 10, 12, 13; frames 2 (marks), 5 (policy editor) and 11 (teams list) could sit on another site with little change, though 11's "may:" lines carry the verdict voice.
+- Q3 figure: frame 1 the dog; 3 the purple code block; 4 the ALLOW record; 5 the screenshot; 6 the chain painting then the stacked bars; 8 the delegation painting; 9 the sentence; 10 the orange bar; 12 "5.6 ms"; 13 the portal. Frame 11 has no single dominant.
+- Q6 tempo: the turn (frame 8, painting close-up of the dog examining an identity) is readable; the peak (frame 10, the only orange, the unbroken bar) is findable without reading. Frames 6–7 are similar dark dense frames.
+- Q7 ending: the last frame answers the first at the same headline size, mirrored, with the same question now carrying ALLOW and the same Start building.
+
+## 7. Fresh eyes
+
+| Round | Their word | Three changes | Thing to protect | What I did |
+|---|---|---|---|---|
+| 1 | not run, packet ready (`critique/`) | — | — | — |
+
+## 8. Finish and summary
+
+True / Kept / Readable / Whole, with what was found:
+- True: every number (5.6 ms, 11.3 ms, 658/s, October 2026, 5.5k stars, SOC 2 Type II etc.), name, mark and the Granulate quotation is on the True list. The two decision records and the `if` code are labelled "Example" on the page; the deny record is made for this page in the shape of the owner's own example. The GitHub count carries its date in a tooltip only (on the page it is the old nav's pill), not in visible text. The policy-editor screen is a real frame from the docs' video, cropped to remove a cursor and an avatar. No logo redrawn; no picture generated.
+- Kept: every first-screen control of the old page is present (announcement + close, six nav links as plain links, GitHub pill, theme toggle (working), Get Started, Book a demo, Start building, Talk with our engineers, Securing AI coding agents? See how). 13 customer marks as real SVGs (the 14th file on the site, Salt, was not shown on the page and was not used). The mascot keeps first-screen prominence and appears four times. Retired: nav dropdown menus (plain links in this concept), the hero video (still of the same scene), ten of the eleven repeated CTA pairs, the "Trusted where access control is mission-critical" chip wall (folded into the proof block and footer), "Elements, GitOps, and audit in one flow" (folded into the policy caption and teams list), the Nexus architecture bullets (one line kept).
+- Readable: white on purple 4.82:1 after the lint; focus ring from base.css on every control; headings h1 → h2 → h3 in order; every picture has alt text; no motion except colour transitions and the layer strip's fade (reduced-motion fallback from base.css); phone: no sideways scroll, one-row nav with a Menu control reaching every link and the theme switch.
+- Whole: renders from its own folder (all assets local except Google Fonts); fonts load (look.js lists Manrope and IBM Plex Mono); no notes to self on the page; the code is valid JavaScript (`permit.check(user, action, resource)` with a resource object follows the docs; the first block is labelled as an example of hand-written checks); lint run three times, remaining FAILs recorded above.
+
+The idea in one sentence: One agent action is asked the same policy at every gate it passes, so the page is that descent — each section a gate that asks its question and lets the request through or stops it, with the Akita keeping watch from dusk to sunrise.
+
+Rules: shape = a full-width bar with one opening; behaviour = every section asks and answers, allowed things pass the opening, refused things stop on the bar; limit = Manrope + Plex Mono for machine output only, no cards/icons/glow/gradient type/logo belt/left rail, only the owner's pictures; signal = purple (the collar tag's check) means permitted, orange once means refused; voice = the PDP's question then verdict with its reason.
+
+Story: (1) permissions lived in a roles table and if statements; (2) tenants, attributes, relationships and agents multiplied them; (3) Permit took the decision out of the code; (4) one agent action meets the same policy at four gates, and a fleet of coding agents runs inside one chain; (5) an injected instruction is refused at the next gate, with the reason; (6) the same answer everywhere in milliseconds, and the gate is open. Turn: beat 8 (frame 8), viewpoint — the agent's delegated identity, examined. Peak: beat 10 (frame 10), the gate with no opening, the only orange.
+
+Kept, cut or merged, and why: see Keep table and "Source sections cut or merged" above. In short: everything the old first screen offered is kept; the mascot and its world are amplified into a sequence; the eleven CTA pairs, the duplicated "Keep your IdP" and "Authorization as infrastructure"/"one stack" sections and the chip wall are merged or cut because each repeated a sentence another beat already completes.
+
+What fresh eyes said, and what changed: not run; packet ready in `critique/`.
+
+Made pictures and their prompts: none. All pictures are the owner's own paintings (nature, platform-chain, software-factory, delegated-access-identity, cta-portal-sunrise) and one real screen from the docs. `pictures.md` led to the subject's own illustrated world first, and it was enough.
+
+Not checked, placeholders, and what I am unsure of:
+- Nav dropdowns not rebuilt; the six nav links point at one representative page each (Products → App and API Permissions, Solutions → Developers, Developers → docs, Resources → blog).
+- The ABAC and ReBAC one-line descriptions are my wording (the old page's text for those tabs was collapsed in the capture).
+- The DENY example (invoice:8842, intent "summarize") is constructed for the page; it is labelled Example, but I have not confirmed that Permit's MCP gateway reports intent denials in that exact form.
+- "The Community plan is free forever" is from /pricing; "No Blackout Features" and plan limits not used.
+- Screen readers not tested; keyboard order checked only by reading the markup; the layer strip in the header is aria-hidden and JS-only (decorative position marker).
+- Light theme checked on two screens only.
+- The painting in the ending contains lettering/runes in the portal ring (owner's art, kept as is).
+- Fresh eyes not run.

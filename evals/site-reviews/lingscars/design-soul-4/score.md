@@ -156,7 +156,13 @@ Short page note: 6 beats plus reference, about 7.5 screens; the turn and the pea
 
 ### Space
 
-(filled at step 5)
+First-screen studies made (three arrangements), and the one chosen: `studies/s1-left`, `s2-right`, `s3-top` (+ `studies-compare.png`). S1 and S2 put the search as a tall white pillar beside the picture: two masses of near-equal weight in the squint (consolidation 0.23/0.24). S3 put the search as a low white slab under the picture: one figure, the search reads as the ground it stands on (0.41). Built S3, but hung the picture left (not centred) so the paisley to its right is the one quiet field, the Feefo badge at its foot.
+Grid: 1440 container, 64px gutters. Lines: the gutter (picture, headings, search, list cars), the pillar column of the deal rows (x≈596 for full rows), and the price column.
+Distance tiers: inside a unit 4-10px (name/trim, tick value/label); between units 18-28px (deal rows) and 72px (list groups); between sections 112-300px. Section gap is ~15x the unit gap.
+Type stance: calm headline. Lilita One for section heads (36-64px), prices (36-56px) and the one giant number (~132px at the peak). Figtree 14-26px for everything else. The first screen's largest type is inside Ling's own picture, so the script reads 1.5 display:body there.
+First screen: figure = Ling's BYD picture (her face in the window, her three pillars). Emptiness = the paisley field right of it, full height down to the slab. Order of seeing: the £222 / Ling's face, then the pillars, then the white slab with "Get deals".
+
+Hand-over check: hero → lanes: hard edge (paisley to white, the subject's own); lanes → deals: shared baseline idea (the tiles stand on a 3px line; the deal pillars stand on the same line weight); deals → silent: hard cut to blue (one of Ling's own grounds); silent → peak: cut to paisley (her ground); peak → road: the BYD picture parked on the Delivery pillar sits just under the peak (an element that recalls the first frame); road → reference: the step baseline.
 
 ### What the visitor is shown
 
@@ -167,3 +173,66 @@ Medium and line (for what I make): drawn bars only, flat fills, round tops of ra
 Palette: magenta #d0189a, blue #1616f0, yellow #ffd200, cyan #00a9de, black, white, paisley.
 Crop and frame: all real pictures at true proportions, never cropped; cars stand on the baseline.
 Never in them: anything generated; no faces other than Ling's own in her own pictures; no redrawn logos.
+
+## 5. Build
+
+Rough pass (whole page, real headings, blocks at true size): `studies/rough.html` and `studies/rough-strip.png`. What the strip showed: frames 3-5 were three interchangeable frames of identical deal rows (the row was also the tempo, which `score.md` §3 warns against); a 309px dead gap before the blue silent beat; the search slab cut by the fold at 900. What moved: the eight special offers became a denser two-column list with smaller pillars (the four in-stock rows keep the full size), so the list changes density once; the gap before the silent beat closed; the hero was later shortened so the whole slab and "Get deals" sit inside 1440x900. A first full build strip is kept at `studies/build1-strip.png`.
+
+Builder: Hallmark 2.0.0, custom route (`theme.mjs scaffold --custom` in `after4/`; `tokens.css` written by the scaffold is unused because the tokens are inline in `index.html`; `base.css` is linked). Stamp and critique lines are the first lines of the page's style block. No theme dealt, no draw, no Picks block, no fresh-context hero/finish reviews (step 7 is the review). Spent list read before fixing the rules: the chosen shape (pillars) is not on it; C was (label-and-value rows between hairlines) and was rejected partly for that.
+
+| Builder finding | Why the subject wins |
+|---|---|
+| 40: contrast 1.43:1, yellow price on white | The yellow price with a black outline is Ling's own convention (every headline picture) and is the page's one signal. The outline gives the glyph edges 15:1 against white; the lint measures the fill. Kept. |
+| 58: 452 words on one screen (FAQ + brands frame); WARN 1427 words on the page | FAQ answers and brand list are the owner's reference content, moved below the ending as the score says. Builder table: content is the page. |
+| 19: filler opener "Whether you're" | Ling's own sentence ("You're Not Just Another Order Number"). The owner's sentence stays. |
+| 24a / 24b: raw spacing values off the token scale (9 left, ~70 REFLEX) | Not fixed: cosmetic, would cost a pass through every rule. Recorded rather than chased (builders.md: spend the lint's time once). |
+| 26a: focus ring 1:1 on `input` | The radio inputs are visually hidden; their labels carry a 3px outline on `:focus-visible + label`. The lint tests the hidden input. Checked by tabbing in the source, not in a browser session (see not checked). |
+| 34: li runs 39px past 375 | The closed phone menu's list is measured while hidden inside `<details>`; opened, it spans 0-375 exactly (checked with Playwright). |
+| 38iii: accented word in a heading (.headline-deals) | False reading: the group head is white on paisley as a whole, no single accented word. |
+| 49b: links wrapping at 320/768 (footer legal names, phone at 320) | Long legal link names are verbatim. Header collapses to Call + Menu below 68rem. |
+| WARN F1/F2: straight quotes, three-dot ellipsis | Ling's own text carried as written ("...so, you know who I am"). |
+| WARN 25: 13ch measure on the silent line | A one-sentence silent beat, set large on purpose. |
+
+Fixed from the lint in one pass: hero sized in vh (6a), bare 1fr tracks holding images (50, eight places), header nav wrapping at 768 (49a: header now collapses below 68rem), literal colours outside tokens (48), height transition on the nav marker (10a: now a transform), select focus ring (26a), a visible skip link on focus. Then the step pillars' text overflow (72) and the Delivery picture covering its label (73) were fixed after the third run.
+
+## 6. Look again
+
+| Run | What the squint showed | What the strip showed | What changed |
+|---|---|---|---|
+| rough | one figure (picture) + slab; fold cut the slab | frames 3-5 interchangeable deal rows; dead gap 309px before the blue | special offers to two-column compact rows; gap closed |
+| build 1 (`studies/build1-strip.png`) | same; consolidation 0.19 | moves: paisley, white lanes, list, blue, paisley peak, white road; key wrapped badly; price outline blobby | ticks set as value + unit; outline thinned with a hard offset shadow (as in Ling's pictures); key on one line |
+| phone 1 | - | pillars became domes (bar width 1fr); group heads broke letter by letter; Delivery picture ran off the screen | fixed bar widths on phone; group heads stacked; picture pinned right |
+| build 2 | tabs covered "PEARL SUNSET ORANGE! IN STOCK NOW!" in Ling's picture | road's BYD picture clipped at the right edge, step labels clipped by round tops | room under the picture for the tabs; picture anchored right; step text centred in the pillars |
+| final | one mass (masses 1), consolidation 0.34, picture left, paisley field right; first screen holds headline, search and Get deals | 8.5 screens; value line dips twice (blue silent beat, paisley peak) then light, footer paisley; density range 0.44; 3 ground changes; no dead gaps; phone overflow 0, header 64px | - |
+
+Left edges: worst frames are 4 and 6 (7 and 5). Frame 4 is the two-column special-offers list: each column carries car / name / pillars / price edges. I kept it: it is a table-like list and each column's edges repeat exactly. Frame 6 is the peak (Ling's pillar + the panel's two columns).
+
+Self-check, labelled as such (I am not fresh eyes): Q2 reach: the pillar is at work in frames 1 (Ling's own), 3-5 (drawn to scale), 6 (Ling's pillar), 7 (quote to keys), and in the search controls and FAQ markers; frame 2 (lanes) and frame 8 (FAQ/brands) could be lifted onto another site apart from Ling's artwork. Q3: one figure in frames 1, 5 (sentence), 6 (the number), 7 (the steps); frames 3-4 are dense lists with no single figure, by design. Q6: the strip moves; the turn and peak are frame 6 (Ling speaks; her number in the price signal); no run of three swappable frames now. Q7: first frame Ling in the car with her pillars; last story frame the four pillars with the same car parked on Delivery. Equal height, but the car on Delivery is small (400px) against the first frame's 900px: the ending is a pair in content, weaker in weight.
+
+## 7. Fresh eyes
+
+| Round | Their word | Three changes | Thing to protect | What I did |
+|---|---|---|---|---|
+| 1 | not run, packet ready (`design-soul-4/critique/`) | | | |
+
+## 8. Finish and summary
+
+True: every price, term, name and quotation on the page is on the True list. Prices carry "Prices as of 10 December 2026 ... They change daily." Two short step lines are my wording built from listed facts and need the owner's check: "Your finance goes to the lender" (from "we act as a credit broker not a lender") and "Track it in your account" (from the LINGO account link). No generated pictures, no redrawn logo; all pictures are the site's own files.
+Kept: all six nav links, phone and WhatsApp in the header; all seven search controls (car/van, personal/business, make, model, body style, budget, Get deals); Ling's headline picture at about 900px wide (bigger than the old slider); the other three headline pictures; three cartoon tiles; paisley (hero, headline group, peak, footer); Feefo (first screen and peak), BVRLA (peak), 51 real brand marks; all twelve deals; all nine FAQ answers; legal text verbatim. Retired: the auto-sliding carousel (replaced by a still lead plus three).
+Readable: body text black on white; white on magenta/blue pillars only in the road steps (large text); cyan carries black text. Focus outlines 3px. Phone: one-row header (logo, Call, Menu), no overflow, 44px targets. Reduced motion disables the hover lifts. The yellow price fill fails the contrast lint (override above).
+Whole: renders from `after4/` (assets local; fonts from Google Fonts; Figtree and Lilita One both reported loaded by look.js). No maker's notes on the page.
+
+The idea in one sentence: A Ling deal is a price and three pillars (how long, how much up front, how far), so every deal on the page is drawn as its pillars, to scale, and the same pillar carries the controls, Ling herself and the road from quote to keys.
+Rules: shape, the round-topped pillar on one baseline; behaviour, pillars measure; limit, Lilita One + Figtree, Ling's magenta/blue/yellow/cyan and paisley, no shadows, no carousel, no generated pictures; signal, yellow with a black outline is the monthly price; voice, Ling's, blunt and number-first. Break: at the peak the outlined yellow holds her phone number and the pillar holds her.
+Story: see §4; turn and peak are beat 5 (frame 6): speaker turn, "the one number alone" peak; silent beat 4 (frame 5).
+Kept, cut or merged: see Keep table and §4 "Source sections cut or merged".
+What fresh eyes said, and what changed: not run, packet ready.
+Made pictures and their prompts: none. All pictures are LINGsCARS's own files (headline deal pictures, cartoon tiles, logo, paisley, car feed views, brand marks, Feefo and BVRLA badges).
+Not checked, placeholders, and what I am unsure of:
+- Fresh eyes not run (packet ready).
+- The search form submits GET to /car-lease-deals/ with my own parameter names; the real site's query format was not checked. The body-style options (Hatchback, Saloon, SUV) are the styles in today's deals, not the real dropdown; budget has only "Any budget".
+- Keyboard focus was not walked in a browser; the radio-label focus style is unverified live.
+- The step lines for Proposal and Order (above) are inferred wording.
+- Lint was run three times; the last small CSS fixes (step text, Delivery picture position) came after the third run and were checked by eye only.
+- Screen-reader reading order and contrast of white text over the paisley headline pictures (Ling's own artwork) not checked.
+- Prices rotate daily: the page is a snapshot of 10 December 2026.
