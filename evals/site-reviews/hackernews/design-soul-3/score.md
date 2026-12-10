@@ -165,6 +165,17 @@ Self-check (not fresh eyes; questions 2, 3, 6, 7 of critique.md, read cold from 
 |---|---|---|---|---|
 | 1 | not run, packet ready (`design-soul-3/critique/`) | | | |
 
+## Revision 1 (after fresh eyes, round 1: "restrained")
+
+Score changes, made here before the page:
+- The one exception moves to the first screen. Beside rows 1 to 3, in the right column that was empty: "46 points, ranked 1. 1099 points, ranked 3." (large type, the only large type), the two FAQ sentences, the source and the time. This is the peak; for a list the exception is the peak, and it now sits where every visitor sees it.
+- The right column becomes the idea's column for the whole list: beside the page's five highest scores (rows 3, 28, 21, 19, 11) the page sets their points and rank. Row 3 is in the lead note. The other four get a small mark: an orange 2 px tick (the house speaking) and "988 points, ranked 28." at ledger size. The rule is stated once in the lead note. It is derived from the row data, all on the True list; it claims no reason.
+- Density: the title cap is removed (titles run to the right column); title 14 px, ledger 11 px, line height 1.15; tiers 1 / 4 / 14 px. Target about 24 rows above the fold (was 19; Hacker News shows 25).
+- The ends: "More" loses its number and sits in the title column; the first and last frames still pair on the orange bar and orange rule.
+- Phone: the nav stays on one line and scrolls sideways inside the bar; "by user" joins the ledger line (flowing, not on tab stops, since the columns cannot hold at 390); the lead note becomes one short line under the bar; the small marks are not shown on the phone (each row's points are already on its own line).
+
+Declined: nothing. Partly declined: the critic's "small mark beside each row whose rank and points disagree most". "Disagree most" would need a measure I would have to invent; I used "the five highest scores on the page", which is a plain fact anyone can check.
+
 ## 8. Finish
 
 - True: every row value is from the 10:44 UTC read and the page says so twice (under row 31 and in the note). The two quoted sentences are verbatim from the FAQ. The note does not say why row 28 sits at 28. Logo is the site's own y18.svg file. No pictures.

@@ -156,10 +156,11 @@ a:hover { text-decoration-thickness: 2px; }
 
 .peak { padding-top: 200px; padding-bottom: 168px; }
 .peak h2 { font-size: 1.75rem; font-variation-settings: "wdth" 90; font-weight: 400; margin-bottom: var(--space-xl); }
-.readout { display: grid; grid-template-columns: repeat(6, auto); justify-content: start; column-gap: clamp(var(--space-sm), 2.2vw, var(--space-xl)); }
-.readout span { font-family: var(--font-display); font-weight: 600; font-variation-settings: "wdth" 62; font-size: var(--display); line-height: 0.92; color: var(--saved-on-dark); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.readout { display: flex; flex-wrap: wrap; column-gap: clamp(var(--space-sm), 2.2vw, var(--space-xl)); row-gap: var(--space-lg); }
+.readout .g { display: flex; flex-direction: column; }
+.readout .g > span { font-family: var(--font-display); font-weight: 600; font-variation-settings: "wdth" 62; font-size: var(--display); line-height: 0.92; color: var(--saved-on-dark); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
 .readout small { font-size: 0.875rem; color: var(--night-muted); margin-top: var(--space-sm); }
-.readout .r2 { grid-row: 2; }
+
 .peak .axis.full { margin: 120px calc(var(--m) * -1) 0; color: var(--night-axis); }
 .peak .axis.full .tick { height: 28px; top: -14px; }
 .caps { position: relative; height: 132px; list-style: none; margin: 0; padding: 0; }
@@ -234,9 +235,7 @@ footer .small { grid-column: 1 / -1; display: flex; justify-content: space-betwe
   .ledger .big { margin: var(--space-xl) 0 48px; }
   .silent blockquote { font-size: 2.25rem; }
   .peak { padding-top: 120px; }
-  .readout { grid-template-columns: repeat(3, auto); row-gap: 20px; }
-  .readout .r2 { grid-row: auto; }
-  .readout span { font-size: 4.25rem; }
+  .readout .g > span { font-size: 4.25rem; }
   /* on the phone the axis stands up: a left-hand line with the captures on it */
   .peak .axis.full { display: none; }
   .caps { height: auto; margin-top: var(--space-2xl); border-left: 1px solid var(--night-axis); }
@@ -386,8 +385,13 @@ footer .small { grid-column: 1 / -1; display: flex; justify-content: space-betwe
   <div class="peak wrap" role="region" aria-labelledby="h-peak">
     <h2 id="h-peak">This page, saved. The oldest copy the Wayback Machine holds:</h2>
     <p class="readout" aria-label="Capture 19970126045828: 1997, January 26, 04:58:28">
-      <span>1997</span><span>01</span><span>26</span><span>04</span><span>58</span><span>28</span>
-      <small class="r2">year</small><small class="r2">month</small><small class="r2">day</small><small class="r2">hour</small><small class="r2">minute</small><small class="r2">second</small>
+
+      <span class="g"><span>1997</span><small>year</small></span>
+      <span class="g"><span>01</span><small>month</small></span>
+      <span class="g"><span>26</span><small>day</small></span>
+      <span class="g"><span>04</span><small>hour</small></span>
+      <span class="g"><span>58</span><small>minute</small></span>
+      <span class="g"><span>28</span><small>second</small></span>
     </p>
 
     <div class="axis full" aria-hidden="true">

@@ -32,7 +32,7 @@
   --rule-part: 1px;
   --rule-exception: 2px;
   --gap-in: 4px;                 /* inside a unit */
-  --gap-entry: 16px;             /* between entries: four times the inside gap */
+  --gap-entry: 12px;             /* between entries: three times the inside gap */
   --gap-part: 44px;              /* between parts of the page */
   --gap-columns: 72px;
 
@@ -75,7 +75,7 @@ a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; te
 
 
 /* The exception: the announcement is the page's one figure */
-.notice { border-top: var(--rule-exception) solid var(--color-ink); padding: 32px 0 32px; }
+.notice { border-top: var(--rule-exception) solid var(--color-ink); margin-top: 16px; padding: 24px 0 20px; }
 .notice p { margin: 0; }
 .notice .figure { font-size: var(--text-mark); line-height: 1.15; }
 .notice .figure a { color: var(--color-ink); text-decoration-thickness: 2px; }
@@ -85,30 +85,30 @@ a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; te
 
 /* Two columns that run on their own: the letters, the company */
 .columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap-columns);
-  border-top: var(--rule-part) solid var(--color-rule); padding: 20px 0 24px; }
+  border-top: var(--rule-part) solid var(--color-rule); padding: 20px 0 20px; }
 .register { list-style: none; margin: 0; padding: 0; }
 .entry { margin: 0 0 var(--gap-entry); }
 .entry:last-child { margin-bottom: 0; }
-.entry .date { display: block; font-size: var(--text-small); margin-top: var(--gap-in); }
+.entry .date { font-size: var(--text-small); margin-left: 12px; white-space: nowrap; }
 
 /* The advert, ruled off like everything else */
 .advert { text-align: center; font-size: var(--text-small); line-height: 1.45; margin: 0; padding: 16px 0; }
 .advert img { display: block; margin: 0 auto 8px; width: 75px; height: 15px; image-rendering: pixelated; }
 .advert-rule { border: 0; border-top: var(--rule-part) solid var(--color-rule); margin: 0; }
 
-.closing { padding-top: 16px; font-size: var(--text-entry); line-height: 1.4; }
-.closing p { margin: 0; max-width: 72ch; }
-.closing .legal { margin-top: 12px; font-size: var(--text-small); }
-.closing .concept { margin-top: 24px; font-size: var(--text-small); }
+.closing { padding-top: 16px; font-size: var(--text-small); line-height: 1.45; }
+.closing p { margin: 0; max-width: 88ch; }
+.closing .legal { margin-top: 8px; }
+.closing .concept { margin-top: 16px; }
 
 @media (max-width: 760px) {
   :root { --gutter: 20px; --text-mark: 28px; --text-mark-small: 18px; --gap-entry: 0px; }
-  .notice { padding: 20px 0; }
+  .notice { margin-top: 12px; padding: 20px 0; }
   .notice .figure { font-size: 26px; }
   .columns { grid-template-columns: minmax(0, 1fr); row-gap: 16px; padding-top: 8px; }
   /* phone: each link is a 44px tap target; the date tucks under it */
-  .entry a { display: block; padding: 10px 0; }
-  .entry .date { margin-top: -8px; padding-bottom: 8px; }
+  .entry a { display: block; padding: 12px 0; }
+  .entry .date { display: block; margin: -10px 0 0; padding-bottom: 8px; }
   .notice .warning a { display: inline-block; padding: 12px 0; }
   .advert { padding: 12px 0; }
   .advert a, .closing .legal a { display: inline-block; padding: 16px 0; }

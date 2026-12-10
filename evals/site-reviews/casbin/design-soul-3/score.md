@@ -90,7 +90,7 @@ Where the idea reaches:
 |---|---|
 | First screen | The ACL model.conf and policy.csv, 15 numbered lines, with the request `alice, data2, write → false` at its foot, the arrow pointing into the empty right side |
 | Section headings | Each is the edit made in that section, in the voice ("Add one line.", "Change the effect.") |
-| Break between sections | The line numbers continue across sections: the next section is the next part of the same file |
+| Break between sections | The gutter hairline runs unbroken through every light section (and in a darker tone through the dark one): the next section is the same file, further edited |
 | List or table row | A row is a model name and the line that differs (ledger), or a language and its enforce call |
 | Buttons and links | Look like the file's actions: "Open this file in the editor", hover underlines, focus outline in signal |
 | Numbers and data | Stars as a dated column in the language rows; line numbers in the gutter |
@@ -123,13 +123,13 @@ Source sections cut or merged, and why:
 
 | # | Sentence | Job | The idea here (motif state) | Figure | Emptiness | Ground | Density | View | Height | Hand-over |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 1, 3 | promise | The file introduced: ACL model + policy, request answered `false` | the 15-line file | right 5 columns, full height, entered only by the `→ false` arrow | light | open | medium | 1 | gutter line and numbering continue |
-| 2 | 3 | orient | The file taken apart: four headers named P, E, R, M with one line each | the four `[headers]` at large mono | left, under the heading | light | dense | close | 0.6 | numbering continues; next section opens on the header it explains last |
-| 3 | 4 | show | First edit: + `[role_definition] g = _, _`, matcher struck and rewritten, + `g, alice, data2_admin`; answer `true` | the diff of the file | right third, beside the diff | light | open | medium | 1.25 | the answer `true` sits on the boundary, the ledger starts on the next line number |
+| 1 | 1, 3 | promise | The file introduced: ACL model + policy, request answered `false` | the 15-line file | right 5 columns, full height, entered only by the `→ false` arrow | light | open | medium | 1 | gutter line continues |
+| 2 | 3 | orient | The file taken apart: four headers named P, E, R, M with one line each | the four `[headers]` at large mono | left, under the heading | light | dense | close | 0.6 | gutter line continues; the next section reprints the same headers, edited |
+| 3 | 4 | show | First edit: + `[role_definition] g = _, _`, matcher struck and rewritten, + `g, alice, data2_admin`; answer `true` | the diff of the file | right third, beside the diff | light | open | medium | 1.25 | the answer `true` sits on the boundary, the ledger follows on the same gutter |
 | 4 | 4 | compare | Under strain: eleven models, each one line different from the last | the ledger (model name + changed line) | a wide left margin above the ledger | light (tint not used) | dense | close | 1.5 | ledger ends; a long gap |
 | 5 | 4 | turn-prep (silent) | The call alone: `e.Enforce("alice", "data2", "write")`, one sentence "Your code has not changed." | one sentence | everything else: the screen | light | silent | wide | 1 | hard cut |
 | 6 | 5 | turn + peak | Transformed: effect line edited, + deny policy line, `false` at poster scale in the only red | `false` | the upper left of the dark ground | dark purple-ink | open | close | 1.5 | the word `false` crosses the gutter and bottom edge; cut back to light |
-| 7 | 4 | prove | The same file read everywhere: one row per language with its real call and repo stars (dated); storage and roles as one line each | the language table | right of the table's call column, below the storage lines | light | dense | medium | 1.5 | numbering continues |
+| 7 | 4 | prove | The same file read everywhere: one row per language with its real call and repo stars (dated); storage and roles as one line each | the language table | right of the table's call column, below the storage lines | light | dense | medium | 1.5 | gutter line continues |
 | 8 | 4 | prove | Names that run the file: adopters as one comma-separated run, set large | the wall of names | margin above and left | light | open | wide | 1 | the names end in an open line |
 | 9 | 6 | return | Resolved: the four headers again, empty, a caret on line 1; "Write yours." with editor, get started, `go get`, the owl | the empty file | right half | light | open | medium | 1 | `# end of model.conf` into the footer |
 
@@ -162,10 +162,15 @@ Pre-emit critique: P5 H4 E4 S5 R4 V4, weakest H: the first screen has the headli
 
 | Run | What the squint showed | What the strip showed | What changed |
 |---|---|---|---|
-| | | | |
+| 1 | One figure (headline + button), emptiness the right half, one shape. The file faint, which is what the score asked. But `→ false` fell below the fold | Frames 1 to 4 light and code-led, 5 silent, 6 dark with `false` huge (turn and peak visible without reading), 9 echoes 1. Consolidation 0.55, centred share 0, ground changes 2 | Tightened the first screen (lead to two lines, file at 16 px, line height 1.5) so the request and its `false` sit in the first 900 px |
+| 2 | Same figure; `→ false` now visible on the first screen, bottom left, pointing into the empty right | JetBrains Mono ligatures were turning `==` into one glyph in every frame: disabled. Heading "Add one line" was not true (two model lines changed): now "Add a role." | Ligatures off; heading fixed |
+| 3 (after lint) | Seven type sizes on the first screen (15,16,17,18,19,28,57) | Phone: language rows broke into a centred star count | Brand and lead moved onto existing sizes; phone rows set as name and stars, then repo, then call. Nav expanded to the old first screen's links, with a Menu button below 72rem; release link moved into the hero on the phone |
+| final | Consolidation 0.46, largest quiet rectangle 0.36, centre of mass x 0.26, display:body 4.4 (calm headline) | Value line flat except one dip at frame 6 (the turn). Density range 0.20. Section height variation 0.27: the peak is not clearly the tallest section; the ledger and language table are as tall | Left as is; noted for fresh eyes |
 
 ## 7. Fresh eyes
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run, packet ready | | | |
+| 1 | not run, packet ready (`critique/`) | | | |
+
+Self-check (not evidence; read cold from the strip and squint): reach: frames 1 to 6 and 9 carry the file and its edits; frames 7 and 8 carry it more weakly (7 is a table of calls, 8 a wall of names that could sit on another site). Figure: first screen the headline; frames 2 to 4 have one dominant block each; frame 8 the wall. Tempo: one turn at frame 6; frames 2, 3 and 4 are similar in texture (light, mono, left-hung) and are the likeliest to be called interchangeable. Ending: frame 9 is plainly the pair of frame 1 (same file, emptied).
