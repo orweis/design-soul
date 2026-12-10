@@ -19,8 +19,8 @@
     "Until finally the answer is more than yes or no: an AI agent's tool calls come back with the reasons they are refused, and the visitor can change the calls and ask again.",
     "Ever since, the first policy is the visitor's to write: Playground, Slack, GitHub."
   ],
-  "turn": "Beat 3's last row (Kubernetes admission). Kind: the thing held back. Every answer so far was a boolean; here the answer is a sentence, set larger in the text face, and from then on decisions are data.",
-  "peak": "Beat 5, agent tool calling. Kind: the one thing the visitor can work (tick tool calls, edit the URL and result count, Evaluate against the live Rego Playground). The rule breaks once: the refusal reasons run full width across the seam at display size, on the page's only tinted ground.",
+  "turn": "The Kubernetes row, last of the three layers. Kind: the thing held back. Envoy answers true, the application answers an object with false, and Kubernetes answers a list of messages; from there decisions are data.",
+  "peak": "Beat 5, agent tool calling, opened by 'Policy decisions are not limited to simple yes/no or allow/deny answers.' on the tinted band. Kind: the one thing the visitor can work. The rule breaks once: the refusal reasons run full width across the seam at display size.",
   "habits_used": [
     "code shown as evidence: the subject's own five policies with real outputs, evaluated live; prose and headings stay in a text face",
     "a vertical line: not at the left edge and without dots; it is OPA's own decision/enforcement boundary (PEP/PDP in its agent docs)",
@@ -29,6 +29,7 @@
   "shown": {
     "the_one_picture": "the decision itself as the page's structure: real input on the ask side, real Rego and the real Playground answer on the decide side, the query crossing between",
     "real_views": [
+      "the OPA helmet mark at 132px on the decide side of the first screen",
       "payments policy with live Evaluate and editable input (first screen)",
       "application, Envoy and Kubernetes policies with their inputs and real outputs (beat 3)",
       "agent tool-calling policy, workable, with live refusal reasons (peak)",
@@ -40,7 +41,7 @@
       "OPA helmet mark"
     ]
   },
-  "ending": "The last frame repeats the first's headline size and position ('Now write the first policy for your own software.') on the ask side; where the first had one answer across the seam, the last has three: Playground, Slack, contributing.",
+  "ending": "The last frame repeats the first's headline size and position on the ask side, and the decide side again holds a live, editable policy and its large answer, now the visitor's own starter policy ({\"allow\": false}) instead of the payments policy.",
   "kept": [
     "survey bar",
     "every header control (Docs, Resources, Projects, Ecosystem, Play, GitHub, Slack, theme toggle, Search, Ask AI)",
@@ -52,7 +53,8 @@
     "video (as real thumbnail link) and Maintainer Track Session link",
     "all four integration examples",
     "three community doors",
-    "legal footer verbatim"
+    "legal footer verbatim",
+    "large helmet mark and editable Rego (restored in revision)"
   ],
   "cut_or_merged": [
     "'Context-aware, Expressive, Fast, Portable' heading cut; its paragraph merged into the layers intro",
@@ -60,7 +62,8 @@
     "three clip-art icons retired, replaced by the seam crossing",
     "feature paragraphs and the video box merged into one beat",
     "KubeCon peach box compressed to one line",
-    "YouTube embed replaced by its thumbnail linking to YouTube"
+    "YouTube embed replaced by its thumbnail linking to YouTube",
+    "revision: silent beat merged into the head of the peak; benefit paragraphs cut to their first or key sentence; three community link rows merged into one line under the starter policy"
   ],
   "pictures": [
     {
@@ -95,18 +98,20 @@
     }
   ],
   "builder": "hallmark",
-  "lint": "Run 1: 6 FAIL, 29 REFLEX, 9 WARN. Run 2: 5 FAIL, 4 REFLEX, 4 WARN. Run 3 (confirming): 3 FAIL, 4 REFLEX, 4 WARN. Three runs. Overrides: FAIL 19 'streamlines' (owner's lede), FAIL 58 words on one screen (real code as evidence), FAIL 58 hero text blocks (the third is the working form); REFLEX 39b 36px form fields, 49b owner's KubeCon title wraps at 320, 77 thin sections (planned empty decide side and silent beat), 78 calm headline stance; WARN F1 straight quotes are JSON, WARN 58 h1/hero lengths.",
-  "fresh_eyes": "not run, packet ready",
-  "revision": "",
+  "lint": "Draft: run 1 6 FAIL/29 REFLEX/9 WARN, run 2 5/4/4, run 3 3/4/4. Revision: run 4 4 FAIL/4 REFLEX/4 WARN (new FAIL 40: textarea edge invisible; fixed with a left rule), run 5 3 FAIL/3 REFLEX/4 WARN. Five runs in all. Remaining FAILs are overrides: 19 'streamlines' (owner's lede), 58 words on one screen (real code as evidence), 58 hero text blocks (the third is the working form). REFLEX 39b 36px fields, 49b KubeCon title wraps at 320, 78 calm headline stance.",
+  "fresh_eyes": "round 1: composed; overall 6/10 (idea 8, reach 6, space 4, grouping 6, tempo 6, ending 6, pictures 4, finish 6); old vs new: much better; protect the hero's live evaluation. Second critic not yet run.",
+  "revision": "First screen: real helmet mark added at the top of the decide side, policy made editable (Evaluate sends the typed Rego), KubeCon joined to the CNCF line, theme control unboxed as 'Dark mode'. Frame 2 filled with three stations from the hero's request (input, data.payments, {\"allow\": true}) with arrows in and out; seam made continuous beside the examples. Examples reordered Envoy, application, Kubernetes, all answers in one mono style; silent line moved to head the peak band; WebSearch field fixed. Benefits cut to one owner's sentence each, video narrowed with a play mark. Ending is now an editable starter policy (package mine / default allow := false) evaluated live, {\"allow\": false} checked through the Playground, with Slack and contributing as one line. Syntax highlighting restored by weight and one slate tone. Declined: removing the Kubernetes backticks (OPA's real output), shrinking the hero and peak answers, restoring tabs. Every policy and output re-checked through the Playground after the change.",
   "not_checked": [
-    "fresh eyes",
     "Search and Ask AI link to the docs; their widgets (pagefind, kapa) are not reproduced",
     "Resources and Projects menus hold only the links in the home page markup",
     "screen reader pass",
     "Safari and Firefox",
     "Evaluate needs the network; offline the recorded answers stay and an error line is shown",
     "five of the sixteen marks (Allstate, Bankdata, Bloomberg, SugarCRM, Zalando) did not match a name in ADOPTERS.md; they are shown unlabelled as on the old page",
-    "WebSearch tool call in the peak comes from the agent docs page, not the home page"
+    "WebSearch tool call in the peak comes from the agent docs page, not the home page",
+    "second critic on the revision",
+    "editing the hero or starter policy with a keyboard-only screen-reader pass",
+    "highlighter is a regex, not a Rego parser; unusual Rego may colour oddly"
   ],
   "skill_notes": {
     "helped": [
@@ -114,14 +119,16 @@
       "The rule 'an answer shown for a query is the answer the tool gives: run it' sent me to find the Playground endpoint the site already calls, so every answer on the page is real and the Evaluate buttons stay live.",
       "Keep list with prominence: stopped me from moving the marks below the fold or dropping the survey bar and theme toggle.",
       "Habits list and Hallmark's Spent list read before the rules: I removed the dots from the seam and kept the answer at 36px instead of a giant word (study s3).",
-      "The rough pass caught a real bug (every ask column boxed by a class clash) and the equal-height layer rows before the build was finished."
+      "The rough pass caught a real bug (every ask column boxed by a class clash) and the equal-height layer rows before the build was finished.",
+      "Revision: the critic's 'void in frame 2' was invisible to me in the strip (I had called it the planned 'before OPA' state); fresh eyes found what the self-check excused."
     ],
     "unclear_or_missing": [
       "A redesign whose first screen is a working tool: score.md's beat table assumes a promise; I had to decide whether the input form counts as the figure, the supporting text or the action. Hallmark's hero budget then flags it.",
       "No guidance on what to do when the only way to verify outputs is an external service (running a downloaded binary was refused here); I used the subject's own public Playground API, which the skill neither endorses nor forbids.",
       "The ending rule ('at least the weight of the opening') is hard to meet when the old page's ending is three link cards; the skill says what weight but not where the weight should come from without inventing content.",
       "'Silent beat before or after the peak' plus 'no dead gaps over a third of a screen' pull against each other; the reading flagged my silent beat's approach as a dead band.",
-      "look.js counts the survey bar into the phone header height; the 'over 80: rebuild' advice is misleading for sites with a notice bar."
+      "look.js counts the survey bar into the phone header height; the 'over 80: rebuild' advice is misleading for sites with a notice bar.",
+      "critique.md does not say how to handle a critic's request that would change a tool's real output (the Kubernetes backticks); I declined it under the True rule, but the skill could say so."
     ],
     "ignored": [
       "Hallmark's hero budget (headline seven words, one sentence, actions): the hero is a working tool and the owner's lede, recorded as overrides.",
