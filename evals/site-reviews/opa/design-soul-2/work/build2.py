@@ -81,7 +81,7 @@ TABS = [
      f'OPA has a <a href="{B}/docs/envoy">native integration</a> with the Envoy External Authorization API. This example shows a simple policy using the input document supplied from that API to authorize requests.',
      f'Browse more <a href="{PLAY}?example-group=envoy">Envoy Examples</a> on the playground.'),
     ("kubernetes", "Kubernetes", "kubernetes.validating.existence",
-     "OPA can be used to control which Kubernetes resources can be created in a given cluster. By configuring the Kubernetes API to send admission requests to OPA, you can create custom policies to enforce your organization's rules.",
+     "OPA can be used to control which Kubernetes resources can be created in a given cluster. By configuring the Kubernetes API to send admission requests to OPA, you can create custom policies to enforce your organization’s rules.",
      f'Browse more <a href="{PLAY}?example-group=kubernetes">Kubernetes Examples</a> on the playground.'),
     ("agents", "Agent Tool Calling", "coding.tools",
      "OPA lets you enforce fine-grained policies over which tools an AI agent can call, what parameters are permitted, and how those tools can be used.",

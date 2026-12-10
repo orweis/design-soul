@@ -18,7 +18,7 @@
   --color-land: oklch(62% 0.09 25);
   --font-display: "Red Hat Display", ui-sans-serif, system-ui, sans-serif; --font-body: "Red Hat Text", ui-sans-serif, system-ui, sans-serif; --font-outlier: "Red Hat Mono", ui-monospace, monospace;
   --container: 1360px;
-  --hz-cut: 64.5%;
+  --hz-cut: 66%;
   --text-hero: min(7.4vw, 13svh, 7.25rem);
   --text-hero-light: calc(var(--text-hero) * 0.62);
 }
@@ -38,10 +38,10 @@
 .land { position: absolute; inset: 0; z-index: -1; }
 .land img.land-back, .land img.land-front { position: absolute; left: 0; top: 0; width: 100%; height: 125%; max-width: none; object-fit: cover; object-position: 50% 61%; }
 .land img.land-front { clip-path: inset(var(--hz-cut) 0 0 0); }
-.rise { position: absolute; right: 9%; bottom: 9%; width: min(24vw, 30svh, 22rem); height: auto; animation: rise 1100ms var(--ease-out) 250ms both; filter: drop-shadow(0 var(--space-md) var(--space-lg) oklch(25% 0.06 20 / 0.35)); }
+.rise { position: absolute; right: 8%; bottom: 7%; width: min(27vw, 36svh, 26rem); height: auto; animation: rise 1100ms var(--ease-out) 250ms both; filter: drop-shadow(0 var(--space-md) var(--space-lg) oklch(25% 0.06 20 / 0.35)); }
 @keyframes rise { from { transform: translateY(22%); opacity: 0; } to { transform: none; opacity: 1; } }
 .sky { margin: auto; padding: calc(var(--space-4xl) - var(--space-md)) var(--gutter) var(--space-4xl); text-align: center; max-width: 72rem; }
-.hero h1 { font-weight: 800; font-size: var(--text-hero); line-height: 1.02; letter-spacing: -0.025em; color: var(--color-ink); text-wrap: balance; }
+.hero h1 { font-weight: 800; font-size: var(--text-hero); line-height: 1.02; letter-spacing: -0.025em; color: var(--color-ink); text-wrap: wrap; }
 .h1-light { display: block; font-weight: 300; font-size: var(--text-hero-light); letter-spacing: -0.01em; margin-bottom: 0.06em; }
 .h1-heavy { display: block; }
 .lede { font-size: var(--text-lead); line-height: 1.45; max-width: 40ch; margin: var(--space-lg) auto 0; color: var(--color-ink); }
@@ -148,7 +148,7 @@
 
 /* phone */
 @media (max-width: 43.99rem) {
-  :root { --hz-cut: 72.5%; --text-hero: clamp(2.25rem, 11vw, 3.25rem); --text-hero-light: calc(var(--text-hero) * 0.66); }
+  :root { --hz-cut: 73.5%; --text-hero: clamp(2.25rem, 11vw, 3.25rem); --text-hero-light: calc(var(--text-hero) * 0.66); }
   .nav { flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); padding-block: var(--space-sm) var(--space-2xs); }
   .nav-mark img { width: 150px; }
   .nav-stars { margin-left: auto; }

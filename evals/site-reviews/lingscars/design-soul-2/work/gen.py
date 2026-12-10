@@ -74,7 +74,7 @@ nav = f'''<nav class="nav" aria-label="Main">
 </ul></nav>'''
 
 flat = ''.join(f'<li>{a}</li>' for a in re.findall(r'<a [^>]*>[^<]*</a>', nav))
-menu_m = f'<details class="menu-m"><summary>Menu</summary><ul>{flat}</ul></details>'
+menu_m = f'<details class="menu-m"><summary>Menu</summary><ul>{flat}<li><a href="https://wa.me/447457406295">Chat to us on WhatsApp</a></li></ul></details>'
 model_opts = ''.join(f'<option value="{E(o[1].split(" ",1)[1])}" data-make="{E(o[0])}">{E(o[0])} {E(o[1].split(" ",1)[1])}</option>' for o in {(o[0],o[1]):o for o in offers}.values())
 make_opts = ''.join(f'<option>{E(n)}</option>' for n in names)
 

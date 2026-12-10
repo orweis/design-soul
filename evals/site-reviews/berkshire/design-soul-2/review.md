@@ -17,7 +17,7 @@ Honest comparison of the three desktop folds (`work/compare-desktop.png`: before
 Route: restraint (`builders.md`), in the project's own system: the owner's HTML rebuilt as semantic HTML with one token-based stylesheet. Hallmark 2.0.0's `sloplint --render` run as the outside check (`work/sloplint.txt`, renders in `work/hallmark/shots/`).
 
 - First run: 1 FAIL (48, a literal colour on the rule), 21 REFLEX, 1 WARN, 4 malformed waivers.
-- Final: **0 FAIL, 0 WARN, 0 open REFLEX; 13 WAIVED (7b ×3 owner's white, 49b ×8 owner's titles, 75 owner's leading, 79 space below the owner's content); 1 ANSWERED (F23 no description); 2 DISMISSED (77 section count, F1 owner's straight apostrophes); 2 NOTE (58: 176 words on the first screen, copy verbatim; "4 reflex gates waived is a house style": the house style is the owner's).**
+- Final: **0 FAIL, 0 WARN, 0 open REFLEX; 15 WAIVED (7b ×3 owner's white, 49b ×10 owner's titles, 75 owner's leading, 79 space below the owner's content); 1 ANSWERED (F23 no description); 2 DISMISSED (77 section count, F1 owner's straight apostrophes); 2 NOTE (58: 176 words on the first screen, copy verbatim; "4 reflex gates waived is a house style": the house style is the owner's).**
 - Fixed from the lint, not waived: the literal colour (now a token), the 4 px scale (margins 9/13/14/18 → 8/12/12/16, which also matches the original's 45 px rows within a pixel), `:active` styling added (red, the old browser default for a pressed link).
 - Hallmark's hero review and finish review: not run (they need a fresh context). Not self-run as if blind.
 

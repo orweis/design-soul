@@ -50,7 +50,8 @@ a { color: var(--color-blue); }
   padding: var(--space-lg) var(--gutter) var(--space-xl);
   display: grid; grid-template-columns: minmax(0, 1fr) 380px; grid-template-areas: "head finder" "lead finder" "posters finder"; column-gap: var(--space-xl); row-gap: var(--space-md); align-items: start;
 }
-.wall h1 { grid-area: head; font-size: clamp(2.6rem, 4.3vw, 4.6rem); max-width: 100%; }
+.poster.p1 { margin-top: calc(var(--space-2xl) * -1); }
+.wall h1 { grid-area: head; position: relative; z-index: 2; font-size: clamp(2.6rem, 4.3vw, 4.6rem); max-width: 100%; }
 .wall h1 span { display: block; }
 .wall h1 span + span { padding-left: 1.4em; } /* hung by hand: the second line steps in under the first */
 .posters { grid-area: posters; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md) var(--space-lg); }
@@ -252,8 +253,14 @@ a { color: var(--color-blue); }
   .why-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .foot-in { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 380px) {
+@media (max-width: 520px) {
   .wa { display: none; }
+  .logo img { width: 128px; }
+  .phone { font-size: 1.05rem; }
+  .menu-m summary { padding: 0 var(--space-sm); min-height: 44px; }
+  .poster.p1 { margin-top: calc(var(--space-lg) * -1); }
+}
+@media (max-width: 360px) {
   .selects { grid-template-columns: minmax(0, 1fr); }
 }
 
