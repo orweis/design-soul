@@ -1,0 +1,283 @@
+Apache Casbin: authorization you change by editing a model file (unofficial concept)
+file:///home/user/design-soul/evals/site-reviews/casbin/after4/index.html
+
+Skip to main content
+Apache Casbin
+Docs
+Download
+Plugins
+Authorization Models
+GUI Policy Editor
+Blog
+ASF
+Help
+English
+GitHub
+Discord
+Search
+Ctrl K
+News: v3.11.0 released
+Open-source authorization for 
+web apps, clouds and AI gateways
+web apps
+
+Change who can do what by editing a model file, not your program.
+
+Get Started
+Try Online Editor
+
+OpenSSF Best Practices: Passing
+
+# model.conf
+[request_definition]
+r = sub, obj, act
+[policy_definition]
+p = sub, obj, act
+[policy_effect]
+e = some(where (p.eft == allow))
+[matchers]
+m = r.sub == p.sub && r.obj == p.obj && r.act == p.act
+# policy.csv
+p, alice, data1, read
+p, bob, data2, write
+
+e.Enforce("alice", "data1", "read")
+→ true
+
+Four sections decide every request.
+[request_definition]
+r = sub, obj, act
+[policy_definition]
+p = sub, obj, act
+[policy_effect]
+e = some(where (p.eft == allow))
+[matchers]
+m = r.sub == p.sub && r.obj == p.obj && r.act == p.act
+# policy.csv
+p, alice, data1, read
+p, bob, data2, write
+
+e.Enforce("alice", "data2", "read")
+→ false
+No line lets alice near data2.
+
+Request
+Who asks, for which object, to do what.
+
+Policy
+The shape of a rule. Each line of policy.csv fills it.
+
+Effect
+How matched rules combine. Here: allow if any rule allows.
+
+Matchers
+When a request matches a rule.
+
+Policy lines
+alice may read data1. bob may write data2.
+
+That is the whole of it. Casbin does not check passwords or keep your user list; it answers one question before your code touches a resource.
+
+Add roles. Your program does not change.
+
+Give alice a role instead of another rule. Three lines go into the model and two into the policy.
+
+Your program, before and after
+
+ok, err := e.Enforce(sub, obj, act)
+
+Need attributes instead of roles? One matcher does it: m = r.sub == r.obj.Owner
+
+# model.conf
+[request_definition]
+r = sub, obj, act
+[policy_definition]
+p = sub, obj, act
+[role_definition]
+g = _, _
+[policy_effect]
+e = some(where (p.eft == allow))
+[matchers]
+m = g(r.sub, p.sub) && r.obj == p.obj && r.act == p.act
+# policy.csv
+p, alice, data1, read
+p, bob, data2, write
+p, data2_admin, data2, read
+g, alice, data2_admin
+
+e.Enforce("alice", "data2", "read")
+→ true
+Through data2_admin.
+
+Move the rules into your database.
+e, _ := casbin.NewEnforcer("model.conf", "policy.csv")
+a, _ := mysqladapter.NewAdapter("mysql", "root:@tcp(127.0.0.1:3306)/")
+e, _ := casbin.NewEnforcer("model.conf", a)
+
+e.Enforce("alice", "data2", "read")
+→ true
+Same model, same answer. The policy lines are now rows.
+
+Policy lines can live in
+memory
+files
+MySQL
+Postgres
+Oracle
+MongoDB
+Redis
+Cassandra
+AWS S3
+
+All adapters
+
+And when they grow
+
+Roles can come from the policy itself, or from LDAP, Okta, Auth0 or Azure AD through a role manager.
+
+Large, multi-tenant apps can load only the policy one tenant needs, through an adapter that supports filtered loading.
+
+The same file, in every language.
+
+Nothing above changes when you switch languages. Only the line that loads the model does. Star counts are from GitHub on 10 December 2026.
+
+Go
+e, err :=
+casbin.NewEnforcer(
+  "model.conf",
+  "policy.csv")
+
+Casbin: 20.5k stars
+
+Java
+Enforcer e =
+new Enforcer(
+  "model.conf",
+  "policy.csv");
+
+jCasbin: 2.7k stars
+
+Node.js
+const e =
+await newEnforcer(
+  'model.conf',
+  'policy.csv');
+
+Node-Casbin: 2.9k stars
+
+PHP
+$e =
+new Enforcer(
+  "model.conf",
+  "policy.csv");
+
+PHP-Casbin: 1.3k stars
+
+Python
+e =
+casbin.Enforcer(
+  "model.conf",
+  "policy.csv")
+
+PyCasbin: 1.8k stars
+
+.NET (C#)
+var e =
+new Enforcer(
+  "model.conf",
+  "policy.csv");
+
+Casbin.NET: 1.3k stars
+
+C/C++
+Rust
+Delphi
+Lua (OpenResty, Kong, APISIX)
+Dart (Flutter)
+Elixir
+Ruby
+Swift (Objective-C)
+Front-end JavaScript
+Laravel
+Cloud Native (Kubernetes, Istio, Envoy, KubeSphere)
+
+Every implementation aims at the same API and behaviour; a few features are not in every language yet. See the feature table.
+
+Every edit on this page, you can make in your browser.
+
+The Online Editor
+
+The Online Editor. Write a model and its policy, list requests, and read the answer to each, with the role graph drawn as you type.
+
+Open the Online Editor
+Hundreds of projects use Apache Casbin.
+
+From Fortune 500 companies to new startups. See what they built.
+
+Five lines later, it is still one call.
+
+Open-source authorization for web apps, clouds and AI gateways. Start with four sections and one line of policy.
+
+$ go get github.com/casbin/casbin/v3
+
+Get Started
+Try Online Editor
+# model.conf
+[request_definition]
+r = sub, obj, act
+[policy_definition]
+p = sub, obj, act
+[role_definition]
+g = _, _
+[policy_effect]
+e = some(where (p.eft == allow))
+[matchers]
+m = g(r.sub, p.sub) && r.obj == p.obj && r.act == p.act
+# policy.csv
+p, alice, data1, read
+p, bob, data2, write
+p, data2_admin, data2, read
+g, alice, data2_admin
+
+e.Enforce("alice", "data2", "read")
+→ true
+
+Docs
+Download
+Getting Started
+Management API
+RBAC API
+Middlewares
+Community
+Discord
+Stack Overflow
+Google Groups
+More
+Follow @casbinHQ
+Privacy Policy
+Terms of Service
+GitHub stars, 10 December 2026
+Casbin
+20.5k
+Node-Casbin
+2.9k
+jCasbin
+2.7k
+PyCasbin
+1.8k
+PHP-Casbin
+1.3k
+Casbin.NET
+1.3k
+Casbin-RS
+1.2k
+Casbin-CPP
+258
+
+Apache Casbin (Incubating) is an effort undergoing incubation at The Apache Software Foundation (ASF), sponsored by the Apache Incubator. Incubation is required of all newly accepted projects until a further review indicates that the infrastructure, communications, and decision making process have stabilized in a manner consistent with other successful ASF projects. While incubation status is not necessarily a reflection of the completeness or stability of the code, it does indicate that the project has yet to be fully endorsed by the ASF.
+
+Copyright © 2026 The Apache Software Foundation, Licensed under the Apache License, Version 2.0.
+
+Apache, the names of Apache projects, and the feather logo are either registered trademarks or trademarks of the Apache Software Foundation in the United States and/or other countries. All other marks mentioned may be trademarks or registered trademarks of their respective owners.
+
+Unofficial design concept. Not affiliated with the Apache Software Foundation or the Apache Casbin project.

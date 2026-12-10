@@ -167,3 +167,91 @@ Silent beat: 4, "Does user U have relation R with object O?", the project's own 
 First frame and last frame, as a pair: Beat 1: "Can user:charles read doc:2021-roadmap?" beside the unlit field, headline at 64px. Beat 8: same headline size, same field at the same size and place, now with the path lit and the answer `allowed: true` under the question, and the command to run it yourself in place of the paragraph.
 
 Tempo check: grounds slate/dark/slate/slate/slate/dark/slate/slate (two dark bands, the old page had one; second is new, recorded). Density open/dense/open/silent/open/dense/open-dense/open: no two dense together. Views wide/medium/close/close/close/medium/wide/wide — 3,4,5 share "close" but differ in density and height. Heights 1.0, 0.9, 0.7, 0.5, 1.3, 0.7, 1.1, 1.0: no three within a quarter screen. Motif states: introduced (1), dismantled (2), rule (3), absent (4), resolved (5), repeated in another role (6, 7), returned (8).
+
+### Space
+
+First-screen studies made (three arrangements), and the one chosen: `studies/study-A` (field right, text left), `study-B` (field left, text right), `study-C` (field as a band across the top, text below). Readings: A consolidation 0.21 / 4 masses; B 0.18 / 3; C 0.29 / 2. C read best by the numbers but cropped the store so charles and the 2021 roadmap were off the band: the figure stopped being the store. Chose A, with C's lesson: the field runs to the right edge of the screen (no right margin) and its unnamed grid dots are dimmed so the store, not the pattern, is the mass.
+Grid: 12 columns in a 1312px container; vertical lines at the left gutter (x=64), the second column (~x=640, where the figure, the tuple rows and the right-hand texts start) and the right screen edge for the fields.
+Distance tiers: 10px inside a unit / 32px between units / 160px between sections (16x).
+Type stance: calm headline. 64 (display: h1, silent beat, ending), 40 (section heads), 18 body, 15 small; mono 15–19 for ids only.
+First screen: figure = the store drawn as the field (right 55%, to the screen edge). Emptiness = the left column above and below the text block, joined to the field's dim margin. Order of seeing: the field, the headline, the question over the field.
+
+### What the visitor is shown
+
+The one picture only this subject could have: the gdrive sample store drawn as the brand's dot field (first and last screens), and the single path from it at full width (peak).
+Real views of the thing itself, and where each sits: the nine tuples, verbatim with the store file's comments (beat 2, before the midpoint); the `doc` type from model.fga verbatim (beat 3); the check call (beat 6); the docker command (beat 8).
+Proof marks kept: 21 adopter SVGs from openfga.dev/img/adopters, CNCF mark, star count dated.
+Medium and line: flat SVG dots and round-capped bars on one grid; one bar weight (1.25 x dot radius).
+Palette: slate ground, dim dot #2f3540, tuple teal #3f6f63, node mint #6fdcb5, lit = brand green→cyan gradient.
+Crop and frame: no frame; the hero fields bleed off the right screen edge, the peak off both edges.
+Never in them: faces, invented nodes, icons, window chrome, glow.
+
+## 5. Build
+
+Rough pass (whole page, real headings, blocks at true size; `studies/rough-*`): the strip moved (dark tuple band, open model, silent line, horizontal peak, dark code band, logos, ending pair). What it showed and what moved:
+- The ending's path did not light: CSS on `.f-bar` beat the SVG `stroke` attribute. Lit parts now carry inline style. Without this the last frame did not answer the first, and only the strip caught it.
+- The peak row was 240px tall at 19 columns: a thin line, not a peak. Rebuilt at 13 columns with dots twice the size; hop labels repositioned over the real node positions.
+- The adopter grid at 4 columns made beat 7 six rows tall and pushed the ending down; changed to 7x3 under the text, full width.
+- The SDK diagram clipped "JavaScript"; widened.
+- Two dead gaps after the peak and after the code band (300px+), closed by cutting padding.
+
+Builder: Hallmark 2.0.0, custom route with the brand inherited (its own rule for a real brand). Read: SKILL.md's Floor, direction.md (Spent), gates.md's waiver form. No `theme.mjs` scaffold exists in this install, so tokens were written by hand.
+Lint run 1: 11 FAIL, 48 REFLEX, 7 WARN. Fixed in one pass: colour literals into tokens, `vh` to `svh`, skip link off-screen by 999px replaced with a clipped one, buttons and header links nowrap, `:active` states, copy button to 44px, headline balance, meta description, header links that wrapped at 1024 moved into a menu under 1180px. Run 2 (final): 1 FAIL, 39 REFLEX, 3 WARN, 2 WAIVED, 1 REJECTED.
+
+| Builder finding | Why the subject wins |
+|---|---|
+| FAIL 58: 149 words on one screen (the tuple list) | The nine tuples and their comments are the store, verbatim: evidence, not copy (builders.md: real data shown as evidence is a picture). Kept; FAIL recorded. |
+| REFLEX 80 drawn illustration; REFLEX 82 counting device (waived) | The drawing is a labelled diagram of real tuples, and it is the brand's own home-page art. Waived in the stamp. |
+| REFLEX 64 mono labels (waiver rejected by the guard) | The labels are object ids (`user:charles`) that OpenFGA itself reads and prints. Left as REFLEX. |
+| Spent: "near-black with one neon accent" | It is OpenFGA's own ground and green (Keep list). Staged with a meaning: green only where a relation exists. |
+| REFLEX 24b spacing off the 4px scale (35 findings) | Not fixed: mostly 6/10/14/22px in the tuple rows and header; no visual fault seen. Time went to the first screen instead (builders.md: spend the lint once). |
+| REFLEX 44c/79: hero ends at 692 of 900, 248px below | The empty band is the hand-over to the dark tuple band and the field reaches past it on the right; seen by eye as part of the composition, not a hole. |
+| REFLEX 77 thin sections (model, code) | Both have a second column (states; SDK diagram); judged by eye as fine. |
+| WARN "All rights reserved" | The owner's legal line, verbatim. |
+| WARN 703 words, hero paragraph 22 words | The hero paragraph is the owner's sentence, kept verbatim. |
+
+## 6. Look again
+
+| Run | What the squint showed | What the strip showed | What changed |
+|---|---|---|---|
+| rough | field is the figure; dim pattern reads as texture | moves; ending path not lit; peak thin | lit-path fix, peak enlarged, logos 7x3 |
+| build 1 | same | peak labels sat on the bar; verdict collided with captions | hop labels placed over real node x positions; verdict above the last node |
+| build 2 | same | gaps after peak and code band | padding cut; peak to two dot rows so captions do not sit on dots |
+| build 3 (phone) | — | phone labels collided; proof section overflowed (520px column); logos missing in capture (lazy loading) | phone label sides; open-say one column; lazy loading removed |
+| final | one figure (the store) right; text block left; quiet left column top and bottom. Consolidation 0.16 (script reads the dot pattern as busy; space.md says judge a pattern ground by eye) | 7.3 screens, no dead gaps, phone header 61px one row, 0px overflow. Frame 4 has 5 left edges (silent line, peak heading, peak captions are right-aligned to nodes); left as is | label placement in the hero field fixed so no id sits on a bar |
+
+Self-check (not fresh eyes; critique.md's "next best thing", questions 2, 3, 6, 7, read cold from the strip):
+- 2. The idea is visibly at work in frames 1, 2 (rows are bars between dots), 4 (the path), 5 (SDKs converging on one node), 7. Frame 3 (model code) and frame 6 (logo grid) could sit on another site with little change; the logo grid's dots are faint.
+- 3. Frame 1 has one figure. Frame 3 has two equal things (code block and the right-hand text). Frame 5 has two (code and diagram).
+- 6. The strip moves: dark band at 2 and 5, the horizontal lit bar at 4 is findable without reading. Frames 2 and 3 are close in feel (both heading-left, text-right).
+- 7. First and last frames are a pair at the same size; the last has the lit path and `true` where the first asked the question.
+
+## 7. Fresh eyes
+
+| Round | Their word | Three changes | Thing to protect | What I did |
+|---|---|---|---|---|
+| 1 | not run, packet ready (`design-soul-4/critique/`) | | | |
+
+## 8. Finish and summary
+
+True: every claim on the page is in the True list (home page, docs/fga, modeling guide, perform-check, sample-stores gdrive, cncf.io). Star count carries its date in the header tooltip and in beat 7. No made pictures; the drawings are drawings of real store data and are labelled "An example". The check result (`allowed: true` for charles/can_read/doc:2021-roadmap) was not run on a server; it is the store file's own test assertion (`charles … can_read: true`) and follows from the model.
+Kept: all eleven first-screen controls are reachable from the new first screen (Home, Docs, API, Project, Blog, GitHub 6,267, Twitter, CNCF Slack, Ask AI, Quick start x2, Join us on GitHub); under 1180px the social links and Ask AI move into the menu. 21 adopter logos as real files; CNCF mark; footer legal line verbatim; Mastodon kept in the footer. Retired: the empty animated terminal (replaced by the ports in words), the icon tiles of the feature grid (replaced by the story beats).
+Readable: body ink 8.0:1, small ink 5.5:1 on the ground; button outline 3.2:1; focus outline on every control; headings h1 then h2 in order; reduced motion shows the peak lit with no animation; content complete with scripting off (all drawings are static SVG).
+Whole: renders from `after4/` with no missing files; fonts from Google Fonts (Inter, Space Grotesk; captured faces list confirms they loaded). No notes to self on the page. One "Ask AI" link points to the docs (the live button opens a widget I could not copy).
+
+The idea in one sentence: access in OpenFGA is a path of relationships, so the page draws the project's own sample store as its dot field and follows one path through it until the question it opened with comes back `true`.
+
+Kept, cut or merged, and why: see Keep table and "Source sections cut or merged" in section 4.
+
+What fresh eyes said, and what changed: not run, packet ready. This page is a draft until step 7 has been run.
+
+Made pictures and their prompts: none. Drawn in code: the store field (x2 states, desktop and phone), the peak path, the SDK diagram.
+
+Not checked, placeholders, and what I am unsure of:
+- The check result was not run against a live OpenFGA server; it is the sample store's own assertion.
+- The JS SDK call shape (`fgaClient.check({ user, relation, object })` returning `{ allowed }`) is from the SDK documentation pattern; I did not execute it.
+- "Ask AI" target is a guess (docs home, which has an assistant).
+- Hero field labels on the phone are about 11px when scaled; legible on a 3x screen but small.
+- Not tested with a screen reader; not tested in Safari or Firefox; `text-wrap` and `svh` fall back gracefully but were not seen there.
+- The second dark band (beat 6) is new; the old page had one.
+- Fresh eyes not run.

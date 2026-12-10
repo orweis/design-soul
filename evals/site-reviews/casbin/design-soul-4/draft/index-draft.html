@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apache Casbin: authorization you change by editing a model file (unofficial concept)</title>
+<meta name="description" content="Apache Casbin is an open-source authorization library: you change who can do what by editing a model file, in Go, Java, Node.js, Python, PHP, .NET and more. Unofficial design concept.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip visually-hidden" href="#main">Skip to main content</a>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="https://casbin.apache.org/"><img src="assets/casbin.svg" alt="">Apache Casbin</a>
+  <nav class="links" aria-label="Main">
+   <a href="https://casbin.apache.org/docs/overview/">Docs</a>
+   <a href="https://casbin.apache.org/docs/downloads/">Download</a>
+   <a href="https://casbin.apache.org/ecosystem/">Plugins</a>
+   <a href="https://editor.casbin.org/gallery">Authorization Models</a>
+   <a href="https://editor.casbin.org/">GUI Policy Editor</a>
+   <a href="https://casbin.apache.org/blog/">Blog</a>
+   <a href="https://www.apache.org/">ASF</a>
+   <a href="https://casbin.apache.org/help/">Help</a>
+  </nav>
+  <div class="tools">
+   <a class="hide-s" href="https://casbin.apache.org/" hreflang="en">English</a>
+   <a class="hide-s" href="https://github.com/apache/casbin">GitHub</a>
+   <a class="hide-s" href="https://discord.gg/S5UjpzGZjN">Discord</a>
+   <a class="search" href="https://casbin.apache.org/docs/overview/" aria-label="Search the docs"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="1.6"/></svg><span>Search</span><kbd>Ctrl K</kbd></a>
+   <details class="menu">
+    <summary>Menu</summary>
+    <div class="panel">
+     <a href="https://casbin.apache.org/docs/overview/">Docs</a>
+     <a href="https://casbin.apache.org/docs/downloads/">Download</a>
+     <a href="https://casbin.apache.org/ecosystem/">Plugins</a>
+     <a href="https://editor.casbin.org/gallery">Authorization Models</a>
+     <a href="https://editor.casbin.org/">GUI Policy Editor</a>
+     <a href="https://casbin.apache.org/blog/">Blog</a>
+     <a href="https://www.apache.org/">ASF</a>
+     <a href="https://casbin.apache.org/help/">Help</a>
+     <a href="https://casbin.apache.org/" hreflang="en">English</a>
+     <a href="https://github.com/apache/casbin">GitHub</a>
+     <a href="https://discord.gg/S5UjpzGZjN">Discord</a>
+    </div>
+   </details>
+  </div>
+ </div>
+</header>
+
+<main id="main">
+
+<section class="open wrap" aria-labelledby="h-open">
+
+ <div class="split">
+  <div class="left">
+ <a class="news" href="https://github.com/apache/casbin/releases/tag/v3.11.0">News: <span>v3.11.0 released</span></a>
+ <h1 id="h-open">Open-source authorization for <span class="visually-hidden">web apps, clouds and AI gateways</span><span class="edited" id="word" aria-hidden="true">web apps</span></h1>
+   <p class="lede">Change who can do what by editing a model file, not your program.</p>
+   <div class="actions">
+    <a class="btn" href="https://casbin.apache.org/docs/get-started/">Get Started</a>
+    <a class="link" href="https://editor.casbin.org/">Try Online Editor</a>
+   </div>
+   <p class="badge">OpenSSF Best Practices: <a href="https://www.bestpractices.dev/projects/15229">Passing</a></p>
+  </div>
+  <div>
+   <pre class="file" aria-label="model.conf and policy.csv"><span class="l"><span class="c"># model.conf</span></span><span class="l">[request_definition]</span><span class="l">r = sub, obj, act</span><span class="l"></span><span class="l">[policy_definition]</span><span class="l">p = sub, obj, act</span><span class="l"></span><span class="l">[policy_effect]</span><span class="l">e = some(where (p.eft == allow))</span><span class="l"></span><span class="l">[matchers]</span><span class="l wide">m = r.sub == p.sub &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</span><span class="l narrow">m = r.sub == p.sub &amp;&amp; r.obj == p.obj \</span><span class="l narrow">  &amp;&amp; r.act == p.act</span><span class="l"></span><span class="l"><span class="c"># policy.csv</span></span><span class="l">p, alice, data1, read</span><span class="l">p, bob, data2, write</span></pre>
+   <p class="ask"><span>e.Enforce("alice", "data1", "read")</span><b>→ true</b></p>
+  </div>
+ </div>
+</section>
+
+<section class="beat wrap" aria-labelledby="h-parts">
+ <h2 id="h-parts">Four sections decide every request.</h2>
+ <div class="parts">
+  <div>
+   <pre class="file" aria-label="The same model, section by section"><span class="l">[request_definition]</span><span class="l">r = sub, obj, act</span><span class="l"></span><span class="l">[policy_definition]</span><span class="l">p = sub, obj, act</span><span class="l"></span><span class="l">[policy_effect]</span><span class="l">e = some(where (p.eft == allow))</span><span class="l"></span><span class="l">[matchers]</span><span class="l wide">m = r.sub == p.sub &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</span><span class="l narrow">m = r.sub == p.sub &amp;&amp; r.obj == p.obj \</span><span class="l narrow">  &amp;&amp; r.act == p.act</span><span class="l"></span><span class="l"><span class="c"># policy.csv</span></span><span class="l">p, alice, data1, read</span><span class="l">p, bob, data2, write</span></pre>
+   <p class="ask"><span>e.Enforce("alice", "data2", "read")</span><b>→ false</b><span class="note">No line lets alice near data2.</span></p>
+  </div>
+  <div class="notes">
+   <p style="top:28px"><b>Request</b>Who asks, for which object, to do what.</p>
+   <p style="top:118px"><b>Policy</b>The shape of a rule. Each line of policy.csv fills it.</p>
+   <p style="top:207px"><b>Effect</b>How matched rules combine. Here: allow if any rule allows.</p>
+   <p style="top:296px"><b>Matchers</b>When a request matches a rule.</p>
+   <p style="top:415px"><b>Policy lines</b>alice may read data1. bob may write data2.</p>
+  </div>
+ </div>
+ <p class="limit">That is the whole of it. Casbin does not check passwords or keep your user list; it answers one question before your code touches a resource.</p>
+</section>
+
+<section class="beat wrap" aria-labelledby="h-roles">
+ <div class="split">
+  <div class="prose">
+   <h2 id="h-roles">Add roles. Your program does not change.</h2>
+   <p style="margin-top:24px">Give alice a role instead of another rule. Three lines go into the model and two into the policy.</p>
+   <div class="unchanged">
+    <p><b>Your program, before and after</b></p>
+    <div class="code">ok, err := e.Enforce(sub, obj, act)</div>
+   </div>
+   <p class="aside">Need attributes instead of roles? One matcher does it: <span class="code-inline">m = r.sub == r.obj.Owner</span></p>
+  </div>
+  <div>
+   <pre class="file" aria-label="The model with roles added; new lines are marked with a plus"><span class="l"><span class="c"># model.conf</span></span><span class="l">[request_definition]</span><span class="l">r = sub, obj, act</span><span class="l"></span><span class="l">[policy_definition]</span><span class="l">p = sub, obj, act</span><span class="l"></span><span class="l add">[role_definition]</span><span class="l add">g = _, _</span><span class="l"></span><span class="l">[policy_effect]</span><span class="l">e = some(where (p.eft == allow))</span><span class="l"></span><span class="l">[matchers]</span><span class="l add wide">m = g(r.sub, p.sub) &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</span><span class="l add narrow">m = g(r.sub, p.sub) &amp;&amp; r.obj == p.obj \</span><span class="l add narrow">  &amp;&amp; r.act == p.act</span><span class="l"></span><span class="l"><span class="c"># policy.csv</span></span><span class="l">p, alice, data1, read</span><span class="l">p, bob, data2, write</span><span class="l add">p, data2_admin, data2, read</span><span class="l add">g, alice, data2_admin</span></pre>
+   <p class="ask"><span>e.Enforce("alice", "data2", "read")</span><b>→ true</b><span class="note">Through data2_admin.</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="beat wrap" aria-labelledby="h-store">
+ <h2 id="h-store">Move the rules into your database.</h2>
+ <div class="setup">
+  <pre class="file" aria-label="Enforcer setup, with a MySQL adapter added"><span class="l del wide">e, _ := casbin.NewEnforcer("model.conf", "policy.csv")</span><span class="l del narrow">e, _ := casbin.NewEnforcer("model.conf",</span><span class="l del narrow">    "policy.csv")</span><span class="l add wide">a, _ := mysqladapter.NewAdapter("mysql", "root:@tcp(127.0.0.1:3306)/")</span><span class="l add narrow">a, _ := mysqladapter.NewAdapter("mysql",</span><span class="l add narrow">    "root:@tcp(127.0.0.1:3306)/")</span><span class="l add">e, _ := casbin.NewEnforcer("model.conf", a)</span></pre>
+  <p class="ask"><span>e.Enforce("alice", "data2", "read")</span><b>→ true</b><span class="note">Same model, same answer. The policy lines are now rows.</span></p>
+ </div>
+ <div class="stores">
+  <div>
+   <h3>Policy lines can live in</h3>
+   <ul>
+    <li>memory</li><li>files</li><li>MySQL</li><li>Postgres</li><li>Oracle</li><li>MongoDB</li><li>Redis</li><li>Cassandra</li><li>AWS S3</li>
+   </ul>
+   <p style="margin-top:16px"><a class="link" href="https://casbin.apache.org/docs/adapters/">All adapters</a></p>
+  </div>
+  <div class="facts">
+   <h3>And when they grow</h3>
+   <p style="margin-top:16px">Roles can come from the policy itself, or from LDAP, Okta, Auth0 or Azure AD through a <a href="https://casbin.apache.org/docs/role-managers/">role manager</a>.</p>
+   <p>Large, multi-tenant apps can load only the policy one tenant needs, through an adapter that supports filtered loading.</p>
+  </div>
+ </div>
+</section>
+
+<section class="across" aria-labelledby="h-langs">
+ <div class="wrap">
+  <div class="head">
+   <h2 id="h-langs">The same file, in every language.</h2>
+   <p>Nothing above changes when you switch languages. Only the line that loads the model does. Star counts are from GitHub on 10 December 2026.</p>
+  </div>
+  <div class="langs"><div class="lang"><img src="assets/langs/go-logo-1.svg" alt=""><h3><a href="https://github.com/apache/casbin">Go</a></h3><code>e, err :=
+casbin.NewEnforcer(
+  "model.conf",
+  "policy.csv")</code><p class="stars">Casbin: 20.5k stars</p></div><div class="lang"><img src="assets/langs/jee-3.svg" alt=""><h3><a href="https://github.com/apache/casbin-jcasbin">Java</a></h3><code>Enforcer e =
+new Enforcer(
+  "model.conf",
+  "policy.csv");</code><p class="stars">jCasbin: 2.7k stars</p></div><div class="lang"><img src="assets/langs/nodejs-1.svg" alt=""><h3><a href="https://github.com/apache/casbin-node-casbin">Node.js</a></h3><code>const e =
+await newEnforcer(
+  'model.conf',
+  'policy.csv');</code><p class="stars">Node-Casbin: 2.9k stars</p></div><div class="lang"><img src="assets/langs/PHP-logo.svg" alt=""><h3><a href="https://github.com/php-casbin/php-casbin">PHP</a></h3><code>$e =
+new Enforcer(
+  "model.conf",
+  "policy.csv");</code><p class="stars">PHP-Casbin: 1.3k stars</p></div><div class="lang"><img src="assets/langs/python-5.svg" alt=""><h3><a href="https://github.com/apache/casbin-pycasbin">Python</a></h3><code>e =
+casbin.Enforcer(
+  "model.conf",
+  "policy.csv")</code><p class="stars">PyCasbin: 1.8k stars</p></div><div class="lang"><img src="assets/langs/dotnet-logo.svg" alt=""><h3><a href="https://github.com/apache/casbin-Casbin.NET">.NET (C#)</a></h3><code>var e =
+new Enforcer(
+  "model.conf",
+  "policy.csv");</code><p class="stars">Casbin.NET: 1.3k stars</p></div></div>
+  <div class="more"><span><img src="assets/langs/c.svg" alt=""><a href="https://github.com/apache/casbin-cpp">C/C++</a></span><span><img src="assets/langs/rust.svg" alt=""><a href="https://github.com/apache/casbin-rs">Rust</a></span><span><img src="assets/langs/delphi-2.svg" alt="">Delphi</span><span><img src="assets/langs/lua-5.svg" alt=""><a href="https://github.com/apache/casbin-lua-casbin">Lua (OpenResty, Kong, APISIX)</a></span><span><img src="assets/langs/dart.svg" alt=""><a href="https://github.com/apache/casbin-dart-casbin">Dart (Flutter)</a></span><span><img src="assets/langs/elixir-lang-icon.svg" alt=""><a href="https://github.com/apache/casbin-ex">Elixir</a></span><span><img src="assets/langs/ruby.svg" alt=""><a href="https://github.com/CasbinRuby/casbin-ruby">Ruby</a></span><span><img src="assets/langs/swift-15.svg" alt=""><a href="https://github.com/apache/casbin-SwiftCasbin">Swift (Objective-C)</a></span><span><img src="assets/langs/logo-javascript.svg" alt=""><a href="https://github.com/apache/casbin-casbin.js">Front-end JavaScript</a></span><span><img src="assets/langs/laravel-2.svg" alt="">Laravel</span><span><img src="assets/langs/kubernetes.svg" alt=""><a href="https://casbin.apache.org/docs/cloud-native/">Cloud Native (Kubernetes, Istio, Envoy, KubeSphere)</a></span></div>
+  <p class="parity">Every implementation aims at the same API and behaviour; a few features are not in every language yet. <a href="https://casbin.apache.org/docs/overview/">See the feature table.</a></p>
+ </div>
+</section>
+
+<section class="silent wrap" aria-label="Try it">
+ <p>Every edit on this page, you can make in your browser.</p>
+</section>
+
+<section class="peak" aria-labelledby="h-editor">
+ <div class="wrap">
+  <h2 id="h-editor" class="visually-hidden">The Online Editor</h2>
+  <figure>
+   <img src="assets/online_editor_homepage_preview.png" width="3834" height="1894" alt="The Apache Casbin Online Editor: an RBAC model with multiple roles, its policy, a role inheritance graph for alice, bob and cathy, a list of requests, and the enforcement result for each.">
+   <figcaption>
+    <p>The Online Editor. <span>Write a model and its policy, list requests, and read the answer to each, with the role graph drawn as you type.</span></p>
+    <a class="btn" href="https://editor.casbin.org/">Open the Online Editor</a>
+   </figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="beat users wrap" aria-labelledby="h-users">
+ <div class="split">
+  <h2 id="h-users">Hundreds of projects use Apache Casbin.</h2>
+  <p>From Fortune 500 companies to new startups. <a href="https://casbin.apache.org/users/">See what they built.</a></p>
+ </div>
+ <ul class="wall"><li><img src="assets/users/aws.svg" alt="AWS" loading="lazy"></li><li><img src="assets/users/intel.png" alt="Intel RMD" loading="lazy"></li><li><img src="assets/users/vmware.png" alt="VMware Harbor" loading="lazy"></li><li><img src="assets/users/nvidia.svg" alt="NVIDIA Infra Controller" loading="lazy"></li><li><img src="assets/users/docker.png" alt="Docker" loading="lazy"></li><li><img src="assets/users/orange.png" alt="Orange Gobis" loading="lazy"></li><li><img src="assets/users/cisco.png" alt="Cisco" loading="lazy"></li><li><img src="assets/users/microsoft.png" alt="Microsoft" loading="lazy"></li><li><img src="assets/users/verizon.png" alt="Verizon" loading="lazy"></li><li><img src="assets/users/alibaba.png" alt="Alibaba" loading="lazy"></li><li><img src="assets/users/redhat.png" alt="Red Hat" loading="lazy"></li><li><img src="assets/users/tencent.png" alt="Tencent" loading="lazy"></li><li><img src="assets/users/eth.png" alt="ETH Zurich" loading="lazy"></li><li><img src="assets/users/t-mobile.png" alt="T-Mobile" loading="lazy"></li><li><img src="assets/users/ibm.png" alt="IBM" loading="lazy"></li><li><img src="assets/users/f5.png" alt="F5" loading="lazy"></li><li><img src="assets/users/bose.png" alt="Bose" loading="lazy"></li><li><img src="assets/users/rspacex.png" alt="r/SpaceX" loading="lazy"></li><li><img src="assets/users/elastic.png" alt="Elastic" loading="lazy"></li><li><img src="assets/users/honeywell.png" alt="Honeywell" loading="lazy"></li><li><img src="assets/users/hpe.png" alt="HPE" loading="lazy"></li><li><img src="assets/users/se.png" alt="Schneider Electric" loading="lazy"></li><li><img src="assets/users/siemens.png" alt="Siemens" loading="lazy"></li><li><img src="assets/users/musma.png" alt="Musma" loading="lazy"></li><li><img src="assets/users/jdlt.png" alt="Jdlt" loading="lazy"></li><li><img src="assets/users/360.png" alt="360" loading="lazy"></li><li><img src="assets/users/bytebase.png" alt="Bytebase" loading="lazy"></li><li><img src="assets/users/zilliz.png" alt="Zilliz" loading="lazy"></li><li><img src="assets/users/ontario.png" alt="Ontario Government" loading="lazy"></li><li><img src="assets/users/pulsar.png" alt="Apache Pulsar" loading="lazy"></li><li><img src="assets/users/coinbase.png" alt="Coinbase" loading="lazy"></li><li><img src="assets/users/superplane.png" alt="Superplane" loading="lazy"></li><li><img src="assets/users/bloom-housing.png" alt="Bloom Housing" loading="lazy"></li><li><img src="assets/users/sphereon.svg" alt="Sphereon" loading="lazy"></li></ul>
+</section>
+
+<section class="beat end wrap" aria-labelledby="h-end">
+ 
+ <div class="split">
+  <div class="left">
+   <h2 id="h-end">Five lines later, it is still one call.</h2>
+   <p class="lede">Open-source authorization for web apps, clouds and AI gateways. Start with four sections and one line of policy.</p>
+   <p class="install"><span class="c">$</span> go get github.com/casbin/casbin/v3</p>
+   <div class="actions">
+    <a class="btn" href="https://casbin.apache.org/docs/get-started/">Get Started</a>
+    <a class="link" href="https://editor.casbin.org/">Try Online Editor</a>
+   </div>
+  </div>
+  <div>
+   <pre class="file" aria-label="The final model and policy; every line added on this page is marked with a plus"><span class="l"><span class="c"># model.conf</span></span><span class="l">[request_definition]</span><span class="l">r = sub, obj, act</span><span class="l"></span><span class="l">[policy_definition]</span><span class="l">p = sub, obj, act</span><span class="l"></span><span class="l add">[role_definition]</span><span class="l add">g = _, _</span><span class="l"></span><span class="l">[policy_effect]</span><span class="l">e = some(where (p.eft == allow))</span><span class="l"></span><span class="l">[matchers]</span><span class="l add wide">m = g(r.sub, p.sub) &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</span><span class="l add narrow">m = g(r.sub, p.sub) &amp;&amp; r.obj == p.obj \</span><span class="l add narrow">  &amp;&amp; r.act == p.act</span><span class="l"></span><span class="l"><span class="c"># policy.csv</span></span><span class="l">p, alice, data1, read</span><span class="l">p, bob, data2, write</span><span class="l add">p, data2_admin, data2, read</span><span class="l add">g, alice, data2_admin</span></pre>
+   <p class="ask"><span>e.Enforce("alice", "data2", "read")</span><b>→ true</b></p>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fcols">
+   <div><h3>Docs</h3><ul>
+    <li><a href="https://casbin.apache.org/docs/downloads/">Download</a></li>
+    <li><a href="https://casbin.apache.org/docs/get-started/">Getting Started</a></li>
+    <li><a href="https://casbin.apache.org/docs/management-api/">Management API</a></li>
+    <li><a href="https://casbin.apache.org/docs/rbac-api/">RBAC API</a></li>
+    <li><a href="https://casbin.apache.org/docs/middlewares/">Middlewares</a></li></ul></div>
+   <div><h3>Community</h3><ul>
+    <li><a href="https://discord.gg/S5UjpzGZjN">Discord</a></li>
+    <li><a href="https://stackoverflow.com/search?q=casbin">Stack Overflow</a></li>
+    <li><a href="https://groups.google.com/g/casbin">Google Groups</a></li></ul></div>
+   <div><h3>More</h3><ul>
+    <li><a href="https://twitter.com/casbinHQ">Follow @casbinHQ</a></li>
+    <li><a href="https://casbin.apache.org/docs/privacy-policy/">Privacy Policy</a></li>
+    <li><a href="https://casbin.apache.org/docs/terms-of-service/">Terms of Service</a></li></ul></div>
+   <div><h3>GitHub stars, 10 December 2026</h3><ul class="stars">
+    <li><a href="https://github.com/apache/casbin">Casbin</a><span>20.5k</span></li>
+    <li><a href="https://github.com/apache/casbin-node-casbin">Node-Casbin</a><span>2.9k</span></li>
+    <li><a href="https://github.com/apache/casbin-jcasbin">jCasbin</a><span>2.7k</span></li>
+    <li><a href="https://github.com/apache/casbin-pycasbin">PyCasbin</a><span>1.8k</span></li>
+    <li><a href="https://github.com/php-casbin/php-casbin">PHP-Casbin</a><span>1.3k</span></li>
+    <li><a href="https://github.com/apache/casbin-Casbin.NET">Casbin.NET</a><span>1.3k</span></li>
+    <li><a href="https://github.com/apache/casbin-rs">Casbin-RS</a><span>1.2k</span></li>
+    <li><a href="https://github.com/apache/casbin-cpp">Casbin-CPP</a><span>258</span></li></ul></div>
+  </div>
+  <div class="legal">
+   <img src="assets/incubator_feather_egg_logo_sm.png" alt="Apache Incubator">
+   <div>
+    <p>Apache Casbin (Incubating) is an effort undergoing incubation at The Apache Software Foundation (ASF), sponsored by the Apache Incubator. Incubation is required of all newly accepted projects until a further review indicates that the infrastructure, communications, and decision making process have stabilized in a manner consistent with other successful ASF projects. While incubation status is not necessarily a reflection of the completeness or stability of the code, it does indicate that the project has yet to be fully endorsed by the ASF.</p>
+    <p>Copyright &copy; 2026 The Apache Software Foundation, Licensed under the Apache License, Version 2.0.</p>
+    <p>Apache, the names of Apache projects, and the feather logo are either registered trademarks or trademarks of the Apache Software Foundation in the United States and/or other countries. All other marks mentioned may be trademarks or registered trademarks of their respective owners.</p>
+    <p class="unofficial">Unofficial design concept. Not affiliated with the Apache Software Foundation or the Apache Casbin project.</p>
+   </div>
+  </div>
+ </div>
+</footer>
+
+<script>
+(function () {
+  var el = document.getElementById('word');
+  if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var words = ['web apps', 'clouds', 'AI gateway'], i = 0;
+  setInterval(function () {
+    i = (i + 1) % words.length;
+    el.textContent = words[i];
+    el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');
+  }, 2800);
+})();
+</script>
+</body>
+</html>
