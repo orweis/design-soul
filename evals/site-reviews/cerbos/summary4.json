@@ -1,0 +1,137 @@
+{
+  "slug": "cerbos",
+  "opens": "promise",
+  "body": "story with a list inside",
+  "scope": "rebuild",
+  "idea": "Cerbos stands between who and what, so every section is a lane: identities on the left, the yellow gate with the mascot in the middle, what happens on the right, answered allowed or denied.",
+  "rules": {
+    "shape": "the lane: who | the gate (yellow band with the mascot) | what; width and position vary per section, the order never does",
+    "behaviour": "things cross the gate left to right and come out allowed (green tick) or stopped at its edge (red cross)",
+    "limit": "Poppins for all words, JetBrains Mono only for what Cerbos prints; no cards, icon tiles, tabs, carousel, gradients or shadows; a box only around code and the one screenshot",
+    "signal": "yellow = the decision point (Cerbos); green/red only as a decision's two states; buttons stay the brand's black",
+    "voice": "plain present tense, who-does-what like a check: 'An AI agent asks to approve a transfer. The policy says no.'"
+  },
+  "story": [
+    "Once, your identity provider said who someone was and your IGA gave them roles, and that was meant to be enough.",
+    "Every day, customers, auditors, services and now AI agents ask your software to do things, and the answer lives in if-statements scattered through every service.",
+    "Until AI agents arrived, acting for users with standing, over-broad access and no way to stop one action in seconds.",
+    "Because of that, Cerbos puts one decision point between every identity and every action (Hub, Synapse, PDP, PEP), and inside it is a policy you can read and an answer in under a millisecond.",
+    "Until finally, every decision is on the record with the policy that made it, so you can prove who did what and revoke an agent through policy in seconds.",
+    "Ever since, teams have stopped thinking about authorization ('It just works'), and the gate is open to you."
+  ],
+  "turn": "Beat 5 (inside the gate), viewpoint turn: from outside the gate to inside it, on the gate's own yellow ground; a readable YAML policy and the real Hub playground screenshot answering EFFECT_ALLOW.",
+  "peak": "Beat 7, the fullest screen after open ones: the gate (vertical everywhere else) lies down and runs full width as a decision log of the requests the page has shown, with nine compliance badges beneath; preceded by a silent beat ('revoke its access in seconds, through policy').",
+  "habits_used": [
+    "mono for machine output only (request rows, YAML, the log): Cerbos's material is printed requests, policies and decisions",
+    "a log, once, at the peak: 'every decision logged with the policy behind it' is a headline feature and the old page already had an audit-log panel"
+  ],
+  "shown": {
+    "the_one_picture": "the Cerbos mascot standing in the yellow gate while three requests cross it, two ticked and one crossed (the site's own artwork placed as a working diagram)",
+    "real_views": [
+      "Cerbos Hub playground screenshot from docs.cerbos.dev (derek / expense1 / view -> EFFECT_ALLOW), beat 5",
+      "resource policy YAML from the docs, beat 5",
+      "the PDP's own numbers (< 1 ms, 4.7k stars) in the gate, beat 4"
+    ],
+    "proof_kept": [
+      "8 customer marks",
+      "9 compliance badges",
+      "6 customer portraits with 6 company marks",
+      "4 award marks",
+      "25 integration and SDK language marks",
+      "GitHub star count in the header"
+    ]
+  },
+  "ending": "Same composition as the first screen at the same headline size: the yellow ground is now the whole screen, the principal is 'You', and the three actions (try Cerbos, book a demo, read the docs) are all ticked; the headline is restated as answered: 'Every identity authorized. Every action governed.'",
+  "kept": [
+    "wordmark (plain cerbos.svg) and mascot",
+    "star count",
+    "nav: Solutions, Product, Resources, Pricing, Try Cerbos, Book a call",
+    "announcement bar",
+    "headline and lede verbatim",
+    "Book a demo / Try Cerbos",
+    "customer marks",
+    "the four problems",
+    "use cases and auth models",
+    "Hub / Synapse / PDP / PEP",
+    "audit-log story and compliance badges",
+    "integrations",
+    "six quotations with portraits",
+    "awards and AuthZEN line",
+    "comparison table",
+    "closing yellow band",
+    "footer groups and 'What is Cerbos?'"
+  ],
+  "cut_or_merged": [
+    "Security/Engineering/IAM tabs + team cards + four benefit stats merged into one three-column block (beat 2)",
+    "use-case shield diagram and chip cloud compressed into lane rows (beat 4)",
+    "two integration sections merged and sorted by side of the gate (beat 4)",
+    "'Why Cerbos? after login' diagram became the first screen",
+    "rotating quotation carousel: six still, four behind 'More success stories'",
+    "comparison table moved below the ending",
+    "cookie banner and chat bubble retired (live-site widgets)",
+    "nav dropdowns rendered as plain links"
+  ],
+  "pictures": [
+    {
+      "file": "after4/assets/mascot-tile.svg",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after4/assets/wordmark.svg",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after4/assets/hub-playground.png",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after4/assets/c-*, b-*, p-*, t-*, aw-*, i-*, l-* (customer, badge, portrait, company, award, integration, language marks)",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "request rows, platform lane, decision log (HTML/CSS)",
+      "how": "drawn in code",
+      "prompt": ""
+    }
+  ],
+  "builder": "hallmark",
+  "lint": "Run 3 times. Run 1: 50 FAIL, 43 REFLEX, 14 WARN. Run 2: 10 FAIL. Run 3: 5 FAIL, 42 REFLEX, 9 WARN, 3 REJECTED (waivers on Floor gates refused; waiver comments then removed). Remaining FAILs are overrides recorded in the score: 54 eyebrow x2 (owner's own lines above owner's headlines), 58 hero has 4 text blocks (the who-side line is the sentence only Cerbos says), 58 199 words on one screen (the three audiences' nine benefit lines), 67 'PCI DSS' capitals (proper name). Small label edits after run 3 were not re-linted.",
+  "fresh_eyes": "not run, packet ready",
+  "revision": "",
+  "not_checked": [
+    "screen reader pass",
+    "browsers other than Chromium; real devices",
+    "whether the example cerbos.isAllowed call compiles against the current @cerbos/http SDK (captioned as an example)",
+    "nav dropdowns and booking form not reproduced; those links go to the home page",
+    "four matched-policy names on example log rows are invented in Cerbos's naming pattern, inside a block captioned 'Decision log, example'",
+    "turn and peak are both yellow grounds two screens apart; the peak may not read as the strongest contrast",
+    "first-screen consolidation 0.24, just under the 'composed' range"
+  ],
+  "skill_notes": {
+    "helped": [
+      "'Choose by the middle frame': the integrations list decided between the lane and the one-request pipeline; the pipeline's middle frame was a stage table on Hallmark's Spent list, the lane sorted integrations by side with no new device",
+      "The material step's 'native object' and 'sentence only they say' led straight to the decision and the 'Your IdP authenticates' line, which became the shape",
+      "Three first-screen studies with squints: the centred split (the idea at its purest) had two quiet areas; the left-third gate won on one emptiness",
+      "pictures.md's 'thing itself, seen before the midpoint' sent me to the docs, where a real Hub playground screenshot with EFFECT_ALLOW existed; without it the page would have had only illustrations",
+      "Keep list with prominence: kept the mascot at size and the star count, which a tidy rebuild would have shrunk",
+      "Beat table's 'motif state' column gave the gate seven distinct states, which is what makes the strip move"
+    ],
+    "unclear_or_missing": [
+      "Labels: 'Example' must be visible, but the beat-1 request rows are themselves the site's own diagram nouns; unclear whether a drawing derived from the subject's own diagram needs the label (I added it)",
+      "How many ground changes are acceptable when the brand's colour is the signal and the turn and the peak both want it; the readings say 0-5 and count the subject's own grounds, but the skill does not say what to do when the brand forbids dark and yellow is the only other ground",
+      "Hallmark Floor gates (54 eyebrow, 58 word count) cannot be waived, and the owner's own eyebrow line conflicts; builders.md says record a FAIL, which works but leaves a lint that never goes clean on a faithful redesign",
+      "'Rough pass' vs 'build': on a single-file page the rough pass became the first build; the skill could say that's fine",
+      "The 'where-you-are marker' slot pushed toward adding a device; the skill could say the motif's state may serve"
+    ],
+    "ignored": [
+      "Did not run a separate cheap rough pass file: the first full build at true sizes served as the rough pass and its strip is kept",
+      "Lint REFLEX 24b (off-scale spacings, ~35): not chased, per builders.md 'spend the lint's time once'",
+      "Self-check answers recorded, but no claim that they substitute for fresh eyes"
+    ],
+    "cost": "Asset gathering (finding a non-seasonal wordmark, the real product view in the docs, 60 marks) and the lint loop cost the most; the Hallmark stamp/waiver syntax took three runs for no design gain. The two-frame sketches were cheap and decisive."
+  }
+}

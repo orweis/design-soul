@@ -64,11 +64,12 @@ body{font-size:17px;line-height:1.55}
 .btn:active{transform:translateY(1px)}
 .btn.quiet{background:var(--color-paper);color:var(--color-ink);border-color:var(--color-rule-strong)}
 .btn.quiet:hover{border-color:var(--color-ink);background:var(--color-paper)}
+.ell{display:none}
 .act .to{font-size:14px;color:var(--color-accent);padding-left:var(--space-2xs)}
 
 /* ---------- 1. first screen ---------- */
 .first{display:grid;grid-template-columns:minmax(0,620px) minmax(0,1fr);min-height:748px}
-.first .say{padding:72px 56px 72px max(var(--edge), calc((100vw - 1440px) / 2 + var(--edge)));display:flex;flex-direction:column;justify-content:center;min-width:0}
+.first .say{padding:72px 56px 96px max(var(--edge), calc((100vw - 1440px) / 2 + var(--edge)));display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
 .first .say > .path{align-self:flex-start}
 .first .kind{font-size:21px;color:var(--color-ink-2);margin-top:44px}
 .first h1{font-size:64px;line-height:1.02;letter-spacing:-.022em;font-weight:700;margin-top:var(--tier-1);max-width:9.5em}
@@ -90,6 +91,7 @@ body{font-size:17px;line-height:1.55}
 
 /* ---------- section scaffolding ---------- */
 section.beat{padding-top:var(--tier-3)}
+section.once{padding-top:120px}
 .beat > .wrap > .path{margin-bottom:var(--tier-2)}
 .beat h2{font-size:44px;line-height:1.08;letter-spacing:-.015em;font-weight:700;max-width:16em}
 .beat .body{margin-top:var(--tier-2);display:grid;gap:var(--space-md);max-width:36em;color:var(--color-ink-2)}
@@ -97,7 +99,7 @@ section.beat{padding-top:var(--tier-3)}
 .cap b{color:var(--color-ink-2);font-weight:500}
 
 /* ---------- 3. once: the redirect ---------- */
-.once .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 72px;align-items:center}
+.once .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 72px;align-items:start}
 .once .say{grid-column:1}
 .redirect{grid-column:2;margin-top:var(--space-xs);position:relative}
 .redirect .apps{display:grid;gap:48px;width:330px}
@@ -109,49 +111,51 @@ section.beat{padding-top:var(--tier-3)}
 .redirect .state{display:grid;grid-template-columns:330px minmax(0,1fr);margin-top:56px;gap:0 var(--space-xl);font-size:16px;color:var(--color-muted)}
 .redirect .state p{max-width:none}
 .redirect .state b{color:var(--color-ink);font-weight:500}
-.ex{font-size:13.5px;color:var(--color-muted);font-style:italic;margin-bottom:var(--space-md)}
+.ex{font-size:15px;color:var(--color-muted);margin-bottom:var(--space-lg)}
 
 /* ---------- 4. bring identities ---------- */
 .bring .wrap{display:block}
-.bring .pair{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);gap:72px;margin-top:72px;align-items:start}
-.bring figure{margin:0}
-.bring figure img{width:100%;height:auto}
-.bring .protocols{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-xl);align-items:center;margin-top:88px;max-width:900px}
-.bring .protocols img{width:300px}
-.bring .protocols p{font-size:22px;line-height:1.35;color:var(--color-ink);max-width:22em}
+.hub{display:grid;grid-template-columns:300px minmax(0,1fr) auto minmax(0,1fr) 300px;height:520px;margin-top:56px;align-items:stretch}
+.hub .side{display:flex;flex-direction:column;gap:38px}
+.hub .side .path{height:34px;font-size:16px;color:var(--color-ink);padding:0 18px;flex:none}
+.hub .side.left .path{align-self:flex-end}
+.hub .side.right .path{align-self:flex-start}
+.hub .col{font-size:15px;color:var(--color-muted);height:36px;margin:0;display:flex;align-items:flex-end}
+.hub .side.left .col{justify-content:flex-end}
+.hub .wires{width:100%;height:600px;overflow:visible}
+.hub .mid-node{display:flex;align-items:flex-start;padding-top:307px}
+.hub .mid-node .path{height:46px;font-size:18px;border-color:var(--color-mark);border-width:2px}
+.hub-notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:72px;margin-top:var(--space-2xl);color:var(--color-ink-2);font-size:16px}
+.hub-notes b{color:var(--color-ink);font-weight:500}
+.protos img{width:200px;height:auto}
+.protos p{margin-top:var(--space-sm);font-size:16px}
 
 /* ---------- 5. the user's own page ---------- */
 .own{background:var(--color-paper-2);margin-top:var(--tier-3);padding:120px 0 128px}
 .own .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px;align-items:center}
-.own figure{margin:0 0 0 calc(-1 * var(--edge) + 0px)}
-.own figure img{width:100%;border-radius:0 10px 10px 0;box-shadow:var(--shadow-soft)}
-.own .cap{padding-left:var(--edge)}
+.own figure{margin:0}
+.own figure img{width:100%;border-radius:10px;box-shadow:var(--shadow-soft)}
+
 
 /* ---------- 6. the turn: the other side of the counter ---------- */
-.turn{padding:120px 0 120px}
+.turn{padding:120px 0 96px}
 .turn p.big{font-size:40px;line-height:1.18;letter-spacing:-.012em;max-width:19em;margin-top:32px;color:var(--color-ink);font-weight:500}
 
 /* ---------- 7. the peak: the address branches ---------- */
-.peak{background:var(--color-paper-2);padding:0 0 140px}
+.peak{padding:0 0 140px}
 .peak .console{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:end}
-.peak .console figure{margin:calc(-1 * var(--space-3xl)) 0 0;position:relative;z-index:2}
+.peak .console figure{margin:0;position:relative;z-index:2}
 .peak .console figure img{width:100%;border-radius:10px;box-shadow:var(--shadow-soft)}
 .peak .console .say{padding-bottom:var(--space-xs)}
 .peak .console .cap{margin-top:var(--space-md)}
 .tree{margin-top:var(--space-3xl);position:relative}
-.tree .root{position:relative;z-index:1}
-.branch{display:grid;grid-template-columns:var(--edge-in, 260px) minmax(0,1fr);position:relative;padding-left:44px}
-.branch::before{content:"";position:absolute;left:21px;top:0;bottom:0;border-left:2px solid var(--color-mark)}
-.branch:last-of-type::before{bottom:auto;height:calc(var(--path-h) / 2 + 26px)}
-.branch > .path{position:relative;align-self:start;margin-top:28px;justify-self:start}
-.branch > .path::before{content:"";position:absolute;left:-24px;top:50%;width:23px;border-top:2px solid var(--color-mark)}
-.feats{list-style:none;margin:0;padding:28px 0 0;display:grid;gap:var(--space-sm)}
-.feats li{display:grid;grid-template-columns:260px minmax(0,1fr);gap:var(--space-lg);align-items:center;min-height:var(--path-h)}
-.feats b{font-weight:700;font-size:18px}
-.feats span{color:var(--color-ink-2)}
-.feats .where{color:var(--color-muted);font-size:15px}
-.tree .group-gap{height:56px}
-.tree .root2{margin-top:72px}
+.rows{list-style:none;margin:0;padding:0 0 0 44px;position:relative}
+.rows::before{content:"";position:absolute;left:21px;top:0;height:calc(100% - 17px);border-left:2px solid var(--color-mark)}
+.rows li{display:grid;grid-template-columns:300px 260px minmax(0,1fr);gap:var(--space-lg);align-items:center;padding-top:var(--space-lg);position:relative}
+.rows li .path{justify-self:start;position:relative;overflow:visible}
+.rows li .path::before{content:"";position:absolute;left:-25px;top:50%;width:23px;border-top:2px solid var(--color-mark)}
+.rows b{font-weight:700;font-size:18px}
+.rows li > span:last-child{color:var(--color-ink-2)}
 
 /* ---------- 8. the ending: the address made yours ---------- */
 .end{display:grid;grid-template-columns:minmax(0,620px) minmax(0,1fr);margin-top:0}
@@ -159,7 +163,9 @@ section.beat{padding-top:var(--tier-3)}
 .end .say > .path{align-self:flex-start}
 .end h2{font-size:64px;line-height:1.02;letter-spacing:-.022em;font-weight:700;max-width:9em;margin-top:28px}
 .end .lead{font-size:19px;color:var(--color-ink-2);margin-top:var(--tier-2);max-width:29em}
-.end .acts{margin-top:var(--space-xl)}
+.end .acts{margin-top:var(--space-xl);align-items:center}
+.end .more{font-size:15px;color:var(--color-muted);margin-top:var(--space-md);max-width:34em}
+.starsend{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--color-muted);text-decoration:none}
 .end .proof{display:flex;gap:28px;align-items:center;margin-top:56px;flex-wrap:wrap;font-size:14px;color:var(--color-muted)}
 .end .proof img.cncf{height:34px;width:auto}
 .end .stage{min-height:640px}
@@ -208,6 +214,9 @@ a:focus-visible,.btn:focus-visible,.copy:focus-visible,summary:focus-visible{out
   .first .acts{margin-top:28px}
   .first .say{padding-bottom:28px}
   .first .kind{font-size:16px;margin-top:20px}
+  .first .mid{display:none}
+  .first .ell{display:inline}
+  .first h1{font-size:38px}
   .first .lead{margin-top:var(--space-md)}
   .stage{padding:28px 20px;min-height:0}
   .end .stage{min-height:0}
@@ -220,21 +229,25 @@ a:focus-visible,.btn:focus-visible,.copy:focus-visible,summary:focus-visible{out
   .redirect .kc{position:static;transform:none;margin-top:var(--space-lg)}
   .redirect .kc::before{content:"↓ all three send users to";display:block;font-size:14px;color:var(--color-muted);margin-bottom:var(--space-sm)}
   .redirect .state{grid-template-columns:minmax(0,1fr);gap:var(--space-sm);margin-top:28px}
-  .bring .pair{grid-template-columns:minmax(0,1fr);gap:48px;margin-top:var(--space-xl)}
-  .bring .protocols{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:48px}
-  .bring .protocols p{font-size:19px}
+  .hub{grid-template-columns:minmax(0,1fr);height:auto;margin-top:32px;gap:16px}
+  .hub .wires{display:none}
+  .hub .side{gap:10px}
+  .hub .side.left .path,.hub .side.left .col{align-self:flex-start;justify-content:flex-start}
+  .hub .side .col{height:auto;margin-top:8px !important}
+  .hub .mid-node{padding:8px 0;flex-direction:column;align-items:flex-start;gap:8px;font-size:14px;color:var(--color-muted)}
+  .hub .mid-node::before{content:"all connect to one realm:";display:block}
+  .hub-notes{grid-template-columns:minmax(0,1fr);gap:24px}
   .own{padding:72px 0}
   .own figure{margin:0 calc(-1 * var(--edge))}
   .own figure img{border-radius:0}
-  .own .cap{padding-left:var(--edge)}
+  
   .turn p.big{font-size:27px}
   .peak .console figure{margin:0}
   .peak{padding-top:var(--space-xl)}
-  .branch{grid-template-columns:minmax(0,1fr);padding-left:36px}
-  .branch::before{left:15px}
-  .branch > .path::before{left:-20px;width:19px}
-  .feats{padding-top:var(--space-md)}
-  .feats li{grid-template-columns:minmax(0,1fr);gap:var(--space-2xs)}
+  .rows{padding-left:36px}
+  .rows::before{left:15px}
+  .rows li{grid-template-columns:minmax(0,1fr);gap:6px;padding-top:28px}
+  .rows li .path::before{left:-20px;width:19px}
   .path{font-size:13.5px}
   .path.big{font-size:15px;height:40px}
   .cmd pre{font-size:13px;white-space:pre;overflow-x:auto;word-break:normal}
@@ -279,13 +292,13 @@ a:focus-visible,.btn:focus-visible,.copy:focus-visible,summary:focus-visible{out
 <!-- 1. promise: the sign-in page, at your address -->
 <section class="first" data-path="/realms/master/protocol/openid-connect/auth" aria-labelledby="h-first">
   <div class="say">
-    <span class="path"><img src="assets/icon.svg" alt=""><span class="root">localhost:8080</span><span class="seg"><bdi>/realms/master/protocol/openid-connect/auth</bdi></span></span>
+    <span class="path"><img src="assets/icon.svg" alt=""><span class="root">localhost:8080</span><span class="seg"><bdi>/realms/master/<span class="mid">protocol/openid-connect/</span><span class="ell">…/</span>auth</bdi></span></span>
     <p class="kind">Open Source Identity and Access Management</p>
     <h1 id="h-first">Your apps send their users here.</h1>
     <p class="lead">Add authentication to applications and secure services with minimum effort. No need to deal with storing users or authenticating users.</p>
     <div class="acts">
-      <div class="act"><a class="btn" href="https://www.keycloak.org/guides">Get Started</a><span class="to">/guides</span></div>
-      <div class="act"><a class="btn quiet" href="https://www.keycloak.org/downloads">Download 26.8.2</a><span class="to">/downloads</span></div>
+      <div class="act"><a class="btn" href="https://www.keycloak.org/guides">Get Started</a></div>
+      <div class="act"><a class="btn quiet" href="https://www.keycloak.org/downloads">Download 26.8.2</a></div>
     </div>
   </div>
   <div class="stage">
@@ -317,7 +330,7 @@ a:focus-visible,.btn:focus-visible,.copy:focus-visible,summary:focus-visible{out
       </div>
     </div>
     <div class="redirect" aria-label="Example: three applications all send their users to one Keycloak sign-in address">
-      <p class="ex">For example, three applications in one realm:</p>
+      <p class="ex">For example: three applications, one realm.</p>
       <div style="position:relative">
         <div class="apps">
           <span class="path"><span class="root">shop.example.com</span><span class="seg"><bdi>/checkout</bdi></span></span>
@@ -340,23 +353,39 @@ a:focus-visible,.btn:focus-visible,.copy:focus-visible,summary:focus-visible{out
 </section>
 
 <!-- 4. bring the identities users already have -->
-<section class="beat bring" data-path="/admin/ › Identity providers" aria-labelledby="h-bring">
+<section class="beat bring" data-path="/admin/ › Identity providers, User federation" aria-labelledby="h-bring">
   <div class="wrap">
     <span class="path"><img src="assets/icon.svg" alt=""><span class="root">localhost:8080</span><span class="seg"><bdi>/admin/</bdi></span><span class="crumb">Identity providers, User federation</span></span>
     <h2 id="h-bring">Users bring the accounts they already have.</h2>
-    <div class="pair">
-      <figure>
-        <img src="assets/dia-identity-brokering.png" width="1037" height="381" alt="Diagram: Keycloak in the middle, with Sign in with Google, GitHub and Facebook buttons on one side and OpenID Connect, SAML 2.0 and Kerberos servers on the other">
-        <figcaption class="cap"><b>Identity brokering and social login.</b> Pick a social network in the admin console, or point Keycloak at an existing OpenID Connect or SAML 2.0 identity provider. No code or changes to your application.</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/dia-user-fed.png" width="1010" height="411" alt="Diagram: Keycloak connected to Active Directory, LDAP and a relational database">
-        <figcaption class="cap"><b>User federation.</b> Built-in support for existing LDAP or Active Directory servers. Users in another store, such as a relational database, can be reached by implementing your own provider.</figcaption>
-      </figure>
+    <div class="hub" role="img" aria-label="Drawing: Google, GitHub, Facebook, OpenID Connect, SAML 2.0 and Kerberos on the left, and Active Directory, LDAP and a relational database on the right, all connected to one Keycloak realm in the middle">
+      <div class="side left">
+        <p class="col">Identity brokering and social login</p>
+        <span class="path">Google</span><span class="path">GitHub</span><span class="path">Facebook</span>
+        <span class="path">OpenID Connect</span><span class="path">SAML 2.0</span><span class="path">Kerberos</span>
+      </div>
+      <svg class="wires l" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="none" stroke="#00b8e3" stroke-width="2">
+          <path d="M0 91 C 55 91, 45 330, 100 330" vector-effect="non-scaling-stroke"/><path d="M0 163 C 55 163, 45 330, 100 330" vector-effect="non-scaling-stroke"/><path d="M0 235 C 55 235, 45 330, 100 330" vector-effect="non-scaling-stroke"/>
+          <path d="M0 307 C 55 307, 45 330, 100 330" vector-effect="non-scaling-stroke"/><path d="M0 379 C 55 379, 45 330, 100 330" vector-effect="non-scaling-stroke"/><path d="M0 451 C 55 451, 45 330, 100 330" vector-effect="non-scaling-stroke"/>
+        </g>
+      </svg>
+      <div class="mid-node">
+        <span class="path big"><img src="assets/icon.svg" alt=""><span class="root">sso.example.com</span><span class="seg"><bdi>/realms/myrealm</bdi></span></span>
+      </div>
+      <svg class="wires r" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="none" stroke="#00b8e3" stroke-width="2">
+          <path d="M0 330 C 55 330, 45 235, 100 235" vector-effect="non-scaling-stroke"/><path d="M0 330 C 55 330, 45 307, 100 307" vector-effect="non-scaling-stroke"/><path d="M0 330 C 55 330, 45 379, 100 379" vector-effect="non-scaling-stroke"/>
+        </g>
+      </svg>
+      <div class="side right">
+        <p class="col" style="margin-top:144px">User federation</p>
+        <span class="path">Active Directory</span><span class="path">LDAP</span><span class="path">Relational database<span class="crumb" style="margin-left:8px">your own provider</span></span>
+      </div>
     </div>
-    <div class="protocols">
-      <img src="assets/dia-protocols.png" width="397" height="150" alt="OpenID Certified, SAML (xml.org) and OAuth 2 marks">
-      <p>Built on standard protocols: OpenID Connect, OAuth 2.0 and SAML 2.0.</p>
+    <div class="hub-notes">
+      <p><b>Identity brokering and social login.</b> Pick a social network in the admin console, or point Keycloak at an existing OpenID Connect or SAML 2.0 identity provider. No code or changes to your application.</p>
+      <p><b>User federation.</b> Built-in support for existing LDAP or Active Directory servers. Users in another store, such as a relational database, are reached by implementing your own provider.</p>
+      <div class="protos"><img src="assets/dia-protocols.png" width="397" height="150" alt="OpenID Certified, SAML (xml.org) and OAuth 2 marks"><p>Built on standard protocols: OpenID Connect, OAuth 2.0 and SAML 2.0.</p></div>
     </div>
   </div>
 </section>
@@ -393,7 +422,7 @@ a:focus-visible,.btn:focus-visible,.copy:focus-visible,summary:focus-visible{out
     <div class="console">
       <div class="say">
         <h2 id="h-peak" style="max-width:11em">Every feature has a place in the console.</h2>
-        <p class="cap" style="margin-top:20px">Clients, roles, users and sessions; how people log in, where they come from, and how every screen looks. Fine-grained authorization sits beside them when roles are not enough.</p>
+        <p class="cap" style="margin-top:20px">Each row below is a menu item in the admin console, with what you set there.</p>
       </div>
       <figure>
         <img src="assets/screen-admin.png" width="920" height="433" alt="Keycloak Admin Console, realm settings for the master realm: menu with Clients, Client scopes, Realm roles, Users and Groups; tabs General, Login, Email, Themes, Keys, Events, Localization">
@@ -401,46 +430,17 @@ a:focus-visible,.btn:focus-visible,.copy:focus-visible,summary:focus-visible{out
       </figure>
     </div>
 
-    <div class="tree" aria-label="Where each Keycloak feature lives">
+    <div class="tree" aria-label="Where each Keycloak feature lives in the admin console">
       <div class="root"><span class="path big"><img src="assets/icon.svg" alt=""><span class="root">localhost:8080</span><span class="seg"><bdi>/admin/</bdi></span></span></div>
-
-      <div class="branch"><span class="path"><span class="seg"><bdi>Sessions</bdi></span></span>
-        <ul class="feats"><li><b>Single sign-on</b><span>Log in once to multiple applications; sign every user out at once from here.</span></li></ul></div>
-
-      <div class="branch"><span class="path"><span class="seg"><bdi>Clients</bdi></span></span>
-        <ul class="feats">
-          <li><b>Standard protocols</b><span>Each application is a client: OpenID Connect or SAML 2.0.</span></li>
-          <li><b>Authorization services</b><span>Define exactly the policies you need, on a client’s Authorization tab.</span></li>
-        </ul></div>
-
-      <div class="branch"><span class="path"><span class="seg"><bdi>Identity providers</bdi></span></span>
-        <ul class="feats">
-          <li><b>Social login</b><span>Easily enable social login.</span></li>
-          <li><b>Identity brokering</b><span>OpenID Connect or SAML 2.0 identity providers.</span></li>
-        </ul></div>
-
-      <div class="branch"><span class="path"><span class="seg"><bdi>User federation</bdi></span></span>
-        <ul class="feats"><li><b>LDAP and Active Directory</b><span>Connect to existing user directories.</span></li></ul></div>
-
-      <div class="branch"><span class="path"><span class="seg"><bdi>Authentication</bdi></span><span class="crumb">Policies</span></span>
-        <ul class="feats"><li><b>Password policies</b><span>Customize password policies.</span></li></ul></div>
-
-      <div class="branch"><span class="path"><span class="seg"><bdi>Realm settings</bdi></span><span class="crumb">Themes</span></span>
-        <ul class="feats"><li><b>Themes</b><span>Customize the look and feel of the login, account and admin screens.</span></li></ul></div>
-
-      <div class="root root2"><span class="path big"><img src="assets/icon.svg" alt=""><span class="root">keycloak.org</span><span class="seg"><bdi>/</bdi></span></span></div>
-
-      <div class="branch"><a class="path" href="https://www.keycloak.org/guides"><span class="seg"><bdi>/guides</bdi></span></a>
-        <ul class="feats">
-          <li><b>High performance</b><span>Lightweight, fast and scalable.</span></li>
-          <li><b>Clustering</b><span>For scalability and availability.</span></li>
-        </ul></div>
-
-      <div class="branch"><a class="path" href="https://www.keycloak.org/downloads"><span class="seg"><bdi>/downloads</bdi></span></a>
-        <ul class="feats"><li><b>Adapters</b><span>Secure applications and services easily.</span></li></ul></div>
-
-      <div class="branch"><a class="path" href="https://www.keycloak.org/documentation"><span class="seg"><bdi>/documentation</bdi></span></a>
-        <ul class="feats"><li><b>Extensible</b><span>Customize through code.</span></li></ul></div>
+      <ul class="rows">
+        <li><span class="path"><span class="seg"><bdi>Sessions</bdi></span></span><b>Single sign-on</b><span>See the realm’s sessions, and sign out every user in it at once.</span></li>
+        <li><span class="path"><span class="seg"><bdi>Clients</bdi></span></span><b>Standard protocols</b><span>Register each application as a client, OpenID Connect or SAML.</span></li>
+        <li><span class="path"><span class="seg"><bdi>Clients</bdi></span><span class="crumb">Authorization</span></span><b>Authorization services</b><span>Define exactly the policies you need when roles are not enough.</span></li>
+        <li><span class="path"><span class="seg"><bdi>Identity providers</bdi></span></span><b>Social login and brokering</b><span>Select a provider and complete its fields.</span></li>
+        <li><span class="path"><span class="seg"><bdi>User federation</bdi></span></span><b>LDAP and Active Directory</b><span>Add an LDAP or Kerberos provider for an existing directory.</span></li>
+        <li><span class="path"><span class="seg"><bdi>Authentication</bdi></span><span class="crumb">Policies</span></span><b>Password policies</b><span>Choose a policy from the Add policy list and give it a value.</span></li>
+        <li><span class="path"><span class="seg"><bdi>Realm settings</bdi></span><span class="crumb">Themes</span></span><b>Themes</b><span>Pick a theme for the login pages, the account console, the admin console and email.</span></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -451,13 +451,11 @@ a:focus-visible,.btn:focus-visible,.copy:focus-visible,summary:focus-visible{out
     <span class="path"><img src="assets/icon.svg" alt=""><span class="root">localhost:8080</span><span class="seg"><bdi>/admin/</bdi></span></span>
     <h2 id="h-end">Now run it at your own address.</h2>
     <p class="lead">One command starts Keycloak on local port 8080 and creates an initial admin user. The guides take you from there to your first realm, user and application.</p>
+    <p class="more">They also cover the rest of what Keycloak is: lightweight, fast and scalable; clustering for scalability and availability; adapters to secure applications and services; customizing through code.</p>
     <div class="acts">
-      <div class="act"><a class="btn" href="https://www.keycloak.org/guides">Get Started</a><span class="to">/guides</span></div>
-      <div class="act"><a class="btn quiet" href="https://www.keycloak.org/downloads">Download 26.8.2</a><span class="to">/downloads</span></div>
-    </div>
-    <div class="proof">
-      <a href="https://github.com/keycloak/keycloak"><img src="assets/stars-large.svg" alt="GitHub stars: 38.3k" width="163" height="24" style="height:24px;width:auto"></a>
-      <span>as of 10 December 2026</span>
+      <div class="act"><a class="btn" href="https://www.keycloak.org/guides">Get Started</a></div>
+      <div class="act"><a class="btn quiet" href="https://www.keycloak.org/downloads">Download 26.8.2</a></div>
+      <a class="starsend" href="https://github.com/keycloak/keycloak"><img src="assets/stars-large.svg" alt="GitHub stars: 38.3k" width="163" height="24" style="height:24px;width:auto"><span>as of 10 Dec 2026</span></a>
     </div>
   </div>
   <div class="stage">
