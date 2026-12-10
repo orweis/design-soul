@@ -284,8 +284,7 @@ deny contains msg if {
   <!-- 5. Peak: the agent's tool calls -->
   <section class="beat peak" aria-labelledby="h-agent">
     <div class="ask">
-      <p class="layer-name kicker">Before an AI agent runs a tool</p>
-      <h2 id="h-agent" class="head-l">The harness asks OPA first, and gets back the reasons to refuse.</h2>
+      <h2 id="h-agent" class="head-l">Before an AI agent runs a tool, its harness asks OPA, and gets back the reasons to refuse.</h2>
       <p>The harness is the Policy Enforcement Point. Before it runs a tool call, it asks OPA, the Policy Decision Point, for a decision. If the set of reasons is empty, the harness runs the tools.</p>
 
       <form class="calls" id="agent-form" data-query="data.coding.tools.deny" data-module="agent">
