@@ -27,7 +27,7 @@ Lead's own look, in order: thumbnail (A and C have shapes; B is a block and a li
 | Fixed set | Price is always the largest thing in a deal, in yellow. Term order is always contract, initial payment, miles. Ling's pictures are never cropped, redrawn or recoloured. |
 | Device | Term blocks: three slabs, blue (contract), magenta (initial payment), yellow (miles). Large under the lead slide caption, a row on every offer, three bars as the favicon. |
 | Type | Figtree (free stand-in for the site's licensed sofia-pro, same geometric build): 900 for prices and heads, 600 for names and controls, 400 for text. |
-| Colour | Ground: paisley dark (from the tile's average). Ink: near-white. Yellow: money. Blue: time (contract). Magenta: up-front money and the one primary action. Cyan (#01B6E5, the site's "In stock" and "Special offer" tag colour): the in-stock flag only. |
+| Colour | Ground: paisley dark (from the tile's average). Ink: near-white. Yellow: money (prices, miles block). Blue: the house voice (wordmark, phone, the people band) and, inside a block, the contract. Magenta: up-front money and the one primary action. Cyan (#01B6E5, the site's "In stock" and "Special offer" tag colour): the in-stock flag only. |
 | Image | Captured only: logo, Ling's four slides, three tiles, platform car renders, BVRLA mark, paisley tile. No generated images. |
 | Motion | None authored. Hover colour steps only. |
 | Voice | Loud, never sneering; blunt, never rude; numerate, never vague. Welcome: "I want a car". Error: "No deals at that budget yet. Try any budget, or ring 0191 460 9444." |
