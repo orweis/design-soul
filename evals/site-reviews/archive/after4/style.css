@@ -225,5 +225,6 @@ figcaption b { color: var(--color-ink); font-weight: 700; }
 .visually-hidden:focus { position: fixed; top: var(--space-xs); left: var(--space-xs); width: auto; height: auto; clip-path: none; background: var(--c-white); color: var(--color-ink); padding: var(--space-xs) var(--space-md); z-index: var(--z-modal); }
 .apps ul { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); }
 .apps li { margin-bottom: 0; }
-.years > a { min-height: 6px; }
+.years > a::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 28px; }
 a:active, button:active { opacity: 0.8; }
+@media (max-width: 60rem) { .catform select { width: 92px; flex: 0 0 92px; } }
