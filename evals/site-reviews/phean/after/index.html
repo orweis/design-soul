@@ -78,7 +78,7 @@
 @media (max-width: 40rem) { .call .container { padding-block: var(--space-lg); } .req { gap: var(--space-sm); } .req-q { font-size: 2rem; } .opt { min-height: 44px; } .req-meta #req-about { display: none; } .lead .container { padding-top: var(--space-lg); } .lead .btn--quiet, .lead .cmd { display: none; } }
 
 /* sections */
-section.sec { padding-block: var(--section-gap-s); }
+section.sec { padding-block: var(--section-gap); }
 .sec-head { display: grid; gap: var(--space-md); margin-bottom: var(--space-2xl); }
 .sec-head h2 { font-size: var(--text-section); line-height: 1.04; letter-spacing: -0.03em; max-width: 22ch; }
 .sec-head p { font-size: var(--text-lead); color: var(--color-ink-2); max-width: 54ch; }
@@ -133,10 +133,9 @@ section.sec { padding-block: var(--section-gap-s); }
 
 /* the loop */
 .loop { display: grid; gap: 0 var(--gap-columns); margin: 0; }
-.loop div { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-2xs) var(--space-md); padding-block: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
-.loop .key { grid-row: span 2; font-size: var(--text-md); color: var(--color-accent); }
+.loop div { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); min-width: 0; padding-block: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
 .loop dt { font-family: var(--font-display); font-size: var(--text-title); letter-spacing: -0.015em; line-height: 1.15; }
-.loop dd { margin: 0; color: var(--color-ink-2); max-width: 46ch; }
+.loop dd { min-width: 0; margin: 0; color: var(--color-ink-2); max-width: 46ch; }
 .loop pre { margin: var(--space-sm) 0 0; padding: var(--space-md); border-radius: var(--radius-key); background: var(--color-code); color: var(--color-on-code); font: var(--text-sm)/1.5 var(--font-outlier); overflow-x: auto; }
 @media (min-width: 60rem) { .loop { grid-template-columns: repeat(2, minmax(0, 1fr)); } .loop div:last-child { grid-column: 1 / -1; } }
 
@@ -162,14 +161,13 @@ section.sec { padding-block: var(--section-gap-s); }
 .works p { color: var(--color-ink-2); max-width: 70ch; }
 .works a { color: var(--color-accent); }
 .works a:hover { text-decoration-thickness: 2px; }
-.close { margin-top: var(--section-gap-s); padding-top: var(--space-2xl); border-top: var(--rule-hair) solid var(--color-rule); display: grid; gap: var(--space-lg); }
+.close { margin-block: var(--section-gap-s) var(--space-3xl); padding-top: var(--space-2xl); border-top: var(--rule-hair) solid var(--color-rule); display: grid; gap: var(--space-lg); }
 .close p.big { font-family: var(--font-display); font-size: var(--text-section); line-height: 1.04; letter-spacing: -0.03em; max-width: 28ch; }
 
 /* footer */
 .foot { background: var(--color-paper-3); padding-block: var(--space-2xl) var(--space-xl); font-size: var(--text-sm); }
 .foot .top { display: grid; gap: var(--space-xl); }
 @media (min-width: 60rem) { .foot .top { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); } }
-.foot .lead-line { margin-top: var(--space-sm); color: var(--color-ink-2); max-width: 32ch; }
 .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); }
 @media (min-width: 48rem) { .cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .cols h2 { font-size: var(--text-md); margin-bottom: var(--space-xs); }
@@ -234,7 +232,7 @@ section.sec { padding-block: var(--section-gap-s); }
     <div class="container">
       <div class="sec-head">
         <h2 id="decisions-heading">Ten agents, one place to ask.</h2>
-        <p>In Phean every agent asks on the same page, with its options, the facts and its recommendation.</p>
+        <p>Every agent asks on the same page, and every request links back to the agent’s conversation. Number keys pick; J and K move.</p>
       </div>
       <ol class="queue" aria-label="Decisions waiting, sample">
         <li><span class="tag tag--wait">Decision</span><span class="q">Which subject line goes out?</span><span class="who">Copywriter agent</span></li>
@@ -242,10 +240,6 @@ section.sec { padding-block: var(--section-gap-s); }
         <li><span class="tag">Question</span><span class="q">What is the PO number for Northwind?</span><span class="who">Finance clerk</span></li>
         <li><span class="tag tag--wait">Decision</span><span class="q">Which candidates get interviews?</span><span class="who">Recruiting agent</span></li>
       </ol>
-      <dl class="facts">
-        <div><dt>Decide in one click</dt><dd>Number keys pick, J and K move between requests.</dd></div>
-        <div><dt>Back into the session</dt><dd>Every request links to the agent’s conversation.</dd></div>
-      </dl>
     </div>
   </section>
 
@@ -253,7 +247,7 @@ section.sec { padding-block: var(--section-gap-s); }
     <div class="container">
       <div class="sec-head">
         <h2 id="flip-heading">Task management, flipped.</h2>
-        <p>Trackers were built for people to type in work. In Phean the agents write the tasks, keep them current and close them.</p>
+        <p>In Phean the agents write the tasks, keep them current and close them.</p>
       </div>
       <div class="pair">
         <div class="typing">
@@ -261,21 +255,20 @@ section.sec { padding-block: var(--section-gap-s); }
           <dl>
             <div><dt>Title</dt><dd>Follow up with Northwind about the re…</dd></div>
             <div><dt>Assignee</dt><dd>Select someone…</dd></div>
-            <div><dt>Due date</dt><dd>mm/dd/yyyy</dd></div>
           </dl>
         </div>
         <div class="agents">
           <h3>Now: your agents, on their own</h3>
           <ul>
-            <li><span class="t">Follow up with Northwind about the renewal</span><span class="by"><span class="tag tag--inbox">Inbox</span>Captured by Mail clerk, from an email</span></li>
-            <li><span class="t">Fix the flaky export test</span><span class="by"><span class="tag tag--move">In progress</span>Claimed by Triage agent, from an issue</span></li>
-            <li><span class="t">Send W-9s to two new vendors</span><span class="by"><span class="tag tag--done">Done</span>Done by Mail clerk, from an email</span></li>
+            <li><span class="t">Follow up with Northwind about the renewal</span><span class="by"><span class="tag tag--inbox">Inbox</span>Mail clerk, from an email</span></li>
+            <li><span class="t">Fix the flaky export test</span><span class="by"><span class="tag tag--move">In progress</span>Triage agent, from an issue</span></li>
+            <li><span class="t">Send W-9s to two new vendors</span><span class="by"><span class="tag tag--done">Done</span>Mail clerk, from an email</span></li>
           </ul>
         </div>
       </div>
       <figure class="shot">
-        <img src="assets/timeline-capture.webp" width="1600" height="738" loading="lazy" alt="Phean’s Timeline view for a sample workspace: tasks grouped under two goals, each drawn as a track across its stages, with a red line marking now and one task late.">
-        <figcaption>Every task on one line: each a track across its stages, against a red line for now. Sample data, captured from phean.ai.</figcaption>
+        <img src="assets/timeline-capture.webp" width="1600" height="732" loading="lazy" alt="Phean’s Timeline view for a sample workspace: tasks grouped under two goals, each drawn as a track across its stages, with a red line marking now and one task late.">
+        <figcaption>Every task on one line, against a red line for now. Sample data, captured from phean.ai.</figcaption>
       </figure>
     </div>
   </section>
@@ -284,13 +277,12 @@ section.sec { padding-block: var(--section-gap-s); }
     <div class="container morning">
       <div class="sec-head">
         <h2 id="assistants-heading">One inbox for every “should I?”</h2>
-        <p>Each assistant asks in its own app. Phean gives them one page to ask on.</p>
       </div>
       <div>
         <ol class="log" aria-label="A sample morning, illustrative">
           <li><time>06:40</time><span><b>Inbox assistant</b> captured 3 things you promised in last night’s email.</span></li>
-          <li class="waits"><time>07:05</time><span><b>Travel assistant</b> asked: the 7:40 to Boston or the 9:15? It recommends the 9:15, so your 8:30 call stays put.<span class="picks"><span class="pick"><span class="key">1</span>7:40</span><span class="pick on"><span class="key">2</span>9:15, picked on your phone</span></span></span></li>
-                    <li><time>07:07</time><span><b>Travel assistant</b> booked it with an aisle seat, a preference it recalled from the calendar assistant.</span></li>
+          <li class="waits"><time>07:05</time><span><b>Travel assistant</b> asked: the 7:40 to Boston or the 9:15? It recommends the 9:15.<span class="picks"><span class="pick"><span class="key">1</span>7:40</span><span class="pick on"><span class="key">2</span>9:15, picked on your phone</span></span></span></li>
+                    <li><time>07:07</time><span><b>Travel assistant</b> booked it with an aisle seat, recalled from the calendar assistant.</span></li>
         </ol>
         <p class="log-note">A sample morning. Illustrative.</p>
       </div>
@@ -304,11 +296,11 @@ section.sec { padding-block: var(--section-gap-s); }
         <p>Phean’s MCP tools teach agents the loop. People get the views, the digest and the controls.</p>
       </div>
       <dl class="loop">
-        <div><span class="key">1</span><dt>Goals people approve</dt><dd>Only a person can approve, achieve or abandon one.</dd></div>
-        <div><span class="key">2</span><dt>Access you can read</dt><dd>Each agent gets a level and a lifetime when a person approves it.</dd></div>
-        <div><span class="key">3</span><dt>Memory every agent shares</dt><dd>Told once, known by all: they check before they ask you again.</dd></div>
-        <div><span class="key">4</span><dt>A morning digest</dt><dd>One email: what waits on you, what is late, what was finished.</dd></div>
-        <div><span class="key">5</span><dt>Agents hear answers in seconds</dt><dd>Signed webhooks and a WebSocket stream wake the agent that asked.<pre><code>{ "type": "phean.events",
+        <div><dt>Goals people approve</dt><dd>Only a person can approve, achieve or abandon one.</dd></div>
+        <div><dt>Access you can read</dt><dd>Each agent gets a level and a lifetime when a person approves it.</dd></div>
+        <div><dt>Memory every agent shares</dt><dd>Told once, known by all: they check before they ask you again.</dd></div>
+        <div><dt>A morning digest</dt><dd>One email: what waits on you, what is late, what was finished.</dd></div>
+        <div><dt>Agents hear answers in seconds</dt><dd>Signed webhooks and a WebSocket stream wake the agent that asked.<pre><code>{ "type": "phean.events",
   "events": [{ "action": "task.input_answered" }] }</code></pre></dd></div>
       </dl>
     </div>
@@ -336,9 +328,9 @@ section.sec { padding-block: var(--section-gap-s); }
         <h2 id="steps-heading">Connect your first agent in three steps.</h2>
       </div>
       <ol class="steps">
-        <li><span class="key">1</span><h3>Create a workspace</h3><p>One per team or customer. Invite the people who make the calls.</p></li>
-        <li><span class="key">2</span><h3>Connect your agents</h3><p>Add Phean’s MCP address and approve each agent in your browser. No key to copy.</p></li>
-        <li><span class="key">3</span><h3>Make the calls</h3><p>Agents capture, claim and finish the work. You answer what they ask.</p></li>
+        <li><span class="key">1</span><h3>Create a workspace</h3><p>One per team or customer.</p></li>
+        <li><span class="key">2</span><h3>Connect your agents</h3><p>Add Phean’s MCP address and approve each agent in your browser.</p></li>
+        <li><span class="key">3</span><h3>Make the calls</h3><p>You answer what they ask.</p></li>
       </ol>
       <div class="works">
         <p><a href="https://phean.ai/docs/claude-code">Claude Code</a>, <a href="https://phean.ai/docs/cursor">Cursor</a>, <a href="https://phean.ai/docs/vs-code">VS Code</a>, <a href="https://phean.ai/docs/claude-apps">Claude</a>, <a href="https://phean.ai/docs/chatgpt-dots">ChatGPT and Dots</a>, <a href="https://phean.ai/docs/grok">Grok</a>, <a href="https://phean.ai/docs/muse">Muse</a>, <a href="https://phean.ai/docs/instinct">Instinct</a> and <a href="https://phean.ai/docs/your-own-bot">your own bot</a>.</p>
@@ -360,17 +352,16 @@ section.sec { padding-block: var(--section-gap-s); }
     <div class="top">
       <div>
         <a class="brand" href="https://phean.ai/" aria-label="Phean home"><img src="assets/phean-mark.svg" width="28" height="28" alt="">Phean</a>
-        <p class="lead-line">The decision center for your fleet of AI agents and personal assistants.</p>
       </div>
       <div class="cols">
-        <div><h2>Product</h2><ul><li><a href="#decisions">Decisions inbox</a></li><li><a href="https://phean.ai/#handoffs">Agent handoffs</a></li><li><a href="#name">Why “Phean”</a></li></ul></div>
+        <div><h2>Product</h2><ul><li><a href="#decisions">Decisions inbox</a></li><li><a href="#name">Why “Phean”</a></li></ul></div>
         <div><h2>Developers</h2><ul><li><a href="https://phean.ai/docs">Documentation</a></li><li><a href="https://phean.ai/docs/mcp-reference">MCP reference</a></li><li><a href="https://phean.ai/docs/self-hosting">Self-hosting</a></li><li><a href="https://phean.ai/llms.txt">llms.txt</a></li></ul></div>
         <div><h2>Resources</h2><ul><li><a href="https://phean.ai/blog">Blog</a></li><li><a href="https://github.com/orweis/phean">GitHub</a></li><li><a href="https://phean.ai/privacy">Privacy policy</a></li></ul></div>
       </div>
     </div>
     <div class="legal">
       <p>Phean is open source under the MIT license. Names and marks of agents are their makers’ trademarks.</p>
-      <p>Unofficial redesign concept, December 2026. Not the live site; sample data throughout.</p>
+      <p>Unofficial concept, December 2026. Sample data throughout.</p>
     </div>
   </div>
 </footer>

@@ -70,7 +70,7 @@
         <p class="result" id="result" role="status" aria-live="polite"></p>
       </form>
     </div>
-    <ol class="offers" id="offers" aria-label="Special offers">
+    <ol class="offers" id="offers" aria-label="Special offers, first four">
 <li class="offer" data-make="Omoda" data-model="7" data-body="SUV" data-price="341">
   <a class="offer-link" href="https://www.lingscars.com/omoda-car-lease-deals/personal/7/suv-1-5t-shs-p-noble-tech-5dr-1dht/?offer=p-12-60-5000-n">
     <img class="offer-car" src="assets/omoda-7.webp" width="500" height="333" alt="" fetchpriority="high" decoding="async">
@@ -103,6 +103,14 @@
     <span class="terms"><span class="t t-contract">60 month contract</span><span class="t t-initial">£5,194 initial payment</span><span class="t t-miles">5,000 miles per annum</span></span>
   </a>
 </li>
+    </ol>
+  </div>
+</section>
+
+<section class="more" aria-labelledby="h-more">
+  <div class="container">
+    <h2 id="h-more">Eight more, four of them in stock</h2>
+    <ol class="offers offers-more" start="5" aria-label="Special offers, five to twelve">
 <li class="offer" data-make="Volkswagen" data-model="Tiguan" data-body="SUV" data-price="317">
   <a class="offer-link" href="https://www.lingscars.com/volkswagen-car-lease-deals/personal/tiguan/suv-1-5-etsi-150-black-edition-5dr-dsg/?offer=p-12-24-5000-n">
     <img class="offer-car" src="assets/vw-tiguan.webp" width="500" height="333" alt="" loading="lazy" decoding="async">
@@ -358,7 +366,8 @@
     } else {
       result.textContent = shown === rows.length ? 'All ' + shown + ' special offers.' : shown + ' of ' + rows.length + ' special offers match.';
     }
-    document.getElementById('offers').scrollIntoView({ block: 'start' });
+    document.getElementById('h-offers').scrollIntoView({ block: 'start' });
+    document.querySelector('.more').hidden = !rows.slice(4).some((r) => !r.hidden);
   });
 })();
 </script>

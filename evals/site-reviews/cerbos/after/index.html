@@ -86,8 +86,8 @@
   <div class="container">
     <h2 id="h-after">What happens after login</h2>
     <ol class="route">
-      <li><b>Your IdP authenticates.</b><span>Who is this?</span></li>
-      <li><b>Your IGA provisions roles.</b><span>What are they?</span></li>
+      <li><b>Your IdP authenticates.</b></li>
+      <li><b>Your IGA provisions roles.</b></li>
       <li class="stop-cerbos"><b>Cerbos controls what identities are allowed to do</b><span>at the moment decisions are enforced.</span></li>
     </ol>
   </div>
@@ -120,7 +120,7 @@
     </div>
     <figure class="code">
       <figcaption>document.yaml, a sample policy from cerbos.dev</figcaption>
-<pre><code><span class="line">apiVersion: api.cerbos.dev/v1</span><span class="line">resourcePolicy:</span><span class="line">  resource: document</span><span class="line">  version: default</span><span class="line">  rules:</span><span class="line" data-rule="1">    - actions:</span><span class="line" data-rule="1">        - create</span><span class="line" data-rule="1">      effect: EFFECT_ALLOW</span><span class="line" data-rule="1">      roles:</span><span class="line" data-rule="1">        - admin</span><span class="line is-hit" data-rule="2">    - actions:</span><span class="line is-hit" data-rule="2">        - read</span><span class="line is-hit" data-rule="2">      effect: EFFECT_ALLOW</span><span class="line is-hit" data-rule="2">      roles:</span><span class="line is-hit" data-rule="2">        - user</span><span class="line is-hit" data-rule="2">        - admin</span></code></pre>
+<pre tabindex="0" aria-label="document.yaml policy"><code><span class="line">apiVersion: api.cerbos.dev/v1</span><span class="line">resourcePolicy:</span><span class="line">  resource: document</span><span class="line">  version: default</span><span class="line">  rules:</span><span class="line" data-rule="1">    - actions:</span><span class="line" data-rule="1">        - create</span><span class="line" data-rule="1">      effect: EFFECT_ALLOW</span><span class="line" data-rule="1">      roles:</span><span class="line" data-rule="1">        - admin</span><span class="line is-hit" data-rule="2">    - actions:</span><span class="line is-hit" data-rule="2">        - read</span><span class="line is-hit" data-rule="2">      effect: EFFECT_ALLOW</span><span class="line is-hit" data-rule="2">      roles:</span><span class="line is-hit" data-rule="2">        - user</span><span class="line is-hit" data-rule="2">        - admin</span></code></pre>
     </figure>
   </div>
 </section>
@@ -128,21 +128,18 @@
 <section class="section record" aria-labelledby="h-record">
   <div class="container">
     <figure class="code">
-      <figcaption>The decision from the top of this page, as Cerbos logs it (trimmed)</figcaption>
-<pre><code>{
-  "timestamp": "2023-01-05T15:51:13.150492178Z",
+      <figcaption>The same decision, as Cerbos logs it (trimmed)</figcaption>
+<pre tabindex="0" aria-label="Decision log entry"><code>{
   "principal": { "id": "sally", "roles": ["USER"] },
   "resource": { "kind": "expense", "id": "expense1" },
   "action": "view",
   "effect": "EFFECT_ALLOW",
-  "policy": "resource.expense.vdefault",
-  "effectiveDerivedRoles": ["OWNER"]
+  "policy": "resource.expense.vdefault"
 }</code></pre>
     </figure>
     <div>
       <h2 id="h-record">Every decision, every action recorded</h2>
       <dl class="facts">
-        <div><dt>Capture every decision for all identities</dt><dd>Log requests, actions, resources and access outcomes for both humans and machines.</dd></div>
         <div><dt>Trace policy lineage</dt><dd>See the exact policy, version, and release behind each decision.</dd></div>
       </dl>
       <p class="compliance">Audit-ready for SOC 2, ISO 27001, HIPAA, GDPR, NIS2, DORA, FedRAMP.</p>
@@ -154,10 +151,10 @@
   <div class="container">
     <h2 id="h-parts">One platform, four parts</h2>
     <ol class="parts">
-      <li><h3><a href="https://www.cerbos.dev/product-cerbos-hub">Cerbos Hub</a></h3><p class="role">Policy Administration Point</p><p>The control plane for policy authoring, testing, versioning and distribution.</p></li>
-      <li><h3><a href="https://www.cerbos.dev/product-cerbos-synapse">Cerbos Synapse</a></h3><p class="role">Enrichment and Orchestration</p><p>Fetches identity, resource, and relationship data to enrich each request.</p></li>
-      <li><h3><a href="https://www.cerbos.dev/product-cerbos-pdp">Cerbos PDP</a></h3><p class="role">Policy Decision Point</p><p>The open source engine that returns access decisions. Stateless.</p><span class="tag">&lt; 1&nbsp;ms decision time</span></li>
-      <li><h3><a href="https://www.cerbos.dev/ecosystem">Cerbos PEP SDK</a></h3><p class="role">Policy Enforcement Point</p><p>SDKs for JS, Python, Go, Rust, Java, and .NET.</p></li>
+      <li><h3><a href="https://www.cerbos.dev/product-cerbos-hub">Cerbos Hub</a></h3><p class="role">Policy Administration Point</p><p>The control plane: policy authoring, testing, versioning, distribution.</p></li>
+      <li><h3><a href="https://www.cerbos.dev/product-cerbos-synapse">Cerbos Synapse</a></h3><p class="role">Enrichment and Orchestration</p><p>Enriches requests with identity, resource and relationship data.</p></li>
+      <li><h3><a href="https://www.cerbos.dev/product-cerbos-pdp">Cerbos PDP</a></h3><p class="role">Policy Decision Point</p><p>The open source engine that returns access decisions.</p><span class="tag">&lt; 1&nbsp;ms decision time</span></li>
+      <li><h3><a href="https://www.cerbos.dev/ecosystem">Cerbos PEP SDK</a></h3><p class="role">Policy Enforcement Point</p><p>SDKs for JS, Python, Go, Rust, Java and .NET.</p></li>
     </ol>
   </div>
 </section>

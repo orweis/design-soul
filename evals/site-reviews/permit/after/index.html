@@ -29,10 +29,10 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* the announcement */
 .bar { background: var(--color-night); color: var(--color-night-ink); font-size: var(--text-sm); }
-.bar .container { display: flex; justify-content: center; gap: var(--space-sm); padding-block: var(--space-xs); flex-wrap: wrap; text-align: center; }
+.bar .container { display: flex; justify-content: center; align-items: center; gap: var(--space-sm); padding-block: var(--space-2xs); flex-wrap: wrap; text-align: center; }
 .bar .short { display: none; }
 @media (max-width: 40rem) { .bar .long { display: none; } .bar .short { display: inline; } }
-.bar a { color: var(--color-collar); font-weight: 600; }
+.bar a { color: var(--color-collar); font-weight: 600; display: inline-flex; align-items: center; min-height: 32px; padding-inline: var(--space-2xs); }
 .bar a:focus-visible { outline-color: var(--color-collar); }
 
 /* nav */
@@ -42,7 +42,7 @@ a:hover { text-decoration-thickness: 2px; }
 .nav-links { display: none; gap: var(--space-lg); list-style: none; margin: 0; padding: 0; font-size: var(--text-sm); }
 .nav-links a { text-decoration: none; white-space: nowrap; }
 .nav-links a:hover { text-decoration: underline; }
-.nav-right { margin-inline-start: auto; display: flex; align-items: center; gap: var(--space-md); font-size: var(--text-sm); }
+.nav-right { margin-inline-start: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--space-md); font-size: var(--text-sm); }
 .stars, .getstarted { display: none; white-space: nowrap; }
 .stars { text-decoration: none; border: 1px solid var(--color-rule); border-radius: var(--radius-pill); padding: var(--space-2xs) var(--space-sm); }
 .menu summary { list-style: none; cursor: pointer; padding: var(--space-xs) var(--space-sm); border: 1px solid var(--color-ink); border-radius: var(--radius-control); min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; }
@@ -88,10 +88,13 @@ a:hover { text-decoration-thickness: 2px; }
 .why .container { padding-block: var(--section-gap-s); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
 .why h2, .how h2, .figs h2 { font-size: var(--text-section); font-weight: 800; line-height: 1.04; letter-spacing: var(--tracking-display); max-width: 18ch; }
 .stairs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-md); font-size: var(--text-2xl); font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
+@media (min-width: 40rem) {
 .stairs li:nth-child(2) { padding-inline-start: var(--space-lg); }
 .stairs li:nth-child(3) { padding-inline-start: calc(var(--space-lg) * 2); }
 .stairs li:nth-child(4) { padding-inline-start: calc(var(--space-lg) * 3); }
-.stairs li:nth-child(5) { padding-inline-start: calc(var(--space-lg) * 4); color: var(--color-ink); font-weight: 800; }
+.stairs li:nth-child(5) { padding-inline-start: calc(var(--space-lg) * 4); }
+}
+.stairs li:last-child { font-weight: 800; }
 .stairs li:first-child { color: var(--color-muted); font-weight: 400; }
 .why .close { font-size: var(--text-lead); max-width: 40ch; }
 

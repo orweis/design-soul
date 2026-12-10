@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fine-Grained Authorization | OpenFGA</title>
+<meta name="description" content="OpenFGA is an open-source authorization solution that allows developers to build granular access control using an easy-to-read modeling language and friendly APIs.">
+<link rel="icon" href="assets/openfga-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/page.css">
+</head>
+<body>
+<a class="visually-hidden" href="#main">Skip to main content</a>
+<header class="container">
+  <nav class="nav" aria-label="Main">
+    <a class="wordmark" href="https://openfga.dev/" aria-label="OpenFGA home"><svg role="img" aria-label="OpenFGA" width="413" height="89" viewBox="0 0 472 101" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 30.8163V49.021C0 68.8706 12.173 79.8373 31.1453 79.8373C50.1176 79.8373 62.181 68.8706 62.181 49.021V30.8163C62.181 10.9667 50.1176 0 31.1453 0C12.173 0 0 10.9667 0 30.8163ZM12.7213 30.3777C12.7213 18.753 19.5207 11.2957 31.1453 11.2957C42.6603 11.2957 49.4596 18.753 49.4596 30.3777V49.4597C49.4596 61.0843 42.6603 68.5416 31.1453 68.5416C19.5207 68.5416 12.7213 61.0843 12.7213 49.4597V30.3777Z" fill="currentColor"></path><path d="M72.9968 100.235H84.9505V70.6253H86.0472C89.1178 75.341 94.6012 79.8373 104.581 79.8373C117.85 79.8373 129.365 68.8706 129.365 51.2143C129.365 33.6677 117.85 22.701 104.581 22.701C94.6012 22.701 89.1178 27.1973 85.8278 32.1323H84.7312V24.2363H72.9968V100.235ZM101.071 69.419C91.7498 69.419 84.8408 62.6196 84.8408 51.2143C84.8408 39.809 91.7498 33.0097 101.071 33.0097C110.503 33.0097 117.302 39.809 117.302 51.2143C117.302 62.7293 110.503 69.419 101.071 69.419Z" fill="currentColor"></path><path d="M136.211 50.995C136.211 67.9933 147.397 79.8373 163.847 79.8373C178.762 79.8373 185.122 71.2833 188.303 65.5806L178.323 60.207C176.13 64.9226 172.291 69.419 164.066 69.419C155.403 69.419 149.042 63.3873 148.603 55.0526H189.619V50.1176C189.619 33.558 179.091 22.5913 163.408 22.5913C147.507 22.5913 136.211 34.1063 136.211 50.995ZM148.713 45.731C149.7 38.164 154.964 33.0097 163.299 33.0097C171.304 33.0097 176.678 37.9446 177.336 45.731H148.713Z" fill="currentColor"></path><path d="M199.37 24.2363V78.302H211.324V50.5563C211.324 39.3703 217.136 33.1193 226.129 33.1193C234.135 33.1193 238.85 37.3963 238.85 46.4986V78.302H250.914V45.8406C250.914 32.0227 242.14 23.2493 229.748 23.2493C219.439 23.2493 214.614 27.8553 212.201 32.571H211.105V24.2363H199.37Z" fill="currentColor"></path><path d="M263.952 1.53533V78.302H276.673V45.5117H310.122V34.1063H276.673V13.0503H312.315V1.53533H263.952Z" fill="currentColor"></path><path d="M318.933 48.8016C318.933 68.6513 331.106 79.8373 350.297 79.8373C369.05 79.8373 379.907 68.9803 379.907 51.1046V40.2477H347.336V51.1046H367.405V52.5303C367.405 62.2906 361.703 68.5416 350.297 68.5416C338.782 68.5416 331.654 61.0843 331.654 48.9113V30.926C331.654 18.753 338.782 11.2957 350.297 11.2957C361.483 11.2957 366.747 17.8757 366.747 26.978V28.4037H379.469V27.1973C379.469 10.857 369.27 0 350.297 0C331.215 0 318.933 11.186 318.933 31.1453V48.8016Z" fill="currentColor"></path><path d="M405.595 1.53533L383.004 78.302H396.054L401.208 60.4263H429.722L434.876 78.302H447.817L425.225 1.53533H405.595ZM404.279 48.9113L414.917 12.173H416.013L426.541 48.9113H404.279Z" fill="currentColor"></path><path d="M441.889 1.26831V3.48623H446.515V16.0544H448.944V3.48623H453.57V1.26831H441.889Z" fill="currentColor"></path><path d="M455.137 1.26831V16.0544H457.503V3.80307H457.714L461.347 16.0544H464.79L468.402 3.80307H468.613V16.0544H471V1.26831H466.797L463.164 13.583H462.952L459.34 1.26831H455.137Z" fill="currentColor"></path></svg></a>
+    <div class="nav-right">
+      <ul class="primary-links">
+        <li><a href="https://openfga.dev/docs/fga">Docs</a></li>
+        <li><a href="https://openfga.dev/docs/api/service">API</a></li>
+        <li><a href="https://openfga.dev/project">Project</a></li>
+        <li><a href="https://openfga.dev/blog">Blog</a></li>
+      </ul>
+      <ul class="community">
+        <li><a href="https://github.com/openfga/openfga">GitHub | 6267</a></li>
+        <li><a href="https://twitter.com/OpenFGA">Twitter</a></li>
+        <li><a href="https://openfga.dev/community">CNCF Slack</a></li>
+        <li><a href="https://openfga.dev/project#ask-questions-and-give-feedback">Ask AI</a></li>
+      </ul>
+      <details class="menu">
+        <summary>Menu</summary>
+        <ul>
+          <li><a href="https://openfga.dev/docs/fga">Docs</a></li>
+          <li><a href="https://openfga.dev/docs/api/service">API</a></li>
+          <li><a href="https://openfga.dev/project">Project</a></li>
+          <li><a href="https://openfga.dev/blog">Blog</a></li>
+          <li><a href="https://github.com/openfga/openfga">GitHub | 6267</a></li>
+          <li><a href="https://twitter.com/OpenFGA">Twitter</a></li>
+          <li><a href="https://openfga.dev/community">CNCF Slack</a></li>
+          <li><a href="https://openfga.dev/project#ask-questions-and-give-feedback">Ask AI</a></li>
+        </ul>
+      </details>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="container hero">
+    <div>
+      <h1>Model any authorization system</h1>
+      <p class="lede">Open-source fine-grained authorization with an easy-to-read modeling language and friendly APIs.</p>
+      <div class="actions">
+        <a class="btn" href="#quick-start">Quick start</a>
+        <a class="btn btn--quiet" href="https://github.com/openfga">Join us on GitHub</a>
+      </div>
+    </div>
+
+    <section class="slab" aria-labelledby="check-legend">
+      <p class="source">From the <a href="https://openfga.dev/docs/modeling/direct-access">Direct Access guide</a></p>
+      <p class="model-words">You have a type called <code>document</code> that can have a <code>viewer</code> and/or an <code>editor</code>.</p>
+      <p class="tuple" aria-label="Relationship tuple: user bob is related to document meeting_notes.doc as editor">
+        <span class="node">user:bob</span>
+        <span class="edge">editor</span>
+        <span class="node">document:meeting_notes.doc</span>
+      </p>
+      <fieldset class="check">
+        <legend id="check-legend">Run the guide’s check</legend>
+        <div class="q">
+          <span>Is bob</span>
+          <span class="choices">
+            <input type="radio" name="relation" id="rel-editor" value="editor" checked><label for="rel-editor">an editor</label>
+            <input type="radio" name="relation" id="rel-viewer" value="viewer"><label for="rel-viewer">a viewer</label>
+          </span>
+          <span>of <code>document:meeting_notes.doc</code>?</span>
+        </div>
+      </fieldset>
+      <div class="answer" role="status" aria-live="polite">
+        <div data-for="editor"><span class="json">{"allowed":true}</span><span class="why">That relationship tuple exists.</span></div>
+        <div data-for="viewer"><span class="json">{"allowed":false}</span><span class="why">Returns false because that relationship tuple does not exist in OpenFGA yet.</span></div>
+      </div>
+    </section>
+  </div>
+
+  <section id="quick-start" class="container quick" aria-labelledby="qs-head">
+    <div>
+      <h2 class="section-head" id="qs-head">Trying OpenFGA is as easy as…</h2>
+      <p class="lead">Run this in a terminal with Docker installed:</p>
+      <div class="code">
+        <pre id="docker-cmd"><code>docker pull openfga/openfga &amp;&amp; \
+docker run -p 8080:8080 -p 8081:8081 \
+-p 3000:3000 openfga/openfga run</code></pre>
+        <button class="copy" type="button" data-copy="docker-cmd" hidden>Copy</button>
+      </div>
+      <p class="after">OpenFGA will be running at <code>localhost:8080</code> on your machine.</p>
+    </div>
+    <div>
+      <p class="steps-head">Next, in the Getting Started guides:</p>
+      <ol class="steps">
+        <li><a href="https://openfga.dev/docs/getting-started/create-store">Create a Store</a></li>
+        <li><a href="https://openfga.dev/docs/getting-started/configure-model">Configure Authorization Model</a></li>
+        <li><a href="https://openfga.dev/docs/getting-started/update-tuples">Update Relationship Tuples</a></li>
+        <li><a href="https://openfga.dev/docs/getting-started/perform-check">Perform a Check</a></li>
+      </ol>
+      <p class="steps-note">Other options are in the project <a href="https://github.com/openfga/openfga">README.md</a>.</p>
+    </div>
+  </section>
+
+  <section class="model" aria-labelledby="model-head">
+    <div class="container">
+      <div class="intro">
+        <h2 class="section-head" id="model-head">Ideas from Google’s Zanzibar paper</h2>
+        <p>OpenFGA takes the best ideas from Google’s Zanzibar paper for Relationship-Based Access Control, and also solves problems for role-based and attribute-based use cases.</p>
+      </div>
+      <figure class="excerpt">
+        <figcaption>From the sample model on the <a href="https://openfga.dev/docs/configuration-language">Configuration Language</a> page, type <code>document</code></figcaption>
+        <div class="code"><pre><code>type document
+  relations
+    define owner: [user, domain#member] or owner from parent_folder
+    define viewer: [user, domain#member] or writer or viewer from parent_folder
+    define writer: [user, domain#member] or owner or writer from parent_folder</code></pre></div>
+      </figure>
+      <figure class="diagram">
+        <svg viewBox="0 0 980 120" role="img" aria-label="Diagram of the sample model: owner leads to writer, writer leads to viewer" class="diagram-svg">
+          <g fill="none" stroke="currentColor" stroke-width="4">
+            <line x1="40" y1="60" x2="470" y2="60"/>
+            <line x1="490" y1="60" x2="920" y2="60"/>
+            <polyline points="452,48 470,60 452,72"/>
+            <polyline points="902,48 920,60 902,72"/>
+          </g>
+          <g fill="currentColor">
+            <circle cx="30" cy="60" r="16"/>
+            <circle cx="480" cy="60" r="16"/>
+            <circle cx="940" cy="60" r="16"/>
+          </g>
+          <g fill="currentColor" font-family="JetBrains Mono, monospace" font-size="22">
+            <text x="30" y="112" text-anchor="start">owner</text>
+            <text x="480" y="112" text-anchor="middle">writer</text>
+            <text x="960" y="112" text-anchor="end">viewer</text>
+            <text x="255" y="40" text-anchor="middle">or owner</text>
+            <text x="705" y="40" text-anchor="middle">or writer</text>
+          </g>
+        </svg>
+        <figcaption>In this model an owner is also a writer, and a writer is also a viewer.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="adopters" aria-labelledby="adopters-head">
+    <div class="container">
+      <h2 id="adopters-head">Adopted by teams at</h2>
+      <ul class="logos">
+        <li><img src="assets/adopters/agicap.svg" width="100" height="30" alt="Agicap" loading="lazy"></li>
+        <li><img src="assets/adopters/appscode.svg" width="141" height="30" alt="Appscode" loading="lazy"></li>
+        <li><img src="assets/adopters/auth0.svg" width="80" height="30" alt="Auth0" loading="lazy"></li>
+        <li><img src="assets/adopters/canonical.svg" width="105" height="30" alt="Canonical" loading="lazy"></li>
+        <li><img src="assets/adopters/distyl.svg" width="95" height="30" alt="Distyl" loading="lazy"></li>
+        <li><img src="assets/adopters/docker.svg" width="117" height="30" alt="Docker" loading="lazy"></li>
+        <li><img src="assets/adopters/earthscope.svg" width="103" height="30" alt="EarthScope" loading="lazy"></li>
+        <li><img src="assets/adopters/eternal.svg" width="119" height="30" alt="Eternal" loading="lazy"></li>
+        <li><img src="assets/adopters/flex.svg" width="96" height="30" alt="Flex" loading="lazy"></li>
+        <li><img src="assets/adopters/grafana.svg" width="128" height="30" alt="Grafana" loading="lazy"></li>
+        <li><img src="assets/adopters/headspace.svg" width="144" height="30" alt="Headspace" loading="lazy"></li>
+        <li><img src="assets/adopters/linuxfoundation.svg" width="91" height="30" alt="Linux Foundation" loading="lazy"></li>
+        <li><img src="assets/adopters/okta.svg" width="91" height="30" alt="Okta" loading="lazy"></li>
+        <li><img src="assets/adopters/openobserve.svg" width="146" height="30" alt="OpenObserve" loading="lazy"></li>
+        <li><img src="assets/adopters/platformmesh.svg" width="138" height="30" alt="PlatformMesh" loading="lazy"></li>
+        <li><img src="assets/adopters/readai.svg" width="99" height="30" alt="ReadAI" loading="lazy"></li>
+        <li><img src="assets/adopters/signoz.svg" width="131" height="30" alt="SigNoz" loading="lazy"></li>
+        <li><img src="assets/adopters/skyral.svg" width="121" height="30" alt="Skyral" loading="lazy"></li>
+        <li><img src="assets/adopters/sourcegraph.svg" width="214" height="30" alt="Sourcegraph" loading="lazy"></li>
+        <li><img src="assets/adopters/supabase.svg" width="154" height="30" alt="Supabase" loading="lazy"></li>
+        <li><img src="assets/adopters/zuplo.svg" width="134" height="30" alt="Zuplo" loading="lazy"></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container fit" aria-labelledby="fit-head">
+    <div class="intro">
+      <h2 class="section-head" id="fit-head">Works with your code</h2>
+      <p>SDKs for the most popular languages have already been written. <a href="https://openfga.dev/docs/getting-started/install-sdk">Install an SDK client</a>.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Blazing fast</dt><dd>Designed to answer authorization check calls in milliseconds.</dd></div>
+      <div><dt>Any size</dt><dd>For small startups and hobby programmers, and for enterprise companies building platforms on a global scale.</dd></div>
+      <div><dt>Your language</dt><dd>OpenFGA makes it trivial to contribute new SDKs for your project’s language.</dd></div>
+    </dl>
+  </section>
+
+  <section class="container open" aria-labelledby="open-head">
+    <div class="statement">
+      <p class="cncf"><span><img src="assets/cncf-icon-white.svg" width="28" height="28" alt=""></span><a href="https://www.cncf.io/">Cloud Native Computing Foundation</a></p>
+      <h2 class="section-head" id="open-head">Built in the open, incubating at the CNCF</h2>
+      <p>Open sourced in June 2022, a CNCF Sandbox project in 2022, and Incubating since October 28, 2025.</p>
+      <p class="call">Come create the next standard for authorization with us!</p>
+    </div>
+    <div class="lists">
+      <div>
+        <h3>Get involved</h3>
+        <ul>
+          <li><a href="https://openfga.dev/community">Slack and GitHub community</a></li>
+          <li><a href="https://github.com/openfga/rfcs/blob/main/README.md">RFC process</a></li>
+          <li><a href="https://github.com/openfga/.github/blob/main/CONTRIBUTING.md">Governance model and CONTRIBUTING.md</a></li>
+          <li><a href="https://github.com/orgs/openfga/projects/1">Public roadmap</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>ReBAC resources</h3>
+        <ul>
+          <li><a href="https://zanzibar.academy/">Zanzibar Academy</a></li>
+          <li><a href="https://play.fga.dev/">Auth0 FGA Playground</a></li>
+          <li><a href="https://podcastindex.org/podcast/4368675">Podcast: Authorization in Software</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="container foot">
+  <div class="row">
+    <img src="assets/openfga-icon.svg" width="28" height="28" alt="OpenFGA">
+    <ul>
+      <li><a href="https://twitter.com/OpenFGA">Twitter</a></li>
+      <li><a href="https://openfga.dev/community">CNCF Slack</a></li>
+      <li><a href="https://github.com/openfga">GitHub</a></li>
+      <li><a href="https://mastodon.social/@openfga">Mastodon</a></li>
+    </ul>
+  </div>
+  <p>© 2026 <a href="https://www.linuxfoundation.org/">The Linux Foundation</a>®. All rights reserved. For a list of trademarks of The Linux Foundation, see our <a href="https://www.linuxfoundation.org/trademark-usage">Trademark Usage page</a>.</p>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  if (!navigator.clipboard) return;
+  b.hidden = false;
+  b.addEventListener('click', function () {
+    var t = document.getElementById(b.dataset.copy).innerText;
+    navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 2000); },
+      function () { b.textContent = 'Select and copy'; });
+  });
+});
+</script>
+</body>
+</html>

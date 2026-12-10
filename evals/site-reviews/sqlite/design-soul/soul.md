@@ -44,7 +44,8 @@ The claim, demonstration and device are one idea: *the three words, held in the 
 | Mono as brand voice | saturated | both lists | refuse | mono only on real code and file names | code is code |
 | Plain, specific copy with a number | rising | snapshot | keep the convention (already theirs) | the release line with version, date, size | it is how they already write |
 | Old-web plainness (Verdana, underlines) | n/a, their own | equity audit | keep | body links underlined | returning engineers navigate by it |
-| Reduced motion, dark preference | expectation | snapshot | ride | `prefers-color-scheme` respected, no motion | ride without fuss |
+| Reduced motion | expectation | snapshot | ride | no motion authored; base honours reduce | nothing to animate |
+| Dark mode | expectation | snapshot | ignore (revised at build) | none | the current site has none and the captured logo sits on a white plate; recorded as a miss |
 
 ## The three inferences the direction depends on
 1. Most visitors are returning engineers with a task. Overturned by: analytics showing most home-page sessions are first visits that bounce.

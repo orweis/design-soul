@@ -1,0 +1,59 @@
+{"slug":"hackernews","name":"Hacker News","url":"https://news.ycombinator.com",
+ "idea":"Change nothing a returning reader can see except what kept some readers out, so earned rank stays the only emphasis on the page.",
+ "world":"the page itself",
+ "source":"HN's own guidelines ('Please don't do things to make titles stand out') and its existing stylesheet; the plainness is treated as policy",
+ "for_whom":"A returning reader scanning thirty stories between other work, on a desktop tab or a phone (inferred-high)",
+ "kept":["orange #ff6600 bar with the Y mark as served","#f6f6ef ground","Verdana at HN's sizes (10pt titles, 7pt subtext, 11pt/9pt on phones)","title then gray domain in parentheses","points by user age | comments line","rank numbers and gray vote triangle","nav order new | past | comments | ask | show | jobs | submit, login at right","visited links turn gray","More","footer link row and Search","every href, id and query string, all 30 stories as captured 9 Dec 2026"],
+ "broken":"none: the subject's plainness is its character and its own rules forbid emphasis; departures are below the look (contrast, target size, focus, semantics, an opt-in dark rendering)",
+ "verdicts":[
+  {"current":"card feed with thumbnails and avatars (the generated baseline)","verdict":"refuse","shows_in":"every row stays two lines of text, no image"},
+  {"current":"plain index pages (arXiv, SQLite, Berkshire)","verdict":"keep","shows_in":"story 1 is the first thing under the bar; no hero"},
+  {"current":"honour dark preference","verdict":"ride","shows_in":"prefers-color-scheme: dark rendering with the orange bar unchanged"},
+  {"current":"accessible contrast and target size","verdict":"ride","shows_in":"secondary gray #828282 to #6b6b6b (3.54:1 to 4.91:1); vote hit area at least 24x24"},
+  {"current":"mono type as voice; ASCII/dither","verdict":"refuse","shows_in":"no monospace except HN's own search input"},
+  {"current":"web fonts / revival grotesques","verdict":"ignore","shows_in":"no font requests; Verdana stays"}
+ ],
+ "direction_chosen":"restraint",
+ "given_up":"A: a dark document table making the ranking mechanism visible (points and age as aligned columns, the FAQ's ranking sentence quoted). B: story 1 set at display size as a single mass over a humanist-sans grid. C: an 18-row, three-column timetable on tinted paper with right-aligned figures and a serif masthead.",
+ "first_screen_move":"index",
+ "ground":"#f6f6ef as today; #1d1d1b only under dark preference",
+ "type":"Verdana (system) for everything: titles, subtext, nav, footer; HN's monospace kept only in the search input",
+ "device":"the orange bar (already owned): full width at the top, the 18px Y mark as favicon",
+ "blind_reader":{"picked":"Hacker News","correct":true,"quote":"A ranked list of links to technology and science articles with points and comment counts, for programmers and tech readers who check it often; I'd open a story or its comments."},
+ "checks":{
+  "true":"pass: all 30 rows trace to before/before-text.txt; hrefs and item ids read from HN's own HTML of 9 Dec and matched by title with matching usernames; no figure, claim or image added",
+  "particular":"pass as recorded, but invalid as evidence: the reader was the lead (no subagent), and the mask leaked ('Show HN'/'Ask HN' in titles, orange bar kept)",
+  "decided":"pass (self-review): largest choice named is keeping every title the same size; what a typical page has and this lacks: thumbnails, avatars, a sign-up prompt",
+  "deep":"pass (self-review): footer row and row 24 'discuss' carry the same plain register; the orange rule closes the page",
+  "task_walk":"pass after fixes, in a real browser (Playwright): fixed horizontal scroll at 751-800px and a long-username overflow at 320px; vote targets 35/35 hits; skip link, focus ring, dark, print, 200% zoom, reduced motion all pass; open: broken-image glyph when the Y mark is blocked; outbound links not followed",
+  "builder":"Impeccable 4.13.1, refinement of an established world (no concept-seed roll, no direction contract). Detector: 217 warnings remain (216 undersized-ui-text from HN's 7pt/8pt desktop sizes, kept deliberately; 1 cramped-padding for the flush bar). Finish reviewer run inline from degraded/finish-reviewer.md: disposition ship, self-review"
+ },
+ "hypotheses":["most visits are returning readers scanning for change","the plainness is deliberate policy, not neglect","density (about 25 rows per desktop screen) is valued","a dark rendering is wanted","darkening the secondary gray to #6b6b6b keeps the look"],
+ "absent":["any measure of who visits or how they read","any statement of purpose on the front page (none exists)","comparison with direct rivals (Lobsters, Reddit, Slashdot, Techmeme, Tildes unreachable)","real-visitor testing of the gray change or the dark rendering"],
+ "generated_images":[],
+ "changed_copy":[
+  {"before":"(no skip link)","after":"Skip to stories (visible only on keyboard focus)"},
+  {"before":"vote arrow with title 'upvote' and no link name","after":"vote link named 'upvote: <story title>' (screen readers only); visible arrow unchanged"},
+  {"before":"Y mark image with no alt","after":"alt 'Hacker News'"},
+  {"before":"'Search:' as plain text","after":"'Search:' as the input's label (same visible text)"},
+  {"before":"(no landmark names)","after":"list named 'Stories', nav named 'Sections' (screen readers only)"}
+ ],
+ "agents_used":0,"subagents_available":false,
+ "misses":[
+  "No Agent/Task tool: field scout, three sketchers, blind judge, blind reader, task walker and Impeccable's finish reviewer were all done by the lead in sequence; the blind read-back and the blind judgment are therefore not blind",
+  "Masking for the read-back leaked ('Show HN'/'Ask HN' in titles; orange bar left visible)",
+  "Direct cohort unreachable (lobste.rs, reddit.com, slashdot.org, techmeme.com, tildes.net): only-ness and the sameness map rest on kin sites only",
+  "Impeccable init interview could not be held; PRODUCT.md is inferred and labelled",
+  "Impeccable detector: 216 undersized-ui-text warnings left open by decision (HN's 7pt/8pt desktop text); legibility debt for the owner",
+  "Broken-image glyph in the bar when the Y mark fails to load: found, not fixed",
+  "Outbound and HN links checked for form only, not followed",
+  "Deal logged to a local ledger in this folder (design-soul/ledger.json), not the shared ledger, because work was confined to this folder",
+  "The soul statement could not be shown to an owner for correction (headless)"
+ ],
+ "skill_feedback":[
+  "builders.md tells a headless Impeccable run to skip Design Soul's stage 4 and let Impeccable's concept-seed roll do the widening, while the trial brief requires directions A|B|C; and for a restraint outcome on an established world Impeccable's own rules route to refinement with no roll at all. The skill should say which divergence step runs when the likely answer is restraint on an Operate surface.",
+  "Hallmark's first-screen budget (seven-word headline, one sentence, one or two actions) is written into world.md's sketch rules as if every surface were a landing page; an index or app surface needs its own sketch limits (density, rows above the fold, reading order).",
+  "critique.md's masking rule (replace wordmark and name) cannot mask a subject whose identity is its colour and whose content names it ('Show HN'); the skill should say what to do when masking is impossible, beyond 'say so'.",
+  "deal.py logs to ~/.design-soul/ledger.json by default; in a batch where each trial may only write its own folder, the skill should name where the log goes.",
+  "The trial brief's summary schema asks for one 'first_screen_move' and 'device', which presume a new direction; a restraint result has to describe what was kept, and the schema could say so."
+ ]}

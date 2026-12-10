@@ -1,21 +1,16 @@
 /* Hallmark · shape: deal board, the offers as the first frame beside a search that stays in view · genre: editorial · theme: custom · job: buy · idea: "Every deal says its price and its three terms in Ling’s colours, and the deals are the first thing you see." · vibe: "loud, exact, Newcastle broker, Ling's own colours"
- * paper: oklch(23% 0.02 200) paisley dark · accent: oklch(57.8% 0.231 345.4) the site's magenta #CF1C97 · display: Figtree 900 (stand-in for sofia-pro) · body: Figtree · hero: the twelve special offers as an index on the right, the search sticky on the left · nav: light mast with logo, six links, phone and WhatsApp · footer: three link lists, legal text verbatim · imagery: the subject's own captures (slides, tiles, renders) · signature: the term blocks, blue contract, magenta initial payment, yellow miles, under every price
+ * paper: oklch(23% 0.02 200) paisley dark · accent: oklch(57.8% 0.231 345.4) the site's magenta #CF1C97 · display: Figtree 900 (stand-in for sofia-pro) · body: Figtree · hero: the twelve special offers as an index on the right, the search sticky on the left · nav: light mast with logo, six links, phone and WhatsApp · footer: a light brand plate beside three link lists (leasing, legal, information), the legal text verbatim beneath · imagery: the subject's own captures (slides, tiles, renders) · signature: the term blocks, blue contract, magenta initial payment, yellow miles, under every price
  * axes: dark/geometric-sans-heavy/chromatic-magenta · posture: full palette (field paisley dark, signal magenta, money yellow, time blue, stock cyan) · contrast: pass · fold: pass · brand: LINGsCARS (spec 2026-12-10, computed colours rgb(5,5,252), rgb(207,28,151), rgb(1,182,229); yellow sampled from the site's tile) · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R3 V4 · weakest: R, three saturated hues on a dark ground; each hue given one meaning and the questions, brands and footer kept plain ink */
 @import url("./tokens.css");
 @import url("./base.css");
 
 :root {
-  --color-paper: oklch(23% 0.02 200); --color-paper-2: oklch(27% 0.025 200); --color-paper-3: oklch(31% 0.028 200);
-  --color-ink: oklch(96.5% 0.008 200); --color-ink-2: oklch(86% 0.014 200); --color-muted: oklch(72% 0.02 200);
-  --color-rule: oklch(40% 0.03 200);
-  --color-accent: oklch(57.8% 0.231 345.4); --color-accent-ink: oklch(98.5% 0.006 345); --color-accent-2: oklch(52% 0.22 345.4);
-  --color-focus: oklch(80% 0.17 92);
+  --color-accent-2: oklch(52% 0.22 345.4);
   --color-time: oklch(45% 0.309 264.4); --color-time-ink: oklch(98% 0.006 264);
   --color-money: oklch(86.7% 0.178 90); --color-money-ink: oklch(22% 0.03 264);
   --color-stock: oklch(72.2% 0.137 224.9);
   --color-sheet: oklch(98.2% 0.004 264); --color-sheet-ink: oklch(22% 0.03 264); --color-sheet-link: oklch(45% 0.309 264.4); --color-sheet-rule: oklch(88% 0.01 264);
-  --font-display: "Figtree", ui-sans-serif, system-ui, sans-serif; --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif;
   --radius-card: 6px; --radius-block: 4px;
   --container: 1440px;
 }
@@ -93,11 +88,19 @@ h1 { font-weight: 900; font-size: clamp(2.75rem, 3.2vw + 1.2rem, 4.5rem); line-h
 .t-initial { background: var(--color-accent); color: var(--color-accent-ink); }
 .t-miles { background: var(--color-money); color: var(--color-money-ink); }
 
+/* The other eight: two columns, smaller cars */
+.more { padding-block: var(--space-3xl) var(--space-4xl); }
+.more h2 { font-weight: 900; font-size: var(--text-section); line-height: 1.02; letter-spacing: -0.02em; max-width: 20ch; }
+.offers-more { margin-top: var(--space-xl); grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-2xl); }
+.offers-more .offer:nth-last-child(2) { border-bottom: 1px solid var(--color-rule); }
+.offers-more .offer-link { grid-template-columns: minmax(0, 140px) minmax(0, 1fr) auto; }
+.offers-more .offer-price .num { font-size: clamp(2rem, 1vw + 1.4rem, 2.5rem); }
+
 /* Ling's slides: the one paisley band */
 .slides { padding-block: var(--space-3xl); background: var(--color-paper) url("assets/paisley.webp") center / 960px auto repeat; }
 .slides h2, .ways h2, .faq h2, .brands h2 { font-weight: 900; font-size: var(--text-section); line-height: 1.02; letter-spacing: -0.02em; max-width: 20ch; }
 .slides h2 { display: inline-block; background: var(--color-paper); padding: var(--space-xs) var(--space-md); border-radius: var(--radius-block); }
-.slide-grid { margin-top: var(--space-xl); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); }
+.slide-grid { margin-top: var(--space-xl); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); }
 .slide { margin: 0; display: grid; gap: var(--space-sm); }
 .slide img { width: 100%; height: auto; }
 .slide figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-xs) var(--space-md); background: var(--color-paper); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-block); }
@@ -122,7 +125,7 @@ h1 { font-weight: 900; font-size: clamp(2.75rem, 3.2vw + 1.2rem, 4.5rem); line-h
 .people { background: var(--color-time); color: var(--color-time-ink); padding-block: var(--space-3xl); }
 .people-in { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: start; }
 .people h2 { font-weight: 900; font-size: clamp(2.5rem, 3vw + 1.25rem, 4.75rem); line-height: 1; letter-spacing: -0.025em; max-width: 12ch; }
-.people-head p { margin-top: var(--space-lg); font-size: var(--text-lead); max-width: 40ch; }
+.people-head p { margin-top: var(--space-lg); font-size: var(--text-lead); max-width: 48ch; }
 .pledges { margin: 0; display: grid; gap: var(--space-xl); }
 .pledges div { border-top: 2px solid var(--color-time-ink); padding-top: var(--space-sm); }
 .pledges dt { font-weight: 900; font-size: var(--text-xl); }
@@ -182,25 +185,29 @@ h1 { font-weight: 900; font-size: clamp(2.75rem, 3.2vw + 1.2rem, 4.5rem); line-h
   .menu li a { display: block; padding: var(--space-sm) var(--space-md); }
   .board-in { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .board-side { position: static; }
+  .slide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .offers-more { grid-template-columns: minmax(0, 1fr); }
+  .offers-more .offer:nth-last-child(2) { border-bottom: 0; }
   h1 { max-width: 14ch; }
   .people-in, .faq-in { grid-template-columns: minmax(0, 1fr); }
   .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 40rem) {
-  .mast-in { gap: var(--space-sm); min-height: 72px; }
+  .mast-in { gap: var(--space-xs) var(--space-sm); min-height: 72px; flex-wrap: wrap; }
   .logo img { width: 132px; }
   .nav { order: 3; flex: 0 0 auto; }
   .call { margin-left: auto; }
   .call-phone { font-size: var(--text-lg); }
   .call-wa { font-size: var(--text-xs); }
   .board { padding-top: var(--space-lg); }
-  .offer-link { grid-template-columns: minmax(0, 120px) minmax(0, 1fr); grid-template-areas: "car price" "name name" "terms terms"; column-gap: var(--space-md); }
+  .offer-link, .offers-more .offer-link { grid-template-columns: minmax(0, 120px) minmax(0, 1fr); grid-template-areas: "car price" "name name" "terms terms"; column-gap: var(--space-md); }
   .offer-price { text-align: right; }
   .slide-grid, .way-grid { grid-template-columns: minmax(0, 1fr); }
   .way-electric { grid-row: auto; }
   .faq-list { columns: 1; }
   .brand-list { columns: 2; }
-  .ring h2 { white-space: normal; font-size: clamp(2.75rem, 13vw, 4rem); }
+  .brand-list a { font-size: var(--text-md); }
+  .ring h2 { font-size: clamp(2rem, 11.5vw, 4rem); }
   .foot-cols { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {

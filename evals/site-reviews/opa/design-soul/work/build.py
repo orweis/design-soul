@@ -154,7 +154,7 @@ rest = f'''
   <div class="container rules-grid">
     <div>
       <h2 id="rules-h">Almost any kind of rule.</h2>
-      <p>OPA and Rego are domain-agnostic. Examples from the documentation:</p>
+      <p>OPA is a general-purpose policy engine that unifies policy enforcement across the stack. Examples from the documentation:</p>
       <p class="links"><a href="{B}/docs">Read the introduction</a></p>
     </div>
     <ol class="questions">
@@ -207,10 +207,9 @@ foot = f'''</main>
   <div class="container foot-grid">
     <a class="wordmark" href="{B}/" aria-label="Open Policy Agent home"><img src="assets/opa-logo.png" width="32" height="32" alt=""><span>Open Policy Agent</span></a>
     <ul class="foot-links">
-      <li><a href="{B}/docs">Docs</a></li><li><a href="{B}/blog">Blog</a></li><li><a href="{B}/community">Community</a></li><li><a href="{B}/security">Security</a></li><li><a href="{B}/support">Support</a></li><li><a href="https://github.com/open-policy-agent">GitHub</a></li>
+      <li><a href="{B}/docs">Docs</a></li><li><a href="{B}/blog">Blog</a></li><li><a href="{B}/community">Community</a></li><li><a href="{B}/security">Security</a></li><li><a href="{B}/support">Support</a></li><li><a href="{B}/docs/rest-api">REST API</a></li><li><a href="{B}/ecosystem">SDKs</a></li><li><a href="https://github.com/open-policy-agent">GitHub</a></li>
     </ul>
     <div class="legal">
-      <p>Open Policy Agent is a <a href="https://www.cncf.io/">Cloud Native Computing Foundation</a> Graduated project.</p>
       <p>&copy; 2026 Open Policy Agent contributors. <a href="https://github.com/open-policy-agent/opa/blob/main/LICENSE">Licensed under the Apache License, Version 2.0</a>. See the <a href="{B}/docs/contributing">contributing documentation</a> for information about contributing.</p>
       <p>Copyright Open Policy Agent a Series of LF Projects, LLC. For website terms of use, trademark policy and other project policies please see <a href="https://lfprojects.org/policies/">lfprojects.org/policies/</a></p>
     </div>

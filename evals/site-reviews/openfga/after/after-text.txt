@@ -1,0 +1,106 @@
+Fine-Grained Authorization | OpenFGA
+file:///home/user/design-soul/evals/site-reviews/openfga/after/index.html
+
+Skip to main content
+Docs
+API
+Project
+Blog
+GitHub | 6267
+Twitter
+CNCF Slack
+Ask AI
+Model any authorization system
+
+Open-source fine-grained authorization with an easy-to-read modeling language and friendly APIs.
+
+Quick start
+Join us on GitHub
+
+From the Direct Access guide
+
+You have a type called document that can have a viewer and/or an editor.
+
+user:bob
+editor
+document:meeting_notes.doc
+
+Check: is bob
+an editor
+a viewer
+
+of document:meeting_notes.doc?
+
+{"allowed":true}
+That relationship tuple exists.
+Trying OpenFGA is as easy as…
+
+Run this in a terminal with Docker installed:
+
+docker pull openfga/openfga && \
+docker run -p 8080:8080 -p 8081:8081 \
+-p 3000:3000 openfga/openfga run
+Copy
+
+OpenFGA will be running at localhost:8080 on your machine.
+
+Next, in the Getting Started guides:
+
+Create a Store
+Configure Authorization Model
+Update Relationship Tuples
+Perform a Check
+
+Other options are in the project README.md.
+
+Ideas from Google’s Zanzibar paper
+
+OpenFGA takes the best ideas from Google’s Zanzibar paper for Relationship-Based Access Control, and also solves problems for role-based and attribute-based use cases.
+
+From the sample model on the Configuration Language page, type document
+type document
+  relations
+    define owner: [user, domain#member] or owner from parent_folder
+    define viewer: [user, domain#member] or writer or viewer from parent_folder
+    define writer: [user, domain#member] or owner or writer from parent_folder
+owner
+writer
+viewer
+or owner
+or writer
+In this model an owner is also a writer, and a writer is also a viewer.
+Adopted by teams at
+Works with your code
+
+SDKs for the most popular languages have already been written. Install an SDK client.
+
+Blazing fast
+Designed to answer authorization check calls in milliseconds.
+Any size
+For small startups and hobby programmers, and for enterprise companies building platforms on a global scale.
+Your language
+OpenFGA makes it trivial to contribute new SDKs for your project’s language.
+
+Cloud Native Computing Foundation
+
+Built in the open, incubating at the CNCF
+
+Open sourced in June 2022, a CNCF Sandbox project in 2022, and Incubating since October 28, 2025.
+
+Come create the next standard for authorization with us!
+
+Get involved
+Slack and GitHub community
+RFC process
+Governance model and CONTRIBUTING.md
+Public roadmap
+ReBAC resources
+Zanzibar Academy
+Auth0 FGA Playground
+Podcast: Authorization in Software
+Twitter
+CNCF Slack
+GitHub
+Mastodon
+
+© 2026 The Linux Foundation®. All rights reserved. For a list of trademarks of The Linux Foundation, see our Trademark Usage page.

@@ -17,7 +17,7 @@ Headings alone, in order: "Small. Fast. Reliable. Choose any three." / "Common L
 - Nav: Home, About, Documentation, Download, License, Support, Purchase, Search (home, verbatim).
 - H1: "Small. Fast. Reliable. Choose any three." (home tagline, verbatim; line break after "Reliable.").
 - Hero sentence: "SQLite is a C-language library that implements an SQL database engine." (home first sentence, the five adjectives removed; they reappear, linked, in section 3). **Changed copy.**
-- Shell label: "Try it live" (home link text "Try it live!", exclamation dropped in a label). Prefilled query: `select sqlite_version();`. Run button: "Run". Wait line: "Loading SQLite 3.55.0 for WebAssembly (732 KiB download)". Size from download.html. The help line under the shell: "The SQLite 3.55.0 WebAssembly build, running in this page. Full shell: SQLite Fiddle." (fiddle link).
+- Shell label: "Try it live" (home link text "Try it live!", exclamation dropped in a label). Prefilled query: `select sqlite_version();`. Run button: "Run". Wait line: "Loading SQLite 3.55.0 for WebAssembly…" (size dropped at build: the page carries the unzipped .wasm as base64, about 1.6 MB, not the 732 KiB zip). The help line under the shell: "The SQLite 3.55.0 WebAssembly build, running in this page. Full shell: SQLite Fiddle." (fiddle link).
 - Action: button "Download 3.55.0"; text "Version 3.55.0 (2026-12-07)." links to releaselog/3_55_0.html; "Prior Releases" link to chronology.html.
 - Section 2 head: "Common Links" (verbatim) and the 26 links verbatim, "Other bindings:" kept as a group head.
 - Section 3 head: "SQLite competes with fopen()." (whentouse.html, verbatim). Cite: "From When to use SQLite" linking whentouse.html. Body: home paragraph verbatim with its links, ending "More Information..." (about.html).
@@ -25,7 +25,7 @@ Headings alone, in order: "Small. Fast. Reliable. Choose any three." / "Common L
 - Section 5 head: "Sponsors" (verbatim). Sentence verbatim with Consortium link.
 - Footer: tagline once more in the band; nav; search form (Search Documentation / Search Changelog, Go). 
 
-Welcome, wait, recovery read in sequence: "SQLite is a C-language library…" / "Loading SQLite 3.55.0 for WebAssembly (732 KiB download)" / engine error verbatim, prefixed "Error:" and the prompt kept so the visitor can edit and rerun. If the engine cannot load (offline, scripts blocked): "The engine could not load here. Try it in SQLite Fiddle." with link. With scripts off the shell shows the query and a link to Fiddle instead of a Run button.
+Welcome, wait, recovery read in sequence: "SQLite is a C-language library…" / "Loading SQLite 3.55.0 for WebAssembly…" / engine error verbatim, prefixed "Error:" and the prompt kept so the visitor can edit and rerun. If the engine cannot load (offline, scripts blocked): "The engine could not load here. Try it in SQLite Fiddle." with link. With scripts off the shell shows the query and a link to Fiddle instead of a Run button.
 
 ## Assets
 | Asset | Source | Use |

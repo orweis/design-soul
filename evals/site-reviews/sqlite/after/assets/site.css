@@ -146,7 +146,8 @@ a:hover { text-decoration-thickness: 2px; }
 }
 @media (max-width: 40rem) {
   .index { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
-  .index li { font-size: var(--text-lg); white-space: normal; }
+  .index { overflow-x: auto; }
+  .index li { font-size: var(--text-lg); white-space: nowrap; }
   .index .sub { font-size: var(--text-md); }
   .hero .container { min-height: 0; padding-block: var(--space-xl) var(--space-2xl); }
   .files thead { display: none; }
@@ -154,4 +155,7 @@ a:hover { text-decoration-thickness: 2px; }
   .files td { border: 0; padding: 0; }
   .files td.desc { grid-column: 1 / -1; padding-top: var(--space-2xs); color: var(--color-ink-2); }
   .logos a { height: 96px; }
+}
+@media (max-width: 22rem) {
+  .index li, .index .sub { font-size: var(--text-md); }
 }

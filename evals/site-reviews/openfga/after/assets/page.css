@@ -76,11 +76,6 @@ code, pre, kbd { font-family: var(--font-outlier); font-size: 0.92em; }
 .tuple .node { display: flex; align-items: center; gap: var(--space-sm); min-width: 0; overflow-wrap: anywhere; }
 .tuple .node::before { content: ""; flex: 0 0 var(--dot); width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--color-field-ink); }
 .tuple .edge { position: relative; margin-left: calc(var(--dot) / 2 - 1.5px); padding: var(--space-sm) 0 var(--space-sm) var(--space-lg); border-left: 3px solid var(--color-field-ink); font-weight: 600; }
-@media (min-width: 40rem) {
-  .tuple { grid-template-columns: auto minmax(5rem, 1fr) auto; align-items: center; gap: 0; }
-  .tuple .edge { margin: 0; padding: 0 var(--space-sm) var(--space-lg); border-left: 0; border-bottom: 3px solid var(--color-field-ink); text-align: center; transform: translateY(calc(-1 * var(--space-sm) + 1.5px)); }
-  .tuple .node:last-child { flex-direction: row; }
-}
 
 .check { border: 0; margin: 0; padding: 0; display: grid; gap: var(--space-md); }
 .check legend { font-size: var(--text-lg); font-weight: 600; font-stretch: 106%; padding: 0; margin-bottom: var(--space-sm); line-height: 1.35; }
@@ -178,3 +173,10 @@ section { scroll-margin-top: var(--space-xl); }
 .foot p { max-width: 80ch; }
 
 @media (prefers-reduced-motion: reduce) { .btn, .copy { transition: none; } .btn:active, .copy:active { transform: none; } }
+.answer > div { display: grid; gap: var(--space-xs); }
+.answer [data-for="viewer"] { display: none; }
+.slab:has(#rel-viewer:checked) .answer [data-for="viewer"] { display: grid; }
+.slab:has(#rel-viewer:checked) .answer [data-for="editor"] { display: none; }
+.check legend { font-size: var(--text-sm); font-weight: 400; font-stretch: 100%; margin-bottom: var(--space-xs); }
+.check .q { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); font-size: var(--text-lg); font-weight: 600; font-stretch: 106%; }
+.check .q code { font-weight: 400; overflow-wrap: anywhere; }

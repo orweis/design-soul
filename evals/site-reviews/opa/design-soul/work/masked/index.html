@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product name: policy decisions, decoupled from your software</title>
+<meta name="description" content="Product name (PRD) is a general-purpose policy engine. Your software queries PRD with JSON and gets a decision back.">
+<link rel="icon" href="assets/opa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@600&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../after/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="banner" id="banner" role="region" aria-label="Announcement">
+  <p>The 2026 PRD Community Survey is open. <a href="https://x.cncf.io/">We need your input</a></p>
+  <button type="button" class="banner-close" aria-label="Close announcement" hidden>Close</button>
+</div>
+<header class="nav">
+  <div class="container nav-row">
+    <a class="wordmark" href="https://www.openpolicyagent.org/" aria-label="Product name home"><span>Product name</span></a>
+    <nav aria-label="Main" class="nav-links">
+      <a href="https://www.openpolicyagent.org/docs">Docs</a>
+      <details class="menu"><summary>Resources</summary><ul>
+        <li><a href="https://www.openpolicyagent.org/blog">Blog</a></li><li><a href="https://www.openpolicyagent.org/community">Community</a></li><li><a href="https://www.openpolicyagent.org/security">Security</a></li><li><a href="https://www.openpolicyagent.org/support">Support</a></li><li><a href="https://www.openpolicyagent.org/survey">Survey</a></li></ul></details>
+      <details class="menu"><summary>Projects</summary><ul>
+        <li><a href="https://www.openpolicyagent.org/projects/regal">Regal</a></li><li><a href="https://open-policy-agent.github.io/gatekeeper/website/">PRD Gatekeeper</a></li><li><a href="https://www.conftest.dev">Conftest</a></li></ul></details>
+      <a href="https://www.openpolicyagent.org/ecosystem">Ecosystem</a>
+      <a href="https://play.openpolicyagent.org/">Play <span class="visually-hidden">(opens the Lang Playground)</span></a>
+      <a href="https://github.com/open-policy-agent">GitHub</a>
+      <a href="https://slack.openpolicyagent.org/">Slack</a>
+    </nav>
+    <details class="menu nav-mobile"><summary>Menu</summary><ul>
+      <li><a href="https://www.openpolicyagent.org/docs">Docs</a></li><li><a href="https://www.openpolicyagent.org/blog">Blog</a></li><li><a href="https://www.openpolicyagent.org/community">Community</a></li><li><a href="https://www.openpolicyagent.org/projects/regal">Regal</a></li><li><a href="https://open-policy-agent.github.io/gatekeeper/website/">PRD Gatekeeper</a></li><li><a href="https://www.conftest.dev">Conftest</a></li><li><a href="https://www.openpolicyagent.org/ecosystem">Ecosystem</a></li><li><a href="https://play.openpolicyagent.org/">Play</a></li><li><a href="https://github.com/open-policy-agent">GitHub</a></li><li><a href="https://slack.openpolicyagent.org/">Slack</a></li></ul></details>
+  </div>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="hero-h">
+  <div class="container">
+    <div class="hero-head">
+      <h1 id="hero-h">PRD decides; your software enforces.</h1>
+      <div class="hero-side">
+        <p class="lede">Your software queries PRD with JSON and gets a decision back.</p>
+        <div class="actions">
+          <a class="btn" href="https://play.openpolicyagent.org/?state=eyJpIjoie1xuICBcInJvbGVcIjogXCJzdGFmZlwiLFxuICBcIm93bmVyXCI6IFwiYm9iQGV4YW1wbGUuY29tXCIsXG4gIFwicGF0aFwiOiBbXG4gICAgXCJwZXRzXCIsXG4gICAgXCJwZXQxMTMtOTg3XCJcbiAgXSxcbiAgXCJ1c2VyXCI6IFwiYWxpY2VAZXhhbXBsZS5jb21cIlxufSIsImQiOiJ7fSIsInAiOiJwYWNrYWdlIGFwcGxpY2F0aW9uLmF1dGh6XG5cbiMgT25seSBvd25lciBjYW4gdXBkYXRlIHRoZSBwZXQncyBpbmZvcm1hdGlvbi4gT3duZXJzaGlwXG4jIGluZm9ybWF0aW9uIGlzIHByb3ZpZGVkIGFzIHBhcnQgb2YgdGhlIHJlcXVlc3QgZGF0YSBmcm9tXG4jIHRoZSBhcHBsaWNhdGlvbi5cbmRlZmF1bHQgYWxsb3cgOj0gZmFsc2VcblxuYWxsb3cgaWYge1xuXHRpbnB1dC5tZXRob2QgPT0gXCJQVVRcIlxuXHRzb21lIHBldGlkXG5cdGlucHV0LnBhdGggPSBbXCJwZXRzXCIsIHBldGlkXVxuXHRpbnB1dC51c2VyID09IGlucHV0Lm93bmVyXG59XG4ifQ==">Try it in the Playground</a>
+          <a class="btn btn--quiet" href="https://www.openpolicyagent.org/docs">Read the docs</a>
+        </div>
+      </div>
+    </div>
+    <div class="strip" role="group" aria-label="One request and the decision PRD returns">
+      <figure class="panel panel--input"><figcaption>input.json</figcaption><pre><code>{
+  <span class="s">&quot;role&quot;</span>: <span class="s">&quot;staff&quot;</span>,
+  <span class="s">&quot;owner&quot;</span>: <span class="s">&quot;bob@example.com&quot;</span>,
+  <span class="s">&quot;path&quot;</span>: [
+    <span class="s">&quot;pets&quot;</span>,
+    <span class="s">&quot;pet113-987&quot;</span>
+  ],
+  <span class="s">&quot;user&quot;</span>: <span class="s">&quot;alice@example.com&quot;</span>
+}</code></pre></figure>
+      <figure class="panel panel--policy"><figcaption>policy.lang, comments omitted</figcaption><pre><code><span class="k">package</span> application.authz
+
+<span class="k">default</span> allow := false
+
+allow <span class="k">if</span> {
+    input.method == <span class="s">&quot;PUT&quot;</span>
+    <span class="k">some</span> petid
+    input.path = [<span class="s">&quot;pets&quot;</span>, petid]
+    input.user == input.owner
+}</code></pre></figure>
+      <figure class="panel panel--decision"><figcaption>decision</figcaption><pre class="decision"><code>{"allow": false}</code></pre></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="agent-h">
+  <div class="container band-grid">
+    <div class="band-text">
+      <h2 id="agent-h">Decisions are not only yes or no.</h2>
+      <p>PRD lets you enforce policies over which tools an AI agent can call and what parameters are permitted.</p>
+      <p class="links"><a href="https://www.openpolicyagent.org/docs/agent-tool-calling">Learn more about agent tool calling policy</a><a href="https://play.openpolicyagent.org/?state=eyJpIjoie1xuICBcInRvb2xfY2FsbHNcIjogW1xuICAgIHtcbiAgICAgIFwidG9vbFwiOiBcIkJhc2hcIixcbiAgICAgIFwicGFyYW1zXCI6IHtcbiAgICAgICAgXCJjb21tYW5kXCI6IFwibHMgLWxhXCIsXG4gICAgICAgIFwidGltZW91dFwiOiA1MDAwXG4gICAgICB9XG4gICAgfSxcbiAgICB7XG4gICAgICBcInRvb2xcIjogXCJXZWJGZXRjaFwiLFxuICAgICAgXCJwYXJhbXNcIjoge1xuICAgICAgICBcInVybFwiOiBcImh0dHA6Ly9leGFtcGxlLmNvbVwiLFxuICAgICAgICBcInRpbWVvdXRcIjogNTAwMFxuICAgICAgfVxuICAgIH1cbiAgXVxufSIsImQiOiJ7fSIsInAiOiJwYWNrYWdlIGNvZGluZy50b29sc1xuXG5kZW55IGNvbnRhaW5zICRcIlRvb2wge3RjLnRvb2x9IGlzIG5vdCBhbGxvd2VkXCIgaWYge1xuXHRzb21lIHRjIGluIGlucHV0LnRvb2xfY2FsbHNcblx0dGMudG9vbCBpbiBfZGlzYWxsb3dlZF90b29sc1xufVxuXG5kZW55IGNvbnRhaW5zICRcIldlYkZldGNoIGNhbiBvbmx5IGxvYWQgZnJvbSBIVFRQUyBVUkxzXCIgaWYge1xuXHRzb21lIHRjIGluIGlucHV0LnRvb2xfY2FsbHNcblx0dGMudG9vbCA9PSBcIldlYkZldGNoXCJcblx0bm90IHN0YXJ0c3dpdGgodGMucGFyYW1zLnVybCwgXCJodHRwczovL1wiKVxufVxuXG5kZW55IGNvbnRhaW5zICRcIldlYlNlYXJjaCBjYW5ub3QgbG9hZCBtb3JlIHRoYW4ge19tYXhfcmVzdWx0c30gcmVzdWx0c1wiIGlmIHtcblx0c29tZSB0YyBpbiBpbnB1dC50b29sX2NhbGxzXG5cdHRjLnRvb2wgPT0gXCJXZWJTZWFyY2hcIlxuXHR0Yy5wYXJhbXMubnVtX3Jlc3VsdHMgPiBfbWF4X3Jlc3VsdHNcbn1cblxuZGVueSBjb250YWlucyAkXCJUb29sIHRpbWVvdXQgY2Fubm90IGJlIG1vcmUgdGhhbiAxMHNcIiBpZiB7XG5cdHNvbWUgdGMgaW4gaW5wdXQudG9vbF9jYWxsc1xuXHR0Yy5wYXJhbXMudGltZW91dCA+IDEwMDAwXG59XG5cbl9kaXNhbGxvd2VkX3Rvb2xzIDo9IHtcIkJhc2hcIiwgXCJXcml0ZVwiLCBcIkVkaXRcIn1cblxuX21heF9yZXN1bHRzIDo9IDEwXG4ifQ==">Open in PRD Playground</a></p>
+    </div>
+    <figure class="band-decision"><figcaption>decision</figcaption><pre><code>[
+  <span class="s">&quot;Tool Bash is not allowed&quot;</span>,
+  <span class="s">&quot;WebFetch can only load from HTTPS URLs&quot;</span>
+]</code></pre></figure>
+    <details class="band-work"><summary>Show the input and the policy behind this decision</summary><div class="band-work-inner">
+      <figure class="panel panel--input"><figcaption>input.json</figcaption><pre><code>{
+  <span class="s">&quot;tool_calls&quot;</span>: [
+    {
+      <span class="s">&quot;tool&quot;</span>: <span class="s">&quot;Bash&quot;</span>,
+      <span class="s">&quot;params&quot;</span>: {
+        <span class="s">&quot;command&quot;</span>: <span class="s">&quot;ls -la&quot;</span>,
+        <span class="s">&quot;timeout&quot;</span>: 5000
+      }
+    },
+    {
+      <span class="s">&quot;tool&quot;</span>: <span class="s">&quot;WebFetch&quot;</span>,
+      <span class="s">&quot;params&quot;</span>: {
+        <span class="s">&quot;url&quot;</span>: <span class="s">&quot;http://example.com&quot;</span>,
+        <span class="s">&quot;timeout&quot;</span>: 5000
+      }
+    }
+  ]
+}</code></pre></figure>
+      <figure class="panel panel--policy"><figcaption>policy.lang, the two rules that fired</figcaption><pre><code><span class="k">package</span> coding.tools
+
+deny <span class="k">contains</span> <span class="s">$&quot;Tool {tc.tool} is not allowed&quot;</span> <span class="k">if</span> {
+    <span class="k">some</span> tc <span class="k">in</span> input.tool_calls
+    tc.tool <span class="k">in</span> _disallowed_tools
+}
+
+deny <span class="k">contains</span> <span class="s">$&quot;WebFetch can only load from HTTPS URLs&quot;</span> <span class="k">if</span> {
+    <span class="k">some</span> tc <span class="k">in</span> input.tool_calls
+    tc.tool == <span class="s">&quot;WebFetch&quot;</span>
+    <span class="k">not</span> startswith(tc.params.url, <span class="s">&quot;https://&quot;</span>)
+}
+
+_disallowed_tools := {<span class="s">&quot;Bash&quot;</span>, <span class="s">&quot;Write&quot;</span>, <span class="s">&quot;Edit&quot;</span>}</code></pre></figure>
+    </div></details>
+  </div>
+</section>
+
+<section class="pair" aria-labelledby="pair-h">
+  <div class="container">
+    <h2 id="pair-h">The same Lang at the proxy and the cluster.</h2>
+    <article class="pair-row">
+      <div>
+        <h3>Envoy</h3>
+        <p>PRD has a <a href="https://www.openpolicyagent.org/docs/envoy">native integration</a> with the Envoy External Authorization API.</p>
+        <p class="links"><a href="https://play.openpolicyagent.org/?state=eyJpIjoie1xuICBcImF0dHJpYnV0ZXNcIjoge1xuICAgIFwicmVxdWVzdFwiOiB7XG4gICAgICBcImh0dHBcIjoge1xuICAgICAgICBcImhlYWRlcnNcIjoge1xuICAgICAgICAgIFwiYXV0aG9yaXphdGlvblwiOiBcIkJhc2ljIGJvYlwiXG4gICAgICAgIH0sXG4gICAgICAgIFwibWV0aG9kXCI6IFwiR0VUXCIsXG4gICAgICAgIFwicGF0aFwiOiBcIi9cIixcbiAgICAgICAgXCJwcm90b2NvbFwiOiBcIkhUVFAvMS4xXCJcbiAgICAgIH1cbiAgICB9XG4gIH1cbn0iLCJkIjoie30iLCJwIjoicGFja2FnZSBlbnZveS5odHRwLnB1YmxpY1xuXG5oZWFkZXJzIDo9IGlucHV0LmF0dHJpYnV0ZXMucmVxdWVzdC5odHRwLmhlYWRlcnNcblxuZGVmYXVsdCBhbGxvdyA6PSBmYWxzZVxuXG5hbGxvdyBpZiB7XG5cdGlucHV0LmF0dHJpYnV0ZXMucmVxdWVzdC5odHRwLm1ldGhvZCA9PSBcIkdFVFwiXG5cdGlucHV0LmF0dHJpYnV0ZXMucmVxdWVzdC5odHRwLnBhdGggPT0gXCIvXCJcbn1cblxuYWxsb3cgaWYgaGVhZGVycy5hdXRob3JpemF0aW9uID09IFwiQmFzaWMgY2hhcmxpZVwiXG4ifQ==">Open in PRD Playground</a><a href="https://play.openpolicyagent.org/?example-group=envoy">Envoy Examples</a></p>
+      </div>
+      <figure class="panel panel--policy"><figcaption>policy.lang</figcaption><pre><code><span class="k">package</span> envoy.http.public
+
+headers := input.attributes.request.http.headers
+
+<span class="k">default</span> allow := false
+
+allow <span class="k">if</span> {
+    input.attributes.request.http.method == <span class="s">&quot;GET&quot;</span>
+    input.attributes.request.http.path == <span class="s">&quot;/&quot;</span>
+}
+
+allow <span class="k">if</span> headers.authorization == <span class="s">&quot;Basic charlie&quot;</span></code></pre></figure>
+    </article>
+    <article class="pair-row">
+      <div>
+        <h3>Kubernetes</h3>
+        <p>PRD can control which Kubernetes resources can be created in a given cluster.</p>
+        <p class="links"><a href="https://play.openpolicyagent.org/?state=eyJpIjoie1xuICBcImtpbmRcIjogXCJBZG1pc3Npb25SZXZpZXdcIixcbiAgXCJyZXF1ZXN0XCI6IHtcbiAgICBcImtpbmRcIjoge1xuICAgICAgXCJraW5kXCI6IFwiUG9kXCIsXG4gICAgICBcInZlcnNpb25cIjogXCJ2MVwiXG4gICAgfSxcbiAgICBcIm9iamVjdFwiOiB7XG4gICAgICBcIm1ldGFkYXRhXCI6IHtcbiAgICAgICAgXCJuYW1lXCI6IFwibXlhcHBcIixcbiAgICAgICAgXCJsYWJlbHNcIjoge1xuICAgICAgICAgIFwiY29zdGNlbnRlclwiOiBcImVuZ2luZWVyaW5nXCJcbiAgICAgICAgfVxuICAgICAgfSxcbiAgICAgIFwic3BlY1wiOiB7XG4gICAgICAgIFwiY29udGFpbmVyc1wiOiBbXG4gICAgICAgICAge1xuICAgICAgICAgICAgXCJpbWFnZVwiOiBcIm5naW54XCIsXG4gICAgICAgICAgICBcIm5hbWVcIjogXCJuZ2lueC1mcm9udGVuZFwiXG4gICAgICAgICAgfSxcbiAgICAgICAgICB7XG4gICAgICAgICAgICBcImltYWdlXCI6IFwibXlzcWxcIixcbiAgICAgICAgICAgIFwibmFtZVwiOiBcIm15c3FsLWJhY2tlbmRcIlxuICAgICAgICAgIH1cbiAgICAgICAgXVxuICAgICAgfVxuICAgIH1cbiAgfVxufSIsImQiOiJ7fSIsInAiOiJwYWNrYWdlIGt1YmVybmV0ZXMudmFsaWRhdGluZy5leGlzdGVuY2VcblxuZGVueSBjb250YWlucyBtc2cgaWYge1xuXHR2YWx1ZSA6PSBpbnB1dC5yZXF1ZXN0Lm9iamVjdC5tZXRhZGF0YS5sYWJlbHMuY29zdGNlbnRlclxuXHRub3Qgc3RhcnRzd2l0aCh2YWx1ZSwgXCJjY2NvZGUtXCIpXG5cdG1zZyA6PSBzcHJpbnRmKFwiQ29zdGNlbnRlciBtdXN0IHN0YXJ0IGBjY2NvZGUtYDsgZm91bmQgYCV2YFwiLCBbdmFsdWVdKVxufVxuXG5kZW55IGNvbnRhaW5zIG1zZyBpZiB7XG5cdG5vdCBpbnB1dC5yZXF1ZXN0Lm9iamVjdC5tZXRhZGF0YS5sYWJlbHMuY29zdGNlbnRlclxuXHRtc2cgOj0gXCJFdmVyeSByZXNvdXJjZSBtdXN0IGhhdmUgYSBjb3N0Y2VudGVyIGxhYmVsXCJcbn1cbiJ9">Open in PRD Playground</a><a href="https://play.openpolicyagent.org/?example-group=kubernetes">Kubernetes Examples</a></p>
+      </div>
+      <figure class="panel panel--policy"><figcaption>policy.lang</figcaption><pre><code><span class="k">package</span> kubernetes.validating.existence
+
+deny <span class="k">contains</span> msg <span class="k">if</span> {
+    value := input.request.object.metadata.labels.costcenter
+    <span class="k">not</span> startswith(value, <span class="s">&quot;cccode-&quot;</span>)
+    msg := sprintf(<span class="s">&quot;Costcenter must start `cccode-`; found `%v`&quot;</span>, [value])
+}
+
+deny <span class="k">contains</span> msg <span class="k">if</span> {
+    <span class="k">not</span> input.request.object.metadata.labels.costcenter
+    msg := <span class="s">&quot;Every resource must have a costcenter label&quot;</span>
+}</code></pre></figure>
+    </article>
+  </div>
+</section>
+
+<section class="rules" aria-labelledby="rules-h">
+  <div class="container rules-grid">
+    <div>
+      <h2 id="rules-h">Almost any kind of rule.</h2>
+      <p>PRD and Lang are domain-agnostic. Examples from the documentation:</p>
+      <p class="links"><a href="https://www.openpolicyagent.org/docs">Read the introduction</a></p>
+    </div>
+    <ol class="questions">
+      <li>What roles must a user have to access a particular resource</li>
+      <li>Which network ranges egress traffic is allowed to</li>
+      <li>Allowed registries to source container images</li>
+      <li>When during the day the system can be accessed</li>
+      <li>The system calls a binary in a container can make</li>
+    </ol>
+  </div>
+</section>
+
+<section class="values" aria-labelledby="values-h">
+  <div class="container">
+    <h2 id="values-h">Context-aware, Expressive, Fast, Portable</h2>
+    <div class="values-grid">
+      <p><strong>Developer Productivity.</strong> PRD decouples policy from application logic. Security and platform teams centrally manage shared policies; developer teams extend them as needed.</p>
+      <p><strong>Performance.</strong> Lang, our domain-specific policy language, is built for speed. Operating on pre-loaded, in-memory data, PRD acts as a fast policy decision point.</p>
+      <p><strong>Audit &amp; Compliance.</strong> PRD generates comprehensive audit trails for every policy decision, so decisions can be replayed for analysis or debugging.</p>
+    </div>
+    <p class="talk">Interested to see more? Watch the <a href="https://www.youtube.com/watch?v=XtA-NKoJDaI">Maintainer Track Session</a> from KubeCon.</p>
+  </div>
+</section>
+
+<section class="adopters" aria-labelledby="adopters-h">
+  <div class="container">
+    <h2 id="adopters-h" class="visually-hidden">Organisations shown on the PRD site</h2>
+    <ul class="logos">
+      <li><img src="../../../after/assets/adopters/allstate.svg" alt="Allstate" width="120" height="32" loading="lazy"></li>
+      <li><img src="../../../after/assets/adopters/atlassian.svg" alt="Atlassian" width="120" height="32" loading="lazy"></li>
+      <li><img src="../../../after/assets/adopters/bankdata.svg" alt="bankdata" width="120" height="32" loading="lazy"></li>
+      <li><img src="../../../after/assets/adopters/bloomberg.svg" alt="Bloomberg" width="120" height="32" loading="lazy"></li>
+      <li><img src="../../../after/assets/adopters/bny.svg" alt="BNY" width="120" height="32" loading="lazy"></li>
+      <li><img src="../../../after/assets/adopters/capital-one.svg" alt="Capital One" width="120" height="32" loading="lazy"></li>
+      <li><img src="../../../after/assets/adopters/cisco.svg" alt="Cisco" width="120" height="32" loading="lazy"></li>
+      <li><img src="../../../after/assets/adopters/goldman-sachs.svg" alt="Goldman Sachs" width="120" height="32" loading="lazy"></li>
+      <li><img src="../../../after/assets/adopters/intuit.svg" alt="Intuit" width="120" height="32" loading="lazy"></li>
+      <li><img src="../../../after/assets/adopters/marsh-mclennan.svg" alt="Marsh McLennan" width="120" height="32" loading="lazy"></li>
+      <li><img src="../../../after/assets/adopters/pinterest.svg" alt="Pinterest" width="120" height="32" loading="lazy"></li>
+      <li><img src="../../../after/assets/adopters/sugarcrm.svg" alt="SugarCRM" width="120" height="32" loading="lazy"></li>
+      <li><img src="../../../after/assets/adopters/t-mobile.svg" alt="T-Mobile" width="120" height="32" loading="lazy"></li>
+      <li><img src="../../../after/assets/adopters/tripadvisor.svg" alt="Tripadvisor" width="120" height="32" loading="lazy"></li>
+      <li><img src="../../../after/assets/adopters/vodafone.svg" alt="Vodafone" width="120" height="32" loading="lazy"></li>
+      <li><img src="../../../after/assets/adopters/zalando.svg" alt="Zalando" width="120" height="32" loading="lazy"></li>
+    </ul>
+    <p class="cncf">Product name is a <a href="https://www.cncf.io/">Cloud Native Computing Foundation</a> Graduated project.</p>
+  </div>
+</section>
+
+<section class="start" aria-labelledby="start-h">
+  <div class="container">
+    <h2 id="start-h">Write your first Lang policy.</h2>
+    <ul class="doors">
+      <li class="door door--play"><a href="https://play.openpolicyagent.org/">Play with Lang</a><span>Lang Playground</span></li>
+      <li class="door"><a href="https://slack.openpolicyagent.org/">Join us on Slack</a><span>Talk to other users and maintainers</span></li>
+      <li class="door"><a href="https://www.openpolicyagent.org/docs/contributing">Get involved</a><span>Contribute to PRD</span></li>
+    </ul>
+    <p class="event">PRD at KubeCon + CloudNativeCon North America 2026. <a href="https://www.openpolicyagent.org/events/2026-kubecon-na">See the schedule</a></p>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="container foot-grid">
+    <a class="wordmark" href="https://www.openpolicyagent.org/" aria-label="Product name home"><span>Product name</span></a>
+    <ul class="foot-links">
+      <li><a href="https://www.openpolicyagent.org/docs">Docs</a></li><li><a href="https://www.openpolicyagent.org/blog">Blog</a></li><li><a href="https://www.openpolicyagent.org/community">Community</a></li><li><a href="https://www.openpolicyagent.org/security">Security</a></li><li><a href="https://www.openpolicyagent.org/support">Support</a></li><li><a href="https://github.com/open-policy-agent">GitHub</a></li>
+    </ul>
+    <div class="legal">
+      <p>Product name is a <a href="https://www.cncf.io/">Cloud Native Computing Foundation</a> Graduated project.</p>
+      <p>&copy; 2026 Product name contributors. <a href="https://github.com/open-policy-agent/opa/blob/main/LICENSE">Licensed under the Apache License, Version 2.0</a>. See the <a href="https://www.openpolicyagent.org/docs/contributing">contributing documentation</a> for information about contributing.</p>
+      <p>Copyright Product name a Series of LF Projects, LLC. For website terms of use, trademark policy and other project policies please see <a href="https://lfprojects.org/policies/">lfprojects.org/policies/</a></p>
+    </div>
+    <img class="cncf-mark" src="../../../after/assets/cncf-light.svg" alt="Cloud Native Computing Foundation" width="180" height="36">
+  </div>
+</footer>
+<script>
+(function () {
+  var b = document.getElementById('banner'); if (!b) return;
+  var c = b.querySelector('.banner-close'); c.hidden = false;
+  c.addEventListener('click', function () { b.hidden = true; });
+})();
+</script>
+</body>
+</html>
