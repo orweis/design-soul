@@ -65,8 +65,9 @@ body{font-size:17px;line-height:1.55}
 .act .to{font-size:14px;color:var(--color-accent);padding-left:2px}
 
 /* ---------- 1. first screen ---------- */
-.first{display:grid;grid-template-columns:minmax(0,560px) 1fr;min-height:calc(100vh - var(--nav-h) - 84px);max-height:780px}
-.first .say{padding:72px 64px 72px var(--edge);display:flex;flex-direction:column;justify-content:center;max-width:calc(560px + var(--edge))}
+.first{display:grid;grid-template-columns:minmax(0,620px) minmax(0,1fr);min-height:calc(100vh - var(--nav-h) - 84px);max-height:780px}
+.first .say{padding:72px 56px 72px var(--edge);display:flex;flex-direction:column;justify-content:center;min-width:0}
+.first .say > .path{align-self:flex-start}
 .first .kind{font-size:21px;color:var(--color-ink-2);margin-top:44px}
 .first h1{font-size:64px;line-height:1.02;letter-spacing:-.022em;font-weight:700;margin-top:var(--tier-1);max-width:9.5em}
 .first .lead{font-size:19px;color:var(--color-ink-2);margin-top:var(--tier-2);max-width:29em}
@@ -94,14 +95,16 @@ section.beat{padding-top:var(--tier-3)}
 .cap b{color:var(--color-ink-2);font-weight:500}
 
 /* ---------- 3. once: the redirect ---------- */
-.once .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 72px;align-items:start}
+.once .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 88px;align-items:center}
 .once .say{grid-column:1}
 .redirect{grid-column:2;margin-top:6px;position:relative}
-.redirect .apps{display:grid;gap:22px;width:300px}
+.redirect .apps{display:grid;gap:48px;width:330px}
+.redirect .apps .path{height:46px;font-size:17px;padding:0 20px}
+.redirect .kc{height:46px;font-size:17px}
 .redirect .apps .path{justify-content:flex-start}
-.redirect svg{position:absolute;left:300px;top:0;width:calc(100% - 300px - 0px);height:100%;overflow:visible}
+.redirect svg{position:absolute;left:330px;top:23px;width:calc(100% - 330px - 250px);height:calc(100% - 46px);overflow:visible}
 .redirect .kc{position:absolute;right:0;top:50%;transform:translateY(-50%)}
-.redirect .state{display:grid;grid-template-columns:300px 1fr;margin-top:46px;gap:0;font-size:15px;color:var(--color-muted)}
+.redirect .state{display:grid;grid-template-columns:330px 1fr;margin-top:56px;gap:0 40px;font-size:16px;color:var(--color-muted)}
 .redirect .state p{max-width:none}
 .redirect .state b{color:var(--color-ink);font-weight:500}
 .ex{font-size:13.5px;color:var(--color-muted);font-style:italic;margin-bottom:14px}
@@ -123,7 +126,7 @@ section.beat{padding-top:var(--tier-3)}
 .own .cap{padding-left:var(--edge)}
 
 /* ---------- 6. the turn: the other side of the counter ---------- */
-.turn{padding:var(--tier-3) 0 96px}
+.turn{padding:120px 0 120px}
 .turn p.big{font-size:40px;line-height:1.18;letter-spacing:-.012em;max-width:19em;margin-top:32px;color:var(--color-ink);font-weight:500}
 
 /* ---------- 7. the peak: the address branches ---------- */
@@ -135,13 +138,13 @@ section.beat{padding-top:var(--tier-3)}
 .peak .console .cap{margin-top:16px}
 .tree{margin-top:96px;position:relative}
 .tree .root{position:relative;z-index:1}
-.branch{display:grid;grid-template-columns:var(--edge-in, 300px) minmax(0,1fr);position:relative;padding-left:44px}
+.branch{display:grid;grid-template-columns:var(--edge-in, 260px) minmax(0,1fr);position:relative;padding-left:44px}
 .branch::before{content:"";position:absolute;left:21px;top:0;bottom:0;border-left:2px solid var(--color-mark)}
 .branch:last-of-type::before{bottom:auto;height:calc(var(--path-h) / 2 + 26px)}
 .branch > .path{position:relative;align-self:start;margin-top:26px;justify-self:start}
 .branch > .path::before{content:"";position:absolute;left:-24px;top:50%;width:23px;border-top:2px solid var(--color-mark)}
 .feats{list-style:none;margin:0;padding:26px 0 0;display:grid;gap:12px}
-.feats li{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:baseline;min-height:var(--path-h);padding-top:6px}
+.feats li{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:center;min-height:var(--path-h)}
 .feats b{font-weight:700;font-size:18px}
 .feats span{color:var(--color-ink-2)}
 .feats .where{color:var(--color-muted);font-size:15px}
@@ -149,8 +152,9 @@ section.beat{padding-top:var(--tier-3)}
 .tree .root2{margin-top:72px}
 
 /* ---------- 8. the ending: the address made yours ---------- */
-.end{display:grid;grid-template-columns:minmax(0,560px) 1fr;margin-top:0}
-.end .say{padding:120px 64px 120px var(--edge);display:flex;flex-direction:column;justify-content:center;max-width:calc(560px + var(--edge))}
+.end{display:grid;grid-template-columns:minmax(0,620px) minmax(0,1fr);margin-top:0}
+.end .say{padding:120px 56px 120px var(--edge);display:flex;flex-direction:column;justify-content:center;min-width:0}
+.end .say > .path{align-self:flex-start}
 .end h2{font-size:64px;line-height:1.02;letter-spacing:-.022em;font-weight:700;max-width:9em;margin-top:28px}
 .end .lead{font-size:19px;color:var(--color-ink-2);margin-top:var(--tier-2);max-width:29em}
 .end .acts{margin-top:40px}
@@ -190,7 +194,7 @@ a:focus-visible,.btn:focus-visible,.copy:focus-visible,summary:focus-visible{out
   .menu ul{position:absolute;right:0;top:52px;background:#fff;border:1px solid var(--color-rule);border-radius:8px;list-style:none;margin:0;padding:10px 0;min-width:220px;box-shadow:0 18px 40px -20px rgba(0,0,0,.35)}
   .menu li a{display:block;padding:10px 18px;border:0}
   .logo img{height:26px}
-  .first,.end{grid-template-columns:1fr;max-height:none;min-height:0}
+  .first,.end{grid-template-columns:minmax(0,1fr);max-height:none;min-height:0}
   .first .say,.end .say{padding:40px var(--edge) 36px}
   .first .kind{margin-top:22px;font-size:18px}
   .first h1,.end h2{font-size:42px}

@@ -1,0 +1,156 @@
+Keycloak: Open Source Identity and Access Management (unofficial design concept)
+file:///home/user/design-soul/evals/site-reviews/keycloak/after4/index.html
+
+localhost:8080
+/realms/master/protocol/openid-connect/auth
+Guides
+Docs
+Downloads
+Community
+Blog
+localhost:8080
+/realms/master/protocol/openid-connect/auth
+
+Open Source Identity and Access Management
+
+Your apps send their users here.
+
+Add authentication to applications and secure services with minimum effort. No need to deal with storing users or authenticating users.
+
+Get Started
+/guides
+Download 26.8.2
+/downloads
+Keycloak's own sign-in page, served by the server you run
+News
+08 Dec
+Keycloak Node.js Adapter End-of-Life
+27 Nov
+Keycloak Workflows in Practice, Part 1: Automating Identity Lifecycle
+20 Nov
+Meet Keycloak at FOSDEM on Jan 30/31!
+Sign in once. Sign out once.
+
+Users authenticate with Keycloak rather than individual applications. Your applications don't have to deal with login forms, authenticating users, and storing users.
+
+Once logged in to Keycloak, users don't have to log in again to reach a different application. Logging out works the same way: once, and they are out of all of them.
+
+For example, three applications in one realm:
+
+shop.example.com
+/checkout
+wiki.example.com
+/edit
+billing.example.com
+/invoices
+sso.example.com
+/realms/myrealm
+
+Sign in at one, and the other two let you straight in.
+
+Sign out at one, and you are out of all three.
+
+localhost:8080
+/admin/
+Identity providers, User federation
+Users bring the accounts they already have.
+Identity brokering and social login. Pick a social network in the admin console, or point Keycloak at an existing OpenID Connect or SAML 2.0 identity provider. No code or changes to your application.
+User federation. Built-in support for existing LDAP or Active Directory servers. Users in another store, such as a relational database, can be reached by implementing your own provider.
+
+Built on standard protocols: OpenID Connect, OAuth 2.0 and SAML 2.0.
+
+Device activity in the account console: the current session, and a way to sign out of any device you don't recognise.
+localhost:8080
+/realms/myrealm/account
+Every user gets a page of their own.
+
+In the account console users update their profile, change passwords and set up two-factor authentication. They see their sessions and the history of their account, and link the other providers they sign in with.
+
+localhost:8080
+/admin/
+The admin console
+
+Through the admin console, administrators centrally manage all aspects of the Keycloak server.
+
+Every feature has a place in the console.
+
+Clients, roles, users and sessions; how people log in, where they come from, and how every screen looks. Fine-grained authorization sits beside them when roles are not enough.
+
+Realm settings for the master realm. A realm is Keycloak's word for a tenant.
+localhost:8080
+/admin/
+Sessions
+Single sign-on
+Log in once to multiple applications; sign every user out at once from here.
+Clients
+Standard protocols
+Each application is a client: OpenID Connect or SAML 2.0.
+Authorization services
+Define exactly the policies you need, on a client's Authorization tab.
+Identity providers
+Social login
+Easily enable social login.
+Identity brokering
+OpenID Connect or SAML 2.0 identity providers.
+User federation
+LDAP and Active Directory
+Connect to existing user directories.
+Authentication
+Policies
+Password policies
+Customize password policies.
+Realm settings
+Themes
+Themes
+Customize the look and feel of the login, account and admin screens.
+keycloak.org
+/
+/guides
+High performance
+Lightweight, fast and scalable.
+Clustering
+For scalability and availability.
+/downloads
+Adapters
+Secure applications and services easily.
+/documentation
+Extensible
+Customize through code.
+localhost:8080
+/admin/
+Now run it at your own address.
+
+One command starts Keycloak on local port 8080 and creates an initial admin user. The guides take you from there to your first realm, user and application.
+
+Get Started
+/guides
+Download 26.8.2
+/downloads
+as of 10 December 2026
+Start Keycloak with Docker
+Copy
+docker run -p 127.0.0.1:8080:8080 \
+  -e KC_BOOTSTRAP_ADMIN_USERNAME=admin \
+  -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin \
+  quay.io/keycloak/keycloak:26.8.2 start-dev
+
+Then open 
+localhost:8080
+/admin/
+ and sign in as admin. A new realm starts with no users.
+
+keycloak.org
+/
+Guides
+Docs
+Downloads
+Community
+Blog
+GitHub
+RSS
+
+Keycloak is a Cloud Native Computing Foundation incubation project
+
+© Keycloak Authors 2026. © 2026 The Linux Foundation. All rights reserved. The Linux Foundation has registered trademarks and uses trademarks. For a list of trademarks of The Linux Foundation, please see our Trademark Usage page.
+
+Unofficial design concept. Not affiliated with Keycloak or the Cloud Native Computing Foundation.

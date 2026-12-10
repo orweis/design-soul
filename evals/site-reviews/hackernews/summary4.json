@@ -1,0 +1,67 @@
+{
+  "slug": "hackernews",
+  "opens": "content",
+  "body": "list",
+  "scope": "restraint",
+  "idea": "HN asks that no title stand out, so every row keeps the same voice and the page only makes the row easier to read and to hit, with one exception: the newest story, marked on its age and never on its title.",
+  "rules": {
+    "shape": "the two-line HN row (rank, arrow, title and domain; then points, user, age, comments) on one left edge; nothing else on the page has another shape",
+    "behaviour": "read rows recede: a visited title goes grey (HN's own FAQ rule); nothing else moves",
+    "limit": "Verdana only, three sizes, no boxes, cards, icons, pictures, new sections, web font or dark mode",
+    "signal": "orange #ff6600 is HN's frame (bar, Y, closing rule); inside the list it marks one thing, the newest story on the page",
+    "voice": "HN's own, terse and lowercase in the chrome, owners' titles verbatim: '46 minutes ago · newest here'"
+  },
+  "story": null,
+  "turn": null,
+  "peak": "the one exception: the age of the newest story on the page (latest submission timestamp of the 30, computed in the page), underlined in orange with '· newest here'; on 10 Dec 14:51 UTC that was rank 5, 46 minutes old. It marks the meta line, never the title.",
+  "habits_used": [
+    "no pictures: HN's front page has never carried one beyond the Y, and its guidelines ask that no title be made to stand out; a thumbnail would be the strongest way to break that"
+  ],
+  "shown": {
+    "the_one_picture": "none made; the page is better without one because a picture would be the first thing on HN to make one title stand out",
+    "real_views": ["the live 30 rows of the front page, read 10 Dec 2026 14:51 UTC, as the first screen"],
+    "proof_kept": ["y18.svg (the Y) and triangle.svg (the vote arrow), downloaded from news.ycombinator.com"]
+  },
+  "ending": "row 30, More, then HN's second orange rule above the centred footer and search: the closing rule answers the orange bar at the top, as on the live page; the last frame is lighter than the first",
+  "kept": ["orange bar", "Y mark (real file)", "Hacker News + new|past|comments|ask|show|jobs|submit, same order and words", "login", "85% frame on white, #f6f6ef ground", "Verdana", "two-line row anatomy", "grey rank numbers", "vote arrow (real file)", "visited grey", "'discuss' for zero comments", "More", "closing orange rule", "8 footer links", "search to hn.algolia.com", "every href"],
+  "cut_or_merged": ["nothing cut; changed: meta line 9.3px #828282 (3.5:1) to 12px #5f5f57 (5.9:1); title 13.3 to 14px; row spacing; search field widened with a 3:1 edge; focus rings; phone arrow hit area 44x44. Added: the 'newest here' mark and one dated unofficial line in the footer. Lost: density, 18 rows in the first desktop screen instead of 25."],
+  "pictures": [],
+  "builder": "impeccable",
+  "lint": "Impeccable detect: [] (run once). Hallmark sloplint --render run three times: 40 FAIL / 21 REFLEX / 3 WARN, then 19 / 24 / 2, then 3 / 24 / 2. Overrides: FAIL 19 en dash in verbatim titles; FAIL 20 no Hallmark stamp (Hallmark not the builder); FAIL 58 and WARN 58 word counts (the content is the page); WARN 77 and REFLEX 79 one section / 870px after a 'hero' (there is no hero); REFLEX 7b pure #000/#fff (HN's own); REFLEX 24b off 4px scale (HN's own 2px bar padding, Verdana line tuning); REFLEX 26b no :disabled (nothing can be); REFLEX 39b 34px input (app control in a footer).",
+  "fresh_eyes": "not run, packet ready",
+  "revision": "",
+  "not_checked": [
+    "screen reader, Safari, Firefox",
+    "logged-in row (hide, flag, favourite, own-post asterisk)",
+    "a job row with no points or arrow, and an Ask HN row with no domain (none in the snapshot)",
+    "whether regulars accept 18 rows per screen instead of 25",
+    "meta links on the phone are about 18px tall, under the 44px target, as on HN; not enlarged on purpose",
+    "the phone header is HN's two-line bar (55px), not one row"
+  ],
+  "skill_notes": {
+    "helped": [
+      "The restraint-job section in material.md gave permission to change almost nothing and name it; without it the skill's pull toward a story and a peak would have produced a fake HN.",
+      "Keep with 'prominence is part of what you keep' and the first-screen control inventory: I listed every href type and ticked them off, so nothing went missing.",
+      "The two-frame sketch chosen by the middle frame killed candidate A (formula columns) in one look: at 1440 the numbers sat 700px from their titles.",
+      "The three first-screen studies were quick and settled that HN's own 85% frame beats a narrow reading column or a pushed-in list.",
+      "score.md section 6 on lists (row anatomy, the one exception with a rule that picks it, no fake turn) was the right template; 'design the rule, not a frozen example' led to the computed 'newest here'.",
+      "Builder table 'Words-per-screen against a list: copy verbatim' let me dismiss Hallmark's word counts without argument."
+    ],
+    "unclear_or_missing": [
+      "material.md says a changing number carries its date on the page; pictures.md says notes like 'Read from the home page on 10 December' must not be on the page. For a snapshot of a live list these collide. I wrote 'Front page as of Thu 10 Dec 2026, 14:51 UTC' in the footer and guessed that counts as a visitor label.",
+      "space.md and critique.md demand a one-row phone header; HN's own phone header is two lines in one bar and is a kept habit. No rule says which wins for a restraint job; I kept HN's.",
+      "The 44px tap-target rule against a dense list's inline meta links (user, age, comments) is not addressed; meeting it would halve the rows per screen.",
+      "The template's Keep column has no way to record a density trade; I promised 'within 10%' and missed it by 40%. A restraint job needs a stated budget for density loss.",
+      "SKILL.md step 1 says write the score at design-soul/score.md, the brief says design-soul-4/; minor, but the paths in the skill are hard-coded.",
+      "Signal 'one accent, one meaning' vs a brand bar that is already that colour: idea.md covers it ('the convention wins inside its territory'), but it took a reread to apply.",
+      "Which builder for a forum front page: builders.md's table says public page = Hallmark, interface = Impeccable. HN is both. I chose Impeccable for its refinement mode but used Hallmark's lint because the brief named it."
+    ],
+    "ignored": [
+      "Step 2's 'ten questions' were answered loosely: a list page has no quotation, price or picture, so the count is soft.",
+      "pictures.md 'the thing itself, seen' and 'one picture only this subject could have': none made, with a reason, because the page is the product.",
+      "Hallmark's 4px spacing scale and pure-black/white reflexes: HN's own values outrank them.",
+      "The score template's story and beat table: left out as score.md section 6 instructs for a list."
+    ],
+    "cost": "Lint loops and the rough/final distinction cost the most for the least on a restraint job: the rough pass and the build were the same file. The score template's story-page sections (13-slot reach table, pictures style guide) needed many 'n/a' lines. The three studies and the two-frame sketches were cheap and useful. Reading every reference file in full for a page whose answer was 'change the meta line and the spacing' was the largest share of effort."
+  }
+}
