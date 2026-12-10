@@ -34,7 +34,7 @@ Ranked: C, A, B. The current first screen does not beat C for an enterprise buye
 | **Image** | Okta's AI-agents product render (from okta.com), the McLaren Racing story photograph (from okta.com), six customer logos (from okta.com), the Okta mark (from okta.com). Nothing generated. Nothing illustrative. |
 | **Motion** | None authored. The carousel is retired (no autoplay). Hover is one colour step. |
 | **Voice** | Plain, never cold. Exact, never jargon-stacked. Confident, never triumphant. Welcome: "Bring agents out of the shadows." Error: "That page has moved or never existed. Search, or go back to the home page." |
-| **The exception** | One figure set large: "211%" from the Forrester study, once, in the analyst entries. |
+| **The exception** | Proof set at figure size, in the two proof sections only: "100%" (McLaren), "Leader" (Gartner) and "211%" (Forrester). Planned as one figure; the build used three (see review.md, finish review). |
 | **Goes quiet** | The footer link columns and the legal row: plain links, no device. |
 | **Never** | Generated people or scenes (hero picture is the product render). Sparkles, glow, gradient (blue block is flat). Eyebrows or tracked caps (the old "OKTA SECURES AI" tags become plain entry names). A three-equal-card grid (identity kinds are rows). Invented proof (every number is the site's, sourced in place). |
 | **Targets** | WCAG 2.2 AA; first screen under 600 KB plus fonts; 320 to 1920 wide with no horizontal scroll; headline, lede and both actions visible at 1280 × 800 and in the first screen at 390. |
