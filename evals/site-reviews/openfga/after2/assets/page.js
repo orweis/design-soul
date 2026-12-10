@@ -69,3 +69,12 @@
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {});
   });
 })();
+(function () {
+  // The owner's terminal recording plays when it scrolls into view; still under reduced motion.
+  var v = document.getElementById('rec');
+  if (!v || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { v.pause(); } });
+  }, { threshold: 0.4 }).observe(v);
+})();

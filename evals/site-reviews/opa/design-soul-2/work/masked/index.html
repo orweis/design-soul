@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Name - Homepage | Project Name</title>
+<meta name="description" content="XYZ is a policy engine that streamlines policy management across your stack for improved development, security and audit capability.">
+<meta property="og:title" content="Project Name">
+<meta property="og:image" content="assets/fjord-wide.webp">
+<meta name="theme-color" content="#1d2c35">
+<link rel="icon" href="assets/token.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Hanken+Grotesk:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/fjord-wide.webp" media="(min-width: 44.0625rem)">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="notice" id="survey" role="region" aria-label="Announcement">
+  <p>The 2026 XYZ Community Survey is open - <a href="https://survey.cncf.io/">We need your input</a></p>
+  <button type="button" class="notice-close" aria-label="Close announcement" data-close="survey">Close</button>
+</div>
+
+<header class="hero">
+  <picture class="hero-scene">
+    <source media="(max-width: 44rem)" srcset="assets/fjord-tall.webp" width="900" height="1350">
+    <img src="assets/fjord-wide.webp" width="1536" height="1024" alt="Illustration: a fjord at dusk, the mountains split into a light and a dark half , and a longhouse on the shore with every window lit.">
+  </picture>
+  <nav class="nav" aria-label="Main">
+    <a class="wordmark" href="https://www.example.org/"><img src="assets/token.svg" alt="" width="34" height="34">Project Name</a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="https://www.example.org/docs">Docs</a></li>
+      <li><details class="menu"><summary>Resources</summary><ul>
+        <li><a href="https://www.example.org/security">Security</a></li><li><a href="https://www.example.org/support">Support</a></li><li><a href="https://www.example.org/community">Community</a></li><li><a href="https://www.example.org/survey">Survey</a></li><li><a href="https://www.example.org/blog">Blog</a></li></ul></details></li>
+      <li><details class="menu"><summary>Projects</summary><ul>
+        <li><a href="https://www.example.org/docs">XYZ</a></li><li><a href="https://www.example.org/projects/regal">Regal</a></li><li><a href="https://example.github.io/gatekeeper/website/">XYZ Gatekeeper</a></li><li><a href="https://www.conftest.dev">Conftest</a></li></ul></details></li>
+      <li><a href="https://www.example.org/ecosystem">Ecosystem</a></li>
+      <li><a href="https://play.example.org/">Play</a></li>
+      <li><a href="https://github.com/example">GitHub</a></li>
+      <li><a href="https://slack.example.org/">Slack</a></li>
+    </ul>
+  </nav>
+  <div class="hero-body">
+    <img class="hero-mark" src="assets/token.svg" width="1024" height="1024" alt="A neutral token">
+    <div class="hero-copy">
+      <h1>Project Name</h1>
+      <p class="lede">XYZ is a policy engine that streamlines policy management across your stack for improved development, security and audit capability.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="https://play.example.org/">Play with Policy</a>
+        <a class="btn btn--quiet" href="https://www.example.org/docs">Read the docs</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="first" aria-labelledby="first-h">
+    <div class="container">
+      <h2 id="first-h">Run your first Policy policy!</h2>
+      <div class="split">
+        <figure class="code code--input split-l"><figcaption>input.json</figcaption><pre tabindex="0"><code>{
+  <span class="key">"account"</span>: {
+    <span class="key">"state"</span>: "open"
+  },
+  <span class="key">"user"</span>: {
+    <span class="key">"risk_score"</span>: "low"
+  },
+  <span class="key">"transaction"</span>: {
+    <span class="key">"amount"</span>: 950
+  }
+}</code></pre></figure>
+        <figure class="code code--policy split-r"><figcaption>policy.txt</figcaption><pre tabindex="0"><code><span class="c"># Run your first Policy policy!</span>
+<span class="k">package</span> payments
+
+<span class="k">default</span> allow := <span class="k">false</span>
+
+allow <span class="k">if</span> {
+    input.account.state == <span class="s">&quot;open&quot;</span>
+    input.user.risk_score <span class="k">in</span> [<span class="s">&quot;low&quot;</span>, <span class="s">&quot;medium&quot;</span>]
+    input.transaction.amount &lt;= 1000
+}
+
+<span class="c"># Open in the Policy Playground to see the full example.</span></code></pre></figure>
+      </div>
+      <p class="first-link"><a href="https://play.example.org/">Open in the Policy Playground to see the full example.</a></p>
+    </div>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <div class="container">
+      <p class="event">XYZ at KubeCon + CloudNativeCon North America 2026 - <a href="https://www.example.org/events/2026-kubecon-na">See the schedule</a></p>
+      <h2 id="trust-h">Project Name is a <a href="https://www.cncf.io/">Cloud Native Computing Foundation</a> Graduated project.</h2>
+      <ul class="register" aria-label="Organisations shown on the Project Name site">
+        <li><img src="assets/adopters/allstate.svg" alt="Allstate" width="140" height="40" loading="lazy"></li>
+<li><img src="assets/adopters/atlassian.svg" alt="Atlassian" width="140" height="40" loading="lazy"></li>
+<li><img src="assets/adopters/bankdata.svg" alt="bankdata" width="140" height="40" loading="lazy"></li>
+<li><img src="assets/adopters/bloomberg.svg" alt="Bloomberg" width="140" height="40" loading="lazy"></li>
+<li><img src="assets/adopters/bny.svg" alt="BNY" width="140" height="40" loading="lazy"></li>
+<li><img src="assets/adopters/capital-one.svg" alt="Capital One" width="140" height="40" loading="lazy"></li>
+<li><img src="assets/adopters/cisco.svg" alt="Cisco" width="140" height="40" loading="lazy"></li>
+<li><img src="assets/adopters/goldman-sachs.svg" alt="Goldman Sachs" width="140" height="40" loading="lazy"></li>
+<li><img src="assets/adopters/intuit.svg" alt="Intuit" width="140" height="40" loading="lazy"></li>
+<li><img src="assets/adopters/marsh-mclennan.svg" alt="Marsh McLennan" width="140" height="40" loading="lazy"></li>
+<li><img src="assets/adopters/pinterest.svg" alt="Pinterest" width="140" height="40" loading="lazy"></li>
+<li><img src="assets/adopters/sugarcrm.svg" alt="SugarCRM" width="140" height="40" loading="lazy"></li>
+<li><img src="assets/adopters/t-mobile.svg" alt="T-Mobile" width="140" height="40" loading="lazy"></li>
+<li><img src="assets/adopters/tripadvisor.svg" alt="Tripadvisor" width="140" height="40" loading="lazy"></li>
+<li><img src="assets/adopters/vodafone.svg" alt="Vodafone" width="140" height="40" loading="lazy"></li>
+<li><img src="assets/adopters/zalando.svg" alt="Zalando" width="140" height="40" loading="lazy"></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="values" aria-labelledby="values-h">
+    <div class="values-grid">
+      <div class="values-text">
+        <h2 id="values-h" class="visually-hidden">Why XYZ</h2>
+        <p><strong>Developer Productivity:</strong> XYZ helps teams focus on delivering business value by decoupling policy from application logic. Security &amp; platform teams centrally manage shared policies, while developer teams extend them as needed within the policy system.</p>
+        <p><strong>Performance:</strong> Policy, our domain-specific policy language, is built for speed. By operating on pre-loaded, in-memory data, XYZ acts as a fast policy decision point for your applications.</p>
+        <p><strong>Audit &amp; Compliance:</strong> XYZ generates comprehensive audit trails for every policy decision. This detailed history supports auditing and compliance efforts and enables decisions to be replayed for analysis or debugging.</p>
+        <p class="video">Interested to see more? Checkout the <a href="https://www.youtube.com/watch?v=XtA-NKoJDaI">Maintainer Track Session</a> from KubeCon.</p>
+      </div>
+      <figure class="values-scene">
+        <img src="assets/stones.webp" width="1400" height="933" loading="lazy" alt="Illustration: a row of standing stones along a shore at dusk, each split into a light and a dark half, carved with plain grooves.">
+      </figure>
+    </div>
+  </section>
+
+  <section class="examples" aria-labelledby="ex-h">
+    <div class="container">
+      <h2 id="ex-h">Context-aware, Expressive, Fast, Portable</h2>
+      <p class="ex-intro">XYZ is a general-purpose policy engine that unifies policy enforcement across the stack. XYZ provides a high-level declarative language that lets you specify policy for a wide range of use cases. You can use XYZ to enforce policies in applications, proxies, Kubernetes, CI/CD pipelines, API gateways, and more.</p>
+      <div class="tabs" role="tablist" aria-label="Examples" hidden><button type="button" role="tab" id="tab-api" aria-controls="ex-api" aria-selected="true" tabindex="0">API</button><button type="button" role="tab" id="tab-envoy" aria-controls="ex-envoy" aria-selected="false" tabindex="-1">Envoy</button><button type="button" role="tab" id="tab-kubernetes" aria-controls="ex-kubernetes" aria-selected="false" tabindex="-1">Kubernetes</button><button type="button" role="tab" id="tab-agents" aria-controls="ex-agents" aria-selected="false" tabindex="-1">Agent Tool Calling</button></div>
+      <div class="panels">
+<section class="ex" id="ex-api" role="tabpanel" aria-labelledby="tab-api" data-panel="api">
+      <h3 class="ex-title">API</h3>
+      <p class="ex-desc">Applications can directly integrate with XYZ using the <a href="https://www.example.org/ecosystem">SDKs</a> or <a href="https://www.example.org/docs/rest-api">REST API</a>. This is great when your application needs to make domain specific runtime decisions.</p>
+      <div class="ex-grid">
+        <figure class="code code--policy"><figcaption>policy.txt</figcaption><pre tabindex="0"><code><span class="k">package</span> application.authz
+
+<span class="c"># Only owner can update the pet&#x27;s information. Ownership</span>
+<span class="c"># information is provided as part of the request data from</span>
+<span class="c"># the application.</span>
+<span class="k">default</span> allow := <span class="k">false</span>
+
+allow <span class="k">if</span> {
+    input.method == <span class="s">&quot;PUT&quot;</span>
+    <span class="k">some</span> petid
+    input.path = [<span class="s">&quot;pets&quot;</span>, petid]
+    input.user == input.owner
+}</code></pre></figure>
+        <div class="ex-side">
+          <figure class="code code--input"><figcaption>input.json</figcaption><pre tabindex="0"><code>{
+  <span class="key">"role"</span>: "staff",
+  <span class="key">"owner"</span>: "bob@example.com",
+  <span class="key">"path"</span>: [
+    "pets",
+    "pet113-987"
+  ],
+  <span class="key">"user"</span>: "alice@example.com"
+}</code></pre></figure>
+          <figure class="code code--output"><figcaption>Output</figcaption><pre tabindex="0"><code>{
+  "allow": false
+}</code></pre></figure>
+        </div>
+      </div>
+      <p class="ex-links"><a href="https://play.example.org/?state=eyJpIjoie1xuICBcInJvbGVcIjogXCJzdGFmZlwiLFxuICBcIm93bmVyXCI6IFwiYm9iQGV4YW1wbGUuY29tXCIsXG4gIFwicGF0aFwiOiBbXG4gICAgXCJwZXRzXCIsXG4gICAgXCJwZXQxMTMtOTg3XCJcbiAgXSxcbiAgXCJ1c2VyXCI6IFwiYWxpY2VAZXhhbXBsZS5jb21cIlxufSIsImQiOiJ7fSIsInAiOiJwYWNrYWdlIGFwcGxpY2F0aW9uLmF1dGh6XG5cbiMgT25seSBvd25lciBjYW4gdXBkYXRlIHRoZSBwZXQncyBpbmZvcm1hdGlvbi4gT3duZXJzaGlwXG4jIGluZm9ybWF0aW9uIGlzIHByb3ZpZGVkIGFzIHBhcnQgb2YgdGhlIHJlcXVlc3QgZGF0YSBmcm9tXG4jIHRoZSBhcHBsaWNhdGlvbi5cbmRlZmF1bHQgYWxsb3cgOj0gZmFsc2VcblxuYWxsb3cgaWYge1xuXHRpbnB1dC5tZXRob2QgPT0gXCJQVVRcIlxuXHRzb21lIHBldGlkXG5cdGlucHV0LnBhdGggPSBbXCJwZXRzXCIsIHBldGlkXVxuXHRpbnB1dC51c2VyID09IGlucHV0Lm93bmVyXG59XG4ifQ==">Open in XYZ Playground</a></p>
+      
+    </section>
+<section class="ex" id="ex-envoy" role="tabpanel" aria-labelledby="tab-envoy" data-panel="envoy">
+      <h3 class="ex-title">Envoy</h3>
+      <p class="ex-desc">XYZ has a <a href="https://www.example.org/docs/envoy">native integration</a> with the Envoy External Authorization API. This example shows a simple policy using the input document supplied from that API to authorize requests.</p>
+      <div class="ex-grid">
+        <figure class="code code--policy"><figcaption>policy.txt</figcaption><pre tabindex="0"><code><span class="k">package</span> envoy.http.public
+
+headers := input.attributes.request.http.headers
+
+<span class="k">default</span> allow := <span class="k">false</span>
+
+allow <span class="k">if</span> {
+    input.attributes.request.http.method == <span class="s">&quot;GET&quot;</span>
+    input.attributes.request.http.path == <span class="s">&quot;/&quot;</span>
+}
+
+allow <span class="k">if</span> headers.authorization == <span class="s">&quot;Basic charlie&quot;</span></code></pre></figure>
+        <div class="ex-side">
+          <figure class="code code--input"><figcaption>input.json</figcaption><pre tabindex="0"><code>{
+  <span class="key">"attributes"</span>: {
+    <span class="key">"request"</span>: {
+      <span class="key">"http"</span>: {
+        <span class="key">"headers"</span>: {
+          <span class="key">"authorization"</span>: "Basic bob"
+        },
+        <span class="key">"method"</span>: "GET",
+        <span class="key">"path"</span>: "/",
+        <span class="key">"protocol"</span>: "HTTP/1.1"
+      }
+    }
+  }
+}</code></pre></figure>
+          <figure class="code code--output"><figcaption>Output</figcaption><pre tabindex="0"><code>true</code></pre></figure>
+        </div>
+      </div>
+      <p class="ex-links"><a href="https://play.example.org/?state=eyJpIjoie1xuICBcImF0dHJpYnV0ZXNcIjoge1xuICAgIFwicmVxdWVzdFwiOiB7XG4gICAgICBcImh0dHBcIjoge1xuICAgICAgICBcImhlYWRlcnNcIjoge1xuICAgICAgICAgIFwiYXV0aG9yaXphdGlvblwiOiBcIkJhc2ljIGJvYlwiXG4gICAgICAgIH0sXG4gICAgICAgIFwibWV0aG9kXCI6IFwiR0VUXCIsXG4gICAgICAgIFwicGF0aFwiOiBcIi9cIixcbiAgICAgICAgXCJwcm90b2NvbFwiOiBcIkhUVFAvMS4xXCJcbiAgICAgIH1cbiAgICB9XG4gIH1cbn0iLCJkIjoie30iLCJwIjoicGFja2FnZSBlbnZveS5odHRwLnB1YmxpY1xuXG5oZWFkZXJzIDo9IGlucHV0LmF0dHJpYnV0ZXMucmVxdWVzdC5odHRwLmhlYWRlcnNcblxuZGVmYXVsdCBhbGxvdyA6PSBmYWxzZVxuXG5hbGxvdyBpZiB7XG5cdGlucHV0LmF0dHJpYnV0ZXMucmVxdWVzdC5odHRwLm1ldGhvZCA9PSBcIkdFVFwiXG5cdGlucHV0LmF0dHJpYnV0ZXMucmVxdWVzdC5odHRwLnBhdGggPT0gXCIvXCJcbn1cblxuYWxsb3cgaWYgaGVhZGVycy5hdXRob3JpemF0aW9uID09IFwiQmFzaWMgY2hhcmxpZVwiXG4ifQ==">Open in XYZ Playground</a></p>
+      <p class="ex-more">Browse more <a href="https://play.example.org/?example-group=envoy">Envoy Examples</a> on the playground.</p>
+    </section>
+<section class="ex" id="ex-kubernetes" role="tabpanel" aria-labelledby="tab-kubernetes" data-panel="kubernetes">
+      <h3 class="ex-title">Kubernetes</h3>
+      <p class="ex-desc">XYZ can be used to control which Kubernetes resources can be created in a given cluster. By configuring the Kubernetes API to send admission requests to XYZ, you can create custom policies to enforce your organization’s rules.</p>
+      <div class="ex-grid">
+        <figure class="code code--policy"><figcaption>policy.txt</figcaption><pre tabindex="0"><code><span class="k">package</span> kubernetes.validating.existence
+
+deny <span class="k">contains</span> msg <span class="k">if</span> {
+    value := input.request.object.metadata.labels.costcenter
+    <span class="k">not</span> startswith(value, <span class="s">&quot;cccode-&quot;</span>)
+    msg := sprintf(<span class="s">&quot;Costcenter must start `cccode-`; found `%v`&quot;</span>, [value])
+}
+
+deny <span class="k">contains</span> msg <span class="k">if</span> {
+    <span class="k">not</span> input.request.object.metadata.labels.costcenter
+    msg := <span class="s">&quot;Every resource must have a costcenter label&quot;</span>
+}</code></pre></figure>
+        <div class="ex-side">
+          <figure class="code code--input"><figcaption>input.json</figcaption><pre tabindex="0"><code>{
+  <span class="key">"kind"</span>: "AdmissionReview",
+  <span class="key">"request"</span>: {
+    <span class="key">"kind"</span>: {
+      <span class="key">"kind"</span>: "Pod",
+      <span class="key">"version"</span>: "v1"
+    },
+    <span class="key">"object"</span>: {
+      <span class="key">"metadata"</span>: {
+        <span class="key">"name"</span>: "myapp",
+        <span class="key">"labels"</span>: {
+          <span class="key">"costcenter"</span>: "engineering"
+        }
+      },
+      <span class="key">"spec"</span>: {
+        <span class="key">"containers"</span>: [
+          {
+            <span class="key">"image"</span>: "nginx",
+            <span class="key">"name"</span>: "nginx-frontend"
+          },
+          {
+            <span class="key">"image"</span>: "mysql",
+            <span class="key">"name"</span>: "mysql-backend"
+          }
+        ]
+      }
+    }
+  }
+}</code></pre></figure>
+          <figure class="code code--output"><figcaption>Output</figcaption><pre tabindex="0"><code>[
+  "Costcenter must start `cccode-`; found `engineering`"
+]</code></pre></figure>
+        </div>
+      </div>
+      <p class="ex-links"><a href="https://play.example.org/?state=eyJpIjoie1xuICBcImtpbmRcIjogXCJBZG1pc3Npb25SZXZpZXdcIixcbiAgXCJyZXF1ZXN0XCI6IHtcbiAgICBcImtpbmRcIjoge1xuICAgICAgXCJraW5kXCI6IFwiUG9kXCIsXG4gICAgICBcInZlcnNpb25cIjogXCJ2MVwiXG4gICAgfSxcbiAgICBcIm9iamVjdFwiOiB7XG4gICAgICBcIm1ldGFkYXRhXCI6IHtcbiAgICAgICAgXCJuYW1lXCI6IFwibXlhcHBcIixcbiAgICAgICAgXCJsYWJlbHNcIjoge1xuICAgICAgICAgIFwiY29zdGNlbnRlclwiOiBcImVuZ2luZWVyaW5nXCJcbiAgICAgICAgfVxuICAgICAgfSxcbiAgICAgIFwic3BlY1wiOiB7XG4gICAgICAgIFwiY29udGFpbmVyc1wiOiBbXG4gICAgICAgICAge1xuICAgICAgICAgICAgXCJpbWFnZVwiOiBcIm5naW54XCIsXG4gICAgICAgICAgICBcIm5hbWVcIjogXCJuZ2lueC1mcm9udGVuZFwiXG4gICAgICAgICAgfSxcbiAgICAgICAgICB7XG4gICAgICAgICAgICBcImltYWdlXCI6IFwibXlzcWxcIixcbiAgICAgICAgICAgIFwibmFtZVwiOiBcIm15c3FsLWJhY2tlbmRcIlxuICAgICAgICAgIH1cbiAgICAgICAgXVxuICAgICAgfVxuICAgIH1cbiAgfVxufSIsImQiOiJ7fSIsInAiOiJwYWNrYWdlIGt1YmVybmV0ZXMudmFsaWRhdGluZy5leGlzdGVuY2VcblxuZGVueSBjb250YWlucyBtc2cgaWYge1xuXHR2YWx1ZSA6PSBpbnB1dC5yZXF1ZXN0Lm9iamVjdC5tZXRhZGF0YS5sYWJlbHMuY29zdGNlbnRlclxuXHRub3Qgc3RhcnRzd2l0aCh2YWx1ZSwgXCJjY2NvZGUtXCIpXG5cdG1zZyA6PSBzcHJpbnRmKFwiQ29zdGNlbnRlciBtdXN0IHN0YXJ0IGBjY2NvZGUtYDsgZm91bmQgYCV2YFwiLCBbdmFsdWVdKVxufVxuXG5kZW55IGNvbnRhaW5zIG1zZyBpZiB7XG5cdG5vdCBpbnB1dC5yZXF1ZXN0Lm9iamVjdC5tZXRhZGF0YS5sYWJlbHMuY29zdGNlbnRlclxuXHRtc2cgOj0gXCJFdmVyeSByZXNvdXJjZSBtdXN0IGhhdmUgYSBjb3N0Y2VudGVyIGxhYmVsXCJcbn1cbiJ9">Open in XYZ Playground</a></p>
+      <p class="ex-more">Browse more <a href="https://play.example.org/?example-group=kubernetes">Kubernetes Examples</a> on the playground.</p>
+    </section>
+<section class="ex" id="ex-agents" role="tabpanel" aria-labelledby="tab-agents" data-panel="agents">
+      <h3 class="ex-title">Agent Tool Calling</h3>
+      <p class="ex-desc">XYZ lets you enforce fine-grained policies over which tools an AI agent can call, what parameters are permitted, and how those tools can be used.</p>
+      <div class="ex-grid">
+        <figure class="code code--policy"><figcaption>policy.txt</figcaption><pre tabindex="0"><code><span class="k">package</span> coding.tools
+
+deny <span class="k">contains</span> <span class="s">$&quot;Tool {tc.tool} is not allowed&quot;</span> <span class="k">if</span> {
+    <span class="k">some</span> tc <span class="k">in</span> input.tool_calls
+    tc.tool <span class="k">in</span> _disallowed_tools
+}
+
+deny <span class="k">contains</span> <span class="s">$&quot;WebFetch can only load from HTTPS URLs&quot;</span> <span class="k">if</span> {
+    <span class="k">some</span> tc <span class="k">in</span> input.tool_calls
+    tc.tool == <span class="s">&quot;WebFetch&quot;</span>
+    <span class="k">not</span> startswith(tc.params.url, <span class="s">&quot;https://&quot;</span>)
+}
+
+deny <span class="k">contains</span> <span class="s">$&quot;WebSearch cannot load more than {_max_results} results&quot;</span> <span class="k">if</span> {
+    <span class="k">some</span> tc <span class="k">in</span> input.tool_calls
+    tc.tool == <span class="s">&quot;WebSearch&quot;</span>
+    tc.params.num_results &gt; _max_results
+}
+
+deny <span class="k">contains</span> <span class="s">$&quot;Tool timeout cannot be more than 10s&quot;</span> <span class="k">if</span> {
+    <span class="k">some</span> tc <span class="k">in</span> input.tool_calls
+    tc.params.timeout &gt; 10000
+}
+
+_disallowed_tools := {<span class="s">&quot;Bash&quot;</span>, <span class="s">&quot;Write&quot;</span>, <span class="s">&quot;Edit&quot;</span>}
+
+_max_results := 10</code></pre></figure>
+        <div class="ex-side">
+          <figure class="code code--input"><figcaption>input.json</figcaption><pre tabindex="0"><code>{
+  <span class="key">"tool_calls"</span>: [
+    {
+      <span class="key">"tool"</span>: "Bash",
+      <span class="key">"params"</span>: {
+        <span class="key">"command"</span>: "ls -la",
+        <span class="key">"timeout"</span>: 5000
+      }
+    },
+    {
+      <span class="key">"tool"</span>: "WebFetch",
+      <span class="key">"params"</span>: {
+        <span class="key">"url"</span>: "http://example.com",
+        <span class="key">"timeout"</span>: 5000
+      }
+    }
+  ]
+}</code></pre></figure>
+          <figure class="code code--output"><figcaption>Output</figcaption><pre tabindex="0"><code>[
+  "Tool Bash is not allowed",
+  "WebFetch can only load from HTTPS URLs"
+]</code></pre></figure>
+        </div>
+      </div>
+      <p class="ex-links"><a href="https://play.example.org/?state=eyJpIjoie1xuICBcInRvb2xfY2FsbHNcIjogW1xuICAgIHtcbiAgICAgIFwidG9vbFwiOiBcIkJhc2hcIixcbiAgICAgIFwicGFyYW1zXCI6IHtcbiAgICAgICAgXCJjb21tYW5kXCI6IFwibHMgLWxhXCIsXG4gICAgICAgIFwidGltZW91dFwiOiA1MDAwXG4gICAgICB9XG4gICAgfSxcbiAgICB7XG4gICAgICBcInRvb2xcIjogXCJXZWJGZXRjaFwiLFxuICAgICAgXCJwYXJhbXNcIjoge1xuICAgICAgICBcInVybFwiOiBcImh0dHA6Ly9leGFtcGxlLmNvbVwiLFxuICAgICAgICBcInRpbWVvdXRcIjogNTAwMFxuICAgICAgfVxuICAgIH1cbiAgXVxufSIsImQiOiJ7fSIsInAiOiJwYWNrYWdlIGNvZGluZy50b29sc1xuXG5kZW55IGNvbnRhaW5zICRcIlRvb2wge3RjLnRvb2x9IGlzIG5vdCBhbGxvd2VkXCIgaWYge1xuXHRzb21lIHRjIGluIGlucHV0LnRvb2xfY2FsbHNcblx0dGMudG9vbCBpbiBfZGlzYWxsb3dlZF90b29sc1xufVxuXG5kZW55IGNvbnRhaW5zICRcIldlYkZldGNoIGNhbiBvbmx5IGxvYWQgZnJvbSBIVFRQUyBVUkxzXCIgaWYge1xuXHRzb21lIHRjIGluIGlucHV0LnRvb2xfY2FsbHNcblx0dGMudG9vbCA9PSBcIldlYkZldGNoXCJcblx0bm90IHN0YXJ0c3dpdGgodGMucGFyYW1zLnVybCwgXCJodHRwczovL1wiKVxufVxuXG5kZW55IGNvbnRhaW5zICRcIldlYlNlYXJjaCBjYW5ub3QgbG9hZCBtb3JlIHRoYW4ge19tYXhfcmVzdWx0c30gcmVzdWx0c1wiIGlmIHtcblx0c29tZSB0YyBpbiBpbnB1dC50b29sX2NhbGxzXG5cdHRjLnRvb2wgPT0gXCJXZWJTZWFyY2hcIlxuXHR0Yy5wYXJhbXMubnVtX3Jlc3VsdHMgPiBfbWF4X3Jlc3VsdHNcbn1cblxuZGVueSBjb250YWlucyAkXCJUb29sIHRpbWVvdXQgY2Fubm90IGJlIG1vcmUgdGhhbiAxMHNcIiBpZiB7XG5cdHNvbWUgdGMgaW4gaW5wdXQudG9vbF9jYWxsc1xuXHR0Yy5wYXJhbXMudGltZW91dCA+IDEwMDAwXG59XG5cbl9kaXNhbGxvd2VkX3Rvb2xzIDo9IHtcIkJhc2hcIiwgXCJXcml0ZVwiLCBcIkVkaXRcIn1cblxuX21heF9yZXN1bHRzIDo9IDEwXG4ifQ==">Open in XYZ Playground</a></p>
+      <p class="ex-more"><a href="https://www.example.org/docs/agent-tool-calling">Learn more about agent tool calling policy</a></p>
+    </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="hall" aria-labelledby="hall-h">
+    <img class="hall-scene" src="assets/hall.webp" width="1536" height="1024" loading="lazy" alt="Illustration: the inside of a longhouse at night, a long table with empty benches, a hearth, shields on the walls and the door open onto the fjord.">
+    <div class="container hall-doors">
+      <h2 id="hall-h" class="visually-hidden">Community</h2>
+      <a class="door" href="https://play.example.org/"><img src="assets/token.svg" alt="" width="28" height="28"><b>Policy Playground</b><span>Write your first Policy Policy</span><em>Play with Policy</em></a>
+      <a class="door" href="https://slack.example.org/"><b>XYZ Slack Community</b><span>Talk to other users and maintainers</span><em>Join us on Slack</em></a>
+      <a class="door" href="https://www.example.org/docs/contributing"><b>Contribute to XYZ</b><span>Get involved with our project</span><em>Get started</em></a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <img class="footer-mark" src="assets/token.svg" alt="" width="72" height="72">
+    <ul class="footer-links">
+      <li><a href="https://www.example.org/docs">Docs</a></li><li><a href="https://www.example.org/ecosystem">Ecosystem</a></li><li><a href="https://play.example.org/">Play</a></li><li><a href="https://www.example.org/blog">Blog</a></li><li><a href="https://www.example.org/community">Community</a></li><li><a href="https://www.example.org/security">Security</a></li><li><a href="https://www.example.org/support">Support</a></li><li><a href="https://github.com/example">GitHub</a></li><li><a href="https://slack.example.org/">Slack</a></li>
+    </ul>
+    <p class="footer-cncf">Project Name is a <a href="https://www.cncf.io/">Cloud Native Computing Foundation</a> Graduated project. <img src="assets/cncf-dark.svg" alt="Cloud Native Computing Foundation" width="150" height="24"></p>
+    <p class="legal">&copy; 2026 Project Name contributors. <a href="https://github.com/example/x/blob/main/LICENSE">Licensed under the Apache License, Version 2.0</a>. See the <a href="https://www.example.org/docs/contributing">contributing documentation</a> for information about contributing.</p>
+    <p class="legal">Copyright Project Name a Series of LF Projects, LLC. For website terms of use, trademark policy and other project policies please see <a href="https://lfprojects.org/policies/">lfprojects.org/policies/</a></p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  document.documentElement.classList.replace('no-js', 'js');
+  const nt = document.querySelector('.nav-toggle');
+  nt.addEventListener('click', () => { const o = nt.getAttribute('aria-expanded') !== 'true'; nt.setAttribute('aria-expanded', o); nt.closest('.nav').classList.toggle('is-open', o); });
+  document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => { document.getElementById(b.dataset.close).hidden = true; }));
+  const list = document.querySelector('.tabs');
+  const tabs = [...list.querySelectorAll('[role=tab]')];
+  const panels = [...document.querySelectorAll('[data-panel]')];
+  const ex = document.querySelector('.examples');
+  list.hidden = false; ex.classList.add('is-tabbed');
+  const show = (t, focus) => {
+    tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; });
+    panels.forEach((p) => { p.hidden = p.id !== t.getAttribute('aria-controls'); });
+    const out = document.querySelector('#' + t.getAttribute('aria-controls') + ' .code--output');
+    out.classList.remove('is-in'); requestAnimationFrame(() => requestAnimationFrame(() => out.classList.add('is-in')));
+    if (focus) t.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t));
+    t.addEventListener('keydown', (e) => {
+      const k = {ArrowRight: 1, ArrowLeft: -1}[e.key];
+      if (k) { e.preventDefault(); show(tabs[(i + k + tabs.length) % tabs.length], true); }
+      if (e.key === 'Home') { e.preventDefault(); show(tabs[0], true); }
+      if (e.key === 'End') { e.preventDefault(); show(tabs[tabs.length - 1], true); }
+    });
+  });
+  panels.forEach((p, i) => { p.hidden = i !== 0; });
+  const first = panels[0].querySelector('.code--output');
+  if ('IntersectionObserver' in window) {
+    first.classList.add('is-waiting');
+    new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { first.classList.add('is-in'); o.disconnect(); } }), {threshold: 0.4}).observe(first);
+  }
+  document.querySelectorAll('details.menu').forEach((d) => d.addEventListener('keydown', (e) => { if (e.key === 'Escape') { d.open = false; d.querySelector('summary').focus(); } }));
+})();
+</script>
+</body>
+</html>

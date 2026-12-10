@@ -32,6 +32,7 @@ a { color: var(--color-blue); }
   -webkit-text-stroke: 0.09em var(--color-ink); paint-order: stroke fill;
   text-shadow: 0.06em 0.07em 0 var(--color-ink);
 }
+.lc { text-transform: none; } /* the owner writes LING's and LINGsCARS with a small s, even when shouting */
 .ink-shout { font-family: var(--font-display); text-transform: uppercase; font-weight: 400; color: var(--color-ink); line-height: 1.04; font-size: var(--text-section); }
 
 /* Mast */
@@ -50,7 +51,7 @@ a { color: var(--color-blue); }
 .nav details a:hover { background: var(--color-yellow); }
 .menu-m { display: none; }
 .call { flex: none; display: grid; justify-items: end; gap: var(--space-3xs); }
-.phone { font-size: 1.9rem; color: var(--color-blue); text-decoration: none; white-space: nowrap; }
+.phone { display: inline-block; padding-block: var(--space-2xs); font-size: 1.9rem; color: var(--color-blue); text-decoration: none; white-space: nowrap; }
 .wa { font-weight: 700; color: var(--color-ink); font-size: var(--text-sm); text-underline-offset: 0.2em; padding-block: var(--space-2xs); }
 
 /* 1. The wall */
@@ -217,7 +218,7 @@ a { color: var(--color-blue); }
 .bvrla { width: 160px; margin-top: var(--space-lg); }
 .legal { grid-column: 1 / -1; max-width: 75ch; font-size: 1rem; line-height: 1.6; color: var(--color-ink); padding-top: var(--space-xl); border-top: 3px solid var(--color-ink); }
 .powered { grid-column: 1 / -1; font-size: var(--text-sm); }
-.powered a { color: var(--color-ink); }
+.powered a { display: inline-block; padding-block: var(--space-2xs); color: var(--color-ink); }
 
 /* Widths */
 @media (max-width: 1240px) {

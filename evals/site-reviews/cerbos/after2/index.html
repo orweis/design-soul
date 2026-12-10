@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="assets/marks/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Fira+Sans:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Fira+Sans:wght@400;500;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="page.css">
 </head>
 <body>
@@ -51,8 +51,11 @@
 <!-- 2 · hero: the headline, cut by the gate -->
 <section class="hero" aria-labelledby="hero-h">
   <h1 id="hero-h" class="hero-h">
-    <span class="h-a container">Authorize every identity.</span>
-    <span class="gate" aria-hidden="true">
+    <span class="h-a">Authorize every identity.</span>
+    <span class="h-gap" aria-hidden="true"></span>
+    <span class="h-b">Govern every action.</span>
+  </h1>
+  <div class="gate" aria-hidden="true">
       <span class="lane lane-in" aria-hidden="true"><span class="train">
         <span class="chip">User</span><span class="chip">AI agent</span><span class="chip">MCP client</span><span class="chip">API</span><span class="chip">Workload</span><span class="chip">Service account</span>
         <span class="chip">User</span><span class="chip">AI agent</span><span class="chip">MCP client</span><span class="chip">API</span><span class="chip">Workload</span><span class="chip">Service account</span>
@@ -63,9 +66,7 @@
         <span class="chip y">User</span><span class="chip n">AI agent</span><span class="chip y">MCP client</span><span class="chip n">API</span><span class="chip y">Workload</span><span class="chip y">Service account</span>
       </span></span>
       <img class="cerbie" src="assets/marks/cerbie.svg" alt="" width="32" height="37">
-    </span>
-    <span class="h-b container">Govern every action.</span>
-  </h1>
+    </div>
   <div class="container hero-foot">
     <p class="hero-lede">Enforce fine-grained, contextual, and continuous authorization across applications, gateways, workloads, and AI agents.</p>
     <div class="acts">
@@ -99,7 +100,7 @@
   </ul>
 </section>
 
-<!-- 4 · the three audiences (the owner's tabs, opened) -->
+<!-- 4 · the three audiences (the owner’s tabs, opened) -->
 <section class="teams container" aria-labelledby="teams-h">
   <h2 id="teams-h" class="visually-hidden">Security, Engineering, IAM</h2>
   <div class="team">
@@ -306,10 +307,10 @@
     <h2 id="plat-h" class="sec-h">End-to-end authorization platform</h2>
     <p class="sec-sub">Policy management, data enrichment, access decisions, and enforcement in one solution</p>
     <div class="plat-grid">
-      <a class="part" href="https://www.cerbos.dev/product-cerbos-hub"><span class="tag">Authorization management</span><h3>Cerbos Hub</h3><p class="role">Policy Administration Point</p><p>Cerbos Hub is the control plane for policy authoring, testing, versioning, distribution, and audit visibility. Hub provides end-to-end policy management out of the box.</p></a>
-      <a class="part" href="https://www.cerbos.dev/product-cerbos-synapse"><span class="tag">Data and integration</span><h3>Cerbos Synapse</h3><p class="role">Enrichment and Orchestration</p><p>Synapse fetches identity, resource, and relationship data from external systems to enrich authorization requests, and translates infrastructure protocols into Cerbos policy checks.</p></a>
-      <a class="part" href="https://www.cerbos.dev/product-cerbos-pdp"><span class="tags"><span class="tag tag-y">&lt; 1 ms decision time</span><span class="tag">GitHub 4.7k</span></span><h3>Cerbos PDP</h3><p class="role">Policy Decision Point</p><p>PDP is an open source authorization engine that evaluates requests against policies and returns access decisions. It's stateless, high-performance, and built to scale horizontally.</p></a>
-      <a class="part" href="https://www.cerbos.dev/ecosystem"><span class="tag">Native SDKs</span><h3>Cerbos PEP SDK</h3><p class="role">Policy Enforcement Point</p><p>Cerbos PEPs are language-native client libraries that connect applications directly to PDPs to enforce real-time access decisions, with SDKs available for all major languages.</p></a>
+      <a class="part" href="https://www.cerbos.dev/product-cerbos-hub"><h3>Cerbos Hub</h3><p class="role">Policy Administration Point</p><span class="tags"><span class="tag">Authorization management</span></span><p>Cerbos Hub is the control plane for policy authoring, testing, versioning, distribution, and audit visibility. Hub provides end-to-end policy management out of the box.</p></a>
+      <a class="part" href="https://www.cerbos.dev/product-cerbos-synapse"><h3>Cerbos Synapse</h3><p class="role">Enrichment and Orchestration</p><span class="tags"><span class="tag">Data and integration</span></span><p>Synapse fetches identity, resource, and relationship data from external systems to enrich authorization requests, and translates infrastructure protocols into Cerbos policy checks.</p></a>
+      <a class="part" href="https://www.cerbos.dev/product-cerbos-pdp"><h3>Cerbos PDP</h3><p class="role">Policy Decision Point</p><span class="tags"><span class="tag tag-y">&lt; 1 ms decision time</span><span class="tag">GitHub 4.7k</span></span><p>PDP is an open source authorization engine that evaluates requests against policies and returns access decisions. It’s stateless, high-performance, and built to scale horizontally.</p></a>
+      <a class="part" href="https://www.cerbos.dev/ecosystem"><h3>Cerbos PEP SDK</h3><p class="role">Policy Enforcement Point</p><span class="tags"><span class="tag">Native SDKs</span></span><p>Cerbos PEPs are language-native client libraries that connect applications directly to PDPs to enforce real-time access decisions, with SDKs available for all major languages.</p></a>
     </div>
   </div>
 </section>
@@ -345,12 +346,12 @@
       <figure><blockquote><p>“Having to modify authorization is a five-minute job now. Having to troubleshoot authorization is a five-minute job. So that has actually allowed the team to spend more time where it really matters on the platform.”</p></blockquote><figcaption><img src="assets/people/karen-kim.webp" alt="" width="44" height="44"><span><b>Karen Kim</b> CEO @Human Managed</span></figcaption></figure>
       <figure><blockquote><p>“We rely on Cerbos to make authorization decisions across the whole mesh - millions of times a day. And it’s fast. We don’t even think about it anymore. It just works.”</p></blockquote><figcaption><img src="assets/people/rob-crowe.webp" alt="" width="44" height="44"><span><b>Rob Crowe</b> Principal Engineer @Utility Warehouse</span></figcaption></figure>
       <figure><blockquote><p>“We went from one user - every role, to a world where there are many users - many roles. And the product, it relies on Cerbos to actually bring the value that we want to bring to customers. All of our customers are relying on Cerbos, by relying on the product, which is of course relying on Cerbos.”</p></blockquote><figcaption><img src="assets/people/joe-lines.webp" alt="" width="44" height="44"><span><b>Joe Lines</b> CEO &amp; Co-Founder @Nook</span></figcaption></figure>
-      <figure><blockquote><p>“One of our big considerations was speed. We have strict latency tolerances. When it comes to Cerbos - you can call it a hundred times during a request and it doesn't matter. It's incredibly fast.”</p></blockquote><figcaption><span><b>Steve High</b> Staff Engineer @Complex</span></figcaption></figure>
+      <figure><blockquote><p>“One of our big considerations was speed. We have strict latency tolerances. When it comes to Cerbos - you can call it a hundred times during a request and it doesn’t matter. It’s incredibly fast.”</p></blockquote><figcaption><span><b>Steve High</b> Staff Engineer @Complex</span></figcaption></figure>
       <figure><blockquote><p>“The main reason we switched to Cerbos was to have a sophisticated authorization software to help organize and handle our authorization. We wanted to focus on domain related features and spend less time backtracking and fixing issues with our authorization.”</p></blockquote><figcaption><span><b>Lead Software Developer</b> at @BarrierSystems</span></figcaption></figure>
       <figure><blockquote><p>“Cerbos enables us to go to market very quickly, compared to an in-house solution. It allows us to offer new products faster, because creating or editing policies is so easy.”</p></blockquote><figcaption><img src="assets/people/engin-attar.webp" alt="" width="44" height="44"><span><b>Engin Attar</b> Head of Product and Growth, Co-Founder @Debite</span></figcaption></figure>
       <figure><blockquote><p>“We got the foundation set. Now we can scale and include more complex policies. And we can grow in the right direction and with the right security thanks to Cerbos authorization management.”</p></blockquote><figcaption><img src="assets/people/edgar-rivera.webp" alt="" width="44" height="44"><span><b>Edgar Rivera</b> CTO @4gcapital</span></figcaption></figure>
-      <figure><blockquote><p>“Having the separation of the permissions from the code base just makes the code base more elegant. It makes the permissioning more elegant. It means they're centralized, so they're not tied to specific endpoints. And ultimately it means that different business owners have the ability to actually make updates.”</p></blockquote><figcaption><img src="assets/people/henry-arnold.webp" alt="" width="44" height="44"><span><b>Henry Arnold</b> CTO &amp; Co-Founder @Nook</span></figcaption></figure>
-      <figure><blockquote><p>“We're not worried about scaling because we can easily increase our load on Cerbos. It will also be easy for us to change how we're distributing policies as we reach different points of scale.”</p></blockquote><figcaption><img src="assets/people/david-workman.webp" alt="" width="44" height="44"><span><b>David Workman</b> Senior Software Engineer @ Salesroom</span></figcaption></figure>
+      <figure><blockquote><p>“Having the separation of the permissions from the code base just makes the code base more elegant. It makes the permissioning more elegant. It means they’re centralized, so they’re not tied to specific endpoints. And ultimately it means that different business owners have the ability to actually make updates.”</p></blockquote><figcaption><img src="assets/people/henry-arnold.webp" alt="" width="44" height="44"><span><b>Henry Arnold</b> CTO &amp; Co-Founder @Nook</span></figcaption></figure>
+      <figure><blockquote><p>“We’re not worried about scaling because we can easily increase our load on Cerbos. It will also be easy for us to change how we’re distributing policies as we reach different points of scale.”</p></blockquote><figcaption><img src="assets/people/david-workman.webp" alt="" width="44" height="44"><span><b>David Workman</b> Senior Software Engineer @ Salesroom</span></figcaption></figure>
       <figure><blockquote><p>“Offering dynamic roles and permissions makes us more competitive in the market. We’re providing companies with a software that can be adapted to their workflows.”</p></blockquote><figcaption><img src="assets/people/ibrahim-ncoula.webp" alt="" width="44" height="44"><span><b>Ibrahim Bou Ncoula</b> CTO @Supy</span></figcaption></figure>
       <figure><blockquote><p>“We can create unlimited conditions, attributes, and parameters at any level of granularity without writing any code. It allows us to deliver truly personalized services quickly, securely, and at scale.”</p></blockquote><figcaption><img src="assets/people/karen-kim.webp" alt="" width="44" height="44"><span><b>Karen Kim</b> CEO @Human Managed</span></figcaption></figure>
     </div>
@@ -385,7 +386,7 @@
     <div class="close-text">
       <h2 id="close-h" class="sec-h">Authorization for enterprise software and AI</h2>
       <p>Externalized, policy-based, runtime authorization for your apps, enterprise software, AI systems and workflows.</p>
-      <ul role="list" class="close-points"><li><a href="https://github.com/cerbos/cerbos">Open source foundation</a></li><li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/rbac">RBAC</a>, <a href="https://www.cerbos.dev/features-benefits-and-use-cases/abac">ABAC</a>, <a href="https://www.cerbos.dev/features-benefits-and-use-cases/pbac">PBAC</a></li><li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/ai-security">AI systems and workflows</a></li><li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/audit-logs">Trusted compliance</a></li></ul>
+      <ul role="list" class="close-points"><li><a href="https://github.com/cerbos/cerbos">Open source foundation</a></li><li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/rbac"><abbr>RBAC</abbr></a>, <a href="https://www.cerbos.dev/features-benefits-and-use-cases/abac"><abbr>ABAC</abbr></a>, <a href="https://www.cerbos.dev/features-benefits-and-use-cases/pbac"><abbr>PBAC</abbr></a></li><li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/ai-security">AI systems and workflows</a></li><li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/audit-logs">Trusted compliance</a></li></ul>
       <div class="acts"><a class="btn btn-lg" href="https://www.cerbos.dev/workshop">Book a demo</a><a class="btn btn-lg btn-ghost" href="https://www.cerbos.dev/pricing">See pricing</a></div>
     </div>
     <figure class="stage">
@@ -398,7 +399,7 @@
 </main>
 
 <footer class="foot">
-  <div class="signoff" aria-hidden="true"></div>
+  <div class="signoff"><p class="container">Cerberus decided whether you could pass. That is authorization, and it is the job we do. <a href="https://www.cerbos.dev/about">The origin of our name</a></p></div>
   <div class="container">
     <div class="foot-cols">
       <div><h2>Platform</h2><ul role="list"><li><a href="https://www.cerbos.dev/how-it-works">Architecture</a></li><li><a href="https://www.cerbos.dev/product-cerbos-pdp">Cerbos PDP</a></li><li><a href="https://www.cerbos.dev/product-cerbos-hub">Cerbos Hub</a></li><li><a href="https://www.cerbos.dev/product-cerbos-synapse">Cerbos Synapse</a></li></ul></div>

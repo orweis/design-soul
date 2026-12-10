@@ -158,7 +158,7 @@ page = f'''<!doctype html>
 
 <section class="offers" aria-labelledby="h-offers">
 <div class="offers-in">
-<h2 id="h-offers" class="shout">LING’s special offers</h2>
+<h2 id="h-offers" class="shout">LING<span class="lc">’s</span> special offers</h2>
 <p class="result" id="result" role="status">All 12 special offers.</p>
 <ul class="offer-grid">{''.join(offer_html(i,o) for i,o in enumerate(offers))}</ul>
 </div>
@@ -170,7 +170,7 @@ page = f'''<!doctype html>
 
 <section class="why" aria-labelledby="h-why">
 <div class="why-in">
-<h2 id="h-why" class="ink-shout">Why Choose LINGsCARS?</h2>
+<h2 id="h-why" class="ink-shout">Why Choose LING<span class="lc">s</span>CARS?</h2>
 <div class="why-grid">{why_html}</div>
 </div>
 <figure class="north">

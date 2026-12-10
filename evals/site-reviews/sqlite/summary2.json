@@ -1,0 +1,186 @@
+{
+ "slug": "sqlite",
+ "name": "SQLite",
+ "round": 2,
+ "idea": "SQLite's own front page with its volume turned up: the joke at poster size in its own teal, the engine answering on the band, the index where it always was.",
+ "world": "its own docs and chrome",
+ "source": "sqlite.org itself: the #044a64 nav band, the tagline, the Common Links box beside the intro, the sqlite> CLI prompt, the Pikchr syntax diagram from lang_select.html, the 16-byte header from fileformat2.html, the entreaty from about.html",
+ "signature": [
+  {
+   "what": "Plainness as a refusal (Verdana, underlined links, grey buttons, no pictures, nothing animated)",
+   "verdict": "carry",
+   "replacement": null,
+   "shows_in": "every section: Verdana for all reading, the owner's grey buttons, no illustration, no authored motion"
+  },
+  {
+   "what": "Dry wit in the owner's own sentences ('Choose any three', 'competes with fopen()', the blessing)",
+   "verdict": "amplify",
+   "replacement": null,
+   "shows_in": "hero tagline at ~140px on the band; fopen() statement; footer entreaty; the 404 in the engine's error idiom"
+  },
+  {
+   "what": "The page is a hub: Common Links box beside the intro",
+   "verdict": "carry",
+   "replacement": null,
+   "shows_in": "first screen at 1280 and 1440, right column, all 26 links in order and nesting (restored after round 1 moved it a screen down)"
+  },
+  {
+   "what": "The documentation's own drawing (Pikchr syntax diagrams, exact file-format tables), latent on the home page",
+   "verdict": "amplify",
+   "replacement": null,
+   "shows_in": "section 2: the SELECT diagram full-bleed at poster scale; section 3: the file's first 16 bytes"
+  },
+  {
+   "what": "Chrome: feather logo and rounded teal nav band",
+   "verdict": "carry",
+   "replacement": null,
+   "shows_in": "header; the band grows into the tagline field and returns at the foot"
+  }
+ ],
+ "spectacle": "The owner's tagline at poster scale on its own teal band with a real SQLite 3.55.0 prompt answering under it, while the full 26-link documentation index stays in view beside it.",
+ "direction_chosen": "A",
+ "given_up": "C's first screen (the SELECT syntax diagram filling the frame with the tagline as a title card): the most striking image of the three, set aside because it pushed the index out of the first screen again and used real documentation as a backdrop; its diagram moved to section 2. B's contents page in a book serif on a full teal field, and the serif voice.",
+ "first_screen_move": "demonstrate",
+ "layout": "the subject's own main column and index box, with the nav band grown into a tagline field",
+ "ground": "white page (sqlite.org's own, pure white for the logo plate) with one saturated block, the #044a64 band; pale teal paper under the diagram only",
+ "type": "Saira Extra Condensed 800 for the tagline and two statements; Verdana (the subject's face, DejaVu Sans where absent) for all reading, the index and buttons; JetBrains Mono for the prompt, results, bytes and file names",
+ "device": "the rounded teal nav band, grown downward into the field that carries the tagline and the live prompt, back to a band at the foot",
+ "changed_from_round_1": "The Common Links box is back beside the intro in the first screen on desktop, and the shell is no longer a dark panel in a split but a prompt line set on the band under the tagline. Below the fold the page gains the subject's own drawing (the SELECT syntax diagram at poster scale) and the file's first 16 bytes under the fopen() line, while the owner's paragraph, release line and download descriptions return verbatim instead of trimmed.",
+ "human_marks": [
+  "Tagline hand-set as two unbreakable lines, hung 0.05em left with the second line nudged 0.04em right; on phones broken by choice after 'Fast.' and 'Reliable.'",
+  "404 answers in the engine's idiom: sqlite> select * from pages where name = 'this one'; / Error: no such page, then the index (lead's copy, flagged)",
+  "Footer closes on about.html's 'And just as you have received SQLite for free, so also freely give, paying the debt forward.'",
+  "Nav band square at bottom-left, round at bottom-right: it grows into the main column only and stops short of the index",
+  "File header shown with its nul byte as a grey \\0 and spaces as underlines, not tidied away"
+ ],
+ "overrides": [
+  {
+   "builder_rule": "Floor 13 / gate 58: about 80 words per screen, hero sentence of 12 words or fewer",
+   "kept": "the owner's 60-word home paragraph and all 26 Common Links in the first screen",
+   "reason": "rule 9: the owner's words and the index are the page; stamped copy: verbatim; linter reports NOTE, its Floor waiver was rejected and is recorded"
+  },
+  {
+   "builder_rule": "7b / 22: no pure white paper, neutrals need chroma",
+   "kept": "pure white ground",
+   "reason": "sqlite.org's ground; the captured logo has a white plate that showed on a tint (seen on the 404 render)"
+  },
+  {
+   "builder_rule": "49a: nav-like links never wrap at 320",
+   "kept": "'The CLI (Command-Line Interface)' verbatim",
+   "reason": "owner's label; set nowrap and the index box scrolls sideways at 320 instead of shortening it"
+  },
+  {
+   "builder_rule": "49b: links never wrap",
+   "kept": "real release file names",
+   "reason": "file names kept whole; wrap at 320 only"
+  },
+  {
+   "builder_rule": "77: thin section without mass",
+   "kept": "the owner's Sponsors section at its own weight",
+   "reason": "funders under their own sentence; inflating them would make a logo wall"
+  },
+  {
+   "builder_rule": "23 (WARN): display type in the accent",
+   "kept": "statements in #044a64",
+   "reason": "sqlite.org's own heading and link colour, kept equity"
+  },
+  {
+   "builder_rule": "F2: true ellipsis",
+   "kept": "'More Information...'",
+   "reason": "owner's link text, verbatim"
+  }
+ ],
+ "checks": {
+  "true": "pass: every fact, sentence, file size and link traced to sqlite.org pages (home, whentouse, fileformat2, about, download, lang_select, lang); diagram SVG as served, recoloured only; no generated images",
+  "decided": "self-review only: largest choice is the tagline at ~140px on the band beside the unchanged index box; omitted: stat row, feature cards, funnel, logo wall, dark code panel",
+  "deep": "self-review only: 404 built and carries the band and the engine's error idiom; footer carries the band and the owner's entreaty",
+  "task_walk": "pass with notes (Playwright, self): 1280x800 Download and full index above the fold; 390 Download in first screen (release moved above paragraph on phones); 320 no horizontal scroll; real 3.55.0 engine answers and errors from disk; keyboard order and visible focus ok; no console errors; 5 external links unreachable on this network; no screen reader, no 200% zoom capture, scripts-off not captured",
+  "builder": "Hallmark 2.0.0 custom: sloplint --render 0 FAIL, 0 REFLEX, 1 WARN (23, kept equity), 7 WAIVED, 1 ANSWERED, 3 NOTE; hero and finish reviews in fresh context not run (no subagent)",
+  "blind_reader": "not run, packet ready",
+  "character": "not run, packet ready"
+ },
+ "generated_images": [],
+ "hypotheses": [
+  "Returning engineers are the main audience and use the index from the first screen",
+  "The owner would accept the tagline at poster scale on a deliberately plain site",
+  "The SELECT syntax diagram reads as the language, not as decoration",
+  "'SQLite competes with fopen()' (whentouse.html) and the about.html entreaty may stand on the home page",
+  "The 404 copy in the engine's idiom is acceptable in the owner's voice"
+ ],
+ "absent": [
+  "benchmarks",
+  "named users beyond the four sponsors",
+  "testimonials",
+  "prices for Purchase",
+  "a square favicon or mark file",
+  "a 404 page on sqlite.org to compare with",
+  "any database competitor capture (blocked by the network allowlist)"
+ ],
+ "changed_copy": [
+  {
+   "before": "Small. Fast. Reliable. Choose any three. (15px italic aside, top right)",
+   "after": "Small. Fast. Reliable. Choose any three. (H1 on the band)"
+  },
+  {
+   "before": "(none)",
+   "after": "Run; 'SQLite 3.55.0 for WebAssembly, running in this page. The full shell is SQLite Fiddle.'; scripts off: 'Scripts are off here. Try it live in SQLite Fiddle.'"
+  },
+  {
+   "before": "Order on phones: paragraph, public-domain line, Latest Release, Common Links",
+   "after": "On phones (<=640px): Latest Release first, then the paragraph and public-domain line, then Common Links; desktop order unchanged"
+  },
+  {
+   "before": "(not on home page)",
+   "after": "'SQL Syntax' / 'The SELECT statement, as drawn on its syntax page. The rest of the language: SQL As Understood By SQLite.' (lead's caption)"
+  },
+  {
+   "before": "(whentouse.html) SQLite does not compete with client/server databases. SQLite competes with fopen().",
+   "after": "Statement 'SQLite competes with fopen().' plus both sentences quoted, 'From Appropriate Uses For SQLite'"
+  },
+  {
+   "before": "(fileformat2.html) Every valid SQLite database file begins with the following 16 bytes (in hex): 53 51 4c ... 00.",
+   "after": "The 16 bytes set as a row with their characters; caption 'Every valid SQLite database file begins with the following 16 bytes.' + 'Database File Format'"
+  },
+  {
+   "before": "(download.html) file names, sizes, descriptions",
+   "after": "'Version 3.55.0 files' table, descriptions verbatim; head 'From the download page'; 'Binaries and SHA3-256 hashes: Download page.'"
+  },
+  {
+   "before": "(about.html) ...And just as you have received SQLite for free, so also freely give, paying the debt forward.",
+   "after": "Footer quote, 'From About SQLite'"
+  },
+  {
+   "before": "Search (link toggling a form)",
+   "after": "Search (disclosure with the same form and endpoint)"
+  },
+  {
+   "before": "(none)",
+   "after": "'Unofficial concept for the SQLite home page. Every fact and link is taken from sqlite.org as captured on 9 and 10 December 2026.'"
+  },
+  {
+   "before": "(none, no 404 captured)",
+   "after": "404: 'No such page.' / prompt line / 'The address may be old or mistyped. Try the Documentation page, the Common Links, or Search.' / 'Back to the home page.' (lead's)"
+  }
+ ],
+ "dropped_content": [],
+ "misses": [
+  "No blind reader, no character check, no blind judge: no subagent tool; packets prepared in design-soul-2/readback/",
+  "Hallmark hero and finish reviews not run in fresh context (no subagent; the lead may not open review-*.md)",
+  "Masking is weak: the tagline, the teal band and the 26 Common Links are SQLite's own and cannot be masked; the diagram is recognisably sqlite.org's",
+  "The first screen is close to round 1's in memory (same tagline, same teal); the gain is composition and the second screen, not a new first-screen image. C's diagram-as-hero was more striking and was given up",
+  "Cohort is still unseen: no database competitor site reachable on this network",
+  "On phones the release block was moved above the owner's paragraph to put Download in the first screen: an order change on the owner's page",
+  "The index box scrolls sideways at 320px for one long owner label instead of wrapping (Floor 49a)",
+  "Five external links (system.data.sqlite.org, four sponsors) not verifiable here",
+  "Engine still ~1.6 MB on first Run (base64 .wasm to work from file://)",
+  "No screen reader, 200% zoom or scripts-off capture; no real visitors"
+ ],
+ "skill_feedback": [
+  "character.md's spectacle rule and the reviewer's 'do not decorate' pulled in opposite directions for a subject whose signature is refusal; a line saying that for plain subjects the spectacle may be scale of the owner's own words plus a real working thing (not a picture) would have saved deliberation",
+  "The 'latent world' case is missing from the ledger: SQLite's syntax diagrams are its visual world but are not on the home page. character.md could name 'a world the subject has elsewhere on its own site' as a place to look before generating pictures",
+  "Hallmark's 58 (words per screen) is Floor-level and cannot be waived, yet builders.md tells the lead to keep the owner's index and paragraph; the linter reports it as NOTE, which works, but builders.md should say what happens (NOTE, not FAIL, once copy: verbatim is stamped?) so leads do not try a rejected waiver",
+  "Hallmark 7b's guard requires 'surface: absolute' in the stamp; builders.md's kept-equity row could give that exact syntax for a subject whose ground is pure white with a white-plated logo",
+  "The rule 'at most one sketch may use the split' needs a word on a subject whose own page is two columns (body plus sidebar): is restoring the owner's composition the split or equity? I counted it as the one two-column sketch",
+  "The stage-4 blind judge packet has no defined folder; the brief named readback/ only for the final page. One line in SKILL.md ('Without subagents') naming directions/judge-packet/ would help"
+ ]
+}

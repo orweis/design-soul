@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | OpenFGA</title>
+<meta name="description" content="This page was not found on openfga.dev.">
+<meta name="theme-color" content="#272b33">
+<link rel="icon" href="assets/openfga-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/page.css">
+<script>document.documentElement.classList.remove('no-js');</script>
+</head>
+<body>
+<div class="ramp" aria-hidden="true"></div>
+<nav class="nav" aria-label="Main"><div class="container nav-in"><a class="nav-logo" href="index.html"><img src="assets/openfga_logo.svg" alt="OpenFGA" width="167" height="40"></a></div></nav>
+<main class="lost">
+  <svg class="field" role="img" aria-label="The OpenFGA field. user:bob and document:meeting_notes.doc are not joined: no viewer tuple exists between them."></svg>
+  <div class="container">
+    <div class="hero-copy-in" id="lost-copy">
+      <h1>Page not found</h1>
+      <p>No relationship tuple leads to this page.</p>
+      <div class="actions"><a class="btn btn-p" href="index.html">Back to the home page</a><a class="btn btn-s" href="https://openfga.dev/docs/fga">Docs</a></div>
+    </div>
+  </div>
+</main>
+<script src="assets/field.js"></script>
+<script>
+(function () {
+  var svg = document.querySelector('svg.field');
+  if (!svg || !window.OpenFGAField) return;
+  var narrow = svg.getBoundingClientRect().width < 700;
+  new window.OpenFGAField(svg, {
+    nodes: [{ id: 'bob', label: 'user:bob', fx: .6, fy: .3, side: 't' }, { id: 'notes', label: 'document:meeting_notes.doc', fx: .8, fy: .7, side: 'b' }],
+    nodesNarrow: [{ id: 'bob', label: 'user:bob', fx: .15, fy: .2, side: 'r' }, { id: 'notes', label: 'document:meeting_notes.doc', fx: .15, fy: .75, side: 'r' }],
+    edges: [], clear: narrow ? [] : [document.getElementById('lost-copy')], density: 0.05
+  });
+})();
+</script>
+</body>
+</html>

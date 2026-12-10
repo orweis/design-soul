@@ -35,6 +35,8 @@
 .lang summary::-webkit-details-marker { display: none; }
 .lang summary:hover { background: color-mix(in oklab, var(--color-on-night) 14%, transparent); }
 .lang summary svg { width: 18px; height: 18px; fill: currentColor; }
+.drop summary::after { content: ""; width: 0; height: 0; border: 4px solid transparent; border-top-color: currentColor; margin-top: var(--space-2xs); }
+.nav.open .drop ul { position: static; }
 .lang ul { position: absolute; right: 0; top: calc(100% + var(--space-2xs)); z-index: var(--z-dropdown); list-style: none; margin: 0; padding: var(--space-xs); min-width: 200px; max-height: 70vh; overflow: auto; background: var(--color-paper-3); color: var(--color-ink); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); }
 .lang li a { display: block; padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-card); text-decoration: none; }
 .lang li a:hover { background: var(--color-paper-2); }
@@ -226,3 +228,6 @@
 .lost-src { font-size: var(--text-sm); color: var(--color-lilac); }
 .lost-src a { color: var(--color-on-night); }
 @media (max-width: 22.5rem) { .wordmark span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .nav-tools { gap: var(--space-2xs); } }
+
+.drop ul { left: 0; right: auto; }
+.nav-links .drop summary { padding: 0; }

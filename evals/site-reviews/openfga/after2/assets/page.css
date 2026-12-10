@@ -5,6 +5,7 @@
 /* Hallmark · waive 47b · one frame, the owner's own recorded terminal from openfga.dev inside · the recording is the owner's existing asset and shows the Docker run */
 /* Hallmark · waive 23 · committed posture, the green-to-cyan field covers most of the first screen · the field is OpenFGA's own hero pattern, kept as brand equity, not an accent */
 /* Hallmark · waive 59 · the close's horizon picture runs into the footer on purpose · the OpenFGA field reaches the bottom edge of the page as it fills the top */
+/* Hallmark · waive 49b · the owner's resource title Podcast - Authorization in Software wraps to two lines at 320 · a real title of a real podcast that cannot shorten */
 /* Hallmark · waive 79 · the band under the hero text is filled by the OpenFGA field, a drawn diagram of docs tuples · the field is the hero visual, painted as SVG */
 /* Design Soul override (rule 9, kept equity) · 2a on .ramp and .nav-side .ask · the green-to-cyan ramp is openfga.dev's own top rule and Ask AI button, kept from the equity audit; Floor finding reported, not fixed */
 /* Design Soul override (rule 9, owner's words) · 54 on the Features heading · the owner's own section name, set as the section's heading at section size, not an inert label */
@@ -54,7 +55,7 @@
 .btn svg { width: 18px; height: 18px; fill: currentColor; }
 .hero-check { position: absolute; right: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter))); bottom: var(--space-xl); margin: 0; background: var(--color-paper); border: var(--rule-hair) solid var(--color-rule); border-radius: 8px; padding: var(--space-md) var(--space-lg); font-family: var(--font-outlier); font-size: var(--text-sm); color: var(--color-ink-2); max-width: 30rem; }
 .hero-check code { font-family: inherit; }
-.hero-check .ans { display: block; font-size: var(--text-xl); color: var(--color-accent); margin-top: var(--space-2xs); }
+.hero-check .ans { display: block; margin-left: -1ch; font-size: var(--text-xl); color: var(--color-accent); margin-top: var(--space-2xs); }
 .hero-check .src { display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; margin-top: var(--space-sm); font-family: var(--font-body); font-size: var(--text-xs); color: var(--color-muted); }
 .hero-check .src a { color: var(--color-ink-2); }
 .pause { min-height: 44px; padding: 0 var(--space-sm); background: transparent; color: var(--color-ink-2); border: var(--rule-hair) solid var(--color-rule); border-radius: 6px; cursor: pointer; font-size: var(--text-xs); }
@@ -122,6 +123,8 @@ code, pre { font-family: var(--font-outlier); }
 .tuples .rel span { position: relative; background: var(--color-paper); padding: 0 var(--space-xs); border-radius: 4px; }
 .tuples .src { grid-column: 1 / -1; font-family: var(--font-body); font-size: var(--text-xs); color: var(--color-muted); text-align: center; }
 .tuples li.lit { color: var(--color-ink); }
+.tuples li.lit .rel::before { background: var(--color-ink); }
+.tuples li.lit .rel span { color: var(--color-ink); }
 .written-note { margin-top: var(--space-xl); color: var(--color-ink-2); }
 .written-note code { color: var(--color-ink); }
 .written-note .ans { color: var(--color-accent); }
@@ -193,3 +196,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 @media (prefers-reduced-motion: reduce) {
   .f-dot, .f-link, .btn { transition: none; }
 }
+
+/* 404 */
+.lost { position: relative; min-height: calc(100svh - 80px); isolation: isolate; display: flex; align-items: center; }
+.lost .hero-copy-in { padding-block: var(--space-2xl); }
+.lost h1 { font-weight: 500; font-size: var(--text-display-s); line-height: 1.05; }
+.lost p { font-size: var(--text-lead); color: var(--color-ink-2); margin-top: var(--space-md); }
+@media (max-width: 44rem) { .lost { display: block; } .lost .field { height: 380px; } }

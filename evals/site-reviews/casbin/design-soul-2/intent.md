@@ -28,7 +28,7 @@ Looked at the six images at thumbnail size, then at 390, beside `../before/befor
 
 **Fixed set** Violet night ground for the hero and the editor; the bracketed storey; Inter for words, JetBrains Mono for code; the wavy underline once per screen at most.
 
-**Device** The bracketed storey: a full-width band, `[section_name]` in Inter 900 with the brackets in light lilac at 400, the section's real line at the band's right end in mono. Large: the hero (about 96 px at 1440, 40 px at 390). Small: each lower section's label is the storey at 18 px. Behaviour: ACL | RBAC switch inserts or removes the `[role_definition]` storey and swaps the matcher line.
+**Device** The bracketed storey: a full-width band, `[section_name]` in Inter 900 with the brackets in light lilac at 400, the section's real line at the band's right end in mono. Large: the hero (about 96 px at 1440, 40 px at 390). Small: the underlined `path/to/model.conf` in section 2's enforcer line (the same file, named), and the 404's code block. (Bracketed labels on the lower sections were tried and removed in the build: `[models]`, `[storage]` would read as real CONF sections that do not exist.) Behaviour: ACL | RBAC switch inserts or removes the `[role_definition]` storey and swaps the matcher line.
 
 **Type** Inter (the site's own face) for everything spoken: 900 for storeys and the name, 400 to 600 for reading. JetBrains Mono only for code lines and request tuples.
 

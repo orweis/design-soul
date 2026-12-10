@@ -1,0 +1,167 @@
+{
+ "slug": "okta",
+ "name": "Okta",
+ "round": 2,
+ "idea": "Okta's page lives at night and its line is about light, so the first screen is an empty dark room with one shaft of light and the owner's headline standing in it, half lit and half still in shadow.",
+ "world": "the night room",
+ "source": "Okta's own hero world (an office after dark, a pendant lamp, glow, a coral horizon at the foot of every blue field) with the generated cast removed, extended by a generated picture in the same glossy render style; the light-and-dark language of the owner's own campaign line",
+ "signature": [
+  {
+   "what": "night: the navy-indigo field behind the hero, the Blueprint panel and the footer",
+   "verdict": "amplify",
+   "replacement": null,
+   "shows_in": "first screen is a full-bleed night scene; hero, stories, Blueprint band, close and footer share one night; day sections read as the light coming on"
+  },
+  {
+   "what": "scale: full-bleed, edge-to-edge hero and panels",
+   "verdict": "amplify",
+   "replacement": null,
+   "shows_in": "headline at about 10 vw, larger than anything in the cohort; the night picture and the McLaren photograph full width"
+  },
+  {
+   "what": "light against dark in the owner's words (Bring agents out of the shadows, shadow AI, rogue AI)",
+   "verdict": "amplify",
+   "replacement": null,
+   "shows_in": "the headline's first half lit, second half unlit; night to day to dawn over the scroll"
+  },
+  {
+   "what": "the warm coral horizon at the foot of every blue field",
+   "verdict": "carry",
+   "replacement": null,
+   "shows_in": "the horizon in both generated pictures, a 2px coral line at the night-to-day seam and above the footer, the current-story rule, the selection colour in night sections"
+  },
+  {
+   "what": "the sunburst mark",
+   "verdict": "carry",
+   "replacement": null,
+   "shows_in": "nav and footer, as captured"
+  },
+  {
+   "what": "Midjourney people and neon four-point sparkles",
+   "verdict": "retire",
+   "replacement": "an empty night office lit by one cone of blue light, generated in Okta's own render style, with the headline standing in it",
+   "shows_in": "hero"
+  }
+ ],
+ "spectacle": "A frame that is nearly all darkness with one shaft of light, and the owner's six-word headline at about 10 vw with its second half left in shadow; no peer opens on darkness and no peer's headline is the picture at that scale.",
+ "direction_chosen": "A",
+ "given_up": "B: the headline as a picture on a pale daylight field, casting a long stepped shadow (closer to painted-on lettering, and loses the night); C: a torch the visitor moves to reveal the owner's dark words (a desktop-only toy and a word cloud). From A itself: the floor pool of light is cropped below the fold at desktop to keep the cone clear of the unlit words.",
+ "first_screen_move": "stage the world",
+ "layout": "full-bleed night scene with the headline set inside it, bottom left, at frame scale",
+ "ground": "night navy for the hero, stories, Blueprint band, close and footer; faint-blue day paper for identity kinds, customers, analysts and reading; a generated dawn picture for the close",
+ "type": "Newsreader (stand-in for Okta's licensed SeasonMix) for the headline, section heads, kind names and the 100% figure; Albert Sans (stand-in for Aeonik) for body, nav, links and controls",
+ "device": "light and shadow: lit and unlit words in the headline; night and day sections; a coral horizon line where night meets day",
+ "changed_from_round_1": "Round 1 replaced the Midjourney scene with a white page, a serif headline and a blue box holding a product render, so the night and the scale were subtracted and nothing took their place. Round 2 keeps and amplifies the night as a generated empty room with one light, makes the headline itself the picture with its shadowed half, and restores every owner line round 1 rewrote for a banned-word list.",
+ "human_marks": [
+  "Hero headline, kind names and closing head hung 0.05 em left so the serif capitals meet the text edge optically",
+  "One motion with a reason: the unlit half of the headline warms once on load, like a light coming on; nothing else moves; off under reduced motion",
+  "Selecting text in any night section lights it in the coral horizon colour",
+  "The footer disclosure kept in the owner's sentence, changed only where the truth changed (the image tool)",
+  "Asymmetry: the current story in the stories row carries a coral rule and no description"
+ ],
+ "overrides": [
+  {
+   "builder_rule": "Hallmark 58 word budget per screen and per page (481 words; 120 on one screen)",
+   "kept": "every owner line and section in the owner's order",
+   "reason": "owner's copy outranks budgets; copy: verbatim stamped"
+  },
+  {
+   "builder_rule": "Hallmark 58 hero sentence of twelve words or fewer",
+   "kept": "the owner's 14-word lede",
+   "reason": "owner's words"
+  },
+  {
+   "builder_rule": "Hallmark 19 buzzwords (Future-proof, Empower, seamless, All rights reserved)",
+   "kept": "owner's sentences verbatim, including round 1's sixteen rewrites restored",
+   "reason": "banned lists apply to new copy"
+  },
+  {
+   "builder_rule": "Hallmark 38iii coloured word inside a heading",
+   "kept": "the unlit half of the hero headline",
+   "reason": "it is the idea; waived once, in the hero"
+  },
+  {
+   "builder_rule": "Hallmark 42 default footer shape",
+   "kept": "the owner's footer columns and legal row",
+   "reason": "kept wiring on a redesign"
+  },
+  {
+   "builder_rule": "Hallmark 46a verify metric",
+   "kept": "100% (McLaren) and 211% (Forrester)",
+   "reason": "the owner's own figures as found"
+  },
+  {
+   "builder_rule": "Hallmark imagery: no drawn or generated illustration",
+   "kept": "two generated atmosphere pictures",
+   "reason": "the signature is an atmospheric night world; extending it outranks the refusal (builders.md, Pictures); no people, product or logos; disclosed"
+  }
+ ],
+ "checks": {
+  "true": "pass (self-check): every line, figure, logo, phone number and link traces to okta.com's home page or its live HTML; two generated pictures are illustrative and disclosed; not verified by a second reader",
+  "decided": "self-review only: largest choice is an empty dark room with one light and a half-lit headline instead of a figure in the hero",
+  "deep": "self-review only: footer disclosure line and the closing band (night, dawn picture, coral horizon) both carry the idea",
+  "task_walk": "self-run in Playwright: keyboard focus visible at 1440; no horizontal scroll at 320 and 390; menu reachable; 200% text at 720 found the header overlapping the headline (fixed, rechecked); images blocked found the wordmark removed (fixed); reduced motion honoured; no console errors after fixing a script error; links not followed",
+  "builder": "Hallmark 2.0.0 custom: sloplint --render 0 FAIL, 0 REFLEX, 0 WARN, 1 WAIVED (38iii), 2 DISMISSED (42, 46a), 7 NOTE (owner copy); hero and finish reviews in-thread, finish word fix, 3 findings unresolved",
+  "blind_reader": "not run, packet ready",
+  "character": "not run, packet ready"
+ },
+ "generated_images": [
+  "after2/assets/hero-night.webp (and hero-night-768.webp; source design-soul-2/work/gen-hero-night.png): hero; a vast empty dark navy office hall at night, one cone of cool blue light from the ceiling onto a polished floor, a coral horizon through the windows, glossy 3D render, volumetric haze, no people, text, logos or sparkles",
+  "after2/assets/close-dawn.webp (source design-soul-2/work/gen-close-dawn.png): closing band; an empty office hall at first light seen low from the floor, a run of windows onto a city at a coral sunrise under navy sky, cool blue interior, glossy render, no people, text or logos"
+ ],
+ "hypotheses": [
+  "Okta would accept generated atmosphere on its home page if it shows no people (it already uses Midjourney art and discloses it)",
+  "This quarter's home-page visitor arrives asking about AI agents",
+  "A first screen that is mostly dark reads as serious, not threatening, to an enterprise buyer",
+  "Okta's founding belief ('To get security right, you have to get identity right') steers emphasis; it is not used as copy"
+ ],
+ "absent": [
+  "Okta's licensed faces SeasonMix and Aeonik (free stand-ins used)",
+  "a real photograph of an Okta office at night",
+  "the content of four blog topic tabs (they link to the blog)",
+  "the cookie-consent script (Cookie Preferences is a disabled button)",
+  "the names behind 'Fortune 100s, governments'",
+  "any customer quote"
+ ],
+ "changed_copy": [
+  {
+   "before": "Some images on this page were generated using the AI tool Midjourney and are used for illustrative purposes.",
+   "after": "Some images on this page were generated using an AI image tool and are used for illustrative purposes."
+  },
+  {
+   "before": "OKTA SECURES AI / PRODUCT INNOVATION / OKTANE 2026 (carousel tabs, tracked caps)",
+   "after": "Okta secures AI / Product innovation / Oktane 2026 (sentence case, as still entries)"
+  },
+  {
+   "before": "BLUEPRINT ALLIANCE / AGENT SSO / OKTA SECURES AI (blog tags, tracked caps)",
+   "after": "Blueprint Alliance / Agent SSO / Okta secures AI"
+  },
+  {
+   "before": "Read more / Read more",
+   "after": "Read more / Read more (visible text unchanged; hidden suffix names the Gartner and Forrester reports)"
+  }
+ ],
+ "dropped_content": [
+  "OKTANE ON DEMAND (the label above the Oktane carousel slide; an eyebrow under Hallmark Floor 9)",
+  "the carousel's autoplay and pause control (the three stories are now still and all visible)",
+  "the Contact sales button repeated on slides two and three (Contact sales stays in the hero and nav)"
+ ],
+ "misses": [
+  "Blind judge, blind reader and character check not run: no subagent tool; packet ready in design-soul-2/readback/",
+  "Hallmark hero and finish reviews were in-thread, not fresh context",
+  "Middle of the page (identity kinds, analysts, reading) is competent and quiet; the idea carries there only as daylight; the kinds rows are close to Hallmark's 'rows of label and value between hairlines'",
+  "The stories row under the hero reads adrift on a large night area",
+  "Both pictures are generated and need the owner's approval; ?art=owner puts the owner's own Midjourney hero back in the slot",
+  "Contrast of the unlit words where the light cone passes behind them was measured clear at 1280 and 1440 by sloplint but not at every width",
+  "Two link targets on the Oktane story (Watch now, Read the highlights) inferred from the order of links in the live HTML",
+  "Cohort still lacks Ping, Auth0, CyberArk and SailPoint captures (network)",
+  "Not tested with real visitors"
+ ],
+ "skill_feedback": [
+  "character.md's 'a version exists with the subject's own art in the slot' is easy to satisfy on paper; say how (a URL switch, a second file) so the owner can compare in one click. I used ?art=owner.",
+  "The deal fought the signature on two of three sketches (light neutral ground for an amplify-night subject; a condensed grotesque against a kept serif). The deal should read the character ledger's Amplify rows and not deal their opposite, or say plainly that the ledger outranks the deal for ground.",
+  "The skill says generated pictures are illustrative only and a place may not be presented as the subject's; an empty office at night sits on that line. A sentence on generic interiors would help.",
+  "The finish review's 'Carried: the idea lives in the hero and stops there' is the most useful question in round 2 and it comes last; move it into the plan stage (composition.md) so each storyboard row names how it carries the device.",
+  "Hallmark's lint measured a closed details menu as overflowing at 375; worth a note in builders.md that a closed disclosure needs display:none for the render tier."
+ ]
+}
