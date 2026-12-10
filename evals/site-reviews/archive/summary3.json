@@ -30,25 +30,22 @@
   "collections with item counts (amplified as a ledger)",
   "Please Don't Scroll Past This (top strip and amplified ending)",
   "About, Blog, Help, Donate in the first screen",
-  "Terms of Service line"
+  "Terms of Service line",
+  "Advanced Search link (restored)",
+  "the site's serif INTERNET ARCHIVE wordmark SVG (restored)",
+  "collection thumbnails (the archive's own, restored)"
  ],
  "cut_or_merged": [
   "large columns logo in the white card (duplicate of the bar logo)",
   "colours of the media icons",
-  "collection thumbnails and tile grid, rebuilt as a ledger of 12 real counts",
   "help carousel, merged into the Save Page Now section",
   "large donation banner, split into a top line and the ending",
   "Events, Projects, Contact, Jobs, Volunteer moved to the footer via 'More'",
-  "spaced-caps wordmark lockup, set as sentence-case type because of Hallmark gate 67"
+  "collection tile grid, rebuilt as a time line of 12 collections with their own thumbnails"
  ],
  "pictures": [
   {
-   "file": "after3/assets/ia-logo.svg",
-   "how": "real",
-   "prompt": ""
-  },
-  {
-   "file": "after3/assets/wayback-logo-small.png",
+   "file": "after3/assets/ia-logo.svg, ia-wordmark.svg, wayback-logo.svg",
    "how": "real",
    "prompt": ""
   },
@@ -56,18 +53,25 @@
    "file": "after3/assets/icon-*.svg (9)",
    "how": "real",
    "prompt": ""
+  },
+  {
+   "file": "after3/assets/thumbs/*.jpg (12, from archive.org/services/img)",
+   "how": "real",
+   "prompt": ""
   }
  ],
  "builder": "hallmark",
- "lint": "sloplint --render: 1 FAIL, 3 WARN, 8 WAIVED, 1 ANSWERED, 1 DISMISSED. FAIL 58 (110 words on the first screen, Floor) overridden: the first screen carries the Keep list and the owner's words. Waived 39b (72px Wayback field is the figure), 49b (blog titles kept whole). Dismissed F4. Answered F15. First run was 44 FAIL, 21 REFLEX, 9 WARN, mostly tokens, spacing scale, focus rings on dark bands, container cap, phone overflow.",
- "fresh_eyes": "not run, packet ready",
- "revision": "",
+ "lint": "sloplint --render after revision: 1 FAIL, 3 WARN, 8 WAIVED, 1 ANSWERED, 1 DISMISSED. FAIL 58 (111 words on the first screen, Floor) overridden: the first screen carries the Keep list and the owner's words. Waived 39b (the 72px Wayback field is the figure) and 49b (blog titles kept whole). Dismissed F4. Answered F15. The first run had 44 FAIL, 21 REFLEX and 9 WARN, mostly tokens, spacing scale, focus rings on dark bands, container cap and phone overflow.",
+ "fresh_eyes": "composed. Three changes: 1) rebuild the collections frame in the motif with pictures (on the time rule, a tick where each began, a bar for count, the old thumbnails, drop the repeated big number, let 1T lead); 2) show the four archive.org captures as real screenshots under the peak ticks; 3) one grid and no hairlines (peak rule inside the margins, 'next' inside or dashed, no row rules, Go and Save the same red, close the dead band under the fold, a sharp Wayback logo). Protect: the timestamp device and the yellow ending.",
+ "revision": "1 done with real data: the collections hang on a vertical time line, each with its 14-digit creation stamp from archive.org metadata (publicdate), its own archive.org thumbnail and a linear count bar; the repeated 4,751,728 is removed; 1T web pages leads the first-screen counts. 2 declined: web.archive.org resets every connection from this environment, so no real capture could be fetched, and a drawn or generated capture would be a fake screenshot; the captures stay links. 3 done except one item: the peak rule is inside the margins with a 1996 start tick; 'next' is a dashed continuation inside the margin; row rules are removed from news, help and collections; the fold's dead band is closed; the page's own Wayback SVG replaces the PNG. Declined: Go in red, because red means saved and Go is a search. Also: Advanced Search and the site's serif wordmark SVG restored, Donate on the phone bar, credit-line contrast raised. Strip: 6 to 7 frames, frame 2 now visibly in the motif; consolidation 0.22 to 0.25.",
  "not_checked": [
   "search sin parameter values and the Wayback /web/*/ query form not submitted",
-  "news and collection links go to index pages, not the individual items",
   "19970126045828 taken as oldest from the availability API 'closest' answer; CDX not reachable",
   "no screen reader pass; focus and contrast checked by lint only",
-  "look.js on the live page needed a patched copy (shadow DOM); before type readings are empty"
+  "look.js on the live page needed a patched copy (shadow DOM); before type readings are empty",
+  "news links go to the blog index, not the individual posts",
+  "collection publicdate read as creation on archive.org; not the date the material was gathered",
+  "real Wayback capture images not fetched: web.archive.org unreachable from here"
  ],
  "skill_notes": {
   "helped": [
@@ -75,14 +79,16 @@
    "material.md's 'the sentence only they say' and 'native object' pointed straight at the 14-digit capture timestamp, which became the whole page.",
    "Keep with 'prominence is part of what you keep' stopped me from deleting the donation banner; splitting it into a top line and the ending became the first/last frame pair.",
    "'Nothing false' pushed me to query the real availability API for captures of archive.org instead of drawing a fake histogram; the peak is built from real timestamps.",
-   "The beat table's ground/density/view columns made the tempo checkable before building; the strip matched the table first time."
+   "The beat table's ground/density/view columns made the tempo checkable before building; the strip matched the table first time.",
+   "The critique's 'protect' plus the True-list rule shaped the revision: the critic's best idea (show the captures) was declined rather than faked, and the collections change found a real per-item timestamp (publicdate) that put the motif into the dullest frame."
   ],
   "unclear_or_missing": [
    "Kind of page: the archive home is a tool, a directory and an appeal at once. score.md says a list or tool page has no story, but it also needs a first screen that is a working tool. I had to guess 'narrative with a tool first screen'; the skill could name that hybrid.",
    "look.js crashes on shadow-DOM pages (empty blocks array, [0][0] on undefined). The skill gives no fallback; I patched a copy in the scratchpad.",
    "The skill's own motif (a stamp, mono identifiers, labels above headings) collides with Hallmark's Spent list and Floor gates 54/64/67 (eyebrows, mono labels, tracked caps). builders.md says the subject wins, but Floor gates cannot be waived, so the conflict has no recorded way out; I avoided it by placing stamps on the axis and set the wordmark in sentence case, which weakened a Keep item.",
    "Hallmark Floor 58 (80 words per screen) cannot be waived, while builders.md says word budgets yield to the score and Keep list. The skill should say how to record a Floor override.",
-   "The critique packet asks for the old page's five look.js images, but on a lazy-loading page the old strip is mostly blank frames; no guidance on using the supplied before captures instead."
+   "The critique packet asks for the old page's five look.js images, but on a lazy-loading page the old strip is mostly blank frames; no guidance on using the supplied before captures instead.",
+   "critique.md says nothing about a change that is right but blocked by the environment (here, real captures unreachable). I declined it in writing; the skill could name 'blocked, not declined' as its own outcome."
   ],
   "ignored": [
    "pictures.md not read: the page has no pictures beyond logos and icons, so the step did not apply.",

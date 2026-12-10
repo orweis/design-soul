@@ -184,10 +184,23 @@ None. pictures.md not read: the score places no picture. The register lines are 
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run, packet ready (`design-soul-3/critique/`) | | | |
+| 1 | composed (middle frames 3, 4, 6 still a stack) | 1. Redraw frame 3 as the register in the hero's columns, agent row heaviest; set Latest on the same grid with dates. 2. Proof concrete: real customer logo row, McLaren figure in the display face; delete 'Also', the customer column and '(read December 2026)'; say 'illustration' once. 3. Space and edges: fold the silent sentence into the Blueprint entry and halve that band, merge the near-identical navies and greys, pull row labels to x=64, close the dead space atop frame 2, keep field labels on phone rows | the register as spine: ghost rows and lit support-assistant (frame 1), the single red Denied (frame 5), the closing table with the `you` row | see revision below |
 
 Self-check (not evidence; answered cold from the strip and squint):
 - Reach (Q2): the register line is visible in frames 1, 2, 4, 5, 7 and the footer; frame 3 (three kinds) carries it in rules and fields but could be lifted to another site; frame 6 (latest) is the most generic.
 - Figure (Q3): frame 1 headline; frame 2 the named record; frame 3 the three names, equal weight on purpose; frame 4 "100%"; frame 5 "Denied"; frame 7 the headline then the dashed "you" line.
 - Tempo (Q6): it moves on ground and scale; turn and peak at frame 5. Frames 6 and 7 (latest, and the light half of frame 5's silent beat) are the closest to interchangeable.
 - Ending (Q7): frame 1 and frame 8 share composition (headline top left, register at the foot), invert the ground, and the dashed lines become one dashed line labelled "you".
+
+### Revision 1 (after fresh eyes)
+
+Draft captures kept in `design-soul-3/draft/`.
+
+1. Done: beat 3 is now a register table in the hero's columns (shared column widths across all three registers). Agentic identity is first, largest and lit; Workforce and Customer are smaller, with muted fields. Field values are example values. "Latest" sits on a three-column grid with labels at x=64. Declined: dates on the news entries. I hold no verified dates for them, and inventing them breaks the True list.
+2. Done: one quiet row of the six real customer logo files from okta.com (McLaren, PGA, Hitachi, Booking.com, Mars, FedEx), shown in one colour by CSS filter. The files are not redrawn. "100%" is now in the display face. "Also", the customer column and the dot column are cut. Partly declined: the integrations count keeps its date, rephrased as "as of December 2026", because material.md requires a changing count to carry its date. The example note is cut from the close-up, the refusal record and the ending. It stays once in the first-screen caption and once in the footer, so a reader sees it before the first example.
+3. Done: the silent-sentence screen is gone. "No one can secure the agentic future alone." now heads the Latest register, above the Blueprint Alliance entry, on the 64 edge. The silent beat is the half screen of daylight under "Denied". Beats 2 and 3 now share one navy, and beats 5 and 7 share one grey: grounds went from night, navy, navy, dusk, day, day, white to night, navy, dusk, day, white. The close-up `?` record now sits level with its headline. On the phone every register cell carries its field label.
+Also: the stray red dot by "Denied" is removed, and the refusal record's decision field says "denied" in red, not "example". The `you` row's decision says "Pending". The ending reads "Out of the shadows. Except you." Search and the locale are back in the utility bar.
+
+| Run | Squint | Strip | Change |
+|---|---|---|---|
+| 4 (revision) | unchanged first screen; headline is the figure, register band below | value by frame 0.0 0.1 0.1 0.1 0.9 0.9 1.0: one rise, one cut. Frame 3 is now visibly a table with one heavy row. Frame 4 has the logo row and the big figure. Frame 6 is a heading plus register, not a hole. Left edges per screen [1,2,1,2,1,2,1] (draft [1,3,3,2,2,2,1,1]). 7.1 screens, down from 7.3 | as above. Density range is 0.07, still one texture; tempo is carried on ground and scale |

@@ -10,6 +10,8 @@ Playground
 GitHub
 Slack
 1
+package opa.home
+2
 false
 Open Policy Agent.
 default allow := false
@@ -18,11 +20,7 @@ OPA decouples policy decision-making from policy enforcement.
 
 Open the Playground
 Read the docs
-2
-
-allow if {
-
-Your software sends JSON. A Rego policy sends back the decision.
+Your software sends JSON. Rego sends back the decision.
 input.json, edit me
 {
 "account": { "state": 
@@ -54,42 +52,44 @@ true
 data.payments.allow
 true
 
-Every line must hold. Change the input.
+Change the input.
 
 Why decouple policy
 3
 true
 decoupled
+:= true
 
-Policy lives apart from application logic. Security and platform teams centrally manage shared policies; developer teams extend them as needed.
+Policy lives apart from application logic: platform teams manage shared policies, developer teams extend them.
 
 4
 true
 in_memory
+:= true
 
 Rego is built for speed. By operating on pre-loaded, in-memory data, OPA acts as a fast policy decision point for your applications.
 
 5
 true
 audited
+:= true
 
 OPA generates audit trails for every policy decision, which supports auditing and compliance and lets decisions be replayed for analysis or debugging.
 
 OPA introduction video
 KubeCon maintainer talk
 6
-
+#
 Policy decisions are not limited to simple yes/no or allow/deny answers.
 
-The same engine answers every point that enforces.
-
-You can use OPA to enforce policies in applications, proxies, Kubernetes, CI/CD pipelines, API gateways, and more. Examples from openpolicyagent.org.
+You can use OPA to enforce policies in applications, proxies, Kubernetes, CI/CD pipelines, API gateways, and more.
 
 Agent tool calling
 Kubernetes
 Envoy
 API
 data.coding.tools.deny
+deny
 "Tool Bash is not allowed"
 "WebFetch can only load from HTTPS URLs"
 policy.rego
@@ -130,47 +130,44 @@ Open in the Playground
 
 Excerpt: the full policy also limits WebSearch results and timeouts.
 
+Open Policy Agent is a Cloud Native Computing Foundation Graduated project, used across the industry
 7
-Open Policy Agent is a Cloud Native Computing Foundation Graduated project.
-Allstate
-Atlassian
-Bankdata
-Bloomberg
-BNY
-Capital One
-Cisco
-Goldman Sachs
-Intuit
-Marsh McLennan
-Pinterest
-SugarCRM
-T-Mobile
-Tripadvisor
-Vodafone
-Zalando
 
-The organisations whose logos appear on the openpolicyagent.org home page, read December 2026.
-
-OPA at KubeCon + CloudNativeCon North America 2026. See the schedule
+cncf_status := "graduated"
 
 8
-allow if {
-9
-play_with_rego
+16
 
-Write your first Rego policy in the Playground.
+# Organisations featured on the OPA home page
+
+adopters := {
+  "Allstate", "Atlassian", "Bankdata", "Bloomberg",
+  "BNY", "Capital One", "Cisco", "Goldman Sachs",
+  "Intuit", "Marsh McLennan", "Pinterest", "SugarCRM",
+  "T-Mobile", "Tripadvisor", "Vodafone", "Zalando"
+}
+9
+
+# OPA at KubeCon + CloudNativeCon North America 2026: see the schedule
 
 10
-join_slack
-
-Talk to other users and maintainers.
-
+allow if {
 11
-contribute
+input.play_with_rego
 
-Get involved with the project on GitHub.
+Write your first policy.
 
 12
+input.join_slack
+
+Talk to users and maintainers.
+
+13
+input.contribute
+
+Get involved on GitHub.
+
+14
 
 }
 

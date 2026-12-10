@@ -175,8 +175,11 @@ Never in them: generated pictures, other companies' logos, screenshots, faces.
 |---|---|---|---|
 | 1 | headline the one figure, hung left; quiet right two fifths (largest quiet rect 0.39, consolidation 0.5) | dark turn at frame 6, yellow peak at 8 to 9, silent 7; frames 4 and 5 (teams, compare) read alike | nav actions stopped short of the right edge (nav not pushed); CTA under the 1280x800 fold; phone gutter stuck at 64px because my :root overrode the scaffold's media query; rows stacked three lines deep on the phone; headline broke mid-sentence ("identity. Govern"); turn defaulted to the empty "no policy" state so its figure was three comment lines |
 | 2 | same figure; three masses | same arc; the policy file now fills the turn | nav pushed right; hero tightened; gutter tokens left to the scaffold; phone rows kept on one line (auto columns); each headline sentence held whole; turn defaults to "+ owner rule" (file with its new lines marked, response half allowed); compliance names as separate items; eyebrows under the component names moved below them (Hallmark 54); focus rings 3:1 on every ground; spacing to the token scale; policy file set at 20px |
+| 3 (after fresh eyes) | headline and ledger now read as one two-part figure; quiet rectangle fell from 0.39 to 0.15 and consolidation from 0.5 to 0.22. This is expected: the critic asked to fill the dead right half | the strip still turns at the dark band and peaks at the yellow; frames 4 and 5 are now one ledger and one table, not three equal blocks; proof is one frame (logo row, one large quotation, three small on one grid) instead of two piles; density range up from 0.2 to 0.26 | see the Fresh eyes table. Draft captures are kept in `design-soul-3/draft/` for comparison |
 
-Hallmark lint, final: `0 FAIL, 3 WARN, 4 WAIVED, 1 ANSWERED, 4 NOTE`. WARNs confirmed: 23 (yellow full bleed at the peak: the planned rule break), 25 (silent beat measure 24ch: one sentence), 42 (four link columns in the footer: carried from cerbos.dev). Waived: 1 (Poppins, the subject's face), 59 (eleven sections: the score), 71 (mono decision line sits above each head by design), 77 (the silent beat). NOTE 58 word budget (1198 words against 450): not cut; the policy file, response, decision rows and quotations are evidence.
+Lint after revision: `0 FAIL, 4 WARN, 5 WAIVED, 3 NOTE`. New WARN F17: the closing headline sits in six columns over four lines, on purpose, to mirror the opening. Waiver 64 is now accepted because the mono face sits on `--font-outlier`.
+
+Hallmark lint, draft: `0 FAIL, 3 WARN, 4 WAIVED, 1 ANSWERED, 4 NOTE`. WARNs confirmed: 23 (yellow full bleed at the peak: the planned rule break), 25 (silent beat measure 24ch: one sentence), 42 (four link columns in the footer: carried from cerbos.dev). Waived: 1 (Poppins, the subject's face), 59 (eleven sections: the score), 71 (mono decision line sits above each head by design), 77 (the silent beat). NOTE 58 word budget (1198 words against 450): not cut; the policy file, response, decision rows and quotations are evidence.
 
 Self-check (not fresh eyes), reading the strip cold:
 - Reach (q2): the idea visibly works in frames 1, 2 (rule: none yet), 4 to 5 (allow column), 5 to 6 (struck vs marked table), 6 to 7 (policy and response), 8 to 9 (revoked row), 11 (answered rows). Frames 3 (architecture) and 10 (quotations) could sit on another site with light changes.
@@ -189,3 +192,64 @@ Self-check (not fresh eyes), reading the strip cold:
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
 | 1 | composed | 1. Make the ledger the figure of the first screen (right half, twice the size, strike on the effect not the nouns, close the dead band). 2. Make frames 10 and 11 one shaped proof frame: logo row, one display quotation, three small on one grid, compliance and awards folded in. 3. Merge the three team lists into one nine-row ledger with the team as principal; take the yellow off every row. | the ledger arc: struck deny table, live rule toggles, deny revoked, the same table answered | all three made. Change 1 done with a hollow deny cell instead of striking the effect word, because a struck "deny" reads as "not denied". Also fixed: phone menu, deny alignment, arrow collision, ragged YAML highlight, closing ledger made as large as the opening one, peak mascot reduced so the revoke rows lead, caption wording. Declined: product screenshots of Hub (none captured; a drawing would pass for one) and testimonial faces (kept the page free of faces; the logos carry the proof). |
+
+
+## Summary
+
+Status: revised once after fresh eyes (round 1, verdict *composed*). No second round has been run.
+
+**Idea.** Nothing is allowed until a policy says so, so the page opens with every request denied and grants itself rule by rule.
+
+**Rules.**
+- Shape: the decision row (principal, action, resource, effect).
+- Behaviour: the effect cell is hollow until a rule fills it yellow. Strike-through means only "taken away", in two places: the generic column and the revoked row.
+- Limit: Poppins and JetBrains Mono; ink, paper and one yellow; no cards, icons or gradients.
+- Signal: yellow #FFC11E means "a policy allowed this". One red, used once, means "revoked".
+- Voice: plain, in the request's terms.
+
+**Story.** Authorization used to be scattered if-statements. Then more kinds of identity started asking for things. Cerbos takes the question out of the code and denies by default. Each team gets what it needs, and one YAML rule changes the answer. An agent that goes beyond its scope is revoked in seconds through policy, and every decision is logged. The opening's requests end up answered.
+
+**Turn and peak.**
+- Turn: beat 6, the dark band. The real quickstart policy file and its response, with steps to try.
+- Silent beat: beat 7, one sentence.
+- Peak: beat 8, a yellow full bleed. The example agent's allowed row is struck in red and becomes "deny, revoked", set large. The mascot sits cropped in the lower right.
+- Ending: the first screen's ledger returns at the same size and position, answered allow, allow, deny, under "Every identity authorized. Every action governed."
+
+**Kept.** The mascot, the yellow, the live Christmas wordmark, Poppins, the headline, both first-screen actions, the GitHub count, the ebook bar, the nine team benefits, the four gaps, the architecture, the comparison table, four quotations, the customer logos (eight real files from cerbos.dev, one row), compliance names, awards and AuthZEN.
+
+**Cut or merged.**
+- "100x faster launch" and "Skip the 12 months": the page gives no source for either number.
+- The quotation carousel: four quotations instead of twelve repeated three times.
+- Badge images and integration logo grids: names set in type instead.
+- The use-case and deployment matrices: one line each.
+- The hero tabs: merged into one nine-row ledger.
+
+**Fresh eyes, round 1.** Verdict: *composed*. The three changes:
+1. Make the ledger the figure of the first screen.
+2. Make one shaped proof frame.
+3. Merge the team lists into one ledger without yellow.
+
+All three were made. In change 1, a hollow deny cell is used instead of striking the effect word. A struck "deny" would read as "not denied", and the critic's real point was to stop striking the nouns. Also fixed:
+- a phone menu, so every nav link and action is reachable;
+- the deny cells' alignment;
+- the arrow collision in the architecture;
+- the ragged YAML highlight;
+- the closing ledger, now as large as the opening one;
+- the peak mascot, made smaller so the revoke rows lead;
+- caption wording: "Example requests, as in the diagram on cerbos.dev." and "What each Cerbos decision record holds."
+
+Declined:
+- A Hub product screenshot: none was captured, and a drawing could pass for one.
+- Testimonial faces: the logos and names carry the proof without them.
+
+**Pictures.** No generated pictures. Cerbos' own wordmark and mascot SVGs, plus eight customer logo SVGs from cerbos.dev/assets/customer-logos-new/. The customer logos are shown greyscale with a CSS filter; the files themselves are unaltered.
+
+**Builder.** Hallmark custom route. Final lint: 0 FAIL, 4 WARN, 5 WAIVED, 3 NOTE.
+
+**Not checked.**
+- Contrast beyond Hallmark's render tier. The grey outline of the deny cell and the greyscale logos are the closest calls.
+- A screen reader.
+- Browsers without `:has()`.
+- Deep links.
+- Whether the eight logo companies are current customers: they appear in the live page's marquee as of 2026-12-10.
+- The quickstart text is quoted from PDP 0.58.0 docs.

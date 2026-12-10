@@ -15,8 +15,8 @@
 <header class="g-dark">
   <div class="topbar">
     <div class="in">
-      <p>&gt; Base Layer EP 06: Ari Shamash on Your Agent Shouldn’t Have Your Password <a href="https://authzed.com/podcast">listen now</a></p>
-      <p>&gt; <a href="https://github.com/authzed/spicedb">github.com/authzed/spicedb</a> ★ 7,270 <span>(read 10 Dec 2026)</span></p>
+      <p>&gt; Base Layer EP 06<span class="long">: Ari Shamash on Your Agent Shouldn’t Have Your Password</span> <a href="https://authzed.com/podcast">listen now</a></p>
+      <p>&gt; <a href="https://github.com/authzed/spicedb">github.com/authzed/spicedb</a> ★ 7,270 stars, Dec 2026</p>
     </div>
   </div>
   <nav class="nav" aria-label="Main">
@@ -30,6 +30,19 @@
       <li><a href="https://authzed.com/pricing">Pricing</a></li>
       <li><a href="https://authzed.com/changelog">What’s new</a></li>
     </ul>
+    <details class="menu">
+      <summary>Menu</summary>
+      <ul>
+        <li><a href="https://authzed.com/products/authzed-cloud">Platform</a></li>
+        <li><a href="https://authzed.com/products/authzed-dedicated">Deploy</a></li>
+        <li><a href="https://authzed.com/use-cases">Use cases</a></li>
+        <li><a href="https://authzed.com/blog">Resources</a></li>
+        <li><a href="https://authzed.com/docs">Docs</a></li>
+        <li><a href="https://authzed.com/pricing">Pricing</a></li>
+        <li><a href="https://authzed.com/changelog">What’s new</a></li>
+        <li><a href="https://app.authzed.com/">Sign in</a></li>
+      </ul>
+    </details>
     <div class="right">
       <a href="https://app.authzed.com/">Sign in</a>
       <a class="hop-link" href="https://authzed.com/call">Book a demo <span class="fill" aria-hidden="true"></span></a>
@@ -72,13 +85,13 @@
       <div class="idps">
         <p><strong>Define permissions once; enforce them everywhere.</strong></p>
         <p>Who each user is still comes from your identity provider: Okta, Auth0, Entra ID, Cognito.</p>
-        <span class="illus">the questions are illustrative</span>
       </div>
+      <p class="honest">The checks, schemas and code on this page are examples, written in SpiceDB’s own notation.</p>
     </div>
   </section>
 
   <!-- 3. until: the walk -->
-  <section class="stretch b-walk g-dark-2" aria-labelledby="h-walk">
+  <section class="stretch b-walk g-dark" aria-labelledby="h-walk">
     <div class="wrap">
       <span class="node lead-node" aria-hidden="true"></span>
       <div class="head">
@@ -109,7 +122,6 @@ definition document {
 <span class="c">// relationships</span>
 team:engineering#member@user:emilia
 document:readme#editor@team:engineering#member</pre>
-        <span class="cap">Example from the SpiceDB documentation, Relationships</span>
       </div>
       <div class="actions">
         <a class="hop-link" href="https://authzed.com/spicedb">Explore SpiceDB <span class="fill" aria-hidden="true"></span></a>
@@ -118,28 +130,21 @@ document:readme#editor@team:engineering#member</pre>
     </div>
   </section>
 
-  <!-- 4a. because of that: guarantees -->
+  <!-- 4. because of that: what one schema guarantees and covers -->
   <section class="stretch b-guard g-dark" aria-labelledby="h-guard">
     <div class="wrap">
       <span class="node" aria-hidden="true"></span>
-      <h2 id="h-guard" class="visually-hidden">What SpiceDB guarantees</h2><span class="edge lab" aria-hidden="true">#guarantees</span>
-      <div class="revoke" aria-label="Illustration: the membership relationship is deleted, and the next check returns no permission">
+      <h2 id="h-guard" class="visually-hidden">What SpiceDB guarantees, and what it covers</h2><span class="edge lab" aria-hidden="true">#guarantees</span>
+      <div class="revoke" aria-label="The membership relationship is deleted, and the next check returns no permission">
         <p class="row"><span class="struck">team:engineering#member@user:emilia</span><span class="note">deleted</span></p>
         <p class="row"><span>check document:readme#editor@user:emilia</span><span class="arrow">→</span><span class="answer-no">NO_PERMISSION</span></p>
       </div>
       <ul class="guarantees">
-        <li><div><h3>No stale permissions</h3></div><p>SpiceDB eliminates an entire class of security bugs from stale permission caches. ZedTokens guarantee consistent permission reads, so a user who just lost access cannot slip through on a cached result.</p></li>
-        <li><div><h3>Never the bottleneck</h3></div><p>Most optimized production deployments achieve sub-25ms permission checks at millions of queries per second.</p></li>
-        <li><div><h3>Authorization as code</h3></div><p>Authorization logic is version-controlled, testable, and reviewable like code, not tribal knowledge embedded in application layers.</p></li>
+        <li><h3>No stale permissions</h3><p>ZedTokens guarantee consistent permission reads, so a user who just lost access cannot slip through on a cached result.</p></li>
+        <li><h3>Never the bottleneck</h3><p>Most optimized production deployments achieve sub-25ms permission checks at millions of queries per second.</p></li>
+        <li><h3>Authorization as code</h3><p>Authorization logic is version-controlled, testable, and reviewable like code.</p></li>
       </ul>
-    </div>
-  </section>
-
-  <!-- 4b. because of that: use cases, each its own path -->
-  <section class="stretch b-cases g-dark" aria-labelledby="h-cases">
-    <div class="wrap">
-      <span class="node" aria-hidden="true"></span>
-      <h2 id="h-cases">Every authorization use case. One system.</h2><span class="edge lab" aria-hidden="true">#covers</span>
+      <div class="cases-top"><span class="node" aria-hidden="true"></span><span class="edge lab" aria-hidden="true">#covers</span><h3 class="cases-head" id="h-cases">Every authorization use case. One system.</h3></div>
       <div class="cases">
         <div class="group">
           <p class="gname">collaborate</p>
@@ -152,7 +157,6 @@ document:readme#editor@team:engineering#member</pre>
           <p class="gname">govern</p>
           <ul>
             <li><a href="https://authzed.com/use-cases/customer-managed-permissions">Customer-managed permissions</a><span class="tuple">org#admin → role#member → user</span><p>Enterprise customers expect to manage their own access.</p></li>
-            <li><a href="https://authzed.com/use-cases/replacing-legacy-authorization">Replacing legacy authorization</a><span class="tuple">CheckPermission(resource#permission@subject)</span><p>Stop maintaining authorization code and start building features.</p></li>
           </ul>
         </div>
         <div class="group">
@@ -162,16 +166,8 @@ document:readme#editor@team:engineering#member</pre>
             <li><a href="https://authzed.com/use-cases/permission-aware-lists">Permission-aware lists &amp; search</a><span class="tuple">LookupResources(document, view, user)</span><p>Show users only what they’re allowed to see. Instantly.</p></li>
           </ul>
         </div>
-        <span class="illus">paths are illustrative schema shapes</span>
+        <p class="legacy"><a href="https://authzed.com/use-cases/replacing-legacy-authorization">Replacing legacy authorization</a>: stop maintaining authorization code and start building features.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- 5. silent -->
-  <section class="stretch b-silent g-dark" aria-label="Pause">
-    <div class="wrap">
-      <span class="node asked" aria-hidden="true"></span>
-      <p>Before support-bot runs a tool, check that it may.</p>
     </div>
   </section>
 
@@ -179,6 +175,7 @@ document:readme#editor@team:engineering#member</pre>
   <section class="peak g-paper" aria-labelledby="h-found">
     <div class="wrap">
       <h2 id="h-found" class="visually-hidden">The answer</h2>
+      <p class="pause">Before support-bot runs a tool, check that it may.</p>
       <p class="check">check tool:search_docs#invoke@agent:support-bot</p>
     </div>
     <div class="path" aria-hidden="true"><span class="s1"></span><span class="s2"></span><span class="s3"></span></div>
@@ -238,7 +235,6 @@ if (permissionship !== HAS_PERMISSION) {
     "agent:support-bot can't invoke tool:search_docs",
   );
 }</pre>
-        <span class="cap">Shortened from the code sample on authzed.com</span>
       </div>
     </div>
   </section>
@@ -249,16 +245,18 @@ if (permissionship !== HAS_PERMISSION) {
       <span class="node" aria-hidden="true"></span>
       <h2 id="h-run">You own the product. We run the authorization.</h2><span class="edge lab" aria-hidden="true">#runs</span>
       <p class="lead">AuthZed removes authorization bottlenecks so teams can innovate and scale without building or maintaining permissions themselves.</p>
-      <ul class="features">
-        <li><h3>A proven authorization engine</h3><p>Built on the same principles that power Google Drive and Cloud IAM. You don’t build it, and you don’t maintain it.</p></li>
-        <li><h3>Automated updates and patches</h3><p>Updates, datastore migrations and critical security patches, run by AuthZed. No change-window war room.</p></li>
-        <li><h3>Audit logging</h3><p>Every permission check and policy change is logged, so compliance teams get their evidence trail.</p></li>
-        <li><h3>Stop carrying the pager</h3><p>AuthZed operates your permissions systems in production, so your team stops owning authorization operations.</p></li>
-      </ul>
-      <blockquote class="pager">
-        <p>“One of the beautiful things about SpiceDB is that we’re using the SaaS option so that we’re not carrying the pagers for the authorization itself.”</p>
-        <footer>Adam Safran, API Services Team Lead, Turo. <a href="https://authzed.com/customers/turo">Turo’s authorization journey</a></footer>
-      </blockquote>
+      <ol class="runpath" aria-label="What AuthZed operates along the path of every check">
+        <li><span class="node asked" aria-hidden="true"></span><span class="tuple">check tool:search_docs#invoke@agent:support-bot</span><span class="why">your service sends the check</span></li>
+        <li><span class="node" aria-hidden="true"></span><h3>A proven authorization engine answers it</h3><p>Built on the same principles that power Google Drive and Cloud IAM. You don’t build it, and you don’t maintain it.</p></li>
+        <li><span class="node" aria-hidden="true"></span><h3>Every check and policy change is logged</h3><p>Compliance teams get the evidence trail they need without instrumenting individual services.</p></li>
+        <li><span class="node" aria-hidden="true"></span><h3>Updates, migrations and security patches are run by AuthZed</h3><p>No change-window war room.</p></li>
+        <li><span class="node found" aria-hidden="true"></span><h3>AuthZed carries the pager</h3><p>AuthZed operates your permissions systems in production, so your team stops owning authorization operations.</p>
+          <blockquote class="pager">
+            <p>“One of the beautiful things about SpiceDB is that we’re using the SaaS option so that we’re not carrying the pagers for the authorization itself.”</p>
+            <footer>Adam Safran, API Services Team Lead, Turo. <a href="https://authzed.com/customers/turo">Turo’s authorization journey</a></footer>
+          </blockquote>
+        </li>
+      </ol>
       <div class="actions">
         <a class="hop-link" href="https://authzed.com/call">Book a demo <span class="fill" aria-hidden="true"></span></a>
       </div>
@@ -270,27 +268,26 @@ if (permissionship !== HAS_PERMISSION) {
     <div class="wrap">
       <span class="node" aria-hidden="true"></span>
       <h2 id="h-voices">You’re in great company.</h2><span class="edge lab" aria-hidden="true">#trusts</span>
-      <div class="voices">
-        <blockquote class="big">
-          <p>“SpiceDB inspired the most confidence. There was so much documentation. We were impressed by the faithfulness to the Zanzibar paper and by the team behind SpiceDB.”</p>
-          <footer>Braden Groom, Staff Engineer, Reddit</footer>
-        </blockquote>
-        <div class="small">
-          <blockquote>
-            <p>“We decided to buy instead of build early on. This is an authorization system with established patterns.”</p>
-            <footer>Member of Technical Staff, OpenAI</footer>
-          </blockquote>
-          <blockquote>
-            <p>“Vendor lock-in was an issue and openness was another issue. The open source part of SpiceDB was very attractive.”</p>
-            <footer>Santiago Jimenez Giraldo, Infrastructure Software Engineer, Redpanda</footer>
-          </blockquote>
-          <blockquote>
-            <p>“I wanted something that wasn’t coupled to an identity provider, had proven scalability that could sustain any growth our product experienced.”</p>
-            <footer>Gautam Pachnanda, Principal Engineer, Matillion</footer>
-          </blockquote>
-        </div>
+      <ul class="voices">
+        <li><span class="node" aria-hidden="true"></span><img class="subj" src="assets/reddit.svg" alt="Reddit" width="104" height="29"><blockquote><p>“SpiceDB inspired the most confidence. There was so much documentation. We were impressed by the faithfulness to the Zanzibar paper and by the team behind SpiceDB.”</p><footer>Braden Groom, Staff Engineer</footer></blockquote></li>
+        <li><span class="node" aria-hidden="true"></span><img class="subj mono" src="assets/logo-OpenAI.svg" alt="OpenAI" width="104" height="29"><blockquote><p>“We decided to buy instead of build early on. This is an authorization system with established patterns.”</p><footer>Member of Technical Staff</footer></blockquote></li>
+        <li><span class="node" aria-hidden="true"></span><img class="subj mono" src="assets/logo-redpanda.svg" alt="Redpanda" width="120" height="24"><blockquote><p>“Vendor lock-in was an issue and openness was another issue. The open source part of SpiceDB was very attractive.”</p><footer>Santiago Jimenez Giraldo, Infrastructure Software Engineer</footer></blockquote></li>
+        <li><span class="node" aria-hidden="true"></span><img class="subj mono" src="assets/logo-Matillion.svg" alt="Matillion" width="120" height="31"><blockquote><p>“I wanted something that wasn’t coupled to an identity provider, had proven scalability that could sustain any growth our product experienced.”</p><footer>Gautam Pachnanda, Principal Engineer</footer></blockquote></li>
+      </ul>
+      <div class="marks">
+        <p>Also trusted by</p>
+        <ul>
+          <li><img class="mono" src="assets/logo-Zoom.svg" alt="Zoom" width="80" height="18"></li>
+          <li><img class="mono" src="assets/logo-Workday-tight.svg" alt="Workday" width="60" height="29"></li>
+          <li><img class="mono" src="assets/logo-Modal.svg" alt="Modal" width="96" height="18"></li>
+          <li><img class="mono" src="assets/logo-Anyscale.svg" alt="Anyscale" width="90" height="22"></li>
+          <li><img class="mono" src="assets/logo-NationalBank.svg" alt="National Bank" width="70" height="23"></li>
+          <li><img class="mono" src="assets/logo-Profound.svg" alt="Profound" width="110" height="18"></li>
+          <li><img class="mono" src="assets/logo-HeidiHealth.svg" alt="Heidi Health" width="44" height="22"></li>
+          <li><img class="mono" src="assets/logo-Neo-Financial.svg" alt="Neo Financial" width="70" height="24"></li>
+          <li><img class="mono" src="assets/logo-SpotAI.svg" alt="Spot AI" width="90" height="23"></li>
+        </ul>
       </div>
-      <p class="names"><strong>Teams named on authzed.com:</strong> OpenAI, Zoom, Workday, Reddit, Turo, Redpanda, Matillion, Modal, Anyscale, National Bank, Clear Street, Calendly, Profound, Heidi, Neo Financial, Spot AI.</p>
     </div>
   </section>
 
@@ -299,7 +296,7 @@ if (permissionship !== HAS_PERMISSION) {
     <div class="wrap">
       <span class="node found" aria-hidden="true"></span>
       <h2 id="h-end" class="mission">We’re on a mission to fix access control.</h2>
-      <p class="question" aria-label="Can agent support-bot invoke tool search_docs? Has permission."><span class="ln">can <span class="tk">agent:support-bot</span></span> <span class="ln">invoke <span class="tk">tool:search_docs</span> <span class="yes"><span class="bar" aria-hidden="true"></span>yes</span></span></p>
+      <p class="question" aria-label="Can agent support-bot invoke tool search_docs? Has permission."><span class="ln">can <span class="tk">agent:support-bot</span></span> <span class="ln">invoke <span class="tk">tool:search_docs</span> <span class="yes">yes</span></span></p>
       <p class="question-sub">Your services ask. SpiceDB walks the path. AuthZed runs it in production.</p>
       <div class="actions">
         <a class="hop-link" href="https://authzed.com/call">Book a demo <span class="fill" aria-hidden="true"></span></a>
@@ -321,6 +318,10 @@ if (permissionship !== HAS_PERMISSION) {
       <div><h3>Company</h3><ul><li><a href="https://authzed.com/about">About Us</a></li><li><a href="https://authzed.com/blog">Blog</a></li><li><a href="https://authzed.com/changelog">Changelog</a></li><li><a href="https://authzed.com/careers">Careers</a></li><li><a href="https://authzed.com/newsletter">Newsletter</a></li></ul></div>
       <div><h3>Community</h3><ul><li><a href="https://authzed.com/discord">Discord</a></li><li><a href="https://github.com/authzed">GitHub</a></li><li><a href="https://status.authzed.com/">Status Page</a></li><li><a href="https://authzed.com/privacy-policy">Privacy Policy</a></li></ul></div>
     </div>
+    <ul class="badges" aria-label="Certifications and memberships">
+      <li><img src="assets/SOC_NonCPA.svg" alt="SOC for Service Organizations" width="48" height="48"></li>
+      <li><img class="mono" src="assets/logo-cncf-white.svg" alt="Cloud Native Computing Foundation" width="150" height="29"></li>
+    </ul>
     <div class="base">
       <img src="assets/authzed-wordmark-color-light.svg" alt="AuthZed" width="100" height="22">
       <p>Unofficial design concept. Not affiliated with AuthZed.</p>

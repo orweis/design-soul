@@ -19,33 +19,86 @@
   ],
   "turn": "Beat 5: hard cut from paper to ink; a single condition node asks 'Who is arriving?', the question the first screen held back.",
   "peak": "Beat 6: the line leaves the rail for the only time and splits into four full-width lanes (users, business customers, partners, AI agents / MCP servers), with ATO prevention as one check across all four.",
-  "ending": "The line that left a hollow Start ring beside the headline arrives on the same rail at a filled End node, 'Ready for liftoff?', same size, same left edge, with the action that finishes the journey.",
-  "kept": ["Descope logo (real files)", "ink #0A101A and logo/button cyan", "hero headline verbatim", "hero flow nodes (amplified into the page spine)", "Sign up, Book a demo, Log in", "post-quantum announcement", "all nine customer quotations with case-study links", "four identity kinds", "six use cases", "eleven auth methods", "Flows / SDKs / API lines", "framework list", "G2 link", "Ready for liftoff?", "Chat with Sales anonymously", "full footer incl. Descope vs pages"],
-  "cut_or_merged": ["17-logo wall: cut; logos only beside their quotes", "identity cards + use-case cards: merged into the four lanes", "Build/Manage/Secure tabs: replaced by the drawn Flow with annotations", "Why customers choose Descope: cut, claims carried by annotations", "quote and auth-method carousels: replaced by full visible lists", "integrations band: merged into the drawn Flow", "Slack 'Real person here' bubble: replaced by Chat with Sales at the end", "Video overview button: dropped, URL unknown", "Use Cases/Resources/Company menus: reduced to five nav links, destinations in footer"],
+  "ending": "The line leaves a hollow Start ring and arrives at a filled port beside an End node box, 'Ready for liftoff?', drawn exactly like the Condition box at the turn, on the same rail and left edge as the first headline.",
+  "kept": [
+    "Descope logo (real files)",
+    "ink #0A101A and logo/button cyan",
+    "hero headline verbatim",
+    "hero flow nodes (amplified into the page spine)",
+    "Sign up, Book a demo, Log in",
+    "post-quantum announcement",
+    "all nine customer quotations with case-study links",
+    "four identity kinds",
+    "six use cases",
+    "eleven auth methods",
+    "Flows / SDKs / API lines",
+    "framework list",
+    "G2 link",
+    "Ready for liftoff?",
+    "Chat with Sales anonymously",
+    "full footer incl. Descope vs pages",
+    "nine customer logos as one row in the first screen (restored early proof)"
+  ],
+  "cut_or_merged": [
+    "identity cards + use-case cards: merged into the four lanes",
+    "Build/Manage/Secure tabs: replaced by the drawn Flow with annotations",
+    "Why customers choose Descope: cut, claims carried by annotations",
+    "quote and auth-method carousels: replaced by full visible lists",
+    "integrations band: merged into the drawn Flow",
+    "Slack 'Real person here' bubble: replaced by Chat with Sales at the end",
+    "Video overview button: dropped, URL unknown",
+    "Use Cases/Resources/Company menus: reduced to five nav links, destinations in footer",
+    "17-logo wall: cut to the nine quoted customers' logos in one row at the foot of the hero",
+    "three quotations moved into the peak, one per lane; the other six compressed into one frame"
+  ],
   "pictures": [
-    {"file": "after3/index.html (inline SVG, two Flow drawings: horizontal and phone)", "how": "drawn in code", "prompt": ""},
-    {"file": "after3/assets/descope-logo-white.svg, descope-logo-dark.svg", "how": "real", "prompt": ""},
-    {"file": "after3/assets/{gofundme,databricks,linktree,goodrx,navan,bwell,6sense,youcom,branch}.svg", "how": "real", "prompt": ""}
+    {
+      "file": "after3/index.html (inline SVG, two Flow drawings: horizontal and phone)",
+      "how": "drawn in code",
+      "prompt": ""
+    },
+    {
+      "file": "after3/assets/descope-logo-white.svg, descope-logo-dark.svg",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after3/assets/{gofundme,databricks,linktree,goodrx,navan,bwell,6sense,youcom,branch}.svg",
+      "how": "real",
+      "prompt": ""
+    }
   ],
   "builder": "hallmark",
-  "lint": "sloplint --render final: 0 FAIL, 0 WARN, 1 ANSWERED (F15), 2 DISMISSED (42, 59), 10 NOTE; waived 64. First run was 1 FAIL (54 'Condition' eyebrow), 19 REFLEX (49b footer link wraps), 8 WARN. Overrides: copy: verbatim (word budgets reported not obeyed); 'Learn more', 'game-changer', 'unlock' kept as Descope's own words; hero second action kept per Keep list.",
-  "fresh_eyes": "not run, packet ready",
-  "revision": "",
-  "not_checked": ["risk branch in the drawn Flow is illustrative (captioned)", "'each auth method is a node you drop into a Flow' not verified per method", "One Tap link points to the passwordless page", "keyboard and screen-reader pass not done", "external links not checked live", "Video overview target unknown"],
+  "lint": "sloplint --render after revision: 0 FAIL, 0 WARN, 1 REFLEX (79, dismissed in stamp: logo row not counted as hero content), 1 ANSWERED (F15), 4 DISMISSED (42 footer, 59 section count, 23 and 41 on the 2px entry line), 9 NOTE; waived 64. Overrides: copy: verbatim; Descope's own 'Learn more', 'game-changer', 'unlock' kept; hero second action kept per Keep list.",
+  "fresh_eyes": "composed (only just). Three changes: 1) carry the Flow through frames 7-9: lanes rejoin at the silent line, hang one quote per lane, cut the rest to a logo row; 2) make the Flow the first screen's figure: move the branching drawing into the hero's empty right half, end it in a node, delete the leaked caption, tighten the 2x2; 3) finish the ends and fix the phone: End node box matching Condition, align Start, phone menu and Log in, inset Start, nodes of one width. Protect: the Condition split into four lanes crossed by the ATO bar, and the Start-to-End spine.",
+  "revision": "Draft saved to design-soul-3/draft/. 1) Lanes now end in the quote that proves them (GoFundMe on Users, 6sense on Business customers, Databricks on Partners; none on AI agents, since no such quote exists) and merge back into the rail at the silent line. All nine logos moved to one row at the foot of the first screen. Declined: cutting testimonials to 3-4, because Keep carries all nine; the other six are compressed into one three-column frame instead. 2) The hero leads with a large drawn Flow in the right half that ends in a filled 'Signed in' port, and the headline is 72px. The captions now read 'Illustration of a sign-in Flow, not a screenshot'. Beat 3 shows the same Flow after one edit (magic link replaced by passkeys) with the facts in two lines. 3) The End node box mirrors the Condition box, the Start label is centred, and the phone has a Menu disclosure plus Log in, an inset Start label and one vertical Flow. look.js re-run: frames 1, 6-7 and 11 changed visibly, 12.2 to 11.8 screens, and the 8/9 plateau is gone. The first-screen quiet rectangle fell from 0.27 to 0.09 because the drawing now fills it.",
+  "not_checked": [
+    "risk branch in the drawn Flow is illustrative (captioned)",
+    "'each auth method is a node you drop into a Flow' not verified per method",
+    "One Tap link points to the passwordless page",
+    "keyboard and screen-reader pass not done",
+    "external links not checked live",
+    "Video overview target unknown",
+    "lane assignment of the three moved quotations is my reading, not Descope's",
+    "the passkeys edit and 'Signed in' port in the drawings are illustrative (captioned)"
+  ],
   "skill_notes": {
     "helped": [
       "Step 1 'native object' forced me to notice the hero's flow nodes were the one Descope-only thing on the old page and were pure decoration there; the whole page came from that.",
       "Choosing by the dullest middle frame (the eleven auth methods) killed the masked-password idea quickly and showed the flow idea survives a list as a node palette.",
       "The 'where the idea reaches' table made me decide the run log, footer-as-exits and the end node before building; without it the quotes would have been a carousel again.",
       "Beat table + 'break the rule once' gave a concrete peak (the line leaving the rail and splitting) instead of a bigger font.",
-      "look.js pause ratio (1.8) caught that the silent beat was not silent; fixing it was visible in the strip."
+      "look.js pause ratio (1.8) caught that the silent beat was not silent; fixing it was visible in the strip.",
+      "The fresh-eyes packet worked: the critic found things the score hid from me. The hero drawing was the weakest mark on a screen meant to show it, and the 7-9 plateau was a stack hung on a spine."
     ],
     "unclear_or_missing": [
       "Turn vs silent beat: score.md wants a silent beat next to the peak and a turn just before it; with a short page these collide. I put a near-silent condition node as the turn and a silent sentence after the peak, but had to guess whether a turn may itself be quiet.",
       "The peak 'is the tallest section' rule conflicts with a long proof list (nine quotations) that is naturally taller; no guidance on whether to cut proof or accept a taller non-peak.",
       "Logos rule in pictures.md (five or fewer) vs Keep (the logo wall had prominence): I moved logos next to quotes and lost first-half prominence; the skill does not say which wins.",
       "No guidance on node-type labels in a diagram vs Hallmark's eyebrow ban; I resolved it with a figcaption, which is a lint trick more than a design decision.",
-      "Subagent tooling blocked writing summary.md with the Write tool; had to use the shell."
+      "Subagent tooling blocked writing summary.md with the Write tool; had to use the shell.",
+      "After the critic's change 2, the first-screen readings (consolidation 0.13, quiet rectangle 0.09) fall into the 'centred stack' range, although the critic called the old empty half unused. readings.md does not say how to weigh a critic against the numbers when they disagree.",
+      "critique.md does not say how to resolve a critic's change that conflicts with the Keep list (cut testimonials vs carry all nine); I declined in writing and compressed instead."
     ],
     "ignored": [
       "Hallmark's 450-word / 80-words-per-screen budgets: the content is Descope's own verbatim copy, quotes and method list; stamped copy: verbatim.",

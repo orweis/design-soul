@@ -1,6 +1,6 @@
 # AuthZed home page: Design Soul round 3 summary
 
-Status: draft. Fresh eyes: **not run, packet ready** (`design-soul-3/critique/`).
+Status: revised after one round of fresh eyes (verdict: composed). Draft captures are kept in `design-soul-3/draft/`.
 
 ## The idea
 
@@ -50,7 +50,34 @@ Hallmark 2.0.0 custom route. Final sloplint `--render` printed: `2 FAIL, 3 WARN,
 
 ## Fresh eyes
 
-Not run. The packet is in `design-soul-3/critique/`: five captures of the new page, five of the old page in `before/`, and a one-line `brief.txt`. A self-check (not evidence) is in the score. It suggests that frames 4 and 5 (guarantees, use cases) and frames 9 and 10 (managed, voices) are interchangeable pairs, and that frame 4 has two competing figures.
+Round 1 (critique/round-1.md). The critic's word was **composed**. The thing to protect was frame 7: the resource / permission / subject colour bar over the full-width HAS_PERMISSION. It is unchanged.
+
+Their three changes, and what I did:
+1. **Carry the check through #runs and #trusts.** Done:
+   - #runs is now the opening check walking down one path. AuthZed's operations hang on it as four annotations: the engine answers it; every check and policy change is logged; updates, migrations and patches are run by AuthZed; AuthZed carries the pager, with the Turo quote at that last node.
+   - #trusts is four quote rows on the line, each with the company's real logo file as its subject, at equal size, plus a quiet "Also trusted by" row of real customer logo files.
+   - **Declined:** the critic's latency, ZedToken and audit-log annotations, and "the same check run by named teams" (for example `can openai:chatgpt check 37B documents`). None of these is on the True list, and a check shown as run by a customer would be invented.
+2. **Make the pause real, and merge frames 4 and 5.** Done:
+   - The silent sentence now opens the cream frame at question size and leads straight into the check, the colour bar and HAS_PERMISSION. The 780px of black is gone.
+   - Guarantees and use cases are one beat: the struck relationship and NO_PERMISSION, set larger, head it; the guarantees follow as one row of three true peers; the use-case table uses spacing only.
+   - "Replacing legacy authorization" left the table and became a closing line, because it is not a path.
+3. **Fix the answer and strip the scaffolding.** Done:
+   - "yes" replaces the "?" at the same size and on the same baseline, in the signal's magenta, with no dash.
+   - All sourcing notes are removed. One sentence written for visitors remains, in beat 2: "The checks, schemas and code on this page are examples, written in SpiceDB's own notation."
+   - The SOC and CNCF badges (real files) sit in a quiet row in the footer.
+   - The phone has a Menu control, a matching header button and a one-line top bar.
+   - **Declined in part:** the star count keeps its month ("7,270 stars, Dec 2026"), because the skill requires a date on any number that changes.
+   - **Declined:** moving customer marks back into the first screen, to protect the single emptiness the critic praised. That loss of first-screen proof is real.
+
+Also fixed from the critic's faults list: the lighter panel behind SpiceDB is gone, the code's left rule is gone, and the IdP column is aligned to the top.
+
+Not taken up: the old system diagram (the critic's question 8). The services list carries its content, and a drawn diagram would be a second kind of picture.
+
+Strip comparison (draft/ against after3/): the change is visible without reading. There is no black band before the turn; frame 9 is a path, not a grid; frame 10 is rows of logos, not a quote column. The page has 9 sections instead of 11, and section height variation rose from 0.20 to 0.29. The fold is unchanged on desktop.
+
+Customer and badge logos are the unaltered files from authzed.com. The white ones are shown monochrome in ink on the paper ground through a CSS filter. The files were not edited or redrawn.
+
+Lint after revision: `4 FAIL, 3 WARN, 14 WAIVED, 1 ANSWERED, 1 NOTE`. The FAILs are 67 three times (the Keep-list button, and HAS_PERMISSION, which is the API's own enum value) and 58 once (the code-sample screen). All are recorded as overrides.
 
 ## Not checked, unsure
 
@@ -59,4 +86,4 @@ Not run. The packet is in `design-soul-3/critique/`: five captures of the new pa
 - The code sample is shortened (the `ref` helper and token lines are removed, and `HAS_PERMISSION` is not destructured), and it is labelled as shortened.
 - The first path segment's colour (#FFB471) has under 3:1 contrast against the paper. The path is labelled in text beside it, so no meaning rests on the colour alone.
 - Contrast was estimated from the colour values and not measured with a tool. Keyboard focus was not walked by hand. Reduced motion is safe because the page has only hover transitions.
-- Phone captures exist only for the first screen. Only the lint's 375px full-page render covered the rest of the phone layout.
+- Phone menu works without script (a details element) but was not opened in a capture. Phone captures exist only for the first screen. Only the lint's 375px full-page render covered the rest of the phone layout.

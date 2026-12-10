@@ -14,7 +14,6 @@
  */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: E; the live evaluator covers only the one payments rule it can compute honestly, the rest are the source's printed outputs */
 /* Hallmark · waive 59 · the 56px gap is between the OPA mascot and line 1 of the rule · the mascot heads the gutter, one unit with the first line */
-/* Hallmark · waive 78 · the hero head is the 72px Rego line default allow := false · section heads stay calm at 30px so the code lines are the largest type */
 /* Hallmark · waive 39b · the inputs sit inside a JSON listing for the payments rule · 36px at code size keeps the listing readable as JSON */
 /* Hallmark · waive 38iii · the coloured word is false in the hero line default allow := false · the colour is the decision state, the one meaning red carries */
 /* Hallmark · dismissed 58 · words on the beat-2 and peak screens are real Rego and JSON from openpolicyagent.org, shown as evidence (Design Soul builders.md) */
@@ -49,7 +48,7 @@
   --t-peak: clamp(1.875rem, 3.4vw + 0.4rem, 3.5rem);
   --t-title: clamp(1.5rem, 1vw + 1.1rem, 1.875rem);
   --t-lead: 1.25rem; --t-body: 1.0625rem; --t-code: 0.9375rem; --t-small: 0.875rem;
-  --gap-in: 12px; --cols:48px; --gap-unit: 40px; --gap-section: 220px;
+  --gap-in: 12px; --cols:48px; --gap-unit: 40px; --gap-section: 140px;
 }
 *,*::before,*::after{box-sizing:border-box}
 html,body{overflow-x:clip}
@@ -111,7 +110,7 @@ code,pre,.mono{font-family:var(--font-display)}
 .gap-big{display:block;height:calc(var(--t-display) * 1.05 + 56px - 1.5em * 2)}
 
 /* beat 2: the rule evaluated */
-.b2 .body{padding-bottom:var(--gap-section)}
+.b2 .body{padding-bottom:var(--space-4xl)}
 .b2 .open{font-family:var(--font-display);font-size:var(--t-title)}
 .b2 h2{font-size:var(--t-title);margin-top:var(--gap-in);max-width:28ch;font-weight:500}
 .eval{display:grid;grid-template-columns:max-content max-content minmax(0,200px);gap:var(--cols);margin-top:56px;align-items:start}
@@ -136,8 +135,6 @@ code,pre,.mono{font-family:var(--font-display)}
 .b3 .body{padding-bottom:var(--gap-section)}
 .cond-item{max-width:560px}
 .cond-item + .cond-item{margin-top:96px}
-.cond-item:nth-of-type(2){margin-left:var(--space-3xl)}
-.cond-item:nth-of-type(3){margin-left:240px}
 .cond-item h3{font-family:var(--font-display);font-size:var(--t-title);font-weight:500}
 .cond-item p{margin-top:var(--gap-in);color:var(--color-ink-2)}
 .cond-item .more{margin-top:var(--gap-in);display:flex;flex-direction:column;gap:var(--space-xs)}
@@ -179,6 +176,8 @@ code,pre,.mono{font-family:var(--font-display)}
 
 /* beat 6: data */
 .b6 .body{padding-top:var(--gap-section);padding-bottom:var(--gap-section)}
+.peak{padding-block:0}
+.peak .body{padding-block:var(--gap-section)}
 .b6 .state{padding-top:var(--gap-section)}
 .b6 h2{font-size:var(--t-title);font-weight:500;max-width:34ch}
 .names{list-style:none;padding:0;margin:56px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--color-hair)}
@@ -187,7 +186,7 @@ code,pre,.mono{font-family:var(--font-display)}
 .b6 .event{margin-top:56px}
 
 /* beat 7: the rule written */
-.b7 .body{padding-bottom:48px}
+.b7 .body{padding-bottom:var(--space-3xl)}
 .b7 .open,.b7 .close{font-family:var(--font-display);font-size:var(--t-display);line-height:1.05;letter-spacing:-0.02em;font-weight:500}
 .ways{list-style:none;padding:0;margin:var(--space-xl) 0 var(--space-xl) 2.2em}
 .ways li + li{margin-top:36px}
@@ -206,12 +205,13 @@ footer .unofficial{margin-top:20px;color:var(--color-muted)}
 /* phone: the gutter narrows to a rule at the edge; states sit above their lines */
 @media (max-width: 80rem){ .eval{grid-template-columns:max-content minmax(0,1fr)} }
 @media (max-width: 60rem){
-  :root{--page-pad:24px;--state-w:0px;--hang:20px;--gap-section:120px}
+  :root{--page-pad:24px;--state-w:0px;--hang:20px;--gap-section:80px}
   .line,.head-mark{grid-template-columns:minmax(0,1fr)}
   .line > .state{display:none}
   .gs,.ways .gs{position:static;display:block;width:auto;text-align:left;margin:0 0 4px}
   .gs b{display:inline;margin-left:var(--space-xs)}
   .gs.big,.gs.big.first{margin-top:var(--space-md)}
+  .b6 .set-mark,.b6 .ev-mark{margin-top:var(--space-xl)}
   .cond{margin-left:0}
   .head-mark img{width:48px;margin-left:calc(var(--space-lg) * -1 + var(--rule-w) / 2)}
   .b1 .default{margin-top:4px}
@@ -223,12 +223,53 @@ footer .unofficial{margin-top:20px;color:var(--color-muted)}
   .json{overflow-x:auto;font-size:0.8125rem}
   .cond-item:nth-of-type(2),.cond-item:nth-of-type(3){margin-left:0}
   .cond-item + .cond-item{margin-top:56px}
-  .peak{padding-block:80px}
+  .peak{padding-block:0}
   .peak .intro{grid-template-columns:minmax(0,1fr);gap:20px}
   .files{grid-template-columns:minmax(0,1fr);gap:32px}
   .names{grid-template-columns:repeat(2,minmax(0,1fr))}
   .nav ul{gap:var(--space-md);font-size:var(--t-small)}
   .ways{margin-left:1em}
+}
+
+/* revision 1 */
+.pkg .body{padding-top:var(--space-lg)}
+.pkg code{font-size:var(--t-small);color:var(--color-muted)}
+.cond-item{max-width:600px}
+.cond-item + .cond-item{margin-top:var(--space-2xl)}
+.defline{display:flex;align-items:baseline;gap:0.6em}
+.defline .def{font-family:var(--font-display);font-size:var(--t-title);color:var(--color-muted)}
+.peak .line{padding-block:0}
+.peak .body{border-left-color:var(--color-night-muted)}
+.peak .gs{color:var(--color-night-muted)}
+.is-false-night{color:var(--color-false-night)}
+.is-true-night{color:var(--color-true-night)}
+.peak .intro{display:block}
+.peak h2{font-size:clamp(1.75rem,2vw + 1rem,2.625rem);line-height:1.25;max-width:24ch}
+.peak .intro p{margin-top:var(--space-lg)}
+.tabs button{font-size:var(--t-body);white-space:nowrap}
+.out-mark{margin-top:calc(var(--t-peak) * 0.45)}
+.out-mark b{font-weight:500}
+.b6 .stmt,.b6 .cmt,.b6 .set{font-family:var(--font-display)}
+.b6 .stmt{font-size:var(--t-title)}
+.b6 .stmt a{text-decoration-thickness:1px}
+.b6 .s{color:var(--color-ink-2)}
+.b6 .cmt{color:var(--color-muted);font-size:var(--t-small);margin-top:var(--space-2xl)}
+.b6 .set{font-size:var(--t-title);line-height:1.6;margin:var(--space-xs) 0 0;white-space:pre;overflow-x:auto}
+.b6 .set-mark{margin-top:var(--space-2xl)}
+.b6 .set-mark b{color:var(--color-ink)}
+.b6 .event{margin-top:var(--space-2xl)}
+.b6 .ev-mark{margin-top:var(--space-2xl)}
+.b6 .event a{color:var(--color-ink)}
+.inp{font-family:var(--font-display);font-size:var(--t-title);color:var(--color-muted)}
+footer .cncf{display:flex;align-items:center;gap:var(--space-lg);flex-wrap:wrap}
+footer .cncf img{width:150px;height:auto}
+@media (max-width: 60rem){
+  :root{--page-pad:32px}
+  .b1 .default .kw{display:block}
+  .b1 .default{font-size:2.125rem}
+  .b1 .body{padding-top:var(--space-md)}
+  .b6 .stmt,.b6 .set,.inp,.ways > li > a{font-size:1.0625rem}
+  .peak h2{font-size:1.625rem}
 }
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{transition-duration:0.01ms!important;animation-duration:0.01ms!important}}
 </style>
@@ -251,12 +292,13 @@ footer .unofficial{margin-top:20px;color:var(--color-muted)}
 <main>
   <!-- the mascot heads the gutter: the rule runs from its chin to the closing brace -->
   <div class="head-mark" aria-hidden="true"><span></span><img src="assets/opa-logo.png" alt="" width="292" height="320"></div>
+  <div class="line pkg" aria-hidden="true"><div class="state"></div><div class="body"><span class="gs">1</span><code>package opa.home</code></div></div>
 
   <!-- beat 1: the default -->
   <section class="line b1" aria-labelledby="t1">
     <div class="state" aria-hidden="true"></div>
     <div class="body">
-      <span class="gs big first" aria-hidden="true">1<b class="is-false">false</b></span><h1 id="t1" class="default"><span class="visually-hidden">Open Policy Agent. </span><span>default allow := </span><span class="is-false">false</span></h1>
+      <span class="gs big first" aria-hidden="true">2<b class="is-false">false</b></span><h1 id="t1" class="default"><span class="visually-hidden">Open Policy Agent. </span><span class="kw">default </span><span>allow := </span><span class="is-false">false</span></h1>
       <p class="lede">OPA decouples policy decision-making from policy enforcement.</p>
       <div class="actions">
         <a class="btn" href="https://play.openpolicyagent.org/">Open the Playground</a>
@@ -269,8 +311,7 @@ footer .unofficial{margin-top:20px;color:var(--color-muted)}
   <section class="line b2" aria-labelledby="t2" id="evaluate">
     <div class="state" aria-hidden="true"></div>
     <div class="body">
-      <span class="gs mid" aria-hidden="true">2</span><p class="open" aria-hidden="true">allow if {</p>
-      <h2 id="t2">Your software sends JSON. A Rego policy sends back the decision.</h2>
+      <h2 id="t2">Your software sends JSON. Rego sends back the decision.</h2>
       <div class="eval">
         <form class="json" id="input" aria-label="input.json">
           <span class="cap">input.json, edit me</span>
@@ -292,7 +333,7 @@ allow <span class="k">if</span> {
         <div class="decision" aria-live="polite">
           <span class="cap">data.payments.allow</span>
           <div class="val is-true" id="d-val">true</div>
-          <p>Every line must hold. Change the input.</p>
+          <p>Change the input.</p>
         </div>
       </div>
     </div>
@@ -304,15 +345,15 @@ allow <span class="k">if</span> {
     <div class="body">
       <h2 id="t3" class="visually-hidden">Why decouple policy</h2>
       <div class="cond-item">
-        <span class="gs mid" aria-hidden="true">3<b class="is-true">true</b></span><h3>decoupled</h3>
-        <p>Policy lives apart from application logic. Security and platform teams centrally manage shared policies; developer teams extend them as needed.</p>
+        <span class="gs mid" aria-hidden="true">3<b class="is-true">true</b></span><div class="defline"><h3>decoupled</h3><span class="def" aria-hidden="true"> := true</span></div>
+        <p>Policy lives apart from application logic: platform teams manage shared policies, developer teams extend them.</p>
       </div>
       <div class="cond-item">
-        <span class="gs mid" aria-hidden="true">4<b class="is-true">true</b></span><h3>in_memory</h3>
+        <span class="gs mid" aria-hidden="true">4<b class="is-true">true</b></span><div class="defline"><h3>in_memory</h3><span class="def" aria-hidden="true"> := true</span></div>
         <p>Rego is built for speed. By operating on pre-loaded, in-memory data, OPA acts as a fast policy decision point for your applications.</p>
       </div>
       <div class="cond-item">
-        <span class="gs mid" aria-hidden="true">5<b class="is-true">true</b></span><h3>audited</h3>
+        <span class="gs mid" aria-hidden="true">5<b class="is-true">true</b></span><div class="defline"><h3>audited</h3><span class="def" aria-hidden="true"> := true</span></div>
         <p>OPA generates audit trails for every policy decision, which supports auditing and compliance and lets decisions be replayed for analysis or debugging.</p>
         <div class="more">
           <a href="https://www.youtube.com/watch?v=NF0VXAqJH8E">OPA introduction video</a>
@@ -322,18 +363,12 @@ allow <span class="k">if</span> {
     </div>
   </section>
 
-  <!-- beat 4: silent -->
-  <section class="line b4" aria-label="Decisions beyond yes or no">
-    <div class="state" aria-hidden="true"></div>
-    <div class="body"><span class="gs mid" aria-hidden="true">6</span><p>Policy decisions are not limited to simple yes/no or allow/deny answers.</p></div>
-  </section>
-
   <!-- beat 5: the turn and the peak -->
   <section class="peak" aria-labelledby="t5" id="examples">
-    <div class="wrap">
+    <div class="line"><div class="state" aria-hidden="true"></div><div class="body">
       <div class="intro">
-        <h2 id="t5">The same engine answers every point that enforces.</h2>
-        <p>You can use OPA to enforce policies in applications, proxies, Kubernetes, CI/CD pipelines, API gateways, and more. Examples from openpolicyagent.org.</p>
+        <span class="gs mid" aria-hidden="true">6<b>#</b></span><h2 id="t5">Policy decisions are not limited to simple yes/no or allow/deny answers.</h2>
+        <p>You can use OPA to enforce policies in applications, proxies, Kubernetes, CI/CD pipelines, API gateways, and more.</p>
       </div>
       <div class="tabs" role="tablist" aria-label="Examples" hidden>
         <button role="tab" id="tab-agent" aria-controls="p-agent" aria-selected="true">Agent tool calling</button>
@@ -344,7 +379,7 @@ allow <span class="k">if</span> {
 
       <div class="panel" id="p-agent" role="tabpanel" aria-labelledby="tab-agent">
         <div class="q">data.coding.tools.deny</div>
-        <ul class="out deny"><li>"Tool Bash is not allowed"</li><li>"WebFetch can only load from HTTPS URLs"</li></ul>
+        <span class="gs out-mark" aria-hidden="true"><b class="is-false-night">deny</b></span><ul class="out deny"><li>"Tool Bash is not allowed"</li><li>"WebFetch can only load from HTTPS URLs"</li></ul>
         <div class="files">
           <div><span class="cap">policy.rego</span>
 <pre>package coding.tools
@@ -387,7 +422,7 @@ _disallowed_tools := {"Bash", "Write", "Edit"}</pre></div>
 
       <div class="panel" id="p-k8s" role="tabpanel" aria-labelledby="tab-k8s">
         <div class="q">data.kubernetes.validating.existence.deny</div>
-        <ul class="out deny small"><li>"Costcenter must start `cccode-`; found `engineering`"</li></ul>
+        <span class="gs out-mark" aria-hidden="true"><b class="is-false-night">deny</b></span><ul class="out deny small"><li>"Costcenter must start `cccode-`; found `engineering`"</li></ul>
         <div class="files">
           <div><span class="cap">policy.rego</span>
 <pre>package kubernetes.validating.existence
@@ -421,7 +456,7 @@ deny contains msg if {
 
       <div class="panel" id="p-envoy" role="tabpanel" aria-labelledby="tab-envoy">
         <div class="q">data.envoy.http.public.allow</div>
-        <ul class="out allow"><li>true</li></ul>
+        <span class="gs out-mark" aria-hidden="true"><b class="is-true-night">true</b></span><ul class="out allow"><li>true</li></ul>
         <div class="files">
           <div><span class="cap">policy.rego</span>
 <pre>package envoy.http.public
@@ -455,7 +490,7 @@ allow if headers.authorization == "Basic charlie"</pre></div>
 
       <div class="panel" id="p-api" role="tabpanel" aria-labelledby="tab-api">
         <div class="q">data.application.authz.allow</div>
-        <ul class="out deny"><li>false</li></ul>
+        <span class="gs out-mark" aria-hidden="true"><b class="is-false-night">false</b></span><ul class="out deny"><li>false</li></ul>
         <div class="files">
           <div><span class="cap">policy.rego</span>
 <pre>package application.authz
@@ -485,21 +520,23 @@ allow if {
         <p class="why">Applications integrate with OPA through the <a href="https://www.openpolicyagent.org/ecosystem">SDKs</a> or the <a href="https://www.openpolicyagent.org/docs/rest-api">REST API</a>.</p>
       </div>
     </div>
+    </div>
   </section>
 
   <!-- beat 6: data -->
   <section class="line b6" aria-labelledby="t6">
     <div class="state" aria-hidden="true"></div>
     <div class="body">
-      <span class="gs" aria-hidden="true">7</span><h2 id="t6">Open Policy Agent is a Cloud Native Computing Foundation Graduated project.</h2>
-      <ul class="names" aria-label="Organisations shown on openpolicyagent.org">
-        <li>Allstate</li><li>Atlassian</li><li>Bankdata</li><li>Bloomberg</li>
-        <li>BNY</li><li>Capital One</li><li>Cisco</li><li>Goldman Sachs</li>
-        <li>Intuit</li><li>Marsh McLennan</li><li>Pinterest</li><li>SugarCRM</li>
-        <li>T-Mobile</li><li>Tripadvisor</li><li>Vodafone</li><li>Zalando</li>
-      </ul>
-      <p class="note">The organisations whose logos appear on the openpolicyagent.org home page, read December 2026.</p>
-      <p class="event">OPA at KubeCon + CloudNativeCon North America 2026. <a href="https://www.openpolicyagent.org/events/2026-kubecon-na">See the schedule</a></p>
+      <h2 id="t6" class="visually-hidden">Open Policy Agent is a Cloud Native Computing Foundation Graduated project, used across the industry</h2>
+      <span class="gs" aria-hidden="true">7</span><p class="stmt"><a href="https://www.cncf.io/projects/open-policy-agent-opa/">cncf_status</a> := <span class="s">"graduated"</span></p>
+      <span class="gs set-mark" aria-hidden="true">8<b>16</b></span><p class="cmt"># Organisations featured on the OPA home page</p>
+<pre class="set" aria-label="Organisations featured on openpolicyagent.org">adopters := {
+  <span class="s">"Allstate"</span>, <span class="s">"Atlassian"</span>, <span class="s">"Bankdata"</span>, <span class="s">"Bloomberg"</span>,
+  <span class="s">"BNY"</span>, <span class="s">"Capital One"</span>, <span class="s">"Cisco"</span>, <span class="s">"Goldman Sachs"</span>,
+  <span class="s">"Intuit"</span>, <span class="s">"Marsh McLennan"</span>, <span class="s">"Pinterest"</span>, <span class="s">"SugarCRM"</span>,
+  <span class="s">"T-Mobile"</span>, <span class="s">"Tripadvisor"</span>, <span class="s">"Vodafone"</span>, <span class="s">"Zalando"</span>
+}</pre>
+      <span class="gs ev-mark" aria-hidden="true">9</span><p class="cmt event"># OPA at KubeCon + CloudNativeCon North America 2026: <a href="https://www.openpolicyagent.org/events/2026-kubecon-na">see the schedule</a></p>
     </div>
   </section>
 
@@ -507,20 +544,20 @@ allow if {
   <section class="line b7" aria-labelledby="t7">
     <div class="state" aria-hidden="true"></div>
     <div class="body">
-      <span class="gs big" aria-hidden="true">8</span><h2 id="t7" class="open">allow if {</h2>
+      <span class="gs big" aria-hidden="true">10</span><h2 id="t7" class="open">allow if {</h2>
       <ul class="ways">
-        <li><span class="gs mid" aria-hidden="true">9</span><a href="https://play.openpolicyagent.org/">play_with_rego</a><p>Write your first Rego policy in the Playground.</p></li>
-        <li><span class="gs mid" aria-hidden="true">10</span><a href="https://slack.openpolicyagent.org/">join_slack</a><p>Talk to other users and maintainers.</p></li>
-        <li><span class="gs mid" aria-hidden="true">11</span><a href="https://www.openpolicyagent.org/docs/contributing">contribute</a><p>Get involved with the project on <a href="https://github.com/open-policy-agent">GitHub</a>.</p></li>
+        <li><span class="gs mid" aria-hidden="true">11</span><span class="inp" aria-hidden="true">input.</span><a href="https://play.openpolicyagent.org/">play_with_rego</a><p>Write your first policy.</p></li>
+        <li><span class="gs mid" aria-hidden="true">12</span><span class="inp" aria-hidden="true">input.</span><a href="https://slack.openpolicyagent.org/">join_slack</a><p>Talk to users and maintainers.</p></li>
+        <li><span class="gs mid" aria-hidden="true">13</span><span class="inp" aria-hidden="true">input.</span><a href="https://www.openpolicyagent.org/docs/contributing">contribute</a><p>Get involved on <a href="https://github.com/open-policy-agent">GitHub</a>.</p></li>
       </ul>
-      <span class="gs big" aria-hidden="true">12</span><p class="close" aria-hidden="true">}</p>
+      <span class="gs big" aria-hidden="true">14</span><p class="close" aria-hidden="true">}</p>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="line"><div class="state"></div><div class="body">
-    <p>Open Policy Agent is a <a href="https://www.cncf.io/">Cloud Native Computing Foundation</a> Graduated project.</p>
+    <p class="cncf"><span>Open Policy Agent is a <a href="https://www.cncf.io/">Cloud Native Computing Foundation</a> Graduated project.</span><img src="assets/cncf.svg" alt="Cloud Native Computing Foundation" width="180" height="34"></p>
     <p>© 2026 Open Policy Agent contributors. <a href="https://github.com/open-policy-agent/opa/blob/main/LICENSE">Licensed under the Apache License, Version 2.0</a>. See the <a href="https://www.openpolicyagent.org/docs/contributing">contributing documentation</a> for information about contributing.</p>
     <p>Copyright Open Policy Agent a Series of LF Projects, LLC. For website terms of use, trademark policy and other project policies please see <a href="https://lfprojects.org/policies/">lfprojects.org/policies/</a>.</p>
     <p class="unofficial">Unofficial design concept. Not affiliated with Open Policy Agent or the Cloud Native Computing Foundation.</p>

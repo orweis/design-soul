@@ -175,7 +175,7 @@ Self-check (not fresh eyes) on questions 2, 3, 6, 7: the address motif is visibl
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run, packet ready | | | |
+| 1 | composed | 1. first screen needs a figure on the right (sign-in page there, path ending at its address bar); 2. merge frames 7 and 8, cut the table, console paths as captions, server items above the command; 3. close the gaps in frames 1-3, one edge, merge 2 and 3, halve space after the fan | the SSO fan-out answered by the struck list at logout | 1: done with the real hexagon icon (Keep item the draft lost), screenshot kept at the turn (declined, see Revision 1); 2: done; 3: done. Also fixed: realm label/picture mismatch, stars date out of the nav, phone URL breaks at slashes, ending names larger, ending action changed to 'Start it on Docker' |
 
 
 ## Revision 1 (after fresh eyes, round 1: "composed")
@@ -191,3 +191,11 @@ Score changes, made before the page:
 Declined, in writing:
 - **Moving the sign-in screenshot into the first screen** (part of change 1). The turn is the reveal of Keycloak's own sign-in page; putting it in frame 1 would empty the turn and give away the redirect before the page follows it. The figure the critic asked for is supplied by the real hexagon mark, which the live page had there and the draft had dropped.
 - **Cutting the polygon's saturation behind the figure.** It is Keycloak's own artwork on the Keep list; I did not recolour it. The icon has enough contrast against it.
+
+### Look again after revision 1
+
+| Run | What the squint showed | What the strip showed | What changed |
+|---|---|---|---|
+| 3 (revision 1) | two masses: headline left, hexagon right; the quiet is now the band under the path and the pale middle of the field (quiet-rectangle reading fell to 0.08: the script counts the icon as filling the right half, which is the point) | 8 screens instead of 9.6; frame 2 now holds the struck list and the redirect together; turn frame 3; peak 4-5; one console frame (6) instead of two; ending 7-8. Draft vs new strip: the catalogue frame is gone and frame 1 has a figure | Hallmark lint after revision: 0 FAIL, 0 WARN, 4 WAIVED, 1 DISMISSED, 5 NOTE |
+
+Still weak: the ending now runs two screens (logout, server list, command); the peak is still lighter in the strip than the turn.

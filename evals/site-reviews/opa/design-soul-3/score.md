@@ -151,12 +151,44 @@ Never in them: faces, other organisations' logos, screenshots.
 
 ## Revision 1 (after fresh eyes, round 1)
 
-Critic's word: composed ("only just: the middle, frames 3 to 5, still stacks"). Protect: the bookend `default allow := false` ↔ `allow if { … }` and the live demo.
+Critic's word: composed ("only just: the middle, frames 3 to 5, still stacks"). Protect: the bookend `default allow := false` ↔ `allow if { … }` and the live demo. Draft captures kept in `design-soul-3/draft/`.
 
-1. Spine through the band; close the first block. Taken. Score changed: the peak no longer stops the gutter; the rule break is now only ground + denial size/colour. `}` added after `audited`. The silent sentence becomes the band's only heading; "The same engine answers…" deleted. Deny messages: kept at display size beside the gutter (line 7, gutter value `deny` in red) rather than inside the 136px gutter column, where they would be 14px and lose the peak.
-2. Cut dead floor; one edge for the three conditions. Taken: section gap 220 → 140px, silent beat merged, stair removed, conditions flush.
-3. Replace the ruled table. Taken as `adopters := {"Allstate", …}` set literal with gutter value 16 (valid Rego). Sourcing captions rewritten as Rego comments in the page's voice. Duplicate CNCF sentence replaced at line 8 by `cncf_status := "graduated"`; the footer keeps the owner's legal wording and gets back the real CNCF mark file from openpolicyagent.org. Phone: helmet no longer clipped; `default` / `allow := false` breaks after the keyword, not at the operator; tab labels larger.
-Declined: snake_case note on `in_memory` (it is ordinary Rego naming; the other two are single words). Restoring search / Ask AI / video embed: out of scope for a concept page (search and AI are site services; embed would reproduce a real face).
+The page's own Rego is now one valid file read down the gutter:
+
+```
+1  package opa.home
+2  default allow := false                      (gutter: false)
+3  decoupled := true                           (true)
+4  in_memory := true                           (true)
+5  audited := true                             (true)
+6  # Policy decisions are not limited to …     (#)      dark band starts
+      inline result of the example: deny        (deny, red)
+7  cncf_status := "graduated"
+8  adopters := {"Allstate", … "Zalando"}       (16)
+9  # OPA at KubeCon + CloudNativeCon NA 2026 …
+10 allow if {
+11   input.play_with_rego
+12   input.join_slack
+13   input.contribute
+14 }
+```
+
+1. **Spine through the band; close the first block.** Taken.
+   - The gutter rule and its numbers now run through the dark band, so the peak's rule break is only the ground and the size and colour of the denial.
+   - The unclosed `allow if {` in beat 2 was removed rather than closed with `}`. Bare `decoupled` lines inside a block would be unsafe variables in Rego, so the three conditions became defined rules (`decoupled := true`). The ending uses `input.` references, so the whole page parses as one Rego module.
+   - The silent sentence is now the band's only heading, as comment line 6. "The same engine answers…" is deleted.
+   - The deny messages are the evaluated value of the example, shown as a red `deny` in the gutter beside the display-size output. They stay out of the 136px gutter column, where they would shrink to 14px and lose the peak.
+2. **Cut dead floor; one edge for the three conditions.** Taken. The section gap went from 220 to 140px, the silent beat is merged into the band, and the stair is gone, with the three rules flush on one edge. Page height went from 6.6 to 5.9 screens. The gap after beat 2 stays at 220px: Hallmark's words-per-screen floor needs it, and the critic did not name that gap.
+3. **Replace the ruled table.** Taken as the `adopters := {…}` set literal, with gutter value 16.
+   - No rules and no logos, so no logo files were needed.
+   - The sourcing captions are rewritten as Rego comments in the page's voice.
+   - The duplicate CNCF sentence at line 7 is now `cncf_status := "graduated"`. The footer keeps the owner's legal wording and gets back the real CNCF mark file from openpolicyagent.org (`/img/footer/cncf-light.svg`).
+   - Phone: the helmet is no longer clipped (page-pad 32px), and the hero breaks as `default` / `allow := false` at 34px. Tab labels are now 17px and do not wrap.
+
+Declined:
+- The note that the snake_case on `in_memory` is half-applied. It is ordinary Rego naming; the other two are single words.
+- Restoring search, Ask AI, the theme toggle and the video embed. Search and AI are site services, not page design, and the embed would reproduce a real face. The two video links stay.
+- Restoring the colour logo wall. The critic offered the set literal as an equal alternative, and it keeps the motif. Recognition is lower, and that is recorded.
 
 ## 6. Look again
 
@@ -164,7 +196,9 @@ Declined: snake_case note on `in_memory` (it is ordinary Rego naming; the other 
 |---|---|---|---|
 | 1 | one figure: the `default allow := false` line; mascot heads a rule; emptiness right and below (consolidation 0.29) | turn at frame 4 visible without reading (value 1.0→0.1→1.0); density flat (0.2 every frame, range 0.06); gutter in every light frame | beat-2 Rego line clipped by the decision column; condition marks hidden by a negative margin; gutter numbers did not line up with their lines; GitHub link inherited the 30px link style |
 | 2 | unchanged figure; comment line removed so the hero is headline, sentence, actions (Hallmark 58) | same arc; gutter numbers now sit beside their lines (markers moved into the flow, positioned onto the gutter) | eval grid set to max-content columns; names list set at title size to make frame 6 the dense frame; phone: smaller mascot, JSON and query lines no longer overflow |
-| 3 (final) | consolidation 0.30, largest quiet rectangle 0.25, display:body 4 (calm-headline stance), 5 sizes | value range 0.84, 3 ground changes, pause ratio 4, height variation 0.48; density range still 0.08 | accepted: density travel is carried by scale (72px code lines vs 15px code) and the dark turn, not by ink coverage. Noted as a reading that stayed out of range |
+| 3 (draft final) | consolidation 0.30, largest quiet rectangle 0.25, display:body 4 (calm-headline stance), 5 sizes | value range 0.84, 3 ground changes, pause ratio 4, height variation 0.48; density range still 0.08 | accepted: density travel is carried by scale (72px code lines vs 15px code) and the dark turn, not by ink coverage. Noted as a reading that stayed out of range |
+
+| 4 (revision 1) | figure unchanged, `default allow := false`; consolidation 0.31, largest quiet rectangle 0.26 | spine unbroken through the dark band (frames 3–4); stair gone; frame 5 is the set literal; 5.9 screens (was 6.6); density range 0.08 still flat; left edges 10 on frame 1 and 14 on frame 4 are code-indent counts | all revision-1 changes; Hallmark sloplint 0 FAIL, 0 WARN, 3 WAIVED, 1 ANSWERED, 3 DISMISSED |
 
 Self-check (not fresh eyes, answered cold from the strip): Q2 reach: the gutter and its states are in frames 1–3 and 5–7; frame 4/5 (the peak) is deliberately without it. Frame 6's names list could sit on another site except for its gutter. Q3 figure: frames 1 (code line), 2 (`true`), 4 (red denial), 6 (names mass), 7 (`allow if {`) each have one dominant; frame 3 has the three stair steps at near-equal weight. Q6 tempo: turn and peak both frame 4; frames 2 and 3 are the closest to interchangeable. Q7 ending: frame 7's `allow if { … }` answers frame 1's `default allow := false` at the same size on the same gutter.
 
@@ -174,4 +208,4 @@ Finish check: True — every name and sentence is on the True list; the features
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run, packet ready | | | |
+| 1 | composed (only just) | 1 spine through the band + close the first block; 2 cut ~1000px dead floor, conditions on one edge; 3 adopters as a Rego set (or real logos), rewrite sourcing captions, drop duplicate CNCF line, fix clipped phone helmet | the bookend default allow := false ↔ allow if { … } }, and the live demo | all three taken (see Revision 1); declined: snake_case note, search/AI/video embed, colour logo wall |

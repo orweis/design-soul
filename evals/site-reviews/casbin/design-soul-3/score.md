@@ -48,7 +48,8 @@ The sentence only they say: "switching or upgrading the authorization mechanism 
 |---|---|---|
 | Model CONFs (basic, rbac, rbac_with_domains, abac, keymatch, rbac_with_deny, basic_with_root, priority, resource roles, without users/resources) | github.com/apache/casbin/examples | 2026-12-10 |
 | Policies `basic_policy.csv`, `rbac_policy.csv`, `rbac_with_deny_policy.csv` (alice/bob/data2_admin lines) | same | 2026-12-10 |
-| alice, data2, write: ACL false; RBAC true; RBAC with deny false | worked by hand from the example files above (ACL: only bob writes data2; RBAC: alice is data2_admin; deny line for alice) | 2026-12-10 |
+| alice, data2, write: ACL false; RBAC true; RBAC with deny false | **run** in PyCasbin 1.43.0 (venv in the scratchpad) with the exact model and policy text the page shows; output `acl False / rbac True / deny False`. The run also showed the draft's deny policy was wrong: without `, allow` on the four allow lines PyCasbin raises "invalid policy size"; the page now shows those lines edited | 2026-12-10 |
+| The other seven languages return the same | not run; the page says so | |
 | PERM metamodel (Policy, Effect, Request, Matchers); "just as simple as modifying a configuration" | README "How it works?" | 2026-12-10 |
 | Enforce calls: Go `e.Enforce(sub, obj, act)`, Java `enforcer.enforce`, Node `await enforcer.enforce`, PHP `$e->enforce`, Python `e.enforce`, .NET `e.Enforce`, C++ `e.Enforce({ sub, obj, act })`, Rust `e.enforce((sub, obj, act))?` | each repo's README | 2026-12-10 |
 | Stars: Casbin 20.5k, jCasbin 2.7k, Node-Casbin 2.9k, PHP-Casbin 1.3k, PyCasbin 1.8k, Casbin.NET 1.3k, Casbin-CPP 258, Casbin-RS 1.2k | casbin.apache.org footer | 2026-12-10 |
@@ -129,13 +130,13 @@ Source sections cut or merged, and why:
 | 4 | 4 | compare | Under strain: eleven models, each one line different from the last | the ledger (model name + changed line) | a wide left margin above the ledger | light (tint not used) | dense | close | 1.5 | ledger ends; a long gap |
 | 5 | 4 | turn-prep (silent) | The call alone: `e.Enforce("alice", "data2", "write")`, one sentence "Your code has not changed." | one sentence | everything else: the screen | light | silent | wide | 1 | hard cut |
 | 6 | 5 | turn + peak | Transformed: effect line edited, + deny policy line, `false` at poster scale in the only red | `false` | the upper left of the dark ground | dark purple-ink | open | close | 1.5 | the word `false` crosses the gutter and bottom edge; cut back to light |
-| 7 | 4 | prove | The same file read everywhere: one row per language with its real call and repo stars (dated); storage and roles as one line each | the language table | right of the table's call column, below the storage lines | light | dense | medium | 1.5 | gutter line continues |
-| 8 | 4 | prove | Names that run the file: adopters as one comma-separated run, set large | the wall of names | margin above and left | light | open | wide | 1 | the names end in an open line |
-| 9 | 6 | return | Resolved: the four headers again, empty, a caret on line 1; "Write yours." with editor, get started, `go get`, the owl | the empty file | right half | light | open | medium | 1 | `# end of model.conf` into the footer |
-
+| 7 | 4 | prove | Repeated: the same `Enforce("alice", "data2", "write")` once per language, Go first and larger; the PyCasbin result `→ false` under it; repos and stars in one footnote line | the column of calls | right half beside the calls | light | dense | medium | 1 | gutter line continues |
+| 8 | 4 | prove | Names that run the file: adopters as one comma-separated run, set large | the wall of names | margin above and left | light | open | wide | 0.8 | the names end in an open line |
+| 9 | 4, 6 | return-prep | Resolved: the whole final file printed once, with storage, filtered loading, role managers and "not authentication" pinned as margin notes to the lines they concern | the final file | right third holds only the pins | light | dense | close | 1.2 | the same headers, emptied, in the next section |
+| 10 | 6 | return | The four headers again, empty, a caret on line 2; "Write yours." with editor, get started, `go get` | the empty file | right half | light | open | medium | 1 | `# end of model.conf` with the owl, into the footer |
 Turn is beat: 6 (hard cut to the dark ground; the first refusal at full size; the page shows the side the first screen held back: that edits can also take access away).
 Peak is beat: 6.
-Silent beat: 5, just before the peak.
+Silent beat: 5, just before the peak (shortened in revision to about half a screen, padding halved, so it reads as a breath and not a stalled load).
 First frame and last frame, as a pair: First: a full ACL file someone wrote, and a question it answers `false`. Last: the same four section headers, empty, with the caret on the first line, and "Write yours." The same composition, the file handed to the reader.
 
 ### Space
@@ -165,12 +166,29 @@ Pre-emit critique: P5 H4 E4 S5 R4 V4, weakest H: the first screen has the headli
 | 1 | One figure (headline + button), emptiness the right half, one shape. The file faint, which is what the score asked. But `→ false` fell below the fold | Frames 1 to 4 light and code-led, 5 silent, 6 dark with `false` huge (turn and peak visible without reading), 9 echoes 1. Consolidation 0.55, centred share 0, ground changes 2 | Tightened the first screen (lead to two lines, file at 16 px, line height 1.5) so the request and its `false` sit in the first 900 px |
 | 2 | Same figure; `→ false` now visible on the first screen, bottom left, pointing into the empty right | JetBrains Mono ligatures were turning `==` into one glyph in every frame: disabled. Heading "Add one line" was not true (two model lines changed): now "Add a role." | Ligatures off; heading fixed |
 | 3 (after lint) | Seven type sizes on the first screen (15,16,17,18,19,28,57) | Phone: language rows broke into a centred star count | Brand and lead moved onto existing sizes; phone rows set as name and stars, then repo, then call. Nav expanded to the old first screen's links, with a Menu button below 72rem; release link moved into the hero on the phone |
-| final | Consolidation 0.46, largest quiet rectangle 0.36, centre of mass x 0.26, display:body 4.4 (calm headline) | Value line flat except one dip at frame 6 (the turn). Density range 0.20. Section height variation 0.27: the peak is not clearly the tallest section; the ledger and language table are as tall | Left as is; noted for fresh eyes |
+| draft final | Consolidation 0.46, largest quiet rectangle 0.36, centre of mass x 0.26, display:body 4.4 (calm headline) | Value line flat except one dip at frame 6 (the turn). Density range 0.20. Section height variation 0.27: the peak is not clearly the tallest section; the ledger and language table are as tall | Left as is; noted for fresh eyes |
+| revision | Consolidation 0.43, largest quiet rectangle 0.33, type sizes on the first screen 5 (was 7) | Against the draft strip: the dark band now fills a whole frame (frame 5) instead of being split across two; frame 8 is now the annotated file, not a two-column fact list; frame 9's sticker owl is gone. Density range 0.20 (unchanged); section height variation 0.30 (was 0.27). Phone: the file begins on the first screen | Lint after revision: 1 FAIL (legal footer), 3 WARN, 5 WAIVED |
 
 ## 7. Fresh eyes
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run, packet ready (`critique/`) | | | |
+| 1 | composed | 1. Make frames 7 and 8 continue the file (calls per language returning false; final file with pinned notes; no row hairlines). 2. Repair the 5-6 joint (halve the silence, rule through the band, room under `false`, `…` elisions with correct numbers). 3. Restore nav habits and fix the phone (search, language switcher, move or drop the gopher, file on the phone's first screen, hanging indents) | The running diff from frame 1 to 6 and the emptied file in 9 | See "Revision after round 1" below |
 
 Self-check (not evidence; read cold from the strip and squint): reach: frames 1 to 6 and 9 carry the file and its edits; frames 7 and 8 carry it more weakly (7 is a table of calls, 8 a wall of names that could sit on another site). Figure: first screen the headline; frames 2 to 4 have one dominant block each; frame 8 the wall. Tempo: one turn at frame 6; frames 2, 3 and 4 are similar in texture (light, mono, left-hung) and are the likeliest to be called interchangeable. Ending: frame 9 is plainly the pair of frame 1 (same file, emptied).
+
+### Revision after round 1 (critic's word: composed)
+
+Changes to the score made before the page:
+- Beat 7 became "the same question in every language": the call column with Alice's literal request, Go set first and larger, stars and repos moved to a footnote line, no row rules. The result shown is the one PyCasbin run; the page says the other seven were not run.
+- Old beat 7's fact list was cut and its facts moved to a new beat 9, "The whole file, as it stands": the final deny-override file printed once with margin notes pinned to the lines (r line: not authentication; g line: role managers; policy.csv: adapters and filtered loading). The ending is now beat 10, so the page closes full file → emptied file.
+- Beats 5 to 6 joint: silent beat halved; the dark band starts right after it; the gutter hairline runs through the band behind `false`; `false` has 96 px of band below it.
+- Diffs renumbered against the real files: beat 3 numbers the new RBAC file 1 to 10 with deleted lines unnumbered; beat 6 elides unchanged runs as `…` with their numbers (1-2, 5-6, 9-10) and shows `, allow` added to the four allow lines, which deny-override needs.
+- Phone: OpenSSF and release lines leave the hero for the footer, so the file starts on the first screen; wrapped code lines hang under their own text with no number.
+- Nav: search (a link to the docs, where Ctrl K search lives) and a language list linking to the site's real translations. Owl moved beside `# end of model.conf`.
+
+Declined:
+- "Move `false` so it clears the rule": the crossing is the planned rule break at the peak. The fault the critic saw was the rule restarting at the foot of the `f`; the rule now runs unbroken behind the word, so it reads as a crossing, not a collision.
+- "Mark Go as the reference implementation": the True list has no source calling Go the reference. Go is set first and larger as the repository the project itself lives in (apache/casbin), without the word "reference".
+- Working search and a dark-mode toggle: a static concept cannot host the search index; the nav links to the docs, where it works. The theme toggle is not rebuilt.
+- Adopter logos instead of names: not asked as one of the three changes; the names stay set in type.

@@ -33,7 +33,10 @@
       <li><a href="https://discord.gg/S5UjpzGZjN">Discord</a></li>
     </ul>
   </nav>
-  <a class="news" href="https://github.com/apache/casbin/releases">v3.11.0 released</a>
+  <div class="tools">
+    <a class="search" href="https://casbin.apache.org/docs/overview/">Search <kbd>Ctrl K</kbd></a>
+    <details class="langsw"><summary>English</summary><ul><li><a href="https://casbin.apache.org/ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="https://casbin.apache.org/de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="https://casbin.apache.org/es/" lang="es" hreflang="es">Español</a></li><li><a href="https://casbin.apache.org/fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="https://casbin.apache.org/id/" lang="id" hreflang="id">Bahasa Indonesia</a></li><li><a href="https://casbin.apache.org/it/" lang="it" hreflang="it">Italiano</a></li><li><a href="https://casbin.apache.org/ja/" lang="ja" hreflang="ja">日本語</a></li><li><a href="https://casbin.apache.org/ko/" lang="ko" hreflang="ko">한국어</a></li><li><a href="https://casbin.apache.org/ms/" lang="ms" hreflang="ms">Bahasa Melayu</a></li><li><a href="https://casbin.apache.org/pt/" lang="pt" hreflang="pt">Português</a></li><li><a href="https://casbin.apache.org/ru/" lang="ru" hreflang="ru">Русский</a></li><li><a href="https://casbin.apache.org/th/" lang="th" hreflang="th">ไทย</a></li><li><a href="https://casbin.apache.org/tr/" lang="tr" hreflang="tr">Türkçe</a></li><li><a href="https://casbin.apache.org/uk/" lang="uk" hreflang="uk">Українська</a></li><li><a href="https://casbin.apache.org/vi/" lang="vi" hreflang="vi">Tiếng Việt</a></li><li><a href="https://casbin.apache.org/zh/" lang="zh" hreflang="zh">中文</a></li></ul></details>
+  </div>
 </header>
 
 <main id="main">
@@ -45,23 +48,14 @@
   <p class="actions">
     <a class="btn" href="https://casbin.apache.org/editor/">Open the online editor</a>
     <a class="link" href="https://casbin.apache.org/docs/get-started/">Get started</a>
-    <span class="badge">OpenSSF Best Practices: passing</span>
-    <a class="badge news-m" href="https://github.com/apache/casbin/releases">v3.11.0 released</a>
+    <span class="badge hide-phone">OpenSSF Best Practices: passing</span>
+    <a class="badge hide-phone" href="https://github.com/apache/casbin/releases">v3.11.0 released</a>
   </p>
-
   <div class="file" aria-label="An ACL model and its policy">
     <p class="fname">model.conf</p>
-<pre class="code"><span class="ln">1</span><span class="h">[request_definition]</span>
-<span class="ln">2</span>r = sub, obj, act
-<span class="ln">3</span><span class="h">[policy_definition]</span>
-<span class="ln">4</span>p = sub, obj, act
-<span class="ln">5</span><span class="h">[policy_effect]</span>
-<span class="ln">6</span>e = some(where (p.eft == allow))
-<span class="ln">7</span><span class="h">[matchers]</span>
-<span class="ln">8</span>m = r.sub == p.sub &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</pre>
+    <div class="code "><span class="l "><span class="ln">1</span><span class="mk" aria-hidden="true"></span><span class="t"><span class="h">[request_definition]</span></span></span><span class="l "><span class="ln">2</span><span class="mk" aria-hidden="true"></span><span class="t">r = sub, obj, act</span></span><span class="l "><span class="ln">3</span><span class="mk" aria-hidden="true"></span><span class="t"><span class="h">[policy_definition]</span></span></span><span class="l "><span class="ln">4</span><span class="mk" aria-hidden="true"></span><span class="t">p = sub, obj, act</span></span><span class="l "><span class="ln">5</span><span class="mk" aria-hidden="true"></span><span class="t"><span class="h">[policy_effect]</span></span></span><span class="l "><span class="ln">6</span><span class="mk" aria-hidden="true"></span><span class="t">e = some(where (p.eft == allow))</span></span><span class="l "><span class="ln">7</span><span class="mk" aria-hidden="true"></span><span class="t"><span class="h">[matchers]</span></span></span><span class="l "><span class="ln">8</span><span class="mk" aria-hidden="true"></span><span class="t">m = r.sub == p.sub &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</span></span></div>
     <p class="fname">policy.csv</p>
-<pre class="code"><span class="ln">1</span>p, alice, data1, read
-<span class="ln">2</span>p, bob, data2, write</pre>
+    <div class="code "><span class="l "><span class="ln">1</span><span class="mk" aria-hidden="true"></span><span class="t">p, alice, data1, read</span></span><span class="l "><span class="ln">2</span><span class="mk" aria-hidden="true"></span><span class="t">p, bob, data2, write</span></span></div>
     <p class="ask"><code>e.Enforce("alice", "data2", "write")</code><span class="verdict">&rarr; false</span></p>
     <p class="aside">Only Bob may write data2. Now edit the file, not the code.</p>
   </div>
@@ -85,23 +79,9 @@
   <div class="edit-grid">
     <div class="file">
       <p class="fname">model.conf <span class="was">ACL &rarr; RBAC</span></p>
-<pre class="code"><span class="ln">1</span><span class="h">[request_definition]</span>
-<span class="ln">2</span>r = sub, obj, act
-<span class="ln">3</span><span class="h">[policy_definition]</span>
-<span class="ln">4</span>p = sub, obj, act
-<span class="ln add">+</span><ins><span class="h">[role_definition]</span></ins>
-<span class="ln add">+</span><ins>g = _, _</ins>
-<span class="ln">5</span><span class="h">[policy_effect]</span>
-<span class="ln">6</span>e = some(where (p.eft == allow))
-<span class="ln">7</span><span class="h">[matchers]</span>
-<span class="ln del">&minus;</span><del>m = r.sub == p.sub &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</del>
-<span class="ln add">+</span><ins>m = g(r.sub, p.sub) &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</ins></pre>
+      <div class="code "><span class="l "><span class="ln">1</span><span class="mk" aria-hidden="true"></span><span class="t"><span class="h">[request_definition]</span></span></span><span class="l "><span class="ln">2</span><span class="mk" aria-hidden="true"></span><span class="t">r = sub, obj, act</span></span><span class="l "><span class="ln">3</span><span class="mk" aria-hidden="true"></span><span class="t"><span class="h">[policy_definition]</span></span></span><span class="l "><span class="ln">4</span><span class="mk" aria-hidden="true"></span><span class="t">p = sub, obj, act</span></span><span class="l add"><span class="ln">5</span><span class="mk" aria-hidden="true">+</span><span class="t"><ins><span class="h">[role_definition]</span></ins></span></span><span class="l add"><span class="ln">6</span><span class="mk" aria-hidden="true">+</span><span class="t"><ins>g = _, _</ins></span></span><span class="l "><span class="ln">7</span><span class="mk" aria-hidden="true"></span><span class="t"><span class="h">[policy_effect]</span></span></span><span class="l "><span class="ln">8</span><span class="mk" aria-hidden="true"></span><span class="t">e = some(where (p.eft == allow))</span></span><span class="l "><span class="ln">9</span><span class="mk" aria-hidden="true"></span><span class="t"><span class="h">[matchers]</span></span></span><span class="l del"><span class="ln"></span><span class="mk" aria-hidden="true">&minus;</span><span class="t"><del>m = r.sub == p.sub &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</del></span></span><span class="l add"><span class="ln">10</span><span class="mk" aria-hidden="true">+</span><span class="t"><ins>m = g(r.sub, p.sub) &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</ins></span></span></div>
       <p class="fname">policy.csv</p>
-<pre class="code"><span class="ln">1</span>p, alice, data1, read
-<span class="ln">2</span>p, bob, data2, write
-<span class="ln add">+</span><ins>p, data2_admin, data2, read</ins>
-<span class="ln add">+</span><ins>p, data2_admin, data2, write</ins>
-<span class="ln add">+</span><ins>g, alice, data2_admin</ins></pre>
+      <div class="code "><span class="l "><span class="ln">1</span><span class="mk" aria-hidden="true"></span><span class="t">p, alice, data1, read</span></span><span class="l "><span class="ln">2</span><span class="mk" aria-hidden="true"></span><span class="t">p, bob, data2, write</span></span><span class="l add"><span class="ln">3</span><span class="mk" aria-hidden="true">+</span><span class="t"><ins>p, data2_admin, data2, read</ins></span></span><span class="l add"><span class="ln">4</span><span class="mk" aria-hidden="true">+</span><span class="t"><ins>p, data2_admin, data2, write</ins></span></span><span class="l add"><span class="ln">5</span><span class="mk" aria-hidden="true">+</span><span class="t"><ins>g, alice, data2_admin</ins></span></span></div>
       <p class="ask"><code>e.Enforce("alice", "data2", "write")</code><span class="verdict">&rarr; true</span></p>
     </div>
     <p class="note">A role definition, a changed matcher, and the lines that give Alice the <code>data2_admin</code> role. The program that asks the question was not rebuilt.</p>
@@ -116,8 +96,8 @@
     <caption class="visually-hidden">Supported models and the model line that defines each</caption>
     <thead><tr><th scope="col">Model</th><th scope="col">The line that makes it</th></tr></thead>
     <tbody>
-      <tr><th scope="row">ACL</th><td><code>m = r.sub == p.sub &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</code></td></tr>
-      <tr><th scope="row">ACL with superuser</th><td><code>m = … &amp;&amp; r.act == p.act <ins>|| r.sub == "root"</ins></code></td></tr>
+      <tr class="base"><th scope="row">ACL, the starting file</th><td><code>m = r.sub == p.sub &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</code></td></tr>
+      <tr><th scope="row">ACL with superuser</th><td><code>m = &hellip; &amp;&amp; r.act == p.act <ins>|| r.sub == "root"</ins></code></td></tr>
       <tr><th scope="row">ACL without users</th><td><code>r = <ins>obj, act</ins></code></td></tr>
       <tr><th scope="row">ACL without resources</th><td><code>r = <ins>sub, act</ins></code></td></tr>
       <tr><th scope="row">RBAC</th><td><code>m = <ins>g(r.sub, p.sub)</ins> &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</code></td></tr>
@@ -139,53 +119,39 @@
 </section>
 
 <!-- Beat 6: turn and peak -->
-<section class="beat peak" aria-labelledby="h-peak">
+<section class="peak" aria-labelledby="h-peak">
   <div class="container">
     <h2 id="h-peak">Change the effect. Deny wins.</h2>
     <div class="edit-grid">
       <div class="file">
         <p class="fname">model.conf</p>
-<pre class="code"><span class="ln">4</span>p = sub, obj, act<ins>, eft</ins>
-<span class="ln">5</span><span class="h">[policy_effect]</span>
-<span class="ln del">&minus;</span><del>e = some(where (p.eft == allow))</del>
-<span class="ln add">+</span><ins>e = some(where (p.eft == allow)) &amp;&amp; !some(where (p.eft == deny))</ins></pre>
+        <div class="code "><span class="l gap"><span class="ln">1-2</span><span class="mk" aria-hidden="true"></span><span class="t">&hellip;</span></span><span class="l "><span class="ln">3</span><span class="mk" aria-hidden="true"></span><span class="t"><span class="h">[policy_definition]</span></span></span><span class="l del"><span class="ln"></span><span class="mk" aria-hidden="true">&minus;</span><span class="t"><del>p = sub, obj, act</del></span></span><span class="l add"><span class="ln">4</span><span class="mk" aria-hidden="true">+</span><span class="t"><ins>p = sub, obj, act, eft</ins></span></span><span class="l gap"><span class="ln">5-6</span><span class="mk" aria-hidden="true"></span><span class="t">&hellip;</span></span><span class="l "><span class="ln">7</span><span class="mk" aria-hidden="true"></span><span class="t"><span class="h">[policy_effect]</span></span></span><span class="l del"><span class="ln"></span><span class="mk" aria-hidden="true">&minus;</span><span class="t"><del>e = some(where (p.eft == allow))</del></span></span><span class="l add"><span class="ln">8</span><span class="mk" aria-hidden="true">+</span><span class="t"><ins>e = some(where (p.eft == allow)) &amp;&amp; !some(where (p.eft == deny))</ins></span></span><span class="l gap"><span class="ln">9-10</span><span class="mk" aria-hidden="true"></span><span class="t">&hellip;</span></span></div>
         <p class="fname">policy.csv</p>
-<pre class="code"><span class="ln add">+</span><ins>p, alice, data2, write, deny</ins>
-<span class="ln">7</span>g, alice, data2_admin</pre>
+        <div class="code "><span class="l "><span class="ln">1</span><span class="mk" aria-hidden="true"></span><span class="t">p, alice, data1, read<ins>, allow</ins></span></span><span class="l "><span class="ln">2</span><span class="mk" aria-hidden="true"></span><span class="t">p, bob, data2, write<ins>, allow</ins></span></span><span class="l "><span class="ln">3</span><span class="mk" aria-hidden="true"></span><span class="t">p, data2_admin, data2, read<ins>, allow</ins></span></span><span class="l "><span class="ln">4</span><span class="mk" aria-hidden="true"></span><span class="t">p, data2_admin, data2, write<ins>, allow</ins></span></span><span class="l add"><span class="ln">5</span><span class="mk" aria-hidden="true">+</span><span class="t"><ins>p, alice, data2, write, deny</ins></span></span><span class="l "><span class="ln">6</span><span class="mk" aria-hidden="true"></span><span class="t">g, alice, data2_admin</span></span></div>
       </div>
-      <p class="note">Alice still holds the <code>data2_admin</code> role, and the role may write data2. One deny line for her, and the effect says a deny overrides every allow.</p>
+      <p class="note">Alice still holds the <code>data2_admin</code> role, and the role may write data2. Every rule now states its effect; one deny line for Alice, and the effect says a deny overrides every allow.</p>
     </div>
     <p class="ask"><code>e.Enforce("alice", "data2", "write")</code></p>
+    <p class="refused" aria-label="Result: false">false</p>
   </div>
-  <p class="refused" aria-label="Result: false">false</p>
 </section>
 
-<!-- Beat 7: the same file everywhere -->
+<!-- Beat 7: the same question in every language -->
 <section class="beat langs container" aria-labelledby="h-langs">
-  <h2 id="h-langs">The same file, read in every language.</h2>
-  <p class="sub">Every implementation shares the same API and behaviour. One model, one policy, one call.</p>
-  <table>
-    <caption class="visually-hidden">Casbin implementations, their repositories, GitHub stars and the enforce call</caption>
-    <thead><tr><th scope="col">Language</th><th scope="col">Repository</th><th scope="col" class="num">Stars</th><th scope="col">The call</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Go</th><td><a href="https://github.com/apache/casbin"><code>apache/casbin</code></a></td><td class="num">20.5k</td><td><code>e.Enforce(sub, obj, act)</code></td></tr>
-      <tr><th scope="row">Java</th><td><a href="https://github.com/casbin/jcasbin"><code>casbin/jcasbin</code></a></td><td class="num">2.7k</td><td><code>enforcer.enforce(sub, obj, act)</code></td></tr>
-      <tr><th scope="row">Node.js</th><td><a href="https://github.com/casbin/node-casbin"><code>casbin/node-casbin</code></a></td><td class="num">2.9k</td><td><code>await enforcer.enforce(sub, obj, act)</code></td></tr>
-      <tr><th scope="row">Python</th><td><a href="https://github.com/casbin/pycasbin"><code>casbin/pycasbin</code></a></td><td class="num">1.8k</td><td><code>e.enforce(sub, obj, act)</code></td></tr>
-      <tr><th scope="row">PHP</th><td><a href="https://github.com/php-casbin/php-casbin"><code>php-casbin/php-casbin</code></a></td><td class="num">1.3k</td><td><code>$e-&gt;enforce($sub, $obj, $act)</code></td></tr>
-      <tr><th scope="row">.NET</th><td><a href="https://github.com/casbin-net/Casbin.NET"><code>casbin-net/Casbin.NET</code></a></td><td class="num">1.3k</td><td><code>e.Enforce(sub, obj, act)</code></td></tr>
-      <tr><th scope="row">Rust</th><td><a href="https://github.com/casbin/casbin-rs"><code>casbin/casbin-rs</code></a></td><td class="num">1.2k</td><td><code>e.enforce((sub, obj, act))?</code></td></tr>
-      <tr><th scope="row">C++</th><td><a href="https://github.com/casbin/casbin-cpp"><code>casbin/casbin-cpp</code></a></td><td class="num">258</td><td><code>e.Enforce({ sub, obj, act })</code></td></tr>
-    </tbody>
-  </table>
-  <p class="fine">Stars as shown on casbin.apache.org, read 10 December 2026. More languages are listed in the docs.</p>
-
-  <dl class="facts">
-    <div><dt>Where policy lives</dt><dd>In memory, in files, or in a database through an adapter: MySQL, Postgres, Oracle, MongoDB, Redis, Cassandra, AWS S3 and dozens more. Adapter code stays outside the core to keep the library lightweight. <a class="link" href="https://casbin.apache.org/docs/adapters/">Adapters</a></dd></div>
-    <div><dt>At scale</dt><dd>Filtered loading reads only the part of the policy a tenant needs, instead of all of it. <a class="link" href="https://casbin.apache.org/docs/policy-subset-loading/">Filtered loading</a></dd></div>
-    <div><dt>Where roles come from</dt><dd>From <code>g</code> lines in the policy, or from LDAP, Okta, Auth0 or Azure AD through a role manager. <a class="link" href="https://casbin.apache.org/docs/role-managers/">Role managers</a></dd></div>
-    <div><dt>What it does not do</dt><dd>Authentication, or keeping your user list. Casbin decides what a known user may do; it is not designed as a password container.</dd></div>
-  </dl>
+  <h2 id="h-langs">The same question, in every language.</h2>
+  <p class="sub">Every implementation shares the same API and behaviour. Load the file above and ask:</p>
+  <ul class="calls">
+    <li class="go"><span class="lang">Go</span><code>e.Enforce("alice", "data2", "write")</code></li>
+    <li><span class="lang">Java</span><code>enforcer.enforce("alice", "data2", "write")</code></li>
+    <li><span class="lang">Node.js</span><code>await enforcer.enforce("alice", "data2", "write")</code></li>
+    <li><span class="lang">Python</span><code>e.enforce("alice", "data2", "write")</code></li>
+    <li><span class="lang">PHP</span><code>$e-&gt;enforce("alice", "data2", "write")</code></li>
+    <li><span class="lang">.NET</span><code>e.Enforce("alice", "data2", "write")</code></li>
+    <li><span class="lang">Rust</span><code>e.enforce(("alice", "data2", "write"))?</code></li>
+    <li><span class="lang">C++</span><code>e.Enforce({ "alice", "data2", "write" })</code></li>
+  </ul>
+  <p class="ran"><span class="verdict">&rarr; false</span> <span>Run in PyCasbin 1.43.0 with these exact files, 10 December 2026. The other seven were not run for this page.</span></p>
+  <p class="fine">Repositories and GitHub stars, as shown on casbin.apache.org on 10 December 2026: <a href="https://github.com/apache/casbin">apache/casbin</a> 20.5k, <a href="https://github.com/casbin/jcasbin">jcasbin</a> 2.7k, <a href="https://github.com/casbin/node-casbin">node-casbin</a> 2.9k, <a href="https://github.com/casbin/pycasbin">pycasbin</a> 1.8k, <a href="https://github.com/php-casbin/php-casbin">php-casbin</a> 1.3k, <a href="https://github.com/casbin-net/Casbin.NET">Casbin.NET</a> 1.3k, <a href="https://github.com/casbin/casbin-rs">casbin-rs</a> 1.2k, <a href="https://github.com/casbin/casbin-cpp">casbin-cpp</a> 258. More languages are listed in the docs.</p>
 </section>
 
 <!-- Beat 8: names -->
@@ -195,20 +161,25 @@
   <p class="fine">Names as listed on the Apache Casbin home page. <a class="link" href="https://casbin.apache.org/docs/adopters/">All adopters</a></p>
 </section>
 
-<!-- Beat 9: the ending, the file handed over -->
+<!-- Beat 9: the whole file, annotated -->
+<section class="beat final container" aria-labelledby="h-final">
+  <h2 id="h-final">The whole file, as it stands.</h2>
+  <p class="sub">Everything else Casbin does is pinned to a line of it.</p>
+  <div class="annot">
+    <p class="fname">model.conf</p>
+    <div class="arow"><div class="code "><span class="l "><span class="ln">1</span><span class="mk" aria-hidden="true"></span><span class="t"><span class="h">[request_definition]</span></span></span></div></div><div class="arow"><div class="code "><span class="l "><span class="ln">2</span><span class="mk" aria-hidden="true"></span><span class="t">r = sub, obj, act</span></span></div><p class="pin"><b>Not authentication.</b> Casbin decides what a known user may do; it does not keep your user list and is not designed as a password container.</p></div><div class="arow"><div class="code "><span class="l "><span class="ln">3</span><span class="mk" aria-hidden="true"></span><span class="t"><span class="h">[policy_definition]</span></span></span></div></div><div class="arow"><div class="code "><span class="l "><span class="ln">4</span><span class="mk" aria-hidden="true"></span><span class="t">p = sub, obj, act, eft</span></span></div></div><div class="arow"><div class="code "><span class="l "><span class="ln">5</span><span class="mk" aria-hidden="true"></span><span class="t"><span class="h">[role_definition]</span></span></span></div></div><div class="arow"><div class="code "><span class="l "><span class="ln">6</span><span class="mk" aria-hidden="true"></span><span class="t">g = _, _</span></span></div><p class="pin"><b>Role managers</b> read <code>g</code> from these policy lines, or from LDAP, Okta, Auth0 or Azure AD. <a class="link" href="https://casbin.apache.org/docs/role-managers/">Role managers</a></p></div><div class="arow"><div class="code "><span class="l "><span class="ln">7</span><span class="mk" aria-hidden="true"></span><span class="t"><span class="h">[policy_effect]</span></span></span></div></div><div class="arow"><div class="code "><span class="l "><span class="ln">8</span><span class="mk" aria-hidden="true"></span><span class="t">e = some(where (p.eft == allow)) &amp;&amp; !some(where (p.eft == deny))</span></span></div></div><div class="arow"><div class="code "><span class="l "><span class="ln">9</span><span class="mk" aria-hidden="true"></span><span class="t"><span class="h">[matchers]</span></span></span></div></div><div class="arow"><div class="code "><span class="l "><span class="ln">10</span><span class="mk" aria-hidden="true"></span><span class="t">m = g(r.sub, p.sub) &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</span></span></div></div>
+    <div class="arow"><p class="fname">policy.csv</p><p class="pin"><b>Adapters</b> keep these lines in memory, in files, or in MySQL, Postgres, Oracle, MongoDB, Redis, Cassandra, AWS S3 and dozens more, outside the core to keep the library light. <b>Filtered loading</b> reads only the lines a tenant needs. <a class="link" href="https://casbin.apache.org/docs/adapters/">Adapters</a> <a class="link" href="https://casbin.apache.org/docs/policy-subset-loading/">Filtered loading</a></p></div>
+    <div class="arow"><div class="code "><span class="l "><span class="ln">1</span><span class="mk" aria-hidden="true"></span><span class="t">p, alice, data1, read, allow</span></span></div></div><div class="arow"><div class="code "><span class="l "><span class="ln">2</span><span class="mk" aria-hidden="true"></span><span class="t">p, bob, data2, write, allow</span></span></div></div><div class="arow"><div class="code "><span class="l "><span class="ln">3</span><span class="mk" aria-hidden="true"></span><span class="t">p, data2_admin, data2, read, allow</span></span></div></div><div class="arow"><div class="code "><span class="l "><span class="ln">4</span><span class="mk" aria-hidden="true"></span><span class="t">p, data2_admin, data2, write, allow</span></span></div></div><div class="arow"><div class="code "><span class="l "><span class="ln">5</span><span class="mk" aria-hidden="true"></span><span class="t">p, alice, data2, write, deny</span></span></div></div><div class="arow"><div class="code "><span class="l "><span class="ln">6</span><span class="mk" aria-hidden="true"></span><span class="t">g, alice, data2_admin</span></span></div></div>
+  </div>
+</section>
+
+<!-- Beat 10: the ending, the file handed over -->
 <section class="beat close container" aria-labelledby="h-close">
   <h2 id="h-close">Write yours.</h2>
   <div class="edit-grid">
     <div class="file blank" aria-label="An empty model file">
       <p class="fname">model.conf</p>
-<pre class="code"><span class="ln">1</span><span class="h">[request_definition]</span>
-<span class="ln">2</span>r = <span class="caret" aria-hidden="true"></span>
-<span class="ln">3</span><span class="h">[policy_definition]</span>
-<span class="ln">4</span>p =
-<span class="ln">5</span><span class="h">[policy_effect]</span>
-<span class="ln">6</span>e =
-<span class="ln">7</span><span class="h">[matchers]</span>
-<span class="ln">8</span>m =</pre>
+      <div class="code "><span class="l "><span class="ln">1</span><span class="mk" aria-hidden="true"></span><span class="t"><span class="h">[request_definition]</span></span></span><span class="l "><span class="ln">2</span><span class="mk" aria-hidden="true"></span><span class="t">r = <span class="caret" aria-hidden="true"></span></span></span><span class="l "><span class="ln">3</span><span class="mk" aria-hidden="true"></span><span class="t"><span class="h">[policy_definition]</span></span></span><span class="l "><span class="ln">4</span><span class="mk" aria-hidden="true"></span><span class="t">p =</span></span><span class="l "><span class="ln">5</span><span class="mk" aria-hidden="true"></span><span class="t"><span class="h">[policy_effect]</span></span></span><span class="l "><span class="ln">6</span><span class="mk" aria-hidden="true"></span><span class="t">e =</span></span><span class="l "><span class="ln">7</span><span class="mk" aria-hidden="true"></span><span class="t"><span class="h">[matchers]</span></span></span><span class="l "><span class="ln">8</span><span class="mk" aria-hidden="true"></span><span class="t">m =</span></span></div>
     </div>
     <div class="start">
       <p>Try a model and its policy in the browser, then add one call to your code.</p>
@@ -217,7 +188,6 @@
         <a class="link" href="https://casbin.apache.org/docs/get-started/">Get started</a>
       </p>
       <p class="install"><code>go get github.com/casbin/casbin/v3</code></p>
-      <img class="owl" src="assets/casbin.svg" alt="The Casbin logo" width="60" height="65">
     </div>
   </div>
 </section>
@@ -225,7 +195,8 @@
 </main>
 
 <footer class="foot container">
-  <p class="eof"># end of model.conf</p>
+  <p class="eof"><img class="owl" src="assets/casbin.svg" alt="" width="28" height="30"><span># end of model.conf</span></p>
+  <p class="phone-only fine">OpenSSF Best Practices: passing. <a href="https://github.com/apache/casbin/releases">v3.11.0 released</a></p>
   <div class="cols">
     <div>
       <h2>Docs</h2>

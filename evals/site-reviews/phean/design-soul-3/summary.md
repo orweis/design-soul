@@ -1,6 +1,6 @@
 # Phean home page, round 3: summary
 
-Status: **draft. Fresh eyes: not run, packet ready** (`design-soul-3/critique/`). A self-check of questions 2, 3, 6 and 7 is in the score; it is not evidence.
+Status: **one fresh-eyes round run** (critic round 1: *composed*), revised once. Draft captures kept in `design-soul-3/draft/`.
 
 ## The idea
 
@@ -36,13 +36,24 @@ Cut or merged:
 - "Why Phean?" moved from screen 2 to the turn.
 - The theme switcher (Dusk, Ledger, Ink, Console; light, dark) → retired; the page runs through Phean's palettes by scroll instead. A lost control; judge it as one.
 
+## Fresh eyes and revision
+
+Critic's word: **composed**. Protect: the decision set as a poster on orange (frame 10) and the ledger rows that echo it from frame 1 to frame 12. The peak was not touched.
+
+1. *Merge the features table into the day ledger as timestamped rows.* Done. The six features are now rows in "One day in the ledger", after the sample morning. Each row has an example time and an example event built only from Phean's own sample names, and the group is labelled as illustrative ("the times and events are examples; every feature named is real"). The separate table is cut, and beat 4 is the timetable alone.
+2. *One figure on the first screen; delete "entry 1"; picture on the phone's first screen.* Done. The picture runs the full first-screen height, which fills the dead cream rectangle. The four ledger lines, with the command as "your move", sit inside the first 900px. "entry 1" is gone, and the phone now opens on a crop of the morning picture. I declined the critic's other option (picture full-bleed behind the headline): that is the old page's composition and the "yesterday's move" idea.md warns about.
+3. *Make the night picture legible and end on it; move the steps, CTA and command up; cut dead bands; Sign in on desktop.* Done, except "the boulder at rest". Phean has no such picture, and generating one would add a second hand beside five real pictures. The empty hill is theirs, and their own hero text ends with the boulder vanishing. Sign in, GitHub and Get started were in the nav but hidden under the picture. That was a stacking bug, now fixed.
+
+Also fixed: the strike line stays inside the form, "Recommended" is larger, and the phone command wraps.
+Not fixed: in the dusk frame the 01 to 03 list still crosses the glowing ridge of the hill.
+
 ## Pictures
 
 All five are Phean's own files from phean.ai/marketing/ (hero-light, capture, hero-dark, decisions, cta-band). None generated, none redrawn.
 
 ## Builder
 
-Hallmark 2.0.0, custom route (stamp at the top of `after3/style.css`). Lint, last run: **1 FAIL, 9 REFLEX, 7 WARN** (first run: 21 FAIL, 26 REFLEX, 9 WARN). Remaining, dismissed with reasons:
+Hallmark 2.0.0, custom route (stamp at the top of `after3/style.css`). Lint, last run (after revision): **1 FAIL, 9 REFLEX, 7 WARN**, with FAIL 58 now on the day ledger (247 words on one screen) (first run: 21 FAIL, 26 REFLEX, 9 WARN). Remaining, dismissed with reasons:
 - FAIL 58: 228 words on one screen (the six-feature ledger): Phean's own descriptions set as the ledger.
 - REFLEX 39b: peak option keys 76px tall: the peak is where the rules break.
 - REFLEX 38iii: indigo second line of the headline is carried from phean.ai (Keep).
@@ -52,11 +63,12 @@ Hallmark 2.0.0, custom route (stamp at the top of `after3/style.css`). Lint, las
 
 ## look.js, final
 
-14 screens, 9 sections; consolidation 0.20, largest quiet rectangle 0.14 (the quiet area is the picture's sky, which the script does not count; checked by eye); display:body 4.7 (calm headline, as scored); density range 0.23; section height variation 0.40; ground changes 14 (above the 0 to 5 reference: real grounds are paper, dusk, ember, night; the rest are picture plates); 0 boxes in the first two screens; left edges 1 to 3; phone overflow 0.
+After revision: 13.4 screens, 9 sections; density range 0.32; section height variation 0.48; consolidation 0.17, largest quiet rectangle 0.11 (the quiet area is the picture's sky, which the script does not count; checked by eye); display:body 4.7 (calm headline, as scored); density range 0.23; section height variation 0.40; ground changes 14 (above the 0 to 5 reference: real grounds are paper, dusk, ember, night; the rest are picture plates); 0 boxes in the first two screens; left edges 1 to 3; phone overflow 0.
 
 ## Not checked, unsure
 
-- Fresh eyes: not run. Packet ready.
+- Only one critic round; the revision has not been seen by fresh eyes.
+- The day ledger's times and events are examples I wrote from Phean's sample names; they are labelled, but a reader may still take them as product behaviour at those times.
 - The day half (strip frames 2, 4, 5, 7) reads as one ledger texture; frames 4, 5, 7 are swappable.
 - Full-page captures stop at 12,000px; the footer is not in `after3-full.png` or the strip.
 - Contrast judged by eye and from tokens, not measured. Keyboard use of the peak checked by reading code, not by a person.

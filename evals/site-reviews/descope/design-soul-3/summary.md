@@ -1,6 +1,6 @@
 # Summary: Descope home page, round 3
 
-Status: **draft**. Fresh eyes: not run, packet ready (`design-soul-3/critique/`).
+Status: revised once after fresh eyes (round 1 verdict: composed, "only just"). The draft captures are in `design-soul-3/draft/`.
 
 ## The idea
 
@@ -34,7 +34,13 @@ Cut or merged: the 17-logo wall (customer logos now sit only beside their quotat
 
 ## Fresh eyes
 
-Not run. Packet ready at `design-soul-3/critique/` (after and before captures plus a one-line brief). Self-check from strip and squint (not evidence) is in the score: the idea works in frames 1, 3-7 and 12; the run log (8-9) and framework list (11) carry the line but are otherwise generic; frames 8 and 9 are interchangeable.
+Round 1 critic (`design-soul-3/critique/round-1.md`): **composed, only just**. Protect: the Condition node splitting into four lanes crossed by the ATO bar, and the Start-to-End spine. Three changes and what was done:
+
+1. *Carry the Flow through frames 7-9.* Done, with one part declined. Each lane now ends in the quotation that proves it: Users is GoFundMe, Business customers is 6sense, Partners is Databricks ("user portal for external stakeholders"). The AI agents lane has none, because no agent quotation exists on the page and none was invented. The four lanes merge back into the rail at "One platform for all your external identities". All nine logos moved to one row at the foot of the first screen. Declined: cutting the testimonials to three or four. The Keep list carries all nine, so the other six are compressed into one three-column frame ("Six more teams, in their own words").
+2. *Make the Flow the figure of the first screen.* Done. The line leaves the Start ring across the top into a large drawn Flow in the right half, which ends in a filled "Signed in" port. The headline is 72px. The leaked caption is replaced by "Illustration of a sign-in Flow, not a screenshot. The solid line is the path taken." Beat 3 now shows the same Flow after one edit (the magic-link screen struck through and replaced by passkeys, "the app is not redeployed"), and the four facts are cut to two lines.
+3. *Finish the ends and fix the phone.* Done. "Ready for liftoff?" sits in an End node box drawn like the Condition box, with a filled port on the rail. "Start" is centred over its ring. On the phone there is a Menu control (native disclosure, with Log in inside), a visible Log in link, the Start label at the text margin, and one vertical Flow with nodes of one width.
+
+Strip comparison against `design-soul-3/draft/`: frame 1, frames 6-7 and frame 11 changed visibly. The 8/9 plateau is gone and the page went from 12.2 to 11.8 screens. On the first screen the quiet-rectangle reading fell from 0.27 to 0.09, because the empty right half is now the drawing. One round only; no second critic.
 
 ## Pictures
 
@@ -42,11 +48,12 @@ No generated pictures. The Flow drawings are SVG/HTML in the page's own type, ca
 
 ## Builder and lint
 
-Hallmark 2.0.0, custom route. Final sloplint (`--render`): 0 FAIL, 0 WARN, 1 ANSWERED (F15), 2 DISMISSED (42 footer, 59 section count), 10 NOTE (copy budget and stock words on Descope's own verbatim copy). Waived: 64 (mono on node labels in the drawings).
+Hallmark 2.0.0, custom route. Final sloplint (`--render`) after the revision: 0 FAIL, 0 WARN, 1 REFLEX (79, dismissed in the stamp: the check does not count the logo row as hero content), 1 ANSWERED (F15), 4 DISMISSED (42, 59, 23 and 41 on the 2px entry line), 9 NOTE (word budgets and stock words on Descope's own verbatim copy). Waived: 64 (mono on node labels in the drawings).
 
 ## Not checked, unsure, placeholders
 
-- The risk branch in the drawn Flow ("Risk high?" to "Step-up / OTP") is illustrative; the caption says so. The other three node names come from the live hero.
+- The risk branch ("Risk high?" to "Step-up / OTP"), the "Signed in" port and the passkeys edit in beat 3 are illustrative; both captions say "Illustration ... not a screenshot". The other three node names come from the live hero.
+- Which lane each of the three moved quotations proves is my reading of the quotes, not Descope's labelling.
 - "Each one is a node you drop into a Flow" (auth methods): plausible from /flows, not verified per method.
 - One Tap links to the passwordless page; its own URL was not found.
 - "Video overview" from the old hero is gone (target URL not captured); the Use Cases / Resources / Company menus are reduced to five nav links, with all destinations kept in the footer.

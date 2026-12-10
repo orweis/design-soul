@@ -194,7 +194,7 @@ Self-check (not fresh eyes; questions 2, 3, 6, 7 read cold from strip and squint
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run, packet ready (design-soul-3/critique/) | | | |
+| 1 | composed ("only just") | 1. Carry the Flow through 7–9: lanes rejoin at the silent line, hang one quote per lane, cut the rest to a logo row. 2. Make the Flow the first screen's figure: move the branching drawing into the hero's empty right half, end it in a node, delete the leaked caption, tighten the 2x2. 3. Finish the ends and the phone: End node box to match Condition, align Start, phone menu + Log in, inset Start, nodes one width. | The Condition node splitting into four lanes crossed by the ATO bar, and the Start-to-End spine. | 1: done, except the testimonials were not cut. Three quotes are hung on their lanes, the other six are compressed into one frame, all nine logos sit in a row in the first screen, and the lanes merge into the rail. 2: done. The hero drawing ends in a 'Signed in' port, the captions are rewritten for visitors, and beat 3 shows the same Flow after one edit (passkeys swapped in) with the facts in two lines. 3: done. |
 
 ## Score, revision 1 (after fresh eyes round 1; supersedes the beat table above where they differ)
 
@@ -215,3 +215,11 @@ Protected: the Condition node splitting into four lanes crossed by the ATO bar, 
 | 7 | Lanes merge into the rail; the silent sentence sits on the merge port. |
 | 8 | Six remaining quotations, three columns, one frame (~1.0). |
 | 10 | End node box answering the Condition box. |
+
+### Look again after revision 1
+
+| Run | What the squint showed | What the strip showed | What changed |
+|---|---|---|---|
+| 3 (rev 1) | Two masses: headline left, drawn Flow right, joined by the line from Start. The figure is now the Flow plus the headline together, not the headline alone. Quiet rectangle shrank (0.27 to 0.09, consolidation 0.36 to 0.13): the empty right half the critic called unused is now filled by the drawing, so the readings fall into the "centred stack" range even though the screen is not a stack. I accepted that trade on the critic's evidence. | Frame 1 visibly different (the drawing on the right, logos at the foot). Frames 6–7: the lanes run down into quotes and merge back into the rail (draft frames 7–9 plateau gone; 11.8 screens vs 12.2). Frame 11: End box mirrors frame 5's Condition box. Peak now the tallest section. | As in the revision plan. Hero label collisions fixed; phone header single row with Menu and Log in. |
+
+Lint after revision: 0 FAIL, 0 WARN, 1 REFLEX left (79: dismissed in the stamp, because the check does not count the logo row as hero content), 1 answered, 4 dismissed, 9 notes.

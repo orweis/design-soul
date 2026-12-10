@@ -31,14 +31,15 @@ The sentence only they say: "Search the history of more than 1 trillion web page
 | What a visitor would miss | Amplify / carry / retire, replaced by … |
 |---|---|
 | The Wayback Machine URL box near the top | carry: first screen, the largest control on the page |
-| The Wayback Machine logo (red and black condensed letters) | carry: real file `WaybackLogoSmall.png` beside the URL box |
-| The columned-building logo and "Internet Archive" name | carry: the real SVG from the page, in the black bar |
+| The Wayback Machine logo (red and black condensed letters) | carry: the site's own inline SVG (sharp at any size; revision 1 replaced the soft PNG) beside the URL box |
+| The columned-building logo and "Internet Archive" name | carry: the real building SVG plus the site's own serif INTERNET ARCHIVE wordmark SVG (restored in revision 1), in the black bar |
 | The black top bar with media-type links (Web, Texts, Video, Audio, Software, Images) | carry |
 | Archive search with a media filter ("All") | carry: in the first screen under the Wayback box |
 | The row of media types with their counts (1T, 53M ...) | carry: same icons (the real SVGs), same counts, in ink instead of nine colours; colour retired, replaced by the counts set larger and the one red signal |
 | Archive News, three latest posts | carry, beside the search in the first screen as before |
 | "New to the Archive?" help links | carry, moved down next to Save Page Now (where a newcomer arrives after the story) |
-| Top Collections with item counts | amplify: a ruled ledger of real counts, the densest section |
+| Top Collections with item counts and their thumbnails | amplify (revision 1): the collections filed by the second each was created on archive.org, with the archive's own thumbnails and a bar for each count |
+| Advanced Search link under the search | carry (restored in revision 1) |
 | "Please Don't Scroll Past This" yellow donation ask | carry at the top as a one-line strip, amplify at the end as a whole yellow screen that answers it |
 | The plain, earnest, slightly wry voice | carry |
 | The dense, utilitarian feel; everything reachable from the first screen | carry in the first screen; the rest of the page opens up |
@@ -62,6 +63,8 @@ The sentence only they say: "Search the history of more than 1 trillion web page
 | 56 million books and texts, 13 million audio recordings, 15 million videos, 5.3 million images, 1.3 million software programs, 1 trillion web pages | archive.org/about (differs from home counts; used only with "about page" attribution) | 2026-12-10 |
 | 200+ petabytes for one copy; at least 2 copies of everything | archive.org/about | 2026-12-10 |
 | 501(c)(3); congressionally designated depository for U.S. Government documents | archive.org/about | 2026-12-10 |
+| Collection creation stamps (metadata `publicdate`): 78rpm 20051214124316; microfilm 20060725131051; university_of_toronto 20061207003904; jstor_ejc 20130213031928; arxiv 20130615190344; internetarcade 20140806062846; state-department 20151201015435; pastpages 20170807184801; radio 20200214225113; thingiverse 20201230210425; podcasts_miscellaneous 20220526200141; usgovernmentmirrors 20250302055337 | archive.org/metadata/<id>/metadata | 2026-12-10 |
+| Collection thumbnails (12) | archive.org/services/img/<id>, the archive's own images | 2026-12-10 |
 | Captures of archive.org: 19970126045828, 20061209234301, 20161211000042, 20261206051604 | archive.org/wayback/available API, closest to 1996-01-01, 2006-12-10, 2016-12-10, 2026-12-10 | 2026-12-10 |
 | Terms of Service (last updated 12/31/2014) | home page footer | 2026-12-10 |
 
@@ -94,10 +97,10 @@ Where the idea reaches:
 | First screen | the Wayback URL box is the figure; under it the axis starts, with its left end labelled by the oldest capture of this very page (19970126045828) |
 | Section headings | each heading sits under its stamp: `20261210 · counted today`, `1996`, `19970126045828` |
 | Break between sections | a tick on the shared axis; the hairline continues across |
-| List or table row | collection name, ruled line, count in tabular figures; the date is once, at the head |
+| List or table row | (revision 1) each collection is a filing: its creation stamp on the time line, its own thumbnail, its name, a bar for its count; grouped by distance, no row rules |
 | Buttons and links | "Save page" is the only red button; captures are links to real Wayback addresses; hover underlines, focus ring red |
 | Numbers and data | every count says when it was counted; about-page and home-page counts are not mixed in one sentence |
-| Pictures | none made; the media icons are the archive's own SVGs; logos are their files |
+| Pictures | none made; the archive's own collection thumbnails in one frame size; media icons and logos are their files |
 | Quotations and proof | their own about-page sentence, set as the silent beat, with its source and the 1996 stamp |
 | Footer | carries the Terms of Service line with its own date "(last updated 12/31/2014)", the unofficial line |
 | Phone layout | the axis turns into a left-hand vertical line; stamps sit on it |
@@ -129,7 +132,7 @@ Source sections cut or merged, and why:
 |---|---|---|---|---|---|---|---|---|---|---|
 | 0 | 6 (early) | ask | the yellow strip, one line | "Please Don't Scroll Past This" | none | yellow | dense | close | 0.05 | hard edge into the black bar (as now) |
 | 1 | 1 | orient | axis introduced: starts at 19970126045828, ends at "today"; nothing on it yet | the Wayback URL box with logo | right third above the news, and the lower band around the axis | light | dense (it is a tool) | medium | 1 | the axis runs along the bottom and continues into beat 2 |
-| 2 | 4 | show | stamp `20261210 · counted today`; rows carry counts | the ledger: 12 collections with counts, the largest count set large | left two-fifths beside the heading, empty below it | light | dense | close | 1.2 | the ledger ends on the axis; a hard cut follows |
+| 2 | 4 | show | (revision 1) the axis turns vertical: each collection hangs on it at the second it was created (2005 to 2025), with its thumbnail and a count bar | the column of 12 filings with bars | left two-fifths beside the heading, empty below it | light | dense | close | 1.4 | the time line ends at the axis; a hard cut follows |
 | 3 | 2 | turn | the axis goes back: stamp `1996`; nothing counted | one sentence (their own) | the whole screen around it | dark | silent | close | 1 | the sentence's last word sits above the first capture |
 | 4 | 3 | prove (peak) | the rule breaks: stamps at display size on the full-bleed axis; four captures of this page | `19970126045828` at display size | above the stamps, a band of dark | dark | open | wide | 1.4 | the axis leaves dark and enters light at "today" |
 | 5 | 5 | decide | the stamp is blank: `2026 12 10 __ __ __`, filled when you save | the Save Page Now field and red button | right half, with the help list small in its lower corner | light | open | medium | 0.9 | the blank stamp is the last thing; the next screen shows the empty tick |
@@ -149,9 +152,9 @@ First screen: figure = the Wayback URL box (logo + field) at the left two-thirds
 
 ### Pictures
 
-Medium and line: none generated. The page's pictures are the archive's own: the logo SVG, the Wayback logo PNG, the media icons (SVG data from the home page).
-Palette: ink and the one red.
-Crop and frame: none.
+Medium and line: none generated. The page's pictures are the archive's own: the logo and wordmark SVGs, the Wayback logo SVG, the media icons, and (revision 1) twelve collection thumbnails from archive.org/services/img.
+Palette: ink and the one red around them; the thumbnails keep their own colour.
+Crop and frame: every thumbnail in one 88 x 64 frame, contained (not cropped, since several are logos), on the second paper tone.
 Never in them: anything that looks like a screenshot of an old archive.org page. The captures are links to the real ones, not drawings of them.
 
 ## 6. Look again
@@ -161,6 +164,7 @@ Never in them: anything that looks like a screenshot of an old archive.org page.
 | 1 | two masses: headline + Wayback box on the left, news column right; axis visible at the bottom. Quiet rect 0.15, consolidation 0.22 | light, light, dark, dark, light, yellow: one dip (the turn) and one colour rise at the end. Peak readout only ~60% wide, not obviously the loudest frame; the yellow ending was as loud as the peak. Silent beat's axis started on a different edge (figure margin) | ask strip wrapped to two lines (65ch cap from base.css); phone first screen clipped sideways (bare 1fr tracks) |
 | 2 | same; 6 type sizes on the first screen reduced to 4 (14, 17, 24, 49) | ending headline reduced below the peak; peak stamp enlarged to ~10rem so it spans the measure; silent beat axis aligned | sizes merged; figure margin removed; minmax(0,1fr); ending h2 smaller; `--display` raised |
 | 3 (after lint) | unchanged figure; the bar now carries About, Blog, Help, Donate and More, since the old first screen had those links | unchanged rhythm. Phone peak: the six digit groups were separated from their labels; regrouped as digit+label pairs that wrap | readout markup regrouped; container capped at 1248 for wide screens; focus ring light on dark bands; skip link visible on focus; lifted colour literals into tokens; spacing on the 4px scale |
+| 4 (revision 1) | one mass now (masses 1); the dead band under the stats is closed: the axis sits under the media counts; quiet rect 0.17, consolidation 0.25 (inside the composed band for the first time) | frame 2 is no longer a spreadsheet: a vertical time line with red ticks, twelve real thumbnails and count bars; the strip grew to 7 frames; peak axis now inside the margins; ending's dashed 'next' is a continuation of the rule | collections rebuilt on the vertical axis; row rules removed from news and help; real SVG Wayback logo and wordmark; Advanced Search back; Donate visible on the phone; 1T web pages leads the counts |
 
 Readings, last run: consolidation 0.22, largest quiet rectangle 0.15 (both just under the "composed" band: the first screen is a dense tool by the Keep list, on purpose), type sizes [14,17,24,49], value range 0.87, density range 0.17, ground changes 5, section height variation 0.40, boxes in first two screens 2 (the two search fields), phone overflow 0.
 
@@ -174,4 +178,4 @@ Self-check (not fresh eyes; my own cold read of strip and squint, per critique.m
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run, packet ready (`design-soul-3/critique/`) | | | |
+| 1 | composed | 1. rebuild frame 2 in the motif with pictures (collections on the 1996-to-today rule, a tick at the year each began, a bar for its count, the old thumbnails, drop the repeated 4,751,728, let 1T lead); 2. show the four captures of archive.org as real screenshots under the peak ticks; 3. one grid and no hairlines (peak rule inside 96-1344, 'next' inside or clearly dashed, no row rules on news/help/collections, Go and Save page the same red, close the dead band at the fold foot, sharp Wayback logo) | the timestamp device (fold rule to the giant red readout) and the yellow 'You scrolled past it.' ending | 1: done with real data: each collection's creation stamp from archive.org metadata, its own thumbnail from archive.org/services/img, a linear count bar; 4,751,728 removed; 1T set larger. 2: declined: web.archive.org resets every connection from here (proxy: tunnel closed), so no real capture could be fetched, and a drawn or generated one would be a fake screenshot; the captures stay links. 3: done except 'Go and Save page the same red', declined: red means saved, and Go is a search, not a save; giving it red would spend the signal. Also fixed: credit line contrast, Advanced Search restored, the site's own serif wordmark restored (SVG), Donate on the phone bar |

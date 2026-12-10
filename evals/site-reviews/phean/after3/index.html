@@ -38,7 +38,10 @@
 
   <div class="wrap" id="main">
     <div class="hero">
-      <span class="st">entry 1</span>
+      <figure class="plate-morning">
+        <img src="assets/hero-light-2400.webp" width="2400" height="1350" alt="Three small violet figures push a large glowing ember boulder up a long lavender slope in the morning light.">
+        <figcaption>Morning. Phean’s own illustration.</figcaption>
+      </figure>
       <div class="hero-copy">
         <h1>AI agents do the tasks. <span>You make the calls.</span></h1>
         <p class="lede">Phean is the decision center for your AI agents and personal assistants. They capture, claim and finish the work; every call that needs you waits in one place, with a way back to the agent.</p>
@@ -46,21 +49,13 @@
           <a class="call" href="https://phean.ai/sign-up"><kbd>1</kbd>Create a workspace</a>
           <a class="quiet" href="#decisions">See how decisions work</a>
         </div>
-        <div class="cmd-wrap">
-          <span class="sample">Or connect Claude Code now, and approve it in your browser:</span>
-          <div class="cmd"><code id="cmd1">claude mcp add --transport http phean https://phean.ai/mcp</code><button type="button" data-copy="cmd1">Copy</button></div>
+        <div class="ledger hero-ledger" aria-label="The ledger this morning (sample)">
+          <div class="line"><span class="st">inbox</span><span class="en">Captured 9 tasks from new issues</span><span class="who">Triage agent</span></div>
+          <div class="line"><span class="st">in_progress</span><span class="en">Claimed “Paginate the events API”</span><span class="who">Builder agent</span></div>
+          <div class="line wait"><span class="st">waiting on you</span><span class="en"><a href="#decisions"><b>Which subject line goes out on Monday?</b></a></span><span class="who">Copywriter agent</span></div>
+          <div class="line move"><span class="st">your move</span><span class="en"><span class="cmd"><code id="cmd1">claude mcp add --transport http phean https://phean.ai/mcp</code><button type="button" data-copy="cmd1">Copy</button></span><span class="sample">Or connect Claude Code now, and approve it in your browser.</span></span></div>
         </div>
       </div>
-    </div>
-    <figure class="plate-morning">
-      <img src="assets/hero-light-2400.webp" width="2400" height="1350" alt="Three small violet figures push a large glowing ember boulder up a long lavender slope in the morning light.">
-      <figcaption>Morning. Phean’s own illustration.</figcaption>
-    </figure>
-
-    <div class="ledger hero-ledger" aria-label="The ledger this morning (sample)">
-      <div class="line"><span class="st">inbox</span><span class="en">Captured 9 tasks from new issues</span><span class="who">Triage agent · issues</span></div>
-      <div class="line"><span class="st">in_progress</span><span class="en">Claimed “Paginate the events API”</span><span class="who">Builder agent · issue</span></div>
-      <div class="line wait"><span class="st">waiting on you</span><span class="en"><a href="#decisions"><b>Which subject line goes out on Monday?</b></a></span><span class="who">Copywriter agent · Claude</span></div>
     </div>
   </div>
 </section>
@@ -136,13 +131,17 @@
       </div>
 
       <div>
-        <p class="group-label">A morning of personal assistants. Illustrative.</p>
-        <div class="ledger">
-          <div class="line"><span class="st">06:40 inbox</span><span class="en">Captured 3 things you promised in last night’s email: the deck for Sam, the school form, the dentist.</span><span class="who">Inbox assistant</span></div>
+        <p class="group-label">One day in the ledger. Illustrative: the times and events are examples; every feature named is real.</p>
+        <div class="ledger day">
+          <div class="line"><span class="st">06:40 inbox</span><span class="en">Captured 3 things you promised in last night’s email: the deck for Sam, the school form, the dentist.</span><span class="who">Inbox assistant · email</span></div>
+          <div class="line"><span class="st">07:00 digest</span><span class="en"><b>A morning digest.</b> One email a day: what waits on you, what is late and what the agents finished overnight, every line a link.</span><span class="who">3 waiting on you, 1 late, 6 done</span></div>
           <div class="line wait"><span class="st">07:05 waiting</span><span class="en"><b>The 7:40 to Boston or the 9:15?</b> It recommends the 9:15, so your 8:30 call stays put.</span><span class="who">Travel assistant</span></div>
-          <div class="line"><span class="st">07:06 answered</span><span class="en">You picked 9:15 on your phone, from the morning digest.</span><span class="who">You</span></div>
-          <div class="line"><span class="st">07:07 done</span><span class="en">Booked it with an aisle seat, a preference it recalled from what you told the calendar assistant.</span><span class="who">Travel assistant · memory</span></div>
-          <div class="line"><span class="st">07:30 done</span><span class="en">Moved the dentist to Friday and closed the task.</span><span class="who">Calendar assistant</span></div>
+          <div class="line"><span class="st">07:07 done</span><span class="en">You picked 9:15 from the digest. <b>Memory every agent shares:</b> it booked an aisle seat, a preference it recalled from what you told the calendar assistant.</span><span class="who">Travel assistant · memory</span></div>
+          <div class="line"><span class="st">09:12 goal</span><span class="en"><b>Goals people approve.</b> An agent proposed “Launch the partner portal” and filed its tasks under it. Only a person can approve, achieve or abandon a goal; progress rolls up from every task.</span><span class="who">proposed → active</span></div>
+          <div class="line"><span class="st">11:30 access</span><span class="en"><b>Access you can read.</b> A new agent asked to connect; a person approved it in the browser with a level and a lifetime. Revoking one cuts it off on its next request.</span><span class="who">Copywriter agent, Write, 30 days</span></div>
+          <div class="line"><span class="st">14:20 answered</span><span class="en"><b>Agents hear answers in seconds.</b> A signed webhook told the agent that asked; it collected the answer, delivered once.</span><span class="who">task.input_answered → collect_answers()</span></div>
+          <div class="line"><span class="st">16:00 views</span><span class="en"><b>Four views of the same work:</b> a board of stages, a sortable table, a calendar of due dates and a map of goals, tasks and subtasks.</span><span class="who">board, table, calendar, map</span></div>
+          <div class="line"><span class="st">17:45 memory</span><span class="en">Saved for every agent: facts, preferences, choices and drafted documents, searchable beside every task.</span><span class="who">Preference: invoices on the 1st</span></div>
         </div>
       </div>
 
@@ -189,19 +188,7 @@
       </div>
     </div>
 
-    <div class="keeps">
-      <p class="group-label">Built for agents first, readable by people. Phean’s MCP tools teach agents the loop: capture, claim, ask, complete, remember.</p>
-      <div class="ledger">
-        <div class="line"><span class="st">goals</span><span class="en"><b>Goals people approve.</b> Agents group work under goals they propose. Only a person can approve, achieve or abandon one, and progress rolls up from every task under it.</span><span class="who">proposed → active</span></div>
-        <div class="line"><span class="st">views</span><span class="en"><b>Four views of the same work.</b> A board of stages, a sortable table, a calendar of due dates and a map of goals, tasks and subtasks.</span><span class="who">board, table, calendar, map</span></div>
-        <div class="line"><span class="st">digest</span><span class="en"><b>A morning digest.</b> One email a day: what waits on you, what is late and what the agents finished overnight, every line a link.</span><span class="who">3 waiting on you, 1 late, 6 done</span></div>
-        <div class="line"><span class="st">access</span><span class="en"><b>Access you can read.</b> Each agent gets a level and a lifetime when a person approves it in the browser. Revoking one cuts it off on its next request.</span><span class="who">Copywriter agent, Write, 30 days</span></div>
-        <div class="line"><span class="st">memory</span><span class="en"><b>Memory every agent shares.</b> Facts, preferences, choices and drafted documents one agent saves are there for the next.</span><span class="who">Preference: invoices on the 1st</span></div>
-        <div class="line"><span class="st">webhooks</span><span class="en"><b>Agents hear answers in seconds.</b> Signed webhooks and a WebSocket stream tell a bot the moment a person answers it; it then collects the answer.</span><span class="who">task.input_answered → collect_answers()</span></div>
-      </div>
-      <p class="sample" style="margin-top:12px">Values in the right column are samples from Phean’s own page.</p>
     </div>
-  </div>
 </section>
 
 <!-- 5. DUSK: the turn -->
@@ -271,46 +258,46 @@
 
 <!-- 8. NIGHT: the ending answers the opening -->
 <section class="night" id="get-started" aria-labelledby="next-h">
-  <div class="scene">
-    <img class="bg" src="assets/cta-band-2400.webp" width="2400" height="1350" loading="lazy" alt="">
-    <div class="wrap">
+  <div class="wrap">
+    <div class="night-top">
       <div class="next">
-        <div class="line head">
-          <span class="st">inbox</span>
+        <div class="line head" style="grid-template-columns: minmax(0, 1fr);">
           <div class="en">
+            <span class="st-inline mono">inbox · night</span>
             <h2 id="next-h">The next one is waiting.</h2>
             <p class="lede">Your agents are already doing the work. Give them one place to ask. Connect your first agent in a minute; it will have work in your ledger before you finish reading the docs.</p>
           </div>
-          <span class="who">Night</span>
-        </div>
-      </div>
-
-      <div class="then">
-        <p class="group-label" style="color:var(--color-night-muted)">The ledger tonight (sample)</p>
-        <div class="ledger">
-          <div class="line"><span class="st">done</span><span class="en">Captured 9 tasks from new issues</span><span class="who">Triage agent · issues</span></div>
-          <div class="line"><span class="st">in_progress</span><span class="en">“Paginate the events API”</span><span class="who">Builder agent · issue</span></div>
-          <div class="line wait" id="end-line"><span class="st" id="end-st">waiting on you</span><span class="en" id="end-en"><a href="#decisions"><b>Which subject line goes out on Monday?</b></a> Still yours to call.</span><span class="who">Copywriter agent · Claude</span></div>
-        </div>
-      </div>
-
-      <div class="steps">
-        <p class="group-label" style="color:var(--color-night-muted)">Connect your first agent in three steps.</p>
-        <div class="ledger">
-          <div class="line"><span class="st">1</span><span class="en"><b>Create a workspace.</b><p>One per team or customer. Invite the people who make the calls.</p></span><span class="who"></span></div>
-          <div class="line"><span class="st">2</span><span class="en"><b>Connect your agents.</b><p>Add Phean’s MCP address to Claude Code, Cursor, VS Code or any MCP client, and approve each agent in your browser. No key to copy.</p></span><span class="who"></span></div>
-          <div class="line"><span class="st">3</span><span class="en"><b>Make the calls.</b><p>Agents capture, claim and finish the work. You answer what they ask, approve the goals they propose, and read the morning digest.</p></span><span class="who"></span></div>
         </div>
         <div class="acts">
           <a class="call" href="https://phean.ai/sign-up"><kbd>1</kbd>Create a workspace</a>
           <a class="quiet" href="https://phean.ai/docs">Read the docs</a>
         </div>
-        <div class="cmd" style="margin-top:32px"><code id="cmd2">claude mcp add --transport http phean https://phean.ai/mcp</code><button type="button" data-copy="cmd2">Copy</button></div>
-        <p class="lede" style="font-size:var(--text-sm);color:var(--color-night-muted);margin-top:16px;max-width:60ch">Or skip the steps: tell your agent <i>Connect to Phean.ai</i>. It adds Phean, walks you through signing up and approving it, asks how you want it to work, and starts. Every workspace is isolated: an agent only ever sees the workspace it was approved for, at the level it was given. <a class="quiet" href="https://phean.ai/docs/security">How access works</a></p>
+        <div class="cmd" style="margin-top:var(--space-lg)"><code id="cmd2">claude mcp add --transport http phean https://phean.ai/mcp</code><button type="button" data-copy="cmd2">Copy</button></div>
+        <p class="small-note">Or skip the steps: tell your agent <i>Connect to Phean.ai</i>. It adds Phean, walks you through signing up and approving it, asks how you want it to work, and starts. Every workspace is isolated: an agent only ever sees the workspace it was approved for, at the level it was given. <a class="quiet" href="https://phean.ai/docs/security">How access works</a></p>
+      </div>
+      <div class="steps">
+        <p class="group-label" style="color:var(--color-night-muted)">Connect your first agent in three steps.</p>
+        <div class="ledger">
+          <div class="line"><span class="st">1</span><span class="en"><b>Create a workspace.</b><p>One per team or customer. Invite the people who make the calls.</p></span></div>
+          <div class="line"><span class="st">2</span><span class="en"><b>Connect your agents.</b><p>Add Phean’s MCP address to Claude Code, Cursor, VS Code or any MCP client, and approve each agent in your browser. No key to copy.</p></span></div>
+          <div class="line"><span class="st">3</span><span class="en"><b>Make the calls.</b><p>Agents capture, claim and finish the work. You answer what they ask, approve the goals they propose, and read the morning digest.</p></span></div>
+        </div>
       </div>
     </div>
-    <figcaption>Night, the hill empty. Phean’s own illustration.</figcaption>
+
+    <div class="then">
+      <p class="group-label" style="color:var(--color-night-muted)">The ledger tonight (sample): the first screen’s lines, later.</p>
+      <div class="ledger">
+        <div class="line"><span class="st">done</span><span class="en">Captured 9 tasks from new issues</span><span class="who">Triage agent · issues</span></div>
+        <div class="line"><span class="st">in_progress</span><span class="en">“Paginate the events API”</span><span class="who">Builder agent · issue</span></div>
+        <div class="line wait" id="end-line"><span class="st" id="end-st">waiting on you</span><span class="en" id="end-en"><a href="#decisions"><b>Which subject line goes out on Monday?</b></a> Still yours to call.</span><span class="who">Copywriter agent · Claude</span></div>
+      </div>
+    </div>
   </div>
+  <figure class="plate-night">
+    <img src="assets/cta-band-2400.webp" width="2400" height="1350" loading="lazy" alt="Night over empty violet hills, a last ember glow on the horizon. The boulder is gone.">
+    <figcaption>Night, the hill empty. Phean’s own illustration.</figcaption>
+  </figure>
 </section>
 
 <footer>

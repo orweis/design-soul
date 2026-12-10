@@ -1,7 +1,7 @@
 Permit.io: runtime access control for the AI era (unofficial design concept)
 file:///home/user/design-soul/evals/site-reviews/permit/after3/index.html
 
-Software Factory Security, for fleets of AI coding agents, is live.
+Software Factory Security is live.
 Read about it
 Permit.io
 Products
@@ -31,36 +31,28 @@ Talk with our engineers
 
 Shipped by developers at
 
-Today the answer lives in a pile of if statements.
+Authentication says who. Permit decides what.
 
-Most products start with a roles table. Then tenants show up. Then attributes. Then relationship graphs. Then agents acting for users.
-
+Most products start with a roles table and a pile of if statements. Permit takes the question out of your code and answers it with the reason attached.
 
 // permissions.ts, a typical one
 if (user.role === "admin") return true;
 // then tenants show up
-if (user.tenants[doc.tenantId]?.role === "editor") return true;
+if (user.tenants[doc.tenantId]?.role === "editor")
+  return true;
 // then attributes
-if (user.dept === "finance" && invoice.amount < user.limit) return true;
+if (user.dept === "finance" && invoice.amount < user.limit)
+  return true;
 // then relationship graphs
 if (await sharesParentFolder(user, doc)) return true;
 // then agents, acting for users
-if (req.agent && /* which user? which intent? */ ) return ???;
-    
-A drawing, not a customer's code.
+if (req.agent && /* which user? which intent? */)
+  return ???;
+A drawing, not a customer’s code. Security cannot review it, agents cannot reuse it, an audit cannot prove it.
 
-  
-Role explosion
-Static roles cannot express tenancy, ownership or context without multiplying forever.
-Checks in code
-If/else authorization cannot be reviewed by security, reused by agents, or proven in an audit.
-Missing models
-ABAC and ReBAC get bolted on after the roles table has calcified.
-New subjects
-Services and agents need the same policy as users, not a second permission system.
-Authentication says who. Permit decides what.
+await permit.check("john@permit.io", "create", "document")
 
-Keep your identity provider for sign-in. Permit is the policy decision point behind it: it answers one question for every human, service and agent, and logs why.
+One call, in any service. It returns true or false (from the Permit docs). Every decision behind it is a record like this one:
 
 identity
 agent:invoice-assistant for user:dana@example.com
@@ -73,67 +65,50 @@ Because dana is finance-approver on example-co, and 4,200 is under her 10,000 li
 audit
 logged, explained, forwarded to your SIEM
 
-In your code it is one line: await permit.check("john@permit.io", "create", "document") returns true or false.
-Example decision as shown on permit.io; the call is from the Permit docs.
+Example decision, as shown on permit.io.
 
 One policy. The whole team may work on it.
-
-RBAC, ABAC and ReBAC behind one check API. Developers keep the code; everyone else stops filing tickets.
-
 subject
-action
-resource
-decision
+may
 because
 developer
-review
-policy as code, in a pull request
-ALLOW
+review policy as code in a pull request
 Git stays the source of truth.
 product & ops
-edit
-roles and approvals, without a deploy
-ALLOW
+edit roles and approvals without a deploy
 A no-code editor and embedded Elements.
 architect
-combine
-RBAC, ABAC and ReBAC
-ALLOW
+combine RBAC, ABAC and ReBAC
 One engine, one check API.
 security & IAM
-read
-why any decision was made
-ALLOW
+read why any decision was made
 Every decision traced and logged.
 AI agent
-call
-a tool, for a person
-ALLOW
-Same check as a user, inside what they delegated.
-
-Author policy in the editor or in Git; enforce every check locally.
-
-Read the docs
+call a tool, only for a person, only within what they delegated
+Same check as a user. Revoke the person and the agent stops.
+The policy editor, as shown on permit.io. Banker may view, approve and decline a loan. Archive is not granted.
 Decided beside your service, not across the internet.
-
+decided in
 5.6ms
-
-Cloud, hybrid or on-prem
-Decisions run in your network.
-Built on open standards
-OPA, Cedar and OPAL. OPAL has 5.5k stars on GitHub (read 10 December 2026).
-SOC 2 Type II attested
-HIPAA BAA available. GDPR. CCPA.
-
-P99 for an RBAC check on Nexus PDP. A three-hop ReBAC check: 11.3 ms. 658 RBAC checks a second on one pod.
-
-One 2 CPU pod, measured server-side, October 2026. Method in the benchmark docs.
-
+check
+RBAC, P99, Nexus PDP
+three-hop ReBAC
+11.3 ms, P99
+throughput
+658 RBAC checks a second
+measured
+one 2 CPU pod, server-side, October 2026 (method)
+runs
+in your network: cloud, hybrid or on-prem
+built on
+OPA, Cedar and OPAL (OPAL: 5.5k GitHub stars, December 2026)
+attested
+SOC 2 Type II. HIPAA BAA available. GDPR. CCPA.
 Now the caller is an agent.
 
-An agent gets a subset of one person's permissions, never a standing key. Revoke the person, and every agent acting for them stops.
+A prompt injection that slips past one check still meets the next.
 
-One agent action meets four doors. Each asks the same policy its own question.
+An agent gets a subset of one person's permissions, never a standing key. One agent action meets four doors, and each asks the same policy its own question.
 
 caller agent:invoice-assistant, acting for user:dana@example.com (example)
 
@@ -157,9 +132,6 @@ Database
 May this query read this column?
 
 ASKING
-
-A prompt injection that slips past one check still meets the next.
-
 DENY
 door
 4, the database (an example)
@@ -173,29 +145,17 @@ logged
 with the human, the agent, the action and the reason
 Your coding agents became a factory. Secure the factory.
 
-Claude Code, Cursor, Codex and background agents pick up tickets and open pull requests. Most still run as the developer, with the developer's tokens.
+Claude Code, Cursor, Codex and background agents open pull requests, most still with the developer's tokens. Software Factory Security puts one chain of control around the fleet: the Coding Agents Gateway, the MCP Gateway, and Permit in your apps, APIs and data.
 
-Software Factory Security puts one chain of control around the fleet: the Coding Agents Gateway on the endpoint, the MCP Gateway at the tools, and Permit in your apps, APIs and data.
-
-merge
+merge, deploy, touch secrets, read production data, publish
 HOLD
-until an approver says yes, in the dashboard or Slack
-deploy
-HOLD
-until an approver says yes
-touch secrets
-HOLD
-until an approver says yes
-read production data
-HOLD
-until an approver says yes
-publish
-HOLD
-until an approver says yes
+for an approver, in the dashboard or Slack
 everything else
 ALLOW
 on trust levels you tune from real blocks and approvals
+
 Explore Software Factory Security
+
 Never build permissions again.
 subject
 you

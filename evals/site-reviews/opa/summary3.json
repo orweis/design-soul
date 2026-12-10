@@ -17,17 +17,56 @@
     "Until finally the same engine answers an API, a proxy, a Kubernetes admission and an AI agent's tool calls, and the answer can be more than yes or no.",
     "Ever since, the default is false and the next line is yours."
   ],
-  "turn": "beat 5 (of 7): hard cut to the only dark ground, the gutter stops, code runs full width",
+  "turn": "beat 5: hard cut to the only dark ground; since revision 1 the gutter continues through it",
   "peak": "beat 5: the agent tool-call denials set at display size in red, with tabs for Kubernetes, Envoy, API",
   "ending": "allow if { play_with_rego, join_slack, contribute } closed by }, same size and gutter as the opening default allow := false",
-  "kept": ["OPA mascot (amplified: heads the gutter)", "Run-your-first-Rego-policy snippet (amplified: live evaluator with per-line marks)", "four interactive examples (amplified: the peak)", "three feature paragraphs (as conditions decoupled / in_memory / audited)", "CNCF Graduated line", "community survey banner", "KubeCon NA 2026 link", "Playground / Slack / Contribute", "legal and licence lines", "light, code-forward plainness"],
-  "cut_or_merged": ["logo wall -> 16 organisation names in type as one ruled mass (lower prominence)", "YouTube embed -> two links (no real face reproduced)", "'Context-aware, Expressive, Fast, Portable' heading cut; its list sentence moved into the peak", "KubeCon box and logo wall moved off the first screen into the proof beat", "Resources/Projects menus, Search, Ask AI not rebuilt", "new silent beat added from the docs"],
-  "pictures": [{"file": "after3/assets/opa-logo.png", "how": "real", "prompt": ""}],
+  "kept": [
+    "OPA mascot (amplified: heads the gutter)",
+    "Run-your-first-Rego-policy snippet (amplified: live evaluator with per-line marks)",
+    "four interactive examples (amplified: the peak)",
+    "three feature paragraphs (as conditions decoupled / in_memory / audited)",
+    "CNCF Graduated line",
+    "community survey banner",
+    "KubeCon NA 2026 link",
+    "Playground / Slack / Contribute",
+    "legal and licence lines",
+    "light, code-forward plainness"
+  ],
+  "cut_or_merged": [
+    "logo wall -> adopters := {…} Rego set literal of the 16 names (rev. 1; was a ruled table)",
+    "YouTube embed -> two links (no real face reproduced)",
+    "'Context-aware, Expressive, Fast, Portable' heading cut; its list sentence moved into the peak",
+    "silent beat merged into the top of the dark band as its only heading (rev. 1)",
+    "'The same engine answers every point that enforces' heading deleted (rev. 1)",
+    "duplicate CNCF sentence -> cncf_status := \"graduated\" (rev. 1)",
+    "Resources/Projects menus, Search, Ask AI not rebuilt"
+  ],
+  "pictures": [
+    {
+      "file": "after3/assets/opa-logo.png",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after3/assets/cncf.svg",
+      "how": "real",
+      "prompt": ""
+    }
+  ],
   "builder": "hallmark",
-  "lint": "sloplint --render final: 0 FAIL, 0 WARN, 4 WAIVED (59, 78, 39b, 38iii), 1 ANSWERED (F1), 3 DISMISSED (58 page words, 58 peak-screen words: real Rego/JSON as evidence; 25 silent-beat measure). First run was 12 FAIL, 15 REFLEX, 7 WARN, mostly raw spacing values and the hero word count.",
-  "fresh_eyes": "not run, packet ready",
-  "revision": "",
-  "not_checked": ["screen reader pass", "offline font fallback", "only the payments rule is evaluated live; other example outputs are the source page's printed outputs, not re-run", "whether the KubeCon NA 2026 schedule link is still current", "what relationship the 16 named organisations have to OPA (caption says only that their logos appear on the home page)", "contrast computed from OKLCH values by script, not measured in a browser tool"],
+  "lint": "sloplint --render after revision 1: 0 FAIL, 0 WARN, 3 WAIVED (59, 39b, 38iii), 1 ANSWERED (F1), 3 DISMISSED (58 page words, 58 peak-screen words: real Rego/JSON as evidence; 25 silent-beat measure). First draft run was 12 FAIL, 15 REFLEX, 7 WARN.",
+  "fresh_eyes": "composed (only just). Three changes: 1) run the gutter spine through the dark band and close the unclosed allow if { block, make the silent sentence the band's only heading; 2) cut about 1000px of dead floor and set decoupled/in_memory/audited flush on one edge instead of a staircase; 3) replace the ruled customer table with a Rego set literal (or the real logos in one row), rewrite the sourcing captions, drop the duplicate CNCF line, fix the clipped phone helmet. Protect: the default allow := false / allow if { … } bookend and the live demo.",
+  "revision": "All three taken. 1) Gutter and line numbers run through the dark band; the unclosed beat-2 opener was removed; the conditions became defined rules (decoupled := true …) and the ending uses input.* refs, so the page's own Rego is one valid module from package opa.home to the closing brace; the silent sentence is the band's only heading (comment line 6); deny shows as a red gutter value beside the display-size output. 2) Section gap 220 -> 140px, silent beat merged, stair removed; 6.6 -> 5.9 screens. 3) adopters := {…} set literal with gutter value 16, no rules; captions became Rego comments; line-7 CNCF sentence became cncf_status := \"graduated\"; real CNCF mark file restored in the footer; phone helmet unclipped, hero breaks default / allow := false, tab labels larger. Declined: in_memory naming note (ordinary Rego style), restoring search/Ask AI/video embed (site services; embed reproduces a real face), colour logo wall (critic's own alternative chosen). Lint after: 0 FAIL, 0 WARN, 3 WAIVED, 1 ANSWERED, 3 DISMISSED.",
+  "not_checked": [
+    "page Rego validity checked by reading only; no opa binary to run opa check",
+    "screen reader pass",
+    "offline font fallback",
+    "only the payments rule is evaluated live; other example outputs are the source page's printed outputs, not re-run",
+    "whether the KubeCon NA 2026 schedule link is still current",
+    "what relationship the 16 named organisations have to OPA (caption says only that their logos appear on the home page)",
+    "contrast computed from OKLCH values by script, not measured in a browser tool",
+    "no second fresh-eyes round after revision 1"
+  ],
   "skill_notes": {
     "helped": [
       "Material step's 'native object' and 'states' questions led straight to the rule and its true/false/undefined states, which became the whole page",
@@ -36,7 +75,8 @@
       "First and last frame written as a pair gave the ending for free",
       "Keep list with prominence: stopped me shrinking the mascot to a nav icon; it became the head of the gutter",
       "idea.md warning about 'a split first screen with an allow/deny panel' pushed the allow/deny material out of a hero panel and into the whole-page structure",
-      "builders.md conflict table: gave a principled basis to dismiss word counts on real code"
+      "builders.md conflict table: gave a principled basis to dismiss word counts on real code",
+      "Fresh eyes caught what I could not: the unclosed block in a page built on code, and that stopping the spine at the peak broke the idea instead of marking a peak"
     ],
     "unclear_or_missing": [
       "Density reading never moved (0.05-0.09) on a type-only page even with a dark turn and a 30px names mass; readings.md does not say what a page with no pictures should do about it",
@@ -44,7 +84,9 @@
       "Hallmark's 58 (words per screen) is a Floor gate and cannot be waived, while builders.md says to dismiss it for real code; the lint only accepted 'dismissed' for one of the two screens until I trimmed copy, so the two instructions conflict in practice",
       "Hallmark 'answered' vs 'dismissed' vs 'waive' syntax is not in builders.md; cost three lint rounds to learn",
       "theme.mjs scaffold writes into the Hallmark install directory, not the project; builders.md should warn or give the --out path",
-      "How to label other organisations' names when the source shows logos without saying what they are (users? adopters?) is not covered"
+      "How to label other organisations' names when the source shows logos without saying what they are (users? adopters?) is not covered",
+      "idea.md says to break the rule once at the peak; the critic read my break (gutter stops) as the idea vanishing. The skill should say the break must change the motif's state, not remove the motif",
+      "For a page built from code, 'nothing false' should extend to 'the code shown parses'; the skill does not say so and I shipped an unclosed block"
     ],
     "ignored": [
       "Did not use Hallmark's scaffold tokens.css/base.css as imports (single-file page; copied the floor rules inline)",

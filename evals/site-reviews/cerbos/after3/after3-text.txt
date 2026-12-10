@@ -9,6 +9,13 @@ Docs
 Pricing
 Try Cerbos
 Book a call
+Authorize every identity.
+Govern every action.
+
+Fine-grained, contextual, continuous authorization for apps, gateways, workloads and AI agents.
+
+Book a demo
+Try Cerbos
 
 No policy loaded. Every request is denied.
 
@@ -28,13 +35,8 @@ ai_agent
 approve
 transfer
 deny
-Authorize every identity.
-Govern every action.
 
-Fine-grained, contextual, continuous authorization for apps, gateways, workloads and AI agents.
-
-Book a demo
-Try Cerbos
+Example requests, as in the diagram on cerbos.dev.
 
 Every day more kinds of identity ask for something.
 
@@ -112,60 +114,33 @@ cloud, self-hosted, on-premise, air-gapped
 identity providers it takes context from
 Okta, Auth0, Microsoft, Google Cloud, AWS, Keycloak, Clerk, Stytch, WorkOS, Zitadel
 
-Policy loaded. Three teams, nine things each is now allowed to do.
+Policy loaded. Three teams, nine things they can now do.
 
 One place for authorization, three teams that can work in it.
-Security
-principal: security_team
+principal
+can now
+how
+security_team
 See and govern every access decision
-
 Full visibility into what every identity can access. No scattered logic, no blind spots.
-
-allow
 Control AI agent access
-
 Set agent and MCP boundaries before they go live; revoke through policy in seconds.
-
-allow
 Prove compliance at any time
-
 A log for every decision: who, what, when, which policy.
-
-allow
-Engineering
-principal: engineering_team
+engineering_team
 Control authorization in one place
-
 Replace scattered if-statements with a single function call.
-
-allow
 Ship authorization in one sprint
-
 Deploy roles and permissions without code changes.
-
-allow
 Scale with your architecture
-
 Millions of decisions per second across distributed systems and agents.
-
-allow
-IAM
-principal: iam_team
+iam_team
 Close the gap in your IAM stack
-
 Control what identities actually do at the resource level, at runtime.
-
-allow
 Govern every identity type
-
 One set of policies for users, service accounts, NHIs and AI agents.
-
-allow
 Secure AI agents with guardrails
-
 Define what each agent can access before it goes live.
-
-allow
 Purpose-built authorization, not a generic policy engine.
 criterion	generic policy engines	Cerbos
 Policy language	General-purpose languages designed for broader use	YAML built for authorization, readable by security teams
@@ -195,6 +170,7 @@ resourcePolicy:
     - common_roles
   resource: "album:object"
   rules:
+
     - actions: ['*']
       effect: EFFECT_ALLOW
       derivedRoles:
@@ -249,16 +225,16 @@ time of the decision, at the PDP that made it
 which policy
 the exact policy, version and release
 
-Drawing of what a Cerbos decision record holds, as described on cerbos.dev. Not a real log.
+What each Cerbos decision record holds.
 
-“We rely on Cerbos to make authorization decisions across the whole mesh, millions of times a day. And it’s fast. We don’t even think about it anymore. It just works.”
+“I found that the cost of managing authorization and authentication in-house over the entire lifespan of the company was in the 7 figures. Cerbos saved that.”
+Chuck Hardy, Head of Engineering, Salesroom
+“We rely on Cerbos to make authorization decisions across the whole mesh, millions of times a day. It just works.”
 Rob Crowe, Principal Engineer, Utility Warehouse
 “Having to modify authorization is a five-minute job now. Having to troubleshoot authorization is a five-minute job.”
 Karen Kim, CEO, Human Managed
-“We have strict latency tolerances. When it comes to Cerbos, you can call it a hundred times during a request and it doesn’t matter.”
+“You can call it a hundred times during a request and it doesn’t matter. It’s incredibly fast.”
 Steve High, Staff Engineer, Complex
-“I found that the cost of managing authorization and authentication in-house over the entire lifespan of the company was in the 7 figures. Cerbos saved that.”
-Chuck Hardy, Head of Engineering, Salesroom
 Audit-ready for
 SOC 2
 SOC 3
@@ -269,12 +245,19 @@ FedRAMP
 PCI DSS
 NIS2
 DORA
-
-Centralized, structured decision logs, kept on-premise if you need them, to support audits.
-
 Recognized
 
-Hackernoon Startup Awards 2025, Startups 100 Index 2025, API World 2025 Awards, Intellyx Digital Innovator 2023. Cerbos’ CPO, Alex Olivier, co-chairs the OpenID AuthZEN working group.
+Hackernoon Startup Awards 2025, Startups 100 Index 2025, API World 2025 Awards, Intellyx Digital Innovator 2023.
+
+Standards
+
+Cerbos’ CPO, Alex Olivier, co-chairs the OpenID AuthZEN working group.
+
+Every identity authorized.
+Every action governed.
+Book a demo
+Try Cerbos
+See pricing
 
 Policy loaded. Every request answered.
 
@@ -295,13 +278,8 @@ approve
 transfer
 deny
 
-Example requests, after the diagram on cerbos.dev.
+The same example requests, now with a policy.
 
-Every identity authorized.
-Every action governed.
-Book a demo
-Try Cerbos
-See pricing
 Platform
 Architecture
 Cerbos PDP

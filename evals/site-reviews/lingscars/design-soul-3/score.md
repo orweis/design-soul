@@ -37,7 +37,7 @@ The sentence only they say: "I publish all my contact information openly! ...so,
 | Yellow outlined caps for names and prices | carry: the display face for every name and number |
 | Ling's yellow, electric blue and magenta | carry: the only three colours |
 | The cartoon tiles (rocket truck, motorbike, tank) | carry: the three deal kinds, at no smaller size |
-| Search in the first screen (car/van, personal/business, make, budget) | carry: first screen, standing as a pillar |
+| Search in the first screen (car/van, personal/business, make, budget) | carry: first screen (and first phone screen), as the ink bar the headline deal stands on (round 1: moved off the white pillar so the deal, not the form, is the figure) |
 | Phone number and WhatsApp at top right | carry |
 | "no-nonsense car leasing" / "Real People. No Scripts. No Nonsense." | carry: in the FAQ heading |
 | The 12 deals with initial payment, term, miles | amplify: one ledger, every number one size |
@@ -127,19 +127,19 @@ Source sections cut or merged, and why:
 
 | # | Sentence | Job | The idea here (motif state) | Figure | Emptiness | Ground | Density | View | Height | Hand-over |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 1, 3 | promise | pillars introduced: four equal, the price one of them | £222 and its three sister pillars | upper middle, over the pillars, about a fifth | paisley (darkened) | open | medium | 1 | car crosses the kerb into beat 2 |
+| 1 | 1, 3 | promise | pillars introduced: four equal, cut to their content, the price one of them (with the business price inside it); the finder is the ink kerb they stand on | the £222 pillar group with Ling in the car beside it | upper right over the car, one field | paisley (darkened) | open | medium | 0.8 | the ink finder bar is the kerb into beat 2 |
 | 2 | 4 | orient | pillars as the three kinds (Ling's tiles in round-topped frames) | the three cartoons | right of the heading, left column below | white | open | medium | 0.8 | shared kerb line |
-| 3 | 4 | show | pillars lie in rows: each deal four equal numbers | the ledger | the left gutter beside the numbers | white | dense | close | 1.5 | the kerb runs on |
+| 3 | 4 | show | pillars lie in rows: each deal four equal numbers; two groups, in stock (4) then special offers (8), a group gap and label between | the ledger | the left gutter beside the numbers | white | dense | close | 1.4 | the kerb runs on |
 | 4 | 2 | turn (sets up) | the motif withdrawn: one sentence | Ling's quote | everything around it | paisley | silent | wide | 1 | hard cut |
-| 5 | 5 | prove / peak | rule broken: small print at the largest size, yellow full bleed, kerb at the top | the wall of legal facts | the right edge, ragged | yellow | full | close | 1.7 | the wall's last line crosses into white |
+| 5 | 5 | prove / peak | rule broken: "We are a credit broker, not a lender." at the largest size on the page, full width; the other five facts in two columns below, grouped by space, no rules; yellow full bleed, kerb at the top | the broker line | the space between the two columns | yellow | full | close | 1.2 | hard cut back to white |
 | 6 | 4 | answer | pillars small again, FAQ in details, first answer open | the questions | left half | white | open | medium | 1.1 | shared left edge |
 | 7 | 4 | orient | every make the same size | wall of 51 names | above and right | ink | dense | wide | 0.8 | kerb |
-| 8 | 6 | return | pillars hold Ling's contact, the same four as the first screen | 0191 460 9444 | upper middle | paisley | open | medium | 1 | footer |
+| 8 | 6 | return | three pillars at content height hold the real ways to reach Ling (email, WhatsApp, phone); Ling's cartoon stands where the car stood; reviews and the classic site go in the ink bar where the finder was | 0191 460 9444 | upper right | paisley | open | medium | 0.8 | footer |
 
 Turn is beat: 4 into 5. The silent beat on paisley, then the hard cut to yellow, the only full change of register on the page. The turn shows what the first screen held back: who is selling.
-Peak is beat: 5 (the small print wall), at about 60% of the page.
+Peak is beat: 5 (the small print wall), at about 60% of the page; one screen after round 1.
 Silent beat: 4 (one quotation, nothing else).
-First frame and last frame, as a pair: first, paisley, Ling in the car, four pillars holding the price; last, paisley, Ling's cartoon, four pillars holding her phone, WhatsApp, email and hours. The first shouts the deal; the last shouts the dealer.
+First frame and last frame, as a pair: first, paisley, the deal name, pillars holding the price, Ling in the car, an ink bar holding the search; last, paisley, her phone number at the same size, pillars holding email, WhatsApp and phone, Ling herself (her cartoon) where the car stood, an ink bar holding reviews and the classic site. The first shouts the deal; the last shouts the dealer.
 
 ### Space
 
@@ -150,7 +150,7 @@ First screen: figure the price pillar group (£222); emptiness the upper middle 
 
 ### Pictures
 
-Medium and line: the owner's own material only, as found: the dealer car shots on transparent ground, Ling's cartoon tiles, the logo, and the headline-deal car cut from Ling's own slide (pillar background keyed out, nothing added).
+Medium and line: the owner's own material only, as found: the dealer car shots on transparent ground, Ling's cartoon tiles, the logo, the headline-deal car cut from Ling's own slide (pillar background keyed out, nothing added), and (round 1) Ling on her rocket truck cut from her own electric-deals tile (flat yellow keyed out, nothing redrawn).
 Palette: as found.
 Crop and frame: cars uncropped, standing on the kerb line; cartoons in round-topped frames.
 Never in them: anything generated, composited or redrawn; no other company's logo except the BVRLA mark in the footer. No pictures generated: the material is richer than anything I could make.
@@ -162,6 +162,7 @@ Never in them: anything generated, composited or redrawn; no other company's log
 | 1 | Headline (two lines, 150px) was the figure; pillars pushed below the fold; the car hid the £222 pillar | Arc readable: paisley, white, white, paisley, yellow x3, white, ink, paisley(dark), white. Ink makes wall and dark paisley ending read as one dark run | Headline to one line at 112px; pillars 340px tall so the car sits in front of their feet, not their numbers; finder padding cut so Get deals is above the fold |
 | 2 | Figure is the pillar group with the car; the finder pillar second; headline third. Readings: consolidation 0.11-0.13, largest quiet rect 0.04, because paisley counts as busy (the emptiness I planned is the upper right paisley field, which the script cannot see as quiet) | Keyed car showed a blue sliver and the yellow pillar through its glass | Re-cut the car (flood-fill key, glass flattened to dark); makes wall moved from ink to Ling's blue so it separates from the paisley ending; paisley lightened a step |
 | 3 (after lint) | unchanged | 12 screens; value line dips at 5 (silent) then jumps at 6 (yellow peak): the turn is visible without reading; peak frames 6-8 the loudest. Ground changes 7 (reference 0-5): accepted, every change is Ling's own colour and the score's beats; recorded | Spacing onto Hallmark's scale, typographic quotes, nav hidden under 1000px, button heights 52px |
+| 4 (round 1 revision) | Figure is now the £222 pillar group beside Ling in the car; the finder is a dark bar and sinks. Consolidation 0.13 → 0.39, largest quiet rect 0.04 → 0.14 (one field above the car, upper right) | 12 → 10.5 screens. Yellow run 3 frames → 1.5; the ledger reads as two groups; the ending is one frame and pairs with frame 1 (paisley, pillars, figure at right, ink bar) | Hero rebuilt round the deal; wall to one lead line + two columns; ending pillars to content, cartoon Ling, reviews to the bar; ledger grouped, up-front column widened, gap cut; phone: menu, form after the numbers |
 
 Self-check (not fresh eyes, answered cold from the strip and squint): idea visible in frames 1, 2 (round-topped tiles), 3-5 (yellow money pills, equal-size numbers), 6-8 (the wall), 11 (pillars again). Frames 9 (FAQ) and 10 (makes) could be lifted onto another site with little change. Each frame has one dominant except 9, where heading and list split. The last frame answers the first (paisley, four pillars, white round-top pillar at right), but its pillars stand far below the phone number, leaving a dead band.
 
@@ -169,4 +170,4 @@ Self-check (not fresh eyes, answered cold from the strip and squint): idea visib
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run, packet ready | | | |
+| 1 | composed (just) | 1. Make the deal the hero's figure, not the form: pillars to content height, car inside the band, business price in the £222 pillar, form toned down; phone: business price, form after the numbers, a menu. 2. Fold the yellow small print into one screen, two columns, space not rules; drop the explaining captions; contact arches to content height, Reviews out of the contact row. 3. Fix the deal table: wider up-front column, chips consistent, drop the duplicate Kamiq, show 8 deals not 12, lose the gap after the table. | The small print set as the biggest type: "WE ARE A CREDIT BROKER, NOT A LENDER." | 1 done in full (finder became the ink kerb bar). 2 done, except the other five facts drop to 64px so the run fits one screen; the broker line grew. 3 done in part: column widened, gap cut, run broken by grouping; declined cutting to 8 deals (Keep list: every live offer) and declined removing the second Kamiq (a different deal on the live site: DSG automatic, £244, own capId and link); chips already only on the two money figures (signal rule). |

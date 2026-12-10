@@ -6,7 +6,7 @@ Docs
 Downloads
 Community
 Blog
-GitHub 38.3k stars (10 Dec 2026)
+GitHub 38.3k stars
 Open Source
 Identity and Access Management
 
@@ -14,8 +14,8 @@ Add authentication to applications and secure services with minimum effort. No n
 
 Get Started
 Download
-your application
-→ localhost:8080/realms/myrealm/protocol/openid-connect/auth
+your application →
+localhost:8080/realms/myrealm/protocol/openid-connect/auth
 News
 08 Dec
 Keycloak Node.js Adapter End-of-Life
@@ -36,8 +36,8 @@ localhost:8080/realms/myrealm/protocol/openid-connect/auth?client_id=myclient
 Users authenticate with Keycloak rather than individual applications.
 
 Fig. 1. Keycloak’s own capture of its sign-in page.
-State: not signed in. Address: /realms/master/protocol/openid-connect/auth?client_id=myclient
-/realms/myrealm, the sign-in page
+State: not signed in. Realm: master, as captured; your applications use a realm of their own, such as myrealm.
+/realms/master/protocol/openid-connect/auth
 Sign in to your account
 
 One page, for every application in the realm. Every way in is added here, in the admin console. No code or changes to your application is required.
@@ -82,56 +82,12 @@ Through the admin console administrators can centrally manage all aspects of the
 
 Through the account management console users manage their own accounts: profile, passwords, two-factor authentication, sessions, history and linked providers.
 
-Fig. 2. Admin console.
-State: Current realm: master, Realm settings › General
-Fig. 3. Account console, at /realms/{realm-name}/account.
-State: Signed in devices, Current session
-where it lives
-Everything Keycloak does, and where you set it.
+If role based authorization doesn’t cover your needs, fine-grained authorization services define exactly the policies you need, from the same console.
 
-Most of it is a page in the admin console. The rest is the server and your own code.
-
-In the admin console
-Single-Sign On
-Login once to multiple applications
-Sessions
-Centralized Management
-For admins and users
-/admin and /realms/{realm}/account
-Social Login
-Easily enable social login
-Identity providers
-Identity Brokering
-OpenID Connect or SAML 2.0 IdPs
-Identity providers
-LDAP and Active Directory
-Connect to existing user directories
-User Federation
-Password Policies
-Customize password policies
-Authentication › Policies
-Themes
-Customize look and feel
-Realm settings › Themes
-Authorization Services
-Fine-grained permissions for all your services
-Clients › Authorization
-In the server and your code
-Standard Protocols
-OpenID Connect, OAuth 2.0 and SAML 2.0
-/realms/{realm}/protocol/…
-Adapters
-Secure applications and services easily
-Downloads › Client libraries
-Clustering
-For scalability and availability
-Guides › Server
-High Performance
-Lightweight, fast and scalable
-Guides › Server
-Extensible
-Customize through code
-Server Developer guide
+Fig. 2. Admin console. State: Current realm: master, Realm settings › General.
+Where you set it: Identity providers, User Federation, Authentication › Policies, Realm settings › Themes, Sessions, Clients › Authorization.
+Fig. 3. Account console, at /realms/{realm-name}/account. State: Signed in devices, Current session.
+Where users set it: Personal info, Account security › Signing in, Device activity.
 Logout once.
 
 Keycloak provides single-sign out: users only have to logout once to be logged-out of all applications that use Keycloak.
@@ -140,12 +96,23 @@ Keycloak provides single-sign out: users only have to logout once to be logged-o
 myclient
 account-console
 your next application
-and it starts with one command
+a service it calls
+Standard Protocols
+OpenID Connect, OAuth 2.0 and SAML 2.0
+Adapters
+Secure applications and services easily, Downloads
+Clustering
+For scalability and availability
+High Performance
+Lightweight, fast and scalable
+Extensible
+Customize through code, Server Developer guide
+all of it starts with one command
 docker run -p 127.0.0.1:8080:8080 -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin quay.io/keycloak/keycloak:26.8.2 start-dev
 
 → localhost:8080. Version 26.8.2, read 10 Dec 2026
 
-Get Started
+Start it on Docker
 Download
 
 Keycloak is a Cloud Native Computing Foundation incubation project
@@ -158,5 +125,7 @@ Blog
 GitHub
 
 © Keycloak Authors 2026. © 2026 The Linux Foundation. All rights reserved. The Linux Foundation has registered trademarks and uses trademarks. For a list of trademarks of The Linux Foundation, please see our Trademark Usage page.
+
+GitHub star count (38.3k) and version 26.8.2 read on 10 Dec 2026.
 
 Unofficial design concept. Not affiliated with Keycloak or the Cloud Native Computing Foundation.

@@ -3,7 +3,7 @@ file:///home/user/design-soul/evals/site-reviews/authzed/after3/index.html
 
 > Base Layer EP 06: Ari Shamash on Your Agent Shouldn’t Have Your Password listen now
 
-> github.com/authzed/spicedb ★ 7,270 (read 10 Dec 2026)
+> github.com/authzed/spicedb ★ 7,270 stars, Dec 2026
 
 Platform
 Deploy
@@ -47,7 +47,8 @@ Define permissions once; enforce them everywhere.
 
 Who each user is still comes from your identity provider: Okta, Auth0, Entra ID, Cognito.
 
-the questions are illustrative
+The checks, schemas and code on this page are examples, written in SpiceDB’s own notation.
+
 SpiceDB: the open source permissions database
 #stores
 
@@ -78,10 +79,9 @@ definition document {
 // relationships
 team:engineering#member@user:emilia
 document:readme#editor@team:engineering#member
-Example from the SpiceDB documentation, Relationships
 EXPLORE SPICEDB
 Try it in the Playground
-What SpiceDB guarantees
+What SpiceDB guarantees, and what it covers
 #guarantees
 
 team:engineering#member@user:emilia
@@ -93,7 +93,7 @@ NO_PERMISSION
 
 No stale permissions
 
-SpiceDB eliminates an entire class of security bugs from stale permission caches. ZedTokens guarantee consistent permission reads, so a user who just lost access cannot slip through on a cached result.
+ZedTokens guarantee consistent permission reads, so a user who just lost access cannot slip through on a cached result.
 
 Never the bottleneck
 
@@ -101,10 +101,10 @@ Most optimized production deployments achieve sub-25ms permission checks at mill
 
 Authorization as code
 
-Authorization logic is version-controlled, testable, and reviewable like code, not tribal knowledge embedded in application layers.
+Authorization logic is version-controlled, testable, and reviewable like code.
 
-Every authorization use case. One system.
 #covers
+Every authorization use case. One system.
 
 collaborate
 
@@ -125,11 +125,6 @@ org#admin → role#member → user
 
 Enterprise customers expect to manage their own access.
 
-Replacing legacy authorization
-CheckPermission(resource#permission@subject)
-
-Stop maintaining authorization code and start building features.
-
 query
 
 Retrieval-augmented generation
@@ -142,11 +137,11 @@ LookupResources(document, view, user)
 
 Show users only what they’re allowed to see. Instantly.
 
-paths are illustrative schema shapes
-
-Before support-bot runs a tool, check that it may.
+Replacing legacy authorization: stop maintaining authorization code and start building features.
 
 The answer
+
+Before support-bot runs a tool, check that it may.
 
 check tool:search_docs#invoke@agent:support-bot
 
@@ -204,25 +199,26 @@ if (permissionship !== HAS_PERMISSION) {
     "agent:support-bot can't invoke tool:search_docs",
   );
 }
-Shortened from the code sample on authzed.com
 You own the product. We run the authorization.
 #runs
 
 AuthZed removes authorization bottlenecks so teams can innovate and scale without building or maintaining permissions themselves.
 
-A proven authorization engine
+check tool:search_docs#invoke@agent:support-bot
+your service sends the check
+A proven authorization engine answers it
 
 Built on the same principles that power Google Drive and Cloud IAM. You don’t build it, and you don’t maintain it.
 
-Automated updates and patches
+Every check and policy change is logged
 
-Updates, datastore migrations and critical security patches, run by AuthZed. No change-window war room.
+Compliance teams get the evidence trail they need without instrumenting individual services.
 
-Audit logging
+Updates, migrations and security patches are run by AuthZed
 
-Every permission check and policy change is logged, so compliance teams get their evidence trail.
+No change-window war room.
 
-Stop carrying the pager
+AuthZed carries the pager
 
 AuthZed operates your permissions systems in production, so your team stops owning authorization operations.
 
@@ -235,27 +231,26 @@ You’re in great company.
 
 “SpiceDB inspired the most confidence. There was so much documentation. We were impressed by the faithfulness to the Zanzibar paper and by the team behind SpiceDB.”
 
-Braden Groom, Staff Engineer, Reddit
+Braden Groom, Staff Engineer
 
 “We decided to buy instead of build early on. This is an authorization system with established patterns.”
 
-Member of Technical Staff, OpenAI
+Member of Technical Staff
 
 “Vendor lock-in was an issue and openness was another issue. The open source part of SpiceDB was very attractive.”
 
-Santiago Jimenez Giraldo, Infrastructure Software Engineer, Redpanda
+Santiago Jimenez Giraldo, Infrastructure Software Engineer
 
 “I wanted something that wasn’t coupled to an identity provider, had proven scalability that could sustain any growth our product experienced.”
 
-Gautam Pachnanda, Principal Engineer, Matillion
+Gautam Pachnanda, Principal Engineer
 
-Teams named on authzed.com: OpenAI, Zoom, Workday, Reddit, Turo, Redpanda, Matillion, Modal, Anyscale, National Bank, Clear Street, Calendly, Profound, Heidi, Neo Financial, Spot AI.
+Also trusted by
 
 We’re on a mission to fix access control.
 
 can agent:support-bot
-invoke tool:search_docs 
-yes
+invoke tool:search_docs yes
 
 Your services ask. SpiceDB walks the path. AuthZed runs it in production.
 

@@ -13,13 +13,13 @@
     "Once you wrote who-can-do-what into your code.",
     "Every day a new rule meant changing that code in every service and language.",
     "Until Casbin moved the model into a four-section file and left the code one call.",
-    "Because of that, ACL becomes RBAC by adding a role, every other model is another edit, and the same file runs in every language with its policy wherever you keep data.",
+    "Because of that, ACL becomes RBAC by adding a role, every other model is another edit, and the same question is asked the same way in every language, with the policy kept wherever you keep data.",
     "Until finally one changed effect line makes a deny beat a role, and Alice is refused with no code change.",
     "Ever since, the file is yours to write."
   ],
   "turn": "beat 6 of 9: hard cut from the light ground to a full-screen purple-ink ground; the first edit that takes access away",
   "peak": "beat 6: the deny-override edit and `false` at poster scale in the only red, crossing the gutter line",
-  "ending": "the first screen is a full ACL file answering false; the last is the same four section headers emptied, a caret on line 2, 'Write yours.' with the editor and go get",
+  "ending": "the first screen is a full ACL file answering false; the page then prints the whole final file with its notes, and ends on the same four section headers emptied, a caret on line 2, 'Write yours.'",
   "kept": [
     "owl logo (real file)",
     "Inter",
@@ -42,7 +42,8 @@
     "persistence / scale / role manager illustration blocks (merged into beat 7, one line each)",
     "online editor screenshot (replaced by the page behaving like an editor)",
     "purple hero band (moved to the peak)",
-    "language switcher, theme toggle, search (not rebuilt)"
+    "language switcher, theme toggle, search (not rebuilt)",
+    "fact list (storage, scale, roles, not authentication) moved into margin notes pinned to the final file (revision)"
   ],
   "pictures": [
     {
@@ -52,17 +53,19 @@
     }
   ],
   "builder": "hallmark",
-  "lint": "Hallmark sloplint --render final: 1 FAIL, 0 REFLEX, 3 WARN, 4 WAIVED. FAIL 58 = 175 words on one screen, the verbatim ASF legal footer (kept: legal text outranks budget). WARN 58 page words 953 and hero paragraph 18 words, WARN 59 10 sections (score sets length; code shown as evidence). Waived 1 (Inter, Keep list), 77 (closing empty-file section), 78 (calm-headline section heads). First run was 24 FAIL / 18 REFLEX, mostly scaffold placeholders and off-scale spacing.",
-  "fresh_eyes": "not run, packet ready",
-  "revision": "",
+  "lint": "Hallmark sloplint --render after revision: 1 FAIL, 0 REFLEX, 3 WARN, 5 WAIVED, 1 NOTE. FAIL 58 = 176 words on one screen, the verbatim ASF legal footer (kept). WARN 58 page words 1110 and hero paragraph 18 words, WARN 59 11 sections (score sets length; code shown as evidence). Waived 1 (Inter, Keep list), 72 (closed language menu measured while hidden), 77 (closing empty-file section), 78 (calm-headline section heads). Draft's first run was 24 FAIL / 18 REFLEX.",
+  "fresh_eyes": "composed. Three changes: 1) make frames 7 and 8 continue the file (same Enforce call per language, Go marked, stars to a footnote; final model.conf/policy.csv with pinned margin notes; drop table hairlines); 2) repair the frame 5-6 joint (halve the silence, gutter rule unbroken through the dark band, 80px under 'false', '...' elisions with correct line numbers); 3) restore search and language switcher, move or drop the gopher, put the file on the phone's first screen and give wrapped code a hanging indent. Protect: the running diff from frame 1 to 6 and the emptied file at the end.",
+  "revision": "Score changed first, then page. Done: languages section rebuilt as Alice's call per language with the PyCasbin result and stars in a footnote; fact list replaced by the whole final file with margin notes pinned to lines (new beat 9, ending now beat 10); no row hairlines, ACL row marked as the starting file; silence halved, gutter rule runs through the dark band behind 'false', 96px below it; diffs renumbered against the real files with '...' elisions, and the deny diff corrected to add ', allow' to the four allow lines (the draft omitted it; PyCasbin rejects that policy); nav gains a Search link to the docs and a 16-language list linking to real translations; owl beside '# end of model.conf'; phone hero drops OpenSSF and release lines (moved to footer) so the file shows on the first screen; hanging indents for wrapped code. Enforce answers now run in PyCasbin 1.43.0: False, True, False. Declined: moving 'false' off the gutter rule (the crossing is the planned rule break; the restart collision is fixed); calling Go the 'reference implementation' (no source); working search and dark mode (static concept). Lint after: 1 FAIL (verbatim ASF legal footer), 3 WARN, 5 WAIVED.",
   "not_checked": [
-    "Enforce answers worked by hand from the example files, not executed",
     "star counts as shown in the site footer on 2026-12-10, not checked on GitHub",
     "adopter display names inferred from logo file names; ambiguous ones omitted",
     "'Hundreds of projects ... Fortune 500' is the site's claim",
     "not every link followed",
     "screen reader not tested; focus by CSS inspection only",
-    "no dark mode, language switcher or search"
+    "no dark mode, language switcher or search",
+    "only PyCasbin was run (1.43.0: False/True/False); the other seven languages' calls are from their READMEs and not executed",
+    "translated home pages linked from the language list not checked",
+    "second fresh-eyes round not run"
   ],
   "skill_notes": {
     "helped": [
@@ -71,7 +74,8 @@
       "Keep list with 'retire only with a named replacement' stopped me silently dropping the purple hero; it moved to the peak",
       "'Yesterday's fresh move' list (split allow/deny panel) made me keep the verdict as a line in the file rather than a panel",
       "readings: consolidation and centred share confirmed the first screen left the centred-stack range (0.12 -> 0.46, 0.85 -> 0)",
-      "builders.md conflict table made the lint overrides quick and principled (legal text, Keep-list face, code as evidence)"
+      "builders.md conflict table made the lint overrides quick and principled (legal text, Keep-list face, code as evidence)",
+      "the critic's frame-numbered faults (line numbering, rule collision, phone fold) were concrete enough to fix directly; running the Enforce answers on request caught a real error in the draft's deny diff that hand-working had missed"
     ],
     "unclear_or_missing": [
       "score.md asks for a turn that 'changes register' and a peak 'at or just after' it; on a short page both landed on one beat, and the skill does not say whether that is fine",
@@ -79,7 +83,9 @@
       "the two-frame sketch has no stated fidelity or capture tool; I wrote my own Playwright snippet",
       "'section height variation' says check the peak is tallest but the beat table heights don't feed any check, so I only noticed at the end",
       "the brief's footer line template '<the organisation>' is ambiguous for an incubating ASF project (Casbin vs ASF); I named both",
-      "the Write tool refused summary.md as a 'report file' in this harness; had to write it via shell"
+      "the Write tool refused summary.md as a 'report file' in this harness; had to write it via shell",
+      "critique.md says do not answer structural criticism with a detail, but gives no rule for when a critic's fix contradicts the score's planned rule break (the 'false' crossing the gutter); I declined in writing",
+      "the True list has no rule for verifying code shown on the page; a 'run it' step for code examples would have caught the missing ', allow' column before the critic"
     ],
     "ignored": [
       "Hallmark's 450-word and 6-9 section budgets: the score's ledger and language table are evidence, and the legal footer is verbatim",

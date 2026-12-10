@@ -12,7 +12,8 @@ Blog
 Help
 GitHub
 Discord
-v3.11.0 released
+Search Ctrl K
+English
 Your access control model is a file.
 
 Open-source authorization for web apps, clouds and AI gateways. Edit the model; your code keeps making one call.
@@ -20,22 +21,33 @@ Open-source authorization for web apps, clouds and AI gateways. Edit the model; 
 Open the online editor
 Get started
 OpenSSF Best Practices: passing
+v3.11.0 released
 
 model.conf
 
-1[request_definition]
-2r = sub, obj, act
-3[policy_definition]
-4p = sub, obj, act
-5[policy_effect]
-6e = some(where (p.eft == allow))
-7[matchers]
-8m = r.sub == p.sub && r.obj == p.obj && r.act == p.act
+1
+[request_definition]
+2
+r = sub, obj, act
+3
+[policy_definition]
+4
+p = sub, obj, act
+5
+[policy_effect]
+6
+e = some(where (p.eft == allow))
+7
+[matchers]
+8
+m = r.sub == p.sub && r.obj == p.obj && r.act == p.act
 
 policy.csv
 
-1p, alice, data1, read
-2p, bob, data2, write
+1
+p, alice, data1, read
+2
+p, bob, data2, write
 
 e.Enforce("alice", "data2", "write")
 → false
@@ -58,25 +70,47 @@ Add a role. Alice is an admin now.
 
 model.conf ACL → RBAC
 
-1[request_definition]
-2r = sub, obj, act
-3[policy_definition]
-4p = sub, obj, act
-+[role_definition]
-+g = _, _
-5[policy_effect]
-6e = some(where (p.eft == allow))
-7[matchers]
-−m = r.sub == p.sub && r.obj == p.obj && r.act == p.act
-+m = g(r.sub, p.sub) && r.obj == p.obj && r.act == p.act
+1
+[request_definition]
+2
+r = sub, obj, act
+3
+[policy_definition]
+4
+p = sub, obj, act
+5
++
+[role_definition]
+6
++
+g = _, _
+7
+[policy_effect]
+8
+e = some(where (p.eft == allow))
+9
+[matchers]
+−
+m = r.sub == p.sub && r.obj == p.obj && r.act == p.act
+10
++
+m = g(r.sub, p.sub) && r.obj == p.obj && r.act == p.act
 
 policy.csv
 
-1p, alice, data1, read
-2p, bob, data2, write
-+p, data2_admin, data2, read
-+p, data2_admin, data2, write
-+g, alice, data2_admin
+1
+p, alice, data1, read
+2
+p, bob, data2, write
+3
++
+p, data2_admin, data2, read
+4
++
+p, data2_admin, data2, write
+5
++
+g, alice, data2_admin
 
 e.Enforce("alice", "data2", "write")
 → true
@@ -89,7 +123,7 @@ The line that changes, from each example in the Casbin repository.
 
 Supported models and the model line that defines each
 Model	The line that makes it
-ACL	m = r.sub == p.sub && r.obj == p.obj && r.act == p.act
+ACL, the starting file	m = r.sub == p.sub && r.obj == p.obj && r.act == p.act
 ACL with superuser	m = … && r.act == p.act || r.sub == "root"
 ACL without users	r = obj, act
 ACL without resources	r = sub, act
@@ -112,65 +146,150 @@ Change the effect. Deny wins.
 
 model.conf
 
-4p = sub, obj, act, eft
-5[policy_effect]
-−e = some(where (p.eft == allow))
-+e = some(where (p.eft == allow)) && !some(where (p.eft == deny))
+1-2
+…
+3
+[policy_definition]
+−
+p = sub, obj, act
+4
++
+p = sub, obj, act, eft
+5-6
+…
+7
+[policy_effect]
+−
+e = some(where (p.eft == allow))
+8
++
+e = some(where (p.eft == allow)) && !some(where (p.eft == deny))
+9-10
+…
 
 policy.csv
 
-+p, alice, data2, write, deny
-7g, alice, data2_admin
+1
+p, alice, data1, read, allow
+2
+p, bob, data2, write, allow
+3
+p, data2_admin, data2, read, allow
+4
+p, data2_admin, data2, write, allow
+5
++
+p, alice, data2, write, deny
+6
+g, alice, data2_admin
 
-Alice still holds the data2_admin role, and the role may write data2. One deny line for her, and the effect says a deny overrides every allow.
+Alice still holds the data2_admin role, and the role may write data2. Every rule now states its effect; one deny line for Alice, and the effect says a deny overrides every allow.
 
 e.Enforce("alice", "data2", "write")
 
 false
 
-The same file, read in every language.
+The same question, in every language.
 
-Every implementation shares the same API and behaviour. One model, one policy, one call.
+Every implementation shares the same API and behaviour. Load the file above and ask:
 
-Casbin implementations, their repositories, GitHub stars and the enforce call
-Language	Repository	Stars	The call
-Go	apache/casbin	20.5k	e.Enforce(sub, obj, act)
-Java	casbin/jcasbin	2.7k	enforcer.enforce(sub, obj, act)
-Node.js	casbin/node-casbin	2.9k	await enforcer.enforce(sub, obj, act)
-Python	casbin/pycasbin	1.8k	e.enforce(sub, obj, act)
-PHP	php-casbin/php-casbin	1.3k	$e->enforce($sub, $obj, $act)
-.NET	casbin-net/Casbin.NET	1.3k	e.Enforce(sub, obj, act)
-Rust	casbin/casbin-rs	1.2k	e.enforce((sub, obj, act))?
-C++	casbin/casbin-cpp	258	e.Enforce({ sub, obj, act })
+Go
+e.Enforce("alice", "data2", "write")
+Java
+enforcer.enforce("alice", "data2", "write")
+Node.js
+await enforcer.enforce("alice", "data2", "write")
+Python
+e.enforce("alice", "data2", "write")
+PHP
+$e->enforce("alice", "data2", "write")
+.NET
+e.Enforce("alice", "data2", "write")
+Rust
+e.enforce(("alice", "data2", "write"))?
+C++
+e.Enforce({ "alice", "data2", "write" })
 
-Stars as shown on casbin.apache.org, read 10 December 2026. More languages are listed in the docs.
+→ false
+Run in PyCasbin 1.43.0 with these exact files, 10 December 2026. The other seven were not run for this page.
 
-Where policy lives
-In memory, in files, or in a database through an adapter: MySQL, Postgres, Oracle, MongoDB, Redis, Cassandra, AWS S3 and dozens more. Adapter code stays outside the core to keep the library lightweight. Adapters
-At scale
-Filtered loading reads only the part of the policy a tenant needs, instead of all of it. Filtered loading
-Where roles come from
-From g lines in the policy, or from LDAP, Okta, Auth0 or Azure AD through a role manager. Role managers
-What it does not do
-Authentication, or keeping your user list. Casbin decides what a known user may do; it is not designed as a password container.
+Repositories and GitHub stars, as shown on casbin.apache.org on 10 December 2026: apache/casbin 20.5k, jcasbin 2.7k, node-casbin 2.9k, pycasbin 1.8k, php-casbin 1.3k, Casbin.NET 1.3k, casbin-rs 1.2k, casbin-cpp 258. More languages are listed in the docs.
+
 Hundreds of projects use Apache Casbin, from Fortune 500 companies to new startups.
 
 Alibaba, AWS, Bose, Bytebase, Cisco, Coinbase, Docker, Elastic, ETH Zürich, F5, Honeywell, HPE, IBM, Intel, Microsoft, NVIDIA, Orange, Apache Pulsar, Red Hat, Schneider Electric, Siemens, T‑Mobile, Tencent, Verizon, VMware, Zilliz
 
 Names as listed on the Apache Casbin home page. All adopters
 
+The whole file, as it stands.
+
+Everything else Casbin does is pinned to a line of it.
+
+model.conf
+
+1
+[request_definition]
+2
+r = sub, obj, act
+
+Not authentication. Casbin decides what a known user may do; it does not keep your user list and is not designed as a password container.
+
+3
+[policy_definition]
+4
+p = sub, obj, act, eft
+5
+[role_definition]
+6
+g = _, _
+
+Role managers read g from these policy lines, or from LDAP, Okta, Auth0 or Azure AD. Role managers
+
+7
+[policy_effect]
+8
+e = some(where (p.eft == allow)) && !some(where (p.eft == deny))
+9
+[matchers]
+10
+m = g(r.sub, p.sub) && r.obj == p.obj && r.act == p.act
+
+policy.csv
+
+Adapters keep these lines in memory, in files, or in MySQL, Postgres, Oracle, MongoDB, Redis, Cassandra, AWS S3 and dozens more, outside the core to keep the library light. Filtered loading reads only the lines a tenant needs. Adapters Filtered loading
+
+1
+p, alice, data1, read, allow
+2
+p, bob, data2, write, allow
+3
+p, data2_admin, data2, read, allow
+4
+p, data2_admin, data2, write, allow
+5
+p, alice, data2, write, deny
+6
+g, alice, data2_admin
 Write yours.
 
 model.conf
 
-1[request_definition]
-2r = 
-3[policy_definition]
-4p =
-5[policy_effect]
-6e =
-7[matchers]
-8m =
+1
+[request_definition]
+2
+r = 
+3
+[policy_definition]
+4
+p =
+5
+[policy_effect]
+6
+e =
+7
+[matchers]
+8
+m =
 
 Try a model and its policy in the browser, then add one call to your code.
 

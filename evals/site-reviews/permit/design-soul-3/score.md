@@ -192,7 +192,7 @@ Self-check (not fresh eyes; questions 2, 3, 6, 7 answered cold from the strip):
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run, packet ready (`design-soul-3/critique/`) | | | |
+| 1 | composed (only just: the first half is still a stack) | 1. Merge frames 3–5 into one comparison (if-chain against `permit.check` → ALLOW record), make the policy rows differ, use one left edge and one inner column, keep the heavy rule for hero, DENY and closing records only. 2. Make the ending as large as the opening; cut or replace the gate picture (second hand, pseudo-lettering); phone: headline and PENDING record above the dog, dog as a band. 3. Close the holes in the dark band so ASKING falls straight into DENY; give 5.6 ms a decision form. | The record thread: PENDING, ASKING, DENY with the delegated-scope reason, ALLOW. | All three made (see 4b). The silent full screen was given up to close the dark holes. For differing rows, the table's stamp column was dropped and the agent row made conditional, rather than adding a DENY row, because the one DENY is the peak. The gate picture was cut, not replaced: no Permit painting by the hero's hand without lettering was available. Permit's own policy editor view (Banker on Loan, Archive not granted) was added instead. The record thread is untouched. |
 
 ## 4b. Score revised after fresh eyes, round 1
 
@@ -221,3 +221,9 @@ Revised beats:
 | 7 | 5 | **peak** | DENY (heavy rule, full-bleed) | DENY | vermilion | open | close | 1.2 |
 | 8 | 4 | release | HOLD vs ALLOW, two rows | the two rows | light | open | medium | 0.7 |
 | 9 | 6 | return | the opening record answered, ALLOW, hero size (heavy rule) | the headline | light | open | wide | 1 |
+
+### Look again after revision 1
+
+| Run | What the squint showed | What the strip showed | What changed |
+|---|---|---|---|
+| 3 (revision 1) | Two masses: dog and headline with the record. The hero picture now fills to the fold bottom. Consolidation is still 0.26: the first screen was not recomposed, because the critic protected it and did not ask for that. | 9 frames, down from 12. Draft frames 2–5 (headline, lede and ruled block, four times) are now 2 to 4, and each has a different figure: logos, the code/record pair, the table with the editor view, the 5.6 ms record. The dark band runs from heading to doors to ASKING, then straight into red with no dead screen. The ending is type at hero size with the heavy rule. Ground changes 6 (was 8), density range 0.34, section height variation 0.2 (was 0.31; the sections are now more alike in height). | Draft captures kept in `design-soul-3/draft/` for comparison. |
