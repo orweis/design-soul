@@ -46,7 +46,8 @@ body{font-size:17px;line-height:1.55}
 .top .wrap{height:var(--nav-h);display:flex;align-items:center;gap:32px}
 .logo img{height:30px;width:auto}
 .here{flex:1;min-width:0;display:flex;justify-content:center}
-.here .path{transition:opacity .25s}
+.here .path{transition:opacity .25s;opacity:0;visibility:hidden}
+.top.past .here .path{opacity:1;visibility:visible}
 .nav{display:flex;gap:26px;align-items:center;margin:0;padding:0;list-style:none}
 .nav a,.menu a{color:var(--color-ink-2);text-decoration:none;font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
 .nav a:hover,.nav a:focus-visible{color:var(--color-ink);border-bottom-color:var(--color-mark)}
@@ -199,6 +200,12 @@ a:focus-visible,.btn:focus-visible,.copy:focus-visible,summary:focus-visible{out
   .first .kind{margin-top:22px;font-size:18px}
   .first h1,.end h2{font-size:42px}
   .first .lead,.end .lead{font-size:17px}
+  .acts{gap:12px;flex-wrap:nowrap}
+  .btn{font-size:16px;padding:0 16px;min-height:48px}
+  .first .acts{margin-top:28px}
+  .first .say{padding-bottom:28px}
+  .first .kind{font-size:16px;margin-top:18px}
+  .first .lead{margin-top:16px}
   .stage{padding:28px 20px;min-height:0}
   .end .stage{min-height:0}
   .news .wrap{grid-template-columns:1fr;gap:14px;padding-top:24px;padding-bottom:24px}
@@ -278,7 +285,7 @@ a:focus-visible,.btn:focus-visible,.copy:focus-visible,summary:focus-visible{out
   <div class="stage">
     <figure>
       <img class="shot" src="assets/screen-login.png" width="811" height="496" alt="Keycloak's sign-in page, 'Sign in to your account', with username, password and a Sign In button, open in a browser at localhost:8080/realms/master/protocol/openid-connect/auth?client_id=myclient">
-      <figcaption><span class="path"><img src="assets/icon.svg" alt=""><span class="crumb" style="margin-left:-2px">Keycloak's own sign-in page, served by the server you run</span></span></figcaption>
+      <figcaption><span class="path"><img src="assets/icon.svg" alt=""><span style="color:var(--color-ink-2)">Keycloak's own sign-in page, served by the server you run</span></span></figcaption>
     </figure>
   </div>
 </section>
@@ -486,7 +493,8 @@ a:focus-visible,.btn:focus-visible,.copy:focus-visible,summary:focus-visible{out
   const top = document.getElementById('top');
   const here = document.querySelector('#here .seg bdi');
   const root = document.querySelector('#here .root');
-  const onScroll = () => top.classList.toggle('scrolled', window.scrollY > 8);
+  const firstEnd = () => { const f = document.querySelector('.first'); return f ? f.offsetTop + f.offsetHeight - 80 : 400; };
+  const onScroll = () => { top.classList.toggle('scrolled', window.scrollY > 8); top.classList.toggle('past', window.scrollY > firstEnd()); };
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   const secs = document.querySelectorAll('main [data-path]');
   if ('IntersectionObserver' in window && here) {

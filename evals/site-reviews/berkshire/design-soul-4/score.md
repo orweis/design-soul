@@ -183,7 +183,25 @@ Self-check (not a critique; I made the page): (2) the letterhead-and-enclosures 
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run | packet ready at `design-soul-4/critique/` (five captures, `before/`, `about.txt`, `fresh-eyes.md`) | | |
+| 1 | restrained (overall 6; against the old page: better) | 1. Give the announcement the first screen to itself: navy, unlinked, date under it, a new link line; fraud notice into the index's top row. 2. Rebuild the index as two groups, letters (left) and records (right), or with heads "Letters"/"Reports"; remove the unlabelled extra gap. 3. Close up the ending: cut the gap between GEICO and the rule; fix "Hathaway.(including" breaking on the phone. | the restraint: one serif, the real navy and purple, no pictures, the note answering the address | see "Revision 1" below |
+
+### Revision 1
+
+Draft captures kept in `design-soul-4/draft/`.
+
+Taken:
+- (1, first screen) The announcement now stands alone between the letterhead rule and the index, at 36 px (26 px on the phone) in navy ink, with a navy underline at 45% and its date at 16 px. The fraud notice moved into the index as its top row, full width, at link size. Nothing else in the first screen. This breaks the signal rule once, on purpose: the one notice is navy, not purple. That is now the exception, as the rules section already said.
+- (2, part) The unlabelled extra gap between the third and fourth rows is gone: one list on one even pitch.
+- (3) GEICO pulled up to 64 px under the list; the space between GEICO and the rule cut from about 100 px of padding plus margin to 40 px; the note 40 px under the rule; footer padding reduced. GEICO, rule, note and footer now arrive as one closing unit.
+- (3, fault) "Hathaway.(including" is kept verbatim but held together with `white-space: nowrap`, so the phone no longer breaks it as "Hathaway. / (including".
+
+Declined, in writing:
+- (1, part) Unlinking the title and adding "Read the announcement and Greg Abel's tribute": copy is fixed as the owner wrote it, and the owner gives the notice no second line. The title stays the link (one click, as before), recoloured navy so it reads as a notice and not as another purple link.
+- (2, part) Re-sorting the columns into letters and records, and adding "Letters"/"Reports" heads: the Keep list holds the owner's row and column order, which regular visitors navigate by position, and the heads would be new words on a fixed-copy page. The pairing the critic noticed is the owner's own (left column is mostly letters already); I kept it and removed the gap that falsely suggested a group break.
+
+Look again after revision: squint masses 4 → 2 (letterhead, then the announcement; the fraud notice no longer competes). Strip still two frames; no gaps listed; left edges 2 and 2; centred text share 0.44 → 0.37; section height variation 0.53 → 0.66; type sizes 14, 16, 19, 36, 37, 60. Phone: the announcement and its date fill the first screen under the letterhead; the fraud notice starts below at link size.
+
+Lint after revision (4th run): 10 FAIL, 2 REFLEX, 0 WARN, 5 WAIVED, 5 NOTE. All 10 FAIL are 49a and both REFLEX are 49b: verbatim titles wrapping (more now because the fraud title is a list row and the notice is larger). Same override as before.
 
 ## 8. Finish and summary
 
@@ -199,11 +217,11 @@ The idea in one sentence: Berkshire writes to its owners as letters from one add
 
 Rules: shape, the centred letterhead over two columns of enclosures, nothing boxed; behaviour, each entry is a title that goes straight to its document, with the owner's date under it; limit, one face, navy/purple/red/grey only, no bullets, boxes, icons, pictures beyond the GEICO GIF, menus or motion, no new words; signal, purple unopened and red opened, the owner's own convention; voice, the owner's verbatim ("you can write us at the address shown above").
 
-Kind of page: opens with the content; body is a list; restraint job. No story, turn or silent beat. The one exception: the first item the office lists (today, the announcement of Warren Buffett's passing) set at 26 px alone under the letterhead with its date.
+Kind of page: opens with the content; body is a list; restraint job. No story, turn or silent beat. The one exception: the first item the office lists (today, the announcement of Warren Buffett's passing) set at 36 px in navy, alone under the letterhead with its date; the fraud warning beside it in the old table now heads the index.
 
-Kept, cut or merged, and why: every link and line kept; the first table row (announcement and fraud warning) lifted into a notice block so every other link keeps its row and column; bullets and one rule replaced by distance (three tiers: 4 / 26 / 64-96 px); analytics removed; visited red darkened to pass contrast.
+Kept, cut or merged, and why: every link and line kept; the announcement lifted out of the table; the fraud warning made the index's full-width top row, so every other link keeps its row and column; bullets and one rule replaced by distance (three tiers: 4 / 26 / 64-96 px); analytics removed; visited red darkened to pass contrast.
 
-What fresh eyes said, and what changed: not run, packet ready.
+What fresh eyes said, and what changed: one round, word "restrained", overall 6, better than the old page. Took: the announcement alone in the first screen in navy at 36 px, the fraud notice moved to the index's top row, the false group gap removed, the ending closed up, the "Hathaway.(including" break held. Declined: new link wording and unlinking (copy is fixed), and re-sorting into letters/records columns with new heads (the owner's order is on the Keep list). A second critic has not yet seen the revision.
 
 Made pictures and their prompts: none. The only picture is the owner's GEICO GIF.
 

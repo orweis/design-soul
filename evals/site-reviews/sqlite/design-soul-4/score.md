@@ -7,7 +7,7 @@ Copy: fixed as the owner wrote it. Reordered and set; no sentence rewritten. The
 
 ## 1. Look
 
-`design-soul-4/before-*` captured from https://sqlite.org on 2026-12-10. One screen, Verdana (falls back to a Liberation/DejaVu sans here), a teal nav band, the intro running 87 characters a line across 1110px, a boxed "Common Links" sidebar on the right holding 29 links in a two-level bulleted list, a "Latest Release" line with two grey system buttons, and four sponsor marks centred in a 2x2 block that leaves the lower left of the screen empty. Sponsor order is shuffled by a script on every load.
+`design-soul-4/before-*` captured from https://sqlite.org on 2026-12-10. One screen, Verdana (falls back to a Liberation/DejaVu sans here), a teal nav band, the intro running 87 characters a line across 1110px, a boxed "Common Links" sidebar on the right holding 26 links in a two-level bulleted list, a "Latest Release" line with two grey system buttons, and four sponsor marks centred in a 2x2 block that leaves the lower left of the screen empty. Sponsor order is shuffled by a script on every load.
 
 ### Material (ten facts, no adjectives)
 
@@ -20,7 +20,7 @@ Copy: fixed as the owner wrote it. Reordered and set; no sentence rewritten. The
 7. 100% branch test coverage; four independent test harnesses (testing.html).
 8. The code is in the public domain; contributors sign affidavits, kept in a firesafe at Hwaci (copyright.html).
 9. It is found in every Android device, every iPhone, every Mac, every Windows 10/11 installation, every Firefox, Chrome and Safari (mostdeployed.html).
-10. The home page is a hand-made index: 29 links in a two-level list, a version line, and four sponsors shuffled at random on each load (home page source).
+10. The home page is a hand-made index: 26 links in a two-level list, a version line, and four sponsors shuffled at random on each load (home page source).
 
 Native object: for this page, the index of the documentation. For the subject, the single database file.
 Its states: the link unvisited (teal), visited (plum #734559), hovered (wheat background); the release newest and prior.
@@ -28,7 +28,7 @@ The sentence only they say: "Small. Fast. Reliable. Choose any three."
 
 ### Keep
 
-Old first screen, every link and control, to tick off in the build: logo (home), motto, Home, About, Documentation, Download, License, Support, Purchase, Search; intro links small, fast, self-contained, high-reliability, full-featured, most used, More Information..., source code, public-domain; Version 3.55.0, Download button, Prior Releases button; SQLite Consortium; four sponsor marks; 29 Common Links.
+Old first screen, every link and control, to tick off in the build: logo (home), motto, Home, About, Documentation, Download, License, Support, Purchase, Search; intro links small, fast, self-contained, high-reliability, full-featured, most used, More Information..., source code, public-domain; Version 3.55.0, Download button, Prior Releases button; SQLite Consortium; four sponsor marks; 26 Common Links.
 
 | What a visitor would miss | Amplify / carry / retire, replaced by … |
 |---|---|
@@ -36,7 +36,7 @@ Old first screen, every link and control, to tick off in the build: logo (home),
 | "Small. Fast. Reliable. / Choose any three." in italic at top right | carry, same place, same italic, a little larger |
 | The teal nav band (#044a64) with white links and Search at the right | carry; Search becomes a working field in the same corner, posting to the site's own search |
 | One screen; the whole home page fits on a laptop without scrolling | carry: the desktop page stays one screen plus the sponsors |
-| The Common Links index, 29 links, nested | amplify: the box is removed and the index gets the width it needs, grouped by space using the owner's own nesting (SQL Syntax heads its functions, C/C++ Interface Spec heads its two, Other bindings heads four) |
+| The Common Links index, 26 links, nested | amplify: the box is removed and the index gets the width it needs, grouped by space using the owner's own nesting (SQL Syntax heads its functions, C/C++ Interface Spec heads its two, Other bindings heads four) |
 | Common Links sits on the right | carry the side (it stays the right-hand mass) |
 | The intro statement, the owner's words, with its run of inline links | carry, set at a readable measure (about 70 characters) |
 | "Latest Release: Version 3.55.0 (2026-12-07). Download / Prior Releases" | amplify: the one exception, set larger than anything else on the page |
@@ -54,7 +54,7 @@ Old first screen, every link and control, to tick off in the build: logo (home),
 | Version 3.55.0 (2026-12-07), links to releaselog/3_55_0.html | home page | 2026-12-10 |
 | Sponsors: Bloomberg, Bentley, NDS, Expensify, with their hrefs and logo files | home page source | 2026-12-10 |
 | "SQLite is made possible in part by sponsors and SQLite Consortium members, including:" | home page | 2026-12-10 |
-| All 29 Common Links and their targets | home page source | 2026-12-10 |
+| All 26 Common Links and their targets | home page source | 2026-12-10 |
 | Nav links and their targets; search posts to /search | home page / site nav | 2026-12-10 |
 | Colours #044a64, #734559, #0482c4, wheat hover; font Verdana | sqlite.css | 2026-12-10 |
 | Facts 1-9 of the Material list | about, lts, testing, copyright, mostdeployed, fileformat2 | 2026-12-10 (used in the score only; none goes on the page) |
@@ -136,3 +136,65 @@ Medium and line: no made pictures.
 Palette: white ground, near-black text, teal #044a64, plum #734559, wheat hover.
 Crop and frame: logos at true proportions, even visual height, no frame.
 Never in them: anything made.
+
+## 5. Build
+
+First-screen studies made (three arrangements), and the one chosen (`studies/s1-*`, `s2-*`, `s3-*`, side by side in `studies/studies-fold.png` and `studies/studies-squint.png`):
+- S1: statement left, release right, index across the screen below in four columns. Squint: four masses, the index a grey carpet under two blocks; no one figure.
+- S2: index as the large left mass, release and statement in a right column. Squint: one mass, but the figure is the index carpet and the release is squeezed into a narrow column; also reverses the side regulars know.
+- S3 (chosen): statement and the newest release on the left, the index on the right where the old Common Links box stood. Squint: the version number is the one dark figure; the index is a calm grey column; the quiet sits right of the release and below it.
+First screen: figure "Version 3.55.0"; emptiness the field between the release and the index (about 420 x 260px) running down into the space above the sponsors; order of seeing: the version, the logo and band, the index column.
+
+Rough pass (whole page, real headings, blocks at true size): `studies/rough-*`. The page is 1.1 screens. The strip showed one frame, as the old page has. What moved: the statement measure was too narrow (44 characters, hyphen breaks in the owner's link words), so the left column was widened to about 72 characters; "The CLI (Command-Line Interface)" wrapped, so the index columns became two source-order columns sized to their longest entry; the sponsors were pulled back into the first screen, as on the old page.
+
+Builder: Hallmark 2.0.0, custom route (`theme.mjs scaffold --custom`; the scaffold's tokens and base rules were folded into the page's single inline stylesheet and the two scaffold files removed). Brand inherited: Verdana, #044a64, #734559, wheat, white. Stamp, critique line and waivers at the top of the CSS.
+
+| Builder finding | Why the subject wins |
+|---|---|
+| 58 (Floor) 154 words on one screen | The first screen is the owner's statement and the 26-link index, verbatim. builders.md: budgets apply to written copy. The waiver is rejected by the lint as a Floor gate; recorded here as a kept FAIL/NOTE. |
+| 7b pure #fff paper and band ink | The site's own ground and band text (sqlite.css). Waived with `surface: absolute`. |
+| 78 section heads at 16px, ask for ~52px | One-size stance of the old page; the only large thing is the newest release. Waived. |
+| 77 three sections, "thin" sponsors section; asks for six to nine sections | Restraint job: the home page is one screen and stays one. Waived. |
+| 59 gaps between sections under 120px | One-screen page; tiers are 8 / 28 / 72px. Waived. |
+| F2 three-period ellipsis | "More Information..." is the owner's text. Left. |
+| 26b no :disabled styling | There are no disabled controls. Left. |
+| fonts: Verdana is not a web font | The site's face; no public host serves it. Fallback DejaVu Sans named. |
+Fixed from the lint: select edge contrast (1.00:1, now a white border), Go button contrast (4.2:1, now white on #044a64), index links wrapping at 1024/1280 (columns sized to content, layout stacks below 1180), phone search field overflowing at 375, raw spacing lengths moved to tokens, :active states, meta description, band text colour.
+
+## 6. Look again
+
+| Run | What the squint showed | What the strip showed | What changed |
+|---|---|---|---|
+| rough | version number the figure; index a light column; gap between columns read as a gutter | one frame | widened statement, index columns to content, sponsors back above the fold |
+| build 1 | index grid laid groups row by row, leaving a hole under "Features" | 1.2 screens, sponsors below the fold | two explicit source-order columns; sponsors back in the first screen |
+| build 2 (final) | one figure (the version), two masses, quiet field right of and below the release | one frame, 1.1 screens; ground never changes, as on the old page | mid widths (921-1180) put the release beside the statement; phone index links padded to 44px targets |
+
+Readings, read as a list page: left edges 1 to 2 per screen; 0 boxes below the band (was 1); no ruled rows; no dead gaps; phone header 60px with a menu; no sideways overflow. Consolidation 0.20 and quiet rectangle 0.13 are low; readings.md says a list or index page reads low there by nature, and the squint shows one quiet field. Characters per line 52 is an average over phone and desktop; the desktop statement runs about 72.
+
+Self-check (not fresh eyes; questions 2, 3, 6, 7 read cold from the strip and squint):
+- 2 Reach: the idea (one plain screen, only the newest release large) is the whole page; there is no lower frame for it to fail in. The intro paragraph could be lifted onto any page unchanged, but it is the owner's.
+- 3 Figure: the version number; nothing else competes.
+- 6 Tempo (list page): rows are calm and even, groups read by space, the one exception is unmistakable. Weakness: the two index columns are of unequal length and "Other bindings:" begins level with "Features", so the right column starts a line high against the left.
+- 7 Ending: the page opens on the feather mark and ends on four real marks in a row at the same left edge. The ending is lighter than the opening; on a one-screen page that is a footer, not an answer.
+
+## 7. Fresh eyes
+
+| Round | Their word | Three changes | Thing to protect | What I did |
+|---|---|---|---|---|
+| 1 | not run, packet ready (`critique/`) | | | |
+
+## 8. Finish and summary
+
+True / Kept / Readable / Whole, with what was found:
+- True: every sentence on the page is the owner's (statement, motto, release line, sponsor line, link labels) plus the required footer and the phone "Search"/"Menu" labels, which the old phone page also had. The version and date are as read on 2026-12-10 and are the release's own date. No made pictures; logo and sponsor marks are the site's files.
+- Kept: logo, motto, band with seven links, search (documentation and changelog on desktop; documentation only on the phone), the statement with its nine inline links, the release line with Download and Prior Releases, the Consortium link, four sponsor marks (still shuffled each load), all 26 Common Links in the owner's nesting, the site's link colours and wheat hover. Retired: the box around Common Links (replaced by distance), the grey system buttons (replaced by one filled Download and a plain link).
+- Readable: text contrast is near-black on white and white on #044a64 (above 9:1); focus ring on every link and control; headings h2 only, in order, with no h1 (the old page had none either; the logo link stands as the title); phone index targets 44px; no motion.
+- Whole: renders from `after4/` with local assets and no web fonts; lint run, findings fixed or recorded above; no notes to self on the page.
+
+The idea in one sentence: Small, fast, reliable: the home page stays one plain screen of the owner's words and links, and only the newest release is large.
+Rules: shape, the teal band and plain columns on three vertical lines, no boxes below the band; behaviour, links in the site's three states (teal, plum visited, wheat hover) and groups gathered by distance under the owner's own parent links; limit, one family, no cards, icons, shadows, gradients, motion or made pictures; signal, teal means "you can go here" and the one filled teal control is Download; voice, the owner's own sentences, unchanged.
+Story: none, a list page. Peak (the one exception): the newest release, at 56px with the only filled control, picked by the rule "newest in the release log".
+Kept, cut or merged, and why: nothing cut. The release moved opposite the statement as the exception. Common Links lost its box and gained width. Sponsors compressed to one even row.
+What fresh eyes said, and what changed: not run, packet ready in `design-soul-4/critique/`. The page is a draft until a critic has seen it.
+Made pictures and their prompts: none.
+Not checked, placeholders, and what I am unsure of: Verdana itself was never rendered (the capture machine has no Verdana; every capture shows DejaVu Sans, which is close in width but not the same face). The site's search endpoint was not exercised from the concept. No screen reader pass. Old browsers (the real site serves very old clients) not checked; the page uses CSS grid and `:has()` for one sponsor box size. Unsure whether a regular visitor wants the version number this large, or would rather see the link index first on the phone.

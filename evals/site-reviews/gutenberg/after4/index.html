@@ -85,11 +85,11 @@ a:hover { text-decoration-thickness: var(--run-weight); }
 /* ---------- 1. the newest number ---------- */
 .open { padding-block: 40px 120px; }
 .open-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 1fr) minmax(0, 5fr); align-items: start; }
-.open-text { grid-column: 1; padding-top: 120px; }
+.open-text { grid-column: 1; align-self: end; padding-bottom: 8px; }
 h1 { font-size: var(--text-h1); line-height: 1.12; color: var(--color-accent-mark); font-weight: 700; letter-spacing: -0.01em; max-width: 14em; }
 .open .lead { margin-top: 28px; max-width: 34em; font-size: 1.1875rem; color: var(--color-ink-2); }
 .open .acts { margin-top: 40px; }
-.back { margin-top: 96px; max-width: 36em; font-size: 0.9375rem; color: var(--color-muted); }
+.back { margin-top: 56px; max-width: 36em; font-size: 0.9375rem; color: var(--color-muted); }
 .back strong { color: var(--color-ink); }
 .book { margin: 0; }
 .book img { width: 100%; height: auto; }
@@ -177,7 +177,7 @@ h2 { font-size: var(--text-h2); line-height: 1.2; font-weight: 700; color: var(-
 .first { padding-block: var(--section) 160px; }
 .first-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 1fr) minmax(0, 6fr); align-items: start; }
 .book-first { grid-column: 1; max-width: 380px; }
-.first-text { grid-column: 3; padding-top: 96px; }
+.first-text { grid-column: 3; align-self: end; padding-bottom: 8px; }
 .first h2 { font-size: var(--text-h1); line-height: 1.12; color: var(--color-accent-mark); letter-spacing: -0.01em; max-width: 14em; }
 .first .lead { margin-top: 28px; font-size: 1.1875rem; color: var(--color-ink-2); max-width: 34em; }
 .first blockquote { margin: 40px 0 0; padding: 0; max-width: 32em; font-size: 1.25rem; line-height: 1.5; font-style: italic; color: var(--color-ink); }
@@ -257,8 +257,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 <a class="skip" href="#main">Skip to the books</a>
 
 <header class="mast">
+  <a class="logo" href="https://www.gutenberg.org/"><img src="assets/pg-logo-new.jpg" alt="Project Gutenberg" width="192" height="120"></a>
   <div class="bar">
-    <a class="logo" href="https://www.gutenberg.org/"><img src="assets/pg-logo-new.jpg" alt="Project Gutenberg" width="192" height="120"></a>
     <form class="search" method="get" action="https://www.gutenberg.org/ebooks/search/" accept-charset="utf-8" role="search">
       <label class="visually-hidden" for="q">Search books</label>
       <input id="q" type="search" name="query" placeholder="Search 79,824 free eBooks by title, author or number">

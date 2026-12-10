@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Policy Agent: policy decisions for every layer of the stack (unofficial concept)</title>
+<link rel="icon" href="assets/opa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    var t = localStorage.getItem('opa-theme');
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="survey" id="survey">
+  <p>The 2026 OPA Community Survey is open - <a href="https://www.openpolicyagent.org/survey">We need your input</a></p>
+  <button class="survey-close" type="button" aria-label="Close the survey notice" onclick="document.getElementById('survey').hidden = true">
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2"/></svg>
+  </button>
+</div>
+
+<header class="masthead">
+  <div class="frame masthead-row">
+    <a class="brand" href="https://www.openpolicyagent.org/">
+      <img src="assets/opa-logo.png" alt="" width="32" height="32">
+      <span>Open Policy Agent</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="https://www.openpolicyagent.org/docs">Docs</a>
+      <details class="drop">
+        <summary>Resources</summary>
+        <div class="drop-list">
+          <a href="https://www.openpolicyagent.org/blog">Blog</a>
+          <a href="https://www.openpolicyagent.org/community">Community</a>
+          <a href="https://www.openpolicyagent.org/security">Security</a>
+          <a href="https://www.openpolicyagent.org/support">Support</a>
+        </div>
+      </details>
+      <details class="drop">
+        <summary>Projects</summary>
+        <div class="drop-list">
+          <a href="https://www.openpolicyagent.org/projects/regal">Regal</a>
+          <a href="https://www.conftest.dev">Conftest</a>
+          <a href="https://open-policy-agent.github.io/gatekeeper/website/">Gatekeeper</a>
+        </div>
+      </details>
+      <a href="https://www.openpolicyagent.org/ecosystem">Ecosystem</a>
+      <a href="https://play.openpolicyagent.org/">Play</a>
+      <a class="icon-link" href="https://github.com/open-policy-agent" aria-label="OPA on GitHub"><img src="assets/github.png" alt="" width="20" height="20"></a>
+      <a class="icon-link" href="https://slack.openpolicyagent.org/" aria-label="OPA on Slack"><img src="assets/slack.png" alt="" width="20" height="20"></a>
+      <button class="theme" type="button" id="theme" aria-label="Switch between light and dark">
+        <span class="theme-light">Light</span><span class="theme-dark">Dark</span>
+      </button>
+      <a class="search" href="https://www.openpolicyagent.org/docs">Search</a>
+      <a class="ask" href="https://www.openpolicyagent.org/docs">Ask AI</a>
+    </nav>
+    <details class="menu">
+      <summary>Menu</summary>
+      <div class="menu-list">
+        <a href="https://www.openpolicyagent.org/docs">Docs</a>
+        <a href="https://www.openpolicyagent.org/blog">Blog</a>
+        <a href="https://www.openpolicyagent.org/community">Community</a>
+        <a href="https://www.openpolicyagent.org/security">Security</a>
+        <a href="https://www.openpolicyagent.org/support">Support</a>
+        <a href="https://www.openpolicyagent.org/projects/regal">Regal</a>
+        <a href="https://www.conftest.dev">Conftest</a>
+        <a href="https://open-policy-agent.github.io/gatekeeper/website/">Gatekeeper</a>
+        <a href="https://www.openpolicyagent.org/ecosystem">Ecosystem</a>
+        <a href="https://play.openpolicyagent.org/">Play</a>
+        <a href="https://github.com/open-policy-agent">GitHub</a>
+        <a href="https://slack.openpolicyagent.org/">Slack</a>
+        <a href="https://www.openpolicyagent.org/docs">Search</a>
+        <a href="https://www.openpolicyagent.org/docs">Ask AI</a>
+        <button class="theme theme-menu" type="button" aria-label="Switch between light and dark"><span class="theme-light">Light</span><span class="theme-dark">Dark</span></button>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main id="main" class="frame seamed">
+
+  <!-- 1. Promise and the first decision -->
+  <section class="beat opening" aria-labelledby="h-open">
+    <div class="ask">
+      <h1 id="h-open" class="head-xl">Open Policy Agent decides for your software, at every layer of the stack.</h1>
+      <p class="lede">OPA is a policy engine that streamlines policy management across your stack for improved development, security and audit capability.</p>
+
+      <form class="request" id="pay-form" data-query="data.payments" data-module="payments">
+        <p class="side-label">Your service sends</p>
+        <div class="kv">
+          <label for="pay-state">input.account.state</label>
+          <select id="pay-state" name="state"><option selected>open</option><option>closed</option></select>
+          <label for="pay-risk">input.user.risk_score</label>
+          <select id="pay-risk" name="risk"><option selected>low</option><option>medium</option><option>high</option></select>
+          <label for="pay-amount">input.transaction.amount</label>
+          <input id="pay-amount" name="amount" type="number" value="950" min="0" step="50" inputmode="numeric">
+        </div>
+      </form>
+    </div>
+
+    <div class="cross cross-open" aria-hidden="true"><span class="cross-q">data.payments</span></div>
+
+    <div class="decide">
+      <p class="side-label">OPA decides with <span class="file">policy.rego</span></p>
+<pre class="rego" id="pay-rego"># Run your first Rego policy!
+package payments
+
+default allow := false
+
+allow if {
+    input.account.state == "open"
+    input.user.risk_score in ["low", "medium"]
+    input.transaction.amount &lt;= 1000
+}</pre>
+      <div class="act">
+        <button class="evaluate" type="submit" form="pay-form">Evaluate</button>
+        <a href="https://play.openpolicyagent.org/?state=eyJpIjoie1xuICBcImFjY291bnRcIjoge1xuICAgIFwic3RhdGVcIjogXCJvcGVuXCJcbiAgfSxcbiAgXCJ1c2VyXCI6IHtcbiAgICBcInJpc2tfc2NvcmVcIjogXCJsb3dcIlxuICB9LFxuICBcInRyYW5zYWN0aW9uXCI6IHtcbiAgICBcImFtb3VudFwiOiA5NTBcbiAgfVxufSIsImQiOiJ7fSIsInAiOiIjIFJ1biB5b3VyIGZpcnN0IFJlZ28gcG9saWN5IVxucGFja2FnZSBwYXltZW50c1xuXG5kZWZhdWx0IGFsbG93IDo9IGZhbHNlXG5cbmFsbG93IGlmIHtcblx0aW5wdXQuYWNjb3VudC5zdGF0ZSA9PSBcIm9wZW5cIlxuXHRpbnB1dC51c2VyLnJpc2tfc2NvcmUgaW4gW1wibG93XCIsIFwibWVkaXVtXCJdXG5cdGlucHV0LnRyYW5zYWN0aW9uLmFtb3VudCA8PSAxMDAwXG59XG5cbiMgT3BlbiBpbiB0aGUgUmVnbyBQbGF5Z3JvdW5kIHRvIHNlZSB0aGUgZnVsbCBleGFtcGxlLlxuIn0=">Open in Playground</a>
+      </div>
+      <output class="answer answer-lg" id="pay-out" for="pay-form" data-kind="allow" aria-live="polite">{"allow": true}</output>
+      <p class="hint" id="pay-hint">Change the amount above 1000 and evaluate again.</p>
+    </div>
+
+    <div class="proof">
+      <p class="event"><a href="https://www.openpolicyagent.org/events/2026-kubecon-na">OPA at KubeCon + CloudNativeCon North America 2026: see the schedule</a></p>
+      <ul class="marks" aria-label="Organisations shown on the OPA home page">
+        <li><img src="assets/logo-allstate.svg" alt="Allstate" class="m-wide"></li>
+        <li><img src="assets/logo-atlassian.svg" alt="Atlassian"></li>
+        <li><img src="assets/logo-bankdata.svg" alt="Bankdata" class="m-wide"></li>
+        <li><img src="assets/logo-bloomberg.svg" alt="Bloomberg"></li>
+        <li><img src="assets/logo-bny.svg" alt="BNY"></li>
+        <li><img src="assets/logo-capitalone.svg" alt="Capital One"></li>
+        <li><img src="assets/logo-cisco.svg" alt="Cisco"></li>
+        <li><img src="assets/logo-goldman-sachs.svg" alt="Goldman Sachs"></li>
+        <li><img src="assets/logo-intuit.svg" alt="Intuit"></li>
+        <li><img src="assets/logo-marsh-mclennan.svg" alt="Marsh McLennan" class="m-long"></li>
+        <li><img src="assets/logo-pinterest.svg" alt="Pinterest"></li>
+        <li><img src="assets/logo-sugarcrm.svg" alt="SugarCRM"></li>
+        <li><img src="assets/logo-t-mobile.svg" alt="T-Mobile"></li>
+        <li><img src="assets/logo-tripadvisor.svg" alt="Tripadvisor"></li>
+        <li><img src="assets/logo-vodafone.svg" alt="Vodafone"></li>
+        <li><img src="assets/logo-zalando.svg" alt="Zalando" class="m-wide"></li>
+      </ul>
+      <p class="cncf-line">Open Policy Agent is a <a href="https://www.cncf.io/">Cloud Native Computing Foundation</a> Graduated project.</p>
+    </div>
+  </section>
+
+  <!-- 2. Before: policy inside the code -->
+  <section class="beat before" aria-labelledby="h-before">
+    <div class="ask">
+      <h2 id="h-before" class="head-l">Today policy is often a hard-coded feature of the software service it actually governs.</h2>
+      <p>OPA decouples policy decision-making from policy enforcement. When your software needs a decision, it sends OPA structured data as input and enforces what comes back.</p>
+      <p class="voice">Your service asks. OPA decides. Your service enforces.</p>
+    </div>
+    <div class="decide decide-empty" aria-hidden="true"></div>
+  </section>
+
+  <!-- 3. The layers -->
+  <section class="beat layers" aria-labelledby="h-layers">
+    <div class="ask layers-head">
+      <h2 id="h-layers" class="head-l">One language, Rego, at every layer that has to say yes or no.</h2>
+      <p>You can use OPA to enforce policies in applications, proxies, Kubernetes, CI/CD pipelines, API gateways, and more. Here are three of them, each evaluated by the Rego Playground.</p>
+    </div>
+
+    <article class="layer" aria-labelledby="h-api">
+      <div class="ask">
+        <p class="layer-name" id="h-api">In your application</p>
+        <p>Applications can directly integrate with OPA using the <a href="https://www.openpolicyagent.org/docs/rest-api">REST API</a> or SDKs. This is great when your application needs to make domain specific runtime decisions.</p>
+        <p class="side-label">The application sends</p>
+<pre class="json">{
+  "role": "staff",
+  "owner": "bob@example.com",
+  "path": ["pets", "pet113-987"],
+  "user": "alice@example.com"
+}</pre>
+      </div>
+      <div class="cross" aria-hidden="true"><span class="cross-q">data.application.authz</span></div>
+      <div class="decide">
+<pre class="rego">package application.authz
+
+# Only owner can update the pet's information. Ownership
+# information is provided as part of the request data from
+# the application.
+default allow := false
+
+allow if {
+    input.method == "PUT"
+    some petid
+    input.path = ["pets", petid]
+    input.user == input.owner
+}</pre>
+        <output class="answer" data-kind="deny">{"allow": false}</output>
+        <p class="why">Alice is not the owner, and no method was sent.</p>
+        <a class="play" href="https://play.openpolicyagent.org/?state=eyJpIjoie1xuICBcInJvbGVcIjogXCJzdGFmZlwiLFxuICBcIm93bmVyXCI6IFwiYm9iQGV4YW1wbGUuY29tXCIsXG4gIFwicGF0aFwiOiBbXG4gICAgXCJwZXRzXCIsXG4gICAgXCJwZXQxMTMtOTg3XCJcbiAgXSxcbiAgXCJ1c2VyXCI6IFwiYWxpY2VAZXhhbXBsZS5jb21cIlxufSIsImQiOiJ7fSIsInAiOiJwYWNrYWdlIGFwcGxpY2F0aW9uLmF1dGh6XG5cbiMgT25seSBvd25lciBjYW4gdXBkYXRlIHRoZSBwZXQncyBpbmZvcm1hdGlvbi4gT3duZXJzaGlwXG4jIGluZm9ybWF0aW9uIGlzIHByb3ZpZGVkIGFzIHBhcnQgb2YgdGhlIHJlcXVlc3QgZGF0YSBmcm9tXG4jIHRoZSBhcHBsaWNhdGlvbi5cbmRlZmF1bHQgYWxsb3cgOj0gZmFsc2VcblxuYWxsb3cgaWYge1xuXHRpbnB1dC5tZXRob2QgPT0gXCJQVVRcIlxuXHRzb21lIHBldGlkXG5cdGlucHV0LnBhdGggPSBbXCJwZXRzXCIsIHBldGlkXVxuXHRpbnB1dC51c2VyID09IGlucHV0Lm93bmVyXG59XG4ifQ==">Open in Playground</a>
+      </div>
+    </article>
+
+    <article class="layer" aria-labelledby="h-envoy">
+      <div class="ask">
+        <p class="layer-name" id="h-envoy">At the proxy, with Envoy</p>
+        <p>OPA has a native integration with the <a href="https://www.openpolicyagent.org/docs/envoy">Envoy External Authorization API</a>. This example shows a simple policy using the input document supplied from that API to authorize requests.</p>
+        <p class="side-label">Envoy sends</p>
+<pre class="json">{"attributes": {"request": {"http": {
+  "headers": {"authorization": "Basic bob"},
+  "method": "GET",
+  "path": "/",
+  "protocol": "HTTP/1.1"
+}}}}</pre>
+      </div>
+      <div class="cross" aria-hidden="true"><span class="cross-q">data.envoy.http.public.allow</span></div>
+      <div class="decide">
+<pre class="rego">package envoy.http.public
+
+headers := input.attributes.request.http.headers
+
+default allow := false
+
+allow if {
+    input.attributes.request.http.method == "GET"
+    input.attributes.request.http.path == "/"
+}
+
+allow if headers.authorization == "Basic charlie"</pre>
+        <output class="answer" data-kind="allow">true</output>
+        <p class="why">A GET to the root path is public, whoever sends it.</p>
+        <a class="play" href="https://play.openpolicyagent.org/?state=eyJpIjoie1xuICBcImF0dHJpYnV0ZXNcIjoge1xuICAgIFwicmVxdWVzdFwiOiB7XG4gICAgICBcImh0dHBcIjoge1xuICAgICAgICBcImhlYWRlcnNcIjoge1xuICAgICAgICAgIFwiYXV0aG9yaXphdGlvblwiOiBcIkJhc2ljIGJvYlwiXG4gICAgICAgIH0sXG4gICAgICAgIFwibWV0aG9kXCI6IFwiR0VUXCIsXG4gICAgICAgIFwicGF0aFwiOiBcIi9cIixcbiAgICAgICAgXCJwcm90b2NvbFwiOiBcIkhUVFAvMS4xXCJcbiAgICAgIH1cbiAgICB9XG4gIH1cbn0iLCJkIjoie30iLCJwIjoicGFja2FnZSBlbnZveS5odHRwLnB1YmxpY1xuXG5oZWFkZXJzIDo9IGlucHV0LmF0dHJpYnV0ZXMucmVxdWVzdC5odHRwLmhlYWRlcnNcblxuZGVmYXVsdCBhbGxvdyA6PSBmYWxzZVxuXG5hbGxvdyBpZiB7XG5cdGlucHV0LmF0dHJpYnV0ZXMucmVxdWVzdC5odHRwLm1ldGhvZCA9PSBcIkdFVFwiXG5cdGlucHV0LmF0dHJpYnV0ZXMucmVxdWVzdC5odHRwLnBhdGggPT0gXCIvXCJcbn1cblxuYWxsb3cgaWYgaGVhZGVycy5hdXRob3JpemF0aW9uID09IFwiQmFzaWMgY2hhcmxpZVwiXG4ifQ==">Open in Playground</a>
+      </div>
+    </article>
+
+    <article class="layer layer-turn" aria-labelledby="h-k8s">
+      <div class="ask">
+        <p class="layer-name" id="h-k8s">In the cluster, with Kubernetes</p>
+        <p>OPA can be used to control which Kubernetes resources can be created in a given cluster. By configuring the Kubernetes API to send admission requests to OPA, you can create custom policies to enforce your organization's rules.</p>
+        <p class="side-label">The Kubernetes API sends</p>
+<pre class="json">{"kind": "AdmissionReview",
+ "request": {"kind": {"kind": "Pod", "version": "v1"},
+  "object": {"metadata": {"name": "myapp",
+    "labels": {"costcenter": "engineering"}},
+   "spec": {"containers": [
+     {"image": "nginx", "name": "nginx-frontend"},
+     {"image": "mysql", "name": "mysql-backend"}]}}}}</pre>
+      </div>
+      <div class="cross" aria-hidden="true"><span class="cross-q">data.kubernetes.validating.existence.deny</span></div>
+      <div class="decide">
+<pre class="rego">package kubernetes.validating.existence
+
+deny contains msg if {
+    value := input.request.object.metadata.labels.costcenter
+    not startswith(value, "cccode-")
+    msg := sprintf("Costcenter must start `cccode-`; found `%v`", [value])
+}
+
+deny contains msg if {
+    not input.request.object.metadata.labels.costcenter
+    msg := "Every resource must have a costcenter label"
+}</pre>
+        <output class="answer answer-msg" data-kind="deny">["Costcenter must start `cccode-`; found `engineering`"]</output>
+        <a class="play" href="https://play.openpolicyagent.org/?state=eyJpIjoie1xuICBcImtpbmRcIjogXCJBZG1pc3Npb25SZXZpZXdcIixcbiAgXCJyZXF1ZXN0XCI6IHtcbiAgICBcImtpbmRcIjoge1xuICAgICAgXCJraW5kXCI6IFwiUG9kXCIsXG4gICAgICBcInZlcnNpb25cIjogXCJ2MVwiXG4gICAgfSxcbiAgICBcIm9iamVjdFwiOiB7XG4gICAgICBcIm1ldGFkYXRhXCI6IHtcbiAgICAgICAgXCJuYW1lXCI6IFwibXlhcHBcIixcbiAgICAgICAgXCJsYWJlbHNcIjoge1xuICAgICAgICAgIFwiY29zdGNlbnRlclwiOiBcImVuZ2luZWVyaW5nXCJcbiAgICAgICAgfVxuICAgICAgfSxcbiAgICAgIFwic3BlY1wiOiB7XG4gICAgICAgIFwiY29udGFpbmVyc1wiOiBbXG4gICAgICAgICAge1xuICAgICAgICAgICAgXCJpbWFnZVwiOiBcIm5naW54XCIsXG4gICAgICAgICAgICBcIm5hbWVcIjogXCJuZ2lueC1mcm9udGVuZFwiXG4gICAgICAgICAgfSxcbiAgICAgICAgICB7XG4gICAgICAgICAgICBcImltYWdlXCI6IFwibXlzcWxcIixcbiAgICAgICAgICAgIFwibmFtZVwiOiBcIm15c3FsLWJhY2tlbmRcIlxuICAgICAgICAgIH1cbiAgICAgICAgXVxuICAgICAgfVxuICAgIH1cbiAgfVxufSIsImQiOiJ7fSIsInAiOiJwYWNrYWdlIGt1YmVybmV0ZXMudmFsaWRhdGluZy5leGlzdGVuY2VcblxuZGVueSBjb250YWlucyBtc2cgaWYge1xuXHR2YWx1ZSA6PSBpbnB1dC5yZXF1ZXN0Lm9iamVjdC5tZXRhZGF0YS5sYWJlbHMuY29zdGNlbnRlclxuXHRub3Qgc3RhcnRzd2l0aCh2YWx1ZSwgXCJjY2NvZGUtXCIpXG5cdG1zZyA6PSBzcHJpbnRmKFwiQ29zdGNlbnRlciBtdXN0IHN0YXJ0IGBjY2NvZGUtYDsgZm91bmQgYCV2YFwiLCBbdmFsdWVdKVxufVxuXG5kZW55IGNvbnRhaW5zIG1zZyBpZiB7XG5cdG5vdCBpbnB1dC5yZXF1ZXN0Lm9iamVjdC5tZXRhZGF0YS5sYWJlbHMuY29zdGNlbnRlclxuXHRtc2cgOj0gXCJFdmVyeSByZXNvdXJjZSBtdXN0IGhhdmUgYSBjb3N0Y2VudGVyIGxhYmVsXCJcbn1cbiJ9">Open in Playground</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- 4. Silent beat -->
+  <section class="beat silent" aria-label="Decisions are data">
+    <p class="head-xl silent-line">Policy decisions are not limited to simple yes/no or allow/deny answers.</p>
+  </section>
+
+  <!-- 5. Peak: the agent's tool calls -->
+  <section class="beat peak" aria-labelledby="h-agent">
+    <div class="ask">
+      <p class="layer-name">Before an AI agent runs a tool</p>
+      <h2 id="h-agent" class="head-l">The harness asks OPA first, and gets back the reasons to refuse.</h2>
+      <p>The harness is the Policy Enforcement Point. Before it runs a tool call, it asks OPA, the Policy Decision Point, for a decision. If the set of reasons is empty, the harness runs the tools.</p>
+
+      <form class="calls" id="agent-form" data-query="data.coding.tools.deny" data-module="agent">
+        <p class="side-label">The model wants to run</p>
+        <div class="call">
+          <input type="checkbox" id="c-bash" checked>
+          <label for="c-bash"><span class="tool">Bash</span> <code>ls -la</code>, timeout 5000</label>
+        </div>
+        <div class="call">
+          <input type="checkbox" id="c-fetch" checked>
+          <label for="c-fetch"><span class="tool">WebFetch</span>, timeout 5000</label>
+          <input class="inline" type="text" id="c-fetch-url" value="http://example.com" aria-label="WebFetch URL" spellcheck="false">
+        </div>
+        <div class="call">
+          <input type="checkbox" id="c-search">
+          <label for="c-search"><span class="tool">WebSearch</span> <code>open policy agent latest release</code>, results</label>
+          <input class="inline inline-num" type="number" id="c-search-n" value="5" min="1" max="100" aria-label="WebSearch number of results">
+        </div>
+        <button class="evaluate" type="submit">Evaluate</button>
+      </form>
+    </div>
+
+    <div class="cross" aria-hidden="true"><span class="cross-q">data.coding.tools.deny</span></div>
+
+    <div class="decide">
+      <p class="side-label">OPA decides with <span class="file">policy.rego</span></p>
+<pre class="rego" id="agent-rego">package coding.tools
+
+deny contains $"Tool {tc.tool} is not allowed" if {
+    some tc in input.tool_calls
+    tc.tool in _disallowed_tools
+}
+
+deny contains $"WebFetch can only load from HTTPS URLs" if {
+    some tc in input.tool_calls
+    tc.tool == "WebFetch"
+    not startswith(tc.params.url, "https://")
+}
+
+deny contains $"WebSearch cannot load more than {_max_results} results" if {
+    some tc in input.tool_calls
+    tc.tool == "WebSearch"
+    tc.params.num_results > _max_results
+}
+
+deny contains $"Tool timeout cannot be more than 10s" if {
+    some tc in input.tool_calls
+    tc.params.timeout > 10000
+}
+
+_disallowed_tools := {"Bash", "Write", "Edit"}
+
+_max_results := 10</pre>
+    </div>
+
+    <div class="verdict" aria-live="polite">
+      <p class="side-label verdict-label">OPA answers <span class="query-inline">deny</span></p>
+      <ol class="reasons" id="agent-out">
+        <li>Tool Bash is not allowed</li>
+        <li>WebFetch can only load from HTTPS URLs</li>
+      </ol>
+      <p class="verdict-empty" id="agent-empty" hidden>An empty set. The harness runs the tools.</p>
+      <p class="hint">Untick Bash, change the URL to https, and evaluate again. <a href="https://www.openpolicyagent.org/docs/agent-tool-calling">Learn more about agent tool calling policy</a></p>
+    </div>
+  </section>
+
+  <!-- 6. Why teams run it -->
+  <section class="beat prove" aria-labelledby="h-prove">
+    <div class="ask">
+      <h2 id="h-prove" class="head-l">Security and platform teams own the rules. Developer teams keep shipping.</h2>
+      <a class="video" href="https://www.youtube.com/watch?v=NF0VXAqJH8E">
+        <img src="assets/opa-introduction-video.jpg" alt="Charlie Egan, OPA maintainer, introducing OPA" width="1280" height="720" loading="lazy">
+        <span class="video-cap">Watch the OPA Introduction on YouTube</span>
+      </a>
+      <p class="aside">Interested to see more? Watch the <a href="https://www.youtube.com/watch?v=XtA-NKoJDaI">Maintainer Track Session from KubeCon</a>.</p>
+    </div>
+    <div class="cross" aria-hidden="true"></div>
+    <dl class="decide claims">
+      <div>
+        <dt>Developer productivity</dt>
+        <dd>OPA helps teams focus on delivering business value by decoupling policy from application logic. Security &amp; platform teams centrally manage shared policies, while developer teams extend them as needed within the policy system.</dd>
+      </div>
+      <div>
+        <dt>Performance</dt>
+        <dd>Rego, our domain-specific policy language, is built for speed. By operating on pre-loaded, in-memory data, OPA acts as a fast policy decision point for your applications.</dd>
+      </div>
+      <div>
+        <dt>Audit and compliance</dt>
+        <dd>OPA generates comprehensive audit trails for every policy decision. This detailed history supports auditing and compliance efforts and enables decisions to be replayed for analysis or debugging.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- 7. Ending -->
+  <section class="beat ending" aria-labelledby="h-end">
+    <div class="ask">
+      <h2 id="h-end" class="head-xl">Now write the first policy for your own software.</h2>
+      <p class="lede">Start from <code>default allow := false</code> in the Playground, then bring your questions to the people who maintain OPA.</p>
+    </div>
+    <div class="cross cross-end" aria-hidden="true"></div>
+    <ul class="decide doors">
+      <li>
+        <img src="assets/opa-logo.png" alt="" width="28" height="28">
+        <div><p class="door-name">Rego Playground</p><p>Write your first Rego Policy</p></div>
+        <a href="https://play.openpolicyagent.org/">Play with Rego</a>
+      </li>
+      <li>
+        <img src="assets/slack.png" alt="" width="28" height="28">
+        <div><p class="door-name">OPA Slack Community</p><p>Talk to other users and maintainers</p></div>
+        <a href="https://slack.openpolicyagent.org/">Join us on Slack</a>
+      </li>
+      <li>
+        <img src="assets/github.png" alt="" width="28" height="28">
+        <div><p class="door-name">Contribute to OPA</p><p>Get involved with our project</p></div>
+        <a href="https://www.openpolicyagent.org/docs/contributing">Read the contributing guide</a>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="frame foot-row">
+    <div class="foot-legal">
+      <p>© 2026 Open Policy Agent contributors. <a href="https://github.com/open-policy-agent/opa/blob/main/LICENSE">Licensed under the Apache License, Version 2.0</a>. See the <a href="https://www.openpolicyagent.org/docs/contributing">contributing documentation</a> for information about contributing.</p>
+      <p>Copyright Open Policy Agent a Series of LF Projects, LLC. For website terms of use, trademark policy and other project policies please see <a href="https://lfprojects.org/policies/">lfprojects.org/policies/</a></p>
+      <p class="unofficial">Unofficial design concept. Not affiliated with the Open Policy Agent project.</p>
+    </div>
+    <div class="foot-cncf">
+      <p>Open Policy Agent is a <a href="https://www.cncf.io/">Cloud Native Computing Foundation</a> Graduated project.</p>
+      <img class="cncf cncf-on-light" src="assets/cncf-light.svg" alt="Cloud Native Computing Foundation" width="160" height="32">
+      <img class="cncf cncf-on-dark" src="assets/cncf-dark.svg" alt="Cloud Native Computing Foundation" width="160" height="32">
+    </div>
+  </div>
+</footer>
+
+<script src="evaluate.js"></script>
+</body>
+</html>
