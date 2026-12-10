@@ -153,7 +153,11 @@ Tempo check: grounds light / dark strip / light / light / pale grey / light / li
 
 ### Space
 
-(filled at step 5)
+First-screen studies made (three arrangements), and the one chosen: `studies/study-1-right` (headline left, sign-in page on the banner panel bleeding off the right edge), `study-2-left` (mirrored), `study-3-bottom` (headline across the top, screenshot rising from the bottom edge). Squints: study 1 and 2 each read as one figure (the dark browser window on the banner) with the text column as support; study 3 read as three masses (headline, paragraph block, window). Chose study 1: the headline faces into the figure, reading order left to right matches headline then proof, and the banner panel runs to the screen edge as the old banner did.
+Grid: 12 columns in a 1440 container; three lines: x = 72 (everything's left edge), x = 620 (figure column / second text column), right edge 1368 (or the bleed).
+Distance tiers (inside a unit / between units / between sections): 8 / 28 / 168 px (ratio 1 : 3.5 : 21).
+Type stance (one size / two far apart / calm headline) and the sizes: calm headline, 64 px display over 17–19 px body; section heads 44; one silent sentence at 40; captions 15; the address line 14.5 (19 in its large state). Red Hat Text only; Red Hat Mono only inside the one command.
+First screen: figure is the sign-in page in its dark browser window on the low-poly banner (right 57 %, bleeding off). Emptiness: the white band above the address chip and below the buttons in the left column, and the banner around the window. Order of seeing: the window, the headline, the address chip / buttons.
 
 ### What the visitor is shown
 
@@ -164,3 +168,32 @@ Medium and line: what I make is drawn in HTML/CSS only, as the address line: rou
 Palette: page ground white and `#f4f6f8`, ink `#1b1f24`, cyan signal, the console's dark `#212427` only inside the console map.
 Crop and frame: real screenshots at true proportion, no tilt, their own window chrome, each with a one-line caption giving the address where you see it.
 Never in them: generated pictures, people, redrawn logos, fake screens. No pictures are generated for this page: the subject's own material serves the idea better.
+
+## 8. Finish and summary
+
+True / Kept / Readable / Whole, with what was found:
+- **True.** Every sentence on the page is the owner's or restates a source on the True list. Example application addresses (`shop.example.com` …) are labelled "For example". Stars 38.3k carry "as of 10 December 2026". No drawing imitates a screenshot; the only drawings are the address-line pills and lines. No logo redrawn; all marks are the real files. No pictures generated. One line to watch: "Customize the look and feel of the login, account and admin screens" widens the owner's "Customize look and feel" with the theme types from the admin guide (login and account themes confirmed in the guide text I read; the admin theme I know but did not see in the excerpt).
+- **Kept.** All old first-screen links present: logo, Guides, Docs, Downloads, Community, Blog, GitHub stars, Get Started, Download, three news items (news directly under the fold as before). Protocol marks, CNCF mark, legal lines verbatim. Big hex icon retired as figure, replaced by the real sign-in page; the hex returns as the address-line mark. Banner kept as ground of first and last screens.
+- **Readable.** Body ink #3d4550 and #1b1f24 on #fcfdfe; muted #5b6470 = 6.0:1; cyan text #00759a = 5.2:1 (4.8 on the grey ground); button white on #326d9f = 5.5:1; news links #7cc7ec on #212529 = 8.2:1. Focus outline on every link and control, recoloured on the dark band and the banner. Headings in order (h1, h2s; the turn has a visually hidden h2). Phone: header 61 px, one row, Menu disclosure reaches all six links; no sideways overflow; buttons 48 px. Reduced motion: only two short transitions, both removed.
+- **Whole.** Renders from `after4/` (assets local; fonts from Google Fonts, look.js reports Red Hat Text and Red Hat Mono rendered). No notes to self on the page. The command is the guide's command, reflowed with backslashes; the copy button strips the line breaks. Worst frame has 4 left edges (frame 1: nav, chip, text, window). No dead gaps.
+
+The idea in one sentence: Keycloak is a server you run, so every part of it lives at an address of your own, and every section of the page is entered by its real path, ending with the command that makes the address exist.
+
+Rules: shape, the address line; behaviour, everything points to where it lives; limit, one family, no mono except the command, no cards or icon grid, no new pictures; signal, cyan means "a path in your own Keycloak"; voice, the owner's sentences, plain second person. Break: at the peak the address line branches into the whole console.
+
+Story: see section 4. Turn at beat 6 (viewpoint, user side to admin side), peak at beat 7 (the full feature map), silent beat 6, ending beat 8 paired with beat 1.
+
+Kept, cut or merged, and why: kept every link, mark and screenshot; merged brokering, federation and protocols into one beat (they answered the same sentence); turned the twelve-icon grid into the console map; folded Authorization Services into the map; retired the hero hex as a figure in favour of the sign-in page it stands for.
+
+What fresh eyes said, and what changed: not run, packet ready in `design-soul-4/critique/`.
+
+Made pictures and their prompts: none. All pictures are real files from keycloak.org.
+
+Not checked, placeholders, and what I am unsure of:
+- No fresh-eyes critique yet; this is a draft.
+- Lint FAIL 44d at 1920 (hero taller than the screen) left unfixed; the last phone-only CSS fixes are not covered by a lint sweep.
+- The hero's quiet area is weaker than the skill asks (quiet rectangle 0.06); the banner fills the right side, and I chose to keep it.
+- The peak is calm rather than full; it may not read as the page's peak.
+- Keyboard walk-through and screen-reader pass not done by hand; the nav address pill is aria-hidden.
+- The admin console path `/admin/` and account path `/realms/myrealm/account` are from the admin guide; the `myrealm` name comes from the getting-started guide.
+- Behaviour at widths between 900 and 1180 px checked only by reading the CSS.

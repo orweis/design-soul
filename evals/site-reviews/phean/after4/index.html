@@ -95,11 +95,12 @@
   </div>
   <div class="wrap">
     <div class="loop">
-      <svg viewBox="0 0 1232 300" preserveAspectRatio="none" aria-hidden="true">
-        <path class="hillline" d="M0 292 L640 46" vector-effect="non-scaling-stroke"/>
-        <path class="back" d="M672 40 C 820 60, 1000 200, 1232 292" vector-effect="non-scaling-stroke"/>
-        <circle class="pt" cx="120" cy="246" r="5"/>
-        <circle class="stone" cx="652" cy="30" r="14"/>
+      <svg viewBox="0 0 1232 230" preserveAspectRatio="none" aria-hidden="true">
+        <path class="hillline" d="M0 222 L622 30" vector-effect="non-scaling-stroke"/>
+        <path class="back" d="M664 26 C 800 40, 900 150, 1232 222" vector-effect="non-scaling-stroke"/>
+        <circle class="pt" cx="6" cy="220" r="5"/>
+        <circle class="stone" cx="640" cy="18" r="16"/>
+        <circle class="pt" cx="978" cy="150" r="5"/>
       </svg>
       <div class="step s1"><span class="n">01</span><h3>Agents push</h3><p>They capture the work from email, chat and issues, claim it so no two collide, and roll it uphill all day without tiring.</p></div>
       <div class="step s2"><span class="n">02</span><h3>You make the call</h3><p>At the top they stop and ask: one question, its options, the facts and their recommendation. You answer in a tap.</p></div>
@@ -303,7 +304,7 @@
     <ul class="opts">
       <li><a class="opt first" href="https://phean.ai/sign-up"><b>1</b>Create a workspace</a></li>
       <li><a class="opt" href="https://phean.ai/docs"><b>2</b>Read the docs</a></li>
-      <li><button class="opt" type="button" data-copy="cmd1"><b>3</b><span>Copy the Claude Code command</span><code>claude mcp add --transport http phean https://phean.ai/mcp</code></button></li>
+      <li><button class="opt" type="button" data-copy="cmd1"><b>3</b><span>Copy the command</span><code>claude mcp add --transport http phean https://phean.ai/mcp</code></button></li>
     </ul>
   </div>
 </section>
@@ -392,7 +393,7 @@
       <h3>${esc(r.q)}</h3><p class="ctx">${esc(r.ctx)}</p>${opts}
       ${r.rec ? `<p class="rec">${esc(r.rec)}</p>` : ''}
       <p class="sentline">${p != null ? `Sent to ${esc(r.who)}. It wakes in seconds.` : ''}</p>
-      <div class="foot"><span>Back into the session</span><span>Links to the sources</span><span>Kept on the record</span></div>`;
+      <div class="dfoot"><span>Back into the session</span><span>Links to the sources</span><span>Kept on the record</span></div>`;
   };
   const go = (i) => { cur = (i + reqs.length) % reqs.length; renderList(); renderDetail(); };
   const pick = (j) => { const r = reqs[cur]; if (j < r.opts.length) { picked[cur] = j; renderList(); renderDetail(); } };

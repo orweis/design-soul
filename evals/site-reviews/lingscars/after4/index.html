@@ -100,7 +100,8 @@ h4 { font-family: var(--font-body); font-weight: 800; font-size: var(--text-lg);
 .toggle input:checked + label { background: var(--color-cyan); color: var(--color-black); font-weight: 800; }
 .toggle input:focus-visible + label { outline: 3px solid var(--color-focus); outline-offset: 1px; }
 .field { display: grid; gap: 4px; font-size: var(--text-xs); font-weight: 600; color: var(--color-ink-2); }
-.field select { appearance: none; height: 52px; border: 2px solid var(--color-black); border-radius: 26px 26px 6px 6px; padding: 0 40px 0 18px; background: var(--color-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0h12L6 8z' fill='%23cf1c97'/%3E%3C/svg%3E") right 18px center no-repeat; color: var(--color-ink); font-size: var(--text-md); cursor: pointer; }
+.search__row > * { min-width: 0; }
+.field select { width: 100%; min-width: 0; appearance: none; height: 52px; border: 2px solid var(--color-black); border-radius: 26px 26px 6px 6px; padding: 0 40px 0 18px; background: var(--color-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0h12L6 8z' fill='%23cf1c97'/%3E%3C/svg%3E") right 18px center no-repeat; color: var(--color-ink); font-size: var(--text-md); cursor: pointer; }
 .field select:hover { border-color: var(--color-magenta); }
 .search .pill { height: 52px; font-size: var(--text-lg); }
 
@@ -259,7 +260,8 @@ details p { padding: 0 0 18px; color: var(--color-ink-2); }
   .top { position: relative; }
   .hero { min-height: 0; max-height: none; }
   .hero__lead { grid-template-columns: 1fr; padding-top: 12px; }
-  .hero__note { justify-self: start; justify-items: start; text-align: left; margin: 8px 0 52px; }
+  .hero__note { justify-self: start; justify-items: start; text-align: left; margin: 8px 0 60px; }
+  .hero__note img { width: 158px; height: auto; }
   .search { padding: 0 18px 24px; border-radius: 28px 28px 0 0; }
   .search__tabs { left: 18px; }
   .search__tabs label { padding: 10px 18px 8px; font-size: var(--text-md); }
