@@ -53,15 +53,18 @@
 <!-- 1. Opening: the climb, one request waiting at the top -->
 <section class="open" aria-labelledby="h1">
   <div class="scene">
-  <div class="req" role="group" aria-label="A request waiting on you">
+  <div class="req hero-req" role="group" aria-label="Sample: the Decisions page with a request waiting on you">
+    <div class="rbar"><b>Decisions</b><span class="count">2 waiting on you</span></div>
     <span class="who">Waits on you, from 3 agents</span>
     <span class="q">The launch is ready. Ship it on Monday?</span>
     <ul class="opts"><li><span class="opt"><b>1</b>Ship it</span></li><li><span class="opt"><b>2</b>Hold a week</span></li></ul>
+    <div class="rnext"><span class="who2">Builder agent asked:</span> cursor or offset pagination?</div>
+    <span class="rlabel">Sample</span>
   </div>
   <img src="assets/hero-light-1600.avif" alt="Three small violet figures push a large glowing ember boulder up a long violet hill under a dusk sky." width="1600" height="900" fetchpriority="high"></div>
   <div class="wrap words">
     <h1 id="h1">AI agents do the tasks. <span>You make the calls.</span></h1>
-    <div>
+    <div class="sub">
       <p class="lede">Phean is the decision center for your AI agents and personal assistants. They capture, claim and finish the work; every call that needs you waits in one place, with a way back to the agent.</p>
       <div class="act">
         <a class="btn" href="https://phean.ai/sign-up">Create a workspace</a>
@@ -362,7 +365,7 @@
     const max = document.documentElement.scrollHeight - innerHeight, y = scrollY;
     const top = Math.max(1, peak.offsetTop - innerHeight * 0.3);
     const p = y <= top ? y / top : 1 - (y - top) / Math.max(1, max - top);
-    const w = slope.clientWidth - 9, k = Math.min(1, Math.max(0, p));
+    const w = slope.clientWidth - 21, k = Math.min(1, Math.max(0, p));
     boulder.style.setProperty('--bx', (k * w) + 'px');
     boulder.style.setProperty('--by', (-k * 9 + 1) + 'px');
   };
