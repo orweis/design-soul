@@ -55,11 +55,11 @@ The short version: the owner is right. Every page has a good first screen. Almos
 
 ### Casbin
 
-1. **Gestalt.** The hero idea is excellent: the four section names of a Casbin model file (`[request_definition]`, `[policy_definition]`, `[policy_effect]`, `[matchers]`) set at huge size as the headline, with their values in mono on the right. But it sits under a second headline, "Apache Casbin" plus a typing subtitle plus a paragraph, with the CTAs floating far right, detached from anything. Two heroes are stacked. The background is a stock purple "plexus network", the most generic tech texture there is. Lower down: a tile row of language icons, three rule-topped columns, an editor screenshot, a numbered text list, and a logo grid of 34 bordered tiles with an orphan row of two.
-2. **Negative space.** The numbered list (1, 2, 3) is set in a narrow column with the right 40% empty, which is unused rather than composed. The logo grid is inset about 10px from the content edge.
-3. **Theme.** "The model file is the product." It appears in the hero and once more (the `NewEnforcer("path/to/model.conf"…)` line). It does not organise the page. The three numbered features could each have been one section of the model file.
-4. **Arc.** None. It is a stack: hero, languages, features, editor, features again, logos, footer.
-5. **Finish.** The nav search field breaks ("Ctrl / K" wraps onto two lines inside its box). The wavy pink underline on "web apps" and "Golang" looks like a spell-check squiggle. Some tile logos are white on white.
+1. **Gestalt.** The hero idea is excellent: the four section names of a model file (`[request_definition]` … `[matchers]`) set huge as the headline, with their values in mono at the right. But it sits under a second hero ("Apache Casbin", a typing subtitle, a paragraph) whose CTAs float far right. The background is a stock purple "plexus network". Lower down: icon tiles, three columns, an editor screenshot, a numbered list, and 34 bordered logo tiles with an orphan row of two.
+2. **Negative space.** The numbered list leaves the right 40% empty, unused rather than composed. The logo grid is inset about 10px from the content edge.
+3. **Theme.** "The model file is the product." It appears in the hero and in one code line, and does not organise the page.
+4. **Arc.** None: a stack of hero, languages, features, editor, features, logos.
+5. **Finish.** The nav search box breaks ("Ctrl / K" wraps). The pink wavy underlines read as spell-check squiggles. Some logos are white on white.
 6. **Verdict.** One brilliant typographic move inside a generic open-source landing page. *For soul, the page should be the model file: four acts, each opened by its bracketed name at display size, ending with `[matchers]` resolving a real request to allow.*
 
 ### Keycloak
@@ -73,29 +73,29 @@ The short version: the owner is right. Every page has a good first screen. Almos
 
 ### OpenFGA
 
-1. **Gestalt.** The hero is a full dot-lattice in which some paths light up as relationship tuples (`user:anne —viewer→ folder:planning`). It is a true product metaphor. But the field covers the whole fold, behind the nav, behind the headline column and across the bottom, so there is no ground for the figure. The headline, the lattice and the "check … true" box all compete. Below it the page is very quiet: quick-start, a model-plus-tuples section, a logo wall, a six-row feature list in two columns, and resource chips.
-2. **Negative space.** The hero has none. The features section has too much of the same kind: six identical rows, then a large dead gap before "Since you're here".
-3. **Theme.** "Authorization is a field of relationships." It recurs as a small three-dot connector glyph above section titles, as the tuple list, and as the closing perspective field. That makes it the most persistent theme in the set, and the ending answers the opening. The middle, however, is the glyph only.
-4. **Arc.** Field (busy) → field written down (code) → adopters → features → field again, receding. A real shape. The busy-then-quiet tempo is reversed, though: the opening should be the calm one and the build should come later.
-5. **Finish.** Space Grotesk-like display, Inter body, mono labels, and one green-to-cyan ramp. Clean. The "Ask AI" bright-green button is the loudest thing in the nav.
+1. **Gestalt.** The hero is a dot-lattice in which paths light up as relationship tuples (`user:anne —viewer→ folder:planning`), a true product metaphor. But the field covers the whole fold, under the nav, behind the headline and across the bottom, so the figure has no ground. The headline, the lattice and the "check … true" box all compete. Below the hero the page is very quiet.
+2. **Negative space.** The hero has none. The features section is six identical rows followed by a dead gap.
+3. **Theme.** "Authorization is a field of relationships." It recurs as a three-dot glyph above titles, in the tuple list, and in the closing perspective field. It is the most persistent theme in the set, and the ending answers the opening, but the middle carries only the glyph.
+4. **Arc.** A real shape, with the tempo reversed: the opening is the busiest screen, and it should be the calmest.
+5. **Finish.** Clean: grotesk display, Inter, mono labels and one green-to-cyan ramp. The bright "Ask AI" button is the loudest thing in the nav.
 6. **Verdict.** Has a real idea and carries it furthest. It is let down by an overcrowded hero and a flat middle. *For soul: start with one lit path on an empty field and let the field fill as the page explains more of the model.*
 
 ### SQLite
 
-1. **Gestalt.** The hero is a teal card with condensed display type ("Small. Fast. Reliable. Choose any three.") and a live prompt. Beside it is the original "Common Links" sidebar in a bordered box with browser-default bullets. The two masses argue: the sidebar is visually as heavy as the hero. Then comes the best picture move in the whole round, the SELECT railroad diagram blown up to fill the full width, cropped off the right edge. After that: the hex header strip "53 51 4c 69 74 65…", sponsors, a files table, and a teal closing panel.
-2. **Negative space.** The railroad section is given real room and it works. Elsewhere the spacing is utilitarian.
-3. **Theme.** "The format itself is the art": the railroad diagram, the file header bytes, the prompt. Good, honest material. But the three moments are set in three different visual languages, and the sidebar and the default grey buttons belong to the old site.
-4. **Arc.** Promise → syntax → format → who pays → "paying the debt forward". The ending line is the best closing copy in the set.
-5. **Finish.** The body text renders in a fallback system sans (DejaVu-like) beside a condensed display face, which clashes. The Download and Prior Releases buttons are unstyled browser buttons. The bullet sidebar is unstyled.
+1. **Gestalt.** The hero is a teal card ("Small. Fast. Reliable. Choose any three.") with a live prompt, next to the original "Common Links" sidebar in a bordered box with default bullets. The sidebar weighs as much as the hero. Then comes the best picture move of the round, the SELECT railroad diagram blown up to full width and cropped off the edge. After it: the hex header strip "53 51 4c 69…", sponsors, a files table and a teal closing panel.
+2. **Negative space.** The railroad section is given real room and it works. The rest is utilitarian.
+3. **Theme.** "The format is the art": the railroad, the header bytes, the prompt. The material is honest, but it appears in three visual languages, and the sidebar and grey buttons belong to the old site.
+4. **Arc.** Promise → syntax → format → patrons → "paying the debt forward", the best closing line in the set.
+5. **Finish.** The body renders in a fallback system sans that clashes with the condensed display. The buttons are unstyled browser buttons.
 6. **Verdict.** It has ideas but is unfinished. *For soul, set the whole page in the language of the railroad diagram (its stroke weight, its round and square nodes) so that the hero, the hex strip and the files table all read as diagrams of SQLite.*
 
 ### arXiv
 
-1. **Gestalt.** Clear and confident. A red edition masthead: "New listings for Wednesday, 9 December 2026", then a 5×4 grid of archive codes with counts in large mono. Below: section names at display size in a left column, archives in a right column, divided by heavy rules. One left edge for headings, one for content. The fault is hierarchy at the top: the four-line mission paragraph sits *above* the headline, so the first thing read is grey-on-red small print.
-2. **Negative space.** The left column under each discipline name is empty and does work, letting the names breathe. The red band is solid, with no rest inside it.
-3. **Theme.** "Today's edition", a daily newspaper of science. The counts reappear in the list ("new 433"). The theme survives, but only as data. Nothing in the lower page says "today" again.
-4. **Arc.** Masthead → index → about. For a directory that is right. It would gain from the masthead's date and counts returning at the foot (it ends with "Counts from each archive's new listing…", a good quiet echo).
-5. **Finish.** The link blue (#1a6fd8-ish) is a different family from the brand red and reads as browser default. The CoRR "includes" paragraphs are long blue blocks.
+1. **Gestalt.** Clear and confident. A red edition masthead ("New listings for Wednesday, 9 December 2026") over a 5×4 grid of archive codes with counts in large mono. Below it, discipline names at display size on the left and archives on the right, divided by heavy rules, with one left edge per column. The fault: the four-line mission paragraph sits *above* the headline, so the first thing read is small print on red.
+2. **Negative space.** The empty left column under each discipline name does work. The red band has no rest inside it.
+3. **Theme.** "Today's edition." The counts recur ("new 433"), but only as data, and nothing below says "today" again except a quiet footer note.
+4. **Arc.** Masthead → index → about, which is right for a directory.
+5. **Finish.** The link blue reads as a browser default against the brand red. The CoRR "includes" paragraphs are long blue blocks.
 6. **Verdict.** The most believable studio work in the set, because the idea comes from the content rather than from a picture. *For soul: move the mission line below the date and treat each discipline as a newspaper section front.*
 
 ### Gutenberg (shorter)
