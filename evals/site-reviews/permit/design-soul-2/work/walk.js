@@ -1,0 +1,13 @@
+const { chromium } = require('playwright');
+(async()=>{const url='file:///home/user/design-soul/evals/site-reviews/permit/after2/index.html';const b=await chromium.launch();
+let p=await b.newPage({viewport:{width:320,height:700}});await p.goto(url);console.log('320 scrollWidth',await p.evaluate(()=>document.documentElement.scrollWidth));
+await p.screenshot({path:'w-320.png'});await p.close();
+p=await b.newPage({viewport:{width:1280,height:800}});await p.goto(url);
+const fold=await p.evaluate(()=>{const r=s=>document.querySelector(s).getBoundingClientRect().bottom;return {h1:r('h1'),lead:r('.gate .lead'),btn:r('.gate .btn-go')}});console.log('1280x800 fold bottoms',fold);
+const seq=[];for(let i=0;i<8;i++){await p.keyboard.press('Tab');seq.push(await p.evaluate(()=>{const e=document.activeElement;const o=getComputedStyle(e).outlineStyle;return e.textContent.trim().slice(0,30)+' ['+o+']'}))}console.log('tab',seq);await p.close();
+const ctx=await b.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'});p=await ctx.newPage();await p.goto(url);console.log('reduced anim',await p.evaluate(()=>getComputedStyle(document.querySelector('.gate picture img')).animationName));await ctx.close();
+const c2=await b.newContext({viewport:{width:1440,height:900}});p=await c2.newPage();await p.route('**/*.webp',r=>r.abort());await p.goto(url);await p.screenshot({path:'w-noimg.png'});
+const errs=[];p=await c2.newPage();p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});await p.goto(url);console.log('console errors',errs.length);
+p=await b.newPage({viewport:{width:390,height:844}});await p.goto(url);await p.click('.menu summary');await p.screenshot({path:'w-menu.png'});
+await p.evaluate(()=>document.documentElement.style.fontSize='200%');console.log('390 @200% scrollWidth',await p.evaluate(()=>document.documentElement.scrollWidth));await p.screenshot({path:'w-200.png'});
+await b.close()})();
