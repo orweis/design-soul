@@ -1,0 +1,148 @@
+Open Policy Agent: policy decisions, decoupled from your software
+file:///home/user/design-soul/evals/site-reviews/opa/after/index.html
+
+Skip to main content
+
+The 2026 OPA Community Survey is open. We need your input
+
+Close
+Open Policy Agent
+Docs
+Resources
+Projects
+Ecosystem
+Play
+(opens the Rego Playground)
+GitHub
+Slack
+OPA decides; your software enforces.
+
+Your software queries OPA with JSON and gets a decision back.
+
+Try it in the Playground
+Read the docs
+input.json
+{
+  "role": "staff",
+  "owner": "bob@example.com",
+  "path": [
+    "pets",
+    "pet113-987"
+  ],
+  "user": "alice@example.com"
+}
+policy.rego, comments omitted
+package application.authz
+
+default allow := false
+
+allow if {
+    input.method == "PUT"
+    some petid
+    input.path = ["pets", petid]
+    input.user == input.owner
+}
+decision
+{"allow": false}
+Decisions are not only yes or no.
+
+OPA lets you enforce policies over which tools an AI agent can call and what parameters are permitted.
+
+Learn more about agent tool calling policy
+Open in OPA Playground
+
+decision
+[
+  "Tool Bash is not allowed",
+  "WebFetch can only load from HTTPS URLs"
+]
+Show the input and the policy behind this decision
+The same Rego at the proxy and the cluster.
+Envoy
+
+OPA has a native integration with the Envoy External Authorization API.
+
+Open in OPA Playground
+Envoy Examples
+
+policy.rego
+package envoy.http.public
+
+headers := input.attributes.request.http.headers
+
+default allow := false
+
+allow if {
+    input.attributes.request.http.method == "GET"
+    input.attributes.request.http.path == "/"
+}
+
+allow if headers.authorization == "Basic charlie"
+Kubernetes
+
+OPA can control which Kubernetes resources can be created in a given cluster.
+
+Open in OPA Playground
+Kubernetes Examples
+
+policy.rego
+package kubernetes.validating.existence
+
+deny contains msg if {
+    value := input.request.object.metadata.labels.costcenter
+    not startswith(value, "cccode-")
+    msg := sprintf("Costcenter must start `cccode-`; found `%v`", [value])
+}
+
+deny contains msg if {
+    not input.request.object.metadata.labels.costcenter
+    msg := "Every resource must have a costcenter label"
+}
+Almost any kind of rule.
+
+OPA and Rego are domain-agnostic. Examples from the documentation:
+
+Read the introduction
+
+What roles must a user have to access a particular resource
+Which network ranges egress traffic is allowed to
+Allowed registries to source container images
+When during the day the system can be accessed
+The system calls a binary in a container can make
+Context-aware, Expressive, Fast, Portable
+
+Developer Productivity. OPA decouples policy from application logic. Security and platform teams centrally manage shared policies; developer teams extend them as needed.
+
+Performance. Rego, our domain-specific policy language, is built for speed. Operating on pre-loaded, in-memory data, OPA acts as a fast policy decision point.
+
+Audit & Compliance. OPA generates comprehensive audit trails for every policy decision, so decisions can be replayed for analysis or debugging.
+
+Interested to see more? Watch the Maintainer Track Session from KubeCon.
+
+Organisations shown on the OPA site
+
+Open Policy Agent is a Cloud Native Computing Foundation Graduated project.
+
+Write your first Rego policy.
+Play with Rego
+Rego Playground
+Join us on Slack
+Talk to other users and maintainers
+Get involved
+Contribute to OPA
+
+OPA at KubeCon + CloudNativeCon North America 2026. See the schedule
+
+Open Policy Agent
+Docs
+Blog
+Community
+Security
+Support
+GitHub
+
+Open Policy Agent is a Cloud Native Computing Foundation Graduated project.
+
+© 2026 Open Policy Agent contributors. Licensed under the Apache License, Version 2.0. See the contributing documentation for information about contributing.
+
+Copyright Open Policy Agent a Series of LF Projects, LLC. For website terms of use, trademark policy and other project policies please see lfprojects.org/policies/

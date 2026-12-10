@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phean: your agents run the tasks, you make the calls</title>
+<meta name="description" content="Phean is the decision center for your AI agents and personal assistants. They capture, claim and finish the work; every call that needs you waits in one place.">
+<link rel="icon" href="assets/phean-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · shape: the call first, then the ledger · genre: modern-minimal · theme: custom · job: sign up · idea: "The page opens on a call that is waiting for you, and you can make it" · vibe: "plain, dry, exact; one question waiting on you"
+ * paper: oklch(95.4% 0.008 74) · accent: oklch(45.1% 0.129 274) · display: Bricolage Grotesque (brand, subject's own) · body: Inter (brand, found in pre-flight) · hero: a full-width apricot field holding one sample request from an agent, its question set larger than the headline, its numbered options pressable with 1 2 3; the headline, sentence and actions beneath on paper · nav: edge-aligned, the subject's own links and one action · footer: the subject's own link groups under the mark · imagery: the product built (hero decision, labelled sample), one capture of the site's Timeline render, one existing site picture · signature: the numbered key you press to make the call
+ * axes: light/grotesk-heavy/chromatic-violet · posture: committed (apricot tint carries the hero field and means waiting) · brand: Phean (spec 2026-12-10) · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, the stance is the site's own words; carried by making the visitor answer a real sample call before reading anything */
+@import url("./tokens.css");
+@import url("./base.css");
+
+/* chrome */
+.skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); background: var(--color-paper-2); color: var(--color-ink); padding: var(--space-xs) var(--space-md); border-radius: var(--radius-key); z-index: var(--z-modal); }
+.skip:focus-visible { top: var(--space-md); }
+.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.nav .container { display: flex; align-items: center; gap: var(--space-lg); min-height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: var(--space-xs); text-decoration: none; font-family: var(--font-display); font-size: var(--text-lg); color: var(--color-ink); }
+.brand img { width: 28px; height: 28px; flex-shrink: 0; }
+.nav ul { display: none; list-style: none; margin: 0; padding: 0; gap: var(--space-lg); }
+.nav li a, .nav .quiet { text-decoration: none; color: var(--color-ink-2); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; transition: color var(--dur-short) var(--ease-out); }
+.nav li a:hover, .nav .quiet:hover { color: var(--color-accent); }
+.nav .end { margin-left: auto; display: flex; align-items: center; gap: var(--space-lg); }
+.nav .end .quiet { display: none; }
+@media (min-width: 60rem) { .nav ul, .nav .end .quiet { display: flex; } }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: 1px solid var(--color-accent); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font: 600 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-accent-2); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn--quiet { background: transparent; color: var(--color-ink); border-color: var(--color-edge); }
+.btn--quiet:hover { background: var(--color-paper-3); }
+.btn--small { min-height: 44px; padding: 0 var(--space-md); font-size: var(--text-sm); }
+
+/* the key: the device */
+.key { display: inline-grid; place-items: center; flex-shrink: 0; width: 1.75em; height: 1.75em; border: 1.5px solid currentColor; border-radius: var(--radius-key); font: 600 var(--text-sm)/1 var(--font-body); font-variant-numeric: tabular-nums; }
+
+/* hero: the call */
+.call { background: var(--color-wait-tint); border-bottom: var(--rule-hair) solid var(--color-rule); transition: background-color var(--dur-long) var(--ease-out); }
+.call.is-clear { background: var(--color-paper); }
+.call .container { padding-block: var(--space-xl) var(--space-xl); }
+.req { display: grid; gap: var(--space-md); transition: transform var(--dur-long) var(--ease-out), opacity var(--dur-long) var(--ease-out); }
+.req.is-leaving { transform: translateY(calc(-1 * var(--space-lg))); opacity: 0; }
+.req.is-arriving { transform: translateY(var(--space-lg)); opacity: 0; }
+.req-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-md); font-size: var(--text-sm); color: var(--color-ink-2); }
+.status { display: inline-flex; align-items: center; gap: var(--space-xs); padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-pill); background: var(--color-wait); color: var(--color-on-wait); font-weight: 600; }
+.req-q { font-family: var(--font-display); font-size: clamp(2.5rem, 4.6vw + 0.5rem, 5.25rem); line-height: 1.0; letter-spacing: -0.03em; max-width: 19ch; }
+.opts { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); }
+.opt { width: 100%; display: flex; align-items: center; gap: var(--space-sm); min-height: 52px; padding: var(--space-xs) var(--space-md); border: 1.5px solid var(--color-edge); border-radius: var(--radius-pill); background: var(--color-paper-2); color: var(--color-ink); font: 600 var(--text-md)/1.2 var(--font-body); text-align: left; cursor: pointer; transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+.opt:hover { border-color: var(--color-accent); }
+.opt:active { background: var(--color-accent-tint); }
+.opt:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.opt[aria-pressed="true"] { border-color: var(--color-accent); background: var(--color-accent-tint); color: var(--color-accent-2); }
+.opt:disabled { opacity: 0.55; cursor: not-allowed; }
+.opt small { margin-left: auto; font-size: var(--text-xs); font-weight: 600; color: var(--color-wait-ink); }
+.rec { font-size: var(--text-md); color: var(--color-ink-2); }
+.outcome { min-height: 1lh; font-size: var(--text-sm); color: var(--color-ink-2); }
+.clear-state { display: grid; gap: var(--space-md); }
+.clear-state p { font-family: var(--font-display); font-size: var(--text-display-s); line-height: 1.04; letter-spacing: -0.025em; max-width: 28ch; }
+@media (min-width: 48rem) { .opts { grid-template-columns: repeat(3, minmax(0, 1fr)); } .opts.two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 40rem; } }
+
+.lead .container { display: grid; gap: var(--space-md); padding-block: var(--space-xl) var(--space-2xl); }
+.lead h1 { font-size: clamp(1.875rem, 4vw + 0.5rem, 3.75rem); line-height: 1.02; letter-spacing: -0.03em; max-width: 16ch; }
+.lead p { align-self: end; font-size: var(--text-lead); color: var(--color-ink-2); max-width: 36ch; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
+.cmd { display: flex; align-items: center; gap: var(--space-sm); width: min(100%, 34rem); min-width: 0; padding: var(--space-2xs) var(--space-2xs) var(--space-2xs) var(--space-md); border: 1px solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper-2); }
+.cmd code { font-family: var(--font-outlier); font-size: var(--text-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; }
+@media (min-width: 60rem) { .lead .container { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-2xl); row-gap: var(--space-lg); align-items: start; } .lead .acts { grid-column: 1 / -1; } .lead .cmd { margin-left: auto; } }
+@media (max-width: 40rem) { .call .container { padding-block: var(--space-lg); } .req { gap: var(--space-sm); } .req-q { font-size: 2rem; } .opt { min-height: 44px; } .req-meta #req-about { display: none; } .lead .container { padding-top: var(--space-lg); } .lead .btn--quiet, .lead .cmd { display: none; } }
+
+/* sections */
+section.sec { padding-block: var(--section-gap-s); }
+.sec-head { display: grid; gap: var(--space-md); margin-bottom: var(--space-2xl); }
+.sec-head h2 { font-size: var(--text-section); line-height: 1.04; letter-spacing: -0.03em; max-width: 22ch; }
+.sec-head p { font-size: var(--text-lead); color: var(--color-ink-2); max-width: 54ch; }
+
+/* the queue */
+.queue { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--color-ink); }
+.queue li { display: grid; gap: var(--space-2xs) var(--space-lg); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); align-items: baseline; }
+.queue .q { font-family: var(--font-display); font-size: var(--text-title); line-height: 1.15; letter-spacing: -0.015em; }
+.queue .who { color: var(--color-muted); font-size: var(--text-sm); }
+.tag { display: inline-flex; width: max-content; padding: var(--space-3xs) var(--space-xs); border-radius: var(--radius-key); font-size: var(--text-xs); font-weight: 600; background: var(--color-paper-3); color: var(--color-ink-2); }
+.tag--wait { background: var(--color-wait-tint); color: var(--color-wait-ink); }
+.tag--done { background: var(--color-done-tint); color: var(--color-done-ink); }
+.tag--inbox { background: var(--color-inbox-tint); color: var(--color-inbox-ink); }
+.tag--move { background: var(--color-accent-tint); color: var(--color-accent-2); }
+@media (min-width: 48rem) { .queue li { grid-template-columns: 7rem minmax(0, 1fr) 12rem; } .queue .who { text-align: right; } }
+.facts { display: grid; gap: var(--space-lg) var(--gap-columns); margin: var(--space-2xl) 0 0; }
+.facts div { padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
+.facts dt { font-weight: 600; }
+.facts dd { margin: var(--space-2xs) 0 0; color: var(--color-ink-2); max-width: 34ch; }
+@media (min-width: 60rem) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* flipped */
+.flip { background: var(--color-paper-3); }
+.pair { display: grid; gap: var(--gap-columns); }
+@media (min-width: 60rem) { .pair { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.pair h3 { font-size: var(--text-lg); letter-spacing: -0.01em; margin-bottom: var(--space-md); }
+.typing dl { margin: 0; display: grid; gap: var(--space-sm); }
+.typing dt { font-size: var(--text-sm); color: var(--color-muted); }
+.typing dd { margin: var(--space-2xs) 0 0; padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-rule); border-radius: var(--radius-key); color: var(--color-muted); background: var(--color-paper); }
+.typing .note, .agents .note { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-ink-2); }
+.agents ul { list-style: none; margin: 0; padding: 0; }
+.agents li { display: grid; gap: var(--space-2xs); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.agents li:first-child { border-top: var(--rule-hair) solid var(--color-rule); }
+.agents .t { font-weight: 600; font-size: var(--text-lg); }
+.agents .by { font-size: var(--text-sm); color: var(--color-ink-2); display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center; }
+.shot { margin: var(--space-2xl) 0 0; }
+.shot img { width: 100%; height: auto; border-radius: var(--radius-card); outline: 1px solid var(--color-rule); outline-offset: -1px; }
+.shot figcaption { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-ink-2); max-width: 70ch; }
+
+/* a sample morning */
+.morning { display: grid; gap: var(--gap-columns); }
+@media (min-width: 60rem) { .morning { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; } .morning .sec-head { position: sticky; top: var(--space-3xl); } }
+.log { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--color-ink); }
+.log li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: var(--space-md); padding: var(--space-md) var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.log time { font-variant-numeric: tabular-nums; color: var(--color-muted); font-weight: 600; }
+.log b { font-weight: 600; }
+.log .waits { background: var(--color-wait-tint); }
+.log .picks { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-xs); }
+.pick { display: inline-flex; align-items: center; gap: var(--space-xs); padding: var(--space-2xs) var(--space-sm) var(--space-2xs) var(--space-2xs); border-radius: var(--radius-pill); border: 1.5px solid var(--color-edge); background: var(--color-paper-2); font-weight: 600; font-size: var(--text-sm); }
+.pick.on { border-color: var(--color-accent); color: var(--color-accent-2); background: var(--color-accent-tint); }
+.log-note { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+
+/* the loop */
+.loop { display: grid; gap: 0 var(--gap-columns); margin: 0; }
+.loop div { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-2xs) var(--space-md); padding-block: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
+.loop .key { grid-row: span 2; font-size: var(--text-md); color: var(--color-accent); }
+.loop dt { font-family: var(--font-display); font-size: var(--text-title); letter-spacing: -0.015em; line-height: 1.15; }
+.loop dd { margin: 0; color: var(--color-ink-2); max-width: 46ch; }
+.loop pre { margin: var(--space-sm) 0 0; padding: var(--space-md); border-radius: var(--radius-key); background: var(--color-code); color: var(--color-on-code); font: var(--text-sm)/1.5 var(--font-outlier); overflow-x: auto; }
+@media (min-width: 60rem) { .loop { grid-template-columns: repeat(2, minmax(0, 1fr)); } .loop div:last-child { grid-column: 1 / -1; } }
+
+/* the name */
+.name { background: var(--color-ink); color: var(--color-paper); }
+.name .grid { display: grid; gap: var(--space-xl); align-items: center; }
+@media (min-width: 60rem) { .name .grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-2xl); } }
+.name h2 { font-size: var(--text-section); line-height: 1.04; letter-spacing: -0.03em; color: var(--color-paper); }
+.name p { margin-top: var(--space-md); color: var(--color-paper-3); max-width: 46ch; }
+.name figure { margin: 0; }
+.name img { width: 100%; height: auto; border-radius: var(--radius-card); }
+.name figcaption { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-paper-3); }
+.camus { margin-top: var(--space-3xl); padding-top: var(--space-xl); border-top: var(--rule-hair) solid var(--color-ink-2); font-family: var(--font-display); font-size: var(--text-display-s); line-height: 1.04; letter-spacing: -0.025em; max-width: 24ch; color: var(--color-paper); }
+
+/* connect */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap-columns); }
+@media (min-width: 60rem) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.steps li { display: grid; gap: var(--space-sm); padding-top: var(--space-md); border-top: 2px solid var(--color-ink); }
+.steps .key { font-size: var(--text-lg); }
+.steps h3 { font-size: var(--text-title); letter-spacing: -0.015em; }
+.steps p { color: var(--color-ink-2); }
+.works { margin-top: var(--space-2xl); display: grid; gap: var(--space-md); }
+.works p { color: var(--color-ink-2); max-width: 70ch; }
+.works a { color: var(--color-accent); }
+.works a:hover { text-decoration-thickness: 2px; }
+.close { margin-top: var(--section-gap-s); padding-top: var(--space-2xl); border-top: var(--rule-hair) solid var(--color-rule); display: grid; gap: var(--space-lg); }
+.close p.big { font-family: var(--font-display); font-size: var(--text-section); line-height: 1.04; letter-spacing: -0.03em; max-width: 28ch; }
+
+/* footer */
+.foot { background: var(--color-paper-3); padding-block: var(--space-2xl) var(--space-xl); font-size: var(--text-sm); }
+.foot .top { display: grid; gap: var(--space-xl); }
+@media (min-width: 60rem) { .foot .top { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); } }
+.foot .lead-line { margin-top: var(--space-sm); color: var(--color-ink-2); max-width: 32ch; }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); }
+@media (min-width: 48rem) { .cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.cols h2 { font-size: var(--text-md); margin-bottom: var(--space-xs); }
+.cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2xs); }
+.cols a { color: var(--color-ink-2); text-decoration: none; white-space: nowrap; }
+.cols a:hover { color: var(--color-accent); text-decoration: underline; }
+.legal { margin-top: var(--space-xl); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-ink-2); display: grid; gap: var(--space-2xs); }
+
+@media (prefers-reduced-motion: reduce) { .req, .call, .btn, .opt { transition: none; } .req.is-leaving, .req.is-arriving { transform: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="https://phean.ai/" aria-label="Phean home"><img src="assets/phean-mark.svg" width="28" height="28" alt="">Phean</a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#flip">Product</a></li>
+      <li><a href="#assistants">Use cases</a></li>
+      <li><a href="https://phean.ai/docs/agents">Agents</a></li>
+      <li><a href="https://phean.ai/docs">Docs</a></li>
+      <li><a href="https://phean.ai/blog">Blog</a></li>
+    </ul></nav>
+    <div class="end">
+      <a class="quiet" href="https://github.com/orweis/phean">GitHub</a>
+      <a class="quiet" href="https://phean.ai/sign-in">Sign in</a>
+      <a class="btn btn--small" href="https://phean.ai/sign-up">Get started</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="call" aria-label="A sample request waiting on you" data-slot="hero-request" data-kind="product">
+    <div class="container" id="call">
+      <article class="req" id="req" data-step="0">
+        <p class="req-meta"><span class="status" role="status" id="status">2 waiting on you</span><span id="req-from">Copywriter agent asked 2 minutes ago in Claude</span><span id="req-about">Launch email for the spring release</span></p>
+        <p class="req-q" id="req-q">Which subject line goes out on Monday?</p>
+        <ul class="opts" id="opts">
+          <li><button class="opt" type="button" aria-pressed="false" data-key="1"><span class="key">1</span>Meet the spring release</button></li>
+          <li><button class="opt" type="button" aria-pressed="false" data-key="2"><span class="key">2</span>What shipped in March<small>Recommended</small></button></li>
+          <li><button class="opt" type="button" aria-pressed="false" data-key="3"><span class="key">3</span>Split the send 50/50</button></li>
+        </ul>
+        <p class="rec" id="req-rec">“Option 2 read best with the pilot list, so I recommend it.”</p>
+        <p class="outcome" id="outcome" aria-live="polite">A sample request. Pick one, or press 1, 2 or 3.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="lead" aria-labelledby="hero-heading">
+    <div class="container">
+      <h1 id="hero-heading">AI agents do the tasks. You make the calls.</h1>
+      <p>Phean is the decision center for your AI agents and personal assistants.</p>
+      <div class="acts">
+        <a class="btn" href="https://phean.ai/sign-up">Create a workspace</a>
+        <a class="btn btn--quiet" href="#decisions">See how decisions work</a>
+        <div class="cmd"><code id="cmd">claude mcp add --transport http phean https://phean.ai/mcp</code><button class="btn btn--quiet btn--small" type="button" id="copy" aria-label="Copy the command that connects Claude Code">Copy</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="decisions" aria-labelledby="decisions-heading">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="decisions-heading">Ten agents, one place to ask.</h2>
+        <p>In Phean every agent asks on the same page, with its options, the facts and its recommendation.</p>
+      </div>
+      <ol class="queue" aria-label="Decisions waiting, sample">
+        <li><span class="tag tag--wait">Decision</span><span class="q">Which subject line goes out?</span><span class="who">Copywriter agent</span></li>
+        <li><span class="tag tag--wait">Decision</span><span class="q">Cursor or offset pagination?</span><span class="who">Builder agent</span></li>
+        <li><span class="tag">Question</span><span class="q">What is the PO number for Northwind?</span><span class="who">Finance clerk</span></li>
+        <li><span class="tag tag--wait">Decision</span><span class="q">Which candidates get interviews?</span><span class="who">Recruiting agent</span></li>
+      </ol>
+      <dl class="facts">
+        <div><dt>Decide in one click</dt><dd>Number keys pick, J and K move between requests.</dd></div>
+        <div><dt>Back into the session</dt><dd>Every request links to the agent’s conversation.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec flip" id="flip" aria-labelledby="flip-heading">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="flip-heading">Task management, flipped.</h2>
+        <p>Trackers were built for people to type in work. In Phean the agents write the tasks, keep them current and close them.</p>
+      </div>
+      <div class="pair">
+        <div class="typing">
+          <h3>Before: you, typing</h3>
+          <dl>
+            <div><dt>Title</dt><dd>Follow up with Northwind about the re…</dd></div>
+            <div><dt>Assignee</dt><dd>Select someone…</dd></div>
+            <div><dt>Due date</dt><dd>mm/dd/yyyy</dd></div>
+          </dl>
+        </div>
+        <div class="agents">
+          <h3>Now: your agents, on their own</h3>
+          <ul>
+            <li><span class="t">Follow up with Northwind about the renewal</span><span class="by"><span class="tag tag--inbox">Inbox</span>Captured by Mail clerk, from an email</span></li>
+            <li><span class="t">Fix the flaky export test</span><span class="by"><span class="tag tag--move">In progress</span>Claimed by Triage agent, from an issue</span></li>
+            <li><span class="t">Send W-9s to two new vendors</span><span class="by"><span class="tag tag--done">Done</span>Done by Mail clerk, from an email</span></li>
+          </ul>
+        </div>
+      </div>
+      <figure class="shot">
+        <img src="assets/timeline-capture.webp" width="1600" height="738" loading="lazy" alt="Phean’s Timeline view for a sample workspace: tasks grouped under two goals, each drawn as a track across its stages, with a red line marking now and one task late.">
+        <figcaption>Every task on one line: each a track across its stages, against a red line for now. Sample data, captured from phean.ai.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="assistants" aria-labelledby="assistants-heading">
+    <div class="container morning">
+      <div class="sec-head">
+        <h2 id="assistants-heading">One inbox for every “should I?”</h2>
+        <p>Each assistant asks in its own app. Phean gives them one page to ask on.</p>
+      </div>
+      <div>
+        <ol class="log" aria-label="A sample morning, illustrative">
+          <li><time>06:40</time><span><b>Inbox assistant</b> captured 3 things you promised in last night’s email.</span></li>
+          <li class="waits"><time>07:05</time><span><b>Travel assistant</b> asked: the 7:40 to Boston or the 9:15? It recommends the 9:15, so your 8:30 call stays put.<span class="picks"><span class="pick"><span class="key">1</span>7:40</span><span class="pick on"><span class="key">2</span>9:15, picked on your phone</span></span></span></li>
+                    <li><time>07:07</time><span><b>Travel assistant</b> booked it with an aisle seat, a preference it recalled from the calendar assistant.</span></li>
+        </ol>
+        <p class="log-note">A sample morning. Illustrative.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="features" aria-labelledby="features-heading">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="features-heading">Capture, claim, ask, complete, remember.</h2>
+        <p>Phean’s MCP tools teach agents the loop. People get the views, the digest and the controls.</p>
+      </div>
+      <dl class="loop">
+        <div><span class="key">1</span><dt>Goals people approve</dt><dd>Only a person can approve, achieve or abandon one.</dd></div>
+        <div><span class="key">2</span><dt>Access you can read</dt><dd>Each agent gets a level and a lifetime when a person approves it.</dd></div>
+        <div><span class="key">3</span><dt>Memory every agent shares</dt><dd>Told once, known by all: they check before they ask you again.</dd></div>
+        <div><span class="key">4</span><dt>A morning digest</dt><dd>One email: what waits on you, what is late, what was finished.</dd></div>
+        <div><span class="key">5</span><dt>Agents hear answers in seconds</dt><dd>Signed webhooks and a WebSocket stream wake the agent that asked.<pre><code>{ "type": "phean.events",
+  "events": [{ "action": "task.input_answered" }] }</code></pre></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec name" id="name" aria-labelledby="name-heading">
+    <div class="container">
+      <div class="grid">
+        <div>
+          <h2 id="name-heading">Phean is short for Sisyphean.</h2>
+          <p>Work that is never finished. The inbox, the follow-ups and the status updates are the boulder. Phean hands it to your agents, who stop at the top only for the calls that are yours.</p>
+        </div>
+        <figure>
+          <img src="assets/boulder-dusk.webp" width="1600" height="900" loading="lazy" alt="Three small lilac figures push a glowing ember boulder up a violet hill at dusk.">
+          <figcaption>The boulder, from phean.ai.</figcaption>
+        </figure>
+      </div>
+      <p class="camus">Camus said one must imagine Sisyphus happy. We imagine him delegating.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="get-started" aria-labelledby="steps-heading">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="steps-heading">Connect your first agent in three steps.</h2>
+      </div>
+      <ol class="steps">
+        <li><span class="key">1</span><h3>Create a workspace</h3><p>One per team or customer. Invite the people who make the calls.</p></li>
+        <li><span class="key">2</span><h3>Connect your agents</h3><p>Add Phean’s MCP address and approve each agent in your browser. No key to copy.</p></li>
+        <li><span class="key">3</span><h3>Make the calls</h3><p>Agents capture, claim and finish the work. You answer what they ask.</p></li>
+      </ol>
+      <div class="works">
+        <p><a href="https://phean.ai/docs/claude-code">Claude Code</a>, <a href="https://phean.ai/docs/cursor">Cursor</a>, <a href="https://phean.ai/docs/vs-code">VS Code</a>, <a href="https://phean.ai/docs/claude-apps">Claude</a>, <a href="https://phean.ai/docs/chatgpt-dots">ChatGPT and Dots</a>, <a href="https://phean.ai/docs/grok">Grok</a>, <a href="https://phean.ai/docs/muse">Muse</a>, <a href="https://phean.ai/docs/instinct">Instinct</a> and <a href="https://phean.ai/docs/your-own-bot">your own bot</a>.</p>
+        <p>Or tell your agent “Connect to Phean.ai”: <a href="https://phean.ai/connect.md">agents read /connect.md</a>. <a href="https://phean.ai/docs/security">How access works</a>.</p>
+      </div>
+      <div class="close">
+        <p class="big">Your agents are already doing the work. Give them one place to ask.</p>
+        <div class="acts">
+          <a class="btn" href="https://phean.ai/sign-up">Create a workspace</a>
+          <a class="btn btn--quiet" href="https://phean.ai/docs">Read the docs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <div class="top">
+      <div>
+        <a class="brand" href="https://phean.ai/" aria-label="Phean home"><img src="assets/phean-mark.svg" width="28" height="28" alt="">Phean</a>
+        <p class="lead-line">The decision center for your fleet of AI agents and personal assistants.</p>
+      </div>
+      <div class="cols">
+        <div><h2>Product</h2><ul><li><a href="#decisions">Decisions inbox</a></li><li><a href="https://phean.ai/#handoffs">Agent handoffs</a></li><li><a href="#name">Why “Phean”</a></li></ul></div>
+        <div><h2>Developers</h2><ul><li><a href="https://phean.ai/docs">Documentation</a></li><li><a href="https://phean.ai/docs/mcp-reference">MCP reference</a></li><li><a href="https://phean.ai/docs/self-hosting">Self-hosting</a></li><li><a href="https://phean.ai/llms.txt">llms.txt</a></li></ul></div>
+        <div><h2>Resources</h2><ul><li><a href="https://phean.ai/blog">Blog</a></li><li><a href="https://github.com/orweis/phean">GitHub</a></li><li><a href="https://phean.ai/privacy">Privacy policy</a></li></ul></div>
+      </div>
+    </div>
+    <div class="legal">
+      <p>Phean is open source under the MIT license. Names and marks of agents are their makers’ trademarks.</p>
+      <p>Unofficial redesign concept, December 2026. Not the live site; sample data throughout.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const queue = [
+    { from: 'Copywriter agent asked 2 minutes ago in Claude', about: 'Launch email for the spring release', q: 'Which subject line goes out on Monday?', agent: 'Copywriter agent' },
+    { from: 'Builder agent asked', about: 'Paginate the events API', q: 'Cursor or offset pagination?', opts: ['Cursor', 'Offset'], agent: 'Builder agent' }
+  ];
+  const req = document.getElementById('req'), call = document.querySelector('.call'), out = document.getElementById('outcome'), status = document.getElementById('status');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let step = 0, busy = false;
+  const swap = (fn) => { if (reduce) { fn(); return; } req.classList.add('is-leaving'); setTimeout(() => { fn(); req.classList.remove('is-leaving'); req.classList.add('is-arriving'); requestAnimationFrame(() => requestAnimationFrame(() => req.classList.remove('is-arriving'))); }, 420); };
+  const render = () => {
+    const r = queue[step];
+    if (!r) {
+      call.classList.add('is-clear');
+      req.innerHTML = '<div class="clear-state"><p class="req-meta"><span class="status" role="status">0 waiting on you</span></p><p>Nothing waits on you. Your agents will ask here when they need a call.</p><p class="outcome">That was a sample; nothing was sent. <button class="btn btn--quiet btn--small" type="button" id="again">Show the sample again</button></p></div>';
+      document.getElementById('again').addEventListener('click', () => { step = 0; call.classList.remove('is-clear'); location.hash = ''; location.reload(); });
+      return;
+    }
+    status.textContent = (queue.length - step) + ' waiting on you';
+    document.getElementById('req-from').textContent = r.from;
+    document.getElementById('req-about').textContent = r.about;
+    document.getElementById('req-q').textContent = r.q;
+    if (r.opts) {
+      const ul = document.getElementById('opts'); ul.classList.add('two');
+      ul.innerHTML = r.opts.map((o, i) => `<li><button class="opt" type="button" aria-pressed="false" data-key="${i + 1}"><span class="key">${i + 1}</span>${o}</button></li>`).join('');
+      document.getElementById('req-rec').textContent = '';
+    }
+    bind();
+    out.textContent = 'Next request. Press 1 or 2.';
+  };
+  const pick = (btn) => {
+    if (busy || !btn) return; busy = true;
+    document.querySelectorAll('.opt').forEach((b) => { b.setAttribute('aria-pressed', String(b === btn)); b.disabled = b !== btn; });
+    const label = btn.textContent.replace(/^\d/, '').replace('Recommended', '').trim();
+    out.textContent = 'You picked “' + label + '”. In Phean the answer goes back to ' + queue[step].agent + '. This is a sample; nothing was sent.';
+    setTimeout(() => { step += 1; swap(() => { render(); busy = false; }); }, 1600);
+  };
+  const bind = () => document.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => pick(b)));
+  bind();
+  document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || /input|textarea|select/i.test(e.target.tagName)) return;
+    const r = call.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+    const b = document.querySelector('.opt[data-key="' + e.key + '"]'); if (b && !b.disabled) pick(b);
+  });
+  document.getElementById('copy').addEventListener('click', async (e) => {
+    try { await navigator.clipboard.writeText(document.getElementById('cmd').textContent); e.currentTarget.textContent = 'Copied'; }
+    catch { e.currentTarget.textContent = 'Select and copy'; }
+  });
+})();
+</script>
+</body>
+</html>

@@ -67,6 +67,192 @@
     </div>
   </div>
 </section>
+<section class="logos" aria-label="Customers">
+  <div class="container">
+    <ul>
+      <li><img src="assets/logos/utility-warehouse.svg" width="184" height="60" alt="Utility Warehouse"></li>
+      <li><img src="assets/logos/salesroom.svg" width="199" height="60" alt="Salesroom"></li>
+      <li><img src="assets/logos/9fin.svg" width="102" height="60" alt="9fin"></li>
+      <li><img src="assets/logos/blockchain.svg" width="253" height="60" alt="Blockchain.com"></li>
+      <li><img src="assets/logos/doorfeed.svg" width="176" height="60" alt="DoorFeed"></li>
+      <li><img src="assets/logos/refine.svg" width="152" height="60" alt="Refine"></li>
+      <li><img src="assets/logos/wizeline.svg" width="194" height="60" alt="Wizeline"></li>
+      <li><img src="assets/logos/flash.svg" width="115" height="56" alt="Flash"></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section after" aria-labelledby="h-after">
+  <div class="container">
+    <h2 id="h-after">What happens after login</h2>
+    <ol class="route">
+      <li><b>Your IdP authenticates.</b><span>Who is this?</span></li>
+      <li><b>Your IGA provisions roles.</b><span>What are they?</span></li>
+      <li class="stop-cerbos"><b>Cerbos controls what identities are allowed to do</b><span>at the moment decisions are enforced, for users, service accounts, NHIs and AI agents.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section policy" aria-labelledby="h-policy">
+  <div class="container">
+    <div>
+      <h2 id="h-policy">Policies anyone can read</h2>
+      <p class="intro">Replace scattered if-statements with a single function call. The rules live in YAML your security team can review.</p>
+      <form class="try" aria-label="Check a request against this policy" onsubmit="return false">
+        <fieldset class="seg-wrap"><legend>Principal role</legend>
+          <div class="seg">
+            <input type="radio" name="role" id="role-user" value="user" checked><label for="role-user">user</label>
+            <input type="radio" name="role" id="role-admin" value="admin"><label for="role-admin">admin</label>
+          </div>
+        </fieldset>
+        <fieldset class="seg-wrap"><legend>Action on a document</legend>
+          <div class="seg">
+            <input type="radio" name="action" id="act-read" value="read" checked><label for="act-read">read</label>
+            <input type="radio" name="action" id="act-create" value="create"><label for="act-create">create</label>
+          </div>
+        </fieldset>
+        <div class="result" id="result" aria-live="polite">
+          <span class="answer answer--allow" id="answer">Allow</span>
+          <p id="why">Rule 2 allows role user to read document.</p>
+        </div>
+      </form>
+      <p class="more"><a href="https://play.cerbos.dev/">Try Cerbos playground</a></p>
+    </div>
+    <figure class="code">
+      <figcaption>document.yaml, a sample policy from cerbos.dev</figcaption>
+<pre><code><span class="line">apiVersion: api.cerbos.dev/v1</span><span class="line">resourcePolicy:</span><span class="line">  resource: document</span><span class="line">  version: default</span><span class="line">  rules:</span><span class="line" data-rule="1">    - actions:</span><span class="line" data-rule="1">        - create</span><span class="line" data-rule="1">      effect: EFFECT_ALLOW</span><span class="line" data-rule="1">      roles:</span><span class="line" data-rule="1">        - admin</span><span class="line is-hit" data-rule="2">    - actions:</span><span class="line is-hit" data-rule="2">        - read</span><span class="line is-hit" data-rule="2">      effect: EFFECT_ALLOW</span><span class="line is-hit" data-rule="2">      roles:</span><span class="line is-hit" data-rule="2">        - user</span><span class="line is-hit" data-rule="2">        - admin</span></code></pre>
+    </figure>
+  </div>
+</section>
+
+<section class="section record" aria-labelledby="h-record">
+  <div class="container">
+    <figure class="code">
+      <figcaption>The decision from the top of this page, as Cerbos logs it (trimmed)</figcaption>
+<pre><code>{
+  "timestamp": "2023-01-05T15:51:13.150492178Z",
+  "principal": { "id": "sally", "roles": ["USER"] },
+  "resource": { "kind": "expense", "id": "expense1" },
+  "action": "view",
+  "effect": "EFFECT_ALLOW",
+  "policy": "resource.expense.vdefault",
+  "effectiveDerivedRoles": ["OWNER"]
+}</code></pre>
+    </figure>
+    <div>
+      <h2 id="h-record">Every decision, every action recorded</h2>
+      <dl class="facts">
+        <div><dt>Capture every decision for all identities</dt><dd>Log requests, actions, resources and access outcomes for both humans and machines.</dd></div>
+        <div><dt>Trace policy lineage</dt><dd>See the exact policy, version, and release behind each decision.</dd></div>
+        <div><dt>Monitor with context</dt><dd>Review detailed logs, policy versions, and real-time metrics across all PDPs and environments.</dd></div>
+      </dl>
+      <p class="compliance">Audit-ready for SOC 2, ISO 27001, HIPAA, GDPR, NIS2, DORA, FedRAMP.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section parts-sec" aria-labelledby="h-parts">
+  <div class="container">
+    <h2 id="h-parts">One platform, four parts</h2>
+    <p class="intro">Policy management, data enrichment, access decisions, and enforcement in one solution.</p>
+    <ol class="parts">
+      <li><h3><a href="https://www.cerbos.dev/product-cerbos-hub">Cerbos Hub</a></h3><p class="role">Policy Administration Point</p><p>The control plane for policy authoring, testing, versioning, distribution, and audit visibility.</p></li>
+      <li><h3><a href="https://www.cerbos.dev/product-cerbos-synapse">Cerbos Synapse</a></h3><p class="role">Enrichment and Orchestration</p><p>Fetches identity, resource, and relationship data from external systems to enrich each request.</p></li>
+      <li><h3><a href="https://www.cerbos.dev/product-cerbos-pdp">Cerbos PDP</a></h3><p class="role">Policy Decision Point</p><p>The open source engine that evaluates requests against policies. Stateless, built to scale horizontally.</p><span class="tag">&lt; 1&nbsp;ms decision time</span></li>
+      <li><h3><a href="https://www.cerbos.dev/ecosystem">Cerbos PEP SDK</a></h3><p class="role">Policy Enforcement Point</p><p>Language-native client libraries for JS, Python, Go, Rust, Java, and .NET.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section quotes" aria-labelledby="h-quotes">
+  <div class="container">
+    <h2 id="h-quotes">Why teams choose Cerbos</h2>
+    <blockquote class="q-big">
+      <p>“We rely on Cerbos to make authorization decisions across the whole mesh, millions of times a day. It just works.”</p>
+      <footer><b>Rob Crowe</b>, Principal Engineer, Utility Warehouse</footer>
+    </blockquote>
+    <blockquote>
+      <p>“Having to modify authorization is a five-minute job now. Having to troubleshoot authorization is a five-minute job.”</p>
+      <footer><b>Karen Kim</b>, CEO, Human Managed</footer>
+    </blockquote>
+  </div>
+</section>
+
+<section class="close" aria-labelledby="h-close">
+  <div class="container">
+    <img src="assets/cerbos-logo.svg" width="72" height="72" alt="Cerbie, the Cerbos mascot">
+    <div>
+      <h2 id="h-close">The dog at the gate</h2>
+      <p>Our company name comes from Cerberus. Cerberus decided whether you could pass. That is authorization, and it is the job we do.</p>
+      <div class="acts">
+        <a class="btn" href="https://www.cerbos.dev/workshop">Book a demo</a>
+        <a class="btn btn--quiet" href="https://www.cerbos.dev/pricing">See pricing</a>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
+
+<footer class="foot">
+  <div class="container">
+    <div class="about">
+      <a class="mark" href="https://www.cerbos.dev/" aria-label="Cerbos home"><img src="assets/cerbos.svg" width="127" height="37" alt="Cerbos"></a>
+      <p>Cerbos is an end-to-end enterprise authorization management platform for Zero Trust environments and AI-powered systems.</p>
+    </div>
+    <nav aria-labelledby="f-platform"><h2 id="f-platform">Platform</h2><ul>
+      <li><a href="https://www.cerbos.dev/how-it-works">Architecture</a></li>
+      <li><a href="https://www.cerbos.dev/product-cerbos-pdp">Cerbos PDP</a></li>
+      <li><a href="https://www.cerbos.dev/product-cerbos-hub">Cerbos Hub</a></li>
+      <li><a href="https://www.cerbos.dev/product-cerbos-synapse">Cerbos Synapse</a></li></ul></nav>
+    <nav aria-labelledby="f-start"><h2 id="f-start">Getting started</h2><ul>
+      <li><a href="https://docs.cerbos.dev/cerbos/latest/index.html">Documentation</a></li>
+      <li><a href="https://docs.cerbos.dev/cerbos/latest/quickstart.html">Quickstart</a></li>
+      <li><a href="https://play.cerbos.dev/">Playground</a></li>
+      <li><a href="https://www.cerbos.dev/ecosystem">Integrations</a></li></ul></nav>
+    <nav aria-labelledby="f-res"><h2 id="f-res">Resources</h2><ul>
+      <li><a href="https://www.cerbos.dev/customers">Success stories</a></li>
+      <li><a href="https://www.cerbos.dev/blog">Blog</a></li>
+      <li><a href="https://www.cerbos.dev/comparisons">Compare Cerbos</a></li>
+      <li><a href="https://www.cerbos.dev/authzen">OpenID AuthZEN standards</a></li></ul></nav>
+    <nav aria-labelledby="f-comm"><h2 id="f-comm">Community</h2><ul>
+      <li><a href="https://community.cerbos.dev/">Community Slack support</a></li>
+      <li><a href="https://github.com/cerbos">GitHub</a></li></ul></nav>
+    <div class="legal">
+      <span>© 2026 Cerbos.dev</span>
+      <a href="https://www.cerbos.dev/tos">Terms of Service</a>
+      <a href="https://www.cerbos.dev/privacy-policy">Privacy Policy</a>
+      <a href="https://www.cerbos.dev/legal">Legal Documents</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const form = document.querySelector('.try');
+  if (!form) return;
+  const result = document.getElementById('result');
+  const answer = document.getElementById('answer');
+  const why = document.getElementById('why');
+  const lines = document.querySelectorAll('.policy .line[data-rule]');
+  const rules = { 1: { action: 'create', roles: ['admin'] }, 2: { action: 'read', roles: ['user', 'admin'] } };
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  function evaluate() {
+    const role = form.role.value;
+    const action = form.action.value;
+    const hit = Object.keys(rules).find((k) => rules[k].action === action && rules[k].roles.includes(role));
+    const paint = () => {
+      answer.textContent = hit ? 'Allow' : 'Deny';
+      answer.className = 'answer ' + (hit ? 'answer--allow' : 'answer--deny');
+      why.textContent = hit ? `Rule ${hit} allows role ${role} to ${action} document.` : `No rule in this policy allows role ${role} to ${action} document.`;
+      lines.forEach((l) => l.classList.toggle('is-hit', l.dataset.rule === hit));
+      result.classList.remove('is-changing');
+    };
+    if (still.matches) { paint(); return; }
+    result.classList.add('is-changing');
+    setTimeout(paint, 140);
+  }
+  form.addEventListener('change', evaluate);
+})();
+</script>
 </body>
 </html>

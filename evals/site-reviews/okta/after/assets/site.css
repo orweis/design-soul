@@ -2,6 +2,9 @@
  * paper: oklch(98.8% 0.004 264) · accent: oklch(48.3% 0.292 264.2) · display: Newsreader (stand-in for SeasonMix) · body: Albert Sans (stand-in for Aeonik) · hero: owner headline left, a flat Okta-blue block right holding Okta's AI-agents product render and its register entry · nav: navy bar, announcement line over wordmark, six links, Login and two actions · footer: navy register, contact entry, two link columns, picture-sources entry, legal row · imagery: the product (Okta's render), one customer photograph, real logos · signature: the ruled register entry, name then fact then the way in
  * axes: light/roman-serif/chromatic-blue · posture: committed (Okta blue carries the hero block and the Blueprint band) · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: S and P, the headline is the owner's campaign line and any agent vendor could run it; the register device and Okta's own product render carry the particularity instead of new copy */
+/* Hallmark · dismissed 23 · the Okta blue hero block and Blueprint band are declared surfaces under the committed posture in the stamp, not accent sprawl */
+/* Hallmark · dismissed 46a · the McLaren 100% figure is carried verbatim from the okta.com home page story and listed for the owner */
+/* Hallmark · dismissed 19 · All rights reserved is the owner's legal copyright line on okta.com, kept verbatim as legal text */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -48,12 +51,12 @@
 .go:active { color: var(--color-night); }
 
 /* hero */
-.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--gap-columns); align-items: center; padding-block: var(--space-2xl) var(--space-2xl); min-height: calc(100svh - var(--nav-h) - var(--bar-h)); }
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--gap-columns); align-items: center; padding-block: var(--space-3xl) var(--space-2xl); }
 .hero h1 { font-size: var(--text-display); font-weight: 400; line-height: 1.0; letter-spacing: var(--tracking-display); max-width: 9ch; }
 .hero .lede { margin-top: var(--space-lg); font-size: var(--text-lead); max-width: var(--measure-lede); color: var(--color-ink-2); }
 .hero .acts { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); }
 .hero-block { background: var(--color-accent); color: var(--color-accent-ink); padding: var(--space-lg); border-radius: var(--radius-card); }
-.hero-block figure { margin: 0; }
+figure { margin: 0; }
 .hero-block img { width: 100%; aspect-ratio: 1280 / 647; object-fit: cover; border-radius: 2px; }
 .hero-block .entry { border-top-color: var(--color-accent-ink); border-bottom: 0; padding-bottom: 0; margin-top: var(--space-lg); }
 .hero-block .entry .go { color: var(--color-accent-ink); }
@@ -75,6 +78,7 @@ section { padding-block: var(--section-gap-s); }
 .head p { color: var(--color-ink-2); font-size: var(--text-lead); max-width: 44ch; }
 .head .go { justify-self: start; }
 
+.kinds { padding-top: var(--space-3xl); }
 .kinds .entry { padding-block: var(--space-xl); }
 .kinds .entry-name { font-family: var(--font-display); font-weight: 400; font-size: var(--text-2xl); line-height: 1.1; }
 .kinds .entry-fact { font-size: var(--text-lead); }
@@ -107,17 +111,25 @@ section { padding-block: var(--section-gap-s); }
 .analysts p { color: var(--color-ink-2); max-width: 44ch; }
 .analysts .go { display: inline-block; margin-top: var(--space-md); }
 
-.reading { background: var(--color-paper-2); }
+.reading { background: var(--color-paper-2); padding-block: var(--section-gap-s) var(--section-gap); }
+.reading .entry { grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); }
+.reading a.entry-fact { text-decoration: none; }
+.reading a.entry-fact:hover { color: var(--color-accent); text-decoration: underline; text-decoration-thickness: 1px; }
+.reading a.entry-fact:active { color: var(--color-night); }
 .reading .entry-name { font-weight: 400; color: var(--color-muted); }
 .reading .entry-fact { font-family: var(--font-display); font-size: var(--text-title); color: var(--color-ink); line-height: 1.25; }
 
+.start { padding-block: var(--section-gap) var(--section-gap-l); }
 .start .ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
 .start .ways article { border-top: 2px solid var(--color-rule-strong); padding-top: var(--space-md); display: grid; gap: var(--space-sm); align-content: start; }
 .start h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg); }
 .start p { color: var(--color-ink-2); }
+.start h3 a { color: var(--color-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.start h3 a:hover { color: var(--color-accent-hover); text-decoration-thickness: 2px; }
+.start h3 a:active { color: var(--color-night); }
 
 /* footer */
-.foot { background: var(--color-night); color: var(--color-night-ink); padding-block: var(--space-3xl) var(--space-xl); font-size: var(--text-sm); }
+.foot { background: var(--color-night); color: var(--color-night-ink); padding-block: var(--section-gap-l) var(--space-xl); font-size: var(--text-sm); }
 .foot a { color: var(--color-night-ink); }
 .foot a:hover { color: var(--color-focus-on-dark); }
 .foot .grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 3fr); gap: var(--gap-columns); }
@@ -128,10 +140,10 @@ section { padding-block: var(--section-gap-s); }
 .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); }
 .foot ul a { text-decoration: none; }
 .foot ul a:hover { text-decoration: underline; }
-.sources { margin-top: var(--space-2xl); border-top: 2px solid var(--color-night-ink); }
+.sources { margin-top: var(--space-4xl); border-top: 2px solid var(--color-night-ink); }
 .sources .entry { border-top: 0; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); }
 .sources .entry-fact { color: var(--color-night-ink); }
-.legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md) var(--space-lg); border-top: var(--rule-hair) solid var(--color-night-rule); padding-top: var(--space-lg); margin-top: var(--space-md); color: var(--color-night-muted); }
+.legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md) var(--space-lg); border-top: var(--rule-hair) solid var(--color-night-rule); padding-top: var(--space-lg); margin-top: var(--space-3xl); color: var(--color-night-muted); }
 .legal ul { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
 .legal ul a { white-space: nowrap; }
 

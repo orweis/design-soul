@@ -2,6 +2,8 @@
  * paper: oklch(99.3% 0.004 231) · accent: oklch(38.4% 0.075 231) · display: Archivo at width 62 to 75, weight 800 · body: Archivo at width 100 · hero: the tagline set large in the brand's teal band, the real SQLite 3.55.0 WebAssembly build in a prompt beneath it · nav: the site's own eight items on a white strip, Menu and Search as disclosures · footer: the teal band again with the three words, the nav and the real search form · imagery: the product (the engine running), captured logos, no photographs · signature: "Choose any three" in the band, with SQLite answering a query underneath
  * axes: light/grotesk-sans/cool · posture: committed (the band is a surface token, top and foot only) · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: H, the index is long and could flatten the page; set it at title size in five columns with group heads as links, so it reads as the page's body, not a sidebar */
+/* Hallmark · waive 77 · a four-row table of the 3.55.0 files sits beside the head · the files are the release a returning SQLite engineer came to download, set as rows */
+/* Hallmark · dismissed 58 · the window holds the 26 Common Links of sqlite.org, link labels counted as words; it is the index, read by scanning, not prose */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -98,7 +100,7 @@ a:hover { text-decoration-thickness: 2px; }
 .statement .body p { font-size: var(--text-lead); line-height: 1.55; max-width: 48ch; }
 
 /* the record */
-.record { padding-top: var(--section-gap-l); }
+.record { border-top: var(--rule-hair) solid var(--color-rule); }
 .record .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl) var(--gap-columns); align-items: start; }
 .record .lede { font-size: var(--text-lead); margin-top: var(--space-lg); max-width: 34ch; }
 .files { width: 100%; border-collapse: collapse; font-size: var(--text-md); }
@@ -110,7 +112,7 @@ a:hover { text-decoration-thickness: 2px; }
 .record .more { margin-top: var(--space-lg); }
 
 /* sponsors */
-.sponsors .container { border-top: var(--rule-hair) solid var(--color-rule); padding-top: var(--section-gap-s); }
+.sponsors { padding-top: var(--section-gap-l); }
 .sponsors p { font-size: var(--text-lead); margin-top: var(--space-lg); }
 .logos { list-style: none; margin: var(--space-2xl) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); align-items: center; }
 .logos a { display: flex; align-items: center; justify-content: center; height: 120px; border-radius: var(--radius-control); }
@@ -144,7 +146,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 @media (max-width: 40rem) {
   .index { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
-  .index li { font-size: var(--text-lg); white-space: nowrap; }
+  .index li { font-size: var(--text-lg); white-space: normal; }
   .index .sub { font-size: var(--text-md); }
   .hero .container { min-height: 0; padding-block: var(--space-xl) var(--space-2xl); }
   .files thead { display: none; }

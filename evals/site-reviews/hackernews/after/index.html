@@ -52,7 +52,7 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-r
 .skip:focus { top: 8px; }
 
 #hnmain {
-  width: 85%; min-width: 796px; margin: 0 auto;
+  width: 85%; min-width: min(796px, 100%); margin: 0 auto;
   background: var(--page);
 }
 
@@ -104,6 +104,7 @@ ol.stories { list-style: none; margin: 0; padding: 0; }
 .subtext {
   grid-row: 2; grid-column: 3;
   font-size: 7pt; color: var(--quiet); line-height: 1.3;
+  overflow-wrap: anywhere;
 }
 .subtext a:link, .subtext a:visited { color: var(--quiet); }
 .subtext a:hover { text-decoration: underline; }
@@ -141,6 +142,7 @@ footer input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1p
   .vote::before { inset: -10px -8px -24px -8px; }
   .story { grid-template-columns: max-content 22px minmax(0, 1fr); margin-bottom: 8px; }
   .more { padding-left: calc(2.2em + 22px); }
+  ol.stories { padding-right: 6px; }
   footer input { font-size: 16px; width: 60%; }
 }
 

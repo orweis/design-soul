@@ -2,6 +2,9 @@
  * paper: oklch(97.5% 0.004 224) · accent: oklch(49% 0.017 213) · display: Besley · body: Public Sans · hero: a headline row over a three-part strip, input on the mark's light slate, policy on paper, decision on the mark's dark slate and set largest · nav: wordmark left, project links right with two disclosures, a menu under 60rem · footer: mark, six links, legal verbatim, CNCF mark · imagery: none; the product shown as its own code and output, the OPA and adopter marks as served by the site · signature: {"allow": false} set larger than the headline
  * axes: light/roman-serif/neutral · posture: committed, the mark's two slates are surfaces (light slate = input, dark slate = decision) · contrast: pass · fold: pass · brand: Open Policy Agent (mark and slates sampled from the site's logo file, 10 Dec 2026; Inter body not carried) · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, the hero line paraphrases the docs rather than taking a new stance (no inferred belief allowed in copy); held, the decision carries the argument */
+/* Hallmark · waive 79 · the hero's visual is the decision strip below the headline, 320px tall, ending 64px above the band's foot · OPA's own input, policy and decision are the hero, so the space under the headline is filled by the product */
+/* Hallmark · dismissed 23 · the dark slate band is the mark's right half declared in the posture line as the surface meaning a decision, not an accent */
+/* Hallmark · dismissed 58 · the page total counts Rego and JSON tokens as words; the prose alone sits near 400, and every code token is the product shown verbatim */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -53,7 +56,7 @@
 .panel--decision { background: var(--color-accent); color: var(--color-accent-ink); }
 .panel--input figcaption { border-bottom: var(--rule-hair) solid var(--color-ink-2); }
 .panel--policy figcaption { border-bottom: var(--rule-hair) solid var(--color-rule); }
-.panel--decision figcaption { border-bottom: var(--rule-hair) solid var(--color-accent-muted); }
+.panel--decision figcaption { padding-inline: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-accent-muted); }
 .k { font-weight: 500; }
 .c { color: var(--color-muted); }
 .panel--input .c { color: var(--color-ink-2); }
@@ -70,7 +73,7 @@
 .strip .panel--input { border-bottom: var(--rule-hair) solid var(--color-ink-2); background: var(--color-field-2); }
 .strip .panel--policy { border: 0; }
 .strip .panel--decision { order: -1; }
-.panel .decision { padding: var(--space-md) var(--space-md) var(--space-sm); margin: 0; font: 500 var(--text-decision)/1.05 var(--font-code); letter-spacing: -0.02em; white-space: pre-wrap; }
+.panel .decision { padding: var(--space-md) var(--space-lg) var(--space-lg); margin: 0; font: 500 var(--text-decision)/1.05 var(--font-code); letter-spacing: -0.02em; white-space: pre-wrap; }
 .why { padding: 0 var(--space-md) var(--space-md); font-size: var(--text-sm); color: var(--color-accent-ink); max-width: 30ch; }
 @media (min-width: 60rem) {
   .hero { padding-block: var(--space-2xl) var(--space-2xl); }
@@ -90,7 +93,7 @@
 .band a { color: var(--color-accent-ink); }
 .band-decision { margin: 0; border-top: 2px solid var(--color-accent-ink); }
 .band-decision figcaption { padding-inline: 0; }
-.band-decision pre { margin: 0; font: 500 clamp(1.125rem, 1.4vw + 0.6rem, 1.875rem)/1.35 var(--font-code); white-space: pre-wrap; }
+.band-decision pre { margin: 0; font: 500 clamp(1rem, 1.2vw + 0.5rem, 1.625rem)/1.4 var(--font-code); white-space: pre-wrap; }
 .band-work summary { cursor: pointer; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 0.16em; }
 .band-work summary:hover { text-decoration-thickness: 2px; }
 .band-work-inner { display: grid; gap: var(--space-md); grid-template-columns: minmax(0, 1fr); margin-top: var(--space-md); }
@@ -160,3 +163,4 @@
 a:hover { text-decoration-thickness: 2px; }
 @media (prefers-reduced-motion: reduce) { .btn { transition: background-color var(--dur-short) linear; } }
 .band-work:not([open]) > .band-work-inner { display: none; }
+.foot-links a { display: inline-block; min-height: 24px; padding-block: var(--space-3xs); }

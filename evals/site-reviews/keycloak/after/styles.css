@@ -128,7 +128,7 @@ code, pre { font-family: var(--font-outlier); }
 
 /* the close: the exception, the facet block returns */
 .start { padding-block: var(--section-gap-s); }
-.start h2 { color: var(--color-on-ink); font-size: var(--text-statement); font-weight: 700; line-height: 0.95; letter-spacing: var(--tracking-display); }
+.start h2 { color: var(--color-ink); font-size: var(--text-statement); font-weight: 700; line-height: 0.95; letter-spacing: var(--tracking-display); }
 .routes { margin-top: var(--space-xl); background: var(--color-code); color: var(--color-code-ink); border-radius: var(--radius-card); padding: var(--space-md) var(--space-lg); }
 .routes table { width: 100%; border-collapse: collapse; }
 .routes th { text-align: left; font-family: var(--font-body); font-weight: 600; font-size: var(--text-md); color: var(--color-on-ink); padding: var(--space-md) var(--space-lg) var(--space-md) 0; vertical-align: top; white-space: nowrap; width: 8.5rem; }
@@ -138,7 +138,7 @@ code, pre { font-family: var(--font-outlier); }
 .routes a:hover { color: var(--color-on-ink); }
 .routes .note { display: block; margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-code-dim); }
 .start .after { margin-top: var(--space-lg); display: flex; flex-wrap: wrap; gap: var(--space-sm); }
-.start .after .btn-quiet { color: var(--color-on-ink); border-color: var(--color-on-ink); }
+.start .after .btn-quiet { color: var(--color-on-ink); border-color: var(--color-code); background: var(--color-code); }
 .start .after .btn-quiet:hover { background: var(--color-ink-2); }
 .start .btn:focus-visible { outline-color: var(--color-focus-on-ink); }
 @media (max-width: 40rem) { .routes { padding: var(--space-xs) var(--space-md); } .routes tr { display: grid; } .routes th { padding-bottom: 0; } }
@@ -156,3 +156,6 @@ code, pre { font-family: var(--font-outlier); }
 .lost { padding-block: var(--section-gap); }
 .lost h1 { font-size: var(--text-statement); font-weight: 700; line-height: 0.95; max-width: 12ch; color: var(--color-ink); }
 .lost p { margin-top: var(--space-md); font-size: var(--text-lead); }
+
+/* touch targets: standalone links get at least 24px of height (WCAG 2.2 target size) */
+.nav ul a, .nav .stars, .run a, .news a, .routes a, .colophon ul a { display: inline-block; padding-block: var(--space-2xs); }

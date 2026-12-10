@@ -1,0 +1,92 @@
+Keycloak: Open Source Identity and Access Management
+file:///home/user/design-soul/evals/site-reviews/keycloak/after/index.html
+
+Guides
+Docs
+Downloads
+Community
+Blog
+Users authenticate with Keycloak
+
+No need to deal with storing users or authenticating users.
+
+Get Started
+Download
+docker run -p 127.0.0.1:8080:8080 -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin quay.io/keycloak/keycloak:26.8.2 start-dev
+Start Keycloak on Docker
+News
+08 Dec
+Keycloak Node.js Adapter End-of-Life
+27 Nov
+Keycloak Workflows in Practice, Part 1: Automating Identity Lifecycle
+20 Nov
+Meet Keycloak at FOSDEM on Jan 30/31!
+Login once to multiple applications
+
+Your applications don’t have to deal with login forms, authenticating users, and storing users.
+
+This also applies to logout. With single-sign out, users only have to logout once to be logged-out of all applications that use Keycloak.
+
+Admin Console
+
+Administrators centrally manage all aspects of the Keycloak server.
+
+Enable and disable features
+Configure identity brokering and user federation
+Create and manage applications and services
+Define fine-grained authorization policies
+Manage users, including permissions and sessions
+Account Management Console
+
+Users manage their own accounts: update the profile, change passwords, set up two-factor authentication, manage sessions and view history. With social login or identity brokering enabled, they can link their accounts with additional providers.
+
+Identity Brokering and Social Login
+
+Enable login with social networks through the admin console by selecting the network you want to add. No code or changes to your application is required. Keycloak can also authenticate users with existing OpenID Connect or SAML 2.0 Identity Providers.
+
+User Federation
+
+Built-in support to connect to existing LDAP or Active Directory servers. You can also implement your own provider if you have users in other stores, such as a relational database.
+
+Standard Protocols
+OpenID Connect
+OAuth 2.0
+SAML 2.0
+
+Keycloak is based on standard protocols and provides support for OpenID Connect, OAuth 2.0, and SAML.
+
+Authorization Services
+
+If role based authorization doesn’t cover your needs, Keycloak provides fine-grained authorization services. Manage permissions for all your services from the admin console and define exactly the policies you need.
+
+Features
+Adapters
+Secure applications and services easily
+High Performance
+Lightweight, fast and scalable
+Clustering
+For scalability and availability
+Themes
+Customize look and feel
+Extensible
+Customize through code
+Password Policies
+Customize password policies
+Start Keycloak
+OpenJDK	bin/kc.sh start-dev
+Docker	docker run -p 127.0.0.1:8080:8080 -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin quay.io/keycloak/keycloak:26.8.2 start-dev
+Podman	podman run -p 127.0.0.1:8080:8080 -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin quay.io/keycloak/keycloak:26.8.2 start-dev
+Kubernetes	Kubernetes guide
+OpenShift	OpenShift guide
+Guides
+Downloads 26.8.2
+
+Keycloak is a Cloud Native Computing Foundation incubation project
+
+Guides
+Docs
+Downloads
+Community
+Blog
+
+© Keycloak Authors 2026. © 2026 The Linux Foundation. All rights reserved. The Linux Foundation has registered trademarks and uses trademarks. For a list of trademarks of The Linux Foundation, please see our Trademark Usage page.
