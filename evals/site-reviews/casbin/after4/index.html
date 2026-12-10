@@ -67,28 +67,20 @@
    <p class="badge">OpenSSF Best Practices: <a href="https://www.bestpractices.dev/projects/15229">Passing</a></p>
   </div>
   <div>
-   <pre class="file" aria-label="model.conf and policy.csv"><span class="l"><span class="c"># model.conf</span></span><span class="l">[request_definition]</span><span class="l">r = sub, obj, act</span><span class="l"></span><span class="l">[policy_definition]</span><span class="l">p = sub, obj, act</span><span class="l"></span><span class="l">[policy_effect]</span><span class="l">e = some(where (p.eft == allow))</span><span class="l"></span><span class="l">[matchers]</span><span class="l wide">m = r.sub == p.sub &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</span><span class="l narrow">m = r.sub == p.sub &amp;&amp; r.obj == p.obj \</span><span class="l narrow">  &amp;&amp; r.act == p.act</span><span class="l"></span><span class="l"><span class="c"># policy.csv</span></span><span class="l">p, alice, data1, read</span><span class="l">p, bob, data2, write</span></pre>
+   <pre class="file" aria-label="model.conf and policy.csv, each section with a note on what it does"><span class="l"><span class="c"># model.conf</span></span><span class="l">[request_definition]<span class="gloss">Who asks, for what, to do what.</span></span><span class="l">r = sub, obj, act</span><span class="l"></span><span class="l">[policy_definition]<span class="gloss">The shape of a rule.</span></span><span class="l">p = sub, obj, act</span><span class="l"></span><span class="l">[policy_effect]<span class="gloss">Allow if any rule allows.</span></span><span class="l">e = some(where (p.eft == allow))</span><span class="l"></span><span class="l">[matchers]<span class="gloss">When a request matches a rule.</span></span><span class="l wide">m = r.sub == p.sub &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</span><span class="l narrow">m = r.sub == p.sub &amp;&amp; r.obj == p.obj \</span><span class="l narrow">  &amp;&amp; r.act == p.act</span><span class="l"></span><span class="l"><span class="c"># policy.csv</span><span class="gloss">One rule per line.</span></span><span class="l">p, alice, data1, read</span><span class="l">p, bob, data2, write</span></pre>
    <p class="ask"><span>e.Enforce("alice", "data1", "read")</span><b>→ true</b></p>
   </div>
  </div>
 </section>
 
-<section class="beat wrap" aria-labelledby="h-parts">
- <h2 id="h-parts">Four sections decide every request.</h2>
- <div class="parts">
+<section class="after-open wrap" aria-label="A request with no rule">
+ <div class="split">
+  <div></div>
   <div>
-   <pre class="file" aria-label="The same model, section by section"><span class="l">[request_definition]</span><span class="l">r = sub, obj, act</span><span class="l"></span><span class="l">[policy_definition]</span><span class="l">p = sub, obj, act</span><span class="l"></span><span class="l">[policy_effect]</span><span class="l">e = some(where (p.eft == allow))</span><span class="l"></span><span class="l">[matchers]</span><span class="l wide">m = r.sub == p.sub &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</span><span class="l narrow">m = r.sub == p.sub &amp;&amp; r.obj == p.obj \</span><span class="l narrow">  &amp;&amp; r.act == p.act</span><span class="l"></span><span class="l"><span class="c"># policy.csv</span></span><span class="l">p, alice, data1, read</span><span class="l">p, bob, data2, write</span></pre>
    <p class="ask"><span>e.Enforce("alice", "data2", "read")</span><b>→ false</b><span class="note">No line lets alice near data2.</span></p>
-  </div>
-  <div class="notes">
-   <p style="top:28px"><b>Request</b>Who asks, for which object, to do what.</p>
-   <p style="top:118px"><b>Policy</b>The shape of a rule. Each line of policy.csv fills it.</p>
-   <p style="top:207px"><b>Effect</b>How matched rules combine. Here: allow if any rule allows.</p>
-   <p style="top:296px"><b>Matchers</b>When a request matches a rule.</p>
-   <p style="top:415px"><b>Policy lines</b>alice may read data1. bob may write data2.</p>
+   <p class="limit">That is the whole of it. Casbin does not check passwords or keep your user list; it answers one question before your code touches a resource.</p>
   </div>
  </div>
- <p class="limit">That is the whole of it. Casbin does not check passwords or keep your user list; it answers one question before your code touches a resource.</p>
 </section>
 
 <section class="beat wrap" aria-labelledby="h-roles">
@@ -161,13 +153,11 @@ new Enforcer(
  </div>
 </section>
 
-<section class="silent wrap" aria-label="Try it">
- <p>Every edit on this page, you can make in your browser.</p>
-</section>
+
 
 <section class="peak" aria-labelledby="h-editor">
  <div class="wrap">
-  <h2 id="h-editor" class="visually-hidden">The Online Editor</h2>
+  <h2 id="h-editor">Every edit on this page, you can make in your browser.</h2>
   <figure>
    <img src="assets/online_editor_homepage_preview.png" width="3834" height="1894" alt="The Apache Casbin Online Editor: an RBAC model with multiple roles, its policy, a role inheritance graph for alice, bob and cathy, a list of requests, and the enforcement result for each.">
    <figcaption>
@@ -183,7 +173,7 @@ new Enforcer(
   <h2 id="h-users">Hundreds of projects use Apache Casbin.</h2>
   <p>From Fortune 500 companies to new startups. <a href="https://casbin.apache.org/users/">See what they built.</a></p>
  </div>
- <ul class="wall"><li><img src="assets/users/aws.svg" alt="AWS" loading="lazy"></li><li><img src="assets/users/intel.png" alt="Intel RMD" loading="lazy"></li><li><img src="assets/users/vmware.png" alt="VMware Harbor" loading="lazy"></li><li><img src="assets/users/nvidia.svg" alt="NVIDIA Infra Controller" loading="lazy"></li><li><img src="assets/users/docker.png" alt="Docker" loading="lazy"></li><li><img src="assets/users/orange.png" alt="Orange Gobis" loading="lazy"></li><li><img src="assets/users/cisco.png" alt="Cisco" loading="lazy"></li><li><img src="assets/users/microsoft.png" alt="Microsoft" loading="lazy"></li><li><img src="assets/users/verizon.png" alt="Verizon" loading="lazy"></li><li><img src="assets/users/alibaba.png" alt="Alibaba" loading="lazy"></li><li><img src="assets/users/redhat.png" alt="Red Hat" loading="lazy"></li><li><img src="assets/users/tencent.png" alt="Tencent" loading="lazy"></li><li><img src="assets/users/eth.png" alt="ETH Zurich" loading="lazy"></li><li><img src="assets/users/t-mobile.png" alt="T-Mobile" loading="lazy"></li><li><img src="assets/users/ibm.png" alt="IBM" loading="lazy"></li><li><img src="assets/users/f5.png" alt="F5" loading="lazy"></li><li><img src="assets/users/bose.png" alt="Bose" loading="lazy"></li><li><img src="assets/users/rspacex.png" alt="r/SpaceX" loading="lazy"></li><li><img src="assets/users/elastic.png" alt="Elastic" loading="lazy"></li><li><img src="assets/users/honeywell.png" alt="Honeywell" loading="lazy"></li><li><img src="assets/users/hpe.png" alt="HPE" loading="lazy"></li><li><img src="assets/users/se.png" alt="Schneider Electric" loading="lazy"></li><li><img src="assets/users/siemens.png" alt="Siemens" loading="lazy"></li><li><img src="assets/users/musma.png" alt="Musma" loading="lazy"></li><li><img src="assets/users/jdlt.png" alt="Jdlt" loading="lazy"></li><li><img src="assets/users/360.png" alt="360" loading="lazy"></li><li><img src="assets/users/bytebase.png" alt="Bytebase" loading="lazy"></li><li><img src="assets/users/zilliz.png" alt="Zilliz" loading="lazy"></li><li><img src="assets/users/ontario.png" alt="Ontario Government" loading="lazy"></li><li><img src="assets/users/pulsar.png" alt="Apache Pulsar" loading="lazy"></li><li><img src="assets/users/coinbase.png" alt="Coinbase" loading="lazy"></li><li><img src="assets/users/superplane.png" alt="Superplane" loading="lazy"></li><li><img src="assets/users/bloom-housing.png" alt="Bloom Housing" loading="lazy"></li><li><img src="assets/users/sphereon.svg" alt="Sphereon" loading="lazy"></li></ul>
+ <ul class="wall"><li><img src="assets/users/trim/aws.png" alt="AWS" width="65" height="39" loading="lazy"></li><li><img src="assets/users/trim/intel.png" alt="Intel RMD" width="61" height="41" loading="lazy"></li><li><img src="assets/users/trim/vmware.png" alt="VMware Harbor" width="126" height="20" loading="lazy"></li><li><img src="assets/users/trim/nvidia.png" alt="NVIDIA Infra Controller" width="58" height="43" loading="lazy"></li><li><img src="assets/users/trim/docker.png" alt="Docker" width="55" height="46" loading="lazy"></li><li><img src="assets/users/trim/orange.png" alt="Orange Gobis" width="50" height="50" loading="lazy"></li><li><img src="assets/users/trim/cisco.png" alt="Cisco" width="69" height="36" loading="lazy"></li><li><img src="assets/users/trim/microsoft.png" alt="Microsoft" width="36" height="50" loading="lazy"></li><li><img src="assets/users/trim/verizon.png" alt="Verizon" width="106" height="24" loading="lazy"></li><li><img src="assets/users/trim/alibaba.png" alt="Alibaba" width="75" height="33" loading="lazy"></li><li><img src="assets/users/trim/redhat.png" alt="Red Hat" width="42" height="50" loading="lazy"></li><li><img src="assets/users/trim/tencent.png" alt="Tencent" width="120" height="21" loading="lazy"></li><li><img src="assets/users/trim/eth.png" alt="ETH Zurich" width="123" height="20" loading="lazy"></li><li><img src="assets/users/trim/t-mobile.png" alt="T-Mobile" width="48" height="50" loading="lazy"></li><li><img src="assets/users/trim/ibm.png" alt="IBM" width="81" height="31" loading="lazy"></li><li><img src="assets/users/trim/f5.png" alt="F5" width="50" height="50" loading="lazy"></li><li><img src="assets/users/trim/bose.png" alt="Bose" width="143" height="18" loading="lazy"></li><li><img src="assets/users/trim/elastic.png" alt="Elastic" width="42" height="50" loading="lazy"></li><li><img src="assets/users/trim/honeywell.png" alt="Honeywell" width="115" height="22" loading="lazy"></li><li><img src="assets/users/trim/hpe.png" alt="HPE" width="77" height="32" loading="lazy"></li><li><img src="assets/users/trim/se.png" alt="Schneider Electric" width="50" height="50" loading="lazy"></li><li><img src="assets/users/trim/siemens.png" alt="Siemens" width="125" height="20" loading="lazy"></li><li><img src="assets/users/trim/musma.png" alt="Musma" width="129" height="19" loading="lazy"></li><li><img src="assets/users/trim/jdlt.png" alt="Jdlt" width="58" height="43" loading="lazy"></li><li><img src="assets/users/trim/360.png" alt="360" width="94" height="26" loading="lazy"></li><li><img src="assets/users/trim/bytebase.png" alt="Bytebase" width="108" height="23" loading="lazy"></li><li><img src="assets/users/trim/zilliz.png" alt="Zilliz" width="78" height="32" loading="lazy"></li><li><img src="assets/users/trim/ontario.png" alt="Ontario Government" width="50" height="50" loading="lazy"></li><li><img src="assets/users/trim/pulsar.png" alt="Apache Pulsar" width="113" height="22" loading="lazy"></li><li><img src="assets/users/trim/coinbase.png" alt="Coinbase" width="50" height="50" loading="lazy"></li><li><img src="assets/users/trim/superplane.png" alt="Superplane" width="50" height="50" loading="lazy"></li><li><img src="assets/users/trim/bloom-housing.png" alt="Bloom Housing" width="54" height="46" loading="lazy"></li><li><img src="assets/users/trim/sphereon.png" alt="Sphereon" width="108" height="23" loading="lazy"></li></ul>
 </section>
 
 <section class="beat end wrap" aria-labelledby="h-end">
@@ -199,8 +189,8 @@ new Enforcer(
    </div>
   </div>
   <div>
-   <pre class="file" aria-label="The final model and policy; every line added on this page is marked with a plus"><span class="l"><span class="c"># model.conf</span></span><span class="l">[request_definition]</span><span class="l">r = sub, obj, act</span><span class="l"></span><span class="l">[policy_definition]</span><span class="l">p = sub, obj, act</span><span class="l"></span><span class="l add">[role_definition]</span><span class="l add">g = _, _</span><span class="l"></span><span class="l">[policy_effect]</span><span class="l">e = some(where (p.eft == allow))</span><span class="l"></span><span class="l">[matchers]</span><span class="l add wide">m = g(r.sub, p.sub) &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</span><span class="l add narrow">m = g(r.sub, p.sub) &amp;&amp; r.obj == p.obj \</span><span class="l add narrow">  &amp;&amp; r.act == p.act</span><span class="l"></span><span class="l"><span class="c"># policy.csv</span></span><span class="l">p, alice, data1, read</span><span class="l">p, bob, data2, write</span><span class="l add">p, data2_admin, data2, read</span><span class="l add">g, alice, data2_admin</span></pre>
-   <p class="ask"><span>e.Enforce("alice", "data2", "read")</span><b>→ true</b></p>
+   <pre class="file" aria-label="The five lines this page added; nothing else in the model or your program changed"><span class="l"><span class="c"># model.conf, added and changed</span></span><span class="l add">[role_definition]</span><span class="l add">g = _, _</span><span class="l add wide">m = g(r.sub, p.sub) &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</span><span class="l add narrow">m = g(r.sub, p.sub) &amp;&amp; r.obj == p.obj \</span><span class="l add narrow">  &amp;&amp; r.act == p.act</span><span class="l"></span><span class="l"><span class="c"># policy.csv, added</span></span><span class="l add">p, data2_admin, data2, read</span><span class="l add">g, alice, data2_admin</span></pre>
+   <p class="ask"><span>e.Enforce("alice", "data2", "read")</span><b>→ true</b><span class="note">The one call your program makes, unchanged since the first line.</span></p>
   </div>
  </div>
 </section>

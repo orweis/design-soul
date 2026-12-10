@@ -79,7 +79,7 @@ The one fact true here and of no rival: OPA is a general-purpose decision point 
 
 This skill's habits the chosen idea uses, and the subject's reason for each:
 - Code shown as evidence: yes, but it is the subject's own working policies, evaluated live; prose, headings and navigation are in a text face, mono only for Rego, JSON and results.
-- A vertical line: yes, but not on the left edge and with no dots. It is the PEP/PDP boundary the docs draw, set at the 7/12 line; things cross it.
+- A vertical line: yes, but not on the left edge and with no dots. It is the PEP/PDP boundary the docs draw, set at the 5/12 line; things cross it.
 - No dark cut (the only ground change I add is a pale tint at the peak). No giant word. No struck list. Pictures: the real video thumbnail, the logos, the mark, and the decision diagram drawn in code.
 - Hallmark "Spent" check: "a hue picked for the category (blue for software)": the blue is OPA's own `--ifm-color-primary-dark` #306cce, kept from the Keep list. "Mono labels": avoided; the seam labels are in the text face.
 
@@ -88,7 +88,7 @@ Chosen, and what it did with the middle frame: A. In C's middle frame the three 
 
 ## 3. The rules
 
-- Shape: the seam, one vertical hairline at 7/12 of the width, from first screen to footer. Left of it: what asks and enforces (your service, the proxy, the cluster, the agent, the visitor). Right of it: what OPA decides (policy, decision).
+- Shape: the seam, one vertical hairline at 5/12 of the width (moved from 7/12 at build: the decide side holds the code and needs the room), from first screen to footer. Left of it: what asks and enforces (your service, the proxy, the cluster, the agent, the visitor). Right of it: what OPA decides (policy, decision).
 - Behaviour: things cross the seam. A query crosses rightwards as a short arrow; the answer comes back on OPA's side in the signal colour. Every section's hand-over is a crossing.
 - Limit: one text family (Public Sans, the US government's open face, chosen because policy is an institution's word and the face reads as plain administration; Hallmark has no theme using it) and one mono (JetBrains Mono) for Rego, JSON and results only. Ink, paper, OPA blue, one refusal red. No cards, no icons, no shadows, no gradients, no dark band, no carousel.
 - Signal: OPA blue #306cce means "OPA's answer" (decision values, and the Evaluate control that asks for one). Refusal red #b3261e only for a deny reason or `false`. Links are ink, underlined.
@@ -152,7 +152,67 @@ First frame and last frame, as a pair, at the same weight: first: "Open Policy A
 
 ### Space
 
-(filled in step 5)
+First-screen studies made (three arrangements), and the one chosen: `studies/s1` (headline left, policy right of the seam, marks across the foot), `s2` (headline across the top, the decision drawn across the bottom: five masses, dispersed), `s3` (small headline, the answer set huge on the right: a clear figure but the giant-word habit). Kept s1, with the answer enlarged from s3 to 36px (not giant), and the policy dropped so its answer sits level with the Evaluate button on the ask side, which put the one emptiness in the upper right, beside the seam, from the header down to the policy.
+Grid: ask | crossing | decide = 5fr | 128px | 7fr. Three vertical lines: the ask edge (64px), the seam, the decide edge (seam + 64px).
+Distance tiers (inside a unit / between units / between sections): 8 / 24 / 64-112, beats 160 (20x the unit tier).
+Type stance (one size / two far apart / calm headline) and the sizes: calm headline. 48px headline, 34px section heads, 17px body, 13px code, the answer 36px in mono. Public Sans and JetBrains Mono, ligatures off in code.
+First screen: figure is the headline mass with the answer opposite it across the seam; emptiness upper right; order: headline, answer, Evaluate and the input, the marks.
+
+## 5. Build
+
+Rough pass (whole page, real headings, blocks at true size): what the strip showed, what moved: `studies/rough-*`. The strip moved (open, open, dense, dense, silent, tint, medium, open) but three things were wrong. (1) Every ask column was drawn in a box: a class clash with the header's "Ask AI" button; renamed. (2) The three layer rows were the same height on the same pitch: frames 3 and 4 interchangeable. I tightened the first two rows, opened a gap before Kubernetes and set its answer in the text face at 28px, so the turn (the first answer that is a sentence) shows as a change of scale. (3) The query arrow in the first screen pointed at blank space; Evaluate moved to the ask side (the asker sends) and the answer was dropped level with it. Also: a 304px dead band above the silent sentence closed to 96px; the silent sentence moved to the decide side (it is OPA's sentence), leaving the ask side as its field.
+Builder, and its findings that were overridden: Hallmark 2.0.0, custom route (no deal). Stamp and critique lines at the top of `after4/style.css`. Its scaffold tokens were not imported; the page carries its own tokens at :root and the Floor's base rules (overflow-x clip, focus-visible, reduced motion, tokens-only colour).
+
+| Builder finding | Why the subject wins |
+|---|---|
+| FAIL 19 buzzword "streamlines" | the owner's own lede sentence, kept verbatim |
+| FAIL 58 183 words on one screen (frame 3, the layers) | the words are real policies and inputs shown as evidence; builders.md: code shown as evidence is a picture |
+| FAIL 58 hero carries 3 text blocks before its actions | the third block is the working input form: the tool is the hero |
+| WARN 58 h1 13 words, hero paragraph 19 words | the h1 carries the idea's two facts (decides; every layer); the paragraph is the owner's |
+| REFLEX 39b inputs 36px | app-UI controls inside a working form; Evaluate buttons are 44px |
+| REFLEX 49b KubeCon link wraps at 320px | the owner's event title; wrapping is acceptable |
+| REFLEX 77 thin sections (beat 2, silent beat) | planned: the empty decide side is the "before OPA" state; the silent beat is one sentence |
+| REFLEX 78 section heads 34px under a 48px hero | calm-headline stance from the score |
+| WARN F1 straight quotes | they are JSON |
+| Fixed: focus ring on the orange bar, skip link offset, meta description, pure white, 22 off-scale spacings, disabled state, eyebrow above the peak heading, unthemed selection/scrollbar/caret, section labels promoted to h3 | |
+
+## 6. Look again
+
+| Run | What the squint showed | What the strip showed | What changed |
+|---|---|---|---|
+| rough | four masses: boxed ask columns made every block a card | moves, but frames 3 and 4 identical; dead band before the silent beat | class clash fixed; layer rows varied; gap closed; silent line moved to the decide side |
+| 2 | headline left, policy right, answer floating mid-right; arrow pointing at nothing | as rough, minus the boxes | Evaluate moved to the ask side; answer aligned with it; logos re-weighted per mark; ligatures off |
+| 3 (final) | two masses: headline left, policy and answer lower right; quiet upper right | frame 1 open, 2 open, 3-4 dense (layers), 5 tint (peak), 6 the full-width refusal and the claims, 7 the ending. Turn: Kubernetes row (frame 4). Peak: frame 5-6. One ground change (the peak tint). | phone: removed the desktop offset that left a blank screen under the form; marks no longer collide at 390 |
+
+Readings at the end: consolidation 0.31, largest quiet rectangle 0.21, 2 masses, display:body 3.7, 7 type sizes on the first screen (13-48; the mono sizes inflate it), value range 0.04, density range 0.16, 1 ground change, section height variation 0.57, left edges [3,1,2,2,2,3,5] (frame 7: ending + footer, where the door icons add an edge), no dead gaps, no phone overflow. The phone header is one row of 60px; look.js reports 113px because it counts the survey bar above it.
+
+Self-check (not fresh eyes; questions 2, 3, 6, 7 read cold from the strip):
+- Reach: the seam is visible in frames 1 to 6 and in the ending; frames 3 and 4 still read alike even after the change.
+- Figure: frame 1 yes (headline vs answer); frame 3 none dominant (two equal rows); frame 6 the red refusal lines.
+- Tempo: moves; the peak is findable without reading (the only tint and the only full-width red); the turn is not findable without reading.
+- Ending: same headline size and position as the first frame, but the right side (three doors) is lighter than the policy it answers; it shares its frame with the claims above.
+
+## 7. Fresh eyes
+
+| Round | Their word | Three changes | Thing to protect | What I did |
+|---|---|---|---|---|
+| 1 | not run, packet ready | | | packet in `design-soul-4/critique/` |
+
+## 8. Finish and summary
+
+True / Kept / Readable / Whole, with what was found:
+- True: every quoted sentence is the owner's (home page, /docs, /docs/philosophy, /docs/agent-tool-calling). Every answer on the page was returned by play.openpolicyagent.org/v1/data for the input shown, and the page asks the same service again when Evaluate is pressed (checked: 1200 returns `{"allow": false}`; no Bash, https URL and WebSearch with 25 results returns `["WebSearch cannot load more than 10 results"]`; with 5 results, the empty set). Two short explanations were written by me ("Alice is not the owner, and no method was sent." "A GET to the root path is public, whoever sends it."): both follow from the policy and input shown. No numbers that change. No drawings, no made pictures, no redrawn logos.
+- Kept: every Keep item present. The sixteen marks are in the first screen's foot, as before (the second row now sits at the fold line at 1440x900, slightly lower than on the old page). The tabs are gone: all four examples are shown. The three icon images are retired, replaced by the seam crossing. "Get started" kept as the owner's link label.
+- Readable: body ink on paper well over 4.5:1; refusal red #b3261e on paper and on the peak tint over 4.5:1; focus ring visible on every control including the orange bar; headings in order (h1, h2, h3); reduced motion: there is no motion. Phone: no overflow, header one row, all links in the menu, tap targets 44px on buttons, 36px on form fields.
+- Whole: renders from its own folder; fonts from Google Fonts; the Evaluate buttons need the network (the Playground); without it the page shows the recorded answers and says the Playground could not be reached.
+
+The idea in one sentence: OPA splits the decision from the software that enforces it, so the page is cut by one seam: what asks on one side, OPA's answer on the other, at every layer of the stack.
+Rules: shape, the seam at 5/12; behaviour, the query crosses it as an arrow; limit, one text face and one mono, ink, paper, OPA blue, refusal red, no cards, icons, shadows or gradients; signal, blue is OPA allowing and red is OPA refusing; voice, OPA's docs voice: "Your service asks. OPA decides. Your service enforces."
+Story: once policy lived inside each service; every day each layer rewrote it; until OPA took the decision out; because of that one language decides at every layer (application, Envoy, Kubernetes); until finally the answer is more than yes or no (the agent's refused tool calls, which the visitor can change and re-evaluate); ever since, the first policy is yours to write. Turn: the Kubernetes row (the thing held back: the answer becomes a sentence). Peak: the agent tool calls (the one thing the visitor can work, and the one rule break: the reasons run full width across the seam).
+Kept, cut or merged, and why: kept every control, the survey bar, the KubeCon link, the sixteen marks, CNCF, the owner's lede and feature sentences, the video (now its real thumbnail as a link, not an embed), the three community doors and the legal text. Cut the four-adjective heading and the tab strip (all examples shown instead). Merged the icon paragraphs with the video into one "prove" beat; retired the clip-art icons.
+What fresh eyes said, and what changed: not run, packet ready (`design-soul-4/critique/`).
+Made pictures and their prompts: none. Real files only: OPA mark, sixteen organisation SVGs, CNCF SVGs, GitHub and Slack PNGs, the YouTube thumbnail of the OPA Introduction.
+Not checked, placeholders, and what I am unsure of: no fresh eyes yet; the Search and Ask AI controls link to the docs instead of opening their widgets (pagefind and kapa cannot run in a concept); the dropdown lists under Resources and Projects hold only the links found in the home page markup, and the live menus may have more; the theme toggle stores a choice in localStorage; screen-reader pass not done; no test in Safari or Firefox; the logos are unlabelled as on the old page, and I did not verify every organisation against ADOPTERS.md (ten of sixteen appear there); the agent example's third tool call (WebSearch) is taken from the agent docs page, not the home page.
 
 ### What the visitor is shown
 
