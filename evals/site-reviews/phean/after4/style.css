@@ -87,7 +87,7 @@ a:hover { text-decoration-thickness: 2px; }
 .marks .fine { grid-column: 2; font-size: 0.8125rem; color: var(--color-muted); margin-top: var(--space-lg); max-width: 60ch; }
 
 /* ---------- 3. the name ---------- */
-.name { padding: var(--section) 0 0; }
+.name { padding: var(--space-4xl) 0 0; }
 .name .wrap:first-child { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 0 var(--space-3xl); }
 .name p + p { margin-top: var(--space-md); }
 .loop { position: relative; margin-top: var(--space-3xl); height: 420px; }
@@ -134,8 +134,6 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* ---------- 5. handoffs (the day turning) ---------- */
 .hand { margin-top: 0; padding: var(--section) 0 var(--space-3xl); background: linear-gradient(var(--color-paper), var(--color-paper-3) 120px); }
-.hand .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 var(--space-3xl); }
-.hand .lede { margin-top: var(--space-lg); }
 .steps { list-style: none; padding: 0; margin: var(--space-2xl) 0 0; counter-reset: s; }
 .steps li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 var(--space-sm); padding-bottom: var(--space-lg); }
 .steps .k { font-family: var(--font-display); font-weight: 700; color: var(--color-muted); }
@@ -361,3 +359,33 @@ a:hover { text-decoration-thickness: 2px; }
 .dn .state { font-size: 0.8125rem; color: var(--color-on-dark-2); display: inline-flex; margin-top: var(--space-2xs); }
 .dn .state::before { background: var(--color-done); }
 @media (max-width: 60rem) { .payload { white-space: pre-wrap; overflow-wrap: anywhere; } .tl .tr { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); } .tl .now { display: none; } }
+
+/* revision: the handoff as one relay, each step beside the message it produces */
+.hhead { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 0 var(--space-3xl); align-items: end; }
+.relay { list-style: none; margin: var(--space-3xl) 0 0; padding: 0; }
+.relay > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 var(--space-3xl); }
+.relay .st { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 var(--space-sm); padding: var(--space-lg) 0 var(--space-md); border-top: 1px solid var(--color-hill-line); }
+.relay > li:first-child .st { border-top: 0; padding-top: var(--space-3xl); }
+.relay .k { font-family: var(--font-display); font-weight: 700; color: var(--color-muted); font-size: 1.125rem; }
+.relay b { display: block; font-weight: 600; }
+.relay .d { display: block; font-size: 0.9375rem; color: var(--color-ink-2); margin-top: var(--space-3xs); }
+.relay .stg { display: inline-block; margin-top: var(--space-xs); font-size: 0.8125rem; color: var(--color-muted); }
+.relay .cc { background: var(--color-card); padding: var(--space-xs) var(--space-lg) var(--space-sm); display: flex; flex-direction: column; justify-content: center; }
+.relay .cc.first { border-radius: var(--radius) var(--radius) 0 0; padding-top: var(--space-lg); }
+.relay .cc.last { border-radius: 0 0 var(--radius) var(--radius); padding-bottom: var(--space-lg); box-shadow: var(--shadow-soft); }
+.relay .cc .msg { margin-top: 0; }
+.hand .sample { margin-left: calc(5 / 12 * 100% + var(--space-3xl) * 7 / 12); }
+.teams { margin-top: var(--space-3xl); }
+.teams h3 { font-size: 1.25rem; max-width: none; }
+.teams ul { list-style: none; padding: 0; margin: var(--space-lg) 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 var(--space-lg); }
+.teams a { display: flex; align-items: center; min-height: 64px; padding-top: var(--space-sm); border-top: 2px solid var(--color-hill); font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; color: var(--color-ink); text-decoration: none; }
+.teams a:hover { color: var(--color-accent); border-top-color: var(--color-accent); }
+@media (max-width: 60rem) {
+  .hhead, .relay > li { grid-template-columns: minmax(0, 1fr); }
+  .relay .st { border-top: 0; padding: var(--space-lg) 0 var(--space-xs); }
+  .relay > li:first-child .st { padding-top: 0; }
+  .relay .cc { border-radius: var(--radius) !important; padding: var(--space-sm) var(--space-md); }
+  .hand .sample { margin-left: 0; }
+  .teams ul { grid-template-columns: minmax(0, 1fr); }
+  .teams a { min-height: 48px; }
+}

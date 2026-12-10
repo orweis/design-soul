@@ -198,9 +198,33 @@ Self-check, since fresh eyes are not run yet (critique.md, questions 2, 3, 6 and
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run, packet ready | | | |
+| 1 | poster (overall 6; against the old page: better, not much better) | 1. Draw the margin idea, don't caption it: recrop the paper to its left half at about twice the scale so the stamp reads, soften the PDF's link boxes, set the codes down the page in the stamp's face and grey at one size, put a stamp-style mark beside About in place of the wrapping URL paths. 2. Cut the index toward the old density: collapse the doubled group/archive heads, set sub-codes in front of their names, group the one-line archives as a compact list, aim for Physics and Mathematics in about 1.5 screens. 3. Fewer first-screen edges (align the group row with the intro); on the phone put the browse form under Advanced search and the paper below it with its title; end by answering the top at section weight, using only facts already on the page. | The first paper, arXiv:0704.0001, and its caption | See "Revision 1" below |
 
-Packet: `design-soul-4/critique/` (fold, full, mobile, squint, strip; `before/` with the same five for the live page; `what-it-is.txt`).
+Packet: `design-soul-4/critique/` (fold, full, mobile, squint, strip; `before/` with the same five for the live page; `what-it-is.txt`). Critic's answers: `design-soul-4/critique/round-1.md`. Draft captures kept in `design-soul-4/draft/`.
+
+### Revision 1
+
+The idea is restated so that it can be drawn: **the class is stamped up the margin of every paper, so the home page is that margin.** The paper's margin and the page's margin are now the same column.
+
+Changed, first screen first:
+- The paper is re-rendered from the same PDF with `pdftoppm -hide-annotations`. This drops the viewer's red and cyan link boxes (hyperref annotations, not printed content). Every word and mark printed on the page is unchanged. On desktop it is cropped to the left 1000 of 1700 px, from the title to the PACS line, and shown at 0.32 of 200 dpi, against 0.25 before. The stamp glyphs went from about 10 px to about 14 to 17 px, and the stamp reads at a glance. On the phone it is the full-width page, title included.
+- One page grid, margin and body: a 320 px margin column (48 to 368) and a body that starts at 392. The paper sits in the margin column at the screen edge. The tagline, search, browse form, the group row (now link blue) and every group head and archive name start on the body line. First-screen left edges went from 5 to 3. Consolidation 0.16 to 0.24, largest quiet rectangle 0.11 to 0.16. The empty area is now one block: the lower right of the first screen, under the browse form.
+- Every code is set in the stamp's way: IBM Plex Serif (arXiv's own serif; the PDF stamp is a Times-style serif), Library Grey, one size (15 px). Archive codes sit in the margin in brackets, `[astro-ph]`, right-aligned against the body, as on the paper. Subject-class codes sit directly before their names (`astro-ph.GA Astrophysics of Galaxies`) under a hanging indent, in three columns. Plex Mono is gone. Families: Plex Sans and Plex Serif.
+- Doubled heads are collapsed. The seven single-archive groups have one head (Mathematics, linked to the archive) with `[math]` in the margin on its baseline, then new, recent, search and detailed description on one line. Computer Science keeps "Computing Research Repository" as a small line, because that name differs from the group's. Physics keeps its group head over its 13 archives.
+- One-line archives (gr-qc to math-ph, nucl-ex, nucl-th) are a compact list: 16 px regular, rows 2 px apart. Archives with subject classes are 18 px semibold, so the two are no longer read as peers.
+- Tiers tightened: group gap 96 to 64, archive gap 28 to 16. Page length went from 5.7 to 5.1 screens.
+- Phone: the browse form is back under Advanced search, then the schedule line, then the paper with its title, then the caption. In the index the bracketed code sits beside each archive name, and subject lists use the full width.
+- The ending. "About arXiv" is now the footer's head at group weight (30 px), with one sentence at the tagline's size: "Every paper is announced with an identifier of the form arXiv:YYMM.NNNNN and its class, as arXiv:0704.0001 [hep-ph] was." The four About links are at 20 px. The stamp's form, `arXiv:YYMM.NNNNNv1 [class] date`, runs up the left screen edge in the stamp's serif and grey, where the paper's stamp ran in the first screen. The URL paths, and their mid-word wrap, are gone.
+
+Declined, in writing:
+- **Four columns of sub-codes and "the old page's density" (Physics and Mathematics in about 1.5 screens).** Not met. The page is 5.1 screens against the old 1.8. Physics runs from y about 880 to about 2050, and Mathematics ends about 2500. Showing a code beside each of 146 subject names costs width, and four columns in a 1000 px body wrap most names. I kept three columns and cut the gaps instead. The density the old page got from run-on paragraphs is what hid the codes, and the codes are the idea.
+- **Using the stamp's own face (Times).** Plex Serif is used instead, because it is arXiv's brand serif and avoids a third, unbranded family.
+- **Anything new in the ending.** No new fact was added. The sentence uses the identifier form from arXiv's help page and the identifier and class already shown in the first screen.
+- **The remark about the "Unofficial design concept" line.** The trial brief requires the line, so it stays.
+
+Not done: the critic's note that the group row "has no clear sign it can be clicked" is answered only by colour (it is now link blue), not by underlines.
+
+Self-check of the revision (not evidence): the strip is 5 frames; the margin column is visible in each; frame 5's vertical stamp mirrors frame 1's paper stamp at the same screen edge. Frames 2 to 4 are still one texture (density range 0.15); a list page.
 
 ## 8. Finish and summary
 
@@ -210,8 +234,11 @@ True / Kept / Readable / Whole, with what was found:
 - Readable: contrast on #fffefc, computed: ink #1c1a17 17.2:1, links #1f5e96 6.7:1, codes at rest #6b6459 5.8:1, red #aa142d 7.3:1; header links #faf9f7 on #1c1a17 16.5:1. Focus visible. Headings in order: a visually hidden h1 ("arXiv e-Print archive", the old page's title), then one h2 per group. Phone: header one row 52 px, no overflow, controls 44 px or more; subject links on the phone are 26 px rows (below 44 px tap targets: same as the old page, not fixed).
 - Whole: renders from `after4/` (tokens.css, base.css, page.css, assets/). Fonts load from Google Fonts. Hallmark lint run six times: 24 FAIL 20 REFLEX 2 WARN 2 NOTE, then 8 FAIL 2 REFLEX (spacing tokens it reported only after the first batch), then 0 FAIL 2 REFLEX 1 WARN 2 NOTE twice, then 1 FAIL (44d: the visually hidden h1 sat at the screen edge at 1920) and 0 FAIL 2 REFLEX 1 WARN 2 NOTE after moving it. Remaining findings are the overrides in step 5. The lint writes `.hallmark/shots/` inside `after4/`. No notes to self on the page.
 
-The idea in one sentence: readers know arXiv by its class codes, so the home page is the index filed by those codes, every row hung from its code, and the one picture is a real paper with its class stamped up the margin.
+The idea in one sentence (after revision 1): every paper carries its class stamped up its margin, so the home page is that margin. Every subject is filed beside its code, set as the stamp is set, beside the real paper at the top and the stamp's form at the end.
 Kept, cut or merged, and why: everything kept (see Kept); the search box and the header's search merged into one tools block; About arXiv became the last filed group. Nothing cut except the word "includes:".
-What fresh eyes said, and what changed: not run, packet ready.
-Made pictures and their prompts: none. One real picture: the first page of arXiv:0704.0001v1, rendered from its PDF.
+What fresh eyes said, and what changed: round 1 said *poster*, overall 6, better than the old page but not much better; protect the first paper and its caption. Revised once (see Revision 1): the margin drawn down the page in the stamp's face, the paper recropped so the stamp reads, doubled heads collapsed, the phone's browse form restored to the first screen, and the ending answering the top with the stamp's form at the same screen edge. A second critic has not yet seen the revision.
+Made pictures and their prompts: none. One real picture: the first page of arXiv:0704.0001v1, rendered from its PDF (revision 1: rendered without link annotation boxes, in two crops, desktop margin half and phone full width).
 Not checked, placeholders, and what I am unsure of: no fresh eyes yet. Not checked on Safari or Firefox (the phone subject list uses CSS subgrid). Not checked with a screen reader. Tablet widths (600 to 960) only by the CSS, not captured. I am unsure the first screen has one figure (the squint says two masses), and unsure that a restraint job should add a picture at all; the skill's "show the thing itself" pulled one way and "a restraint job adds no device" the other.
+
+Revision 1 readings: 5.1 screens. First screen: consolidation 0.24, largest quiet rectangle 0.16, two masses. Left edges per screen [3,2,2,2,1]. Density range 0.15. Longest : median pause 2. No dead gaps. Phone: header 52 px, overflow 0. Faces: IBM Plex Sans and IBM Plex Serif, both loaded. Hallmark lint, 4 runs in the revision, ending at 0 FAIL, 32 REFLEX, 1 WARN, 2 NOTE. 29 of the 32 REFLEX are 49b (a subject link wraps to two lines at 1280: waived, owner's names in a three-column index under a hanging indent); 59 and 78 are the list-page overrides already recorded. WARN 77, NOTE 58 (twice): as before. Fixed in the revision: F19 (four weights, now three) and a 24b off-scale margin.
+Not checked after the revision: Safari and Firefox (`:not(.single *)` and the subgrid are gone; the phone uses flex), screen reader, tablet widths 960 to 1200 (a narrower margin rule exists for them but was not captured).
