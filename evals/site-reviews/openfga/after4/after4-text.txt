@@ -12,6 +12,7 @@ Twitter
 CNCF Slack
 Ask AI
 Quick start
+OpenFGA
 Fine-Grained Authorization
 
 OpenFGA is an open-source authorization solution that allows developers to build granular access control using an easy-to-read modeling language and friendly APIs.
@@ -33,7 +34,7 @@ user:*
 An example: the Google Drive store from the project’s samples. Each named dot is a user, a group, a folder or a document. Each line is one relationship.
 Write down who relates to what.
 
-Each line in that drawing is a relationship tuple: a user, a relation, an object. These nine are the whole store. The approach comes from Google’s Zanzibar paper: relationship-based access control, which also covers role-based and attribute-based cases.
+Each line in that drawing is a relationship tuple: a user, a relation, an object. These nine are the whole store. The approach comes from Google’s Zanzibar paper: relationship-based access control, which also covers role-based and attribute-based cases. The language is powerful enough for engineers, and friendly enough for the rest of your team.
 
 Anne is a member of the Contoso group
 user:anne
@@ -88,27 +89,22 @@ Anne owns the Product 2021 folder, so she can write the 2021 roadmap.
 can_write: true
 Beth only views the roadmap, so she cannot change its owner.
 can_change_owner: false
-
-Powerful enough for engineers, and friendly enough for the rest of your team to read.
-
 Does user U have relation R with object O?
 
-OpenFGA answers by following the path.
-
-To decide whether Charles can read the 2021 roadmap, it walks three relationships.
+OpenFGA answers by following the path. To decide whether Charles can read the 2021 roadmap, it walks three relationships.
 
 user:charles
 group:fabrikam
+folder:product-2021
+doc:2021-roadmap
+allowed: true
 Charles is a member of Fabrikam.
 user:charles member group:fabrikam
-folder:product-2021
 Fabrikam’s members view the folder.
 group:fabrikam#member viewer folder:product-2021
-doc:2021-roadmap
 The folder holds the roadmap, and its viewers can read what it holds.
 folder:product-2021 parent doc:2021-roadmap
 can_read: … viewer from parent
-allowed: true
 Ask the same question from your code.
 
 SDKs for Java, .NET, JavaScript, Go and Python call one server over HTTP or gRPC. It is designed to answer check calls in milliseconds, for a hobby project or a platform at global scale.
@@ -129,7 +125,7 @@ OpenFGA server
 Postgres
 MySQL
 SQLite
-Built in the open, and run by these teams.
+Built in the open.
 
 OpenFGA is a Cloud Native Computing Foundation project: accepted on 14 September 2022, incubating since 28 October 2025. Anyone can propose a change through the RFC process, read the governance model and follow the public roadmap.
 
@@ -137,6 +133,8 @@ OpenFGA is a Cloud Native Computing Foundation project: accepted on 14 September
 
 Learn how to get involved
 Join the Slack and GitHub community
+
+Adopted by teams at
 
 Ask it on your own machine.
 

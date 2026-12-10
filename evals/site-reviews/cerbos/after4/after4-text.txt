@@ -20,6 +20,13 @@ Govern every action.
 
 Enforce fine-grained, contextual, and continuous authorization across applications, gateways, workloads, and AI agents.
 
+Your IdP says who.
+Your IGA gives roles.
+Cerbos decides
+what they do.
+
+Three example requests, three answers:
+
 Customer
 Account
 view
@@ -31,13 +38,6 @@ Transfer
 approve
 Book a demo
 Try Cerbos
-
-Three example requests, three answers.
-
-Your IdP says who.
-Your IGA gives roles.
-Cerbos decides
-what they do.
 
 In production at
 
@@ -62,7 +62,7 @@ await cerbos.isAllowed({
 });
 One call, after. Replace scattered if-statements with a single function call.
 
-The code on this screen is an example.
+Example code.
 
 For security teams
 
@@ -93,9 +93,6 @@ Cerbos controls what identities actually do at the resource level, at runtime.
 
 Govern every identity type.
 Users, service accounts, NHIs, and AI agents, in one place.
-
-Secure AI agents with guardrails.
-Revoke an agent’s access in seconds through policy.
 
 Authorization was always the gap. AI is making it impossible to ignore.
 
@@ -183,10 +180,25 @@ Programmatic permission management
 Older systems
 Legacy application authorization
 
+Decided by any model, at any time, anywhere
+
+Models
 RBAC, ABAC, ReBAC, PBAC
+
+When
 Runtime, event-time, admin-time, audit-time
+
+Where
 Cloud, self-hosted, on-premise, air-gapped
 
+Purpose-built authorization, not a generic policy engine
+Aspect
+	Generic policy engines	Cerbos
+Policy language	General-purpose policy languages designed for broader use cases.	YAML policies purpose-built for authorization, readable by security teams.
+Authorization model	Authorization patterns must be assembled from generic primitives.	First-class RBAC, ABAC, PBAC, and ReBAC with principal/resource/action semantics.
+Evaluation latency	Varies by policy complexity and engine architecture.	Sub-millisecond, optimized for per-request evaluation at machine speed.
+Policy lifecycle	Custom sync, manual distribution, separate CI/CD tooling.	Managed policy lifecycle with CI/CD, testing, and real-time distribution.
+Audit and compliance	Decision logs require additional infrastructure to capture and correlate.	Structured decision logs with policy version lineage, built in.
 Inside the gate: a policy you can read, and an answer.
 
 Policies are YAML, purpose-built for authorization and readable by security teams. The PDP evaluates each request against them and returns a decision for every action, with the policy that made it.
@@ -213,7 +225,7 @@ Every decision, on the record.
 
 Log requests, actions, resources and outcomes for humans and machines, with the exact policy, version and release behind each one.
 
-Decision log, example
+An example log
 Principal	Action	Resource	Effect	Matched policy
 customer	view	account	ALLOW	resource.account.vdefault
 auditor	publish	report	ALLOW	resource.report.vdefault
@@ -235,41 +247,39 @@ FedRAMP
 PCI DSS
 NIS2
 DORA
-“We don’t even think about it anymore. It just works.”
 
-Rob Crowe
-Principal Engineer
+Open source since 2021, AuthZEN compliant. Our CPO Alex Olivier co-chairs the OpenID AuthZEN working group.
 
+What teams say
+When I did an audit, I found that the cost of managing authorization and authentication in-house over the entire lifespan of the company was in the 7 figures. Cerbos saved that.
+Chuck Hardy
+Head of Engineering, Salesroom
 We rely on Cerbos to make authorization decisions across the whole mesh, millions of times a day. And it’s fast. We don’t even think about it anymore. It just works.
 
-Chuck Hardy
-Head of Engineering
-
-When I did an audit, I found that the cost of managing authorization and authentication in-house over the entire lifespan of the company was in the 7 figures. Cerbos saved that.
-
-Karen Kim
-CEO
+Rob Crowe
+Principal Engineer, Utility Warehouse
 
 Having to modify authorization is a five-minute job now. Having to troubleshoot authorization is a five-minute job.
 
-Steve High
-Staff Engineer
+Karen Kim
+CEO, Human Managed
 
 We have strict latency tolerances. When it comes to Cerbos, you can call it a hundred times during a request and it doesn’t matter.
 
-Henry Arnold
-CTO & Co-Founder
+Steve High
+Staff Engineer, Complex
 
 Having the separation of the permissions from the code base just makes the code base more elegant. It means different business owners have the ability to actually make updates.
 
-Edgar Rivera
-CTO
+Henry Arnold
+CTO & Co-Founder, Nook
 
 We got the foundation set. Now we can scale and include more complex policies.
 
-More success stories
+Edgar Rivera
+CTO, 4gcapital
 
-Open source since 2021, AuthZEN compliant. Our CPO Alex Olivier co-chairs the OpenID AuthZEN working group.
+More success stories
 
 Authorization for enterprise software and AI
 
@@ -278,25 +288,17 @@ Every action governed.
 
 Externalized, policy-based, runtime authorization for your apps, enterprise software, AI systems and workflows.
 
+AI agent
+Transfer
+approve
 You
-Cerbos
-try
+Try Cerbos
 You
-Demo
-book
-You
-Docs
-read
 Book a demo
 See pricing
-Purpose-built authorization, not a generic policy engine
-Aspect
-	Generic policy engines	Cerbos
-Policy language	General-purpose policy languages designed for broader use cases.	YAML policies purpose-built for authorization, readable by security teams.
-Authorization model	Authorization patterns must be assembled from generic primitives.	First-class RBAC, ABAC, PBAC, and ReBAC with principal/resource/action semantics.
-Evaluation latency	Varies by policy complexity and engine architecture.	Sub-millisecond, optimized for per-request evaluation at machine speed.
-Policy lifecycle	Custom sync, manual distribution, separate CI/CD tooling.	Managed policy lifecycle with CI/CD, testing, and real-time distribution.
-Audit and compliance	Decision logs require additional infrastructure to capture and correlate.	Structured decision logs with policy version lineage, built in.
+
+The same example request, still denied by policy. Yours, allowed.
+
 Platform
 Architecture
 Cerbos PDP
