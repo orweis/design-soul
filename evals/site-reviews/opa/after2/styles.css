@@ -30,7 +30,7 @@
 .menu { position: relative; }
 .nav-toggle { display: none; background: none; border: 1.5px solid var(--color-on-night); color: var(--color-on-night); border-radius: var(--radius-card); padding: var(--space-xs) var(--space-md); font-weight: 600; cursor: pointer; }
 .nav-toggle:hover { background: var(--color-on-night-hover); }
-.menu summary { list-style: none; }
+.menu summary { list-style: none; white-space: nowrap; }
 .menu summary::-webkit-details-marker { display: none; }
 .menu summary::after { content: ""; display: inline-block; margin-left: var(--space-2xs); border: 4px solid transparent; border-top-color: currentColor; transform: translateY(2px); }
 .menu ul { position: absolute; top: calc(100% + var(--space-xs)); left: calc(-1 * var(--space-md)); list-style: none; margin: 0; padding: var(--space-xs) 0; background: var(--color-paper); border-radius: var(--radius-card); min-width: 190px; box-shadow: 0 8px 24px var(--color-shadow); }
@@ -40,7 +40,7 @@
 /* ---------- hero ---------- */
 .hero { position: relative; isolation: isolate; background: var(--color-night); color: var(--color-on-night); min-height: clamp(640px, calc(100svh - 36px), 1000px); display: flex; flex-direction: column; --color-focus: var(--color-amber); }
 .hero-scene, .hero-scene img { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
-.hero-scene img { object-fit: cover; object-position: 50% 78%; }
+.hero-scene img { color: transparent; object-fit: cover; object-position: 50% 78%; }
 .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, var(--color-scrim) 0%, var(--color-scrim-0) 46%), linear-gradient(to right, var(--color-scrim-side) 0%, var(--color-scrim-0) 50%); }
 .hero-body { flex: 1; display: grid; grid-template-rows: 1fr auto; width: 100%; max-width: var(--container); margin-inline: auto; padding: var(--space-md) var(--gutter) var(--space-2xl); }
 .hero-mark { width: clamp(150px, 18vw, 270px); height: auto; align-self: start; margin-left: calc(-1 * var(--space-xs)); }
@@ -124,7 +124,7 @@
 
 /* ---------- the hall ---------- */
 .hall { position: relative; isolation: isolate; background: var(--color-night); color: var(--color-on-night); min-height: 760px; display: flex; align-items: flex-end; --color-focus: var(--color-amber); }
-.hall-scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; z-index: -2; }
+.hall-scene { color: transparent; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; z-index: -2; }
 .hall::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, var(--color-scrim) 0%, var(--color-scrim-0) 55%); }
 .hall-doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); padding-bottom: var(--space-2xl); }
 .door { display: grid; gap: var(--space-2xs); align-content: start; padding: var(--space-lg); background: var(--color-night-veil); border-top: 4px solid var(--color-amber); border-radius: 0 0 var(--radius-card) var(--radius-card); text-decoration: none; color: var(--color-on-night); transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }

@@ -271,7 +271,10 @@
     const i = document.getElementById('hero-img'); i.removeAttribute('srcset'); i.src = 'assets/owner-hero.webp';
     document.querySelector('.disclose').textContent = 'Some images on this page were generated using the AI tool Midjourney and are used for illustrative purposes.';
   }
-  document.querySelectorAll('img').forEach((im) => { if (im.complete && !im.naturalWidth) im.remove(); else im.addEventListener('error', () => im.remove(), { once: true }); });
+  // keep the hero copy clear of the header when text is enlarged
+  const top = document.querySelector('.top');
+  new ResizeObserver(() => document.documentElement.style.setProperty('--top-h', top.offsetHeight + 'px')).observe(top);
+  document.querySelectorAll('.hero-art img, .close-art img').forEach((im) => { if (im.complete && !im.naturalWidth) im.remove(); else im.addEventListener('error', () => im.remove(), { once: true }); });
 </script>
 </body>
 </html>

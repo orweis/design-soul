@@ -57,10 +57,10 @@
   background: var(--color-night); } /* when the picture is missing: plain night, the half-lit headline still carries the idea */
 .hero-art { position: absolute; inset: 0; margin: 0; }
 .hero-art img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
-@media (min-width: 60rem) { .hero-art img { width: 112%; max-width: none; object-position: 0% 0%; } }
+@media (min-width: 40rem) { .hero-art img { width: 112%; max-width: none; object-position: 0% 0%; } }
 .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(90deg, var(--color-scrim) 0%, transparent 55%), linear-gradient(0deg, var(--color-scrim) 0%, transparent 30%); }
-.hero-copy { position: relative; z-index: var(--z-raised); padding-top: 10rem; padding-bottom: var(--space-3xl); }
+.hero-copy { position: relative; z-index: var(--z-raised); padding-top: calc(var(--top-h, 10rem) + var(--space-xl)); padding-bottom: var(--space-3xl); }
 .hero h1 { color: var(--color-lit); text-shadow: 0 0 0.6em var(--color-halo); font-weight: 400; font-size: clamp(4rem, 10.2vw, 10.5rem); line-height: 0.9; letter-spacing: -0.035em; max-width: 11.5ch; }
 .hero h1 .unlit { color: var(--color-unlit); text-shadow: none; animation: warm 1.2s var(--ease-out) 0.3s both; }
 @keyframes warm { from { opacity: 0.55; } to { opacity: 1; } }

@@ -14,6 +14,8 @@ if "wide" in out:
     ridge=[ (655 if (i>1380 and r<645) else r) for i,r in enumerate(ridge)]
 # median smooth
 sm=[sorted(ridge[max(0,i-3):i+4])[len(ridge[max(0,i-3):i+4])//2] for i in range(W)]
+big=[sorted(sm[max(0,i-30):i+31])[len(sm[max(0,i-30):i+31])//2] for i in range(W)]
+sm=[ (big[i] if sm[i] < big[i]-int(H*0.02) else sm[i]) for i in range(W)]
 mask=Image.new('L',(W,H),0); m=mask.load()
 for x in range(W):
     for y in range(sm[x]+2,H): m[x,y]=255

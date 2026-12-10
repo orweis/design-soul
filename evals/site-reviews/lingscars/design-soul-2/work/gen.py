@@ -118,7 +118,6 @@ page = f'''<!doctype html>
 <title>LINGsCARS.com: Car Leasing, Business &amp; Personal Deals</title>
 <meta name="description" content="UK car leasing deals from Newcastle. Ling’s special offers, electric and in-stock deals, personal and business. Ring 0191 460 9444.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/luckiest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
