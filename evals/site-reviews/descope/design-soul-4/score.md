@@ -159,7 +159,12 @@ Tempo check: grounds dark, dark, light, light, light, tint, light, dark, dark, d
 
 ### Space
 
-(filled in step 5)
+First-screen studies made (three arrangements), and the one chosen: `studies/study-1` (headline upper left, the page's flow map across the bottom), `study-2` (map vertical on the right), `study-3` (map along the top, headline low right). Squints compared in `studies/studies-compare.png`. Chose 1: one figure (the headline), one emptiness (upper right, bounded by the map below; consolidation 0.46 in the study, 0.34 in the build). Study 2 split the screen into two figures; study 3 put the map where the eye lands first and pushed the headline into the bottom right.
+Grid: 12 columns in 1312 px; lines at 64 (gutter: headline, block left edges, captions), at the block's right edge / text column (~664 / 760), and at the right half (~760: figures, method block, code). Blocks alternate sides so the wire crosses the page.
+Distance tiers (inside a unit / between units / between sections): 8 / 32 / 176 px (desktop), 8 / 24 / 88 px (phone). Section gap is 22x the inner gap.
+Type stance (one size / two far apart / calm headline) and the sizes: calm headline. 76 (display, opening and ending only), 44 (section heads), 60 (the silent beat's sentence, once), 18 body, 14-15 small. Inter throughout; JetBrains Mono only in the code and the token.
+First screen: figure = headline; emptiness = upper right ~35% of the screen, reaching the right edge; order of seeing: headline, the cyan Sign up, the flow map.
+
 
 ### What the visitor is shown
 

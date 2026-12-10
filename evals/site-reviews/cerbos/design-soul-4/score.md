@@ -114,7 +114,7 @@ Where the idea reaches:
 |---|---|
 | First screen | The headline split by the gate: "Authorize every identity." on the who side, "Govern every action." on the what side; three principals enter, three actions leave, ✓ ✓ ✕ |
 | Navigation and its smallest control | One row; the star count sits beside the wordmark; the primary button "Book a call" is black; focus ring is yellow (the gate's colour = "you are here") |
-| Where-you-are marker (long pages) | A thin yellow tick on the left of the header that fills as you scroll? No: dropped as decoration. The gate column itself is the constant you find in every section. |
+| Where-you-are marker (long pages) | No separate marker. The gate's state tells you where you are in the story: present, thin, missing, restored, entered, lying down, opened. |
 | Section headings | Set on the who or the what side of the gate according to whose question they answer |
 | Break between sections | The gate band continues across the boundary (shared line), narrowing or widening |
 | List or table row | who → (gate notch) → what + effect; use cases and integrations are rows in this form |
@@ -175,3 +175,93 @@ Silent beat: 6, just before the peak.
 First frame and last frame, as a pair, at the same weight: Opening: Customer / Auditor / AI agent → gate → account:view ✓, report:publish ✓, transfer:approve ✕, under "Authorize every identity. | Govern every action." Ending: You → gate → try ✓, book a demo ✓, read the docs ✓, under the same two halves now joined: "Every identity authorized. Every action governed." Same mascot size, same headline size, same three-row lane.
 
 Tempo check: ground light, light, light, light, light, **yellow**, light, light+band, light, **yellow**, light: the brand forbids a dark band; tempo is carried on density (open, open, dense, open, dense, dense, silent, dense, open, open, dense: dense pairs at 4/5 are split by a ground change; 5 then silent 6 is compression → release) and on view (wide, medium, medium, medium, wide, close, close, wide, medium, wide). Heights 1, .25, 1.2, 1, 1.5, 1.3, .6, 1.2, 1.4, 1: no three within a quarter screen in a row (1.5, 1.3, .6 break). Motif state: introduced (1), thin (2), missing (3), restored (4), entered (5), lying down (7), resolved (9).
+
+### For a list page, in place of the story and the beats
+
+Not a list page. The list inside (use cases, integrations) is carried as lane rows: who (right-aligned, mono, small) | wire with a yellow notch | what (Poppins, 16) with a green tick.
+
+### Space
+
+First-screen studies made (three arrangements), and the one chosen: `design-soul-4/studies/study1-3` (+ `studies-compare.png`). 1: gate centred, headline split either side (the idea at its purest, but two quiet areas either side of the band). 2: gate on the left third, headline and answers facing into the right, one quiet area lower right reaching the edge. 3: headline top-left, lane across the bottom (the timid default: headline and figure separate, three masses). **Chose 2.** The split headline of study 1 survives as the three request rows that cross the gate.
+Grid: lane columns 72 | who 236 | 40 | gate 176 | 40 | what 1fr | 72. Lines everything hangs from: the who column's right edge (x=308), the gate (348–524), the what column (564).
+Distance tiers: 8 / 32 / 168 (sections), with 56–72 between groups inside a section.
+Type stance: calm headline. Display 64 (first screen and ending), section heads 44, body 15–18; mono 13–16 for what Cerbos prints.
+First screen: figure = the yellow gate with the mascot, the three wires crossing it. Emptiness = lower right below the buttons, and the band above the who-side sentence. Order: gate and mascot, headline, the three answers (✓ ✓ ✕), the buttons.
+
+### What the visitor is shown
+
+The one picture only this subject could have: the mascot standing in the gate with three requests crossing it, ✓ ✓ ✕ (the site's own artwork, placed as a working diagram in the page's type).
+Real views of the thing itself, and where each sits: the Cerbos Hub playground screenshot (from docs.cerbos.dev, CheckResources: derek / expense1 / view → EFFECT_ALLOW) at the turn, beat 5, at 920 px wide; a resource policy from the docs set as text beside it; the PDP's numbers in the gate (beat 4).
+Proof marks kept (logos, badges, faces), as real files: 8 customer marks (beat 1b), 9 compliance badges (beat 7), 6 portraits with 6 company marks (beat 8), 4 award marks (beat 8), 25 integration and language marks (beat 4).
+Medium and line: no made pictures. Diagrams are HTML: 2 px ink wires, 22 px decision dots, the yellow band.
+Palette: paper #fffefb, ink #16161a, Cerbos yellow #FFC72C, allow green #15803d, deny red #c2321e.
+Crop and frame: the one screenshot at true proportions, 10 px radius, no tilt or glow; marks at even height in grey (customers) or full colour (integrations, as the old page shows them).
+Never in them: generated pictures, faces other than the customers' own portraits, redrawn logos.
+No picture was generated: the mascot, the product screenshot and the real marks cover every need (pictures.md: "declining to generate is a result").
+
+## 5. Build
+
+Rough pass (whole page, real headings, blocks at true size): `design-soul-4/studies/rough-strip.png`. What it showed: (a) every "what" in the request rows had dropped a line (a class name collided with the footer's paragraph) so the lanes read as broken; (b) the language logos rendered at their native size (PHP and Go a quarter-screen tall) and swamped beat 4; (c) the first screen's headline at 76 px pushed the three answers below the fold, so the idea was not in the first screen; (d) the ending reused the vertical logo PNG, whose wordmark collided with the request rows. Moved: answers into the first screen (headline 64, top padding 88), mascot out of the band into its own grid cell on the answers' row, ending mascot changed to the tile, logo heights fixed.
+Builder: Hallmark 2.0.0, custom route (direction.md read; Spent list read before the rules). Stamp written in style.css line 1.
+
+| Builder finding | Why the subject wins |
+|---|---|
+| 54 eyebrow before h1 ("Authorization management platform") and before the ending h2 ("Authorization for enterprise software and AI") | Both are the owner's own lines over the owner's own headlines on the live page. Keep list. Floor gate, not waivable: left as FAIL. |
+| 58 hero carries 4 text blocks before its actions | The fourth block is "Your IdP says who. Your IGA gives roles. Cerbos decides what they do.", the sentence only Cerbos says, set on the who side of the gate. Left as FAIL. |
+| 58 199 words on one screen (y=1800, the teams block) | The nine benefit lines are the three audiences' own lines from the old page's tabs, compressed from three tab panels. Left as FAIL. |
+| 67 "PCI DSS" in capitals at 14px | The standard's proper name under its badge. Left as FAIL. |
+| 64 mono label voice on the log's caption and column heads (REFLEX) | The log is what Cerbos prints; its heads are field names. Dismissed. |
+| 59 twelve sections; 58 1,230 words on the page (WARN) | The score sets the section count; the owner's quotations, lists and comparison are content. |
+| 42 default footer shape: 4 link columns (WARN) | The owner's footer groups, kept. |
+| 3 side stripe on the comparison's Cerbos column (WARN) | The stripe is the gate, standing between the two columns. Kept. |
+| 24b off-scale spacings (REFLEX, ~35) | Not fixed: optical spacing in the lane rows; no visible fault. |
+
+Lint runs: 3. Run 1: 50 FAIL, 43 REFLEX, 14 WARN. Fixed in one pass: pure white and colour literals into tokens, `minmax(0,1fr)` tracks, `overflow-x: clip`, a 1024 px breakpoint (the lane overflowed), width animation replaced by opacity/transform, `svh` instead of `vh`, deny red darkened on yellow (3.57:1 → passes), focus ring visible on the dark notice bar, nowrap buttons, balanced heads, tabular figures, meta description, the stamp, the middle-dot string. Run 2: 10 FAIL (stamp casing, four phone `1fr` tracks, the four kept findings). Run 3, after fixing those and trying waivers (Hallmark rejects waivers on Floor gates): 5 FAIL, 42 REFLEX, 9 WARN, 3 REJECTED waivers; the waiver comments were then removed. The 5 FAILs are the four rows above (54 counted twice).
+
+## 6. Look again
+
+| Run | What the squint showed | What the strip showed | What changed |
+|---|---|---|---|
+| rough | Headline and band as two masses; answers below the fold | Lanes broken (labels dropped a row), beat 4 swamped by giant logos, ending collision | Fixed row bug, logo heights, first-screen spacing, ending mascot |
+| 2 | One figure: the yellow band with the mascot; quiet lower right. Largest quiet rect 0.16, consolidation 0.22 | Gate visible in frames 1, 3–5, 6 (as ground), 8 (lying down), 11; turn at 6 and peak at 8 both yellow, so they read alike | Headline 64, ending headline unwrapped; phone headline 34, phone first screen now shows the gate and the three answers |
+| final | One figure; quiet area lower right and upper left. Largest quiet rect 0.18, consolidation 0.24 (just under the "composed" range; the who-side sentence sits in the upper-left quiet) | 12.6 screens, 10 sections, density range 0.16, section height variation 0.34, ground changes 7 (old page's own: notice bar, closing yellow band, grey footer; added: the turn's yellow, the log's yellow band). One gap: frame 7, the silent beat, framing its sentence (planned). Worst frame 4 left edges (frame 3, the deliberately offset scattered code). Phone: no overflow, header row 60 px (95 with the kept notice bar above it), menu present | Ending gap closed (min-height removed) |
+
+Self-check, not fresh eyes (critique.md "when there is no one else"), read cold from the strip and squint:
+- Q2 reach: the lane is visibly at work in frames 1, 3, 4, 5, 8, 11 and 12 (comparison stripe). Frames 2 (code + three team columns) and 9–10 (quotations) could be lifted onto another site with small changes: the quotations' yellow bar is the gate only by assertion.
+- Q3 figure: frame 1 has one figure. Frame 2 has three things of equal weight (two code groups, three columns). Frame 5 (platform) has a clear figure (the PDP block).
+- Q6 tempo: it moves; turn at 6 (yellow, close), peak at 8 (full-width band). Weakness: turn and peak are both yellow grounds two frames apart, so the peak is not the strongest contrast on the page.
+- Q7 ending: frame 11 pairs with frame 1 at the same weight (same composition, same headline size, three rows, now all ticked).
+
+## 7. Fresh eyes
+
+| Round | Their word | Three changes | Thing to protect | What I did |
+|---|---|---|---|---|
+| 1 | not run, packet ready | | | Packet in `design-soul-4/critique/` (five captures, the old page's five in `before/`, `fresh-eyes.md`, a one-line description) |
+
+## 8. Finish and summary
+
+True / Kept / Readable / Whole, with what was found:
+- True: every claim, quotation, name and number is from the home page or docs (True list). The three opening requests use the nouns of the site's own "Why Cerbos" diagram and are labelled on screen "Three example requests, three answers." The four "went through" requests (beat 3, labelled "Four example requests, and nothing in the way.") and five of the seven log rows (beat 7) are illustrative: the log is captioned "Decision log, example"; the code in beat 2 is captioned "The code on this screen is an example". The matched-policy names on the example log rows other than derek's and alice's are made up in Cerbos's naming form (resource.<kind>.vdefault). Star count dated in the footer. The Hub screenshot is real (docs.cerbos.dev). No logo redrawn; the plain wordmark `cerbos.svg` from the site is used, not the seasonal hat variant.
+- Kept: all six first-screen controls (Solutions, Product, Resources, Pricing, Try Cerbos, Book a call), star count, notice bar, headline, both CTAs, customer marks, badges, portraits, awards, comparison, closing yellow band, footer groups and "What is Cerbos?". Retired: the Security / Engineering / IAM tabs (their content is in beat 2), the use-case shield diagram (its list is in beat 4), the rotating quotation carousel (six still), four of the ten quotations behind "More success stories", the cookie banner and chat bubble. Dropdown menus are links, not menus, in this concept.
+- Readable: contrast fixed where the lint found it; focus ring yellow halo on dark ink outline; phone has no sideways scroll; reduced motion removes the only transition (button tick). Not checked with a screen reader.
+- Whole: renders from `after4/` with no missing files (fonts from Google Fonts). One gap of a third of a screen (the silent beat) frames its sentence.
+
+**The idea in one sentence:** Cerbos stands between who and what, so every section is a lane: identities on the left, the yellow gate with the mascot in the middle, what happens on the right, answered allowed or denied.
+
+Rules: shape = the lane (who | gate | what); behaviour = things cross the gate and come out allowed or stopped at its edge; limit = Poppins + mono for machine output only, no cards, icon tiles, tabs, carousel, gradients or shadows; signal = yellow is the decision point, green/red only on decisions; voice = plain present tense, who-does-what ("An AI agent asks to approve a transfer. The policy says no."). Break: at the peak the gate lies down as a full-width decision log.
+
+Story: 1 Your IdP said who and your IGA gave roles. 2 Every day the answer lives in scattered if-statements. 3 Until AI agents arrived with standing, over-broad access and no kill switch (the gate missing). 4 Because of that, Cerbos puts one decision point between every identity and every action (Hub, Synapse, PDP, PEP along the lane), and inside it is a readable policy and an answer (turn: viewpoint, beat 5). 5 Until finally every decision is on the record with the policy that made it (peak, beat 7, after a silent beat). 6 Ever since, it just works, and the gate is open to you (ending, beat 9).
+
+Kept, cut or merged, and why: see Keep table and section 4. Ten source sections were merged into seven story beats; the comparison table moved below the ending.
+
+What fresh eyes said, and what changed: not run, packet ready. This is a draft until step 7 runs.
+
+Made pictures and their prompts: none.
+
+Not checked, placeholders, and what I am unsure of:
+- Screen reader pass; real devices; browsers other than Chromium.
+- Whether `cerbos.isAllowed({...})` with the shown shape compiles against the current @cerbos/http SDK; it is captioned as an example.
+- Link targets for Solutions/Product/Resources/"Book a demo" go to the home page (the real menus and booking form are not reproduced).
+- Turn and peak are both yellow grounds two screens apart; the peak may not read as the strongest contrast.
+- The first screen's consolidation (0.24) is just below the composed range.
+- Example policy names on four log rows are invented in Cerbos's naming pattern, inside a block captioned "example".
