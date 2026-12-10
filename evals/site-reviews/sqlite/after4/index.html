@@ -63,9 +63,9 @@ button:active { filter: brightness(0.92); }
 .band a:hover { background: var(--color-band-hi); }
 .band a[aria-current] { text-decoration: underline; text-underline-offset: 0.3em; }
 .band a:focus-visible { outline-color: var(--color-band-ink); outline-offset: -3px; }
-.search { margin-left: auto; display: flex; align-items: center; background: var(--color-paper); border-radius: 4px; height: 30px; margin-right: var(--space-1); }
-.search select, .search input { font: inherit; font-size: 14px; border: 0; height: 30px; background: transparent; }
-.search select { color: var(--color-band); padding: 0 var(--space-1) 0 var(--space-unit); border-right: 1px solid var(--color-muted); border-radius: 4px 0 0 4px; height: 20px; }
+.search { margin-left: auto; display: flex; align-items: center; height: 30px; margin-right: var(--space-1); }
+.search select, .search input { font: inherit; font-size: 14px; border: 0; height: 30px; background: var(--color-paper); }
+.search select { color: var(--color-band); padding: 0 var(--space-1) 0 var(--space-unit); border-right: 1px solid var(--color-muted); border-radius: 4px 0 0 4px; }
 .search input { width: 220px; min-width: 0; padding: 0 var(--space-unit); color: var(--color-ink); border-radius: 0 4px 4px 0; }
 .search input::placeholder { color: var(--color-muted); }
 .search :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 0; }
@@ -91,9 +91,9 @@ button:active { filter: brightness(0.92); }
 /* the index: the owner's own nesting, grouped by distance */
 .index h2 { text-wrap: balance; font-size: var(--text-md); font-weight: bold; margin: 0 0 var(--space-unit); color: var(--color-ink); }
 .index .cols { display: grid; grid-template-columns: auto auto; grid-template-areas: "feat bind" "sql help" "sql proj" "capi ."; column-gap: var(--space-12); align-items: start; }
-.index ul { list-style: none; margin: 0 0 26px; padding: 0; }
-.index li { white-space: nowrap; line-height: 26px; }
-.index li li { padding-left: 22px; }
+.index ul { list-style: none; margin: 0 0 var(--space-group); padding: 0; }
+.index li { white-space: nowrap; line-height: 28px; }
+.index li li { padding-left: var(--space-6); }
 .index ul ul { margin: 0; }
 .g-feat { grid-area: feat; } .g-sql { grid-area: sql; } .g-capi { grid-area: capi; } .g-bind { grid-area: bind; } .g-help { grid-area: help; } .g-proj { grid-area: proj; }
 
@@ -146,7 +146,7 @@ footer p { margin: 0; border-top: 1px solid var(--color-rule); padding-top: var(
 }
 .motto-phone { display: none; }
 @media (max-width: 920px) { .motto-phone { display: block; } }
-@media (max-width: 600px) { .index .cols { grid-template-columns: 1fr; grid-template-areas: none; } .index .cols > ul { grid-area: auto; } .index li { white-space: normal; } .index li a { display: inline-block; padding-block: 9px; } .index li { white-space: normal; } .index ul { margin-bottom: var(--space-unit); } }
+@media (max-width: 600px) { .index .cols { grid-template-columns: 1fr; grid-template-areas: none; } .index .cols > ul { grid-area: auto; } .index li { white-space: normal; } .index li a { display: inline-block; padding-block: var(--space-unit); } .index li { white-space: normal; } .index ul { margin-bottom: var(--space-unit); } }
 </style>
 </head>
 <body>

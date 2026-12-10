@@ -40,8 +40,8 @@ h1,.h1{font-size:var(--t-display);line-height:1.02}
 h2{font-size:var(--t-head);line-height:1.1}
 p{margin:0}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
-.skip{position:absolute;left:8px;top:8px;transform:translateY(-200%);background:var(--signal);color:var(--on-signal);padding:8px 12px;z-index:9}
-.skip:focus{transform:none}
+.skip{position:absolute;left:8px;top:8px;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;background:var(--signal);color:var(--on-signal);z-index:9}
+.skip:focus{width:auto;height:auto;padding:8px 12px;clip-path:none}
 
 /* header */
 .hd{position:sticky;top:0;z-index:5;background:var(--ground);border-bottom:1px solid var(--rule)}
