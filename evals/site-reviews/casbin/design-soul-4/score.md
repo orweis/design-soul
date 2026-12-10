@@ -226,7 +226,7 @@ Self-check, read cold (not evidence, see step 7): Q2 reach: frames 1, 2, 3, 4, 9
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run, packet ready (`critique/`) | | | |
+| 1 | composed (overall 7; old vs new: much better) | 1. Merge frames 1 and 2: top-align the hero file, put the section notes in its margin, shrink frame 2 to the `false` call and the limit sentence. 2. Ending shows only the five changed lines over the one unchanged Enforce call. 3. Fold the silent sentence into the indigo band on the same edges as the screenshot; drop or optically size unreadable logos. | the running diff: the same file gaining + lines, one Enforce line and one plain sentence under each block | All three taken (see Revision). Packet for a second critic: `critique-r2/`. |
 
 ## 8. Finish and summary
 
@@ -237,6 +237,32 @@ Whole: renders from its own folder; fonts from Google Fonts (Inter, JetBrains Mo
 
 The idea in one sentence: you upgrade authorization by editing a few lines of a model file, so the page edits one model down its length, and every edit is marked in Casbin's indigo and answered by the same `Enforce` call.
 Kept, cut or merged, and why: see Keep and "Source sections cut or merged". The three stock-drawing bands and three icon cards were merged into the edit beats (their facts kept, their drawings had none); the hero logo belt was cut as a duplicate of the wall.
-What fresh eyes said, and what changed: not run, packet ready in `design-soul-4/critique/`. This page is a draft until it has been through step 7.
+What fresh eyes said, and what changed: round 1, composed, overall 7, much better than the old page; three changes taken (opening merged with the model's explanation, ending reduced to the changed lines, silent sentence folded into the editor band and logos optically sized, r/SpaceX dropped as unreadable). See Revision 1. A second critic has not yet seen the revision.
 Made pictures and their prompts: none. The real Online Editor capture and the real file carry the page.
 Not checked, placeholders, and what I am unsure of: the MySQL adapter line was not run; links to live-site paths were taken from the captured page and not each opened; contrast measured by construction and lint, not with a separate checker; keyboard path not walked by hand; screen-reader reading of the rotating word not tested (a visually hidden full phrase is provided). Unsure: the first screen's figure is a pair (headline and file) rather than one thing; frames 2 and 3 may read as a repeat; the logos keep their own uneven weights and colours, so the wall is busy.
+
+## Revision 1 (after fresh eyes round 1)
+
+Draft captures, HTML and CSS kept in `design-soul-4/draft/`. Review at `critique/round-1.md`.
+
+Score changes first: beats 1 and 2 merged into one opening (the four section notes now sit in the file's right margin, beside their own headers; the old beat 2 is reduced to the `false` call, its sentence, and the limit sentence, directly under the hero file). The silent beat (6) is merged into the peak: its sentence is now the indigo band's heading, on the same 1200px edges as the screenshot and caption. The ending no longer reprints the model: it shows only the lines this page added or changed (three in model.conf, two in policy.csv) over the unchanged `e.Enforce("alice", "data2", "read") → true` and "The one call your program makes, unchanged since the first line." The model is now printed in full twice (opening, roles), not four times. Page: 9.7 → 7.6 screens, 9 → 8 sections. All splits now share one grid (440px prose, 80px gap, file from x=640), so files hang from one line across the page.
+
+What changed, in the order the critic gave:
+1. First screen: file top-aligned with the news line; the dead top-right rectangle is gone. Notes in the file's margin (desktop) or under each header (phone). The `false` answer follows under the hero.
+2. Ending: changed lines only, over the one call.
+3. Peak: sentence inside the band; band container cut from 1376 to 1200 so heading, screenshot and caption share the page's edges. Logos: transparent and white margins trimmed from each real file into `after4/assets/users/trim/` (the Sphereon, AWS and NVIDIA SVGs were rasterised unchanged in Chromium and trimmed the same way); each set to a common optical area (height = 50 / sqrt(aspect), width capped at 150). No mark redrawn or recoloured. **Dropped: r/SpaceX**, a light-grey wordmark (mean colour 226,226,226) that cannot be read on the page's near-white ground; the live page shows it on its purple belt. 33 logos remain.
+
+Declined, in writing:
+- "Go is not the peer of five ports" (rank the language row): declined. The six are implementations of the same file, which is the beat's point; their star counts already show the difference, and calling one "the original" would need a fact I have not checked.
+- "The pale band behind frame 5 does what distance could": declined. It is the turn's change of register (the page reads across); the ground changes are 4, within the reference range.
+- "The answer lines sit outside the box at the code's indent": kept. The answer is set on the code's own left edge by rule (it is the next line the program prints); moving it to the box edge adds a left edge.
+- Remark that the footer's "Unofficial design concept" line is a maker's note: the line is required by the brief and stays.
+- The critic's note that the old page's brand colour field and the logo belt on the first screen would be missed: the indigo field is kept at the peak; the belt stays replaced by the wall (recorded in Keep). Not changed.
+
+Truth: no model, policy or answer was changed in meaning. The four answers were run again in PyCasbin after the revision (alice/data1/read true, alice/data2/read false on the ACL model; alice/data2/read true and bob/data2/write true on the RBAC model). The ending's lines are copied from the RBAC model that was run.
+
+Look again, revision: 7.6 screens; quiet rectangle 0.22 → 0.15 and consolidation 0.28 → 0.21 (the top-right field was the critic's dead rectangle; the quiet is now under the hero's actions, below the badge, and reads as the left column's end, not a planned field: the first screen is now fuller and less composed by the numbers). Density range 0.16 → 0.21. No dead gaps (was one). Ground changes 4. Worst left edges: frame 3 (8, the storage block and the language columns). Phone header 61px, no overflow.
+
+Lint, revision run (third run overall): 1 FAIL (58 words on the legal footer screen, verbatim, kept), 2 REFLEX (59: the 48px gap between the hero and its `false` answer, dismissed as one opening; 72 code lines, kept), 6 WARN, 5 WAIVED, 4 DISMISSED. After that run, dead CSS for the removed silent section was deleted and the waiver comments reworded; the lint was not run again for that.
+
+Fresh eyes: round 1 run (composed, 7). Round 2 packet ready at `design-soul-4/critique-r2/` (revised captures, before/, fresh-eyes.md, what-it-is.txt; no round-1 review in it).

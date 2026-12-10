@@ -169,6 +169,89 @@ Palette: page ground white and `#f4f6f8`, ink `#1b1f24`, cyan signal, the consol
 Crop and frame: real screenshots at true proportion, no tilt, their own window chrome, each with a one-line caption giving the address where you see it.
 Never in them: generated pictures, people, redrawn logos, fake screens. No pictures are generated for this page: the subject's own material serves the idea better.
 
+## 5. Build
+
+Rough pass (whole page, real headings, blocks at true size): `studies/rough-*`. To be honest: the rough pass was a first full draft with its copy, not a headings-and-blocks pass. What the strip showed:
+- (a) on the phone the hero column overflowed;
+- (b) the hero chip was truncated on desktop;
+- (c) the redirect drawing was too small to be its screen's figure;
+- (d) a 304 px gap framed nothing before the silent beat;
+- (e) the tree's pills floated above their rows.
+
+What moved: hero column widened to 620 px with minmax(0, …); redirect drawing enlarged; turn padding cut; tree rows aligned; the nav address pill hidden until the first screen has scrolled away.
+
+Builder, and its findings that were overridden: Hallmark 2.0.0, custom route (`theme.mjs scaffold --custom`, tokens filled from the score, stamp and critique lines at the top of the CSS). The Hallmark log was not written, to keep everything inside the site folder.
+
+| Builder finding | Why the subject wins |
+|---|---|
+| FAIL 58: too many words on one screen | Owner's copy (the SSO sentences; in the draft, the feature tree's one-liners). |
+| FAIL 58: hero carries 3 text blocks before its actions | The address chip states the idea, "Open Source Identity and Access Management" is the old headline (Keep), and the lead is the owner's sentence. |
+| WARN 58: about 700 visible words (450 max); hero paragraph 20 words | Owner's own copy, compressed from about 900 words. |
+| FAIL 44d at 1920: hero taller than 1080 | Not fixed; noted. |
+| REFLEX 59: small gap between sections | In the draft, a deliberate crossing; after revision, 96 px from the silent beat to the peak. |
+| REFLEX 80: drawn illustration (after revision) | It is a labelled diagram showing the owner's own diagram nodes, in the page's motif. |
+| REFLEX 24b: 38 px and 307 px off-scale (after revision) | They tie the pills to the SVG wire coordinates. |
+| WARN 19: "All rights reserved" | Legal text, verbatim. |
+| WARN F15: three column gaps | 40 is the kept news band and 24 the gap inside a row; 72 is used for every section-level split. |
+| REFLEX 26b: no :disabled styling | No control on the page can be disabled. |
+| Spent: "a hue picked for the category" | The cyan and blue are Keycloak's own (Keep). |
+
+Fixed rather than overridden (draft): pure #fff tinted, colour literals moved to tokens, spacing moved onto the scale and its tokens, glass header made solid, focus ring on the dark band, bare 1fr tracks, buttons wrapping at 320, straight quotes, meta description.
+
+Draft lint: run 1, 51 FAIL, 35 REFLEX, 7 WARN; run 2, 12 / 2 / 4; run 3, 4 / 2 / 4.
+
+## 6. Look again
+
+| Run | What the squint showed | What the strip showed | What changed |
+|---|---|---|---|
+| rough | two masses; the nav pill doubled the hero chip | moves; 304 px dead gap before the turn; redirect drawing read as small text | see section 5 |
+| draft (`draft/`) | one mass, the window on the banner; quiet rectangle 0.06, consolidation 0.09 | 7.0 screens; first and last frames paired; the turn is visible; the peak is calm, not full; frames 2 and 3 alike | phone: caption pill wraps, peak heading scales, command scrolls sideways |
+| revision (`after4/after4-*`) | one mass; the quiet area is now one top-left shape (0.09 / 0.15) | 6.7 screens. Frame 3 is now the cyan wire drawing; the peak list is half as long, with no grey band; worst frame has 3 left edges; no gaps | see revision notes |
+
+## 7. Fresh eyes
+
+| Round | Their word | Three changes | Thing to protect | What I did |
+|---|---|---|---|---|
+| 1 | composed (only just); overall 6.5; better than the old page, not much better | 1. Redraw frame 3 in frame 2's hand (providers and directories as pills wired into one realm; protocol labels on the hairlines; drop the stranded badge row). 2. Cut the list to /admin/ rows, each with its own console address and a real sentence; move the keycloak.org four under the ending. 3. Close the gap after news; put the example caption at the drawing's top; pull the account screenshot back to the 72 px line; truncate the phone pill in the middle | the hero and the address-pill motif | all three taken; two parts declined (below) |
+
+### Revision after round 1
+
+Draft captures are kept in `design-soul-4/draft/`.
+
+- **First screen (protected, touched lightly).**
+  - The text column now sits at the bottom of its column, so the quiet area is one top-left shape running up to the nav (consolidation 0.09 → 0.15).
+  - The `/guides` and `/downloads` captions under the buttons are removed; the critic read them as the maker's notes.
+  - The phone pill now reads `/realms/master/…/auth`, and the phone headline is 38 px.
+- **Change 1.** The two old grey-beam diagrams and the Google+ button art are replaced by one drawing in frame 2's hand. It shows exactly the owner's nodes:
+  - Google, GitHub, Facebook, OpenID Connect, SAML 2.0 and Kerberos, under "Identity brokering and social login";
+  - Active Directory, LDAP and a relational database via your own provider, under "User federation";
+  - all wired into one `sso.example.com/realms/myrealm` pill.
+
+  The owner's captions and the protocol badges sit as three notes below the drawing.
+- **Change 2.** The peak is now seven rows, each with its own console place, and every one is taken from the Server Administration Guide:
+  - Sessions (sign out all active sessions);
+  - Clients (client type OpenID Connect or SAML);
+  - Clients › Authorization (a client's Authorization tab);
+  - Identity providers (select a provider and complete the fields);
+  - User federation (add an LDAP or Kerberos provider);
+  - Authentication › Policies (the Add policy list);
+  - Realm settings › Themes (login, account, admin console and email themes).
+
+  The keycloak.org group is gone. Its four claims are one line in the owner's words under the ending's lead. The grey band behind the peak is removed, along with the screenshot overlapping its edge.
+- **Change 3.**
+  - The gap after the news band is cut to 120 px.
+  - The example caption now heads the drawing.
+  - The account screenshot is back on the 72 px line.
+  - The stars badge has its own line under the closing buttons.
+
+Declined, with reasons:
+- **Protocol labels on each hairline.** No source I read says which protocol each social provider uses, so I would be guessing. The owner's diagram shows OpenID Connect, SAML 2.0 and Kerberos as nodes, and they stay as nodes.
+- **Dropping the badge row.** The badges are proof on the Keep list, kept as real files. I moved them under the drawing instead.
+- **Restoring the giant hex** (noted by the critic as a loss). The sign-in page is its named replacement as the figure; the hex is on every address pill.
+- **The admin screenshot clipped at its right edge.** That is the owner's own image file, and a real screenshot is not altered.
+
+Lint after revision: run 4, 11 FAIL, 8 REFLEX, 5 WARN; run 5, 7 / 6 / 4; run 6 (confirming a token-only fix), 3 FAIL, 6 REFLEX, 4 WARN. All remaining items are in the table in section 5.
+
 ## 8. Finish and summary
 
 True / Kept / Readable / Whole, with what was found:
@@ -183,14 +266,14 @@ Rules: shape, the address line; behaviour, everything points to where it lives; 
 
 Story: see section 4. Turn at beat 6 (viewpoint, user side to admin side), peak at beat 7 (the full feature map), silent beat 6, ending beat 8 paired with beat 1.
 
-Kept, cut or merged, and why: kept every link, mark and screenshot; merged brokering, federation and protocols into one beat (they answered the same sentence); turned the twelve-icon grid into the console map; folded Authorization Services into the map; retired the hero hex as a figure in favour of the sign-in page it stands for.
+Kept, cut or merged, and why: (revision) the old brokering and federation diagram images are replaced by a code drawing of the same nodes, and the keycloak.org feature group is cut into one line under the ending. Draft: kept every link, mark and screenshot; merged brokering, federation and protocols into one beat (they answered the same sentence); turned the twelve-icon grid into the console map; folded Authorization Services into the map; retired the hero hex as a figure in favour of the sign-in page it stands for.
 
-What fresh eyes said, and what changed: not run, packet ready in `design-soul-4/critique/`.
+What fresh eyes said, and what changed: round 1 said composed (only just), 6.5 overall, better than the old page but not much. All three changes were taken, with two parts declined (protocol labels on the hairlines; dropping the badges). No second critic yet.
 
 Made pictures and their prompts: none. All pictures are real files from keycloak.org.
 
 Not checked, placeholders, and what I am unsure of:
-- No fresh-eyes critique yet; this is a draft.
+- One fresh-eyes round has been run and revised; the second critic has not looked yet.
 - Lint FAIL 44d at 1920 (hero taller than the screen) left unfixed; the last phone-only CSS fixes are not covered by a lint sweep.
 - The hero's quiet area is weaker than the skill asks (quiet rectangle 0.06); the banner fills the right side, and I chose to keep it.
 - The peak is calm rather than full; it may not read as the page's peak.
