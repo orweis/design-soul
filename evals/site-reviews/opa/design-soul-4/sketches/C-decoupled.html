@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;font:16px/1.5 sans-serif;color:#222}
+.f{height:900px;box-sizing:border-box;padding:60px 96px;position:relative;border-bottom:2px dashed #ccc;display:grid;grid-template-columns:1fr 200px 1fr}
+.gut{background:repeating-linear-gradient(90deg,#fff 0 10px,#f2f2f2 10px 20px)}
+.lab{position:absolute;top:10px;left:96px;font-size:12px;color:#777}
+h1{font-size:54px;line-height:1.05;margin:120px 0 20px}
+.box{border:2px solid #333;padding:14px;font-family:monospace;font-size:13px}
+.q{position:absolute;left:600px;width:300px;top:420px;border-top:3px solid #333;text-align:center;font-family:monospace}
+.r{display:contents}
+.cell{padding:30px 0;border-top:1px solid #ddd;font-size:22px}
+</style></head><body>
+<div class="f"><div class="lab">SKETCH C, frame 1: policy lifted out of the code</div>
+<div><div class="lab" style="position:static;margin-top:60px">YOUR SOFTWARE</div><h1>Take the rules out of the code.</h1><p>The service asks. OPA decides.</p><div class="box">POST /payments  amount 950</div></div>
+<div class="gut"></div>
+<div><div class="lab" style="position:static;margin-top:60px">POLICY</div><div class="box" style="margin-top:100px;height:240px">package payments<br>default allow := false<br>allow if {...}</div><div class="box" style="margin-top:20px">{"allow": true}</div></div>
+<div class="q">query: data.payments →</div></div>
+<div class="f" style="grid-template-rows:repeat(3,1fr)"><div class="lab">SKETCH C, frame 2 (middle): the three features cross the gutter</div>
+<div class="cell">Developers extend policies inside their services</div><div class="gut"></div><div class="cell">Security and platform teams own the shared rules</div>
+<div class="cell">The service sends a request</div><div class="gut"></div><div class="cell">Decided against pre-loaded, in-memory data</div>
+<div class="cell">Every decision is made</div><div class="gut"></div><div class="cell">... and kept in an audit trail, replayable</div>
+</div></body></html>

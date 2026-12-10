@@ -1,0 +1,87 @@
+/* Hallmark · shape: kept (letterhead over a two-column list of documents) · genre: editorial · theme: brand · redesign: polish · copy: verbatim
+ * paper: oklch(100% 0 0) · accent: oklch(36% 0.17 328) · display: Times New Roman · body: Times New Roman · hero: kept, the centred letterhead · nav: kept, the list is the navigation · footer: kept, note, disclaimer, copyright · signature: the one notice set larger under the letterhead
+ * axes: light/roman-serif/chromatic-purple · posture: brand · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R5 V3 · weakest: V, the page keeps the owner's structure on purpose; variety is not the job of a restraint redesign */
+@import url("./tokens.css");
+@import url("./base.css");
+
+/* The rules, as properties.
+   Shape: the letterhead, centred, with its enclosures listed in two columns below.
+   Behaviour: each entry is a title that goes straight to its document, with the owner's date under it.
+   Signal: purple = a document not yet opened; red = opened (the owner's own vlink). Nothing else is coloured. */
+:root {
+  --letter-measure: 1040px;
+  --enclosure-gutter: 96px;
+  --gap-unit: 4px;        /* title to its date */
+  --gap-row: 26px;        /* entry to entry */
+  --gap-group: 64px;      /* group to group, by distance only */
+  --gap-part: 96px;       /* letterhead, notice, list, closing */
+  --link: #800080;
+  --link-read: #c00000;   /* the owner's vlink is #ff0000; darkened a step so it passes 4.5:1 on white */
+  --size-row: 1.1875rem;  /* 19px */
+  --size-notice: 1.625rem;/* 26px, the one exception */
+  --size-small: 0.875rem; /* 14px */
+}
+
+body { line-height: 1.4; }
+
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.14em; }
+a:visited { color: var(--link-read); }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: 1px; }
+
+.letter { max-width: var(--letter-measure); margin-inline: auto; padding-inline: 32px; }
+
+/* Letterhead */
+.letterhead { text-align: center; padding-top: 88px; padding-bottom: 40px; }
+.letterhead h1 { max-width: none; font-weight: 700; font-size: 3.75rem; line-height: 1; letter-spacing: 0.01em; font-variant-caps: small-caps; font-synthesis: weight style small-caps; }
+.letterhead h1 .inc { font-size: 0.62em; }
+.letterhead address { font-style: normal; font-weight: 700; font-size: var(--size-row); line-height: 1.35; margin-top: 18px; }
+.letterhead .official { font-weight: 700; font-size: var(--size-row); margin-top: 10px; }
+.letter-rule { border: 0; border-top: 1px solid var(--color-rule); margin: 0 auto; max-width: calc(var(--letter-measure) - 64px); }
+
+/* The one exception: whatever the office lists first */
+.notice { text-align: center; padding-top: 56px; }
+.notice .first { font-size: var(--size-notice); line-height: 1.25; max-width: 30ch; margin-inline: auto; text-wrap: balance; }
+.notice .first a { display: inline; }
+.notice time { display: block; font-size: var(--size-small); margin-top: 10px; }
+.notice .second { font-size: var(--size-row); max-width: 52ch; margin: 36px auto 0; text-wrap: balance; }
+
+/* Enclosures: the owner's rows, two columns, grouped by distance */
+.enclosures { padding-top: var(--gap-part); }
+.group { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--enclosure-gutter); row-gap: var(--gap-row); }
+.group + .group { margin-top: var(--gap-group); }
+.entry { font-size: var(--size-row); line-height: 1.3; }
+.entry time { display: block; font-size: var(--size-small); margin-top: var(--gap-unit); color: var(--color-ink); }
+
+/* The owner's one advertisement */
+.geico { text-align: center; padding-top: var(--gap-part); font-size: 0.8125rem; line-height: 1.5; }
+.geico img { display: inline-block; width: 75px; height: 15px; margin-bottom: 8px; }
+.geico a.mark { display: inline-block; }
+
+/* Closing: the note points back up to the letterhead */
+.closing { padding-top: var(--gap-part); }
+.closing .note { font-size: var(--size-row); line-height: 1.5; max-width: 34em; margin: 56px auto 0; text-align: center; text-wrap: pretty; }
+
+footer.colophon { padding: 72px 0 56px; font-size: var(--size-small); text-align: center; }
+footer.colophon p { margin-inline: auto; }
+footer.colophon p + p { margin-top: 8px; }
+footer.colophon .concept { color: var(--color-muted); margin-top: 20px; }
+
+@media (max-width: 40rem) {
+  .letter { padding-inline: 22px; }
+  .letterhead { padding-top: 40px; padding-bottom: 28px; }
+  .letterhead h1 { font-size: 2.25rem; letter-spacing: 0; }
+  .letterhead address { font-size: 1rem; margin-top: 12px; }
+  .letterhead .official { font-size: 1.0625rem; }
+  .notice { padding-top: 32px; }
+  .notice .first { font-size: 1.375rem; }
+  .notice .second { font-size: 1.0625rem; margin-top: 24px; }
+  .enclosures { padding-top: 56px; }
+  .group { grid-template-columns: 1fr; row-gap: 20px; }
+  .group + .group { margin-top: 44px; }
+  .entry { font-size: 1.125rem; }
+  .entry a { display: inline-block; padding-block: 3px; }
+  .geico, .closing { padding-top: 64px; }
+  .closing .note { font-size: 1.0625rem; margin-top: 36px; }
+}

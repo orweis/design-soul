@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset=utf-8><style>
+body{margin:0;background:#22262d;color:#e8edf0;font-family:system-ui}
+.f{height:900px;width:1440px;position:relative;overflow:hidden;border-bottom:2px dashed #555}
+h1{font-family:'Space Grotesk',system-ui;font-weight:500}
+pre{font-family:monospace;color:#b8f5c0;font-size:18px;margin:6px 0 40px}
+.s{font-size:26px;margin:0}
+</style></head><body>
+<div class=f>
+ <div style="position:absolute;left:80px;top:28px;font-weight:600">OpenFGA &nbsp; Docs API Project Blog <span style="margin-left:560px">GitHub 6,267 · Twitter · Slack · Ask AI</span></div>
+ <div style="position:absolute;left:160px;top:200px;width:1000px">
+  <h1 style="font-size:58px;margin:0 0 50px">Say who can do what. OpenFGA says it back.</h1>
+  <p class=s>A user can read a doc if they view its folder.</p>
+  <pre>define can_read: viewer or owner or viewer from parent</pre>
+  <p class=s>Everyone can view the public roadmap.</p>
+  <pre>{ user: "user:*", relation: "viewer", object: "doc:public-roadmap" }</pre>
+  <p><span style="background:#79ed83;color:#111;padding:10px 18px;border-radius:6px">Quick start</span></p>
+ </div></div>
+<div class=f>
+ <div style="position:absolute;left:160px;top:100px;width:1000px">
+  <p class=s>Your code can ask in Java, .NET, JavaScript, Go or Python.</p>
+  <pre>await fga.check({ user, relation, object })</pre>
+  <p class=s>The server answers check calls in milliseconds.</p>
+  <pre>{ allowed: true }</pre>
+  <p class=s>Anyone can propose a change through an RFC.</p>
+  <pre>github.com/openfga/rfcs</pre>
+  <p class=s>Teams at Docker, Grafana Labs, Canonical … run it.</p>
+  <pre>[ logo row ]</pre>
+ </div></div>
+</body></html>

@@ -1,0 +1,36 @@
+
+file:///home/user/design-soul/evals/site-reviews/casbin/design-soul-4/sketches/B-one-model-edited.html
+
+B · frame 1: opening
+Open-source authorization for web apps
+
+Change who can do what by editing a file, not your program.
+
+[Get Started] [Try Online Editor]
+
+[request_definition]
+r = sub, obj, act
+[policy_definition]
+p = sub, obj, act
+[policy_effect]
+e = some(where (p.eft == allow))
+[matchers]
+m = r.sub == p.sub && r.obj == p.obj && r.act == p.act
+
+p, alice, data1, read
+Enforce("alice","data1","read") → true
+B · frame 2: middle (storage list)
+Edit 3: the same lines, from a database.
+
+The policy file becomes a table. Nothing in the model changes.
+
+e := casbin.NewEnforcer("model.conf", 
+gormadapter.NewAdapter("mysql", ...)
+)
+
+p, alice, data1, read      ← now a row in MySQL
+g, bob, admin              ← from LDAP via role manager
+
+file · MySQL · Postgres · Oracle · MongoDB · Redis · Cassandra · AWS S3
+
+Enforce("bob","data2","write") → true, unchanged

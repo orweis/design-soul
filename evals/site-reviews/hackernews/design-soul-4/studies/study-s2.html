@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hacker News</title>
+<link rel="icon" href="../../after4/assets/y18.svg">
+<style>
+:root{
+  --hn-orange:#ff6600; --ground:#f6f6ef; --outside:#fff; --ink:#000; --meta:#5f5f57; --rank:#6b6b62; --read:#828282;
+  --t:15px; --m:12px;
+  --in:3px; --between:13px; --section:26px;
+  --frame:85%; --gutter:2.4em; --arrow:24px;
+}
+*{box-sizing:border-box}
+html{background:var(--outside)}
+body{margin:0;padding:8px 0 0;font-family:Verdana,Geneva,sans-serif;color:var(--ink);font-size:var(--t);-webkit-text-size-adjust:100%}
+::selection{background:#ffd2b3;color:#000}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:2px}
+a:focus-visible{outline:2px solid var(--hn-orange);outline-offset:2px;border-radius:1px}
+.frame{width:var(--frame);margin:0 auto;background:var(--ground);padding-bottom:var(--section)}
+.bar{background:var(--hn-orange);display:flex;align-items:center;gap:6px;padding:2px 6px 2px 2px;min-height:24px;font-size:14px;color:#000}
+.bar .y{display:block;border:1px solid #fff;width:20px;height:20px;flex:none}
+.bar .y img{display:block}
+.bar .name{font-weight:bold;margin-right:6px}
+.bar nav{flex:1}
+.bar a:visited{color:#000}
+.list{list-style:none;margin:0;padding:var(--section) 0 0;}
+.row{display:grid;grid-template-columns:var(--gutter) var(--arrow) minmax(0,1fr);align-items:start;margin:0 0 var(--between)}
+.rank{color:var(--rank);text-align:right;font-variant-numeric:tabular-nums;line-height:1.3}
+.up{display:flex;justify-content:center;align-items:flex-start;padding-top:5px;height:32px;margin-top:-1px}
+.up img{display:block;width:10px;height:10px}
+.body{max-width:62em;line-height:1.3}
+.title{color:var(--ink)}
+.title:visited{color:var(--read)}
+.site{font-size:var(--m);color:var(--meta)}
+.site a:hover{text-decoration:underline}
+.meta{font-size:var(--m);color:var(--meta);margin-top:var(--in);font-variant-numeric:tabular-nums;line-height:1.35}
+.meta .com{color:#3d3d37}
+.meta .newest{color:#000;text-decoration:underline;text-decoration-color:var(--hn-orange);text-decoration-thickness:2px;text-underline-offset:3px}
+.meta .flag{color:#000}
+.more{display:inline-block;margin:calc(var(--section) - var(--between)) 0 0 calc(var(--gutter) + var(--arrow));font-size:var(--t);color:var(--ink);padding:4px 0}
+.end{border:0;border-top:2px solid var(--hn-orange);margin:var(--section) 0 0}
+footer{text-align:center;font-size:var(--m);color:var(--meta);padding:var(--section) 12px 0;line-height:1.6}
+footer .links a{color:var(--meta)}
+footer form{margin-top:18px;display:flex;gap:8px;justify-content:center;align-items:center;color:var(--meta)}
+footer input{font:14px Verdana,Geneva,sans-serif;width:22em;max-width:70vw;padding:4px 6px;border:1px solid #b8b8ae;background:#fff;color:#000;border-radius:0}
+footer input:focus-visible{outline:2px solid var(--hn-orange);outline-offset:1px}
+.note{margin-top:22px;font-size:11px;color:var(--rank)}
+@media (max-width:750px){
+  body{padding:0}
+  .frame{width:100%}
+  :root{--t:16px;--m:13px;--gutter:2.1em;--arrow:40px;--between:12px;--section:18px}
+  .bar{flex-wrap:wrap;align-items:flex-start;padding:6px 8px 6px 6px;gap:0 10px;font-size:13px}
+  .bar .y{margin-top:2px}
+  .bar .who{flex:1;display:flex;flex-direction:column}
+  .bar .name{font-size:16px}
+  .bar nav{line-height:1.9}
+  .bar .login{padding-top:10px}
+  .up{height:44px;padding-top:4px}
+  .up img{width:13px;height:13px}
+  .row{padding-right:10px}
+  .more{padding:12px 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.bar .who{display:contents}@media (max-width:750px){.bar .who{display:flex}}.frame{width:760px}.body{max-width:none}</style></head>
+<body><div class="frame">
+<header class="bar"><a class="y" href="https://news.ycombinator.com/" aria-label="Hacker News home"><img src="../../after4/assets/y18.svg" width="18" height="18" alt=""></a>
+<span class="who"><a class="name" href="https://news.ycombinator.com/news">Hacker News</a><nav aria-label="sections"><a href="https://news.ycombinator.com/newest">new</a> | <a href="https://news.ycombinator.com/front">past</a> | <a href="https://news.ycombinator.com/newcomments">comments</a> | <a href="https://news.ycombinator.com/ask">ask</a> | <a href="https://news.ycombinator.com/show">show</a> | <a href="https://news.ycombinator.com/jobs">jobs</a> | <a href="https://news.ycombinator.com/submit">submit</a></nav></span><a class="login" href="https://news.ycombinator.com/login?goto=news">login</a></header>
+<main><ol class="list">
+<li class="row" id="50837118" data-ts="2026-12-10T12:11:35">
+<span class="rank">1.</span>
+<a class="up" href="https://news.ycombinator.com/vote?id=50837118&amp;how=up&amp;goto=news" aria-label="upvote: GitHub Sponsors took a $1k fee on a $1k donation"><img src="../../after4/assets/triangle.svg" alt="" width="10" height="10"></a>
+<div class="body"><a class="title" href="https://hyperknot.com/blog/github-sponsors-fee-bug/">GitHub Sponsors took a $1k fee on a $1k donation</a> <span class="site">(<a href="https://news.ycombinator.com/from?site=hyperknot.com">hyperknot.com</a>)</span>
+<div class="meta"><span class="num">1184 points</span> by <a href="https://news.ycombinator.com/user?id=hyperknot">hyperknot</a> <a class="age" href="https://news.ycombinator.com/item?id=50837118" title="2026-12-10T12:11:35">2 hours ago</a> | <a class="com" href="https://news.ycombinator.com/item?id=50837118">244 comments</a></div></div>
+</li><li class="row" id="50836606" data-ts="2026-12-10T11:14:54">
+<span class="rank">2.</span>
+<a class="up" href="https://news.ycombinator.com/vote?id=50836606&amp;how=up&amp;goto=news" aria-label="upvote: Danish nonprofit Facebook alternative passed its two-year user goal in two days"><img src="../../after4/assets/triangle.svg" alt="" width="10" height="10"></a>
+<div class="body"><a class="title" href="https://maccus.fr/en/theta-danish-social-network/">Danish nonprofit Facebook alternative passed its two-year user goal in two days</a> <span class="site">(<a href="https://news.ycombinator.com/from?site=maccus.fr">maccus.fr</a>)</span>
+<div class="meta"><span class="num">394 points</span> by <a href="https://news.ycombinator.com/user?id=qznc">qznc</a> <a class="age" href="https://news.ycombinator.com/item?id=50836606" title="2026-12-10T11:14:54">3 hours ago</a> | <a class="com" href="https://news.ycombinator.com/item?id=50836606">189 comments</a></div></div>
+</li><li class="row" id="50837516" data-ts="2026-12-10T12:50:21">
+<span class="rank">3.</span>
+<a class="up" href="https://news.ycombinator.com/vote?id=50837516&amp;how=up&amp;goto=news" aria-label="upvote: Qwen-SVG"><img src="../../after4/assets/triangle.svg" alt="" width="10" height="10"></a>
+<div class="body"><a class="title" href="https://github.com/QwenLM/Qwen-SVG">Qwen-SVG</a> <span class="site">(<a href="https://news.ycombinator.com/from?site=github.com/qwenlm">github.com/qwenlm</a>)</span>
+<div class="meta"><span class="num">167 points</span> by <a href="https://news.ycombinator.com/user?id=theanonymousone">theanonymousone</a> <a class="age" href="https://news.ycombinator.com/item?id=50837516" title="2026-12-10T12:50:21">2 hours ago</a> | <a class="com" href="https://news.ycombinator.com/item?id=50837516">37 comments</a></div></div>
+</li><li class="row" id="50836021" data-ts="2026-12-10T10:10:33">
+<span class="rank">4.</span>
+<a class="up" href="https://news.ycombinator.com/vote?id=50836021&amp;how=up&amp;goto=news" aria-label="upvote: Cloudflare&#x27;s forced withdrawal of 1.1.1.1 from Belgium"><img src="../../after4/assets/triangle.svg" alt="" width="10" height="10"></a>
+<div class="body"><a class="title" href="https://blog.cloudflare.com/1111-withdrawal-from-belgium/">Cloudflare&#x27;s forced withdrawal of 1.1.1.1 from Belgium</a> <span class="site">(<a href="https://news.ycombinator.com/from?site=cloudflare.com">cloudflare.com</a>)</span>
+<div class="meta"><span class="num">581 points</span> by <a href="https://news.ycombinator.com/user?id=janee">janee</a> <a class="age" href="https://news.ycombinator.com/item?id=50836021" title="2026-12-10T10:10:33">4 hours ago</a> | <a class="com" href="https://news.ycombinator.com/item?id=50836021">334 comments</a></div></div>
+</li><li class="row" id="50838361" data-ts="2026-12-10T14:04:16">
+<span class="rank">5.</span>
+<a class="up" href="https://news.ycombinator.com/vote?id=50838361&amp;how=up&amp;goto=news" aria-label="upvote: AlphaFold Kinome: Mapping the internal wiring of the cell"><img src="../../after4/assets/triangle.svg" alt="" width="10" height="10"></a>
+<div class="body"><a class="title" href="https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/">AlphaFold Kinome: Mapping the internal wiring of the cell</a> <span class="site">(<a href="https://news.ycombinator.com/from?site=deepmind.google">deepmind.google</a>)</span>
+<div class="meta"><span class="num">27 points</span> by <a href="https://news.ycombinator.com/user?id=acossta">acossta</a> <a class="age newest" href="https://news.ycombinator.com/item?id=50838361" title="2026-12-10T14:04:16">46 minutes ago</a><span class="flag"> · newest here</span> | <a class="com" href="https://news.ycombinator.com/item?id=50838361">3 comments</a></div></div>
+</li><li class="row" id="50798046" data-ts="2026-12-07T17:43:00">
+<span class="rank">6.</span>
+<a class="up" href="https://news.ycombinator.com/vote?id=50798046&amp;how=up&amp;goto=news" aria-label="upvote: Raspberry Pi 5 sees suspend to RAM support"><img src="../../after4/assets/triangle.svg" alt="" width="10" height="10"></a>
+<div class="body"><a class="title" href="https://blog.adafruit.com/2026/12/07/raspberry-pi-5-finally-sees-suspend-to-ram-support/">Raspberry Pi 5 sees suspend to RAM support</a> <span class="site">(<a href="https://news.ycombinator.com/from?site=adafruit.com">adafruit.com</a>)</span>
+<div class="meta"><span class="num">80 points</span> by <a href="https://news.ycombinator.com/user?id=ishikawa">ishikawa</a> <a class="age" href="https://news.ycombinator.com/item?id=50798046" title="2026-12-07T17:43:00">2 hours ago</a> | <a class="com" href="https://news.ycombinator.com/item?id=50798046">21 comments</a></div></div>
+</li><li class="row" id="50835942" data-ts="2026-12-10T10:00:28">
+<span class="rank">7.</span>
+<a class="up" href="https://news.ycombinator.com/vote?id=50835942&amp;how=up&amp;goto=news" aria-label="upvote: Apple tests locking iPhone apps over missed device payments"><img src="../../after4/assets/triangle.svg" alt="" width="10" height="10"></a>
+<div class="body"><a class="title" href="https://geekspin.co/apple-tests-locking-iphone-apps-over-missed-device-payments/">Apple tests locking iPhone apps over missed device payments</a> <span class="site">(<a href="https://news.ycombinator.com/from?site=geekspin.co">geekspin.co</a>)</span>
+<div class="meta"><span class="num">142 points</span> by <a href="https://news.ycombinator.com/user?id=walterbell">walterbell</a> <a class="age" href="https://news.ycombinator.com/item?id=50835942" title="2026-12-10T10:00:28">4 hours ago</a> | <a class="com" href="https://news.ycombinator.com/item?id=50835942">88 comments</a></div></div>
+</li><li class="row" id="50837498" data-ts="2026-12-10T12:48:51">
+<span class="rank">8.</span>
+<a class="up" href="https://news.ycombinator.com/vote?id=50837498&amp;how=up&amp;goto=news" aria-label="upvote: Programming Vehicles in Games"><img src="../../after4/assets/triangle.svg" alt="" width="10" height="10"></a>
+<div class="body"><a class="title" href="https://wassimulator.com/blog/programming-vehicles-in-games">Programming Vehicles in Games</a> <span class="site">(<a href="https://news.ycombinator.com/from?site=wassimulator.com">wassimulator.com</a>)</span>
+<div class="meta"><span class="num">57 points</span> by <a href="https://news.ycombinator.com/user?id=sph">sph</a> <a class="age" href="https://news.ycombinator.com/item?id=50837498" title="2026-12-10T12:48:51">2 hours ago</a> | <a class="com" href="https://news.ycombinator.com/item?id=50837498">8 comments</a></div></div>
+</li><li class="row" id="50833569" data-ts="2026-12-10T04:39:10">
+<span class="rank">9.</span>
+<a class="up" href="https://news.ycombinator.com/vote?id=50833569&amp;how=up&amp;goto=news" aria-label="upvote: Run iOS 27 as an App on Android"><img src="../../after4/assets/triangle.svg" alt="" width="10" height="10"></a>
+<div class="body"><a class="title" href="https://github.com/tiann/iDroid">Run iOS 27 as an App on Android</a> <span class="site">(<a href="https://news.ycombinator.com/from?site=github.com/tiann">github.com/tiann</a>)</span>
+<div class="meta"><span class="num">396 points</span> by <a href="https://news.ycombinator.com/user?id=jeswin">jeswin</a> <a class="age" href="https://news.ycombinator.com/item?id=50833569" title="2026-12-10T04:39:10">10 hours ago</a> | <a class="com" href="https://news.ycombinator.com/item?id=50833569">137 comments</a></div></div>
+</li><li class="row" id="50821619" data-ts="2026-12-09T12:09:04">
+<span class="rank">10.</span>
+<a class="up" href="https://news.ycombinator.com/vote?id=50821619&amp;how=up&amp;goto=news" aria-label="upvote: Wonder where generic drug names come from? Two women in Chicago, that&#x27;s where"><img src="../../after4/assets/triangle.svg" alt="" width="10" height="10"></a>
+<div class="body"><a class="title" href="https://www.latimes.com/business/lazarus/la-fi-lazarus-drug-names-20190719-story.html">Wonder where generic drug names come from? Two women in Chicago, that&#x27;s where</a> <span class="site">(<a href="https://news.ycombinator.com/from?site=latimes.com">latimes.com</a>)</span>
+<div class="meta"><span class="num">26 points</span> by <a href="https://news.ycombinator.com/user?id=mooreds">mooreds</a> <a class="age" href="https://news.ycombinator.com/item?id=50821619" title="2026-12-09T12:09:04">1 hour ago</a> | <a class="com" href="https://news.ycombinator.com/item?id=50821619">7 comments</a></div></div>
+</li><li class="row" id="50826306" data-ts="2026-12-09T18:16:47">
+<span class="rank">11.</span>
+<a class="up" href="https://news.ycombinator.com/vote?id=50826306&amp;how=up&amp;goto=news" aria-label="upvote: The internet needs new locks. Don&#x27;t let NSA pick them"><img src="../../after4/assets/triangle.svg" alt="" width="10" height="10"></a>
+<div class="body"><a class="title" href="https://soghoian.net/blog/internet-needs-new-locks/">The internet needs new locks. Don&#x27;t let NSA pick them</a> <span class="site">(<a href="https://news.ycombinator.com/from?site=soghoian.net">soghoian.net</a>)</span>
+<div class="meta"><span class="num">1207 points</span> by <a href="https://news.ycombinator.com/user?id=charlieok">charlieok</a> <a class="age" href="https://news.ycombinator.com/item?id=50826306" title="2026-12-09T18:16:47">20 hours ago</a> | <a class="com" href="https://news.ycombinator.com/item?id=50826306">489 comments</a></div></div>
+</li><li class="row" id="50817238" data-ts="2026-12-09T01:34:33">
+<span class="rank">12.</span>
+<a class="up" href="https://news.ycombinator.com/vote?id=50817238&amp;how=up&amp;goto=news" aria-label="upvote: Vevo Is Ending Operations, but the Music Videos Will Remain"><img src="../../after4/assets/triangle.svg" alt="" width="10" height="10"></a>
+<div class="body"><a class="title" href="https://www.rollingstone.com/music/music-news/vevo-ending-operations-music-videos-1235672327/">Vevo Is Ending Operations, but the Music Videos Will Remain</a> <span class="site">(<a href="https://news.ycombinator.com/from?site=rollingstone.com">rollingstone.com</a>)</span>
+<div class="meta"><span class="num">167 points</span> by <a href="https://news.ycombinator.com/user?id=toomuchtodo">toomuchtodo</a> <a class="age" href="https://news.ycombinator.com/item?id=50817238" title="2026-12-09T01:34:33">8 hours ago</a> | <a class="com" href="https://news.ycombinator.com/item?id=50817238">73 comments</a></div></div>
+</li><li class="row" id="50835779" data-ts="2026-12-10T09:37:38">
+<span class="rank">13.</span>
+<a class="up" href="https://news.ycombinator.com/vote?id=50835779&amp;how=up&amp;goto=news" aria-label="upvote: Stolen ebike recovery, the FLIT way"><img src="../../after4/assets/triangle.svg" alt="" width="10" height="10"></a>
+<div class="body"><a class="title" href="https://flit.bike/stolen-ebike-recovery-the-flit-way/">Stolen ebike recovery, the FLIT way</a> <span class="site">(<a href="https://news.ycombinator.com/from?site=flit.bike">flit.bike</a>)</span>
+<div class="meta"><span class="num">114 points</span> by <a href="https://news.ycombinator.com/user?id=mark_undoio">mark_undoio</a> <a class="age" href="https://news.ycombinator.com/item?id=50835779" title="2026-12-10T09:37:38">5 hours ago</a> | <a class="com" href="https://news.ycombinator.com/item?id=50835779">78 comments</a></div></div>
+</li><li class="row" id="50835970" data-ts="2026-12-10T10:04:07">
+<span class="rank">14.</span>
+<a class="up" href="https://news.ycombinator.com/vote?id=50835970&amp;how=up&amp;goto=news" aria-label="upvote: Why Postgres synchronous replication doesn&#x27;t have to cost 3x"><img src="../../after4/assets/triangle.svg" alt="" width="10" height="10"></a>
+<div class="body"><a class="title" href="https://clickhouse.com/blog/why-postgres-synchronous-replication-doesnt-have-to-cost-3x">Why Postgres synchronous replication doesn&#x27;t have to cost 3x</a> <span class="site">(<a href="https://news.ycombinator.com/from?site=clickhouse.com">clickhouse.com</a>)</span>
+<div class="meta"><span class="num">53 points</span> by <a href="https://news.ycombinator.com/user?id=tee-es-gee">tee-es-gee</a> <a class="age" href="https://news.ycombinator.com/item?id=50835970" title="2026-12-10T10:04:07">4 hours ago</a> | <a class="com" href="https://news.ycombinator.com/item?id=50835970">12 comments</a></div></div>
+</li><li class="row" id="50807851" data-ts="2026-12-08T13:18:55">
+<span class="rank">15.</span>
+<a class="up" href="https://news.ycombinator.com/vote?id=50807851&amp;how=up&amp;goto=news" aria-label="upvote: Surviving the RAMpocalypse: swap, zram and zswap on Linux"><img src="../../after4/assets/triangle.svg" alt="" width="10" height="10"></a>
+<div class="body"><a class="title" href="https://blog.bosscher.ch/posts/linux_memory_hierarchy/">Surviving the RAMpocalypse: swap, zram and zswap on Linux</a> <span class="site">(<a href="https://news.ycombinator.com/from?site=bosscher.ch">bosscher.ch</a>)</span>
+<div class="meta"><span class="num">245 points</span> by <a href="https://news.ycombinator.com/user?id=LaurensBER">LaurensBER</a> <a class="age" href="https://news.ycombinator.com/item?id=50807851" title="2026-12-08T13:18:55">11 hours ago</a> | <a class="com" href="https://news.ycombinator.com/item?id=50807851">80 comments</a></div></div>
+</li><li class="row" id="50832741" data-ts="2026-12-10T02:39:35">
+<span class="rank">16.</span>
+<a class="up" href="https://news.ycombinator.com/vote?id=50832741&amp;how=up&amp;goto=news" aria-label="upvote: Meta&#x27;s Universal Brain Model: one encoder for five brain devices, 113k hours"><img src="../../after4/assets/triangle.svg" alt="" width="10" height="10"></a>
+<div class="body"><a class="title" href="https://github.com/facebookresearch/universal-brain">Meta&#x27;s Universal Brain Model: one encoder for five brain devices, 113k hours</a> <span class="site">(<a href="https://news.ycombinator.com/from?site=github.com/facebookresearch">github.com/facebookresearch</a>)</span>
+<div class="meta"><span class="num">283 points</span> by <a href="https://news.ycombinator.com/user?id=wondersky">wondersky</a> <a class="age" href="https://news.ycombinator.com/item?id=50832741" title="2026-12-10T02:39:35">12 hours ago</a> | <a class="com" href="https://news.ycombinator.com/item?id=50832741">166 comments</a></div></div>
+</li><li class="row" id="50829167" data-ts="2026-12-09T21:29:44">
+<span class="rank">17.</span>
+<a class="up" href="https://news.ycombinator.com/vote?id=50829167&amp;how=up&amp;goto=news" aria-label="upvote: Olo – A whole desktop for Linux, in the spirit of BeOS"><img src="../../after4/assets/triangle.svg" alt="" width="10" height="10"></a>
+<div class="body"><a class="title" href="https://olo-desktop.com/">Olo – A whole desktop for Linux, in the spirit of BeOS</a> <span class="site">(<a href="https://news.ycombinator.com/from?site=olo-desktop.com">olo-desktop.com</a>)</span>
+<div class="meta"><span class="num">504 points</span> by <a href="https://news.ycombinator.com/user?id=akka47">akka47</a> <a class="age" href="https://news.ycombinator.com/item?id=50829167" title="2026-12-09T21:29:44">17 hours ago</a> | <a class="com" href="https://news.ycombinator.com/item?id=50829167">246 comments</a></div></div>
+</li><li class="row" id="50831882" data-ts="2026-12-10T01:10:32">
+<span class="rank">18.</span>
+<a class="up" href="https://news.ycombinator.com/vote?id=50831882&amp;how=up&amp;goto=news" aria-label="upvote: Fortinet confirms FortiManager auth bypass exploited in the wild (CVSS 9.6)"><img src="../../after4/assets/triangle.svg" alt="" width="10" height="10"></a>
+<div class="body"><a class="title" href="https://www.fortiguard.com/psirt/FG-IR-26-290">Fortinet confirms FortiManager auth bypass exploited in the wild (CVSS 9.6)</a> <span class="site">(<a href="https://news.ycombinator.com/from?site=fortiguard.com">fortiguard.com</a>)</span>
+<div class="meta"><span class="num">204 points</span> by <a href="https://news.ycombinator.com/user?id=wondersky">wondersky</a> <a class="age" href="https://news.ycombinator.com/item?id=50831882" title="2026-12-10T01:10:32">13 hours ago</a> | <a class="com" href="https://news.ycombinator.com/item?id=50831882">45 comments</a></div></div>
+</li><li class="row" id="50812380" data-ts="2026-12-08T18:34:01">
+<span class="rank">19.</span>
+<a class="up" href="https://news.ycombinator.com/vote?id=50812380&amp;how=up&amp;goto=news" aria-label="upvote: How to Cite a Fried Egg"><img src="../../after4/assets/triangle.svg" alt="" width="10" height="10"></a>
+<div class="body"><a class="title" href="https://joinreboot.org/p/how-to-cite-a-fried-egg">How to Cite a Fried Egg</a> <span class="site">(<a href="https://news.ycombinator.com/from?site=joinreboot.org">joinreboot.org</a>)</span>
+<div class="meta"><span class="num">23 points</span> by <a href="https://news.ycombinator.com/user?id=NaOH">NaOH</a> <a class="age" href="https://news.ycombinator.com/item?id=50812380" title="2026-12-08T18:34:01">4 hours ago</a> | <a class="com" href="https://news.ycombinator.com/item?id=50812380">2 comments</a></div></div>
+</li><li class="row" id="50837317" data-ts="2026-12-10T12:32:16">
+<span class="rank">20.</span>
+<a class="up" href="https://news.ycombinator.com/vote?id=50837317&amp;how=up&amp;goto=news" aria-label="upvote: Unpatched Critical Vulnerabilities in Orjson"><img src="../../after4/assets/triangle.svg" alt="" width="10" height="10"></a>
+<div class="body"><a class="title" href="https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/">Unpatched Critical Vulnerabilities in Orjson</a> <span class="site">(<a href="https://news.ycombinator.com/from?site=trailofbits.com">trailofbits.com</a>)</span>
+<div class="meta"><span class="num">29 points</span> by <a href="https://news.ycombinator.com/user?id=ingve">ingve</a> <a class="age" href="https://news.ycombinator.com/item?id=50837317" title="2026-12-10T12:32:16">2 hours ago</a> | <a class="com" href="https://news.ycombinator.com/item?id=50837317">2 comments</a></div></div>
+</li><li class="row" id="50804005" data-ts="2026-12-08T03:48:29">
+<span class="rank">21.</span>
+<a class="up" href="https://news.ycombinator.com/vote?id=50804005&amp;how=up&amp;goto=news" aria-label="upvote: Toaster – Turns whatever’s playing into live Strudel code"><img src="../../after4/assets/triangle.svg" alt="" width="10" height="10"></a>
+<div class="body"><a class="title" href="https://toaster.locust.lol">Toaster – Turns whatever’s playing into live Strudel code</a> <span class="site">(<a href="https://news.ycombinator.com/from?site=locust.lol">locust.lol</a>)</span>
+<div class="meta"><span class="num">134 points</span> by <a href="https://news.ycombinator.com/user?id=Aryon111">Aryon111</a> <a class="age" href="https://news.ycombinator.com/item?id=50804005" title="2026-12-08T03:48:29">10 hours ago</a> | <a class="com" href="https://news.ycombinator.com/item?id=50804005">19 comments</a></div></div>
+</li><li class="row" id="50828804" data-ts="2026-12-09T21:03:04">
+<span class="rank">22.</span>
+<a class="up" href="https://news.ycombinator.com/vote?id=50828804&amp;how=up&amp;goto=news" aria-label="upvote: .NET Framework flaw lets unauthenticated attackers run code"><img src="../../after4/assets/triangle.svg" alt="" width="10" height="10"></a>
+<div class="body"><a class="title" href="https://radar.cloudflare.com/zero-wire/dotnet-framework-aspnet-iis-rce">.NET Framework flaw lets unauthenticated attackers run code</a> <span class="site">(<a href="https://news.ycombinator.com/from?site=cloudflare.com">cloudflare.com</a>)</span>
+<div class="meta"><span class="num">295 points</span> by <a href="https://news.ycombinator.com/user?id=testemailfordg2">testemailfordg2</a> <a class="age" href="https://news.ycombinator.com/item?id=50828804" title="2026-12-09T21:03:04">17 hours ago</a> | <a class="com" href="https://news.ycombinator.com/item?id=50828804">114 comments</a></div></div>
+</li><li class="row" id="50793339" data-ts="2026-12-07T10:05:13">
+<span class="rank">23.</span>
+<a class="up" href="https://news.ycombinator.com/vote?id=50793339&amp;how=up&amp;goto=news" aria-label="upvote: Learning differential equations from noisy time series on CPU in O(1) memory"><img src="../../after4/assets/triangle.svg" alt="" width="10" height="10"></a>
+<div class="body"><a class="title" href="https://causisresearch.com/notes/odes-in-constant-memory/">Learning differential equations from noisy time series on CPU in O(1) memory</a> <span class="site">(<a href="https://news.ycombinator.com/from?site=causisresearch.com">causisresearch.com</a>)</span>
+<div class="meta"><span class="num">55 points</span> by <a href="https://news.ycombinator.com/user?id=notinvariant">notinvariant</a> <a class="age" href="https://news.ycombinator.com/item?id=50793339" title="2026-12-07T10:05:13">7 hours ago</a> | <a class="com" href="https://news.ycombinator.com/item?id=50793339">4 comments</a></div></div>
+</li><li class="row" id="50834275" data-ts="2026-12-10T06:20:01">
+<span class="rank">24.</span>
+<a class="up" href="https://news.ycombinator.com/vote?id=50834275&amp;how=up&amp;goto=news" aria-label="upvote: Simplefold2: Efficient Biomolecular Co-Folding with Transformers"><img src="../../after4/assets/triangle.svg" alt="" width="10" height="10"></a>
+<div class="body"><a class="title" href="https://github.com/apple-aiml-research/ml-simplefold">Simplefold2: Efficient Biomolecular Co-Folding with Transformers</a> <span class="site">(<a href="https://news.ycombinator.com/from?site=github.com/apple-aiml-research">github.com/apple-aiml-research</a>)</span>
+<div class="meta"><span class="num">54 points</span> by <a href="https://news.ycombinator.com/user?id=ai2l">ai2l</a> <a class="age" href="https://news.ycombinator.com/item?id=50834275" title="2026-12-10T06:20:01">8 hours ago</a> | <a class="com" href="https://news.ycombinator.com/item?id=50834275">discuss</a></div></div>
+</li><li class="row" id="50823377" data-ts="2026-12-09T14:59:58">
+<span class="rank">25.</span>
+<a class="up" href="https://news.ycombinator.com/vote?id=50823377&amp;how=up&amp;goto=news" aria-label="upvote: Theta – A foundation model trained on neural network weights directly"><img src="../../after4/assets/triangle.svg" alt="" width="10" height="10"></a>
+<div class="body"><a class="title" href="https://weightspacelabs.ai/theta/">Theta – A foundation model trained on neural network weights directly</a> <span class="site">(<a href="https://news.ycombinator.com/from?site=weightspacelabs.ai">weightspacelabs.ai</a>)</span>
+<div class="meta"><span class="num">578 points</span> by <a href="https://news.ycombinator.com/user?id=goatley">goatley</a> <a class="age" href="https://news.ycombinator.com/item?id=50823377" title="2026-12-09T14:59:58">23 hours ago</a> | <a class="com" href="https://news.ycombinator.com/item?id=50823377">185 comments</a></div></div>
+</li><li class="row" id="50835309" data-ts="2026-12-10T08:34:00">
+<span class="rank">26.</span>
+<a class="up" href="https://news.ycombinator.com/vote?id=50835309&amp;how=up&amp;goto=news" aria-label="upvote: Unbricking six Google WiFi pucks for $7, by rubberducking Claude past every wall"><img src="../../after4/assets/triangle.svg" alt="" width="10" height="10"></a>
+<div class="body"><a class="title" href="https://ollyconn.com/2026/05/27/unbricking-six-google-wifi-pucks/">Unbricking six Google WiFi pucks for $7, by rubberducking Claude past every wall</a> <span class="site">(<a href="https://news.ycombinator.com/from?site=ollyconn.com">ollyconn.com</a>)</span>
+<div class="meta"><span class="num">103 points</span> by <a href="https://news.ycombinator.com/user?id=romania1">romania1</a> <a class="age" href="https://news.ycombinator.com/item?id=50835309" title="2026-12-10T08:34:00">6 hours ago</a> | <a class="com" href="https://news.ycombinator.com/item?id=50835309">35 comments</a></div></div>
+</li><li class="row" id="50831338" data-ts="2026-12-10T00:10:33">
+<span class="rank">27.</span>
+<a class="up" href="https://news.ycombinator.com/vote?id=50831338&amp;how=up&amp;goto=news" aria-label="upvote: Cisco Secure Email Gateway: unauthenticated root RCE under active exploitation"><img src="../../after4/assets/triangle.svg" alt="" width="10" height="10"></a>
+<div class="body"><a class="title" href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW">Cisco Secure Email Gateway: unauthenticated root RCE under active exploitation</a> <span class="site">(<a href="https://news.ycombinator.com/from?site=cisco.com">cisco.com</a>)</span>
+<div class="meta"><span class="num">205 points</span> by <a href="https://news.ycombinator.com/user?id=wondersky">wondersky</a> <a class="age" href="https://news.ycombinator.com/item?id=50831338" title="2026-12-10T00:10:33">14 hours ago</a> | <a class="com" href="https://news.ycombinator.com/item?id=50831338">82 comments</a></div></div>
+</li><li class="row" id="50799357" data-ts="2026-12-07T19:28:19">
+<span class="rank">28.</span>
+<a class="up" href="https://news.ycombinator.com/vote?id=50799357&amp;how=up&amp;goto=news" aria-label="upvote: A better description of LSM trees"><img src="../../after4/assets/triangle.svg" alt="" width="10" height="10"></a>
+<div class="body"><a class="title" href="https://www.scattered-thoughts.net/writing/a-better-description-of-lsm-trees/">A better description of LSM trees</a> <span class="site">(<a href="https://news.ycombinator.com/from?site=scattered-thoughts.net">scattered-thoughts.net</a>)</span>
+<div class="meta"><span class="num">60 points</span> by <a href="https://news.ycombinator.com/user?id=aray07">aray07</a> <a class="age" href="https://news.ycombinator.com/item?id=50799357" title="2026-12-07T19:28:19">7 hours ago</a> | <a class="com" href="https://news.ycombinator.com/item?id=50799357">3 comments</a></div></div>
+</li><li class="row" id="50828982" data-ts="2026-12-09T21:16:45">
+<span class="rank">29.</span>
+<a class="up" href="https://news.ycombinator.com/vote?id=50828982&amp;how=up&amp;goto=news" aria-label="upvote: After Oakland installed classroom air purifiers, kids missed less school"><img src="../../after4/assets/triangle.svg" alt="" width="10" height="10"></a>
+<div class="body"><a class="title" href="https://oaklandside.org/2026/12/04/after-oakland-installed-classroom-air-purifiers-kids-missed-less-school/">After Oakland installed classroom air purifiers, kids missed less school</a> <span class="site">(<a href="https://news.ycombinator.com/from?site=oaklandside.org">oaklandside.org</a>)</span>
+<div class="meta"><span class="num">678 points</span> by <a href="https://news.ycombinator.com/user?id=ceejayoz">ceejayoz</a> <a class="age" href="https://news.ycombinator.com/item?id=50828982" title="2026-12-09T21:16:45">17 hours ago</a> | <a class="com" href="https://news.ycombinator.com/item?id=50828982">317 comments</a></div></div>
+</li><li class="row" id="50827147" data-ts="2026-12-09T19:05:35">
+<span class="rank">30.</span>
+<a class="up" href="https://news.ycombinator.com/vote?id=50827147&amp;how=up&amp;goto=news" aria-label="upvote: GPUI Has Its Own Repository"><img src="../../after4/assets/triangle.svg" alt="" width="10" height="10"></a>
+<div class="body"><a class="title" href="https://zed.dev/blog/gpui-own-repository">GPUI Has Its Own Repository</a> <span class="site">(<a href="https://news.ycombinator.com/from?site=zed.dev">zed.dev</a>)</span>
+<div class="meta"><span class="num">276 points</span> by <a href="https://news.ycombinator.com/user?id=vquemener">vquemener</a> <a class="age" href="https://news.ycombinator.com/item?id=50827147" title="2026-12-09T19:05:35">19 hours ago</a> | <a class="com" href="https://news.ycombinator.com/item?id=50827147">90 comments</a></div></div>
+</li>
+</ol>
+<a class="more" href="https://news.ycombinator.com/?p=2" rel="next">More</a></main>
+<hr class="end">
+<footer><div class="links"><a href="https://news.ycombinator.com/newsguidelines.html">Guidelines</a> | <a href="https://news.ycombinator.com/newsfaq.html">FAQ</a> | <a href="https://news.ycombinator.com/lists">Lists</a> | <a href="https://github.com/HackerNews/API">API</a> | <a href="https://news.ycombinator.com/security.html">Security</a> | <a href="https://www.ycombinator.com/legal/">Legal</a> | <a href="https://www.ycombinator.com/apply/">Apply to YC</a> | <a href="mailto:hn@ycombinator.com">Contact</a></div>
+<form method="get" action="https://hn.algolia.com/" role="search"><label for="q">Search:</label><input id="q" type="text" name="q" autocorrect="off" spellcheck="false" autocapitalize="off" autocomplete="off"></form>
+<p class="note">Front page as of Thu 10 Dec 2026, 14:51 UTC. Unofficial design concept. Not affiliated with Hacker News or Y Combinator.</p>
+</footer></div>
+<script>
+(function(){var rows=[].slice.call(document.querySelectorAll('.row'));if(!rows.length)return;
+var n=rows.reduce(function(a,b){return b.dataset.ts>a.dataset.ts?b:a});
+rows.forEach(function(r){var a=r.querySelector('.age'),f=r.querySelector('.flag');
+if(r===n){a.classList.add('newest');if(!f){f=document.createElement('span');f.className='flag';f.textContent=' \u00b7 newest here';a.after(f);}}
+else{a.classList.remove('newest');if(f)f.remove();}});})();
+</script>
+</body></html>

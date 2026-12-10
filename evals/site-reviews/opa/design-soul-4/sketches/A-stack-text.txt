@@ -1,0 +1,28 @@
+
+file:///home/user/design-soul/evals/site-reviews/opa/design-soul-4/sketches/A-stack.html
+
+SKETCH A, frame 1: the stack
+Decide policy once, beside every layer of your stack.
+
+OPA is a policy engine ... decouples decision from enforcement.
+
+Your service
+(payments)
+— query, input →
+ OPA
+policy.rego
+data.json
+{"allow": true}
+← decision —
+package payments
+default allow := false
+allow if { ... amount <= 1000 }
+SKETCH A, frame 2 (middle): the features become the layers
+Applications, through the REST API
+{"allow": false}
+Envoy, at the proxy
+allow: false
+Kubernetes admission
+deny: ["Costcenter must start cccode-"]
+AI agents' tool calls
+deny: ["Tool Bash is not allowed", ...]

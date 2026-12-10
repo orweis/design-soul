@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;font:18px/1.5 Inter,system-ui,sans-serif;color:#1d1b2e}
+.f{height:900px;box-sizing:border-box;padding:80px 120px;border-bottom:4px dashed #ccc;position:relative;display:grid;grid-template-columns:5fr 6fr;gap:80px;align-items:center}
+h1{font-size:60px;margin:.2em 0;line-height:1.05}
+pre{font:16px/1.7 ui-monospace,monospace;background:#fff;border:1px solid #ddd;padding:24px;margin:0}
+.add{background:#443d80;color:#fff;display:block}
+.ans{font:20px ui-monospace,monospace;margin-top:16px}
+.lbl{position:absolute;top:10px;right:20px;color:#999;font-size:12px}
+</style></head><body>
+<div class="f"><span class="lbl">B · frame 1: opening</span>
+<div><h1>Open-source authorization for web apps</h1><p>Change who can do what by editing a file, not your program.</p><p>[Get Started] [Try Online Editor]</p></div>
+<div><pre>[request_definition]
+r = sub, obj, act
+[policy_definition]
+p = sub, obj, act
+[policy_effect]
+e = some(where (p.eft == allow))
+[matchers]
+m = r.sub == p.sub && r.obj == p.obj && r.act == p.act
+
+p, alice, data1, read</pre><div class="ans">Enforce("alice","data1","read") → true</div></div>
+</div>
+<div class="f"><span class="lbl">B · frame 2: middle (storage list)</span>
+<div><h1 style="font-size:44px">Edit 3: the same lines, from a database.</h1><p>The policy file becomes a table. Nothing in the model changes.</p></div>
+<div><pre>e := casbin.NewEnforcer("model.conf", <span class="add">gormadapter.NewAdapter("mysql", ...)</span>)
+
+p, alice, data1, read      ← now a row in MySQL
+g, bob, admin              ← from LDAP via role manager</pre>
+<p>file · MySQL · Postgres · Oracle · MongoDB · Redis · Cassandra · AWS S3</p><div class="ans">Enforce("bob","data2","write") → true, unchanged</div></div>
+</div></body></html>

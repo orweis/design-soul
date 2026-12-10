@@ -1,0 +1,23 @@
+
+file:///home/user/design-soul/evals/site-reviews/opa/design-soul-4/sketches/C-decoupled.html
+
+SKETCH C, frame 1: policy lifted out of the code
+YOUR SOFTWARE
+Take the rules out of the code.
+
+The service asks. OPA decides.
+
+POST /payments amount 950
+POLICY
+package payments
+default allow := false
+allow if {...}
+{"allow": true}
+query: data.payments →
+SKETCH C, frame 2 (middle): the three features cross the gutter
+Developers extend policies inside their services
+Security and platform teams own the shared rules
+The service sends a request
+Decided against pre-loaded, in-memory data
+Every decision is made
+... and kept in an audit trail, replayable

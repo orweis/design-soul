@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;font:16px/1.5 sans-serif;color:#222}
+.f{height:900px;box-sizing:border-box;padding:60px 96px;position:relative;border-bottom:2px dashed #ccc}
+h1{font-size:56px;line-height:1.05;max-width:560px;margin:80px 0 20px}
+.diag{position:absolute;right:96px;top:150px;width:640px}
+.box{border:2px solid #333;padding:14px;font-family:monospace;font-size:13px;background:#fff}
+.lab{font-size:12px;color:#777}
+.row{display:flex;gap:20px;align-items:center}
+.spine{position:absolute;left:820px;top:60px;bottom:60px;border-left:3px solid #333}
+.layer{display:flex;align-items:center;height:190px;border-top:1px solid #ddd}
+.layer h3{width:520px;font-size:28px;margin:0}
+.node{width:60px;height:60px;border-radius:50%;background:#555;margin-left:156px}
+</style></head><body>
+<div class="f"><div class="lab">SKETCH A, frame 1: the stack</div>
+<h1>Decide policy once, beside every layer of your stack.</h1><p style="max-width:480px">OPA is a policy engine ... decouples decision from enforcement.</p>
+<div class="diag"><div class="row"><div class="box" style="width:150px">Your service<br>(payments)</div><div>— query, input →</div><div class="box" style="width:240px"><img src="opa-logo.png" width="28"> OPA<br>policy.rego<br>data.json</div></div>
+<div class="row" style="margin-top:30px"><div class="box" style="width:150px">{"allow": true}</div><div>← decision —</div></div>
+<div class="box" style="margin-top:40px;height:200px">package payments<br>default allow := false<br>allow if { ... amount &lt;= 1000 }</div></div></div>
+<div class="f"><div class="lab">SKETCH A, frame 2 (middle): the features become the layers</div><div class="spine"></div>
+<div class="layer"><h3>Applications, through the REST API</h3><div class="node"></div><div class="box" style="margin-left:40px">{"allow": false}</div></div>
+<div class="layer"><h3>Envoy, at the proxy</h3><div class="node"></div><div class="box" style="margin-left:40px">allow: false</div></div>
+<div class="layer"><h3>Kubernetes admission</h3><div class="node"></div><div class="box" style="margin-left:40px">deny: ["Costcenter must start cccode-"]</div></div>
+<div class="layer"><h3>AI agents' tool calls</h3><div class="node"></div><div class="box" style="margin-left:40px">deny: ["Tool Bash is not allowed", ...]</div></div>
+</div></body></html>

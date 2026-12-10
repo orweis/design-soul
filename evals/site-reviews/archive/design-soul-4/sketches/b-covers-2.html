@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;font:16px/1.5 Inter,Helvetica,sans-serif;background:#fff;color:#222}
+.f{height:900px;padding:64px 96px;box-sizing:border-box}
+h2{font-size:32px;margin:0 0 32px}
+.g{display:grid;grid-template-columns:repeat(6,1fr);gap:24px}
+.g img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.g p{margin:6px 0 0;font-size:14px}
+</style></head><body><div class="f"><h2>New to the Archive? Start from one shelf.</h2><div class="g" id="g"></div></div>
+<script>const ids=[["help","How to search the archive"],["dl","How to download files"],["mus","Listening to music"],["web","How do I find old web pages?"],["up","How to upload"],["pd","Print disability resources"]];
+const c="etree librivoxaudio internetarchivebooks tvarchive manuals moviesandfilms".split(' ');
+const g=document.getElementById('g');ids.forEach((x,i)=>{g.innerHTML+=`<div><img src="https://archive.org/services/img/${c[i]}"><p>${x[1]}</p></div>`})</script></body></html>

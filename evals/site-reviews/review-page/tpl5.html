@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Soul trial rounds</title>
+<meta name="claude:search" content="Review page for the Design Soul skill trials. Eighteen home pages are shown as screenshots in up to five versions each: the live site and four rounds of redesign concepts, with critic scores for rounds 3 and 4. Switch between first screen, phone and full page, and enlarge any capture. A contact sheet of unofficial concept studies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a contact sheet. Each site is one strip of frames in the order they were made; the page chrome stays grey so the screenshots carry all the colour. */
+:root{
+  --wall:#e9ebee; --sheet:#f7f8f9; --ink:#14181d; --mute:#5b6570; --rule:#c9ced5;
+  --mark:#1d4ed8; --up:#0f6b4f; --up-bg:#d9efe6; --down:#a3341f; --down-bg:#f5dfd8; --flat:#4a5560; --flat-bg:#dde1e6;
+  --display:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --wall:#101316; --sheet:#181c21; --ink:#e7eaee; --mute:#98a2ad; --rule:#323943;
+  --mark:#8fb0ff; --up:#7fd6b4; --up-bg:#143327; --down:#f2a492; --down-bg:#3d1d16; --flat:#b9c1ca; --flat-bg:#262c34;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --wall:#101316; --sheet:#181c21; --ink:#e7eaee; --mute:#98a2ad; --rule:#323943;
+  --mark:#8fb0ff; --up:#7fd6b4; --up-bg:#143327; --down:#f2a492; --down-bg:#3d1d16; --flat:#b9c1ca; --flat-bg:#262c34;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.6rem}
+body{margin:0;background:var(--wall);color:var(--ink);font:400 16px/1.55 var(--body)}
+.wrap{max-width:1560px;margin:0 auto;padding:0 clamp(16px,3vw,44px)}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+p{margin:0 0 .7em;text-wrap:pretty}
+a{color:inherit}
+img{max-width:100%}
+
+.top{padding-block:clamp(36px,6vw,80px) 8px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:end}
+.top h1{font-weight:700;font-size:clamp(2.1rem,4.6vw,4rem);line-height:1.02;letter-spacing:-.02em;max-width:15ch}
+.lede{font-size:clamp(1.02rem,1.35vw,1.2rem);max-width:60ch}
+.notice{font-size:.88rem;color:var(--mute);max-width:70ch;border-left:3px solid var(--mark);padding-left:.9rem;margin-top:1rem}
+
+.sum{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);margin:clamp(28px,4vw,56px) 0}
+.sum h2{font-weight:700;font-size:1.3rem;margin-bottom:.8rem}
+.scores{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+.scores th,.scores td{padding:.42rem .5rem;text-align:right;border-bottom:1px solid var(--rule)}
+.scores th:first-child,.scores td:first-child{text-align:left;padding-left:0}
+.scores thead th{font:500 .74rem var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.04em;vertical-align:bottom}
+.scores td.bar{width:34%;padding-right:0}
+.scores .track{position:relative;height:14px;background:var(--flat-bg);border-radius:2px}
+.scores .track i{position:absolute;left:0;top:0;bottom:0;border-radius:2px}
+.scores .track i.a{background:var(--mute);opacity:.55;height:6px}
+.scores .track i.b{background:var(--mark);top:8px;height:6px}
+.scores tr.all td{font-weight:600;border-top:2px solid var(--ink)}
+.key{font:400 .78rem var(--mono);color:var(--mute);margin-top:.6rem;display:flex;gap:1.2rem;flex-wrap:wrap}
+.key i{display:inline-block;width:18px;height:6px;border-radius:2px;margin-right:.4rem;vertical-align:middle}
+.key .a{background:var(--mute);opacity:.55}.key .b{background:var(--mark)}
+.find ul{margin:0;padding-left:1.1rem}.find li{margin-bottom:.5rem;max-width:62ch}
+.find h3{font-weight:700;font-size:1.02rem;margin:1.1rem 0 .45rem}.find h3:first-of-type{margin-top:0}
+
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--wall) 92%,transparent);backdrop-filter:blur(8px);border-block:1px solid var(--rule)}
+.bar .wrap{display:flex;gap:1rem;align-items:center;min-height:3.5rem}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:4px;overflow:hidden;flex:none}
+.seg label{font-size:.84rem;padding:.4rem .8rem;cursor:pointer;white-space:nowrap}
+.seg label+label{border-left:1px solid var(--ink)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--ink);color:var(--wall)}
+.seg label:has(input:focus-visible){outline:2px solid var(--mark);outline-offset:-3px}
+.jump{display:flex;gap:.9rem;overflow-x:auto;font-size:.84rem;white-space:nowrap;scrollbar-width:thin;padding:.3rem 0;min-width:0}
+.jump a{color:var(--mute);text-decoration:none}.jump a:hover{color:var(--ink);text-decoration:underline}
+
+.site{padding:clamp(32px,4.5vw,64px) 0;border-bottom:1px solid var(--rule)}
+.site>header{display:flex;align-items:baseline;gap:.6rem 1.2rem;flex-wrap:wrap;margin-bottom:1rem}
+.site h2{font-weight:700;font-size:clamp(1.6rem,2.6vw,2.3rem);letter-spacing:-.015em}
+.host{font:.84rem var(--mono);color:var(--mute)}
+.verdict{margin-left:auto;display:flex;gap:.5rem;flex-wrap:wrap;font-size:.82rem}
+.chip{display:inline-block;font:500 .76rem var(--mono);padding:.16rem .5rem;border-radius:3px;background:var(--flat-bg);color:var(--flat)}
+.chip.up{background:var(--up-bg);color:var(--up)}.chip.down{background:var(--down-bg);color:var(--down)}
+
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(8px,1vw,16px);background:var(--sheet);border:1px solid var(--rule);padding:clamp(8px,1vw,16px)}
+.ver{margin:0;min-width:0}
+.ver figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;padding-bottom:.4rem;font:400 .74rem var(--mono);color:var(--mute)}
+.ver figcaption b{font:700 .95rem var(--display);color:var(--ink)}
+.ver.latest figcaption b{color:var(--mark)}
+.shot{display:block;width:100%;padding:0;border:1px solid var(--rule);background:var(--wall);cursor:zoom-in;overflow:hidden}
+.shot:focus-visible{outline:2px solid var(--mark);outline-offset:2px}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:1100/687;object-fit:cover;object-position:top}
+body[data-view=m] .shot{max-width:280px;margin-inline:auto}
+body[data-view=m] .shot img{aspect-ratio:390/844}
+body[data-view=f] .shot{max-height:680px;overflow-y:auto}
+body[data-view=f] .shot img{aspect-ratio:auto}
+body[data-show=two] .ver:not(.first):not(.latest){display:none}
+
+.notes{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,40px);margin-top:1.3rem}
+.n h3{font:500 .74rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-bottom:.5rem}
+.n p{font-size:.94rem;max-width:62ch}
+.n .idea{color:var(--mute)}.n .idea b{color:var(--ink);font-weight:600}
+.mini{width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums}
+.mini th,.mini td{padding:.3rem .4rem;text-align:right;border-bottom:1px solid var(--rule)}
+.mini th:first-child,.mini td:first-child{text-align:left;padding-left:0}
+.mini thead th{font:500 .72rem var(--mono);color:var(--mute)}
+.mini td.hi{font-weight:600}
+.n ol{margin:0;padding-left:1.1rem;font-size:.92rem}.n li{margin-bottom:.35rem}
+
+.end{padding:clamp(32px,4.5vw,64px) 0 5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(20px,3vw,56px)}
+.end h2{font-weight:700;font-size:1.3rem;margin-bottom:.6rem}.end ul{padding-left:1.1rem;margin:0}.end li{margin-bottom:.45rem;max-width:62ch}
+
+dialog{border:0;padding:0;max-width:96vw;max-height:94vh;background:var(--sheet);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.8)}
+dialog img{display:block;max-width:min(96vw,1100px);height:auto}
+dialog form{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.5rem .8rem;background:var(--sheet);border-bottom:1px solid var(--rule);font-size:.9rem}
+dialog button{font:inherit;padding:.3rem .8rem;border:1px solid var(--ink);background:none;color:inherit;border-radius:4px;cursor:pointer}
+dialog button:focus-visible{outline:2px solid var(--mark);outline-offset:2px}
+
+@media (max-width:1100px){
+  .top,.sum{grid-template-columns:1fr}
+  .strip{grid-auto-columns:minmax(300px,78%);overflow-x:auto;scroll-snap-type:x mandatory}
+  .ver{scroll-snap-align:start}
+  body[data-view=m] .strip{grid-auto-columns:minmax(220px,56%)}
+  body[data-show=two] .strip{grid-auto-columns:minmax(0,1fr)}
+  .notes{grid-template-columns:1fr}
+  .bar .wrap{flex-wrap:wrap;padding-block:.5rem}
+  .verdict{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body data-view="d" data-show="all">
+<div class="wrap">
+  <div class="top">
+    <h1>Eighteen home pages, five versions each</h1>
+    <div>
+      <p class="lede">{{LEDE}}</p>
+      <p class="notice">These are unofficial concept studies made to test a design method. They were not commissioned, approved or reviewed by the organisations shown, and they appear here as screenshots only. Names, marks and page content belong to their owners.</p>
+    </div>
+  </div>
+  <div class="sum">
+    <div>
+      <h2>Critic scores, round 3 against round 4</h2>
+      {{SCORES}}
+      <p class="key"><span><i class="a"></i>Round 3 final</span><span><i class="b"></i>Round 4 final</span><span>Mean of 18 pages, out of 10</span></p>
+    </div>
+    <div class="find">{{FINDINGS}}</div>
+  </div>
+</div>
+<div class="bar"><div class="wrap">
+  <div class="seg" role="radiogroup" aria-label="Which capture to show">
+    <label><input type="radio" name="view" value="d" id="view-d" checked>First screen</label>
+    <label><input type="radio" name="view" value="m" id="view-m">Phone</label>
+    <label><input type="radio" name="view" value="f" id="view-f">Full page</label>
+  </div>
+  <div class="seg" role="radiogroup" aria-label="Which versions to show">
+    <label><input type="radio" name="show" value="all" id="show-all" checked>All versions</label>
+    <label><input type="radio" name="show" value="two" id="show-two">Before and round 4</label>
+  </div>
+  <nav class="jump" aria-label="Sites">{{NAV}}</nav>
+</div></div>
+<main class="wrap">
+{{SECTIONS}}
+<div class="end">
+  <div><h2>How the scores were made</h2><ul>{{METHOD}}</ul></div>
+  <div><h2>How far to trust this</h2><ul>{{LIMITS}}</ul></div>
+</div>
+</main>
+<dialog id="zoom"><form method="dialog"><span id="zt"></span><button>Close</button></form><img id="zi" alt=""></dialog>
+<script>
+(function(){
+  var body=document.body, shots=[].slice.call(document.querySelectorAll('.shot'));
+  function set(v){body.dataset.view=v;shots.forEach(function(b){b.firstElementChild.src='img/'+b.dataset.slug+'-'+b.dataset.ver+'-'+v+'.jpg';});}
+  document.querySelectorAll('input[name=view]').forEach(function(r){r.addEventListener('change',function(){set(r.value);});});
+  document.querySelectorAll('input[name=show]').forEach(function(r){r.addEventListener('change',function(){body.dataset.show=r.value;});});
+  var dlg=document.getElementById('zoom'), zi=document.getElementById('zi'), zt=document.getElementById('zt');
+  shots.forEach(function(b){b.addEventListener('click',function(){
+    zi.src='img/'+b.dataset.slug+'-'+b.dataset.ver+'-'+body.dataset.view+'.jpg';
+    zi.alt=b.getAttribute('aria-label'); zt.textContent=b.getAttribute('aria-label').replace('Enlarge ','');
+    if(dlg.showModal) dlg.showModal();
+  });});
+  dlg.addEventListener('click',function(e){if(e.target===dlg) dlg.close();});
+})();
+</script>
+</body>
+</html>

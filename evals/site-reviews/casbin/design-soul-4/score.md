@@ -1,0 +1,173 @@
+# Score: Apache Casbin (casbin.apache.org home page)
+
+Opens with: a promise, answered at once by the tool's own working sample (the model file and one request)
+Body: story with a list inside (the languages, the storage backends and the wall of users are lists)
+Scope: rebuild
+Copy: may be rewritten (unofficial concept), but the owner's own sentences are kept where they say something only Casbin says
+
+## 1. Look
+
+`look.js` on the live page: 7 screens, 8 sections, 85% of text centred, one texture throughout (density range 0.09), largest quiet rectangle 0.08 (a centred stack), phone header reading 1022px (the whole centred hero wraps "authorizatio-n" across four lines at 390). The strip: purple hero, a row of language icons, three icon cards, the editor screenshot, then three alternating illustration/paragraph bands at equal height (stock-style drawings: database cylinders, scales, a circuit of icons), then a grey wall of 35 logos, dark footer with the Incubator wordmark.
+
+### Material (ten facts, no adjectives)
+
+1. An access model is a CONF file of four sections: `[request_definition]`, `[policy_definition]`, `[policy_effect]`, `[matchers]` (the PERM metamodel). (docs/how-it-works)
+2. A policy is a line of comma-separated values: `p, alice, data1, read`. (docs/how-it-works)
+3. Application code asks one question before a resource is touched: `e.Enforce(sub, obj, act)`, and gets `true` or `false`. (docs/get-started)
+4. Changing from ACL to RBAC to ABAC is done by editing the model file, not the program: "You can change or upgrade your authorization mechanism by modifying the configuration file." (home page)
+5. RBAC is one more line in the model: `[role_definition] g = _, _`, and role assignments are policy lines that start with `g`. (docs, RBAC; same shape shown in the editor screenshot on the home page)
+6. The same model file and API run in Go, Java, Node.js, PHP, Python, .NET, C++, Rust, Delphi, Lua, Dart, Elixir and more; the docs keep a feature-by-language table and admit parity is not complete. (docs/overview)
+7. Policies live wherever an adapter puts them: file (the default, inside the library), MySQL, Postgres, Oracle, MongoDB, Redis, Cassandra, AWS S3. (home page)
+8. Filtered adapters load only the subset of policy a tenant needs. (home page)
+9. The role manager can read role hierarchy from Casbin policy or from LDAP, Okta, Auth0, Azure AD. (home page)
+10. Casbin does not authenticate: it does not check passwords or keep user lists. (docs/overview, "What Casbin Does Not Do")
+
+Native object: the model file (`model.conf`) beside its policy file (`policy.csv`), with the Enforcer's answer.
+Its states: a request is allowed (`true`) or denied (`false`); a model is ACL, RBAC or ABAC, and moves between them by a few edited lines.
+The sentence only they say: "You can change or upgrade your authorization mechanism by modifying the configuration file."
+
+### Keep
+
+Old first screen, every control: logo + "Apache Casbin" (home), Docs (menu), Download, Plugins, Authorization Models (external), GUI Policy Editor (external), Blog, ASF (menu), Help, English (language), GitHub, Discord, Search (Ctrl K), theme toggle; news pill "v3.11.0 Released"; Get Started; Try Online Editor; OpenSSF Best Practices "Passing"; logo belt.
+
+| What a visitor would miss | Amplify / carry / retire, replaced by … |
+|---|---|
+| The gopher-with-shield logo (casbin.svg) | carry, top left, real file |
+| Indigo brand colour #443d80 | amplify: becomes the page's one signal (the edited line) and the button colour |
+| Header links: Docs, Download, Plugins, Authorization Models, GUI Policy Editor, Blog, ASF, Help | carry, one row; ASF moves to the footer on desktop too only if row overflows (it does not: carried) |
+| Language switch "English", GitHub, Discord | carry, header right |
+| Search with Ctrl K hint | carry as a link-styled search field (opens docs search on the real site; here a link to /search) |
+| Theme toggle | retire, replaced by `prefers-color-scheme` respect not built: note in summary (concept is light only). Named loss. |
+| News pill "v3.11.0 Released" → GitHub release | carry, above the headline, smaller |
+| "Open-source authorization for ___" with its rotating word (web apps, clouds, AI gateway) | amplify: the rotating word becomes the `obj` of the first request (see idea); words kept as found |
+| Get Started, Try Online Editor | carry, first screen |
+| OpenSSF Best Practices: Passing | carry, under the buttons |
+| Row of language icons ("Use Apache Casbin with ___") | carry as the real icon files, redrawn as the list of languages the same model runs in |
+| Three feature cards (models / storage / languages) | merge into the story beats; the icon drawings retire, replaced by the model file itself |
+| Online editor screenshot (real) | amplify: the one real view of the product, large, at the peak |
+| Three illustrated bands (Policy Persistence, Enforcement at Scale, Role Manager) with stock-style drawings | facts carried into the storage beat; drawings retire, replaced by the policy lines and adapter names they describe |
+| Wall of 35 user logos | carry as real files, all of them, compressed into one calm block after the peak |
+| Footer: Docs/Download/Getting Started/Management API/RBAC API/Middlewares; Discord/Stack Overflow/Google Groups; star counts per implementation; Follow @casbinHQ; Privacy; Terms; Incubator disclaimer; ASF trademark text; Incubator logo | carry all; star counts carry with date read; legal text verbatim |
+
+### True
+
+| Fact, number, name or quotation | Source | Date read |
+|---|---|---|
+| "Apache Casbin (Incubating)" | home page title, footer | 2026-12-10 |
+| "A powerful and efficient open-source access control library that supports multiple authorization models" | home page | 2026-12-10 |
+| Rotating words "web apps", "clouds", "AI gateway" | home page captures (fold, mobile, text) | 2026-12-10 |
+| v3.11.0 Released → github.com/apache/casbin/releases/tag/v3.11.0 | home page | 2026-12-10 |
+| OpenSSF Best Practices: Passing | home page | 2026-12-10 |
+| PERM: Policy, Effect, Request, Matchers; CONF files | home page, docs/how-it-works | 2026-12-10 |
+| ACL model text and policy lines `p, alice, data1, read` / `p, bob, data2, write` | docs/how-it-works | 2026-12-10 |
+| `e.Enforce(sub, obj, act)`; `casbin.NewEnforcer("path/to/model.conf", "path/to/policy.csv")` | docs/get-started | 2026-12-10 |
+| RBAC: `[role_definition] g = _, _`, matcher `g(r.sub, p.sub) && ...` | docs (RBAC), editor screenshot | 2026-12-10 |
+| Storage: memory, files, databases; MySQL, Postgres, Oracle, MongoDB, Redis, Cassandra, AWS S3 | home page | 2026-12-10 |
+| Filtered policy loading for large multi-tenant apps | home page | 2026-12-10 |
+| Role manager: LDAP, Okta, Auth0, Azure AD | home page | 2026-12-10 |
+| Languages: Golang, Java, PHP, Node.js, Python, .NET, Rust "and more"; docs table adds C++, Delphi, Lua, Dart, Elixir | home page, docs/overview | 2026-12-10 |
+| "All implementations share the same API and behavior." / docs: "We aim for feature parity ... complete uniformity is not yet achieved." | home page / docs | 2026-12-10 |
+| Casbin does not do authentication | docs/overview | 2026-12-10 |
+| "Hundreds of projects use Apache Casbin, from Fortune 500 companies to new startups." | home page | 2026-12-10 |
+| User logos (35 files under /img/users/) | home page | 2026-12-10 |
+| Stars: Casbin 20.5k, jCasbin 2.7k, Node-Casbin 2.9k, PHP-Casbin 1.3k, PyCasbin 1.8k, Casbin.NET 1.3k, Casbin-CPP 258, Casbin-RS 1.2k | home page footer badges | 2026-12-10 |
+| Incubator disclaimer, ASF copyright, trademark text | home page footer, verbatim | 2026-12-10 |
+
+## 2. The idea
+
+The one fact true here and of no rival: the whole authorization scheme is a four-section text file you edit, and the same file means the same thing in a dozen languages. (OPA asks you to write Rego programs; OpenFGA and Cedar give you a schema language; none sells "change the model by editing a config file".)
+
+Widened: you change who can do what without touching the program.
+
+| Candidate (truth → what the page does) | Kind | Phone sentence | Fits a rival? | Questions answered, of ten |
+|---|---|---|---|---|
+| A. Access is four sections of one file → the page is laid out in those four sections: request, policy, effect, matchers | layout | "The page is divided like Casbin's model file: who asks, the rules, how answers combine, how they match." | No, but forced: storage and languages have no natural section | 6 (table, number, break, footer, phone, last; button, picture, quotation, empty state strained) |
+| B. Upgrading authorization is editing a few lines → the page edits one model down its length, ACL to RBAC to multi-language, and the answer changes with each edit | behaviour | "The page shows one small permissions file being edited as you scroll, and each edit changes who gets in." | No: only Casbin upgrades the model by editing config | 9 (table: languages load the same file; button: "edit"; number: stars dated; empty state: an empty policy denies everything; picture: the editor where you do it; break: each break is the next edit; footer: the file's end; phone: one column of file; last screen: the same request, answered) — quotation weak (there are none; proof is the logos) |
+| C. Every request gets yes or no → each section opens with a request and its answer | behaviour | "Every section asks 'can this person do this?' and answers it." | Yes: OPA, Cedar, OpenFGA all answer yes/no | 6 |
+
+This skill's habits the chosen idea uses, and the subject's reason for each:
+- **Native object is text (the file):** yes, the model file appears as the figure in several beats. Subject's reason: the product is literally a text file you edit, and the old page never showed it outside a screenshot. Harder test: the visitor sees the *edit* (lines added and their effect on the answer), which no single code block on the old page shows. Prose, headings and navigation stay in a text face; mono only for the file and the call.
+- Left line with dots: no. Dark cut: no (light page; the footer is the only dark ground, as on the old page). Giant word: no. Struck list: no. No pictures: no (real editor screenshot, real language icons, real user logos, real logo).
+- Hallmark Spent check: "mono labels" and "one coloured word in a head" are on it. Mono is held to the file only, no mono labels. The old page's coloured rotating word is a Keep item; it is turned into the request's `obj` inside the file rather than a coloured word in the head. "Purple into blue" gradient retired (the old hero's purple wash). "Pale ground with one timid accent": the accent is not timid; it carries a meaning (the edited line) and fills the peak.
+
+Two-frame sketches made for: B and A (C failed the swap test on paper).
+Chosen, and what it did with the middle frame: **B**. Sketches in `sketches/` (A-four-sections-*, B-one-model-edited-*). A's middle frame collapsed into a mono label (`[policy_definition]`) over a list of database names, and role manager and filtered loading had no section of the file to live in: the four-section layout is a decoration of the headings. B's middle frame kept working on the dullest content on the old page (the storage list): the adapter list became one edited line in the enforcer call, with the policy lines unchanged and the same answer printed under it. The storage list stopped being a list of names and became the reason to read on.
+
+**The idea: you upgrade authorization by editing a few lines of a model file → the page edits one model down its length, and every edit is marked and answered.**
+
+## 3. The rules
+
+- Shape: the model file's line. Text hangs on the file's left edge and line pitch; the file is the only panel on the page.
+- Behaviour: things are edited in place. Added lines appear in the file with a mark in the gutter, and the answer under the file is re-run.
+- Limit: Inter (the brand's face) for all prose; JetBrains Mono only for things a machine reads (the file, the call, the answer). No mono labels, no icons drawn for the page, no illustrations, no gradients, no cards, no sliding logo belt, no dark ground except the peak and the footer.
+- Signal (colour and its one meaning): Casbin's indigo #443d80 means "edited: this line is new". Buttons stay the brand's indigo (convention; said here so it is not stretched). Answers `true` / `false` are ink, never green or red.
+- Voice, with one sentence in it: plain, imperative, names the line and the person. "Add two lines. Alice reads data2 through her role, and your program does not change."
+- The one place the rules break: the peak. Indigo, which is otherwise only a gutter mark, becomes the ground (the old hero's ground, moved here), and the real Online Editor runs full width on it: the one picture not a line of text, the one place the edit is the visitor's.
+
+Where the idea reaches:
+
+| Slot | What the idea does there |
+|---|---|
+| First screen | The ACL model and two policy lines, and `Enforce("alice", "data1", "read")` answered `true`. The headline's rotating word (web apps / clouds / AI gateway) is replaced in place with the gutter-mark underline: the headline is itself being edited. |
+| Navigation and its smallest control | One row. The current-page marker and the hover on each link is the same 3px indigo bar as the gutter mark, under the link. Search keeps its Ctrl K key cap. |
+| Where-you-are marker (long pages) | A thin gutter at the left of the viewport on desktop lists the edits as `+1 +2 +3` ... no: rejected as a left line with dots (skill habit). Instead each edit section heading carries its count, "Edit 1 of 2", in prose. |
+| Section headings | Imperatives naming the edit: "Add roles.", "Move the rules to a database." Inter, calm size. |
+| Break between sections | The file hands over: the last state of the file in one section is the first state of the next (motif hand-over); no rules between sections. |
+| List or table row | A policy line is the row (`p, alice, data1, read`). The adapter list is set as the values one argument can take; the language list is the one line that differs per language. |
+| Buttons and links | Indigo button with the gutter mark's square edge; focus is a 3px indigo outline offset 3px; link hover draws the 3px underline mark. |
+| Numbers and data | Star counts per implementation, in mono, dated "as of 10 Dec 2026", beside the language line they belong to. |
+| Pictures | One real picture (Online Editor) at true proportions, captioned with what it is answering. Logos and language icons are real files. |
+| Quotations and proof | None exist on the True list; proof is the users' marks (35 real files, one tone, calm grid) and OpenSSF Passing, Incubator mark. |
+| Footer | Carried whole; the dark footer of the old page kept. The disclaimer line set as the file's last comment in the page's prose face (not mono). |
+| Phone layout | One column; the file scrolls sideways inside its panel only if a line is longer than the screen (matcher line wraps with Casbin's own `\` continuation instead). Header one row: logo, Search, menu. |
+| Last screen | The file in its final state with every edited line marked, the same request answered, and the install line with Get Started. |
+
+What the visitor is shown:
+- The one picture only this subject could have: the real Online Editor screenshot from casbin.apache.org (`online_editor_homepage_preview.png`, 3834x1894): model, policy, role inheritance graph and enforcement results in one view.
+- Real views of the thing: the model file and policy lines in type (correct Casbin syntax from the docs) in every story beat; the editor at the peak.
+- Proof kept: 35 users' marks (real files), OpenSSF Best Practices Passing, the Apache Incubator mark, GitHub star counts per implementation (dated), the 17 language icons (real files).
+
+## 4. The score
+
+### The story
+
+1. Once your application has to decide, before every read and write, whether this person may do this to that.
+2. Every day that decision is four short sections in a model file and a list of policy lines, and one call, `Enforce`, that answers true or false.
+3. Until your rules grow roles and attributes, and you add two lines to the file instead of rewriting the program.
+4. Because of that the rules can move into the database you already run, and the same file loads unchanged in Go, Java, Node.js, Python, PHP, .NET, Rust and more.
+5. Until finally you edit the model yourself in the Online Editor and watch every answer change.
+6. Ever since, hundreds of projects run on the same four sections, and your first request is two commands away.
+
+Source sections cut or merged, and why:
+- Hero promise and buttons: carried into beat 1, with the file as its figure.
+- "Use Apache Casbin with ___" icon row and "Cross-languages" card: merged into beat 5 (the same file across languages).
+- "Hybrid access control models" card: merged into beat 2 (the four sections) and beat 3 (roles and attributes).
+- "Flexible policy storage" card, "Policy Persistence", "Policy Enforcement at Scale", "Role Manager" bands: merged into beat 4, one edit with its three facts; their stock drawings cut (no fact in them).
+- "Try the Online Editor": amplified to the peak.
+- "Who's using": carried as proof after the peak.
+- Logo belt in the hero: cut from the first screen, replaced by the full wall at beat 8 (the belt is a duplicate of the wall and is the category uniform).
+
+Reference blocks: the language list is carried in the idea's shape (one line per language, the only line that differs); the adapter list is compressed into the one argument it fills; the user wall is carried, compressed into one calm grid after the peak; the feature-by-language table stays in the docs (linked).
+
+### Beats
+
+| # | Sentence | Job | The idea here (motif state) | Figure | Emptiness | Ground | Density | View | Height | Hand-over |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 1 | promise | introduced: the headline word is edited in place; the file is ACL, no line marked yet | the model file with its answer `true` | large field above and right of the headline (study decides) | light | open | medium | 1 | the file's four sections step down into beat 2 |
+| 2 | 2 | orient | at rest: the same file, each section given its plain-English sentence; the limit (no authentication) said once | the file, close, with four sentences beside it | right third below | light (pale) | open | close | 1 | the file's last line `p, alice, data1, read` begins beat 3 |
+| 3 | 3 | show | first edit: three lines marked in indigo; the program shown unchanged beside it | the diff: file with marks + `Enforce` answer for alice via role | left below heading | light | medium | close | 1.1 | the enforcer call at the bottom reappears at the top of beat 4 |
+| 4 | 4a | show | second edit: one argument marked; adapter names as the values it can take; role sources; filtered loading | the one edited line, large | around the line | light | dense | close | 1.2 | the call line continues across into beat 5 |
+| 5 | 4b | compare (TURN) | the file held still; only the loading line differs, read across languages; marks absent on the file | a row of language lines with real icons | above, a band of air | pale | medium | wide | 1 | silent sentence |
+| 6 | 5 (lead) | pause (SILENT) | one sentence: "Every edit above, you can make yourself." | the sentence | all around | light | silent | wide | 0.6 | the sentence sits right above the indigo edge |
+| 7 | 5 | peak | broken: indigo is the ground; the real editor full width | Online Editor screenshot | above and below the picture inside the indigo | indigo (picture) | dense | wide | 1.3 | hard cut in and out (the one added ground change) |
+| 8 | 6a | prove | marks at rest: logos in one tone | the wall of 35 marks | margins | light | dense, calm | wide | 1 | the sentence "Hundreds of projects..." then the final file |
+| 9 | 6b | return | resolved: every line edited down the page is marked; the same request answered | the final file + answer | same place as beat 1 | light | open | medium | 1 | footer |
+
+Turn is beat: 5. Kind of turn: direction — the page that read down the file reads across it; the column of edits becomes a row of languages, and for the first time nothing in the file changes.
+Peak is beat: 7. Kind of peak: the one thing the visitor can work (shown as the real editor, linked to the live one) and the one picture at full width.
+Silent beat: 6.
+First frame and last frame, as a pair, at the same weight: First: "Open-source authorization for web apps" + the ACL file, unmarked, answer `true`. Last: "Six lines later, your program still has one call in it." + the final file with every edited line marked, the same `Enforce` answered `true`, Get Started and the install line, at the same type size and the same share of screen.
+
+### Space
+
+(filled after the studies)
