@@ -55,11 +55,11 @@ a{color:inherit}
 .hdr{position:sticky;top:0;z-index:300;background:color-mix(in oklab, var(--canvas) 94%, transparent);backdrop-filter:saturate(1.2) blur(8px)}
 .hdr .wrap{display:flex;align-items:center;gap:40px;height:76px}
 .hdr .logo img{height:34px;width:auto}
-.nav{display:flex;gap:28px;font-size:15px;color:#C9D3E0}
+.nav{display:flex;gap:28px;font-size:15px;color:#C9D3E0;white-space:nowrap}
 .nav a{text-decoration:none}
 .nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:6px}
 .hdr .sp{flex:1}
-.login{font-size:15px;text-decoration:none;color:#C9D3E0}
+.login{font-size:15px;text-decoration:none;color:#C9D3E0;white-space:nowrap}
 .login:hover{color:#fff;text-decoration:underline}
 .pill{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;transition:background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out)}
 .pill .arr{display:inline-block;transition:transform var(--dur-short) var(--ease-out)}
@@ -123,7 +123,7 @@ h2{font-size:var(--size-head);line-height:1.08;letter-spacing:-0.02em;font-weigh
 .start .acts{display:flex;gap:12px;margin-top:40px}
 .map{list-style:none;margin:0;padding:0;display:flex;align-items:center;flex-wrap:nowrap}
 .map li{display:flex;align-items:center}
-.map li + li::before{content:"";width:34px;height:2px;background:var(--wire-dark);display:block}
+.map li + li::before{content:"";width:26px;height:2px;background:var(--wire-dark);display:block}
 .map a{display:flex;align-items:center;gap:10px;border:1.5px solid var(--kc,var(--canvas-line));border-radius:10px;padding:12px 16px;background:var(--canvas-2);text-decoration:none;font-size:15px;white-space:nowrap;color:var(--canvas-ink)}
 .map a:hover{background:#17233A}
 .map .sq{width:16px;height:16px;border-radius:5px;background:var(--kc)}
@@ -137,6 +137,7 @@ h2{font-size:var(--size-head);line-height:1.08;letter-spacing:-0.02em;font-weigh
 .map.done a{border-color:var(--live)}
 
 /* ---------- 2. marks ---------- */
+.marks-band{position:relative;z-index:3;background:var(--canvas)}
 .marks{padding:72px 0 120px;display:grid;grid-template-columns:4fr 8fr;gap:64px;align-items:start}
 .marks p{font-size:20px;color:var(--canvas-muted);max-width:14em}
 .marks p b{color:var(--canvas-ink);font-weight:600}
@@ -145,7 +146,7 @@ h2{font-size:var(--size-head);line-height:1.08;letter-spacing:-0.02em;font-weigh
 .marks img{max-height:30px;max-width:118px;width:auto;opacity:.82}
 
 /* ---------- 3. canvas (Screen) ---------- */
-.canvas{padding:var(--t3) 0 140px}
+.canvas{padding:var(--t3) 0 96px}
 .canvas .wrap{display:grid;grid-template-columns:600px 1fr;gap:72px;align-items:start}
 .canvas .blk{padding:44px 48px 48px}
 .canvas h2{margin-top:24px}
@@ -218,7 +219,7 @@ h2{font-size:var(--size-head);line-height:1.08;letter-spacing:-0.02em;font-weigh
 .con .uses p{color:var(--color-muted);font-size:16px;margin-top:6px}
 .con .uses a{display:inline-block;margin-top:10px;font-size:16px}
 .con .side{padding-top:40px}
-.con .num{font-size:var(--size-display);font-weight:600;letter-spacing:-0.03em;line-height:1}
+.con .num{font-size:var(--size-display);font-weight:600;letter-spacing:-0.03em;line-height:1;color:var(--color-ink)}
 .con .side p{color:var(--color-muted);margin-top:12px;max-width:18em}
 .con .fig{margin-top:56px}
 
@@ -233,6 +234,7 @@ h2{font-size:var(--size-head);line-height:1.08;letter-spacing:-0.02em;font-weigh
 .dev .blk{padding:0;overflow:hidden;background:var(--canvas);border-color:#26344A;color:var(--canvas-ink)}
 .dev .blk .hd{display:flex;align-items:center;gap:10px;padding:16px 22px;border-bottom:1px solid #1E2A3C;font-size:14px;color:var(--canvas-muted)}
 .dev .blk .hd .sq{width:14px;height:14px;border-radius:4px;background:var(--live)}
+.dev pre code{font:inherit}
 .dev pre{margin:0;padding:26px 28px 30px;font:15px/1.7 var(--font-mono);color:#DCE6F2;overflow-x:auto}
 .dev pre .c{color:#8193AA}.dev pre .s{color:#9FE6C0}.dev pre .t{color:#9CC2FF}.dev pre .a{color:#E9C46A}
 .fw{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
@@ -288,6 +290,8 @@ footer .base{margin-top:80px;padding-top:28px;border-top:1px solid #1B2738;displ
 footer .soc{display:flex;gap:18px}
 .unofficial{color:#8C9AAE}
 
+.fab{opacity:0;visibility:hidden;transition:opacity var(--dur-short)}
+.fab.on{opacity:1;visibility:visible}
 .fab{position:fixed;right:20px;bottom:20px;z-index:250;display:inline-flex;align-items:center;gap:10px;background:#fff;color:#0A101A;border-radius:999px;padding:10px 16px 10px 12px;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 1px 0 rgba(0,0,0,.2)}
 .fab img{width:22px;height:22px}
 
@@ -403,10 +407,10 @@ footer .soc{display:flex;gap:18px}
       <div class="map-wrap">
       <ol class="map">
         <li class="k-start"><a href="#start" data-port-out="start">Start</a></li>
-        <li class="k-screen"><a href="#canvas"><i class="sq"></i>Screen · The canvas</a></li>
-        <li class="k-condition"><a href="#who"><i class="sq"></i>Condition · Who signs in</a></li>
-        <li class="k-action"><a href="#methods"><i class="sq"></i>Action · Sign-in method</a></li>
-        <li class="k-connector"><a href="#tools"><i class="sq"></i>Connector · Your tools</a></li>
+        <li class="k-screen"><a href="#canvas"><i class="sq"></i>Screen · Canvas</a></li>
+        <li class="k-condition"><a href="#who"><i class="sq"></i>Condition · Who</a></li>
+        <li class="k-action"><a href="#methods"><i class="sq"></i>Action · Method</a></li>
+        <li class="k-connector"><a href="#tools"><i class="sq"></i>Connector · Tools</a></li>
         <li class="k-other"><a href="#code">In your app</a></li>
         <li class="k-other"><a href="#voices">Customers</a></li>
         <li class="k-end"><a href="#end">End</a></li>
@@ -417,7 +421,7 @@ footer .soc{display:flex;gap:18px}
 </section>
 
 <!-- 2. who already runs flows -->
-<section class="dark" aria-label="Customers">
+<section class="dark marks-band" aria-label="Customers">
   <div class="wrap marks">
     <p><b>Powering auth for 1000s of organizations</b> from startups to the Fortune 500.</p>
     <ul>
@@ -568,7 +572,7 @@ footer .soc{display:flex;gap:18px}
     </div>
     <div class="side">
       <p class="num">50+</p>
-      <p>third-party tools a flow can orchestrate across, from risk signals to data syncs.</p>
+      <p>third-party tools to orchestrate across, with just-in-time provisioning and data syncs.</p>
     </div>
   </div>
 </section>
@@ -740,7 +744,10 @@ footer .soc{display:flex;gap:18px}
   }
   addEventListener('resize', draw);
   addEventListener('load', draw);
-  addEventListener('scroll', trailNow, { passive: true });
+  const fab = document.querySelector('.fab');
+  const fabNow = () => fab.classList.toggle('on', scrollY > innerHeight * 0.8);
+  addEventListener('scroll', () => { trailNow(); fabNow(); }, { passive: true });
+  fabNow();
   if (document.fonts) document.fonts.ready.then(draw);
   draw(); trailNow();
 })();

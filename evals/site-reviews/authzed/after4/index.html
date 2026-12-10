@@ -85,7 +85,8 @@ details.menu{display:none}
 .acts{display:flex;gap:32px;align-items:center;margin-top:48px;flex-wrap:wrap}
 .open .note{position:absolute;left:var(--l1);bottom:40px;font-size:14px;color:var(--color-muted)}
 .open figure{margin:0;position:relative}
-.open figure::after{content:"";position:absolute;left:calc(33.93% - 1px);top:100%;width:2.5px;height:200px;background:linear-gradient(#8b6cf0,#8b6cf000)}
+.open figcaption{margin-top:28px;max-width:40ch}
+.open figure::after{content:"";position:absolute;left:calc(33.93% - 1px);top:100%;display:none;width:2.5px;height:200px;background:linear-gradient(#8b6cf0,#8b6cf000)}
 
 /* marks */
 .marks{padding:140px var(--l1) 0;max-width:1440px;margin-inline:auto;display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:start}
@@ -142,13 +143,14 @@ details.menu{display:none}
 .silent p{font-size:64px;line-height:1.06;letter-spacing:-.025em;font-weight:500;max-width:17ch;padding-left:var(--l1)}
 
 /* ---------- 6. peak ---------- */
-.peak{background:var(--color-paper-2);padding:40px 0 160px}
+.peak{background:var(--color-paper-2);padding:40px 0 120px}
 .peak .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px}
 .peak .ask{font-size:21px;color:var(--color-ink-2);max-width:40ch}
 .peak .ask b{color:var(--color-ink);font-weight:500}
 .peak .ctrl{display:flex;gap:16px;align-items:center;justify-content:flex-end}
 .peak-graph{margin:72px auto 0;max-width:1320px;display:block;padding-inline:60px}
 .peak .gone{opacity:0;fill:var(--denied)}
+.peak.cut .edge.lit{stroke:#5a526b}
 .peak.cut #pk-e1{stroke:var(--denied);stroke-dasharray:10 12;stroke-width:3px}
 .peak.cut .gone{opacity:1}
 .peak .verdict{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:80px}
@@ -162,7 +164,7 @@ details.menu{display:none}
 .edge,.peak .gone{transition:stroke .3s,opacity .3s}
 
 /* ---------- 7. we carry ---------- */
-.carry{padding:var(--section) var(--l1) 0;max-width:1440px;margin-inline:auto}
+.carry{padding:150px var(--l1) 0;max-width:1440px;margin-inline:auto}
 .carry .head{display:flex;justify-content:space-between;align-items:end;gap:60px}
 .carry h2{font-size:48px;line-height:1.08;letter-spacing:-.02em;font-weight:500}
 .carry .head p{color:var(--color-ink-2);max-width:40ch}
@@ -340,8 +342,8 @@ footer .fine{display:flex;justify-content:space-between;gap:24px;margin-top:40px
   </div>
   <figure>
     <svg class="graph hero-graph" viewBox="0 0 560 640" role="img" aria-labelledby="hg-t"><title id="hg-t">Example check: user emilia is a member of team eng, which is a reader of resource readme, so emilia may view readme.</title><defs><linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="150" y1="70" x2="190" y2="530"><stop offset="0" stop-color="#ffb471"/><stop offset=".38" stop-color="#f0546c"/><stop offset=".7" stop-color="#c0399a"/><stop offset="1" stop-color="#8b6cf0"/></linearGradient></defs><path class="edge lit" d="M150 70 L410 300 L190 530" stroke="url(#g1)" fill="none"/><text class="rel" x="300" y="170" font-size="14" text-anchor="start">member</text><text class="rel" x="318" y="440" font-size="14" text-anchor="start">reader</text><g class="node"><rect x="68.6" y="46.6" width="162.8" height="46.8" rx="23.4"/><text x="150" y="76.1" font-size="18" text-anchor="middle">user:emilia</text></g><g class="node"><rect x="344.8" y="276.6" width="130.4" height="46.8" rx="23.4"/><text x="410" y="306.1" font-size="18" text-anchor="middle">team:eng</text></g><g class="node"><rect x="87.0" y="506.6" width="206.0" height="46.8" rx="23.4"/><text x="190" y="536.1" font-size="18" text-anchor="middle">resource:readme</text></g><path class="edge" d="M190 556 L190 640" stroke="#8b6cf0" fill="none"/><text class="answer" x="214" y="604" font-size="17">view → HAS_PERMISSION</text></svg>
+    <figcaption class="caption">Example: emilia is on the eng team, the team reads the readme, so emilia may view it.</figcaption>
   </figure>
-  <p class="note">Example: emilia is on the eng team, the team reads the readme, so emilia may view it.</p>
 </section>
 
 <section class="marks" aria-label="Customers">

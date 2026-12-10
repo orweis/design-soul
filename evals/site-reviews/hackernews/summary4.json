@@ -3,40 +3,64 @@
   "opens": "content",
   "body": "list",
   "scope": "restraint",
-  "idea": "HN asks that no title stand out, so every row keeps the same voice and the page only makes the row easier to read and to hit, with one exception: the newest story, marked on its age and never on its title.",
+  "idea": "HN asks that no title stand out, so every row keeps the same voice and the page only makes the row easier to read and to hit, with one exception: the newest story's age underlined in orange, explained by a key at the end of the list, never on its title.",
   "rules": {
     "shape": "the two-line HN row (rank, arrow, title and domain; then points, user, age, comments) on one left edge; nothing else on the page has another shape",
     "behaviour": "read rows recede: a visited title goes grey (HN's own FAQ rule); nothing else moves",
     "limit": "Verdana only, three sizes, no boxes, cards, icons, pictures, new sections, web font or dark mode",
     "signal": "orange #ff6600 is HN's frame (bar, Y, closing rule); inside the list it marks one thing, the newest story on the page",
-    "voice": "HN's own, terse and lowercase in the chrome, owners' titles verbatim: '46 minutes ago · newest here'"
+    "voice": "HN's own, terse; owners' titles verbatim: 'Front page as of 14:51 UTC, Thu 10 Dec 2026. Underlined: the newest story on it.'"
   },
   "story": null,
   "turn": null,
-  "peak": "the one exception: the age of the newest story on the page (latest submission timestamp of the 30, computed in the page), underlined in orange with '· newest here'; on 10 Dec 14:51 UTC that was rank 5, 46 minutes old. It marks the meta line, never the title.",
+  "peak": "the one exception: the age of the newest story on the page (latest submission timestamp of the 30, computed in the page), with a 3px orange underline; the key under More explains it. On 10 Dec 14:51 UTC that was rank 5, 46 minutes old. It marks the meta line, never the title.",
   "habits_used": [
     "no pictures: HN's front page has never carried one beyond the Y, and its guidelines ask that no title be made to stand out; a thumbnail would be the strongest way to break that"
   ],
   "shown": {
     "the_one_picture": "none made; the page is better without one because a picture would be the first thing on HN to make one title stand out",
-    "real_views": ["the live 30 rows of the front page, read 10 Dec 2026 14:51 UTC, as the first screen"],
-    "proof_kept": ["y18.svg (the Y) and triangle.svg (the vote arrow), downloaded from news.ycombinator.com"]
+    "real_views": [
+      "the live 30 rows of the front page, read 10 Dec 2026 14:51 UTC, as the first screen"
+    ],
+    "proof_kept": [
+      "y18.svg (the Y) and triangle.svg (the vote arrow), downloaded from news.ycombinator.com"
+    ]
   },
-  "ending": "row 30, More, then HN's second orange rule above the centred footer and search: the closing rule answers the orange bar at the top, as on the live page; the last frame is lighter than the first",
-  "kept": ["orange bar", "Y mark (real file)", "Hacker News + new|past|comments|ask|show|jobs|submit, same order and words", "login", "85% frame on white, #f6f6ef ground", "Verdana", "two-line row anatomy", "grey rank numbers", "vote arrow (real file)", "visited grey", "'discuss' for zero comments", "More", "closing orange rule", "8 footer links", "search to hn.algolia.com", "every href"],
-  "cut_or_merged": ["nothing cut; changed: meta line 9.3px #828282 (3.5:1) to 12px #5f5f57 (5.9:1); title 13.3 to 14px; row spacing; search field widened with a 3:1 edge; focus rings; phone arrow hit area 44x44. Added: the 'newest here' mark and one dated unofficial line in the footer. Lost: density, 18 rows in the first desktop screen instead of 25."],
+  "ending": "row 30, More, then the as-of line with the key ('Underlined: the newest story on it.') at the titles' left edge, answering the one mark in the first screen; then HN's orange rule and the centred footer",
+  "kept": [
+    "orange bar",
+    "Y mark (real file)",
+    "Hacker News + new|past|comments|ask|show|jobs|submit, same order and words",
+    "login",
+    "85% frame on white, #f6f6ef ground",
+    "Verdana",
+    "two-line row anatomy",
+    "grey rank numbers",
+    "vote arrow (real file)",
+    "visited grey",
+    "'discuss' for zero comments",
+    "More",
+    "closing orange rule",
+    "8 footer links",
+    "search to hn.algolia.com",
+    "every href"
+  ],
+  "cut_or_merged": [
+    "nothing cut. Changed: meta line 9.3px #828282 (3.5:1) to 12px #5f5f57 (5.9:1); title 13.3 to 14px; row spacing; focus rings; phone arrow hit area 44x44. Added: the newest-story underline and its key, and the unofficial line. Density: 21 rows on the first desktop screen instead of HN's 25 (draft 18)."
+  ],
   "pictures": [],
   "builder": "impeccable",
-  "lint": "Impeccable detect: [] (run once). Hallmark sloplint --render run three times: 40 FAIL / 21 REFLEX / 3 WARN, then 19 / 24 / 2, then 3 / 24 / 2. Overrides: FAIL 19 en dash in verbatim titles; FAIL 20 no Hallmark stamp (Hallmark not the builder); FAIL 58 and WARN 58 word counts (the content is the page); WARN 77 and REFLEX 79 one section / 870px after a 'hero' (there is no hero); REFLEX 7b pure #000/#fff (HN's own); REFLEX 24b off 4px scale (HN's own 2px bar padding, Verdana line tuning); REFLEX 26b no :disabled (nothing can be); REFLEX 39b 34px input (app control in a footer).",
-  "fresh_eyes": "not run, packet ready",
-  "revision": "",
+  "lint": "Draft: Impeccable detect [] once; Hallmark sloplint run three times, 40/21/3 then 19/24/2 then 3/24/2 (FAIL/REFLEX/WARN). Revision: sloplint once, 3 FAIL / 23 REFLEX / 2 WARN; Impeccable detect 20 tight-leading warnings (line-height 1.22 on rows). Overrides: FAIL 19 en dashes in verbatim titles; FAIL 20 no Hallmark stamp (not the builder); FAIL/WARN 58 word counts (the list is the page); WARN 77 and REFLEX 79 'one section/hero' (no hero); REFLEX 7b pure #000/#fff (HN's own); REFLEX 24b off the 4px scale; REFLEX 26b no :disabled; REFLEX 39b input 22px (old size, the critic's request); Impeccable tight-leading (dense index of mostly one-line titles; HN's own is 1.2; density was the critic's first complaint).",
+  "fresh_eyes": "round 1: restrained, overall 6, better than the old page. Changes: (1) drop 'newest here', make the underline survive a squint, explain it in a key on the as-of line; (2) win back density, no line ending in a pipe; (3) calm the footer: small search field, as-of line under More. Protect: the row typography. Second critic not yet run.",
+  "revision": "All three taken. (1) Visible 'newest here' removed (screen-reader text kept); underline 3px solid orange; key 'Front page as of 14:51 UTC, Thu 10 Dec 2026. Underlined: the newest story on it.' under More at the titles' left edge. (2) Row gap 11 to 7px, inner gap 2 to 1px, line-height 1.3 to 1.22; fold 18 to 21 rows on desktop (asked about 22) and 10 to about 12.5 on the phone (asked 13); page 1.9 to 1.6 screens; '| N comments' unbreakable. Stopped short of 22/13 to protect the meta size. (3) Search field 300x34 to 150x22 (phone keeps 16px type and 32px height). Declined: nothing outright; the phone header stays HN's two-line bar. Draft captures in design-soul-4/draft/.",
   "not_checked": [
     "screen reader, Safari, Firefox",
     "logged-in row (hide, flag, favourite, own-post asterisk)",
     "a job row with no points or arrow, and an Ask HN row with no domain (none in the snapshot)",
-    "whether regulars accept 18 rows per screen instead of 25",
     "meta links on the phone are about 18px tall, under the 44px target, as on HN; not enlarged on purpose",
-    "the phone header is HN's two-line bar (55px), not one row"
+    "the phone header is HN's two-line bar (55px), not one row",
+    "whether regulars accept 21 rows per screen instead of 25",
+    "second critic on the revision"
   ],
   "skill_notes": {
     "helped": [

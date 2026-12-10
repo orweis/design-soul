@@ -90,8 +90,8 @@ Chosen, and what it did with the middle frame: B. In A's middle frame the number
 - Behaviour: rows recede once read (visited title goes grey); nothing else moves, nothing animates.
 - Limit: Verdana only; three sizes (title, meta, rank/nav share the title size); no boxes, cards, shadows, icons beyond the real arrow and Y; no pictures; no new sections; no dark mode; no web font.
 - Signal: orange #ff6600 belongs to HN's frame (bar, Y, closing rule). Inside the list it marks one thing only: the newest story on the page. Visited grey is the browser's convention and stays.
-- Voice, with one sentence in it: HN's own, lowercase and terse in the chrome, owners' words untouched in the rows: "46 minutes ago · newest here".
-- The one place the rules break: the newest row's age, underlined in orange with "newest here". Rule that picks it: the row whose submission timestamp is latest among the 30 (computed in the page from the timestamps; falls back to the marked row with no script).
+- Voice, with one sentence in it: HN's own, lowercase and terse in the chrome, owners' words untouched in the rows: "46 minutes ago · newest here". (Revised after round 1: "Underlined: the newest story on it.", in the key under More.)
+- The one place the rules break: the newest row's age, underlined in orange with "newest here". Rule that picks it: the row whose submission timestamp is latest among the 30 (computed in the page from the timestamps; falls back to the marked row with no script). (Revised after round 1: the words are gone; the underline is 3 px and a key under More explains it.)
 
 Where the idea reaches:
 
@@ -133,7 +133,7 @@ The groups (gap between groups against gap between rows; what starts a group): t
 
 The opening (real entries or real navigation): the real bar, then rank 1 22 px below it.
 
-The one exception, and the rule that picks it: the newest story on the page (latest submission time of the 30). Its age is underlined in orange and followed by "· newest here". On 10 Dec 14:51 UTC that is rank 5, "AlphaFold Kinome", 46 minutes ago. It marks the meta line, never the title, so the guideline holds. A regular scanning "what has moved since I looked" gets the fastest arrival without reading every age.
+The one exception, and the rule that picks it: the newest story on the page (latest submission time of the 30). Its age is underlined in orange and followed by "· newest here". On 10 Dec 14:51 UTC that is rank 5, "AlphaFold Kinome", 46 minutes ago. It marks the meta line, never the title, so the guideline holds. A regular scanning "what has moved since I looked" gets the fastest arrival without reading every age. (Revised after round 1: no visible words on the row; key under More.)
 
 The ends: top is orange bar + rank 1; bottom is rank 30 + More + orange rule + footer. The rule at the bottom answers the bar at the top, as on the live page.
 
@@ -193,7 +193,18 @@ Readings, read as a list page: one left edge per screen; no dead gaps; no sidewa
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run, packet ready (`design-soul-4/critique/`) | | | |
+| 1 | restrained (overall 6; better than the old page) | 1. Drop the words "newest here", make the underline heavy enough to survive a squint, and explain it in a key on the as-of line. 2. Win back density (about 22 stories on the desktop fold, 13 on the phone), keeping the larger meta line, and let no line end in a pipe. 3. Calm the footer: search field back to about 150 px at meta-text height, with the as-of line under More at the titles' left edge. | the new row typography: rank on the title's baseline, readable meta, "N comments" darker | all three taken; details below |
+
+Round 1 changes, in the order given (draft captures kept in `design-soul-4/draft/`):
+1. **The exception.** The visible words "· newest here" are gone. The underline is now 3 px, solid #ff6600, and skips nothing. A screen-reader-only "(the newest story on this page)" stays on the row. The key sits on the line under More: "Front page as of 14:51 UTC, Thu 10 Dec 2026. Underlined: the newest story on it.", where "Underlined" carries the same orange underline. The end of the list now answers the one mark in the first screen.
+2. **Density.** The gap between rows went from 11 to 7 px (phone 10 to 7), title to meta from 2 to 1 px, and title and meta line-height from 1.3/1.35 to 1.22/1.25. The sizes, colours and baseline-aligned rank are unchanged, which protects the row typography. Desktop fold: 18 → 21 full rows (HN: 25; the critic asked for about 22). Phone: 10 → about 12.5 (HN: 15; asked for 13). Page: 1.9 → 1.6 screens. "| N comments" is now one unbreakable unit, so a wrapped line starts with the pipe and never ends on one.
+3. **Footer.** The search field went from 300 × 34 to 150 × 22 px, set in 12 px type like the old one; the phone keeps 16 px type and 32 px height so iOS does not zoom. The as-of line moved from the footer to under More, on the titles' left edge. The rank gutter is now set in px so the two share that edge exactly. The footer keeps the links, search and the required "Unofficial design concept. Not affiliated with Hacker News or Y Combinator." line.
+
+Declined: nothing of substance. Two parts were taken only partly. (a) Density stops at 21 rows, not 22: going further means shrinking the meta line, the thing to protect. (b) The phone header stays HN's two-line bar, which the critic did not ask to change.
+
+Look again after revision: strip 1.9 → 1.6 screens, still one texture, which is right for a list; the draft and revised strips differ visibly in length. Squint: one figure (the title column), right third quiet. Consolidation 0.62, quiet rectangle 0.41, one left edge per screen, no dead gaps, no sideways scroll, phone header 55 px with all ten links.
+
+Lint after revision: Hallmark sloplint 3 FAIL / 23 REFLEX / 2 WARN (run once). The same three FAILs as before are overridden (verbatim dashes, no Hallmark stamp, word count of the list). REFLEX 39b now reads input 22 px; it is overridden because the critic asked for the old size, and HN's own field is smaller. Impeccable detect: 20 "tight-leading" warnings, line-height 1.22 on the rows. Overridden: these are mostly one-line link titles in a dense index, HN's own is 12 pt on 10 pt (1.2), and density was the critic's first-order complaint.
 
 Self-check (not evidence, because I made the page), from the strip and squint read cold:
 - Reach (q2): every frame is the row. Nothing on the page could be lifted onto another site except the footer link line, which is HN's own.
@@ -204,20 +215,20 @@ Self-check (not evidence, because I made the page), from the strip and squint re
 ## 8. Finish and summary
 
 True / Kept / Readable / Whole, with what was found:
-- **True:** every row is the live front page at 14:51 UTC, 10 Dec 2026; the page says so once, in the footer. "newest here" is computed from the rows' own timestamps. No numbers, quotations or pictures were added. The Y and the arrow are HN's files.
-- **Kept:** every Keep item is present. Every first-screen link of the old page is present with HN's href: Y, Hacker News, new, past, comments, ask, show, jobs, submit, login, 30 × (arrow, title, domain, user, age, comments), More, 8 footer links, Search. Density is not kept: 18 rows in the first screen against 25 (see Space).
+- **True:** every row is the live front page at 14:51 UTC, 10 Dec 2026; the page says so once, in the line under More. The underlined newest story is computed from the rows' own timestamps. No numbers, quotations or pictures were added. The Y and the arrow are HN's files.
+- **Kept:** every Keep item is present. Every first-screen link of the old page is present with HN's href: Y, Hacker News, new, past, comments, ask, show, jobs, submit, login, 30 × (arrow, title, domain, user, age, comments), More, 8 footer links, Search. Density is partly kept: after revision, 21 rows in the first screen against 25 (draft: 18).
 - **Readable:** meta text 5.9:1 (was 3.5:1), rank 4.95:1, title 19:1. Focus ring 2 px ink on every link and the field. At 390: no sideways scroll; arrow hit area 44 × 44; the meta links (user, age, comments) are about 18 px tall, under 44, as on HN. I did not enlarge them because it would halve the rows on a screen. The phone header is two lines in one 55 px bar (HN's own), not one row; all ten links show. No motion on the page.
 - **Whole:** renders from `after4/` with its two SVGs; Verdana is a system face on purpose (HN's own). No scaffolding text. The footer line reads "Front page as of Thu 10 Dec 2026, 14:51 UTC. Unofficial design concept. Not affiliated with Hacker News or Y Combinator." Lint run three times, findings fixed or dismissed above.
 
-The idea in one sentence: HN asks that no title stand out, so every row keeps the same voice and the page only makes the row easier to read and to hit, with one exception: the newest story, marked on its age and never on its title.
+The idea in one sentence: HN asks that no title stand out, so every row keeps the same voice and the page only makes the row easier to read and to hit, with one exception: the newest story, its age underlined in orange and explained by a key at the end of the list, never on its title.
 
-Rules: shape = the two-line HN row; behaviour = read rows recede (visited grey); limit = Verdana only, three sizes, no boxes, icons, pictures, sections, web font or dark mode; signal = orange is HN's frame, and in the list marks only the newest story; voice = HN's own, terse and lowercase ("46 minutes ago · newest here").
+Rules: shape = the two-line HN row; behaviour = read rows recede (visited grey); limit = Verdana only, three sizes, no boxes, icons, pictures, sections, web font or dark mode; signal = orange is HN's frame, and in the list marks only the newest story; voice = HN's own, terse ("Underlined: the newest story on it.").
 
 Story: none (list page). Turn: none. Peak / exception: the newest row's age, picked by latest submission time.
 
-Kept, cut or merged, and why: everything kept (bar, Y, nav, login, frame, ground, Verdana, row anatomy, arrow, visited grey, "discuss", More, closing rule, footer, search). Changed: meta line 9.3 → 12 px and #828282 → #5f5f57; title 13.3 → 14 px; row gap; search box widened and given a real edge; focus rings; phone arrow targets. Nothing cut. Nothing added except the "newest here" mark and the dated unofficial line.
+Kept, cut or merged, and why: everything kept (bar, Y, nav, login, frame, ground, Verdana, row anatomy, arrow, visited grey, "discuss", More, closing rule, footer, search). Changed: meta line 9.3 → 12 px and #828282 → #5f5f57; title 13.3 → 14 px; row gap; search box widened and given a real edge; focus rings; phone arrow targets. Nothing cut. Nothing added except the orange underline on the newest story's age, its one-line key with the time read, and the unofficial line.
 
-What fresh eyes said, and what changed: not run, packet ready.
+What fresh eyes said, and what changed: round 1 said *restrained*, overall 6, better than the old page. All three changes were taken (see section 7): the exception is now a heavier underline explained by a key under More; density is back to 21 rows on the desktop fold and about 12.5 on the phone; the search field is small again. A second critic has not yet seen the revision.
 
 Made pictures and their prompts: none. Real files: y18.svg, triangle.svg.
 
@@ -225,5 +236,5 @@ Not checked, placeholders, and what I am unsure of:
 - Not checked in a screen reader, in Safari or in Firefox. Not checked with HN's logged-in row (hide, flag, favourite links, the orange asterisk on your own posts).
 - No job post (no points, no arrow) appeared in this snapshot, and neither did an Ask HN row without a domain. The builder handles a missing domain, but the no-points job row was not exercised.
 - Whether regulars would accept 18 rows a screen instead of 25. I think the readable meta line is worth it; a regular may not.
-- Whether "newest here" is worth its place. It is true and cheap, but it is a new device on a page that has added almost none in years.
+- Whether the newest-story underline is worth its place. It is true and cheap, but it is a new device on a page that has added almost none in years.
 - No placeholders on the page.

@@ -70,6 +70,8 @@
 body { font-size: 1.0625rem; line-height: 1.55; background: var(--color-paper); }
 .container { max-width: 1440px; padding-inline: var(--gutter); }
 .machine { font-family: var(--font-machine); font-size: 0.9375rem; }
+code, pre { font-family: var(--font-machine); }
+.toggle svg { width: 18px; height: 18px; margin: auto; }
 
 /* ---------- the gate ---------- */
 .gate { position: relative; height: var(--bar); width: 100%; z-index: 2; }
@@ -145,8 +147,8 @@ body { font-size: 1.0625rem; line-height: 1.55; background: var(--color-paper); 
 .proof .grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 96px; align-items: start; }
 .proof h2 { font-size: 1.375rem; font-weight: 700; margin-bottom: 36px; }
 .marks { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 40px 36px; align-items: center; }
-.marks img { height: 26px; width: auto; max-width: 100%; opacity: 0.86; }
-[data-theme="light"] .marks img { filter: invert(1) brightness(0.3); }
+.marks img { height: 26px; width: auto; max-width: 100%; filter: brightness(0) invert(1); opacity: 0.78; }
+[data-theme="light"] .marks img { filter: brightness(0); opacity: 0.7; }
 .facts { display: grid; gap: 22px; }
 .facts p b { display: block; font-weight: 700; }
 .facts p span { color: var(--color-muted); font-size: 0.9375rem; }
