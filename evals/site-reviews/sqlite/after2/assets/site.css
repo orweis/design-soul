@@ -17,7 +17,7 @@
   --radius-band: 8px;
   --radius-control: 3px;
   --index-w: 316px;
-  --text-tag: clamp(3.4rem, calc((100cqi - 5.25rem) / 5.95), 9.5rem);
+  --text-tag: clamp(3.4rem, calc((100cqi - 5.25rem) / 6.45), 9.5rem);
   --text-statement: clamp(3rem, 7.4vw, 7.5rem);
 }
 
@@ -59,8 +59,8 @@ a:hover { text-decoration-thickness: 2px; }
 .lead { container-type: inline-size; min-width: 0; display: flex; flex-direction: column; }
 .field { border-radius: 0 0 var(--radius-band) var(--radius-band); padding: var(--space-sm) var(--space-xl) var(--space-lg); }
 .field h1 { font-family: var(--font-display); font-weight: 800; font-size: var(--text-tag); line-height: 0.86; letter-spacing: -0.004em; text-wrap: initial; margin-left: -0.05em; }
-.field h1 span { display: block; }
-.field h1 span + span { margin-left: 0.04em; }
+.field h1 > span { display: block; white-space: nowrap; }
+.field h1 .l2 { margin-left: 0.04em; }
 
 .shell { margin-top: var(--space-md); border-top: 1px solid color-mix(in oklab, var(--band-soft) 45%, transparent); padding-top: var(--space-md); font-family: var(--font-outlier); }
 .shell .line { display: flex; align-items: center; gap: var(--space-sm); }
@@ -166,11 +166,12 @@ blockquote footer { margin-top: var(--space-xs); font-size: var(--text-sm); colo
   .navband .wide { flex: 0 0 auto; }
   .narrow-only { display: block; }
   .field { padding: var(--space-xs) var(--space-md) var(--space-md); }
-  .field h1 { font-size: clamp(2.9rem, calc((100cqi - 2rem) / 5.9), 6rem); line-height: 0.88; }
-  .shell .line { flex-wrap: wrap; }
+  .field h1 { font-size: clamp(2.6rem, calc((100cqi - 2.25rem) / 5.6), 6rem); line-height: 0.88; }
+  .field h1 .l1 > span { display: block; }
+  .shell .line { flex-wrap: wrap; gap: var(--space-xs); }
   .shell .prompt, .shell input { font-size: 0.9375rem; }
-  .shell input { flex: 1 1 calc(100% - 8ch); }
-  .shell button { min-height: 44px; padding-inline: var(--space-lg); }
+  .shell input { flex: 1 1 0; }
+  .shell button { min-height: 44px; padding-inline: var(--space-lg); margin-left: calc(7ch + var(--space-xs)); }
   .lead .release { order: 2; margin-top: var(--space-md); }
   .lead .intro { order: 3; }
   .shell output { padding-left: 0; font-size: 1rem; }

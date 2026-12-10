@@ -3,6 +3,10 @@
  * axes: mixed/roman-serif/chromatic-blue · posture: committed · contrast: pass · fold: pass · copy: verbatim · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V5 · weakest: S, a night room could be any security brand; tied to Okta by the owner's own light-and-shadow line, its night palette and coral horizon, and the half-lit headline */
 /* Hallmark · dismissed 58 · copy: verbatim, every line on this page is the owner's from okta.com; budgets apply to new copy (Design Soul rule 9) */
+/* Hallmark · waive 38iii · the hero headline is split lit and unlit once, in the hero only · the half-lit headline is the signature named in the stamp: agents brought out of the shadows */
+/* Hallmark · dismissed 42 · the footer columns are the owner's okta.com footer, kept as found on a redesign */
+/* Hallmark · dismissed 46a · 100% and 211% are the owner's own figures from the okta.com home page, carried as found */
+/* Hallmark · dismissed F4 · Contact sales is the outlined line button; only Dive deeper is filled in the hero */
 /* Hallmark · dismissed 44b · the hero sentence is the owner's 14-word lede, kept verbatim; headline, lede and primary action are all visible at 1280 x 800 */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -15,7 +19,7 @@
 .announce { display: flex; justify-content: space-between; align-items: center; gap: var(--space-lg); min-height: 40px; font-size: var(--text-sm); }
 .announce a { color: inherit; }
 .announce .msg a { text-decoration: underline; }
-.announce .util { display: flex; gap: var(--space-lg); }
+.announce .util { display: flex; gap: var(--space-lg); white-space: nowrap; }
 .navrow { display: flex; align-items: center; gap: var(--space-xl); min-height: 72px; }
 .navrow .mark img { width: 100px; height: 33px; }
 .navrow .links { display: flex; gap: var(--space-lg); }
@@ -23,7 +27,7 @@
 .navrow .links a:hover, .announce a:hover { text-decoration: underline; }
 .navacts { margin-left: auto; display: flex; gap: var(--space-sm); align-items: center; }
 
-.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-lg); border-radius: var(--radius-pill); font-weight: 600; text-decoration: none; border: 1px solid transparent; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.btn { white-space: nowrap; display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-lg); border-radius: var(--radius-pill); font-weight: 600; text-decoration: none; border: 1px solid transparent; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
 .btn-primary { background: var(--color-accent); color: var(--color-accent-ink); }
 .btn-primary:hover { background: var(--color-accent-hover); }
 .btn-primary:active { background: var(--color-accent-press); }
@@ -40,13 +44,13 @@
 .menu summary { list-style: none; cursor: pointer; min-height: 48px; display: inline-flex; align-items: center; padding: 0 var(--space-md); border: 1px solid var(--color-night-line); border-radius: var(--radius-pill); }
 .menu summary::-webkit-details-marker { display: none; }
 .menu ul { position: absolute; right: 0; top: calc(100% + var(--space-xs)); min-width: 240px; margin: 0; padding: var(--space-sm); list-style: none; background: var(--color-night-2); border: 1px solid var(--color-night-rule); border-radius: var(--radius-card); }
-.menu li a { display: block; padding: var(--space-sm); text-decoration: none; }
+.menu ul { width: max-content; max-width: calc(100vw - 2 * var(--gutter)); }
+.menu li a { display: block; padding: var(--space-sm); text-decoration: none; font-size: var(--text-sm); }
 
 /* ---------- 1. the night room ---------- */
 .night { background: var(--color-night); color: var(--color-night-ink); }
 .hero { position: relative; min-height: max(760px, min(100svh, 1000px)); display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden;
-  /* fallback when the picture is missing: a CSS night with one soft cone */
-  background: radial-gradient(ellipse 22% 60% at 64% 30%, var(--color-cone), transparent 70%), var(--color-night); }
+  background: var(--color-night); } /* when the picture is missing: plain night, the half-lit headline still carries the idea */
 .hero-art { position: absolute; inset: 0; margin: 0; }
 .hero-art img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
 @media (min-width: 60rem) { .hero-art img { width: 112%; max-width: none; object-position: 0% 0%; } }
@@ -77,8 +81,7 @@
 .alliance .lockup img { width: 100%; max-width: 520px; height: auto; }
 .alliance h2 { font-weight: 400; font-size: var(--text-section); line-height: 1.05; letter-spacing: var(--tracking-display); }
 .alliance p { margin-top: var(--space-lg); color: var(--color-night-muted); font-size: var(--text-lead); max-width: 40ch; }
-.alliance .btn { margin-top: var(--space-xl); background: var(--color-night-ink); color: var(--color-night); }
-.alliance .btn:hover { background: var(--color-paper-2); }
+.alliance .btn { margin-top: var(--space-xl); }
 .horizon { height: 2px; background: var(--color-coral); }
 
 /* ---------- 4. daylight: the three kinds ---------- */
@@ -107,7 +110,7 @@
 .story figure img { width: 100%; height: 100%; min-height: 520px; object-fit: cover; }
 .story .over { grid-area: 1 / 1; align-self: end; position: relative; z-index: var(--z-raised); padding: var(--space-2xl); max-width: 640px; background: linear-gradient(0deg, var(--color-scrim) 30%, transparent); }
 .story .over p.title { font-family: var(--font-display); font-size: var(--text-title); line-height: 1.25; }
-.story .figure { display: block; font-family: var(--font-display); font-size: clamp(4.5rem, 9vw, 8rem); line-height: 1; letter-spacing: -0.03em; margin-top: var(--space-lg); }
+.story .figure { display: block; font-variant-numeric: tabular-nums; font-family: var(--font-display); font-size: clamp(4.5rem, 9vw, 8rem); line-height: 1; letter-spacing: -0.03em; margin-top: var(--space-lg); }
 .story .over p.what { color: var(--color-night-ink); }
 .story .over a { display: inline-block; margin-top: var(--space-md); color: var(--color-night-ink); }
 .story figcaption { position: absolute; right: var(--space-md); bottom: var(--space-sm); font-size: var(--text-xs); color: var(--color-night-ink); z-index: var(--z-raised); }
@@ -156,13 +159,14 @@
 .foot .contact { margin-top: var(--space-lg); max-width: 34ch; }
 .foot h2 { font-family: var(--font-body); font-weight: 400; font-size: var(--text-sm); color: var(--color-night-muted); }
 .foot ul { list-style: none; margin: var(--space-md) 0 0; padding: 0; }
-.foot li a { display: inline-block; padding-block: 6px; text-decoration: none; }
+.foot li a { display: inline-block; padding-block: var(--space-xs); text-decoration: none; white-space: nowrap; }
 .foot li a:hover, .foot .legal a:hover { text-decoration: underline; }
 .foot .btn { margin-top: var(--space-lg); }
 .foot .legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-md); padding-top: var(--space-lg); border-top: 1px solid var(--color-night-rule); color: var(--color-night-muted); }
 .foot .legal ul { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); margin: 0; }
-.foot .legal a { color: var(--color-night-ink); text-decoration: none; display: inline-block; padding-block: 4px; }
-.foot .cookie { background: none; border: 0; color: var(--color-night-ink); padding: 4px 0; cursor: pointer; }
+.foot .legal a { color: var(--color-night-ink); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.foot .cookie { background: none; border: 0; color: var(--color-night-ink); padding: 0; min-height: 44px; cursor: pointer; }
+.foot .cookie:disabled { cursor: not-allowed; color: var(--color-night-muted); }
 .foot .cookie:hover { text-decoration: underline; }
 .foot .cookie:focus-visible { outline: 2px solid var(--color-focus-on-dark); outline-offset: 3px; }
 
@@ -191,6 +195,7 @@
   .story .over { padding: var(--space-lg); }
   .navacts .btn-primary { padding: 0 var(--space-md); }
 }
+@media (max-width: 22rem) { .navacts { gap: var(--space-2xs); } .navacts .btn, .menu summary { padding: 0 var(--space-sm); } .navrow { gap: var(--space-sm); } }
 @media (prefers-reduced-motion: reduce) { .hero h1 .unlit { animation: none; } }
 .foot .social { display: flex; gap: var(--space-lg); margin-top: var(--space-lg); }
 

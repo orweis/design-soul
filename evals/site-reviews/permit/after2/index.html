@@ -96,7 +96,7 @@ a { color: inherit; }
 /* 3 eras */
 .eras { padding-block: var(--section-gap-s) var(--space-3xl); }
 .eras h2, .sec-h { font-size: var(--text-section); line-height: 1.02; letter-spacing: var(--tracking-display); font-weight: 800; max-width: 18ch; }
-.frieze { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; list-style: none; padding: 0; margin: var(--space-2xl) 0 0; align-items: end; counter-reset: era; }
+.frieze { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; list-style: none; padding: 0; margin: var(--space-2xl) 0 0; align-items: start; counter-reset: era; }
 .frieze li { display: grid; gap: var(--space-sm); }
 .frieze img { width: 100%; aspect-ratio: 560 / 600; object-fit: cover; object-position: 50% 30%; border-radius: 3px; }
 .frieze li:last-child img { aspect-ratio: 560 / 670; outline: 2px solid var(--color-collar); outline-offset: 4px; }
@@ -170,17 +170,16 @@ a { color: inherit; }
 .infra .more { color: var(--color-collar); display: inline-block; margin-top: var(--space-md); }
 
 /* 8 the road */
-.road { position: relative; isolation: isolate; padding-block: var(--section-gap-s) var(--space-2xl); overflow: clip; }
-.road > picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-.road::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, color-mix(in oklab, var(--color-veil) 88%, transparent) 0, color-mix(in oklab, var(--color-veil) 35%, transparent) 30%, color-mix(in oklab, var(--color-veil) 20%, transparent) 62%, var(--color-veil) 100%); }
+.road { padding-block: var(--section-gap-s) var(--space-3xl); background: var(--color-veil); }
 .road .sub { color: var(--color-on-dusk-2); max-width: 56ch; margin-top: var(--space-md); }
-.points { list-style: none; padding: 0; margin: clamp(160px, 22vw, 340px) 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); }
-.points li { background: color-mix(in oklab, var(--color-veil) 82%, transparent); border-top: 2px solid var(--color-accent); padding: var(--space-md); border-radius: 0 0 4px 4px; }
+.road figure { margin: var(--space-2xl) 0 0; }
+.road figure img { width: 100%; height: auto; aspect-ratio: 1536 / 1024; object-fit: cover; max-height: 86vh; }
+.points { list-style: none; padding: 0; margin: -96px 0 0; position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); }
+.points li { background: var(--color-dusk); border-top: 2px solid var(--color-accent); padding: var(--space-md) var(--space-lg); border-radius: 0 0 4px 4px; }
 .points b { display: block; }
 .points span { display: block; font-size: var(--text-sm); color: var(--color-on-dusk-2); margin-top: var(--space-2xs); }
 .points em { display: block; font-style: normal; font-size: var(--text-xs); color: var(--color-collar); margin-top: var(--space-xs); }
-.points .who { border-top-color: var(--color-collar); }
-.road .note { margin-top: var(--space-lg); max-width: 64ch; }
+.road .note { margin-top: var(--space-xl); max-width: 64ch; font-size: var(--text-lead); }
 .gad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); margin-top: var(--space-2xl); }
 .gad h3 { font-size: var(--text-lg); }
 .gad p { color: var(--color-on-dusk-2); font-size: var(--text-sm); margin-top: var(--space-2xs); }
@@ -202,6 +201,7 @@ a { color: inherit; }
 .stack .inner { border-top: 1px solid var(--color-rule); padding-top: var(--space-3xl); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-2xl); }
 .stack p { color: var(--color-ink-2); margin-top: var(--space-md); }
 .stack ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); align-content: start; font-weight: 600; }
+.stack .inner > div:first-child { grid-row: span 2; }
 .stack .around { grid-column: 2; border-top: 1px solid var(--color-rule); padding-top: var(--space-lg); }
 .stack .around h3 { font-size: var(--text-lg); }
 
@@ -228,10 +228,9 @@ a { color: inherit; }
 .critical ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--space-xl); font-weight: 600; align-content: center; }
 
 /* 13 close */
-.close-scene { position: relative; isolation: isolate; min-height: 720px; display: grid; align-items: end; overflow: clip; }
-.close-scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; z-index: -2; }
-.close-scene::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, var(--color-veil) 0, color-mix(in oklab, var(--color-veil) 55%, transparent) 35%, transparent 65%); }
-.close-scene .wrap { padding-block: var(--space-3xl); text-align: center; }
+.close-scene { background: var(--color-veil); }
+.close-scene img { display: block; width: 100%; height: min(78vh, 820px); object-fit: cover; object-position: 50% 30%; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 62%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 62%, transparent 100%); }
+.close-scene .wrap { position: relative; margin-top: -200px; padding-bottom: var(--space-3xl); text-align: center; }
 .close-scene h2 { font-size: clamp(2.8rem, 6vw, 5.5rem); line-height: 0.95; letter-spacing: var(--tracking-display); font-weight: 800; max-width: 13ch; margin-inline: auto; }
 .close-scene p { margin: var(--space-md) auto 0; max-width: 52ch; color: var(--color-on-dusk); }
 .close-scene .acts { justify-content: center; margin-top: var(--space-xl); }
@@ -287,10 +286,11 @@ footer .copy { margin-top: var(--space-md); color: var(--color-on-dusk-2); }
   .entry dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .entry dd { margin-bottom: var(--space-sm); }
   .factory figure { aspect-ratio: 4 / 3; }
-  .points { grid-template-columns: minmax(0, 1fr); margin-top: 220px; }
+  .points { grid-template-columns: minmax(0, 1fr); margin-top: -40px; }
   .facts { grid-template-columns: minmax(0, 1fr); }
   footer nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .close-scene { min-height: 620px; }
+  .close-scene img { height: 56vh; }
+  .close-scene .wrap { margin-top: -90px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .gate picture img { animation: none; }
@@ -495,10 +495,12 @@ footer .copy { margin-top: var(--space-md); color: var(--color-on-dusk-2); }
 </section>
 
 <section class="road" aria-labelledby="road-h">
-  <picture><img src="assets/four-gates.webp" width="1536" height="1024" alt="Night over the walled town: one lantern-lit road runs from the outer gate over a drawbridge to the great hall and a vault door under the keep. An Akita stands watch at each checkpoint, and a glowing violet figure walks the road." loading="lazy"></picture>
   <div class="wrap">
     <h2 id="road-h" class="sec-h">The same policies follow agents to every tool they call.</h2>
     <p class="sub">Put the MCP Gateway URL in front of an upstream server and enforce the same RBAC, ABAC, and ReBAC graph you already use in APIs and data. One policy plane — session, service, row.</p>
+  </div>
+  <figure><img src="assets/four-gates.webp" width="1536" height="1024" alt="Night over the walled town: one lantern-lit road runs from the outer gate over a drawbridge to the great hall and a vault door under the keep. An Akita stands watch at each checkpoint, and a glowing violet figure walks the road." loading="lazy"></figure>
+  <div class="wrap">
     <ol class="points" aria-label="One agent action, four enforcement points">
       <li><b>MCP gateway</b><span>May this agent call this tool, with these arguments?</span><em>policy check</em></li>
       <li><b>API gateway</b><span>May this delegated token reach this endpoint?</span><em>policy check</em></li>

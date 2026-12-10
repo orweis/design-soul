@@ -41,7 +41,7 @@ Task assumed: "Where is the notice about Warren Buffett, and when is the next me
 | Contrast | navy 16.0:1, purple 9.4:1, visited red #e00000 5.0:1 (was #ff0000 4.0:1) |
 | Weight | HTML + CSS + favicon + gif ≈ 11 KB, no web font |
 
-Phone bullets hang in the margin about 6 px from the screen edge at 390; at 320 they are tighter but not clipped (checked in the 320 render).
+Phone bullets hang in the margin about 10 px from the screen edge (24 px side padding on phones; first try at 20 px put them 2 to 5 px from the edge at 320, fixed).
 
 ## The four checks and the character check
 

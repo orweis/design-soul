@@ -114,7 +114,8 @@ logos = "\n".join(f'<li><img src="assets/adopters/{s}.svg" alt="{n}" width="140"
 
 NAV = f'''<nav class="nav" aria-label="Main">
     <a class="wordmark" href="{B}/"><img src="assets/opa-logo.png" alt="" width="34" height="34">Open Policy Agent</a>
-    <ul class="nav-links">
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links">
       <li><a href="{B}/docs">Docs</a></li>
       <li><details class="menu"><summary>Resources</summary><ul>
         <li><a href="{B}/security">Security</a></li><li><a href="{B}/support">Support</a></li><li><a href="{B}/community">Community</a></li><li><a href="{B}/survey">Survey</a></li><li><a href="{B}/blog">Blog</a></li></ul></details></li>
@@ -128,7 +129,7 @@ NAV = f'''<nav class="nav" aria-label="Main">
   </nav>'''
 
 page = f'''<!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -243,6 +244,9 @@ page = f'''<!doctype html>
 
 <script>
 (() => {{
+  document.documentElement.classList.replace('no-js', 'js');
+  const nt = document.querySelector('.nav-toggle');
+  nt.addEventListener('click', () => {{ const o = nt.getAttribute('aria-expanded') !== 'true'; nt.setAttribute('aria-expanded', o); nt.closest('.nav').classList.toggle('is-open', o); }});
   document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => {{ document.getElementById(b.dataset.close).hidden = true; }}));
   const list = document.querySelector('.tabs');
   const tabs = [...list.querySelectorAll('[role=tab]')];

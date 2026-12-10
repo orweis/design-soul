@@ -80,6 +80,9 @@ make_opts = ''.join(f'<option>{E(n)}</option>' for n in names)
 
 wall_posters = ''.join(f'<a class="poster p{i+1}" href="{L}{E(u)}"><img src="assets/slide-{s}.webp" alt="{E(a)}" width="1600" height="900"{" fetchpriority=\"high\"" if i==0 else ""}></a>' for i,(s,u,a) in enumerate(slides))
 
+wall_parts = re.findall(r'<a class="poster.*?</a>', wall_posters)
+wall_lead = wall_parts[0]
+wall_rest = ''.join(wall_parts[1:])
 tick_items = ''.join(f'<li>{E(x)}</li>' for x in shouts)
 
 doors = [
@@ -130,7 +133,8 @@ page = f'''<!doctype html>
 <main id="main">
 <section class="wall" aria-labelledby="h-wall">
 <h1 id="h-wall" class="shout"><span>UK car leasing deals</span> <span>from Newcastle</span></h1>
-<div class="posters">{wall_posters}</div>
+{wall_lead}
+<div class="posters">{wall_rest}</div>
 <form class="finder" id="search" action="{L}/leasing/personal-car-leasing-deals/" aria-label="Find a deal">
 <fieldset class="pair tabs"><legend class="visually-hidden">Car or van</legend>
 <label><input type="radio" name="vehicle" value="car" checked><span>I want a car</span></label>

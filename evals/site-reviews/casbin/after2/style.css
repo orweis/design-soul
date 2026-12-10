@@ -90,7 +90,7 @@
 .storey:last-child { border-bottom: 2px solid color-mix(in oklab, var(--color-on-night) 30%, transparent); }
 .storey-name { font-family: var(--font-display); font-weight: 900; font-size: clamp(1.625rem, 6.6vw, 6.25rem); line-height: 0.92; letter-spacing: -0.045em; overflow-wrap: anywhere; min-width: 0; }
 .storey-name .br { font-weight: 300; color: var(--color-lilac-2); letter-spacing: 0; }
-.storey code { font-family: var(--font-outlier); font-size: clamp(0.8125rem, 0.55vw + 0.6rem, 1.1875rem); color: var(--color-lilac); text-align: right; white-space: pre; }
+.storey code { font-variant-ligatures: none; font-family: var(--font-outlier); font-size: clamp(0.8125rem, 0.55vw + 0.6rem, 1.1875rem); color: var(--color-lilac); text-align: right; white-space: pre; }
 .storey.role { background: var(--color-violet-2); margin-inline: calc(-1 * var(--space-sm)); padding-inline: var(--space-sm); }
 .storey.role[hidden] { display: none !important; }
 .storey.rise { animation: rise 320ms var(--ease-out) both; transform-origin: bottom; }
@@ -115,7 +115,7 @@
 .call { margin-top: var(--space-lg); background: var(--color-code-ground); color: var(--color-on-night); border-radius: var(--radius-card); padding: var(--space-lg) var(--space-xl); }
 .call-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-xs) var(--space-lg); font-size: var(--text-sm); color: var(--color-lilac); margin-bottom: var(--space-sm); }
 .call-head a { color: var(--color-on-night); }
-.call pre { margin: 0; font-family: var(--font-outlier); font-size: clamp(0.875rem, 0.9vw + 0.55rem, 1.5rem); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.call pre { font-variant-ligatures: none; margin: 0; font-family: var(--font-outlier); font-size: clamp(0.875rem, 0.9vw + 0.55rem, 1.5rem); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
 .call mark { background: none; color: var(--color-on-night); text-decoration: underline wavy var(--color-pink); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 .call .none { font-family: var(--font-body); font-size: var(--text-lead); }
 
@@ -207,3 +207,4 @@
 }
 @media (prefers-reduced-motion: reduce) { .storey.rise { animation: none; } .rotor .caret { display: none; } }
 @media print { .hero, .night, .foot { background: none; color: black; } .hero-art { display: none; } }
+.foot-more { margin-top: var(--space-md) !important; }

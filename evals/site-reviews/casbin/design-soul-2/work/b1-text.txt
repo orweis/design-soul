@@ -1,0 +1,127 @@
+Open-Source Access Control and Authorization Library for ACL, RBAC and ABAC | Apache Casbin (Incubating)
+file:///home/user/design-soul/evals/site-reviews/casbin/after2/index.html
+
+Skip to main content
+Apache Casbin
+Docs
+Download
+Plugins
+Authorization Models
+GUI Policy Editor
+Blog
+ASF
+Help
+English
+Search the docs
+Ctrl K
+News
+v3.11.0 Released
+Apache Casbin
+Open-source authorization for web apps
+
+A powerful and efficient open-source access control library that supports multiple authorization models
+
+Get Started
+Try Online Editor
+OpenSSF Best Practices
+Passing
+Model
+Model
+ACL
+RBAC
+The minimal ACL model, from How It Works
+[request_definition]
+r = sub, obj, act
+[policy_definition]
+p = sub, obj, act
+[policy_effect]
+e = some(where (p.eft == allow))
+[matchers]
+m = r.sub == p.sub && r.obj == p.obj && r.act == p.act
+Use Apache Casbin with Golang
+
+All implementations share the same API and behavior.
+
+From Get Started
+Open the Golang repository
+e, err := casbin.NewEnforcer("path/to/model.conf", "path/to/policy.csv")
+[
+models
+]
+Hybrid access control models
+
+Apache Casbin uses CONF files to define access control models based on the PERM metamodel (Policy, Effect, Request, Matchers). You can change or upgrade your authorization mechanism by modifying the configuration file.
+
+[
+storage
+]
+Flexible policy storage
+
+Apache Casbin policies can be stored in memory, files, or databases. We support dozens of storage backends including MySQL, Postgres, Oracle, MongoDB, Redis, Cassandra, and AWS S3. See the full list of adapters.
+
+[
+languages
+]
+Cross-languages & cross-platforms
+
+Apache Casbin is implemented in multiple languages including Golang, Java, PHP, Node.js, Python, .NET, Rust, and more. All implementations share the same API and behavior.
+
+Try the Apache Casbin Online Editor
+
+Write and test your Apache Casbin model and policy in real-time with the interactive online editor. Try different access control models and see results instantly.
+
+Open Full Editor
+The editor with the RBAC model: requests on the left of the result pane, true or false on the right.
+Storage, scale and roles
+Policy Persistence
+
+Apache Casbin stores policies through adapters. To keep the library lightweight, adapter code is separated from the main library (except for the default file adapter). We support third-party adapter contributions. See the full list of adapters for more information.
+
+Policy Enforcement at Scale
+
+Some adapters support filtered policy loading. This means Apache Casbin can load only a subset of policies from storage based on specified filters. This feature is useful for large-scale, multi-tenant applications where loading all policies at once would be inefficient.
+
+Role Manager
+
+The role manager handles RBAC role hierarchy (user-role mappings) in Apache Casbin. It can load role data from Apache Casbin policy rules or from external sources like LDAP, Okta, Auth0, Azure AD, etc. To keep the library lightweight, role manager code is separated from the main library (except for the default one). See all available role-managers.
+
+Who's using Apache Casbin?
+
+Hundreds of projects use Apache Casbin, from Fortune 500 companies to new startups. If you want to see what can be built with Apache Casbin, check out these apps!
+
+Docs
+Download
+Getting Started
+Management API
+RBAC API
+Middlewares
+Community
+Discord
+Stack Overflow
+Google Groups
+More
+Casbin
+20.5k
+jCasbin
+2.7k
+Node-Casbin
+2.9k
+PHP-Casbin
+1.3k
+PyCasbin
+1.8k
+Casbin.NET
+1.3k
+Casbin-CPP
+258
+Casbin-RS
+1.2k
+Follow @casbinHQ
+Privacy Policy
+Terms of Service
+
+Apache Casbin (Incubating) is an effort undergoing incubation at The Apache Software Foundation (ASF), sponsored by the Apache Incubator. Incubation is required of all newly accepted projects until a further review indicates that the infrastructure, communications, and decision making process have stabilized in a manner consistent with other successful ASF projects. While incubation status is not necessarily a reflection of the completeness or stability of the code, it does indicate that the project has yet to be fully endorsed by the ASF.
+
+Copyright © 2026 The Apache Software Foundation, Licensed under the Apache License, Version 2.0.
+
+Apache, the names of Apache projects, and the feather logo are either registered trademarks or trademarks of the Apache Software Foundation in the United States and/or other countries. All other marks mentioned may be trademarks or registered trademarks of their respective owners.
