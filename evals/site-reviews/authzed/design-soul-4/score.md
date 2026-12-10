@@ -173,3 +173,76 @@ First frame and last frame, as a pair, at the same weight: first: "Who can see t
 ### For a list page
 
 Not a list page; the six paths of beat 4 are the list inside. Row: subject node, relation edge, resource node, then the use-case name and one line; the eye lands on the edge label. Groups: AI three, then product three, gap between the groups twice the gap between rows.
+
+### Space
+
+First-screen studies made (three arrangements), and the one chosen: `studies/study-a` (headline left, path right), `study-b` (path left, headline right), `study-c` (headline top, path across the bottom). Squints: C had the most gathered quiet (0.32 / 0.38) but its path at the bottom read as a footnote and its gradient line failed to render (zero-height bounding box: fixed in the build with user-space gradients). B split the screen into two equal halves. A kept: the headline is the first thing seen, the path the second, and the path's falling diagonal points back into the open field. In the build the path grew (nodes 47px tall, 18px mono) and the explanatory note moved under the path so the lower left is one quiet field reaching the edge.
+Grid: two lines, x = 120 (all headings, text, tables) and the figure column (x = 880 on the first and last screens; x = 760 for second columns elsewhere).
+Distance tiers: 12px inside a unit / 40px between units / 150–200px between sections (about 15×).
+Type stance: calm headline. 72px headline on the first and last screens, 48px section heads, 64px for the silent sentence, 18–21px body, mono 13–22px only inside the graph and the API log.
+First screen: figure = headline "Who can see this? Ask the graph."; second = the lit path; third = Book a demo. Emptiness: lower-left under the actions, and the field around the diagonal.
+
+### What the visitor is shown
+
+The one picture only this subject could have: the relationship path, drawn in SpiceDB's own notation (`user:emilia` → member → `team:eng` → reader → `resource:readme`), from the schema in AuthZed's docs. It reappears in every section in a new state: lit (1), unconnected (2), the tuple anatomy and the topology (3), eight short paths (4), cut (6), the AuthZed node fanning out (7), whole (9).
+Real views of the thing itself: the SpiceDB Playground schema tab, captured from play.authzed.com on 10 Dec 2026, flat, at true proportion, running off the right edge in beat 3 (before the midpoint).
+Proof marks kept, as real files: 15 customer marks (OpenAI, Zoom, Workday, Modal, Turo, Redpanda, Anyscale, Profound, Matillion, Heidi, Neo Financial, spot.ai, National Bank, Calendly, Clear Street), quote marks (OpenAI, Reddit, Matillion, Redpanda, Turo), SOC, CNCF, KuppingerCole Rising Star 2025.
+Medium and line: SVG, 1.5–4px strokes with round caps, rounded nodes, JetBrains Mono labels.
+Palette: ground #0d0a12, node #17131f, ink #f1f0f2, muted #a49fae; the brand gradient only on edges of a granting path; grey #5a526b for plain or removed edges.
+Crop and frame: drawings unframed on the ground; the one capture framed by a 1px hairline, bleeding off the right edge.
+Never in them: icons, glow, shadows, tilt, people, generated imagery.
+Generated pictures: none. pictures.md's list stopped at item 1 (the subject's own material) and item 2 (drawings from it).
+
+## 5. Build
+
+Rough pass (`studies/rough-*`): every section was the same frame, headline left and block right (frames 1, 2, 3, 7, 8, 9 interchangeable). Moved: beat 3's capture to full width and bleeding off the right; beat 4 to two unequal columns under a full-width head (AI three large, product five compact); beat 6 to a full-width horizontal graph; beat 7 to node-left fan; beat 8 to one large quotation beside three small. Beat 1b (marks) became a full-width grid. Section heights now vary (0.44).
+Builder: Hallmark 2.0.0, custom route (`theme.mjs scaffold --custom` in after4/, tokens filled from the brand). Read: SKILL.md's custom-route lines, `references/direction.md` (Spent list, mechanics). Not read: layout, genre, theme, gates in full.
+
+| Builder finding | Why the subject wins |
+|---|---|
+| 63 arrow glued to the label (16 links "—→") | The arrow is the idea's edge on every link (rule: links end in an edge). The old page's links also ended in →. Kept. |
+| 2a purple-to-pink gradient on :root | It is the brand's own four colours (logo file), on the Keep list, and it carries one meaning (a path that grants access). Not used on type. |
+| 58 words per page (1,219 vs 450) and 156 words on one screen | The score sets length; the heavy screen is the customers' own quotations (evidence, verbatim). |
+| 59 twelve sections | Score decides; beat 10 is a compressed reference block below the ending. |
+| 85 page closes on an email sign-up | The newsletter field is a kept thing from the old footer; the last section before it is the ending and Book a demo. |
+| 77 thin section (the peak) | The peak is meant to be one wide, low graph with nothing else at its size. |
+| 24a raw spacing lengths with a matching token (≈43) | My own three distance tiers are tokens in :root; not converted to Hallmark's scale names. Cosmetic, dismissed. |
+| 42 default footer shape (link columns) | The old footer's full link map is kept on purpose (Keep list). |
+| 71 heads nearer what precedes them (carry list) | The carry items are a fan of equal rows hanging from one node; their pitch is set by the drawing. Left. |
+| Fixed: FILL ME tokens, 37 colour literals moved to tokens, pure #fff, bare 1fr tracks with images, nav and button wrapping at 1024px, peak label promoted to h2, :active/:disabled states, typographic apostrophes, meta description. After run 2: input border contrast and a 7px phone overflow fixed (look.js reads 0px overflow); not re-linted. | |
+
+## 6. Look again
+
+| Run | What the squint showed | What the strip showed | What changed |
+|---|---|---|---|
+| 1 | Headline left dominant, path a thin second; three-line headline; the crossing line ran through the answer text | Ending headline five lines; footer input overlapped a column; a 360px gap after the peak band | Headline column widened (2 lines), answer moved beside the line, note moved under the path, ending graph rebuilt with meaningful edges (all subject → resource), footer grid fixed, gaps cut 200 → 150, all mini paths turned subject-first like the opening |
+| 2 (after lint) | quiet rectangle 0.18, consolidation 0.23, 4 masses (was 0.14 / 0.17 / 5) | 0 boxes, 0 equal rows, height variation 0.44; one flagged gap (frame 6) is the silent beat's field; value range stays low (whole page dark by brand) so the turn reads as a slight lift in tone, not a cut | Peak cut state checked in a click capture: member edge dashed, reader edge drops to grey, log shows DELETE, written_at ZedToken, at_least_as_fresh, NO_PERMISSION |
+
+Readings left as they are: worst frame 7 left edges (frame 3: the tuple's three part-labels plus the two-column head); the tuple's labels are its anatomy. Density range 0.11: the page is one texture by density; its tempo is carried by scale (one path → eight → one wide → whole graph) and by the one lighter band at the turn and peak.
+
+Self-check, read cold (not evidence; fresh eyes not run):
+- Q2 reach: the graph is at work in strip frames 1, 2, 4, 5, 6, 7, 8, 11. Frames 9–10 (quotations) and 12 (ways table, footer) could sit on another site.
+- Q3 figure: the squint's figure is the headline; the path is a clear second, not an equal. Later frames have one dominant thing each except 9 (three quotations against one).
+- Q6 tempo: the strip moves in scale more than in tone. The turn (silent sentence) and peak (wide cut graph) sit together in the one lighter band, frames 6–7. Frames 9 and 10 are the most interchangeable pair.
+- Q7 ending: frame 11 against frame 1: same 72px head on the left, same graph in the same place on the right, now with seven nodes instead of three. It answers at the same weight.
+
+## 7. Fresh eyes
+
+| Round | Their word | Three changes | Thing to protect | What I did |
+|---|---|---|---|---|
+| 1 | not run, packet ready (`design-soul-4/critique/`) | | | |
+
+## 8. Finish and summary
+
+True: every number and quotation on the page is on the True list. Dated facts: star count (10 Dec 2026), pricing line (10 Dec 2026). Example ids are labelled "Example" / "The ids are examples". The peak's log is labelled "An example, played in your browser." No placeholder was needed. No drawing imitates a screenshot; the one screenshot is a real capture. No logo redrawn. No generated pictures.
+Kept: every Keep row present. Old first-screen links all reachable (podcast bar, GitHub stars, seven nav items, Sign in, Book a demo; "Learn more" replaced by "Try the Playground"). Marks and badges as real files. Retired: cookie banner, chat bubble, the TypeScript code sample (replaced by the drawn check and the Playground capture), eyebrows and tracked capitals.
+Readable: body #cfcad6 and muted #a49fae on #0d0a12 are above 7:1; the code fragments in the beat-2 illustration (#6f6880, about 3.6:1) are decorative and repeated in the SVG title. Focus outline from Hallmark's base. Phone header 60px, one row, menu holds every link and the podcast. No sideways overflow at 390. Motion: two short transitions, removed under reduced motion.
+Whole: renders from after4/ (assets local; fonts from Google Fonts). No notes to self on the page (searched: none of the listed phrases). Schema and relationship syntax as in AuthZed's docs; API names (WriteRelationships, written_at, CheckPermission, at_least_as_fresh, HAS_PERMISSION / NO_PERMISSION) as in SpiceDB's API; the peak does not call SpiceDB and says so.
+
+The idea in one sentence: Access is a path through relationships, so the page draws one graph that grows section by section, a check lights its path, and at the peak the visitor deletes one edge and watches the next check say no.
+Rules: shape, the edge between typed nodes; behaviour, things connect and a check lights its path; limit, Inter and JetBrains Mono, mono only for what SpiceDB prints, no cards, glow, icons, eyebrows or gradient text; signal, the brand gradient means "this path grants access", grey dashed means removed; voice, an engineer telling another engineer what happens, answer first.
+Story: the six sentences in section 4. Turn at beat 5 (the thing held back: taking access away), peak at beat 6 (the one thing the visitor can work).
+Kept, cut or merged: see the Keep table and the cut list in section 4. The AI section and the use-case grid were merged into one list of eight paths; the managed-cloud benefits compressed into one fan; five quotation bands into one proof block; pricing moved below the ending.
+What fresh eyes said, and what changed: not run, packet ready.
+Made pictures and their prompts: none.
+Not checked, placeholders, and what I am unsure of: no fresh eyes yet; Hallmark lint not re-run after the last two small fixes; contrast measured by eye and from hex values, not with a tool; keyboard order not walked; the nav's dropdown menus on the old site were flattened to single links (Platform → AuthZed Cloud, Deploy → Pricing, Resources → Learn), which loses their sub-items except via the footer; the ids user:aiko, folder:handbook, org:acme, tenant:acme, legacy_acl are my examples; the Playground capture shows its default sample schema, not a customer's.
