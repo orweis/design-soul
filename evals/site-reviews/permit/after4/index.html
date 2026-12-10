@@ -16,7 +16,7 @@
 <div class="news" id="news">
   <div class="container">
     <span class="new">New</span>
-    <span class="say">Software Factory Security for fleets of AI coding agents is live.</span>
+    <span class="say">Software Factory Security for fleets of AI coding agents is live.</span><span class="say-short">Software Factory Security is live.</span>
     <a href="https://www.permit.io/software-factory-security">Learn more</a>
     <button type="button" aria-label="Close announcement" onclick="document.getElementById('news').hidden=true">×</button>
   </div>
@@ -70,7 +70,7 @@
 
 <!-- 1. the edge: the question asked -->
 <section class="edge" aria-labelledby="h-edge">
-  <figure class="paint" style="margin:0"><img src="assets/nature.webp" alt="Permit's Akita, in its purple collar with a check-mark tag, sits on a rock above the coast at dusk, facing you." width="1920" height="1071" fetchpriority="high"></figure>
+  <figure class="paint"><img src="assets/nature.webp" alt="Permit’s Akita, in its purple collar with a check-mark tag, sits on a rock above the coast at dusk, facing you." width="1920" height="1071" fetchpriority="high"></figure>
   <div class="gate"><span class="sill"></span></div>
   <div class="words">
     <h1 id="h-edge">Runtime Access Control for the AI Era.</h1>
@@ -86,39 +86,40 @@
 
 <!-- 2. who already let it in -->
 <section class="proof" aria-labelledby="h-proof">
-  <div class="container grid">
+  <div class="container split">
     <div>
       <h2 id="h-proof">Shipped by developers at the world’s leading products</h2>
-      <div class="marks">
-        <img src="assets/logos/cisco.svg" alt="Cisco">
-        <img src="assets/logos/intel.svg" alt="Intel">
-        <img src="assets/logos/bp.svg" alt="bp">
-        <img src="assets/logos/honeycomb.svg" alt="Honeycomb">
-        <img src="assets/logos/paloalto.svg" alt="Palo Alto Networks">
-        <img src="assets/logos/rhapsody.svg" alt="Rhapsody">
-        <img src="assets/logos/stigg.svg" alt="Stigg">
-        <img src="assets/logos/foxit.svg" alt="Foxit">
-        <img src="assets/logos/nebula.svg" alt="Nebula">
-        <img src="assets/logos/risksmart.svg" alt="RiskSmart">
-        <img src="assets/logos/wingwork.svg" alt="WingWork">
-        <img src="assets/logos/granulate.svg" alt="Granulate">
-        <img src="assets/logos/oec.svg" alt="OEC">
+      <div class="facts">
+        <p><b>SOC 2 Type II attested</b><span>Security, Availability, Confidentiality</span></p>
+        <p><b>Cloud, hybrid, or on-prem</b><span>Decisions run in your network</span></p>
+        <p><b>Every decision logged</b><span>Explained, and forwardable to your SIEM</span></p>
+        <p><b>Built on open standards</b><span>OPA, Cedar, and OPAL</span></p>
+        <p class="quiet"><a href="https://www.permit.io/trust">Review our security program in the Trust Center</a></p>
       </div>
     </div>
-    <div class="facts">
-      <p><b>SOC 2 Type II attested</b><span>Security, Availability, Confidentiality</span></p>
-      <p><b>Cloud, hybrid, or on-prem</b><span>Decisions run in your network</span></p>
-      <p><b>Every decision logged</b><span>Explained, and forwardable to your SIEM</span></p>
-      <p><b>Built on open standards</b><span>OPA, Cedar, and OPAL</span></p>
-      <p class="quiet"><a href="https://www.permit.io/trust">Review our security program in the Trust Center</a></p>
+    <div class="marks">
+      <img src="assets/logos/cisco.svg" alt="Cisco">
+      <img src="assets/logos/intel.svg" alt="Intel">
+      <img src="assets/logos/bp.svg" alt="bp">
+      <img src="assets/logos/honeycomb.svg" alt="Honeycomb">
+      <img src="assets/logos/paloalto.svg" alt="Palo Alto Networks">
+      <img src="assets/logos/rhapsody.svg" alt="Rhapsody">
+      <img src="assets/logos/stigg.svg" alt="Stigg">
+      <img src="assets/logos/foxit.svg" alt="Foxit">
+      <img src="assets/logos/nebula.svg" alt="Nebula">
+      <img src="assets/logos/risksmart.svg" alt="RiskSmart">
+      <img src="assets/logos/wingwork.svg" alt="WingWork">
+      <img src="assets/logos/granulate.svg" alt="Granulate">
+      <img src="assets/logos/oec.svg" alt="OEC">
     </div>
   </div>
 </section>
 
+<div class="day">
 <!-- 3. once: the checks live in code -->
-<section class="day code" aria-labelledby="h-code">
-  <div class="container grid">
-    <div>
+<section class="code" aria-labelledby="h-code">
+  <div class="container split">
+    <div class="hold">
       <h2 id="h-code">Stop rebuilding permissions in application code</h2>
       <div class="body">
         <p>Most products start with a roles table and a pile of if statements. Then tenants show up. Then attributes. Then relationship graphs. Then agents acting on behalf of users.</p>
@@ -127,7 +128,7 @@
     </div>
     <div>
       <div class="snips">
-        <figure class="snip" style="margin:0">
+        <figure class="snip">
           <figcaption>Example: the question, answered inside the handler</figcaption>
 <pre><code>if (user.role === "admin" ||
     (user.role === "finance-approver" &amp;&amp;
@@ -137,7 +138,7 @@
   approve(invoice);
 }</code></pre>
         </figure>
-        <figure class="snip one" style="margin:0">
+        <figure class="snip one">
           <figcaption>The same question, asked of Permit</figcaption>
 <pre><code>if (await permit.check(user.id, "approve", {
       type: "invoice", key: "8841", tenant: "example-co" })) {
@@ -156,8 +157,8 @@
 </section>
 
 <!-- 4. until: the first gate -->
-<section class="day two decide" aria-labelledby="h-decide">
-  <div class="container">
+<section class="decide" aria-labelledby="h-decide">
+  <div class="container split">
     <h2 id="h-decide">Authentication says who. Permit decides what.</h2>
     <p class="lede">Keep your identity provider for sign-in. Permit is the authorization layer behind it: a policy decision point that answers one question for every human, service, and agent, and logs why.</p>
   </div>
@@ -170,9 +171,9 @@
       <p><b>Audit</b>Every decision logged, explained, and forwardable to your SIEM.</p>
     </div>
     <div class="container" style="padding-inline:0"><div class="gate"><span class="sill"></span></div></div>
-    <div class="container">
-      <div class="record">
-        <div class="head"><span>Example decision</span><span class="verdict allow">ALLOW</span></div>
+    <div class="container split">
+      <div class="record col2">
+        <div class="head"><span class="verdict allow">ALLOW</span><span>Example decision</span></div>
         <dl>
           <dt>subject</dt><dd>agent:invoice-assistant for user:dana@example.com</dd>
           <dt>action</dt><dd>approve</dd>
@@ -180,125 +181,114 @@
           <dt>reason</dt><dd>dana is finance-approver on example-co; amount 4,200 is under her 10,000 limit</dd>
           <dt>decided by</dt><dd>PDP in your VPC</dd>
         </dl>
+        <p class="after">The same five steps apply whether the caller is a person clicking a button or an agent calling a tool. Only the identity changes.</p>
       </div>
-      <p class="after">The same five steps apply whether the caller is a person clicking a button or an agent calling a tool. Only the identity changes.</p>
     </div>
   </div>
 </section>
 
 <!-- 5. behind the opening: the policy itself -->
-<section class="day policy" aria-labelledby="h-policy">
-  <div class="container grid">
-    <div>
+<section class="policy" aria-labelledby="h-policy">
+  <div class="container">
+    <div class="split">
       <h2 id="h-policy">RBAC, ABAC, and ReBAC. One check API.</h2>
-      <p class="body">Fine-grained authorization is a set of models, not a roles table. Start with RBAC, add attributes when context matters, model relationships when the graph matters.</p>
-      <div class="models">
-        <p><b>Role-based access</b>Roles mapped to actions on resource types. Start here, then layer tenancy, conditions, and relationships without changing your check API.</p>
-        <p><b>Attribute-based access</b>Context decides alongside the role: tenant, amount, time, device.</p>
-        <p><b>Relationship-based access</b>Ownership and membership in a graph: the folder’s editor can edit the file.</p>
+      <div>
+        <p class="body">Fine-grained authorization is a set of models, not a roles table. Start with RBAC, add attributes when context matters, model relationships when the graph matters. Humans, services, and agents hit the same policy engine.</p>
       </div>
     </div>
-    <div>
-      <figure class="shot" style="margin:0">
-        <img src="assets/policy-editor.png" alt="Permit's policy editor. The Admin role on the Document resource has create, delete and publish ticked; read and update are not." width="1820" height="770" loading="lazy">
-        <figcaption><b>The policy editor.</b> The Admin role may create, delete and publish a Document; read and update stay unticked. The same policy can live in Git as code: the whole team edits it, and Git stays the source of truth.</figcaption>
-      </figure>
+    <figure class="shot">
+      <img src="assets/policy-editor.png" alt="Permit’s policy editor. The Admin role on the Document resource has create, delete and publish ticked; read and update are not." width="1818" height="992" loading="lazy">
+      <figcaption><b>The policy editor.</b> The Admin role may create, delete and publish a Document; read and update stay unticked. Policy UI and policy as code: the whole team can edit permissions, and Git still owns the source of truth.</figcaption>
+    </figure>
+    <div class="split" style="margin-top:56px">
       <div class="acts">
         <a class="go" href="https://www.permit.io/rbac">Start with RBAC</a>
         <a class="ask" href="https://app.permit.io/">Open the policy editor</a>
       </div>
+      <div class="models">
+        <p><b>Role-based access</b>Roles mapped to actions on resource types. Start here, then layer tenancy, conditions, and relationships without changing your check API.</p>
+        <p><b>Attribute-based access</b>User, resource, and environment attributes when a role is too blunt. Time of day, tenant, region, data classification — evaluated at decision time.</p>
+        <p><b>Relationship-based access</b>Graphs instead of flat roles: owner, member, parent, caregiver. Policy follows the relationship, including when the subject is an agent acting for a user.</p>
+      </div>
     </div>
   </div>
 </section>
+</div>
 
 <!-- 6. because of that: the descent -->
 <section class="down" aria-labelledby="h-down" id="descent">
-  <div class="container intro">
-    <div>
-      <h2 id="h-down">One agent action, four enforcement points.</h2>
-      <p>Put the MCP Gateway in front of an upstream server and enforce the same RBAC, ABAC, and ReBAC graph you already use in APIs and data. Each layer asks its own question of the same policy and the same identity.</p>
-    </div>
-    <figure class="chain" style="margin:0">
-      <img src="assets/platform-chain.webp" alt="The Akita walks a bridge past three lit gates in a row: agent intent, API gateway, database security." width="1376" height="768" loading="lazy">
-    </figure>
+  <div class="container split intro">
+    <h2 id="h-down">One agent action, four enforcement points.</h2>
+    <p>Put the MCP Gateway in front of an upstream server and enforce the same RBAC, ABAC, and ReBAC graph you already use in APIs and data. Each layer asks its own question of the same policy and the same identity.</p>
   </div>
   <div class="layers">
     <div class="layer l1" data-layer="1">
-      <div class="ask-row"><h3>MCP gateway</h3><p class="q">May this agent call this tool, with these arguments?</p><p class="pass">policy check: allow</p></div>
+      <div class="container split ask-row"><h3>MCP gateway</h3><div><p class="q">May this agent call this tool, with these arguments?</p><p class="pass">approve invoice:8841: allow</p><p class="pass no">approve invoice:8842: deny, outside delegated intent (below)</p></div></div>
       <div class="gate"><span class="sill"></span></div>
-      <div class="what"><p>Identify the agent, bind human delegation, and authorize each tool call against policy — not a standing API key.</p></div>
+      <div class="container split what"><p class="col2">Identify the agent, bind human delegation, and authorize each tool call against policy — not a standing API key.</p></div>
     </div>
     <div class="layer l2" data-layer="2">
-      <div class="ask-row"><h3>API gateway</h3><p class="q">May this delegated token reach this endpoint?</p><p class="pass">policy check: allow</p></div>
+      <div class="container split ask-row"><h3>API gateway</h3><div><p class="q">May this delegated token reach this endpoint?</p><p class="pass">approve invoice:8841: allow</p></div></div>
       <div class="gate"><span class="sill"></span></div>
-      <div class="what"><p>The gateway applies the same fine-grained authorization as your APIs — RBAC, ABAC, and ReBAC on each call, not a second permission system.</p></div>
+      <div class="container split what"><p class="col2">The gateway applies the same fine-grained authorization as your APIs — RBAC, ABAC, and ReBAC on each call, not a second permission system.</p></div>
     </div>
     <div class="layer l3" data-layer="3">
-      <div class="ask-row"><h3>Application</h3><p class="q">May this user approve this record in this tenant?</p><p class="pass">policy check: allow</p></div>
+      <div class="container split ask-row"><h3>Application</h3><div><p class="q">May this user approve this record in this tenant?</p><p class="pass">approve invoice:8841: allow</p></div></div>
       <div class="gate"><span class="sill"></span></div>
-      <div class="what"><p>Enforce the same fine-grained policy in APIs and services with a low-latency PDP next to the workload.</p></div>
+      <div class="container split what"><p class="col2">Enforce the same fine-grained policy in APIs and services with a low-latency PDP next to the workload.</p></div>
     </div>
     <div class="layer l4" data-layer="4">
-      <div class="ask-row"><h3>Database</h3><p class="q">May this query read this column?</p><p class="pass">policy check: allow</p></div>
+      <div class="container split ask-row"><h3>Database</h3><div><p class="q">May this query read this column?</p><p class="pass">read invoice:8841 columns: allow</p></div></div>
       <div class="gate"><span class="sill"></span></div>
-      <div class="what"><p>Push the decision down to queries, rows, and columns so an allowed tool call still cannot over-read.</p></div>
+      <div class="container split what"><p class="col2">Push the decision down to queries, rows, and columns so an allowed tool call still cannot over-read.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 7. because of that: the fleet -->
-<section class="fleet" aria-labelledby="h-fleet">
-  <div class="container grid">
+<!-- 7. the turn: agents, from their side (delegation + the fleet) -->
+<section class="agents" aria-labelledby="h-agents">
+  <div class="container split">
+    <figure class="pic hold"><img src="assets/delegated-access-identity.webp" alt="The Akita studies a glowing identity card through a magnifying glass while a translucent figure, the agent, waits beside it." width="1376" height="768" loading="lazy"></figure>
     <div>
-      <h2 id="h-fleet">Your coding agents became a factory. Secure the factory.</h2>
-      <div class="body">
-        <p>Fleets of Claude Code, Cursor, Codex, and background agents now pick up tickets, write code, and open pull requests. Most of them still run as the developer, with the developer’s tokens, and nothing in between asks whether an action should happen.</p>
-        <p>Software Factory Security puts one chain of control around the whole fleet: the Coding Agents Gateway on the endpoint, the MCP Gateway at the tools, and the Permit platform in your apps, APIs, and data.</p>
-      </div>
-      <div class="acts">
-        <a class="go" href="https://www.permit.io/software-factory-security">Explore Software Factory Security</a>
-        <a class="ask" href="https://www.permit.io/blog/software-factory-security-ai-coding-agents">Read the blueprint</a>
-      </div>
-    </div>
-    <div>
-      <figure class="pic" style="margin:0"><img src="assets/software-factory.webp" alt="A long lantern-lit workshop at night where small glowing figures work at benches while the Akita and a person look on." width="1536" height="1024" loading="lazy"></figure>
-      <div class="four">
-        <p><b><i>01</i>Every agent gets an identity</b>Bound to the human who delegated the task. Revoke the human, and every agent acting for them stops.</p>
-        <p><b><i>02</i>Deny by default, check every call</b>Egress, MCP tools, APIs, apps, and data each ask the same policy the same question, before the action runs.</p>
-        <p><b><i>03</i>Humans at the risky checkpoints</b>Merge, deploy, secrets, production data, and publishing stop for an approver in the dashboard or Slack.</p>
-        <p><b><i>04</i>One decision log</b>Every allow and deny with the human, the agent, the action, and the reason.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 8. the turn: the agent's side -->
-<section class="delegate" aria-labelledby="h-delegate">
-  <div class="grid">
-    <figure class="pic"><img src="assets/delegated-access-identity.webp" alt="The Akita studies a glowing identity card through a magnifying glass while a translucent figure, the agent, waits beside it." width="1376" height="768" loading="lazy"></figure>
-    <div class="words">
-      <h2 id="h-delegate">Delegate access. Bind it to intent. Enforce it at runtime.</h2>
-      <p class="body">Agents are first-class subjects in the same policy model. You delegate a human’s permissions, scope them, and re-check every action — including when prompt injection tries to change the job.</p>
+      <h2 id="h-agents">Delegate access. Bind it to intent. Enforce it at runtime.</h2>
+      <div class="body"><p>Agents are first-class subjects in the same policy model. You delegate a human’s permissions, scope them with attributes and relationships, and re-check every action — including when prompt injection tries to change the job.</p></div>
       <div class="terms">
-        <p><b>Human delegation</b>Grant an agent a subset of a user’s permissions — never a standing god key.</p>
+        <p><b>Human delegation</b>Bring your own IdP. Grant an agent a subset of a user’s permissions — never a standing god key.</p>
         <p><b>Scoped permissions</b>Read-only exploration, a single tenant, a relationship on a record, a write that needs approval.</p>
         <p><b>Intent check</b>Interrogate the agent at the gateway. If the requested action drifts from the delegated intent, deny it.</p>
-        <p><b>Runtime policy</b>Identity, attributes, relationships, and context, evaluated at decision time.</p>
+        <p><b>Runtime policy</b>Evaluate identity, attributes, relationships, and context at decision time — the same PDP path as any other request.</p>
+      </div>
+      <div class="factory">
+        <p class="tagline">New: Software Factory Security</p>
+        <h3>Your coding agents became a factory. Secure the factory.</h3>
+        <div class="body">
+          <p>Fleets of Claude Code, Cursor, Codex, and background agents now pick up tickets, write code, and open pull requests. Most of them still run as the developer, with the developer’s tokens. Software Factory Security puts one chain of control around the whole fleet: the Coding Agents Gateway on the endpoint, the MCP Gateway at the tools, and the Permit platform in your apps, APIs, and data.</p>
+        </div>
+        <div class="terms">
+          <p><b><i>01</i>Every agent gets an identity</b>Revoke the human, and every agent acting for them stops.</p>
+          <p><b><i>02</i>Deny by default, check every call</b>Each asks the same policy the same question, before the action runs.</p>
+          <p><b><i>03</i>Humans at the risky checkpoints</b>Merge, deploy, secrets, production data, and publishing stop for an approver.</p>
+          <p><b><i>04</i>One decision log</b>Every allow and deny with the human, the agent, the action, and the reason.</p>
+        </div>
+        <div class="acts">
+          <a class="go" href="https://www.permit.io/software-factory-security">Explore Software Factory Security</a>
+          <a class="ask" href="https://www.permit.io/blog/software-factory-security-ai-coding-agents">Read the blueprint</a>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 9. silent -->
+<!-- 8. silent -->
 <section class="hush" aria-label="The next check">
-  <div class="container"><p>A prompt injection that slips past one check still meets the next.</p></div>
+  <div class="container split"><p class="col2">A prompt injection that slips past one check still meets the next.</p></div>
 </section>
 
-<!-- 10. the peak: the gate that holds -->
+<!-- 9. the peak: the gate that holds -->
 <section class="held-sec" aria-labelledby="h-held" id="held">
-  <div class="container">
-    <div class="record">
-      <div class="head"><span>Example decision, after an injected instruction</span><span class="verdict deny">DENY</span></div>
+  <div class="container split">
+    <div class="record col2">
+      <div class="head"><span class="verdict deny">DENY</span><span>Example decision, after an injected instruction</span></div>
       <dl>
         <dt>subject</dt><dd>agent:invoice-assistant for user:dana@example.com</dd>
         <dt>delegated</dt><dd>summarize invoices for example-co</dd>
@@ -310,26 +300,28 @@
     </div>
   </div>
   <div class="gate held"></div>
-  <div class="container after">
+  <div class="container split after">
     <h2 id="h-held">Denied at the gateway, with the reason.</h2>
     <p>The agent still holds Dana’s identity. It does not hold her intent. The request stops on the gate, and the decision log says exactly why.</p>
   </div>
 </section>
 
-<!-- 11. ever since: who works the policy -->
+<!-- 10. ever since: who works the policy -->
 <section class="teams" aria-labelledby="h-teams">
-  <div class="container grid">
-    <div>
+  <div class="container split">
+    <div class="hold">
       <h2 id="h-teams">Developers first. The rest of the company can finally help.</h2>
       <p>One policy, edited by the people who own each part of it.</p>
     </div>
-    <div class="who">
-      <div class="r"><h3>Developers</h3><p>SDKs, APIs, Terraform, GitOps, and a local PDP. Policy as code you can review in a pull request — including when the subject is an agent.<span class="may">may: change policy in a pull request</span></p></div>
-      <div class="r"><h3>Architects</h3><p>One authorization plane across apps, APIs, data, and MCP. RBAC, ABAC, and ReBAC without stitching point products.<span class="may">may: model resources and relationships</span></p></div>
-      <div class="r"><h3>Security &amp; IAM</h3><p>Least privilege, human delegation, decision traces, and a path to AI features that does not bypass the policy you already wrote.<span class="may">may: read every decision and its reason</span></p></div>
-      <div class="r"><h3>Product &amp; Ops</h3><p>A no-code policy editor, embedded Elements, and approval flows so support and customers can manage access without a deploy.<span class="may">may: assign roles without a deploy</span></p></div>
-      <div class="group">
-        <h3>Watch the decisions, not just the logs</h3>
+    <div>
+      <div class="who">
+        <div class="r"><h3>Developers</h3><p>SDKs, APIs, Terraform, GitOps, and a local PDP. Policy as code you can review in a pull request — including when the subject is an agent.<span class="may">may: change policy in a pull request</span></p></div>
+        <div class="r"><h3>Architects</h3><p>One authorization plane across apps, APIs, data, and MCP. RBAC, ABAC, and ReBAC without stitching point products.<span class="may">may: model resources and relationships</span></p></div>
+        <div class="r"><h3>Security &amp; IAM</h3><p>Least privilege, human delegation, decision traces, and a path to AI features that does not bypass the policy you already wrote.<span class="may">may: read every decision and its reason</span></p></div>
+        <div class="r"><h3>Product &amp; Ops</h3><p>A no-code policy editor, embedded Elements, and approval flows so support and customers can manage access without a deploy.<span class="may">may: assign roles without a deploy</span></p></div>
+      </div>
+      <div class="watch">
+        <h3 class="title">Watch the decisions, not just the logs</h3>
         <div class="who">
           <div class="r"><h3>Monitor</h3><p>Agents that watch authorization decisions and audit logs.</p></div>
           <div class="r"><h3>Detect</h3><p>Spot anomalies static roles miss — including agent drift.</p></div>
@@ -340,44 +332,45 @@
   </div>
 </section>
 
-<!-- 12. how long a gate takes -->
+<!-- 11. how long a gate takes -->
 <section class="speed" aria-labelledby="h-speed">
-  <div class="container">
-    <div class="grid">
-      <div>
-        <h2 id="h-speed">How long one gate takes</h2>
-        <p class="big">5.6<small>ms</small></p>
-        <p class="of">P99 for an RBAC check on Permit Nexus PDP, a distributed PDP built on SurrealDB, NATS, and OPA, deployed next to your enforcement points.</p>
-      </div>
+  <div class="container split">
+    <div>
+      <h2 id="h-speed">How long one gate takes</h2>
+      <p class="big">5.6<small>ms</small></p>
+      <p class="of">P99 for an RBAC check on Permit Nexus PDP, a distributed PDP built on SurrealDB, NATS, and OPA, deployed next to your enforcement points.</p>
+    </div>
+    <div>
       <div class="rest">
         <p><b>11.3 ms</b><span>P99 for a three-hop ReBAC check</span></p>
         <p><b>658/s</b><span>RBAC checks on one 2 CPU pod</span></p>
         <p class="basis">One 2 CPU pod, measured October 2026. <a href="https://docs.permit.io/concepts/pdp/nexus-pdp-benchmarks">See the Nexus PDP benchmarks</a></p>
       </div>
+      <figure class="voice">
+        <blockquote>“At Granulate we optimize our customers’ most critical systems; as a result, getting access control right is of the highest importance. Full stack permissions as a service allows our developers to focus on their core product.”</blockquote>
+        <figcaption><b>Tal Saiag</b>, Granulate Founder &amp; CTO</figcaption>
+      </figure>
     </div>
-    <div class="gate" style="margin-inline:calc(-1 * var(--gutter)); width:calc(100% + 2 * var(--gutter))"><span class="sill"></span></div>
-    <figure class="voice" style="margin-bottom:0">
-      <blockquote>“At Granulate we optimize our customers’ most critical systems; as a result, getting access control right is of the highest importance. Full stack permissions as a service allows our developers to focus on their core product.”</blockquote>
-      <figcaption><b>Tal Saiag</b>, Granulate Founder &amp; CTO</figcaption>
-    </figure>
   </div>
 </section>
 
-<!-- 13. the gate open: ending -->
+<!-- 12. the gate open: ending -->
 <section class="open" aria-labelledby="h-open">
-  <figure class="paint" style="margin:0"><img src="assets/cta-portal-sunrise.webp" alt="Seen from behind, the Akita walks up the steps through an open ring-shaped gate into a sunrise over a city." width="1376" height="768" loading="lazy"></figure>
-  <div class="gate"><span class="sill"></span></div>
-  <div class="words">
-    <p class="asked">Can this identity perform this action on this resource, right now?</p>
-    <span class="answer verdict allow">ALLOW</span>
-    <h2 id="h-open">Never build permissions again.</h2>
-    <p class="lede">Fine-grained authorization for your application, your APIs, and your agents. The Community plan is free forever.</p>
-    <div class="acts">
-      <a class="go" href="https://app.permit.io/">Start building</a>
-      <a class="ask" href="https://www.permit.io/demo">Book a demo</a>
+  <div class="container split">
+    <figure class="paint"><img src="assets/portal-open.webp" alt="Seen from behind, the Akita walks up the steps through an open gate into a sunrise over a city." width="440" height="580" loading="lazy"></figure>
+    <div class="words">
+      <p class="asked">Can this identity perform this action on this resource, right now?</p>
+      <span class="answer verdict allow">ALLOW</span>
+      <h2 id="h-open">Never build permissions again.</h2>
+      <p class="lede">Fine-grained authorization for your application, your APIs, and your agents. The Community plan is free forever.</p>
+      <div class="acts">
+        <a class="go" href="https://app.permit.io/">Start building</a>
+        <a class="ask" href="https://www.permit.io/demo">Book a demo</a>
+      </div>
+      <p class="quiet"><a href="https://io.permit.io/slack">Talk with our engineers</a> or <a href="https://docs.permit.io">explore the docs</a>.</p>
     </div>
-    <p class="quiet"><a href="https://io.permit.io/slack">Talk with our engineers</a> or <a href="https://docs.permit.io">explore the docs</a>.</p>
   </div>
+  <div class="gate"><span class="sill"></span></div>
 </section>
 
 </main>
