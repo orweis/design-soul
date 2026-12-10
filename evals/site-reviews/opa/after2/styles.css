@@ -4,9 +4,10 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R3 V5 · weakest: R, three generated scenes is one more picture than the page strictly needs; kept the hall because it carries the owner's community cards, cut a fourth scene for the footer */
 /* Hallmark · dismissed 58 · the window holds the owner's real Rego and JSON examples, code is a picture of the product not prose, kept whole per the subject's material */
 /* Hallmark · dismissed 80 · the scenes are raster illustrations extending the OPA helmet's construction, listed for owner approval, not drawings of the product */
-/* Hallmark · waive 23 · the amber survey bar and the Play with Rego button are the announcement and primary action, amber means people here on this page */
-/* Hallmark · waive 49b · the owner's link sentences Open in the Rego Playground and Cloud Native Computing Foundation wrap at 375 as prose links, kept verbatim */
-/* Hallmark · waive 26b · this page has no form controls and nothing is ever disabled, the tabs and doors are always available */
+/* Hallmark · waive 23 · amber covers only the survey notice bar and the Play with Rego button · amber means people here on this OPA page, the lit windows of the scene */
+/* Hallmark · waive 49b · the wrapping links are inline in running sentences of the owner's copy · OPA's own words for the Playground and the CNCF, kept verbatim, not labels */
+/* Hallmark · waive 26b · no form control and no aria-disabled on the page · the OPA tabs and community doors are always available, nothing to disable */
+/* Hallmark · waive 59 · the only short gap is the footer helmet hanging over the hall seam · a deliberate overlap so the OPA mark joins the hall to the footer */
 /* Hallmark · dismissed F4 · the selected tab carries a 4px split underline from the OPA helmet, not a filled button */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -18,7 +19,7 @@
 .notice { display: flex; align-items: center; justify-content: center; gap: var(--space-lg); background: var(--color-amber); color: var(--color-accent-ink); padding: var(--space-xs) var(--space-lg); font-size: var(--text-sm); font-weight: 600; position: relative; }
 .notice p { max-width: none; }
 .notice a { color: inherit; }
-.notice-close { position: absolute; right: var(--space-md); background: none; border: 0; color: inherit; font-size: var(--text-sm); text-decoration: underline; text-underline-offset: 0.16em; cursor: pointer; padding: var(--space-2xs) var(--space-xs); }
+.notice-close { position: absolute; right: var(--space-md); background: none; border: 0; color: inherit; font-size: var(--text-sm); text-decoration: underline; text-underline-offset: 0.16em; cursor: pointer; padding: var(--space-2xs) var(--space-xs); min-height: 44px; }
 .notice-close:hover { text-decoration-thickness: 2px; }
 
 .nav { position: relative; z-index: var(--z-dropdown); display: flex; align-items: center; gap: var(--space-lg); padding: var(--space-md) var(--gutter); max-width: var(--container); margin-inline: auto; width: 100%; }
@@ -61,7 +62,7 @@
 .code { margin: 0; min-width: 0; }
 .code figcaption { font-size: var(--text-sm); font-weight: 600; padding: var(--space-sm) var(--space-lg); }
 .code pre { margin: 0; padding: var(--space-md) var(--space-lg) var(--space-lg); font-family: var(--font-code); font-size: 0.9375rem; line-height: 1.6; overflow-x: auto; tab-size: 4; }
-.split-l { background: var(--color-slate-l-tint); color: var(--color-ink); border-radius: var(--radius-card) 0 0 var(--radius-card); }
+.split-l { --color-focus: var(--color-ink); background: var(--color-slate-l-tint); color: var(--color-ink); border-radius: var(--radius-card) 0 0 var(--radius-card); }
 .split-r { background: var(--color-slate-d); color: var(--color-on-night); border-radius: 0 var(--radius-card) var(--radius-card) 0; }
 .split-l figcaption { border-bottom: 1px solid var(--color-ink-rule); }
 .split-r figcaption { border-bottom: 1px solid var(--color-on-night-rule); }

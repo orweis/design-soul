@@ -149,7 +149,12 @@
 
     // decorative links: short walks like the original pattern
     var dirs = [[1, 0], [0, 1], [1, 1], [-1, 1]];
-    function free(c, rw) { var k = key(c, rw); return c >= 0 && rw >= 0 && c < cols && rw < rows && !removed[k] && !used[k]; }
+    function free(c, rw) {
+      var k = key(c, rw);
+      if (!(c >= 0 && rw >= 0 && c < cols && rw < rows) || removed[k] || used[k]) return false;
+      for (var i = -1; i <= 1; i++) for (var j = -1; j <= 1; j++) { var u = used[key(c + i, rw + j)]; if (u === 'data' || u === 'node') return false; }
+      return true;
+    }
     function addWalk(cls) {
       for (var tries = 0; tries < 40; tries++) {
         var c = Math.floor(rand() * cols), rw = Math.floor(rand() * rows);

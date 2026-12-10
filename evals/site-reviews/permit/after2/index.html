@@ -20,6 +20,10 @@
  * axes: dark/grotesk-heavy/warm · posture: Stage · contrast: pass · fold: pass · brand: Permit.io (round 1 brand spec from live CSS, 2026-12-10) · copy: verbatim (owner's words kept; lead-written lines listed in summary2.json) · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V4 · weakest: E, the page is long because every owner section is kept; paced by alternating dusk scenes and parchment ledgers */
 /* Hallmark · waive 80 · drawn illustration · the subject's signature is its own painted Akita series; extending it is required by the commission (design-soul builders.md, Pictures) and every generated scene is listed for the owner */
+/* Hallmark · waive 49b · footer and Trust Center links wrap at 320 only · they are the owner's product and link names, kept whole */
+/* Hallmark · dismissed 59 · 14 sections · every section of the owner's home page is kept in its order (design-soul builders.md: a long existing home page keeps its sections) */
+/* Hallmark · dismissed F4 · the nav's orange Book a demo and the hero's Start building are the owner's two motions; the nav button is chrome */
+/* Hallmark · dismissed 67 · HIPAA / GDPR / CCPA are the names of laws as the owner writes them, not a label set in capitals */
 /* Hallmark · dismissed 58 · word budget · the owner's home page is about 2,000 words and every section is kept by rule (subject outranks builder); copy is the owner's */
 @import url("assets/tokens.css");
 @import url("assets/base.css");
@@ -33,7 +37,7 @@ a { color: inherit; }
 .parch :focus-visible { outline-color: var(--color-focus); }
 
 /* actions */
-.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-lg); border-radius: 10px; font-weight: 700; text-decoration: none; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-lg); border-radius: 10px; font-weight: 600; text-decoration: none; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); white-space: nowrap; }
 .btn-go { background: var(--color-accent); color: var(--color-accent-ink); }
 .btn-go:hover { background: color-mix(in oklab, var(--color-accent) 86%, var(--color-on-dusk)); }
 .btn-go:active { background: color-mix(in oklab, var(--color-accent) 86%, var(--color-ink)); }
@@ -43,20 +47,20 @@ a { color: inherit; }
 .more { font-weight: 600; text-underline-offset: 0.2em; }
 
 /* announcement */
-.bar { background: var(--color-veil); font-size: var(--text-sm); text-align: center; padding: 10px var(--gutter); }
+.bar { background: var(--color-veil); font-size: var(--text-sm); text-align: center; padding: var(--space-xs) var(--gutter); }
 .bar a { color: var(--color-accent); font-weight: 600; margin-left: var(--space-xs); }
-.bar .new { background: var(--color-accent); color: var(--color-accent-ink); border-radius: 999px; padding: 1px 8px; margin-right: var(--space-xs); font-weight: 700; font-size: var(--text-xs); }
+.bar .new { background: var(--color-accent); color: var(--color-accent-ink); border-radius: 999px; padding: var(--space-3xs) var(--space-xs); margin-right: var(--space-xs); font-weight: 800; font-size: var(--text-xs); }
 
 /* nav */
 .nav { position: absolute; inset: 0 0 auto 0; z-index: var(--z-raised); }
 .nav .wrap { display: flex; align-items: center; gap: var(--space-lg); padding-block: var(--space-md); }
-.mark { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.35rem; text-decoration: none; letter-spacing: -0.01em; }
+.mark { display: flex; align-items: center; gap: var(--space-xs); font-weight: 800; font-size: 1.35rem; text-decoration: none; letter-spacing: -0.01em; }
 .mark img { width: 30px; height: auto; }
 .links { display: flex; gap: var(--space-lg); list-style: none; padding: 0; margin: 0 0 0 var(--space-lg); font-size: var(--text-sm); }
 .links a { text-decoration: none; color: var(--color-on-dusk-2); }
 .links a:hover { color: var(--color-on-dusk); text-decoration: underline; }
 .nav-r { margin-left: auto; display: flex; gap: var(--space-md); align-items: center; font-size: var(--text-sm); }
-.gh { border: 1px solid color-mix(in oklab, var(--color-on-dusk) 30%, transparent); border-radius: 999px; padding: 6px 12px; text-decoration: none; }
+.gh { border: 1px solid color-mix(in oklab, var(--color-on-dusk) 30%, transparent); border-radius: 999px; padding: var(--space-2xs) var(--space-sm); text-decoration: none; }
 .nav-r .btn { min-height: 44px; }
 .menu { display: none; }
 
@@ -69,7 +73,7 @@ a { color: inherit; }
 .gate picture img { object-fit: cover; object-position: 62% 70%; transform-origin: 74% 72%; animation: approach 30s var(--ease-in-out) both; }
 @keyframes approach { from { transform: scale(1); } to { transform: scale(1.05); } }
 .gate::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, color-mix(in oklab, var(--color-veil) 78%, transparent) 0%, color-mix(in oklab, var(--color-veil) 30%, transparent) 40%, transparent 58%), linear-gradient(180deg, color-mix(in oklab, var(--color-veil) 55%, transparent) 0, transparent 22%); }
-.gate > .wrap { padding-top: clamp(130px, 17vh, 190px); }
+.gate > .wrap { padding-top: clamp(128px, 17vh, 192px); }
 .gate h1 { font-size: clamp(3rem, 5.4vw + 0.5rem, 6rem); line-height: 0.94; letter-spacing: var(--tracking-display); font-weight: 800; max-width: 11.5ch; text-indent: -0.04em; }
 .gate .lead { font-size: var(--text-lead); max-width: 30ch; margin: var(--space-lg) 0 var(--space-xl); color: var(--color-on-dusk); }
 .gate .see { display: inline-block; margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-on-dusk-2); }
@@ -96,7 +100,7 @@ a { color: inherit; }
 /* 3 eras */
 .eras { padding-block: var(--section-gap-s) var(--space-3xl); }
 .eras h2, .sec-h { font-size: var(--text-section); line-height: 1.02; letter-spacing: var(--tracking-display); font-weight: 800; max-width: 18ch; }
-.frieze { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; list-style: none; padding: 0; margin: var(--space-2xl) 0 0; align-items: start; counter-reset: era; }
+.frieze { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-xs); list-style: none; padding: 0; margin: var(--space-2xl) 0 0; align-items: start; counter-reset: era; }
 .frieze li { display: grid; gap: var(--space-sm); }
 .frieze img { width: 100%; aspect-ratio: 560 / 600; object-fit: cover; object-position: 50% 30%; border-radius: 3px; }
 .frieze li:last-child img { aspect-ratio: 560 / 670; outline: 2px solid var(--color-collar); outline-offset: 4px; }
@@ -113,7 +117,7 @@ a { color: inherit; }
 .ledger { padding-block: var(--section-gap-s); }
 .ledger .intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: end; }
 .ledger .intro p { color: var(--color-ink-2); font-size: var(--text-lead); }
-.book { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--space-2xl); background: var(--color-paper-2); border: 1px solid var(--color-rule); border-radius: 4px; box-shadow: 0 30px 60px -30px color-mix(in oklab, var(--color-ink) 45%, transparent); }
+.book { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--space-2xl); background: var(--color-paper-2); border: 1px solid var(--color-rule); border-radius: 4px; }
 .steps { list-style: none; margin: 0; padding: var(--space-xl); border-right: 1px solid var(--color-rule); counter-reset: s; }
 .steps li { padding-block: var(--space-md); border-bottom: 1px solid var(--color-rule); counter-increment: s; display: grid; grid-template-columns: 2em minmax(0, 1fr); }
 .steps li:last-child { border-bottom: 0; }
@@ -135,7 +139,7 @@ a { color: inherit; }
 .factory figure { margin: 0; min-height: 100%; }
 .factory figure img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
 .factory .body { padding: var(--section-gap-s) var(--gutter); max-width: 720px; }
-.factory .new { font-size: var(--text-sm); color: var(--color-accent); font-weight: 700; }
+.factory .new { font-size: var(--text-sm); color: var(--color-accent); font-weight: 600; }
 .factory h2 { margin-top: var(--space-sm); }
 .factory .body > p { color: var(--color-on-dusk-2); margin-top: var(--space-md); }
 .controls { list-style: none; padding: 0; margin: var(--space-xl) 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--space-xl); counter-reset: c; }
@@ -174,7 +178,7 @@ a { color: inherit; }
 .road .sub { color: var(--color-on-dusk-2); max-width: 56ch; margin-top: var(--space-md); }
 .road figure { margin: var(--space-2xl) 0 0; }
 .road figure img { width: 100%; height: auto; aspect-ratio: 1536 / 1024; object-fit: cover; max-height: 86vh; }
-.points { list-style: none; padding: 0; margin: -96px 0 0; position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); }
+.points { list-style: none; padding: 0; margin: calc(-1 * var(--space-3xl)) 0 0; position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); }
 .points li { background: var(--color-dusk); border-top: 2px solid var(--color-accent); padding: var(--space-md) var(--space-lg); border-radius: 0 0 4px 4px; }
 .points b { display: block; }
 .points span { display: block; font-size: var(--text-sm); color: var(--color-on-dusk-2); margin-top: var(--space-2xs); }
@@ -193,7 +197,7 @@ a { color: inherit; }
 .index .p { color: var(--color-ink-2); margin-top: var(--space-sm); }
 .index dl { margin: var(--space-lg) 0 0; display: grid; gap: var(--space-md); }
 .index dt { font-weight: 800; }
-.index dd { margin: 2px 0 0; color: var(--color-ink-2); font-size: var(--text-sm); }
+.index dd { margin: var(--space-3xs) 0 0; color: var(--color-ink-2); font-size: var(--text-sm); }
 .index .more { display: inline-block; margin-top: var(--space-md); }
 
 /* 10 stack */
@@ -208,7 +212,7 @@ a { color: inherit; }
 /* 11 nexus */
 .nexus { padding-block: var(--section-gap-s); }
 .nexus .top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: end; }
-.nexus .label { color: var(--color-accent); font-weight: 700; font-size: var(--text-sm); }
+.nexus .sub-h { font-size: var(--text-2xl); font-weight: 600; line-height: 1.15; margin-top: var(--space-sm); color: var(--color-on-dusk); }
 .nexus .top p { color: var(--color-on-dusk-2); }
 .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); margin: var(--space-3xl) 0 var(--space-md); border-top: 1px solid color-mix(in oklab, var(--color-on-dusk) 22%, transparent); padding-top: var(--space-xl); }
 .figs b { display: block; font-size: clamp(3.4rem, 8vw, 7.5rem); font-weight: 800; letter-spacing: -0.05em; line-height: 0.9; font-variant-numeric: tabular-nums; }
@@ -237,12 +241,12 @@ a { color: inherit; }
 .close-scene .docs { display: inline-block; margin-top: var(--space-md); color: var(--color-on-dusk-2); }
 
 /* footer */
-footer { background: var(--color-veil); padding-block: var(--space-3xl) var(--space-xl); font-size: var(--text-sm); }
+footer { background: var(--color-veil); color: var(--color-on-dusk); padding-block: var(--space-3xl) var(--space-xl); font-size: var(--text-sm); }
 footer .head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-lg); align-items: end; padding-bottom: var(--space-xl); border-bottom: 1px solid color-mix(in oklab, var(--color-on-dusk) 18%, transparent); }
 footer .tagline { font-size: var(--text-2xl); font-weight: 800; letter-spacing: -0.02em; max-width: 18ch; margin-top: var(--space-md); }
 footer .social { display: flex; gap: var(--space-md); list-style: none; padding: 0; margin: 0; }
 footer nav { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-lg); padding-block: var(--space-xl); }
-footer h2 { font-size: var(--text-sm); font-weight: 700; color: var(--color-on-dusk); margin-bottom: var(--space-sm); }
+footer h2 { font-size: var(--text-sm); font-weight: 800; color: var(--color-on-dusk); margin-bottom: var(--space-sm); }
 footer nav ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-xs); }
 footer a { color: var(--color-on-dusk-2); text-decoration: none; }
 footer a:hover { color: var(--color-on-dusk); text-decoration: underline; }
@@ -255,7 +259,7 @@ footer .copy { margin-top: var(--space-md); color: var(--color-on-dusk-2); }
   .menu { display: block; position: relative; }
   .menu summary { list-style: none; cursor: pointer; border: 1px solid color-mix(in oklab, var(--color-on-dusk) 40%, transparent); border-radius: 10px; min-height: 44px; padding: 0 var(--space-md); display: grid; place-items: center; font-weight: 600; }
   .menu summary::-webkit-details-marker { display: none; }
-  .menu ul { position: absolute; right: 0; top: calc(100% + 8px); background: var(--color-veil); border-radius: 8px; list-style: none; margin: 0; padding: var(--space-sm); min-width: 220px; display: grid; gap: 2px; z-index: var(--z-dropdown); }
+  .menu ul { position: absolute; right: 0; top: calc(100% + 8px); background: var(--color-veil); border-radius: 8px; list-style: none; margin: 0; padding: var(--space-sm); min-width: 220px; display: grid; gap: var(--space-3xs); z-index: var(--z-dropdown); }
   .menu ul a { display: block; padding: var(--space-sm); text-decoration: none; }
   .logos { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .facts, .points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -266,7 +270,7 @@ footer .copy { margin-top: var(--space-md); color: var(--color-on-dusk-2); }
   .nav .wrap { gap: var(--space-sm); }
   .nav-r { gap: var(--space-xs); }
   .nav-r .btn, .menu summary { padding: 0 var(--space-sm); }
-  .mark { font-size: 1.1rem; gap: 6px; }
+  .mark { font-size: 1.1rem; gap: var(--space-2xs); }
   .mark img { width: 24px; }
   .gate { min-height: 100svh; }
   .gate picture img { object-position: 6% 100%; transform-origin: 20% 80%; }
@@ -283,14 +287,14 @@ footer .copy { margin-top: var(--space-md); color: var(--color-on-dusk-2); }
   .why .acts, .stack .around { grid-column: auto; }
   .steps { border-right: 0; border-bottom: 1px solid var(--color-rule); padding: var(--space-lg); }
   .entry { padding: var(--space-lg); }
-  .entry dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .entry dl { grid-template-columns: minmax(0, 1fr); gap: var(--space-3xs); }
   .entry dd { margin-bottom: var(--space-sm); }
   .factory figure { aspect-ratio: 4 / 3; }
-  .points { grid-template-columns: minmax(0, 1fr); margin-top: -40px; }
+  .points { grid-template-columns: minmax(0, 1fr); margin-top: calc(-1 * var(--space-xl)); }
   .facts { grid-template-columns: minmax(0, 1fr); }
   footer nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .close-scene img { height: 56vh; }
-  .close-scene .wrap { margin-top: -90px; }
+  .close-scene .wrap { margin-top: calc(-1 * var(--space-3xl)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .gate picture img { animation: none; }
@@ -592,8 +596,8 @@ footer .copy { margin-top: var(--space-md); color: var(--color-on-dusk-2); }
   <div class="wrap">
     <div class="top">
       <div>
-        <p class="label">Permit Nexus PDP</p>
-        <h2 id="nexus-h" class="sec-h">A distributed PDP for trillions of decisions.</h2>
+        <h2 id="nexus-h" class="sec-h">Permit Nexus PDP</h2>
+        <p class="sub-h">A distributed PDP for trillions of decisions.</p>
       </div>
       <p>When agents multiply, so do permission checks. Nexus PDP is built on SurrealDB, NATS, and OPA, and deploys next to your enforcement points so decisions stay fast as your relationship graph grows.</p>
     </div>
@@ -666,7 +670,7 @@ footer .copy { margin-top: var(--space-md); color: var(--color-on-dusk-2); }
       <div><h2>Solutions</h2><ul><li><a href="https://www.permit.io/solutions">Finance</a></li><li><a href="https://www.permit.io/solutions">Insurance</a></li><li><a href="https://www.permit.io/solutions">Healthcare</a></li><li><a href="https://www.permit.io/solutions">Government</a></li><li><a href="https://www.permit.io/solutions">Cybersecurity</a></li><li><a href="https://www.permit.io/solutions">RBAC</a></li><li><a href="https://www.permit.io/solutions">ABAC</a></li><li><a href="https://www.permit.io/solutions">ReBAC</a></li><li><a href="https://www.permit.io/solutions">PBAC</a></li><li><a href="https://www.permit.io/solutions">Access Control Compliance</a></li></ul></div>
       <div><h2>Teams</h2><ul><li><a href="https://www.permit.io/solutions">Developers</a></li><li><a href="https://www.permit.io/solutions">Security</a></li><li><a href="https://www.permit.io/solutions">Compliance</a></li><li><a href="https://www.permit.io/solutions">Identity</a></li><li><a href="https://www.permit.io/solutions">Product</a></li></ul></div>
       <div><h2>Developers</h2><ul><li><a href="https://docs.permit.io/">Docs</a></li><li><a href="https://docs.permit.io/">Policy Engine</a></li><li><a href="https://docs.permit.io/">Audit Logs</a></li><li><a href="https://docs.permit.io/">CLI</a></li><li><a href="https://github.com/permitio">Open Source</a></li><li><a href="https://status.permit.io/">Service Status</a></li></ul></div>
-      <div><h2>Resources</h2><ul><li><a href="https://www.permit.io/blog">Blog</a></li><li><a href="https://www.permit.io/blog">AI Access Control Center</a></li><li><a href="https://www.permit.io/customers">Customers</a></li><li><a href="https://www.permit.io/blog">Videos</a></li><li><a href="https://www.permit.io/blog">FAQ's</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="https://www.permit.io/blog">Blog</a></li><li><a href="https://www.permit.io/blog">AI Access Control Center</a></li><li><a href="https://www.permit.io/customers">Customers</a></li><li><a href="https://www.permit.io/blog">Videos</a></li><li><a href="https://www.permit.io/blog">FAQ’s</a></li></ul></div>
       <div><h2>Company</h2><ul><li><a href="https://www.permit.io/about">About</a></li><li><a href="https://www.permit.io/trust">Trust Center</a></li><li><a href="https://www.permit.io/demo">Contact sales</a></li><li><a href="https://io.permit.io/slack">Community Slack</a></li><li><a href="https://www.permit.io/about">Email</a></li><li><a href="https://www.permit.io/privacy-policy">Privacy Policy</a></li><li><a href="https://www.permit.io/terms">Terms &amp; Conditions</a></li></ul></div>
     </nav>
     <ul class="legal">
