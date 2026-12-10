@@ -1,6 +1,6 @@
 /* Hallmark · shape: the house on the shore (scene, register, examples, hall) · genre: modern-minimal · theme: custom · job: try · idea: "OPA's own place: the helmet over a lit house drawn in its two-tone split, then the real Rego, whole" · vibe: "plain sturdy community project, lit warm at dusk"
  * paper: #f1ece3 warm paper, night #1d2c35 from the scene's sky · accent: #f2a33a amber, the lit windows · display: Alegreya · body: Hanken Grotesk · code: JetBrains Mono · hero: full-bleed generated scene in the mark's own construction, the mark at 270px in the sky, name and owner's sentence over the water · nav: over the scene, edge-aligned · footer: night band, mark, verbatim legal · imagery: generated illustrations extending the mark (3), captured mark and logos · signature: the helmet standing over its own lit shore
- * axes: dark/roman-serif/chromatic-amber · posture: custom · contrast: pass · fold: pass · copy: verbatim · v2.0.0 */
+ * axes: dark/roman-serif/chromatic-amber · posture: full-palette (night field, warm paper, slate seal from the mark, amber signal for people) · contrast: pass · fold: pass · copy: verbatim · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R3 V5 · weakest: R, three generated scenes is one more picture than the page strictly needs; kept the hall because it carries the owner's community cards, cut a fourth scene for the footer */
 /* Hallmark · dismissed 58 · the window holds the owner's real Rego and JSON examples, code is a picture of the product not prose, kept whole per the subject's material */
 /* Hallmark · dismissed 80 · the scenes are raster illustrations extending the OPA helmet's construction, listed for owner approval, not drawings of the product */
@@ -76,7 +76,7 @@
 /* ---------- trust: the register ---------- */
 .trust { padding-block: var(--section-gap-s); }
 .event { display: inline-block; max-width: none; background: color-mix(in oklab, var(--color-amber) 22%, var(--color-paper)); border: 1px solid var(--color-amber); border-radius: var(--radius-card); padding: var(--space-sm) var(--space-lg); font-weight: 600; margin-bottom: var(--space-2xl); }
-.trust h2 { font-size: var(--text-section); font-weight: 700; line-height: 1.08; max-width: 22ch; margin-bottom: var(--space-xl); }
+.trust h2 { font-size: var(--text-section); font-weight: 700; line-height: 1.08; max-width: 30ch; margin-bottom: var(--space-xl); }
 .trust h2 a { text-decoration-color: var(--color-amber); text-decoration-thickness: 3px; text-underline-offset: 0.12em; }
 .register { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 3px solid var(--color-ink); }
 .register li { display: flex; align-items: center; justify-content: center; min-height: 104px; border-bottom: 1px solid var(--color-rule); border-right: 1px solid var(--color-rule); padding: var(--space-md); }
@@ -135,12 +135,12 @@
 .door:hover { background: var(--color-night-veil-2); transform: translateY(-3px); }
 
 /* ---------- footer ---------- */
-.footer { background: var(--color-night-2); color: var(--color-on-night-2); padding-block: var(--space-3xl) var(--space-2xl); font-size: var(--text-sm); --color-focus: var(--color-amber); }
-.footer-mark { width: 72px; margin-top: calc(-1 * var(--space-3xl) - 36px); margin-bottom: var(--space-xl); }
+.footer { position: relative; background: var(--color-night-2); color: var(--color-on-night-2); padding-block: var(--space-3xl) var(--space-2xl); font-size: var(--text-sm); --color-focus: var(--color-amber); }
+.footer-mark { position: relative; z-index: var(--z-raised); width: 72px; margin-top: calc(-1 * var(--space-3xl) - 36px); margin-bottom: var(--space-xl); }
 .footer-links { list-style: none; margin: 0 0 var(--space-xl); padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); font-size: var(--text-md); }
 .footer-links a { color: var(--color-on-night); }
-.footer-cncf { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); max-width: none; color: var(--color-on-night); font-size: var(--text-md); margin-bottom: var(--space-lg); }
-.footer-cncf img { height: 24px; width: auto; }
+.footer-cncf { max-width: none; color: var(--color-on-night); font-size: var(--text-md); margin-bottom: var(--space-lg); }
+.footer-cncf img { display: inline-block; height: 24px; width: auto; vertical-align: middle; margin-left: var(--space-sm); }
 .legal { max-width: 90ch; margin-top: var(--space-xs); }
 .footer a { text-decoration-color: var(--color-on-night-line); }
 
@@ -184,5 +184,12 @@
 }
 @media print {
   .notice, .hero-scene, .hall-scene, .values-scene { display: none; }
-  .hero, .first, .hall, .footer { background: none; color: var(--color-ink); }
+  .hero, .first, .hall, .footer { position: relative; background: none; color: var(--color-ink); }
 }
+
+/* ---------- 404 ---------- */
+.lost { min-height: 100svh; display: grid; place-items: center; text-align: center; background: var(--color-night); color: var(--color-on-night); padding: var(--space-2xl) var(--gutter); --color-focus: var(--color-amber); }
+.lost img { width: 160px; margin: 0 auto var(--space-xl); }
+.lost h1 { font-size: var(--text-display-s); }
+.lost p { margin: var(--space-md) auto var(--space-xl); color: var(--color-on-night-2); max-width: 40ch; font-size: var(--text-lead); }
+.lost .actions { justify-content: center; }

@@ -1,0 +1,12 @@
+const { chromium } = require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+await p.addInitScript(()=>{window.FIELD_SEED=11;});
+await p.goto('file:///home/user/design-soul/evals/site-reviews/openfga/after2/index.html');await p.waitForTimeout(1500);
+const svg=await p.evaluate(()=>{const s=document.querySelector('svg.field').cloneNode(true);const vb=s.getAttribute('viewBox');s.removeAttribute('class');s.setAttribute('xmlns','http://www.w3.org/2000/svg');
+s.querySelectorAll('.f-pulse').forEach(n=>n.remove());
+const st=document.createElementNS('http://www.w3.org/2000/svg','style');st.textContent=`.f-label{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;fill:#f2f5f7}.f-rel{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;fill:#d3d8df}.f-rel.is-lit{fill:#f2f5f7}.f-label-ground{fill:#272b33}.f-ring{fill:none;stroke:#f2f5f7;stroke-width:2;opacity:.4}.f-ring.is-lit{opacity:1}.f-link.is-data.is-lit{stroke:#f2f5f7}`;
+s.insertBefore(st,s.firstChild);const r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('width','100%');r.setAttribute('height','100%');r.setAttribute('fill','#272b33');s.insertBefore(r,st.nextSibling);
+s.querySelectorAll('[style]').forEach(n=>n.removeAttribute('style'));return s.outerHTML;});
+require('fs').writeFileSync('/home/user/design-soul/evals/site-reviews/openfga/after2/assets/field-static.svg',svg);
+await p.screenshot({path:'/home/user/design-soul/evals/site-reviews/openfga/after2/assets/field-static.png',clip:{x:0,y:80,width:1440,height:756}});
+await b.close();})();

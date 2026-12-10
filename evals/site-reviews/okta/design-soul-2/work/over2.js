@@ -1,0 +1,3 @@
+const { chromium } = require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:375,height:812}});await p.goto(process.argv[2]);await p.waitForTimeout(1500); await p.evaluate(()=>document.querySelector('details.menu').open=true);
+const r=await p.evaluate(()=>[...document.querySelectorAll('body *')].filter(el=>{const r=el.getBoundingClientRect();return r.width>1&&r.height>1&&(r.right>window.innerWidth+2||r.left<-2)}).map(e=>e.tagName+'.'+e.className+' L'+Math.round(e.getBoundingClientRect().left)+' R'+Math.round(e.getBoundingClientRect().right)));console.log(r);await b.close();})();

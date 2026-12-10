@@ -1,0 +1,60 @@
+{"slug":"hackernews","name":"Hacker News","round":2,
+ "idea":"Keep every accessibility fix round 1 made and pay for none of them in rows or texture: the page a reader knows, pixel for pixel, at the same density, with nothing that cannot be reached.",
+ "world":"the page itself",
+ "source":"HN's own news.css geometry and gray ramp, its guidelines ('Please don't do things to make titles stand out'), and the 9 Dec 2026 front page",
+ "signature":[
+  {"what":"plainness as policy: every title the same size, no image, no voice on the front page","verdict":"amplify","replacement":null,"shows_in":"amplified by protection: no hero, picture, new visible word or differently treated title; the refusal extended to dark preference, focus and print"},
+  {"what":"density: about 25 stories per 1440x900 screen and 14 per phone screen","verdict":"carry","replacement":null,"shows_in":"row geometry matches a replica of HN's own markup with 0 px delta at 1440 and at most 1 px (rank box only) at 390 (round 1 had lost about one phone row)"},
+  {"what":"deadpan, hand-set texture: lowercase piped chrome, hanging rank numbers, 2px bar, white keyline round the Y","verdict":"carry","replacement":null,"shows_in":"hanging ranks restored on phones; every fix drawn outside the layout (pseudo-element hit areas, outline focus)"}
+ ],
+ "spectacle":"the whole day at equal weight: 25 stories in one plain column under one orange stripe, against the cohort's 6-8 items per screen; protected, not added",
+ "direction_chosen":"restraint",
+ "given_up":"A: story 1's discussion on a dark pane beside the list (split). B: the orange bar as a full colour field with the nav at title-card size (the world-as-hero sketch). C: all 30 stories as single-line rows with right-aligned points and comments columns.",
+ "first_screen_move":"index",
+ "layout":"single ranked column under a full-width orange bar, unchanged",
+ "ground":"#f6f6ef as today; #1d1d1b only under dark preference",
+ "type":"Verdana (system) for everything at HN's sizes: titles 10pt/11pt phone, subtext 7pt/9pt phone, domain 8pt; HN's monospace only in the search input",
+ "device":"the orange bar (kept); once more, small, in an ordinary place: the vote triangle warming to #ff6600 on hover and keyboard focus",
+ "changed_from_round_1":"Round 1's fixes cost density and texture: its wider rank column and 8px row margins lost about one row on a phone and squared off the hanging ranks; round 2 rebuilds on HN's own geometry (measured to 0 px against a replica of HN's markup) and moves every fix outside the layout. It also uses the smallest passing gray (#707070 rather than #6b6b6b), brings the triangle to 3:1 non-text contrast, inlines the Y mark so it cannot fail to load, and adds one human mark (the orange triangle under the hand).",
+ "human_marks":["vote triangle takes the bar's orange on hover and keyboard focus, gray at rest","hanging rank numbers kept on phones ('10.' flush to the edge) where a grid would square them off","focus ring drawn inside the 14x19 vote cell so it never touches rank or title","no transition anywhere, on purpose, on a page opened many times a day"],
+ "overrides":[
+  {"builder_rule":"Impeccable detector undersized-ui-text (216 findings: 7pt subtext, 8pt domain and footer at desktop)","kept":"HN's type scale","reason":"kept equity and part of the density signature; builders.md precedence (kept face/device wins); legibility debt reported to the owner"},
+  {"builder_rule":"Impeccable detector cramped-padding (bar and footer rule flush to the page edge)","kept":"HN's 2px bar padding and flush rule","reason":"kept equity (texture S3)"},
+  {"builder_rule":"craft-floor: tint secondary text on coloured surfaces, never gray; no system face as the voice","kept":"HN's grays and Verdana","reason":"they are the subject's own ramp (.c5a/.c73/.c82 in news.css) and face"},
+  {"builder_rule":"normal practice: standards-mode document with <!doctype html>","kept":"quirks mode, as HN serves","reason":"standards line-height grew wrapped phone rows by 2px each (9px over 30 rows, measured); density carried exactly"}
+ ],
+ "checks":{
+  "true":"pass: all 30 rows trace to before/before-text.txt via round 1's verified hrefs and ids; no figure, claim or image added; sketch A's mix of two captures (622/187 vs 632/211) was not built",
+  "decided":"self-review only: the largest choice is changing nothing visible and measuring it (0 pixels over 40/255 differ on the desktop fold); a typical page has a hero, images and a sign-up prompt and this has none",
+  "deep":"self-review only: the ordinary place named in advance (the vote triangle on hover/focus) carries the bar's orange; the footer row and rule are as HN's",
+  "task_walk":"pass in a real browser (Playwright): no horizontal scroll at 320-1440 including a 46-char unbroken name; hit areas 40x24 desktop / 44x28 phone, out of flow, not covering titles; keyboard order and skip link; focus visible (one fix: outline moved inside the vote cell); hover; reduced motion; 200% zoom with assets blocked (round 1's broken-image glyph fixed by inlining the mark); dark; print; no console errors; links checked for form only, not followed",
+  "builder":"Impeccable 4.13.1, refinement of an established world: detector 217 warnings (216 undersized-ui-text, 1 cramped-padding), all incumbent identity, overridden and recorded; finish review run inline by the lead: ship (self-review)",
+  "blind_reader":"not run, packet ready",
+  "character":"not run, packet ready"},
+ "generated_images":[],
+ "hypotheses":["most visits are returning readers scanning for change","the plainness is policy, not neglect","density is what readers value (the inference most worth testing)","a dark rendering is wanted","#707070 reads to regulars as the same gray"],
+ "absent":["any measure of who visits or how they read","any statement of purpose on the front page (none exists)","direct rivals (Lobsters, Reddit, Slashdot, Techmeme, Tildes) not seen; network-refused in round 1","real-visitor testing of the gray step, the hit areas or the dark rendering"],
+ "changed_copy":[
+  {"before":"(no skip link)","after":"Skip to stories (visible only on keyboard focus)"},
+  {"before":"vote arrow with title 'upvote' and no link name","after":"vote link named 'upvote: <story title>' (screen readers only); visible arrow unchanged"},
+  {"before":"Y mark image with no alt","after":"inlined Y mark with accessible name 'Hacker News'"},
+  {"before":"'Search:' as plain text","after":"'Search:' as the input's label (same visible text)"},
+  {"before":"(no landmark names)","after":"list named 'Stories', nav named 'Sections' (screen readers only)"}
+ ],
+ "dropped_content":[],
+ "misses":[
+  "Character check will very likely not be won as written: the new first screen is pixel-identical to the old apart from a gray step, so it ties on care and memory and cannot 'look less like other sites'. Restraint makes the check's third question unwinnable; reported rather than gamed.",
+  "No subagent tool: blind judge, blind reader and character check not run (packet in design-soul-2/readback/); scout, sketchers, task walker and Impeccable's finish reviewer done by the lead and labelled self-review",
+  "Masking cannot hide the subject: the orange bar, ground, triangle, piped nav and the day's titles identify HN to anyone who knows it",
+  "Direct cohort still unseen (network-refused in round 1, not retried); only-ness unverified against Lobsters",
+  "The page is rendered in quirks mode on purpose to match HN's line boxes; a real implementation in standards mode would need the 2px compensation solved another way",
+  "216 undersized-text findings remain by decision: the desktop 7pt line is a legibility debt only the owner can choose to pay, and paying it costs density",
+  "Outbound links not followed; footer is 1px shorter than HN's"
+ ],
+ "skill_feedback":[
+  "character.md's check requires the new piece to lose question 3 ('which looks more like other sites?'). On a restraint result the new and old are near-identical, so the check cannot be passed and a lead is tempted to add something visible to win it. The check needs a restraint branch: tie on all three is the pass when the ledger says 'amplify by protecting'.",
+  "The most useful new tool this round was measurement, not a sketch: rebuilding the incumbent's own markup as a pixel-exact replica and diffing element positions caught round 1's hidden density loss and a 9px quirks-mode drift. For any restraint or refinement run, the skill should ask for a replica diff against the before capture (rows per first screen, 0 px drift) as the first-screen gate, since 'same density' by eye is how round 1 lost a row.",
+  "character.md's spectacle rule reads as 'add one thing the cohort does not have'. For an index whose signature is density, the spectacle already exists and the rule should say 'name it and protect it'; otherwise sketches are pushed toward heroes on working screens (sketch B).",
+  "'Never generate nothing' (round 1 critique) and 'the signature is the absence of pictures' collide on subjects like HN, Berkshire and arXiv. character.md handles it implicitly; one line saying that a refused image is a valid outcome when the ledger's signature is refusal would stop leads generating to satisfy the batch.",
+  "Sketch limits for an index (world.md) worked: counting rows per first screen at 1440 and 390 made the judgment fast and objective. Put that count into the judge's packet template."
+ ]}

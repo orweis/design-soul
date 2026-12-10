@@ -95,6 +95,7 @@
 .storey { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-xs) var(--space-lg); border-top: 2px solid color-mix(in oklab, var(--color-on-night) 30%, transparent); padding: var(--space-xs) 0 var(--space-sm); }
 .storey:last-child { border-bottom: 2px solid color-mix(in oklab, var(--color-on-night) 30%, transparent); }
 .storey-name { font-family: var(--font-display); font-weight: 900; font-size: clamp(1.625rem, 6.6vw, 6.25rem); line-height: 0.92; letter-spacing: -0.045em; overflow-wrap: anywhere; min-width: 0; }
+.storey-name { margin-left: -0.3em; }
 .storey-name .br { font-weight: 300; color: var(--color-lilac-2); letter-spacing: 0; }
 .storey code { font-variant-ligatures: none; font-family: var(--font-outlier); font-size: clamp(0.8125rem, 0.55vw + 0.6rem, 1.1875rem); color: var(--color-lilac); text-align: right; white-space: pre; }
 .storey.role { background: var(--color-violet-2); margin-inline: calc(-1 * var(--space-sm)); padding-inline: var(--space-sm); }
@@ -128,7 +129,7 @@
 /* 3 · features */
 .features { background: var(--color-paper-2); }
 .feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2xl); }
-.feature h3 { font-weight: 700; font-size: var(--text-title); letter-spacing: -0.015em; margin: var(--space-sm) 0 var(--space-sm); }
+.feature h3 { font-weight: 700; font-size: var(--text-title); letter-spacing: -0.015em; margin: 0 0 var(--space-sm); padding-top: var(--space-sm); border-top: 2px solid var(--color-accent); }
 .feature p { color: var(--color-ink-2); }
 
 /* 4 · editor, in the night */
@@ -153,7 +154,8 @@
 /* 6 · users */
 .users { background: var(--color-paper-2); }
 .users-head p { margin-top: var(--space-sm); color: var(--color-ink-2); font-size: var(--text-lead); max-width: 64ch; }
-.logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-xs); list-style: none; margin: var(--space-xl) 0 0; padding: 0; }
+.logos { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xs); list-style: none; margin: var(--space-xl) 0 0; padding: 0; }
+.logos li { flex: 0 1 152px; min-width: 0; }
 .logos a { display: grid; place-items: center; height: 88px; padding: var(--space-sm) var(--space-md); background: var(--color-tile); border-radius: var(--radius-card); border: var(--rule-hair) solid var(--color-rule); }
 .logos a:hover { border-color: var(--color-accent); }
 .logos img { max-height: 56px; width: auto; max-width: 100%; object-fit: contain; }
@@ -215,3 +217,12 @@
 @media (prefers-reduced-motion: reduce) { .storey.rise { animation: none; } .rotor .caret { display: none; } }
 @media print { .hero, .night, .foot { background: none; color: var(--color-ink); } .hero-art { display: none; } }
 .foot-more { margin-top: var(--space-md) !important; }
+
+/* 404: the docs' own Delphi example, sad branch */
+.lost { justify-content: center; }
+.lost-body { display: grid; gap: var(--space-lg); justify-items: start; padding-block: var(--space-3xl); }
+.lost h1 { font-size: var(--text-display); }
+.lost-code { margin: 0; font-family: var(--font-outlier); font-variant-ligatures: none; font-size: var(--text-lead); color: var(--color-lilac); white-space: pre-wrap; }
+.lost-src { font-size: var(--text-sm); color: var(--color-lilac); }
+.lost-src a { color: var(--color-on-night); }
+@media (max-width: 22.5rem) { .wordmark span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .nav-tools { gap: var(--space-2xs); } }

@@ -2,8 +2,11 @@
  * paper: oklch(100% 0 0) · accent: oklch(38.4% 0.075 231) (sqlite.css #044a64) · display: Saira Extra Condensed 800, the tagline and two statements only · body: Verdana (the subject's own face, kept; DejaVu Sans where absent) · hero: the rounded teal nav band grows into a field carrying the tagline at poster size and a live sqlite> line running the real 3.55.0 WebAssembly build, with the owner's paragraph, release and the 26 Common Links beside it as on sqlite.org · nav: the site's own rounded band, eight items, Menu and Search as disclosures · footer: the band again with the owner's entreaty, the nav and the real search form · imagery: the product (the engine), the docs' own Pikchr syntax diagram, captured logos; no photographs, no generated images · signature: "Choose any three" at poster size in the band, with SQLite answering a query under it
  * axes: light/grotesk-heavy/cool · posture: committed (the band is the only fill) · contrast: pass · fold: pass · copy: verbatim (owner's paragraph, index, legal and release text) · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: E, below the fold leans on two quiet sections; the drawing and the bytes carry the volume there so the quiet ones read as rest */
-/* Hallmark · waive 58 · the hero holds the owner's full home paragraph and the 26 Common Links; Design Soul rule 9 and builders.md: the index and the owner's words are the page, budgets apply to copy the lead writes */
-/* Hallmark · waive 44b-sentence · the hero sentence is the owner's 60-word paragraph, kept verbatim and in place (copy: verbatim) */
+/* Hallmark · waive 7b · --color-paper is pure white · sqlite.org's ground is white and the captured logo carries a white plate that shows on any tint; kept equity */
+/* Hallmark · waive 22 · zero-chroma white paper · the same white as sqlite.org, for the same logo plate */
+/* Hallmark · waive 49b · release file names wrap at 320px · real file names, kept whole; overflow-wrap is the deliberate fallback on the narrowest phone */
+/* Hallmark · waive 77 · Sponsors: the owner's sentence and four logos as served · the owner's section kept at its own weight; inflating funders' logos would read as a logo wall */
+/* Hallmark · answered F2 · "More Information..." keeps three periods · the owner's link text, verbatim */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -43,21 +46,21 @@ a:hover { text-decoration-thickness: 2px; }
 .navband summary::-webkit-details-marker { display: none; }
 .navband details { position: relative; }
 .navband .search { margin-left: auto; }
-.navband .drop { position: absolute; top: 100%; right: 0; background: var(--band); padding: var(--space-md); border-radius: 0 0 var(--radius-band) var(--radius-band); display: flex; gap: var(--space-xs); flex-wrap: wrap; width: max-content; max-width: calc(100vw - 2 * var(--gutter)); }
+.navband .drop { color: var(--band-ink); position: absolute; top: 100%; right: 0; background: var(--band); padding: var(--space-md); border-radius: 0 0 var(--radius-band) var(--radius-band); display: flex; gap: var(--space-xs); flex-wrap: wrap; width: max-content; max-width: calc(100vw - 2 * var(--gutter)); }
 .navband .menu .drop { left: 0; right: auto; flex-direction: column; gap: 0; }
 .navband .menu .drop a { display: block; padding-block: var(--space-xs); }
 .narrow-only { display: none; }
 
 /* controls: the owner's own grey buttons */
-.button, .searchform button { display: inline-block; font-family: var(--font-body); font-size: var(--text-md); line-height: 1.3; color: var(--color-ink); background: var(--color-paper-3); border: 1px solid var(--color-muted); border-radius: var(--radius-control); padding: 3px 12px; text-decoration: none; cursor: pointer; min-height: 32px; }
+.button, .searchform button { display: inline-block; font-family: var(--font-body); font-size: var(--text-md); line-height: 1.3; color: var(--color-ink); background: var(--color-paper-3); border: 1px solid var(--color-muted); border-radius: var(--radius-control); padding: var(--space-xs) var(--space-sm); text-decoration: none; cursor: pointer; min-height: 44px; vertical-align: middle; }
 .button:hover, .searchform button:hover { background: var(--color-paper-2); border-color: var(--color-accent); }
 .button:active, .searchform button:active { transform: translateY(1px); }
-.searchform select, .searchform input { font-size: var(--text-md); border: 1px solid var(--color-muted); border-radius: var(--radius-control); padding: 4px 8px; background: var(--color-paper); color: var(--color-ink); min-height: 32px; }
+.searchform select, .searchform input { font-size: var(--text-md); border: 1px solid var(--color-muted); border-radius: var(--radius-control); padding: var(--space-2xs) var(--space-xs); background: var(--color-paper); color: var(--color-ink); min-height: 44px; }
 
 /* the hub: main column and the index, as on sqlite.org */
 .hub { display: grid; grid-template-columns: minmax(0, 1fr) var(--index-w); gap: 0 var(--space-xl); align-items: start; }
 .lead { container-type: inline-size; min-width: 0; display: flex; flex-direction: column; }
-.field { border-radius: 0 0 var(--radius-band) var(--radius-band); padding: var(--space-sm) var(--space-xl) var(--space-lg); }
+.field { border-radius: 0 0 var(--radius-band) var(--radius-band); padding: var(--space-xl) var(--space-xl) var(--space-lg); }
 .field h1 { font-family: var(--font-display); font-weight: 800; font-size: var(--text-tag); line-height: 0.86; letter-spacing: -0.004em; text-wrap: initial; margin-left: -0.05em; }
 .field h1 > span { display: block; white-space: nowrap; }
 .field h1 .l2 { margin-left: 0.04em; }
@@ -65,16 +68,16 @@ a:hover { text-decoration-thickness: 2px; }
 .shell { margin-top: var(--space-md); border-top: 1px solid color-mix(in oklab, var(--band-soft) 45%, transparent); padding-top: var(--space-md); font-family: var(--font-outlier); }
 .shell .line { display: flex; align-items: center; gap: var(--space-sm); }
 .shell .prompt { color: var(--band-soft); font-size: 1.25rem; white-space: nowrap; }
-.shell input { flex: 1; min-width: 0; font-family: var(--font-outlier); font-size: 1.25rem; color: var(--band-ink); background: transparent; border: 0; border-bottom: 1px dashed color-mix(in oklab, var(--band-soft) 60%, transparent); padding: 4px 0; caret-color: var(--band-ink); }
+.shell input { flex: 1; min-width: 0; font-family: var(--font-outlier); font-size: 1.25rem; color: var(--band-ink); background: transparent; border: 0; border-bottom: 1px dashed color-mix(in oklab, var(--band-soft) 60%, transparent); padding: var(--space-2xs) 0; min-height: 44px; caret-color: var(--band-ink); }
 .shell input:focus-visible { outline: 2px solid var(--band-focus); outline-offset: 4px; border-bottom-color: transparent; }
-.shell button { font-family: var(--font-body); font-size: var(--text-md); color: var(--band-ink); background: transparent; border: 1px solid var(--band-soft); border-radius: var(--radius-control); padding: 4px 14px; min-height: 36px; cursor: pointer; }
+.shell button { font-family: var(--font-body); font-size: var(--text-md); color: var(--band-ink); background: transparent; border: 1px solid var(--band-soft); border-radius: var(--radius-control); padding: var(--space-2xs) var(--space-md); min-height: 44px; cursor: pointer; }
 .shell button:hover { background: color-mix(in oklab, var(--band-ink) 12%, transparent); }
 .shell button:active { transform: translateY(1px); }
-.shell button:disabled { opacity: 0.6; cursor: progress; }
+.shell button:disabled { background: color-mix(in oklab, var(--band-ink) 18%, transparent); color: var(--band-soft); border-color: transparent; cursor: progress; }
 .shell output { display: block; color: var(--band-soft); font-size: 1.125rem; min-height: 0; margin-top: var(--space-xs); padding-left: calc(7.8ch + var(--space-sm)); overflow-x: auto; }
 .shell output table { border-collapse: collapse; color: var(--band-ink); }
-.shell output th { text-align: left; font-weight: 400; color: var(--band-soft); padding: 0 var(--space-lg) 2px 0; border-bottom: 1px solid color-mix(in oklab, var(--band-soft) 45%, transparent); }
-.shell output td { padding: 2px var(--space-lg) 0 0; }
+.shell output th { text-align: left; font-weight: 400; color: var(--band-soft); padding: 0 var(--space-lg) var(--space-3xs) 0; border-bottom: 1px solid color-mix(in oklab, var(--band-soft) 45%, transparent); }
+.shell output td { padding: var(--space-3xs) var(--space-lg) 0 0; }
 .shell output .err { color: var(--band-ink); }
 .shell .note { font-family: var(--font-body); font-size: var(--text-xs); color: var(--band-soft); margin-top: var(--space-xs); }
 .shell .nojs { display: none; font-family: var(--font-body); font-size: var(--text-sm); }
@@ -91,7 +94,8 @@ html:not(.js) .shell button, html:not(.js) .shell .note { display: none; }
 .common h2 { text-align: center; font-size: var(--text-lg); margin-bottom: var(--space-xs); }
 .common ul { margin: 0; padding-left: 1.2em; font-size: 0.9375rem; line-height: 1.42; }
 .common ul ul { list-style: circle; padding-left: 1.4em; }
-.common a { text-decoration: none; }
+.common a { text-decoration: none; white-space: nowrap; }
+.common { overflow-x: auto; }
 .common a:hover { text-decoration: underline; }
 
 /* the drawing */
@@ -185,3 +189,6 @@ blockquote footer { margin-top: var(--space-xs); font-size: var(--text-sm); colo
   .files .file { white-space: normal; overflow-wrap: anywhere; }
   .foot { padding: var(--space-xl) var(--space-md) var(--space-md); }
 }
+.shell.static { font-size: 1.25rem; }
+.shell.static .said { color: var(--band-ink); }
+.shell.static .answer { color: var(--band-soft); margin-top: var(--space-xs); padding-left: calc(7ch + var(--space-sm)); }

@@ -52,7 +52,7 @@
 <section class="hero" aria-labelledby="hero-h">
   <h1 id="hero-h" class="hero-h">
     <span class="h-a container">Authorize every identity.</span>
-    <span class="gate" role="img" aria-label="Illustration: Cerbie, the Cerbos dog, stands in a yellow gateway. Users, AI agents, MCP clients, APIs, workloads and service accounts walk in from the left and leave on the right, each with a tick or a cross.">
+    <span class="gate" aria-hidden="true">
       <span class="lane lane-in" aria-hidden="true"><span class="train">
         <span class="chip">User</span><span class="chip">AI agent</span><span class="chip">MCP client</span><span class="chip">API</span><span class="chip">Workload</span><span class="chip">Service account</span>
         <span class="chip">User</span><span class="chip">AI agent</span><span class="chip">MCP client</span><span class="chip">API</span><span class="chip">Workload</span><span class="chip">Service account</span>
@@ -200,9 +200,9 @@
     </div>
     <figure class="pass" aria-label="Diagram: identities (customer, auditor, AI agent) pass through Cerbos, which uses identity, compliance and risk context and access policies, writes audit logs, and allows account view and report publish but denies transfer approve.">
       <div class="pass-ctx" aria-hidden="true"><span class="chip">Identity, compliance, risk context</span></div>
-      <ul class="pass-in" role="list" aria-hidden="true"><li class="pass-label">Identities</li><li class="chip">Customer</li><li class="chip">Auditor</li><li class="chip">AI agent</li></ul>
+      <ul class="pass-in" role="list" aria-hidden="true"><li class="pass-label">Identities</li><li class="row"><span class="chip">Customer</span><span class="wire"></span></li><li class="row"><span class="chip">Auditor</span><span class="wire"></span></li><li class="row"><span class="chip">AI agent</span><span class="wire"></span></li></ul>
       <div class="pass-dog" aria-hidden="true"><img src="assets/marks/cerbie.svg" alt="" width="32" height="37"></div>
-      <ul class="pass-out" role="list" aria-hidden="true"><li class="pass-label">Actions</li><li class="chip y"><b>Account</b> View</li><li class="chip y"><b>Report</b> Publish</li><li class="chip n"><b>Transfer</b> Approve</li></ul>
+      <ul class="pass-out" role="list" aria-hidden="true"><li class="pass-label">Actions</li><li class="row"><span class="wire"></span><span class="chip y"><b>Account</b> View</span></li><li class="row"><span class="wire"></span><span class="chip y"><b>Report</b> Publish</span></li><li class="row"><span class="wire wire-n"></span><span class="chip n"><b>Transfer</b> Approve</span></li></ul>
       <div class="pass-foot" aria-hidden="true"><span class="chip">Access policies</span><span class="chip">Audit logs</span></div>
     </figure>
   </div>
@@ -308,7 +308,7 @@
     <div class="plat-grid">
       <a class="part" href="https://www.cerbos.dev/product-cerbos-hub"><span class="tag">Authorization management</span><h3>Cerbos Hub</h3><p class="role">Policy Administration Point</p><p>Cerbos Hub is the control plane for policy authoring, testing, versioning, distribution, and audit visibility. Hub provides end-to-end policy management out of the box.</p></a>
       <a class="part" href="https://www.cerbos.dev/product-cerbos-synapse"><span class="tag">Data and integration</span><h3>Cerbos Synapse</h3><p class="role">Enrichment and Orchestration</p><p>Synapse fetches identity, resource, and relationship data from external systems to enrich authorization requests, and translates infrastructure protocols into Cerbos policy checks.</p></a>
-      <a class="part" href="https://www.cerbos.dev/product-cerbos-pdp"><span class="tag tag-y">&lt; 1 ms decision time</span><span class="tag">GitHub 4.7k</span><h3>Cerbos PDP</h3><p class="role">Policy Decision Point</p><p>PDP is an open source authorization engine that evaluates requests against policies and returns access decisions. It's stateless, high-performance, and built to scale horizontally.</p></a>
+      <a class="part" href="https://www.cerbos.dev/product-cerbos-pdp"><span class="tags"><span class="tag tag-y">&lt; 1 ms decision time</span><span class="tag">GitHub 4.7k</span></span><h3>Cerbos PDP</h3><p class="role">Policy Decision Point</p><p>PDP is an open source authorization engine that evaluates requests against policies and returns access decisions. It's stateless, high-performance, and built to scale horizontally.</p></a>
       <a class="part" href="https://www.cerbos.dev/ecosystem"><span class="tag">Native SDKs</span><h3>Cerbos PEP SDK</h3><p class="role">Policy Enforcement Point</p><p>Cerbos PEPs are language-native client libraries that connect applications directly to PDPs to enforce real-time access decisions, with SDKs available for all major languages.</p></a>
     </div>
   </div>
@@ -388,9 +388,9 @@
       <ul role="list" class="close-points"><li><a href="https://github.com/cerbos/cerbos">Open source foundation</a></li><li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/rbac">RBAC</a>, <a href="https://www.cerbos.dev/features-benefits-and-use-cases/abac">ABAC</a>, <a href="https://www.cerbos.dev/features-benefits-and-use-cases/pbac">PBAC</a></li><li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/ai-security">AI systems and workflows</a></li><li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/audit-logs">Trusted compliance</a></li></ul>
       <div class="acts"><a class="btn btn-lg" href="https://www.cerbos.dev/workshop">Book a demo</a><a class="btn btn-lg btn-ghost" href="https://www.cerbos.dev/pricing">See pricing</a></div>
     </div>
-    <figure class="stage" data-slot="stage" data-alt="Cerbie in a golden gateway">
-      <img class="stage-pic" src="assets/gate-stage.webp" alt="" width="1536" height="1024" loading="lazy">
-      <img class="stage-dog" data-keep src="assets/marks/cerbie.svg" alt="Cerbie, the Cerbos dog, standing in a golden gateway" width="32" height="37">
+    <figure class="stage">
+      <img class="stage-pic" src="assets/gate-stage.webp" alt="" width="1536" height="1024">
+      <img class="stage-dog" src="assets/marks/cerbie.svg" alt="Cerbie, the Cerbos dog, standing in a golden gateway" width="32" height="37">
     </figure>
   </div>
 </section>
@@ -398,7 +398,7 @@
 </main>
 
 <footer class="foot">
-  <div class="signoff" aria-hidden="true"><div class="container"><img src="assets/marks/cerbie.svg" alt="" width="32" height="37"></div></div>
+  <div class="signoff" aria-hidden="true"></div>
   <div class="container">
     <div class="foot-cols">
       <div><h2>Platform</h2><ul role="list"><li><a href="https://www.cerbos.dev/how-it-works">Architecture</a></li><li><a href="https://www.cerbos.dev/product-cerbos-pdp">Cerbos PDP</a></li><li><a href="https://www.cerbos.dev/product-cerbos-hub">Cerbos Hub</a></li><li><a href="https://www.cerbos.dev/product-cerbos-synapse">Cerbos Synapse</a></li></ul></div>
@@ -408,7 +408,6 @@
       <div><h2>Useful links</h2><ul role="list"><li><a href="https://www.cerbos.dev/blog/service-to-service-authorization">Service to service authorization</a></li><li><a href="https://www.cerbos.dev/blog/who-owns-authorization-in-large-engineering-organization">Who owns authorization in a large org</a></li><li><a href="https://www.cerbos.dev/blog/framework-evaluating-authorization-providers-solutions">Framework for evaluating authorization providers and solutions</a></li><li><a href="https://www.cerbos.dev/blog/3-most-common-authorization-designs-for-saas-products">3 most common authorization designs for SaaS products</a></li><li><a href="https://www.cerbos.dev/blog/mapping-business-requirements-to-authorization-policy">Translating business requirements to authorization policy</a></li><li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/rbac">RBAC</a></li><li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/abac">ABAC</a></li><li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/pbac">PBAC</a></li></ul></div>
     </div>
     <div class="about">
-      <img class="about-mark" src="assets/marks/cerbos.svg" alt="Cerbos" width="127" height="37">
       <p><b>What is Cerbos?</b> Cerbos is an end-to-end enterprise authorization management platform for Zero Trust environments and AI-powered systems. It enforces fine-grained, contextual, and continuous authorization across apps, APIs, AI agents, MCP servers, services, and workloads.</p>
       <p>Cerbos consists of: an open-source Policy Decision Point; Enforcement Point integrations; a centrally managed Policy Administration Point (Cerbos Hub) that coordinates unified policy-based authorization across your architecture; and an enrichment and orchestration point (Cerbos Synapse) which gathers identity, resource, and relationship data from your existing systems and delivers complete context to the policy engine before every authorization decision. Enforce least privilege &amp; maintain full visibility into access decisions with Cerbos authorization.</p>
     </div>

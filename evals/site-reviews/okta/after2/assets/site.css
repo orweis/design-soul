@@ -16,11 +16,12 @@
 .skip:focus-visible { top: var(--space-md); }
 
 .top { position: absolute; inset: 0 0 auto 0; z-index: var(--z-sticky-nav); color: var(--color-night-ink); }
-.announce { display: flex; justify-content: space-between; align-items: center; gap: var(--space-lg); min-height: 40px; font-size: var(--text-sm); }
+.announce { flex-wrap: wrap; display: flex; justify-content: space-between; align-items: center; gap: var(--space-lg); min-height: 40px; font-size: var(--text-sm); }
 .announce a { color: inherit; }
 .announce .msg a { text-decoration: underline; }
-.announce .util { display: flex; gap: var(--space-lg); white-space: nowrap; }
-.navrow { display: flex; align-items: center; gap: var(--space-xl); min-height: 72px; }
+.announce .util { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); }
+.announce .util a { white-space: nowrap; }
+.navrow { flex-wrap: wrap; display: flex; align-items: center; gap: var(--space-xl); min-height: 72px; }
 .navrow .mark img { width: 100px; height: 33px; }
 .navrow .links { display: flex; gap: var(--space-lg); }
 .navrow .links a, .announce a { text-decoration: none; padding-block: var(--space-xs); }
@@ -59,7 +60,7 @@
 @media (min-width: 60rem) { .hero-art img { width: 112%; max-width: none; object-position: 0% 0%; } }
 .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(90deg, var(--color-scrim) 0%, transparent 55%), linear-gradient(0deg, var(--color-scrim) 0%, transparent 30%); }
-.hero-copy { position: relative; z-index: var(--z-raised); padding-bottom: var(--space-3xl); }
+.hero-copy { position: relative; z-index: var(--z-raised); padding-top: 10rem; padding-bottom: var(--space-3xl); }
 .hero h1 { color: var(--color-lit); text-shadow: 0 0 0.6em var(--color-halo); font-weight: 400; font-size: clamp(4rem, 10.2vw, 10.5rem); line-height: 0.9; letter-spacing: -0.035em; max-width: 11.5ch; }
 .hero h1 .unlit { color: var(--color-unlit); text-shadow: none; animation: warm 1.2s var(--ease-out) 0.3s both; }
 @keyframes warm { from { opacity: 0.55; } to { opacity: 1; } }
@@ -194,6 +195,7 @@
   .hero .lede { margin-top: var(--space-lg); font-size: var(--text-md); }
   .hero-copy { padding-bottom: var(--space-xl); }
   .story figure img { min-height: 420px; }
+  .foot .grid { grid-template-columns: minmax(0, 1fr); }
   .story .over { padding: var(--space-lg); }
   .navacts .btn-primary { padding: 0 var(--space-md); }
 }
@@ -204,3 +206,4 @@
 /* human pass */
 .hero h1, .kind h3, .close h2 { margin-left: -0.05em; } /* optical: the serif capitals' sidebearings hung to the text edge */
 .night ::selection, .foot ::selection { background: var(--color-coral); color: var(--color-night); } /* selecting text in the dark lights it in the horizon colour */
+.menu:not([open]) ul { display: none; }

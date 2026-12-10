@@ -1,14 +1,14 @@
 (function () {
   // Objects and tuples quoted from the OpenFGA docs (Configuration Language; Direct Access guide).
   var nodes = [
-    { id: 'anne', label: 'user:anne', fx: .56, fy: .2, side: 't' },
-    { id: 'planning', label: 'folder:planning', fx: .8, fy: .2, side: 't' },
-    { id: 'roadmap', label: 'document:new-roadmap', fx: .8, fy: .5, side: 'l' },
-    { id: 'contoso', label: 'team:contoso', fx: .56, fy: .55, side: 'l' },
-    { id: 'product', label: 'team:product', fx: .7, fy: .7, side: 'b' },
-    { id: 'all', label: 'user:*', fx: .92, fy: .7, side: 't' },
-    { id: 'bob', label: 'user:bob', fx: .46, fy: .86, side: 'l' },
-    { id: 'notes', label: 'document:meeting_notes.doc', fx: .58, fy: .86, side: 't' }
+    { id: 'anne', label: 'user:anne', fx: .56, fy: .17, side: 't' },
+    { id: 'planning', label: 'folder:planning', fx: .8, fy: .17, side: 't' },
+    { id: 'roadmap', label: 'document:new-roadmap', fx: .8, fy: .43, side: 'l' },
+    { id: 'contoso', label: 'team:contoso', fx: .56, fy: .47, side: 'l' },
+    { id: 'product', label: 'team:product', fx: .7, fy: .6, side: 'b' },
+    { id: 'all', label: 'user:*', fx: .92, fy: .6, side: 't' },
+    { id: 'bob', label: 'user:bob', fx: .46, fy: .84, side: 'l' },
+    { id: 'notes', label: 'document:meeting_notes.doc', fx: .58, fy: .84, side: 't' }
   ];
   var nodesNarrow = [
     { id: 'anne', label: 'user:anne', fx: .1, fy: .1, side: 'r' },
