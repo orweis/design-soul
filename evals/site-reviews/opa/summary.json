@@ -1,0 +1,188 @@
+{
+ "slug": "opa",
+ "name": "Open Policy Agent",
+ "url": "https://www.openpolicyagent.org",
+ "idea": "Show a real request and the decision OPA returns before saying anything about OPA.",
+ "world": "the decision slip",
+ "source": "the receipt (input itemised, total printed last) mapped onto OPA's own examples, and the two slate halves of OPA's helmet mark",
+ "for_whom": "A platform or security engineer deciding whether to take policy out of their services' code.",
+ "kept": [
+  "helmet mark as captured",
+  "nav order with Docs first and Play external",
+  "the four Rego examples and their Playground links",
+  "the 16-mark adopter logo wall",
+  "CNCF Graduated line",
+  "three value paragraphs (tightened)",
+  "Playground, Slack and Contribute doors",
+  "survey and KubeCon announcements",
+  "legal footer verbatim"
+ ],
+ "broken": "The category's first screen is a slogan beside a picture that is not the product (6 of 6 cohort sites); here the first screen is input.json, policy.rego and the printed decision {\"allow\": false}, the decision set at display size.",
+ "verdicts": [
+  {
+   "current": "real product running in the hero",
+   "verdict": "ride",
+   "shows_in": "hero decision strip"
+  },
+  {
+   "current": "dark dense dev page / near-black plus one neon",
+   "verdict": "refuse",
+   "shows_in": "light slate hero; dark slate used only to mean 'decision'"
+  },
+  {
+   "current": "mono as brand voice",
+   "verdict": "refuse",
+   "shows_in": "labels, nav and captions in Public Sans; mono only in code"
+  },
+  {
+   "current": "padlocks, shields and navy for security",
+   "verdict": "refuse",
+   "shows_in": "no security iconography; the site's 3D clip-art icons dropped"
+  },
+  {
+   "current": "AI agents as the headline",
+   "verdict": "keep",
+   "shows_in": "agent example stays one of four, in the second section, not the hero"
+  },
+  {
+   "current": "logo wall as proof",
+   "verdict": "keep",
+   "shows_in": "adopters band"
+  },
+  {
+   "current": "one accented word in a headline",
+   "verdict": "refuse",
+   "shows_in": "all headings one colour and weight"
+  }
+ ],
+ "direction_chosen": "C",
+ "given_up": "A: a calm docs-index first screen built from the docs' list of questions (its list survives as section 4). B: the helmet mark staged huge on a dark, packed specimen record with an audit headline.",
+ "first_screen_move": "demonstrate",
+ "ground": "the mark's light slate as a full colour field in the hero, pale slate paper elsewhere, the mark's dark slate for decisions",
+ "type": "Besley for headlines; Public Sans for reading and controls; IBM Plex Mono for code and decisions only",
+ "device": "the split from the helmet mark: light slate holds what your software sends, dark slate holds what OPA returns",
+ "blind_reader": {
+  "picked": "Open Policy Agent",
+  "correct": true,
+  "quote": "A policy engine your service calls with a JSON request; it returns a decision, for engineers wiring authorization into services, proxies and clusters. (Self-review by the lead, who knew the answer: not a blind read.)"
+ },
+ "checks": {
+  "true": "pass (self-review): every code block, input, output, logo and status line traces to the site's HTML of 9-10 Dec 2026; the two decisions shown are the ones the site prints; policy comments omitted and agent policy excerpted, both labelled; no number, quote or customer claim added",
+  "particular": "not validly tested: the 'blind' reader was the lead; masking left Rego syntax and the logo wall, which identify OPA to anyone who knows it",
+  "decided": "pass (self-review): largest choice is the decision set at display size in the first screen; absent vs typical page: no slogan, no feature cards, no picture",
+  "deep": "partial (self-review): idea found in the panel captions and colours (named in advance) and the question list; absent from the footer, which was also named in advance",
+  "task_walk": "pass with notes (scripted Playwright, not a person): keyboard order and instant focus ok; 320 no scroll; 390 first screen holds headline, sentence, actions and decision; 200% text fixed after nav overlap; blocked images leave a broken-image glyph on the mark; reduced motion and no-JS ok; no console errors",
+  "builder": "Hallmark 2.0.0 custom: sloplint --render 0 FAIL, 0 open REFLEX, 1 WAIVED (79), 3 DISMISSED (23, 58 x2); hero review and finish review in-thread (no subagents), both 'fix', all findings resolved"
+ },
+ "hypotheses": [
+  "the visitor episode: an engineer who has found the same authorization check copied across services",
+  "evaluators outnumber returning users on the home page",
+  "the pets example is acceptable as OPA's face",
+  "the mark's two halves may stand for input and decision"
+ ],
+ "absent": [
+  "any measured number (latency for 'built for speed', adoption, GitHub stars)",
+  "any quote or testimonial",
+  "what each of the 16 logo-wall organisations uses OPA for",
+  "the KubeCon Maintainer Track video (YouTube blocked)",
+  "the Rego Playground itself (host unreachable here)",
+  "live evaluation of the examples"
+ ],
+ "generated_images": [],
+ "changed_copy": [
+  {
+   "before": "The 2026 OPA Community Survey is open - We need your input",
+   "after": "The 2026 OPA Community Survey is open. We need your input"
+  },
+  {
+   "before": "OPA is a policy engine that streamlines policy management across your stack for improved development, security and audit capability.",
+   "after": "OPA decides; your software enforces. / Your software queries OPA with JSON and gets a decision back."
+  },
+  {
+   "before": "# Run your first Rego policy! (payments snippet)",
+   "after": "API example: input.json, policy.rego (comments omitted), decision {\"allow\": false}"
+  },
+  {
+   "before": "Applications can directly integrate with OPA using the SDKs or REST API. This is great when your application needs to make domain specific runtime decisions.",
+   "after": "(removed; SDKs and REST API links moved to the footer)"
+  },
+  {
+   "before": "OPA lets you enforce fine-grained policies over which tools an AI agent can call, what parameters are permitted, and how those tools can be used.",
+   "after": "OPA lets you enforce policies over which tools an AI agent can call and what parameters are permitted."
+  },
+  {
+   "before": "OPA has a native integration with the Envoy External Authorization API. This example shows a simple policy using the input document supplied from that API to authorize requests.",
+   "after": "OPA has a native integration with the Envoy External Authorization API."
+  },
+  {
+   "before": "OPA can be used to control which Kubernetes resources can be created in a given cluster. By configuring the Kubernetes API to send admission requests to OPA, you can create custom policies to enforce your organization's rules.",
+   "after": "OPA can control which Kubernetes resources can be created in a given cluster."
+  },
+  {
+   "before": "OPA is a general-purpose policy engine that unifies policy enforcement across the stack. OPA provides a high-level declarative language ... API gateways, and more.",
+   "after": "OPA is a general-purpose policy engine that unifies policy enforcement across the stack. Examples from the documentation:"
+  },
+  {
+   "before": "The System Calls a binary in a container can make (docs)",
+   "after": "The system calls a binary in a container can make"
+  },
+  {
+   "before": "The examples below are interactive! Use the Evaluate button to see output ...",
+   "after": "(removed; nothing evaluates in the concept)"
+  },
+  {
+   "before": "Developer Productivity: OPA helps teams focus on delivering business value by decoupling policy from application logic. Security & platform teams centrally manage shared policies, while developer teams extend them as needed within the policy system.",
+   "after": "Developer Productivity. OPA decouples policy from application logic. Security and platform teams centrally manage shared policies; developer teams extend them as needed."
+  },
+  {
+   "before": "Performance: Rego, our domain-specific policy language, is built for speed. By operating on pre-loaded, in-memory data, OPA acts as a fast policy decision point for your applications.",
+   "after": "Performance. Rego, our domain-specific policy language, is built for speed. Operating on pre-loaded, in-memory data, OPA acts as a fast policy decision point."
+  },
+  {
+   "before": "Audit & Compliance: OPA generates comprehensive audit trails for every policy decision. This detailed history supports auditing and compliance efforts and enables decisions to be replayed for analysis or debugging.",
+   "after": "Audit & Compliance. OPA generates comprehensive audit trails for every policy decision, so decisions can be replayed for analysis or debugging."
+  },
+  {
+   "before": "Interested to see more? Checkout the Maintainer Track Session from KubeCon.",
+   "after": "Interested to see more? Watch the Maintainer Track Session from KubeCon."
+  },
+  {
+   "before": "Rego Playground / Write your first Rego Policy / Play with Rego",
+   "after": "Write your first Rego policy. (heading) / Play with Rego / Rego Playground"
+  },
+  {
+   "before": "Contribute to OPA / Get involved with our project / Get started",
+   "after": "Get involved / Contribute to OPA"
+  },
+  {
+   "before": "OPA at KubeCon + CloudNativeCon North America 2026 - See the schedule",
+   "after": "OPA at KubeCon + CloudNativeCon North America 2026. See the schedule (moved to the ending)"
+  },
+  {
+   "before": "(no section headings)",
+   "after": "Decisions are not only yes or no. / The same Rego at the proxy and the cluster. / Almost any kind of rule."
+  }
+ ],
+ "agents_used": 0,
+ "subagents_available": false,
+ "misses": [
+  "No subagents: scout, sketchers, judge, blind reader, task walker and both Hallmark reviews were done by the lead in sequence; the read-back is not blind and the 'particular' check is untested",
+  "Masking for the read-back was partial: Rego syntax and the logo wall identify OPA",
+  "Deep check half-failed: the device is absent from the footer, which was named in advance as an ordinary place",
+  "Intent card's exception said the decision would be larger than the headline; on desktop it renders about 56px against a 72px headline",
+  "Hallmark 58 word budget forced cuts to the subject's own material: policy comments omitted in the hero, the agent example's input and policy moved behind a disclosure and excerpted, the Envoy and Kubernetes descriptions shortened",
+  "Live Evaluate, Search, Ask AI and the dark-mode toggle from the current site are not reproduced in the static concept",
+  "With images blocked the OPA mark shows a broken-image glyph",
+  "Rego Playground (play.openpolicyagent.org) unreachable: not seen, links untested",
+  "Deal result logged to a ledger inside this folder (design-soul/ledger.json), not the shared ledger, whose path was not given",
+  "Blog, changelog and a founder post were not captured; Impeccable's lists not read",
+  "The scratchpad is shared with other concurrent trials; one of my scratch files (home.html) was deleted mid-run and refetched into my folder"
+ ],
+ "skill_feedback": [
+  "Hallmark's 80-words-per-screen Floor counts code tokens as words, which fights Design Soul's 'demonstrate' move for developer tools; the skill should say how to show real code under that budget (a code exemption, or a sanctioned dismissal)",
+  "SKILL.md's 'Without subagents' section does not say how to mask the blind read when the subject's own material (a language's syntax) identifies it",
+  "The deal ledger's location for a batch is not stated in TRIAL-BRIEF or world.md, so a run cannot log to the shared ledger",
+  "The intent card's 'exception' line invites a measurable promise (larger than the headline) that no check later verifies; finish.md could add it to the detail pass",
+  "The scratchpad given to each trial is shared across concurrent trials; the brief should point scratch work inside the trial folder"
+ ]
+}
