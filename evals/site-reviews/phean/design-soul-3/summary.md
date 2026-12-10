@@ -1,0 +1,65 @@
+# Phean home page, round 3: summary
+
+Status: **draft. Fresh eyes: not run, packet ready** (`design-soul-3/critique/`). A self-check of questions 2, 3, 6 and 7 is in the score; it is not evidence.
+
+## The idea
+
+Agents write the ledger; you only sign the lines that wait on you. So the page is that ledger, kept for one day on Phean's hill, morning to night, and the ember mark means "your call".
+
+Rules
+- Shape: the ledger line: a hairline with three columns, status (mono, as the API spells it), entry, who wrote it and from where.
+- Behaviour: every entry carries its status and author; the statuses advance down the page (`inbox` → `in_progress` → waiting on you → `done`, then a new `inbox`).
+- Limit: Bricolage Grotesque and Inter (Phean's own), system mono for states and commands only; no cards, icons, logo belt, shadows; no gradient outside Phean's own pictures.
+- Signal: ember means "your call" (a line waiting on you, and the one button that makes a call). Indigo is the hill.
+- Voice: the ledger's: present tense, who did what, from where.
+
+## The story
+
+1. Once, you typed the work into a tracker so other people could read it back to you.
+2. Every day now, agents read the email, the thread and the issue first and write the tasks themselves.
+3. Because of that, a whole fleet keeps one ledger: every task on one line, goals a person approves, memory shared.
+4. Until the boulder reaches the top: the work is Sisyphean, and the agents stop only for the calls that are yours.
+5. Until finally the call is in front of you: one question, its options, a recommendation, answered with one key.
+6. Ever since, the next one is waiting, and that is fine, because it is not you pushing.
+
+Turn: beat 5, "Why Phean? Because the work is Sisyphean." (strip frame 8, about 0.55 down): hard cut from day paper to Phean's night picture. Silent beat: the Camus line alone (frame 9). Peak: beat 7 (frames 10 and 11, about 0.7 down): the waiting line from the first screen fills the screen on an ember ground; the question is set at display size and the options are keys that work (1, 2, 3, Undo). Ending: night, "The next one is waiting.", the first screen's three ledger lines again with their states moved on; if the visitor answered at the peak, the waiting line now reads `done` with their pick.
+
+## Kept, cut, merged
+
+Kept: the mark (Phean's own SVG paths), the headline and lede word for word, the install command in the first screen, Phean's clay illustrations (five, in time order), the decision card (amplified into the peak), the Sisyphus story and Camus line (amplified into the turn and silent beat), ember and indigo, both typefaces, the flipped form, the handoff story, the sample morning, the agent names, the timetable (redrawn in code), the six features, three steps, the footer's links, the MIT line.
+
+Cut or merged:
+- Four sections that all said "many agents, one place" (personal assistants, fleet, handoffs, use cases) → one fleet beat of ledger groups.
+- The five use-case tabs → one display-size sentence of five links (their one-line descriptions are gone from this page).
+- The agent logo row → names in text, no marks.
+- The product mock in the first screen → three ledger lines; the full decision is held back for the peak.
+- "Why Phean?" moved from screen 2 to the turn.
+- The theme switcher (Dusk, Ledger, Ink, Console; light, dark) → retired; the page runs through Phean's palettes by scroll instead. A lost control; judge it as one.
+
+## Pictures
+
+All five are Phean's own files from phean.ai/marketing/ (hero-light, capture, hero-dark, decisions, cta-band). None generated, none redrawn.
+
+## Builder
+
+Hallmark 2.0.0, custom route (stamp at the top of `after3/style.css`). Lint, last run: **1 FAIL, 9 REFLEX, 7 WARN** (first run: 21 FAIL, 26 REFLEX, 9 WARN). Remaining, dismissed with reasons:
+- FAIL 58: 228 words on one screen (the six-feature ledger): Phean's own descriptions set as the ledger.
+- REFLEX 39b: peak option keys 76px tall: the peak is where the rules break.
+- REFLEX 38iii: indigo second line of the headline is carried from phean.ai (Keep).
+- REFLEX 59: one 90px section gap (silent beat into the peak; the ground change carries it).
+- REFLEX 26b (no disabled controls exist), 24b (a few off-scale values), 49b (long footer blog links wrap on phone).
+- WARN: 1,745 words vs 450 budget, nine-word h1, 35-word lede (owner's sentences kept), six-group footer.
+
+## look.js, final
+
+14 screens, 9 sections; consolidation 0.20, largest quiet rectangle 0.14 (the quiet area is the picture's sky, which the script does not count; checked by eye); display:body 4.7 (calm headline, as scored); density range 0.23; section height variation 0.40; ground changes 14 (above the 0 to 5 reference: real grounds are paper, dusk, ember, night; the rest are picture plates); 0 boxes in the first two screens; left edges 1 to 3; phone overflow 0.
+
+## Not checked, unsure
+
+- Fresh eyes: not run. Packet ready.
+- The day half (strip frames 2, 4, 5, 7) reads as one ledger texture; frames 4, 5, 7 are swappable.
+- Full-page captures stop at 12,000px; the footer is not in `after3-full.png` or the strip.
+- Contrast judged by eye and from tokens, not measured. Keyboard use of the peak checked by reading code, not by a person.
+- look.js does not load lazy pictures in full-page phone captures; checked separately: they load.
+- All sample data is Phean's own illustrative content, labelled on the page. No number, customer or quotation invented.
+- Fonts from Google Fonts; Phean self-hosts the same two faces.

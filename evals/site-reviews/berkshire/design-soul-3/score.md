@@ -166,13 +166,15 @@ Never in them: anything generated. No other pictures.
 | 2 | letterhead, then the navy rule and the announcement, then a quiet register; one figure (the name), consolidation 0.25, largest quiet rectangle 0.15 (side margins and the right of the closing paragraph) | 1 screen; the whole page in one frame, as before | type sizes cut from six to four (13, 18, 22, 34) |
 | 3 | unchanged on desktop | unchanged | phone: every entry link is the full row and at least 44px tall (measured; it was 23px); GEICO and Legal Disclaimer links padded to 44+ |
 
+| 4 (revision) | the announcement is now the darkest, widest line after the wordmark: the figure; consolidation 0.16, largest quiet rectangle 0.10 (below the shorter letters column) | still one frame, 1440 x 900; against the draft strip the dark line moved from the wordmark to the announcement and the hairline grid is gone | notice rebuilt, two independent columns, inline dates, hairlines removed, footer one size |
+
 Self-check (not fresh eyes; read cold from the strip and squint): reach: the ruled-line register runs the whole frame including the advert and the closing; figure: the letterhead name, then the announcement; tempo: none to speak of, it is one screen, which is the old page's habit; ending: the closing paragraph's "address shown above" now links to the letterhead, but visually the last frame is the old footer and does not answer the first in any way a glance would see.
 
 ## 7. Fresh eyes
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run, packet ready (design-soul-3/critique/) | | | |
+| 1 | restrained | 1. make the announcement the one figure (twice the row size, navy, dated, clear space; warning as a small line under it); 2. regroup by kind into letters / company columns that run on their own, with small-caps headings; 3. put each date next to its link, tighten the phone rows | the plainness: Times, navy, purple links, centred GEICO ad, no images, one margin | 1 taken; 2 taken without the headings (declined: new copy, small-caps labels); 3 taken (dates on the title line on desktop, under it on the phone; phone rows tightened, but 12 links on the first phone screen cannot coexist with 44px targets, about 9 fit). Also separated the concept line, footer set at one size (13px). Declined: a space in "Hathaway.(including" (owner's text). |
 
 
 ## Revision after fresh eyes, round 1 (word: restrained)
@@ -183,4 +185,4 @@ Changes taken, in order:
 2. Two independent columns grouped by kind: left the letters (Greg Abel's, Warren Buffett's, the 50th Anniversary letters, Charlie Munger's to Wesco, the archived message); right the company (news, reports, meeting, SEC, operating companies, energy presentations, governance, stock, sustainability, in their old relative order). Row heights no longer tied. Phone order: letters, then company. **Declined: the small-caps column headings.** They would be new words on a page whose copy is fixed, and small-caps labels are what Hallmark's floor forbids; each title already says what it is ("…Letters to…").
 3. Dates directly under their titles, 4px; the right-hand date column is gone. Hairlines between entries removed (distance groups them). Phone rows tightened.
 
-Also from the faults list: the concept line separated from the copyright by a gap. Declined: adding a space in "Hathaway.(including" (the owner's text, carried verbatim).
+Also from the faults list: the concept line separated from the copyright by a gap; the footer set in one size (13px; the draft had 18 for the paragraph, which read as leftover text). Phone: about 9 links on the first screen (critic asked for 12; with 44px tap targets and the notice above, 12 does not fit). Declined: adding a space in "Hathaway.(including" (the owner's text, carried verbatim).

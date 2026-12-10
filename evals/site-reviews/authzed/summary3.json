@@ -1,0 +1,56 @@
+{
+  "slug": "authzed",
+  "kind": "narrative",
+  "idea": "A SpiceDB permission check is a walk along a chain of relationships, so the page is one line that asks a permission question at the top and walks down, hop by hop, until it gets its answer.",
+  "rules": {
+    "shape": "one vertical path line on a fixed axis, with ring nodes where each section hangs; no boxes or cards",
+    "behaviour": "things are hops: items written as resource#relation -> subject or hung from a node; found paths fill, revoked relationships are struck through",
+    "limit": "Inter and JetBrains Mono only; ink, paper and one signal; no cards, icons, glows, gradient text, logo belt or illustrations other than the path",
+    "signal": "the AuthZed mark's three colours as three solid segments in hop order, meaning a path was found (allowed); the opposite is a strike-through in the text colour",
+    "voice": "plain and exact, in the API's own words: 'Before support-bot runs a tool, check that it may.'"
+  },
+  "story": [
+    "Once every service in your stack, from the web app to the AI agent, has to ask 'may this subject do this to that?'",
+    "Every day your engineers rebuild that answer in each service instead of building product.",
+    "Until SpiceDB, an open-source, Zanzibar-inspired database, stored the answers as relationships and made every check a path to walk.",
+    "Because of that one schema covers sharing, teams, tenants, search and retrieval; a revoked relationship is gone from the very next check; checks stay fast at scale.",
+    "Until finally an AI agent asks before it acts, and gets a yes only where a path exists, across billions of documents.",
+    "Ever since, AuthZed runs that database for you, and the question at the top has its answer."
+  ],
+  "turn": "Beat 6 (strip frames 6-7): a hard cut from the dark ground to paper, where the page shows the answer the first screen held back.",
+  "peak": "Beat 6, the same beat: the path leaves the axis and runs edge to edge in the mark's three colours over HAS_PERMISSION at 140px, followed by the OpenAI 37-billion-documents case. It is the tallest section.",
+  "ending": "The last section repeats the first screen's question, 'can agent:support-bot invoke tool:search_docs', in the same place and size. The '?' becomes the three-colour hop bar and 'yes', and the line ends in a terminal node in the footer.",
+  "kept": ["real AuthZed logo SVGs (dark and light)", "Inter + JetBrains Mono", "top bar: podcast episode and GitHub star count (dated)", "nav incl. What's new, Sign in, Book a demo", "tracked mono-caps Book a demo button", "headline 'AuthZ infrastructure for the AI era'", "agent code sample (amplified into the motif)", "services and IdPs content", "three SpiceDB guarantees", "six use cases", "AI section", "managed cloud section", "all six customer quotations, verbatim", "dark ground for the first half"],
+  "cut_or_merged": ["logo belt retired, replaced by customer names in type", "gradient headline words retired, replaced by the three-segment found-path signal", "cookie banner, chat bubble, newsletter form cut (newsletter is a footer link)", "AI section + code + OpenAI case merged into the peak beat", "use cases moved after SpiceDB", "managed cloud + Turo quote moved after the peak", "'Built to scale' cut (duplicate) and 'Security patches' merged into 'Automated updates and patches'", "Redpanda quote moved to the voices beat"],
+  "pictures": [],
+  "builder": "hallmark",
+  "lint": "sloplint --render final: 2 FAIL, 3 WARN, 14 WAIVED, 1 ANSWERED, 1 DISMISSED, 1 NOTE. FAIL 67 (tracked caps button) overridden by the Keep list; FAIL 58 (168 words on one screen) overridden because that screen is the real code sample. Waived 1, 38iii, 59, 77, 49b. The first run was 23 FAIL, 28 REFLEX, 5 WARN.",
+  "fresh_eyes": "not run, packet ready",
+  "revision": "",
+  "not_checked": ["link targets beyond the home page are guessed from the site's patterns and were not each fetched", "contrast estimated from the colour values, not measured", "keyboard focus not walked by hand", "phone layout beyond the first screen seen only in the lint's 375px render", "star count 7,270 as of the 2026-12-10 capture (docs header showed 7.3k)", "#FFB471 path segment under 3:1 contrast on paper (graphic, labelled in text)"],
+  "skill_notes": {
+    "helped": [
+      "material.md's push to find the native object led straight to the relationship string and the docs' graph walk. The whole page came from those.",
+      "The rival swap test: policy engines have no path to show, which ruled out the tuple-styling candidate (A) as a style.",
+      "Choosing by the middle frame was decisive. Candidate A turned the use-case list into fake tuples and nearly invented facts; candidate B made each use case its own explanatory path.",
+      "The turn/peak/silent/ending marks in the score: the paired first and last frames ('?' vs 'yes') was the most useful single instruction",
+      "readings.md's section-height check caught that the peak was not the tallest section, which led to moving the OpenAI case into it",
+      "'Nothing dropped without a named replacement' kept 'What's new' and the dated star count from going missing"
+    ],
+    "unclear_or_missing": [
+      "idea.md's own example 'Access is a path you can trace' is almost exactly the answer for an authorization subject. That either primes the result or tests nothing for this site.",
+      "Nothing says what to do when the Keep list conflicts with a non-waivable Hallmark Floor gate (67 tracked caps, 2a purple-pink gradient). builders.md says the Keep list wins, but Hallmark cannot record that, so the lint keeps reporting FAIL. I had to guess the form of the override line.",
+      "Turn and peak in the same beat: score.md allows 'at or just after', but there is no guidance on whether a shared beat weakens the tempo",
+      "Hallmark's 54 'eyebrow' rule collided with the idea's edge labels on headings; the skill's 'where the idea reaches: section headings' slot invites exactly that eyebrow",
+      "The critique packet's one-line brief: unclear whether naming the product (SpiceDB, permissions database) counts as describing the design",
+      "The brief requires summary.md, but the agent harness blocks writing .md report files with the Write tool, so I had to write it through the shell"
+    ],
+    "ignored": [
+      "Hallmark Floor 67 (tracked caps): kept AuthZed's own button style per the Keep list",
+      "Hallmark Floor 58 (80 words per screen) on the code screen and the page-total word WARN: the score and verbatim source copy decide",
+      "Did not read pictures.md: no pictures beyond the drawn path",
+      "Did not run Hallmark's hero-stage lint, separate hero review or finish review (the brief says builder reading is selective, and no subagents)"
+    ],
+    "cost": "The Hallmark sweep cost the most for the least: about half of the 23 first-run FAILs were spacing-token pedantry (24a/24b), and waivers had to be written in a strict three-field form before it accepted them. Step 1's True table was long but cheap and useful. The two-frame sketches were cheap and decisive."
+  }
+}

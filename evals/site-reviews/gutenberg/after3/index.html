@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,13 +9,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.replace("no-js","js")</script>
 </head>
 <body>
 
 <header class="band-top">
   <a class="logo" href="https://www.gutenberg.org/"><img src="assets/pg-logo.jpg" alt="Project Gutenberg" width="192" height="120"></a>
   <div class="bar-1">
-    <form class="search" action="https://www.gutenberg.org/ebooks/search/" method="get" role="search">
+    <button class="search-toggle" type="button" aria-expanded="false" aria-controls="search-form">Search</button>
+    <form id="search-form" class="search" action="https://www.gutenberg.org/ebooks/search/" method="get" role="search">
       <label for="q">Search by title, author or number</label>
       <input id="q" name="query" type="search" placeholder="Title, author or number">
       <button type="submit">Go!</button>
@@ -39,6 +41,20 @@
   <section class="open" aria-labelledby="h-open">
     <h1 id="h-open">Project Gutenberg is a library of 79,824 free eBooks</h1>
     <p class="back"><b>WE’RE BAAAACK!!!!</b> Thank you everyone for your patience; the delay in turning the site back on has been very frustrating for us. We’ll have details in our next <a href="https://www.gutenberg.org/newsletter/">Newsletter</a>.</p>
+    <nav class="subjects" aria-labelledby="h-subj">
+      <h2 id="h-subj">Find them by subject</h2>
+      <ul>
+      <li><a href="https://www.gutenberg.org/ebooks/categories.html#history">History</a></li>
+      <li><a href="https://www.gutenberg.org/ebooks/categories.html#literature">Literature</a></li>
+      <li><a href="https://www.gutenberg.org/ebooks/categories.html#science-technology">Science &amp; Technology</a></li>
+      <li><a href="https://www.gutenberg.org/ebooks/categories.html#social-sciences-society">Social Sciences &amp; Society</a></li>
+      <li><a href="https://www.gutenberg.org/ebooks/categories.html#arts-culture">Arts &amp; Culture</a></li>
+      <li><a href="https://www.gutenberg.org/ebooks/categories.html#religion-philosophy">Religion &amp; Philosophy</a></li>
+      <li><a href="https://www.gutenberg.org/ebooks/categories.html#lifestyle-hobbies">Lifestyle &amp; Hobbies</a></li>
+      <li><a href="https://www.gutenberg.org/ebooks/categories.html#health-medicine">Health &amp; Medicine</a></li>
+      <li><a href="https://www.gutenberg.org/ebooks/categories.html#education-reference">Education &amp; Reference</a></li>
+      </ul>
+    </nav>
 
     <div class="newest">
       <a class="big no" href="https://www.gutenberg.org/ebooks/80012" aria-label="No. 80,012, the newest book"><small>No.</small>80,012</a>
@@ -47,54 +63,36 @@
     </div>
     <div class="newest-cap">
       <p class="spacer mono" aria-hidden="true" style="font-size:clamp(4.5rem,13vw,12.5rem);line-height:0;height:0;overflow:hidden;letter-spacing:-0.04em">80,012</p>
-      <p>The newest number. <a href="https://www.gutenberg.org/ebooks/80012">Corografia portugueza e descripçam topografica do famoso reyno de Portugal</a>, volume I, by António Cândido. Released 3 December 2026, free like every number before it.</p>
+      <p>The newest number: <a href="https://www.gutenberg.org/ebooks/80012">Corografia portugueza e descripçam topografica do famoso reyno de Portugal</a>, volume I, by António Cândido, released 3 December 2026. Numbers are not a count: the library holds 79,824 books.</p>
       <p></p>
     </div>
   </section>
 
   <section class="rest" aria-labelledby="h-new">
     <div class="run-head">
-      <h2 id="h-new">New releases</h2>
+      <h2 id="h-new">New releases, newest first</h2>
       <a href="https://www.gutenberg.org/ebooks/search/?sort_order=release_date">All new releases</a>
     </div>
     <div class="shelf-wrap" tabindex="0" role="region" aria-label="New releases, scrolls sideways on small screens">
-      <ul class="row-books">
-<li class="book"><a href="https://www.gutenberg.org/ebooks/80011"><img src="assets/pg80011.jpg" alt="" width="100" height="160" loading="lazy"><span class="no">80,011</span><span class="t">Rocambole 5<br>Pierre Ponson du Terrail</span></a></li>
-<li class="book"><a href="https://www.gutenberg.org/ebooks/80010"><img src="assets/pg80010.jpg" alt="" width="100" height="160" loading="lazy"><span class="no">80,010</span><span class="t">Rocambole 4<br>Pierre Ponson du Terrail</span></a></li>
-<li class="book"><a href="https://www.gutenberg.org/ebooks/80009"><img src="assets/pg80009.jpg" alt="" width="100" height="160" loading="lazy"><span class="no">80,009</span><span class="t">Ödlan<br>Mikael Lybeck</span></a></li>
-<li class="book"><a href="https://www.gutenberg.org/ebooks/80008"><img src="assets/pg80008.jpg" alt="" width="100" height="160" loading="lazy"><span class="no">80,008</span><span class="t">Younger sister<br>Helen R. Hull</span></a></li>
-<li class="book"><a href="https://www.gutenberg.org/ebooks/80007"><img src="assets/pg80007.jpg" alt="" width="100" height="160" loading="lazy"><span class="no">80,007</span><span class="t">The works of Samuel Johnson, volume 09<br>Samuel Johnson</span></a></li>
-<li class="book"><a href="https://www.gutenberg.org/ebooks/80004"><img src="assets/pg80004.jpg" alt="" width="100" height="160" loading="lazy"><span class="no">80,004</span><span class="t">Die Todtenhand<br>F. le Prince</span></a></li>
-<li class="book"><a href="https://www.gutenberg.org/ebooks/80003"><img src="assets/pg80003.jpg" alt="" width="100" height="160" loading="lazy"><span class="no">80,003</span><span class="t">“Till death—”<br>Helen R. Hull</span></a></li>
-<li class="book"><a href="https://www.gutenberg.org/ebooks/80002"><img src="assets/pg80002.jpg" alt="" width="100" height="160" loading="lazy"><span class="no">80,002</span><span class="t">Qu’est-ce qu’une banque<br>Raphaël-Georges Lévy</span></a></li>
-<li class="book"><a href="https://www.gutenberg.org/ebooks/80001"><img src="assets/pg80001.jpg" alt="" width="100" height="160" loading="lazy"><span class="no">80,001</span><span class="t">A bird in the hand<br>Randall Garrett</span></a></li>
+      <ul class="row-books new-row">
+<li class="book"><a href="https://www.gutenberg.org/ebooks/80011"><img src="assets/pg80011.jpg" alt="" width="85" height="132" loading="lazy"><span class="no">80,011</span><span class="t">Rocambole 5</span><span class="a">Pierre Ponson du Terrail</span></a></li>
+<li class="book"><a href="https://www.gutenberg.org/ebooks/80010"><img src="assets/pg80010.jpg" alt="" width="85" height="132" loading="lazy"><span class="no">80,010</span><span class="t">Rocambole 4</span><span class="a">Pierre Ponson du Terrail</span></a></li>
+<li class="book"><a href="https://www.gutenberg.org/ebooks/80009"><img src="assets/pg80009.jpg" alt="" width="85" height="132" loading="lazy"><span class="no">80,009</span><span class="t">Ödlan</span><span class="a">Mikael Lybeck</span></a></li>
+<li class="book"><a href="https://www.gutenberg.org/ebooks/80008"><img src="assets/pg80008.jpg" alt="" width="85" height="132" loading="lazy"><span class="no">80,008</span><span class="t">Younger sister</span><span class="a">Helen R. Hull</span></a></li>
+<li class="book"><a href="https://www.gutenberg.org/ebooks/80007"><img src="assets/pg80007.jpg" alt="" width="85" height="132" loading="lazy"><span class="no">80,007</span><span class="t">The works of Samuel Johnson, volume 09</span><span class="a">Samuel Johnson</span></a></li>
+<li class="book blank-book"><div class="drawn-blank" aria-hidden="true"></div><span class="no">80,006</span><span class="t">No book at this number</span></li>
+<li class="book blank-book"><div class="drawn-blank" aria-hidden="true"></div><span class="no">80,005</span><span class="t">No book at this number</span></li>
+<li class="book"><a href="https://www.gutenberg.org/ebooks/80004"><img src="assets/pg80004.jpg" alt="" width="85" height="132" loading="lazy"><span class="no">80,004</span><span class="t">Die Todtenhand</span><span class="a">F. le Prince</span></a></li>
+<li class="book"><a href="https://www.gutenberg.org/ebooks/80003"><img src="assets/pg80003.jpg" alt="" width="85" height="132" loading="lazy"><span class="no">80,003</span><span class="t">“Till death—”</span><span class="a">Helen R. Hull</span></a></li>
+<li class="book"><a href="https://www.gutenberg.org/ebooks/80002"><img src="assets/pg80002.jpg" alt="" width="85" height="132" loading="lazy"><span class="no">80,002</span><span class="t">Qu’est-ce qu’une banque</span><span class="a">Raphaël-Georges Lévy</span></a></li>
+<li class="book"><a href="https://www.gutenberg.org/ebooks/80001"><img src="assets/pg80001.jpg" alt="" width="85" height="132" loading="lazy"><span class="no">80,001</span><span class="t">A bird in the hand</span><span class="a">Randall Garrett</span></a></li>
+<li class="book"><a href="https://www.gutenberg.org/ebooks/80000"><img src="assets/pg80000.jpg" alt="" width="85" height="132" loading="lazy"><span class="no">80,000</span><span class="t">The birds of America, vol. 1</span><span class="a">John James Audubon</span></a></li>
       </ul>
     </div>
+    <p class="shelf-note">80,006 and 80,005 had no book when this page was read, on 10 December 2026.</p>
   </section>
 
-  <section class="ledger" aria-labelledby="h-find">
-    <div>
-      <h2 id="h-find">Every one of them is free. Find them by subject.</h2>
-      <ul class="filed">
-<li><a href="https://www.gutenberg.org/ebooks/categories.html#history">History</a></li>
-<li><a href="https://www.gutenberg.org/ebooks/categories.html#literature">Literature</a></li>
-<li><a href="https://www.gutenberg.org/ebooks/categories.html#science-technology">Science &amp; Technology</a></li>
-<li><a href="https://www.gutenberg.org/ebooks/categories.html#social-sciences-society">Social Sciences &amp; Society</a></li>
-<li><a href="https://www.gutenberg.org/ebooks/categories.html#arts-culture">Arts &amp; Culture</a></li>
-<li><a href="https://www.gutenberg.org/ebooks/categories.html#religion-philosophy">Religion &amp; Philosophy</a></li>
-<li><a href="https://www.gutenberg.org/ebooks/categories.html#lifestyle-hobbies">Lifestyle &amp; Hobbies</a></li>
-<li><a href="https://www.gutenberg.org/ebooks/categories.html#health-medicine">Health &amp; Medicine</a></li>
-<li><a href="https://www.gutenberg.org/ebooks/categories.html#education-reference">Education &amp; Reference</a></li>
-      </ul>
-    </div>
-    <ul class="free" aria-label="What free means here">
-      <li><b>100% Free.</b> No fees, no registration, completely free.</li>
-      <li><b>No Apps Required.</b> Only regular Web browsers or eBook readers needed.</li>
-      <li><b>55+ Years.</b> Pioneering free eBooks <a href="https://www.gutenberg.org/about/background/50years.html">since 1971</a>.</li>
-      <li><b>Volunteer-based.</b> Hundreds of volunteers have contributed over the years.</li>
-      <li><a href="https://www.gutenberg.org/about/newby.html">Read about our late CEO</a>, Dr. Greg Newby.</li>
-    </ul>
-  </section>
+  
 
   <section class="turn" aria-labelledby="h-turn">
     <div class="run-head">
@@ -104,16 +102,16 @@
     <p class="lede">The ten most downloaded, set in catalogue order.</p>
     <div class="shelf-wrap" tabindex="0" role="region" aria-label="Most downloaded books, in catalogue order">
       <ul class="row-books">
-<li class="book"><a href="https://www.gutenberg.org/ebooks/11"><img src="assets/pg11.jpg" alt="" width="100" height="160" loading="lazy"><span class="no">11</span><span class="t">Alice’s Adventures in Wonderland<br>Lewis Carroll</span></a></li>
-<li class="book"><a href="https://www.gutenberg.org/ebooks/84"><img src="assets/pg84.jpg" alt="" width="100" height="160" loading="lazy"><span class="no">84</span><span class="t">Frankenstein<br>Mary Wollstonecraft Shelley</span></a></li>
-<li class="book"><a href="https://www.gutenberg.org/ebooks/98"><img src="assets/pg98.jpg" alt="" width="100" height="160" loading="lazy"><span class="no">98</span><span class="t">A Tale of Two Cities<br>Charles Dickens</span></a></li>
-<li class="book"><a href="https://www.gutenberg.org/ebooks/100"><img src="assets/pg100.jpg" alt="" width="100" height="160" loading="lazy"><span class="no">100</span><span class="t">The Complete Works of William Shakespeare<br>William Shakespeare</span></a></li>
-<li class="book"><a href="https://www.gutenberg.org/ebooks/174"><img src="assets/pg174.jpg" alt="" width="100" height="160" loading="lazy"><span class="no">174</span><span class="t">The Picture of Dorian Gray<br>Oscar Wilde</span></a></li>
-<li class="book"><a href="https://www.gutenberg.org/ebooks/345"><img src="assets/pg345.jpg" alt="" width="100" height="160" loading="lazy"><span class="no">345</span><span class="t">Dracula<br>Bram Stoker</span></a></li>
-<li class="book"><a href="https://www.gutenberg.org/ebooks/1342"><img src="assets/pg1342.jpg" alt="" width="100" height="160" loading="lazy"><span class="no">1,342</span><span class="t">Pride and Prejudice<br>Jane Austen</span></a></li>
-<li class="book"><a href="https://www.gutenberg.org/ebooks/1513"><img src="assets/pg1513.jpg" alt="" width="100" height="160" loading="lazy"><span class="no">1,513</span><span class="t">Romeo and Juliet<br>William Shakespeare</span></a></li>
-<li class="book"><a href="https://www.gutenberg.org/ebooks/1661"><img src="assets/pg1661.jpg" alt="" width="100" height="160" loading="lazy"><span class="no">1,661</span><span class="t">The Adventures of Sherlock Holmes<br>Arthur Conan Doyle</span></a></li>
-<li class="book"><a href="https://www.gutenberg.org/ebooks/2701"><img src="assets/pg2701.jpg" alt="" width="100" height="160" loading="lazy"><span class="no">2,701</span><span class="t">Moby Dick<br>Herman Melville</span></a></li>
+<li class="book"><a href="https://www.gutenberg.org/ebooks/11"><img src="assets/pg11.jpg" alt="" width="100" height="160" loading="lazy"><span class="no">11</span><span class="t">Alice’s Adventures in Wonderland</span><span class="a">Lewis Carroll</span></a></li>
+<li class="book"><a href="https://www.gutenberg.org/ebooks/84"><img src="assets/pg84.jpg" alt="" width="100" height="160" loading="lazy"><span class="no">84</span><span class="t">Frankenstein</span><span class="a">Mary Wollstonecraft Shelley</span></a></li>
+<li class="book"><a href="https://www.gutenberg.org/ebooks/98"><img src="assets/pg98.jpg" alt="" width="100" height="160" loading="lazy"><span class="no">98</span><span class="t">A Tale of Two Cities</span><span class="a">Charles Dickens</span></a></li>
+<li class="book"><a href="https://www.gutenberg.org/ebooks/100"><img src="assets/pg100.jpg" alt="" width="100" height="160" loading="lazy"><span class="no">100</span><span class="t">The Complete Works of William Shakespeare</span><span class="a">William Shakespeare</span></a></li>
+<li class="book"><a href="https://www.gutenberg.org/ebooks/174"><img src="assets/pg174.jpg" alt="" width="100" height="160" loading="lazy"><span class="no">174</span><span class="t">The Picture of Dorian Gray</span><span class="a">Oscar Wilde</span></a></li>
+<li class="book"><a href="https://www.gutenberg.org/ebooks/345"><img src="assets/pg345.jpg" alt="" width="100" height="160" loading="lazy"><span class="no">345</span><span class="t">Dracula</span><span class="a">Bram Stoker</span></a></li>
+<li class="book"><a href="https://www.gutenberg.org/ebooks/1342"><img src="assets/pg1342.jpg" alt="" width="100" height="160" loading="lazy"><span class="no">1,342</span><span class="t">Pride and Prejudice</span><span class="a">Jane Austen</span></a></li>
+<li class="book"><a href="https://www.gutenberg.org/ebooks/1513"><img src="assets/pg1513.jpg" alt="" width="100" height="160" loading="lazy"><span class="no">1,513</span><span class="t">Romeo and Juliet</span><span class="a">William Shakespeare</span></a></li>
+<li class="book"><a href="https://www.gutenberg.org/ebooks/1661"><img src="assets/pg1661.jpg" alt="" width="100" height="160" loading="lazy"><span class="no">1,661</span><span class="t">The Adventures of Sherlock Holmes</span><span class="a">Arthur Conan Doyle</span></a></li>
+<li class="book"><a href="https://www.gutenberg.org/ebooks/2701"><img src="assets/pg2701.jpg" alt="" width="100" height="160" loading="lazy"><span class="no">2,701</span><span class="t">Moby Dick</span><span class="a">Herman Melville</span></a></li>
       </ul>
     </div>
   </section>
@@ -161,45 +159,19 @@ declare the causes which impel them to the separation.</span></pre>
 <div class="container">
   <section class="ending" aria-labelledby="h-next">
     <div class="next">
-      <div class="big no" aria-hidden="true"><small>No.</small><span class="blank" style="width:3.4em"></span></div>
-      <div class="slot" aria-hidden="true"></div>
+      <div class="big no" aria-hidden="true"><small>No.</small><span class="cells"><span class="cell"></span><span class="cell"></span><span class="comma">,</span><span class="cell"></span><span class="cell"></span><span class="cell"></span></span></div>
+      <div class="drawn-blank big-blank" aria-hidden="true"></div>
       <span></span>
     </div>
     <div class="next-cap">
       <div>
         <h2 id="h-next">The next number has not been given yet.</h2>
         <p class="say"><a href="https://www.pgdp.net">Distributed Proofreaders</a> welcomes new volunteers. This is the main source of new Project Gutenberg eBooks. Getting started is easy, and just a page a day will help!</p>
+        <p class="say small"><a href="https://www.gutenberg.org/help/errata.html">Fix and improve</a> Project Gutenberg by reporting errors, bugs, typos, and suggesting changes. Record audiobooks with our friends at <a href="https://librivox.org">LibriVox</a>.</p>
       </div>
       <div class="give">
         <p>New this month: we’re giving out stickers!</p>
         <a class="donate" href="https://www.gutenberg.org/donate/">Donate</a>
-      </div>
-    </div>
-
-    <div class="help-cols">
-      <div>
-        <h3>Get help</h3>
-        <ul>
-          <li><a href="https://www.gutenberg.org/help/reading_options.html">Reading Options &amp; Kindle</a>: How to read and enjoy our ebooks.</li>
-          <li><a href="https://www.gutenberg.org/help/faq.html">Frequently Asked Questions</a> about Project Gutenberg.</li>
-          <li><a href="https://www.gutenberg.org/help/">Help, How-To and FAQs</a>: In depth information about many topics.</li>
-        </ul>
-      </div>
-      <div>
-        <h3>How to help</h3>
-        <ul>
-          <li><a href="https://www.gutenberg.org/help/errata.html">Fix and improve</a> Project Gutenberg by reporting errors, bugs, typos, and suggesting changes.</li>
-          <li>Record audiobooks with our friends at <a href="https://librivox.org">LibriVox</a>.</li>
-          <li><a href="https://www.gutenberg.org/donate/">Donate to Project Gutenberg</a>.</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Newsletter and audio books</h3>
-        <ul>
-          <li>We send out one email at the beginning of each month: every eBook we released that month, plus some editorial content. <a href="https://www.gutenberg.org/newsletter/">This month’s newsletter</a>. <a href="https://lists.pglaf.org/mailman3/lists/gmonthly.lists.pglaf.org/">Subscribe and unsubscribe</a> whenever you like.</li>
-          <li><a href="https://www.gutenberg.org/browse/categories/1"><span class="num">662</span> of our own titles</a> are read by people, at <a href="https://librivox.org">LibriVox</a>.</li>
-          <li>The <a href="https://marhamilresearch4.blob.core.windows.net/gutenberg-public/Website/index.html">Open Audiobook Collection</a> adds almost <span class="num">5,000</span> computer-generated titles.</li>
-        </ul>
       </div>
     </div>
   </section>
@@ -210,11 +182,42 @@ declare the causes which impel them to the separation.</span></pre>
   <div class="container">
     <div class="cols">
       <div>
+        <h2>Get help</h2>
+        <ul>
+          <li><a href="https://www.gutenberg.org/help/reading_options.html">Reading Options &amp; Kindle</a>: How to read and enjoy our ebooks.</li>
+          <li><a href="https://www.gutenberg.org/help/faq.html">Frequently Asked Questions</a> about Project Gutenberg.</li>
+          <li><a href="https://www.gutenberg.org/help/">Help, How-To and FAQs</a>: In depth information about many topics.</li>
+        </ul>
+        <h2 class="later">Free, always</h2>
+        <ul>
+          <li><b>100% Free.</b> No fees, no registration, completely free.</li>
+          <li><b>No Apps Required.</b> Only regular Web browsers or eBook readers needed.</li>
+          <li><b>55+ Years.</b> Pioneering free eBooks <a href="https://www.gutenberg.org/about/background/50years.html">since 1971</a>.</li>
+          <li><b>Volunteer-based.</b> Hundreds of volunteers have contributed over the years.</li>
+          <li><a href="https://www.gutenberg.org/about/newby.html">Read about our late CEO</a>, Dr. Greg Newby.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Monthly newsletter</h2>
+        <ul>
+          <li>View <a href="https://www.gutenberg.org/newsletter/">this month’s newsletter</a>.</li>
+          <li>We send out one email at the beginning of each month.</li>
+          <li>Every eBook we released that month, plus some editorial content.</li>
+          <li><a href="https://lists.pglaf.org/mailman3/lists/gmonthly.lists.pglaf.org/">Subscribe and unsubscribe</a> whenever you like.</li>
+        </ul>
+        <h2 class="later">Audio books</h2>
+        <ul>
+          <li><a href="https://librivox.org">LibriVox</a> produces high-quality human-read recordings of Project Gutenberg texts.</li>
+          <li><a href="https://www.gutenberg.org/browse/categories/1">662 of our own titles</a> are read by people.</li>
+          <li>The <a href="https://marhamilresearch4.blob.core.windows.net/gutenberg-public/Website/index.html">Open Audiobook Collection</a> adds almost 5,000 computer-generated titles.</li>
+        </ul>
+      </div>
+      <div>
         <h2>Useful links</h2>
         <ul>
+          <li><a href="https://www.gutenberg.org/donate/">Donate to Project Gutenberg</a></li>
           <li><a href="https://www.gutenberg.org/ebooks/feeds.html">Feeds</a> of new eBooks</li>
-          <li><a href="https://www.gutenberg.org/policy/linking.html">Linking to Project Gutenberg</a></li>
-          <li><a href="https://www.gutenberg.org/policy/robot_access.html">Roboting or crawling</a> the site</li>
+          <li><a href="https://www.gutenberg.org/policy/linking.html">Linking to Project Gutenberg</a> and <a href="https://www.gutenberg.org/policy/robot_access.html">roboting or crawling</a> the site</li>
           <li><a href="https://www.gutenberg.org/about/partners_affiliates.html">Partners and affiliates</a></li>
           <li><a href="https://www.gutenberg.org/policy/permission.html">Permissions, copyright, licensing, and trademark information</a></li>
           <li>What does <a href="https://www.gutenberg.org/about/background/free_ebook.html">free eBook</a> (No Cost or Freedom?) mean?</li>
@@ -228,18 +231,14 @@ declare the causes which impel them to the separation.</span></pre>
           <li><a href="https://www.gutenberg.org/ebooks/offline_catalogs.html">Offline Catalogs</a></li>
           <li><a href="https://www.gutenberg.org/about/contact_information.html">Contact Us</a></li>
         </ul>
-      </div>
-      <div>
-        <h2>Our social media</h2>
-        <ul>
+        <h2 class="later">Our social media</h2>
+        <ul class="inline">
           <li><a href="https://www.facebook.com/project.gutenberg">Facebook</a></li>
           <li><a href="https://mastodon.social/@gutenberg_org" rel="me">Mastodon</a></li>
           <li><a href="https://bsky.app/profile/gutenberg.org" rel="me">Bluesky</a></li>
         </ul>
-      </div>
-      <div>
-        <h2>Feeds of new books</h2>
-        <ul>
+        <h2 class="later">Feeds of new books</h2>
+        <ul class="inline">
           <li><a href="https://www.facebook.com/gutenberg.new">Facebook</a></li>
           <li><a href="https://mastodon.social/@gutenberg_new" rel="me">Mastodon</a></li>
           <li><a href="https://bsky.app/profile/new.gutenberg.org" rel="me">Bluesky</a></li>
@@ -260,5 +259,8 @@ declare the causes which impel them to the separation.</span></pre>
   </div>
 </footer>
 
+<script>
+(function(){var b=document.querySelector('.search-toggle'),f=document.getElementById('search-form');if(!b||!f)return;b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));document.documentElement.classList.toggle('search-open',!o);if(!o){f.querySelector('input').focus();}});})();
+</script>
 </body>
 </html>

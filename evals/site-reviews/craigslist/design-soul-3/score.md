@@ -86,14 +86,14 @@ Where the idea reaches:
 | Slot | What the idea does there |
 |---|---|
 | First screen | the name, then "SF bay area" with its six subarea codes, the whole board, the margins with elsewhere; nothing to scroll for |
-| Section headings | group heads: emoji, bold lowercase word, 2 px closer to their own list than to anything else |
+| Section headings | (revised) group heads set in the region's serif, 21 px, link blue: the "SF bay area" voice runs down every column; emoji kept small in front; 6 px above their own list |
 | Break between sections | distance: a group ends with a gap five times its line gap; no rule, no band |
 | List or table row | one lowercase word, link blue, line height 1.55, no underline until hover |
 | Buttons and links | blue; underline on hover; focus is a purple outline ("you are here"); visited purple |
 | Numbers and data | the calendar: past days grey and dead, today purple and filled, coming days blue |
 | Pictures | none. Emoji are the owner's and stay where they were |
 | Quotations and proof | one: rule #1 is "deal locally", set at the end beside the safety links, the page's closing line |
-| Footer | the world: us cities to cl worldwide, then © 2026 craigslist and the legal links, then the unofficial line |
+| Footer | (revised) inside the board, under the last lists: rule #1 is "deal locally" at the name's size with avoid scams & fraud and personal safety tips beside it; then © 2026 craigslist, the legal links, the unofficial line. The grey margins run down to it |
 | Phone layout | header with name and "SF bay area"; search; group tabs on the left, the open group on the right; then the margins stacked below, nearest first |
 | Last screen | "deal locally" answers "SF bay area": the first frame names the place, the last tells you to stay in it |
 
@@ -142,12 +142,27 @@ First screen: figure is the board as one field of blue words. Emptiness: the whi
 
 None. Medium: type only. The owner's emoji are carried where they were. Declined generating anything: the subject is a list of words and nothing a picture could add would be evidence.
 
+## Revision 1 (after fresh eyes, round 1: "restrained")
+
+Changes to the score before the page:
+- Heads: Times New Roman 21 px in link blue, not 15 px bold black. They stay blue, not purple as the critic suggested: purple means "here / visited", and nine purple heads would read as nine visited links. The serif is what carries the region's voice down the columns.
+- Emoji stay (Keep list: they are craigslist's own group marks), set smaller (15 px) so the serif word leads. Declined the critic's "drop the emoji".
+- Grid: the three board columns are equal and the gap inside a group equals the gap between columns, so every two-column group falls on one shared pitch (six lines). Board 1040 px, margins fill the rest of the window (no white side gutters).
+- Forums keep three narrower sub-columns: the one denser group by design (score: the one change of density). Declined putting it on the shared pitch: at two columns it would be 26 rows and make column 1 the longest by far.
+- Jobs stays one column. Declined the two-column jobs: column 3 would shrink to about 20 rows and leave the largest hole on the board; one long jobs column is also the old page's habit.
+- "resumes" becomes a single link line at body size under gigs, not an empty head.
+- The end moves into the board: rule #1 is "deal locally" at 34 px (the name's size) directly under the lists on the board's left edge, with avoid scams & fraud and personal safety tips beside it (moved from the left margin). Legal links and the unofficial line under it, still inside the board, so both margins run to the bottom of the page.
+- "post an ad" gets back its green pencil glyph from craigslist's own icon font (U+E916, as on the live page).
+- Phone: faves restored; the open tab's head reads "all jobs" etc. as on the live phone page.
+- Declined: restoring the giant "craigslist" watermark behind the phone list (it sits behind text and lowers contrast); a wordmark in the phone header (the live phone header has only the peace sign); the location pin (I could not identify the glyph in the site's font, and will not redraw it); tightening phone leading to 52 px (the critic measured a 2x capture: the rows are 38 px, already under 52).
+
 ## 6. Look again
 
 | Run | What the squint showed | What the strip showed | What changed |
 |---|---|---|---|
 | 1 | The board is one field; the darkest single mark is today's square in the calendar, then the name. 7 type sizes (13 to 34). | Two frames: dense board, then the white ending with "deal locally". "missed connections", "motorcycle parts", "computer parts" wrapped in their sub-columns; the phone group heads sat out of line with their words (a hanging indent leaking into inline-blocks). | Container 1240 to 1320 px, column ratios changed, hanging indent removed, sizes cut to four (14, 15, 28, 34): post an ad, heads, weekday letters and small labels moved onto 14 or 15. |
 | 2 | Same: one field, today's square reads first, the purple name second. Largest quiet rectangle 0.05, consolidation 0.10: far under the "composed" range, as expected for a list page that fills its first screen edge to edge with one mass (space.md, the second honest way to be bold). The quiet is the white under the short columns and the grey under the far margin. | Unchanged in shape: frame 1 dense, frame 2 open with the closing line. Density range 0.25. | Hallmark lint fixes: field borders to #767676 (3:1), 44 px search field, untracked emoji line, :active and :disabled states, breakpoint for the tab layout moved from 760 to 900 px so the 768 px tablet does not crush the board, middle widths narrowed to keep names on one line. |
+| 4 (revision 1) | Nine serif heads now read as marks down the three columns; today's square still the darkest point. Largest quiet rectangle 0.12, consolidation 0.21 (was 0.05 and 0.10): the board's white is now one field reaching the bottom. 5 type sizes (14, 15, 21, 28, 34). Left edges on the board fall on six lines at one pitch, plus forums' two inner edges. | Frame 1: serif heads visible at strip size. Frame 2: the grey margins run to the end of the page; the closing line sits in the board under the lists with its two safety links, no longer orphaned below a cut-off. Compared with design-soul-3/draft/. | Heads in serif 21 px blue; equal board columns with inner gap = column gap; board 1040 px with margins filling the window; ending and footer moved into the board; resumes as a link line; post-an-ad pencil glyph restored; phone faves and "all jobs" restored. |
 | 3 | Same. | Same. Phone full page checked by hand: header, tabs with jobs open, then calendar, help, nearby cl, the world, the closing line. | Nearby cl on the phone set in two columns to halve its length. |
 
 Self-check (not fresh eyes; questions 2, 3, 6 and 7 of critique.md, read cold from the strip and squint):
@@ -160,4 +175,4 @@ Self-check (not fresh eyes; questions 2, 3, 6 and 7 of critique.md, read cold fr
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run, packet ready | | | |
+| 1 | restrained | 1. heads as the page's anchors in the region's serif; 2. rebuild the bottom: margins run to the footer, no white gutters, the deal-locally line under the lists with the safety links beside it; 3. one grid pitch for the board, jobs in two columns, resumes as a link; on the phone restore wordmark, "all jobs", tighter leading | the purple serif "SF bay area" beside the peace-sign wordmark | Did 1 (in blue, not purple; emoji kept smaller), 2 in full, 3 for every two-column group plus resumes and "all jobs" and faves on the phone. Declined: jobs in two columns, forums on the shared pitch, phone wordmark and watermark, the location pin, tighter phone leading (reasons in Revision 1). "SF bay area" untouched. |

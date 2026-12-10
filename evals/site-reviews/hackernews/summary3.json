@@ -15,11 +15,11 @@
     "Every day it is thirty rows.",
     "Until now you could not see at a glance why a row sits where it does.",
     "Because of that, the two forces of rank line up in columns; until finally one row's numbers do not explain it, and the house says why in its own words.",
-    "Ever since, row 31: More."
+    "Ever since, More."
   ],
-  "turn": "No turn (list page). The row is the unit: title 15px ink; ledger line 12px grey with points (ink figure, right-aligned), age, comments and user on fixed tab stops; groups of ten separated by space alone.",
-  "peak": "The one exception beside row 28 (988 points, ranked 28), 90% down the list: the only large type (40px) and the only orange inside the list, with two verbatim FAQ sentences on ranking.",
-  "ending": "The page opens on the orange bar and rank 1, and closes on rank 31 ('More') in the row shape, a dated read line, and the orange rule above the footer.",
+  "turn": "No turn (list page). Row: title 14px ink; ledger 11px grey with points (ink, right-aligned), age, comments, user on fixed tab stops; groups of ten by space alone; the right column is the house's, carrying the lead note and the marks.",
+  "peak": "The lead note in the right column beside rows 1-3 on the first screen: '46 points, ranked 1. 1099 points, ranked 3.' at 30px (the only large type), two verbatim FAQ sentences, source and time; small orange-ticked marks continue down the column beside the five highest scores (rows 11, 19, 21, 28).",
+  "ending": "Opens on the orange bar and rank 1 beside the lead note; closes on an unnumbered 'More', the dated read line, and the orange rule above the footer.",
   "kept": [
     "orange #ff6600 bar, real Y logo file, nav order, login",
     "beige #f6f6ef sheet 85% wide in white",
@@ -34,9 +34,10 @@
   ],
   "cut_or_merged": [
     "pipes in the second line retired, replaced by tab stops",
-    "'More' merged into the list as row 31",
+    "'More' moved into the title column, unnumbered",
+    "title width cap removed (revision)",
     "grey darkened #828282 -> #6b6b6b for contrast",
-    "added: one dated read line and the row-28 note"
+    "added: one dated read line, the lead note, four small marks"
   ],
   "pictures": [
     {
@@ -46,16 +47,17 @@
     }
   ],
   "builder": "hallmark",
-  "lint": "sloplint --render final: 0 FAIL, 0 WARN, 45 WAIVED, 2 DISMISSED, 5 NOTE. First run: 10 FAIL (24a raw spacing, 73 note painted under rows), 52 REFLEX. Waived 7b (HN's own pure black/white, surface: absolute), 79 (no hero, list), 49b (verbatim titles wrap), 39b (small footer search), 26b (no disabled controls); dismissed 77 (one section by design) and 23 (brand bar); notes 19 and 58 under copy: verbatim. Overrides: body 16px (titles 15px for density), hero/section/word budgets.",
-  "fresh_eyes": "not run, packet ready",
-  "revision": "",
+  "lint": "sloplint --render final: 0 FAIL, 0 WARN, 44 WAIVED, 3 DISMISSED, 5 NOTE. First run: 10 FAIL (24a raw spacing, 73 note painted under rows), 52 REFLEX. Waived 7b (HN's own pure black/white, surface: absolute), 79, 49b, 39b, 26b; dismissed 77, 23, F25 (note shortened on phones, not lost); notes 19 and 58 under copy: verbatim. Overrides: body 16px (titles 14px for density), hero/section/word budgets.",
+  "fresh_eyes": "restrained. Changes: (1) move the ranking note to the first screen beside rows 1 and 3 and carry marks down the right column; (2) bring back density, about 25 rows above the fold, remove the title cap; (3) fix the phone and the tail: one-line nav, author on the ledger line, unnumbered More, note shown on the phone. Protect: the note's voice (plain large claim, sourced quote, dated numbers).",
+  "revision": "All three made. Lead note moved to beside rows 1-3 ('46 points, ranked 1. 1099 points, ranked 3.'), with small marks beside the five highest scores (rows 11, 19, 21, 28). Title cap removed, titles 14px, ledger 11px, tiers 1/4/14: about 24 rows above the fold (from 19), page 1.5 screens (from 1.9). Phone: nav on one scrolling line, author on the ledger line (still wraps on long rows), one-line note under the bar, 'More' unnumbered. Partly declined: marking rows 'whose rank and points disagree most' needs an invented measure; used 'the five highest scores on the page' instead. Cost: first-screen quiet area fell (largest quiet rectangle 0.36 to 0.11). One critic round.",
   "not_checked": [
     "real Verdana rendering (DejaVu Sans fallback here)",
     "how a live version would pick the exception row, or a day with no such row",
     "YC job-row state (none on the page that morning)",
     "logged-in states: voted, hide, flag, own-post asterisk, green new-account names",
     "screen reader pass",
-    "phone ledger-link targets below 44px tall"
+    "phone ledger-link targets below 44px tall",
+    "no second critic after the revision"
   ],
   "skill_notes": {
     "helped": [
@@ -63,7 +65,8 @@
       "Material + True lists sent me to the FAQ, which supplied both the idea (points against time) and the only copy I added, verbatim.",
       "Choosing by the middle frame killed the ledger-table candidate quickly: it demoted titles.",
       "Keep with 'amplify/carry/retire, replaced by' forced the pipes-to-tab-stops trade to be named.",
-      "'Signal: one colour, one meaning' made orange = the house, which tied bar, footer rule and note together."
+      "'Signal: one colour, one meaning' made orange = the house, which tied bar, footer rule and note together.",
+      "The fresh-eyes packet worked: the critic found that the exception was where nobody scrolls and that density had been lost, both of which I had rationalised."
     ],
     "unclear_or_missing": [
       "Restraint and list are presented as different things, but a board like HN is both. Restraint says 'add nothing' while the list score demands an exception and a peak. I had to guess how much exception restraint allows.",
@@ -71,7 +74,8 @@
       "The template still forces the six-sentence story and turn fields on list pages; summary3.json asks for story/turn too. I wrote filler.",
       "The ten-questions test (price, quotation, picture...) fits marketing pages; for a list half the questions answer 'none', and it is unclear whether that counts.",
       "Hallmark's waiver syntax and guard (7b needs 'surface: absolute' in the stamp) are not mentioned in builders.md; my first waivers were silently ignored.",
-      "Tap targets of 44px on a dense link board conflict with Keep (density); no guidance on which wins."
+      "Tap targets of 44px on a dense link board conflict with Keep (density); no guidance on which wins.",
+      "score.md says the peak sits between half and three quarters down; for a list, the critic and the result both say the exception belongs on the first screen. The list branch should say so explicitly."
     ],
     "ignored": [
       "Hallmark hero rule, six-to-nine sections, 450-word budget and 16px body: overridden for a list page as builders.md allows.",

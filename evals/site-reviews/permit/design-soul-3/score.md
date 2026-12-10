@@ -193,3 +193,31 @@ Self-check (not fresh eyes; questions 2, 3, 6, 7 answered cold from the strip):
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
 | 1 | not run, packet ready (`design-soul-3/critique/`) | | | |
+
+## 4b. Score revised after fresh eyes, round 1
+
+Critic's word: composed (only just: the first half is still a stack). Protect: the record thread (PENDING, ASKING, DENY with the delegated-scope reason, ALLOW).
+
+Changes to the score, made before the page:
+
+1. **Beats 3, 4 and 5 merged into two.** New beat 3 is one comparison: the if-chain on the left ending in `return ???`, and on the right the one `permit.check` call at readable size returning the dana ALLOW record. Beat 3's four problem notes are cut, because the code comments already carry them. New beat 4 is the team table without a stamp column. "may" and "because" carry it, and the rows differ: the agent row is conditional. Beside it sits Permit's own policy editor view (Banker on Loan: View, Approve and Decline ticked, Archive not). It is a real product view from permit.io and a second state (not ticked) that is not red.
+2. **Rule discipline.** The heavy rule is now kept for three records only: the hero (PENDING), DENY and the closing (ALLOW). Every other block opens on a hairline or on nothing. The page hangs on one left edge (the gutter) and one inner column (column 5).
+3. **Timing beat as a record.** It becomes `check / decided in / three-hop ReBAC / throughput / measured`, with 5.6 ms as the value of "decided in".
+4. **Night band tightened.** The prompt-injection sentence moves up under the heading, on the left edge. The four doors follow, and the database door's ASKING is the last thing before the red. The full-screen silent beat is given up; the pause is now the short dark run between ASKING and DENY. I accept losing the silent beat to remove the dead dark screen.
+5. **HOLD rows.** The five identical rows become two rows that differ: the five risky actions held together for an approver, and "everything else" allowed on trust levels. This uses only the facts on the True list; I have no per-action reasons.
+6. **Ending.** The gate picture is cut: it is a second hand and has pseudo-lettering. "Never build permissions again." is set at hero size, and the ALLOW record runs full width beneath it, directly after the HOLD rows. The ending is type only. The dog stays the opening's figure, and the policy editor is the only other picture.
+7. **Phone.** The headline, lead, PENDING record and actions now come before the dog, and the dog is cropped to a band. The bar text is shorter.
+
+Revised beats:
+
+| # | Sentence | Job | The idea here | Figure | Ground | Density | View | Height |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 6 (question) | promise | record asked, PENDING (heavy rule) | dog painting | light | open | wide | 1 |
+| 2 | 4 | prove | logos on a hairline | logo row | light | compressed | far | 0.35 |
+| 3 | 1–3 | compare | if-chain → `permit.check` → ALLOW record | the pair | light | dense | close | 1.2 |
+| 4 | 4 | show | the team's decisions, the policy editor's ticked and unticked boxes | table + editor | light | medium | medium | 1 |
+| 5 | 4 | prove | "decided in 5.6 ms" as a record | 5.6 ms | light | open | close | 0.8 |
+| 6 | 5 | **turn** | four doors, ASKING last | doors | dark | medium | wide | 1 |
+| 7 | 5 | **peak** | DENY (heavy rule, full-bleed) | DENY | vermilion | open | close | 1.2 |
+| 8 | 4 | release | HOLD vs ALLOW, two rows | the two rows | light | open | medium | 0.7 |
+| 9 | 6 | return | the opening record answered, ALLOW, hero size (heavy rule) | the headline | light | open | wide | 1 |

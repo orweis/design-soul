@@ -11,15 +11,15 @@
   },
   "story": [
     "List page: no story told. Row: code in the margin, archive name, new / recent / search, categories as code + name in flowing columns.",
-    "Groups: eight, in the source order, separated by space only (80px vs 16-24px between rows), margin empty at each group head.",
+    "Groups: eight, in the source order, separated by space only (72px before large groups, 48px before short ones); single-archive groups put the code in the margin beside the head; Physics's one-line archives form a compact two-column block.",
     "Opening: the tagline verbatim and the subject browse form, real entries (Physics) inside the first screen.",
     "Exception: the next-announcement clock in the right column the old page reserves for messages.",
     "Tempo comes from content: dense Physics rows, two tall category tables (Mathematics, Computer Science), five short groups.",
-    "Ending: '1991' sits in the code margin beside arXiv's founding sentence, answering '3.2 million' at the top."
+    "Ending: '1991' and the founding sentence, then the week drawn as seven days with the deadline and announcement times, so the page closes on the clock it opened with."
   ],
   "turn": "none (list page); the one exception is the announcement clock in frame 1",
   "peak": "the announcement clock: large red 20:00 ET, computed next weekday and date, Sun-Thu strip with Fri/Sat struck",
-  "ending": "top says 'more than 3.2 million scholarly articles'; the last row puts 1991 in the code margin with 'founded by Paul Ginsparg in 1991'",
+  "ending": "top: the red 20:00 ET clock; bottom: 'The week at arXiv', the whole announcement cycle drawn full width with tonight's announcement in red, under '1991' and the founding sentence",
   "kept": [
     "every archive, category and new/recent/search link",
     "logo file from static.arxiv.org",
@@ -37,7 +37,8 @@
     "'includes:' prefix (indentation does it)",
     "'(see detailed description)' shortened to a muted 'detailed description' link on the archive line",
     "run-on category paragraphs replaced by code+name columns (page grew from 1.8 to 4.5 screens)",
-    "archive counts in the margin (built, then cut: lint read them as eyebrows and '1 archive' said nothing)"
+    "archive counts in the margin (built, then cut: lint read them as eyebrows and '1 archive' said nothing)",
+    "single-archive group heads merged with their archive line (revision 1)"
   ],
   "pictures": [
     {
@@ -47,15 +48,15 @@
     }
   ],
   "builder": "hallmark",
-  "lint": "final: 0 FAIL, 44 REFLEX, 2 WARN, 2 NOTE (first run 14 FAIL, 167 REFLEX). Waived: 49b x40 (real category names wrap on phone), 39b (40px form buttons, app UI), 59/77/78 (index, not landing strip), WARN 23 (red display numerals are the planned break), WARN 77 and NOTE 58 (directory word count, copy verbatim)",
-  "fresh_eyes": "not run, packet ready",
-  "revision": "",
+  "lint": "after revision 1: 0 FAIL, 32 REFLEX, 3 WARN, 2 NOTE (draft: 0/44/2/2; first run 14 FAIL, 167 REFLEX). Waived: 49b x28 (real category names wrap on phone), 39b (40px form buttons, app UI), 59/77/78 (index, not landing strip), WARN 23 (red display numerals are the planned break), WARN 77, WARN F20 (5+4 one-liners is the real count), NOTE 58 (directory word count, copy verbatim)",
+  "fresh_eyes": "stack. Three changes: (1) bring the catalogue to about three frames with rhythm (wider sub-columns, the one-line archives as a compact two-column block, section gaps scaled to size); (2) make the last frame answer the first by redrawing the announcement cycle full width, with the last and next announcements marked; (3) make the first screen's emptiness one shape (align the clock with a column below, close the band above Physics, restore the deadline sentence on the phone). Protect: the announcement clock.",
+  "revision": "Done: (1) container 1440/48, margin 120px, four category columns fill the width; Physics's nine one-line archives set column-first as a compact two-column block (nlin moves after the block: small order change, recorded); the seven single-archive groups merge head and archive line, putting the code in the margin beside the head; gaps 72px before large groups and 48px before short ones; 4.5 screens became 3.8. (2) closing section 'The week at arXiv': seven day columns with deadline 14:00 Monday to Friday, announced 20:00 Sunday to Thursday, Friday and Saturday struck through, last and next marked, next in red; under '1991'. (3) opening on the same four-column grid, so the clock aligns with the fourth category column; gap above Physics 40px; phone gets the deadline sentence back and keeps the date on one line. Declined: a 'detailed description' link for Physics (none in the source); icon navigation on the phone (four links fit; Keep list). Lint now 0 FAIL, 32 REFLEX, 3 WARN, 2 NOTE.",
   "not_checked": [
-    "fresh-eyes critique",
     "whether listed holidays mean 'no announcement that evening' (assumed)",
     "tap targets under 44px for inline links on phone (as on the old page)",
     "screen readers, Safari, offline font fallback",
-    "header Search links to the search page instead of the live site's overlay"
+    "header Search links to the search page instead of the live site's overlay",
+    "a second fresh-eyes round on the revision"
   ],
   "skill_notes": {
     "helped": [
@@ -63,7 +64,8 @@
       "the two-frame sketch judged by the middle frame (Computer Science, 40 categories) killed the 'tonight's edition' idea cleanly: it had nothing to say without invented counts",
       "Keep list with prominence made me reuse the reserved empty right column instead of inventing a hero",
       "list-page score section (row, groups, one exception, ends) fit this page; the narrative beat table would have forced a fake story",
-      "True list with dates stopped me adding today's paper counts"
+      "True list with dates stopped me adding today's paper counts",
+      "the critique packet worked: the critic found the real faults (length, the unanswered ending, ragged columns) that my self-check had only half named"
     ],
     "unclear_or_missing": [
       "for a list page, where the exception may sit: score.md says it is the peak, but the narrative rule says the peak is not the first screen; I put it in the first screen and guessed that was allowed",
@@ -71,7 +73,8 @@
       "readings ranges (consolidation, density range) are calibrated on narrative pages; for a directory they read as failures and the skill does not say which to ignore",
       "material.md's restraint job and the idea step pull opposite ways: the idea grew the page from 1.8 to 4.5 screens, which a restraint job would forbid; no guidance on trading density for an idea",
       "Hallmark scaffold writes tokens.css/base.css into the CWD (it wrote into .upstream/hallmark when I ran it from there); builders.md should say where to run it",
-      "the scratchpad is shared across parallel sessions: another session overwrote my build.py; the brief should say to use a per-site scratch folder"
+      "the scratchpad is shared across parallel sessions: another session overwrote my build.py; the brief should say to use a per-site scratch folder",
+      "critique.md's verdict words (stack, poster, composed, restrained) have no word for a list page done well, so a directory is likely to be called 'stack' whatever happens"
     ],
     "ignored": [
       "pictures.md not read: the page has no pictures and the idea needs none",

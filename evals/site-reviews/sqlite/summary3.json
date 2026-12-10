@@ -15,11 +15,11 @@
     "Because it is trusted like a file, it carries 590 times as much test code as library code and every file since 2004 still opens.",
     "Then the page looks up: it is already in every Android device, iPhone, Mac and browser.",
     "By the project's own estimate over a trillion of these files are in use, every one beginning with the same sixteen bytes.",
-    "It has always been free to everyone, given with a blessing instead of a license, kept going by sponsors, with the latest release where it was at the top."
+    "It is free to everyone, given with a blessing instead of a license and kept going by sponsors, and the page ends where your own file begins: sqlite3 ex1.db."
   ],
-  "turn": "beat 4 (page 4, offset 12288): hard cut to a dark ground; the gaze turns from your one file to everywhere SQLite already is, set as a large wall of names",
-  "peak": "beat 5: full-bleed wall of the header bytes in hexdump form, the only unaddressed block, around 'Over one trillion SQLite databases are likely in active use.'",
-  "ending": "the first frame is the header every database file begins with (offset 0, SQLite format 3\\000); the last is the blessing the source code offers in place of a license, set in the same mono rows, followed by the offset 96 release row again and an 'end of file' footer",
+  "turn": "beat 4 (page 4, offset 12288): hard cut to dark; the list of where SQLite already is, in three groups by kind at three sizes",
+  "peak": "beat 5 (page 5, offset 16384): a full-bleed wall of the header bytes in hexdump form around 'Over one trillion SQLite databases are likely in active use.'",
+  "ending": "first frame: 'SQLite format 3\\000' at offset 0, what every database file begins with; last frame: end of file at offset 24576, '$ sqlite3 ex1.db' at the same size, the command that creates your own file with those bytes, then Download and '^D', the end-of-file key",
   "kept": [
     "feather logo (real SVG), same place and size",
     "'Small. Fast. Reliable. Choose any three.' top right, repeated in footer",
@@ -33,9 +33,10 @@
   ],
   "cut_or_merged": [
     "Common Links box retired, replaced by hairline and distance",
-    "sponsors moved from first screen to the ending: prominence lowered, recorded as a loss",
-    "Latest Release and the header merged into one row at offset 96",
-    "added material from linked pages: fopen (about), testing, most deployed, blessing, long-term support"
+    "sponsors moved from the first screen to page 6: prominence lowered, recorded as a loss",
+    "Latest Release merged into the header as the offset 96 row; the end-of-page repeat was cut in the revision",
+    "the silent band and the separate blessing page merged into one page 6 in the revision",
+    "added material from linked pages: fopen (about), testing, most deployed, blessing, long-term support, cli.html"
   ],
   "pictures": [
     {
@@ -49,16 +50,17 @@
       "prompt": ""
     },
     {
-      "file": "hex line, byte wall, 1:590 bar (inline in index.html)",
+      "file": "hex line, byte wall, 1-and-590 square grid (inline in index.html)",
       "how": "drawn in code",
       "prompt": ""
     }
   ],
   "builder": "hallmark",
-  "lint": "sloplint --render: 0 FAIL, 0 WARN, 1 WAIVED (77), 1 ANSWERED (F2), 2 DISMISSED (23, 25), 4 NOTE (58 word budget: 733 words, copy verbatim). First run was 19 FAIL / 19 REFLEX, mostly raw spacing (24a/24b), fixed.",
-  "fresh_eyes": "not run, packet ready",
-  "revision": "",
+  "lint": "final sloplint --render: 0 FAIL, 0 WARN, 5 WAIVED (7b, 77, 82, 64, as printed), 1 ANSWERED (F2), 1 DISMISSED (23), 5 NOTE (58 word budget about 800 words verbatim; waivers amount to a house style). Draft: 0 FAIL after fixing 19 FAIL / 19 REFLEX on the first run.",
+  "fresh_eyes": "poster. 1) make each page look like the bytes it claims to be (590-cell grid inside the column, schema-dump table, byte rows scaled by copies, explanatory gutter labels); 2) make the end answer the opening (cut the repeated 3055000 block, close on an end-of-file row at headline size with Download); 3) close the hole and fix the sequence (cut the empty band, fold public domain into the blessing page, label page 5, put the stats on the content column, stop pages 2 and 3 being twins). Protect: the fold headline.",
+  "revision": "Changed: page 3 is a to-scale grid of 1 blue library square beside 590 test squares inside the column; page 2 is a spec table with field/value/description heads; every gutter got a third line naming what the page holds; the 'Every…' list is in three groups by kind at three sizes, with no rules; the repeated 3055000 block is cut and the end of file (offset 24576) is '$ sqlite3 ex1.db' at headline size, then Download, then '^D' (from cli.html); the empty band is cut and public domain, blessing and sponsors are one page 6; page 5 is labelled with offset 16384; paper set to white so the logo's own white ground no longer shows; the phone hex line breaks between 8-byte groups; the blessing widow is gone; sponsor logos are at even optical heights; the phone fold now reaches Download, with a 'Common Links below' link. Declined: byte rows scaled by copies (SQLite publishes no per-item counts, so it would need invented numbers), the CREATE TABLE dump ('server NONE' is invalid SQL posing as code), and a phone Menu (it would hide links; the two-row bar keeps them visible). Lint after revision: 0 FAIL, 0 WARN, 5 WAIVED, 1 ANSWERED, 1 DISMISSED, 5 NOTE.",
   "not_checked": [
+    "the revision has not been seen by a second critic",
     "rendering in real Verdana (captures show DejaVu Sans fallback)",
     "outbound links not clicked through",
     "keyboard order by hand",
@@ -72,14 +74,16 @@
       "the two-frame sketch, judged on the middle frame, killed the 2050 ruler idea in one minute: links have no dates",
       "Keep with prominence stopped me from moving Common Links below the fold, which every 'narrative' instinct wanted",
       "the turn/peak/silent/ending marks gave the long page a shape; the 'first and last frame as a pair' prompt found the header/blessing pairing",
-      "the readings caught nothing the eye did not, but the strip made it obvious the peak sentence was smaller than the silent beat's"
+      "the readings caught nothing the eye did not, but the strip made it obvious the peak sentence was smaller than the silent beat's",
+      "the fresh-eyes round found what I could not: the idea captioned the middle sections without shaping them ('poster'), and the trailing release block copied the first screen instead of answering it"
     ],
     "unclear_or_missing": [
       "no guidance for a page that is both a link board and a story: the first screen must stay a tool (Keep) while the rest tells a story; I had to invent the hybrid and the 'kind' field forces one word",
       "material.md says the plain link-board page is a restraint candidate, the brief and the skill reward narrative; when to choose restraint is left to taste",
       "space.md's 'one connected emptiness' collides with carrying a dense Common Links column in the first screen; no rule says which wins",
       "Hallmark's mono-label gate 64 guard checks the font tokens, not the content, so the waiver was rejected until I reordered the mono face into --font-display; builders.md does not mention this",
-      "builders.md says copy: verbatim for documentation indexes, but Hallmark still reports 58 as notes; unclear whether that is a pass"
+      "builders.md says copy: verbatim for documentation indexes, but Hallmark still reports 58 as notes; unclear whether that is a pass",
+      "critique.md says to go round again with a new critic after 'poster', but this round allows one; and the critic's changes sometimes need numbers the True list does not have (byte rows scaled by copies), so the skill could say outright that declining with a reason is the expected answer there"
     ],
     "ignored": [
       "pictures.md 'show a state' for product pictures: the page has no product screenshots at all; the header bytes are the state",

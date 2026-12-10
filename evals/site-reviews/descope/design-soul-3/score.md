@@ -195,3 +195,23 @@ Self-check (not fresh eyes; questions 2, 3, 6, 7 read cold from strip and squint
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
 | 1 | not run, packet ready (design-soul-3/critique/) | | | |
+
+## Score, revision 1 (after fresh eyes round 1; supersedes the beat table above where they differ)
+
+Critic: "composed, only just". Changes taken in order:
+
+1. **Carry the Flow through 7–9.** Beat 6 (peak) gains a third row: each lane ends in the proof for that lane, a real quotation already on the Descope home page: Users → GoFundMe (Arnie Katz: "frictionless and omnichannel user experiences"), Business customers → 6sense (Bryan Wise: multi-tenancy, tenant admins), Partners → Databricks (Naveen Zutshi: "user portal for external stakeholders"). The AI agents lane gets no quotation: there is none about agents on the page, and none is invented. The four lanes then **merge** back into the rail at beat 7 (a line from the fourth lane back to the rail, a port where it lands) and the silent sentence sits on that merge port. The run log (beat 8) shrinks to the remaining six quotations in one dense block of three columns, one frame instead of two. All nine logos move up into one ruled row at the foot of the first screen (beat 1), on ink, restoring early proof. The peak is now the tallest section (as the score asked) and the 8/9 plateau is gone.
+   Declined in part: the critic said cut the testimonials to three or four. All nine stay (Keep: "carry all nine"); six of them are compressed instead.
+2. **Make the Flow the figure of the first screen.** Beat 1 changes: the line leaves the Start ring to the right, across the top of the screen, into a large drawn Flow in the right half (Welcome Screen → reCAPTCHA Enterprise / Assess → Risk high? → Sign In / Magic Link / Email, with the step-up branch dashed) ending in a filled "Signed in" port, not off the edge. Headline drops to 72px so the drawing is the largest mass. Beat 3 keeps its job ("Until Descope made the journey a Flow you draw") but shows the motif in a **new state**: the same Flow after one edit (the magic-link screen swapped for passkeys, no redeploy), with the four facts tightened into two lines. Captions rewritten for a visitor: "Illustration of a sign-in Flow, not a screenshot."
+3. **Finish the ends and fix the phone.** Beat 10: "Ready for liftoff?" sits inside an "End" node box drawn exactly like the "Condition" box at the turn, with a filled port on the rail. "Start" label centred over its ring. Phone: a Menu control (native disclosure) with all nav links and Log in; Start label inset; the hero drawing on the phone is one vertical Flow with nodes of one width.
+
+Protected: the Condition node splitting into four lanes crossed by the ATO bar, and the Start-to-End spine. The split's top line still runs edge to edge; only the closing line changes (it now merges into the rail instead of running edge to edge).
+
+| # | Change from the table above |
+|---|---|
+| 1 | Figure is now the drawn Flow in the right half; headline 72px left; nine logos in one row at the foot. Height ~1.1. |
+| 3 | Same drawing, edited state; facts in two lines. Height ~1.0. |
+| 6 | Three rows: kind + use cases / ATO check across / lane proof quotation. Tallest section (~1.9). |
+| 7 | Lanes merge into the rail; the silent sentence sits on the merge port. |
+| 8 | Six remaining quotations, three columns, one frame (~1.0). |
+| 10 | End node box answering the Condition box. |

@@ -87,7 +87,7 @@ Chosen, and what it did with the middle frame: B. Its middle frame (the comparis
 ## 3. The rules
 
 - Shape: the decision row: principal, action, resource and effect on one hairline. Every section opens on one.
-- Behaviour: nothing shows as granted until a rule grants it; denied is struck through in grey, granted is set in ink with a yellow effect.
+- Behaviour (revised after fresh eyes, round 1): the effect cell is empty until a rule fills it. Denied is an outlined, hollow cell; allowed is the cell filled yellow. Strike-through is kept for one meaning only: taken away (the generic column in the comparison, and the revoked row at the peak). The nouns are never struck.
 - Limit: Poppins and JetBrains Mono only; ink, paper and one yellow; no cards, icons, badges, logo images (other than Cerbos' own), gradients or shadows; no centred sections except the silent beat.
 - Signal (colour and its one meaning): yellow #FFC11E means "a policy allowed this". The mascot tile is yellow because it is the thing that allows.
 - Voice, with one sentence in it: plain, in the request's own terms. "With no policy loaded, every request is denied. That is where you start."
@@ -97,7 +97,7 @@ Where the idea reaches:
 
 | Slot | What the idea does there |
 |---|---|
-| First screen | three requests, all struck: no policy loaded; the headline below them |
+| First screen | the headline left; on the right, three requests at twice the row size with hollow deny cells (no policy loaded) |
 | Section headings | each section opens with its decision row in mono, then the head in Poppins |
 | Break between sections | the next section's decision row, on its hairline; no bands |
 | List or table row | principal / action / resource / effect; granted or struck |
@@ -139,16 +139,16 @@ Source sections cut or merged, and why:
 
 | # | Sentence | Job | The idea here (motif state) | Figure | Emptiness | Ground | Density | View | Height | Hand-over |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 3 (promise) | promise | introduced: three requests, all struck, "no policy loaded" | headline, left | right two fifths, full height | light | open | wide | 1 | the last struck row's hairline continues as beat 2's rule |
+| 1 | 3 (promise) | promise | introduced: three requests with hollow deny cells, "no policy loaded" | headline (left) and ledger (right) as one figure | below the ledger, a short band; beat 2's line starts on the first screen | light | open | wide | 1 | beat 2's mono line shows at the bottom of the fold |
 | 2 | 1–2 | orient | strain: identity types listed as principals with no rule; four gaps | the four gaps, two by two by distance | left third above the list | light | dense | medium | 1.1 | shared left edge |
 | 3 | 3 | show | the decision point: request goes in, effect comes out; mascot at the PDP | the path PEP → PDP ← Hub, Synapse, with the mascot tile | below the path, wide | light (paper-2) | open | medium | 1.2 | the effect "allow" crosses into beat 4 |
-| 4 | 4 | show | granted: three principals, nine rows, each allowed | the nine granted rows | right of the team names | light | dense | medium | 1.4 | hairline |
+| 4 | 4 | show | granted: one nine-row ledger, the team as principal column; no yellow (yellow is kept for changes of state) | the ledger | above, left of the head | light | dense | medium | 1 | hairline |
 | 5 | 4 | compare | struck vs granted, column against column | the table | above, a short head | light | dense, compressed | close | 0.8 | hard cut |
 | 6 | 4 | turn | the rule itself: policy file and response; pick a rule and the effects flip | the YAML file, large | right of the response, below | dark | medium | close | 1.5 | the last line, `comment: deny`, sits alone |
 | 7 | 5 | silence | one sentence, one struck row waiting | "Then an agent goes beyond its scope." | everything else | light | silent | wide | 0.8 | the row drops into the yellow |
-| 8 | 5 | peak | broken: yellow full bleed, the agent's allowed row struck in red; mascot huge | mascot tile, bleeding off the right edge | left half under the line | yellow | open | close | 1.2 | the struck row reappears as the first log line |
-| 9 | 5 | prove | logged: the decision trail; quotations as entries; compliance and awards in type | four quotations | right margin wide | light | dense | medium | 1.4 | hairline |
-| 10 | 6 | return | resolved: the three opening requests, answered | the headline restated | right two fifths, as beat 1 | light | open | wide | 1 | footer |
+| 8 | 5 | peak | broken: yellow full bleed, the agent's allowed row struck in red | the revoke rows at display size, full width; mascot smaller, cropped at the lower right | above the rows | yellow | open | close | 1.1 | the struck row reappears as the first log line |
+| 9 | 5 | prove | logged: what a record holds; one shaped proof frame: customer logos (real files from cerbos.dev) in one row, one quotation at display size, three small on one shared grid, compliance and awards as one closing row | the 7-figures quotation | right of the record list; below the big quotation | light | dense | medium | 1.6 | hairline |
+| 10 | 6 | return | resolved: the three opening requests, answered, at the same large size and position as beat 1 | headline and ledger, as beat 1 | as beat 1 | light | open | wide | 1 | footer |
 
 Turn is beat: 6 (dark ground, the real policy file at full size, the one hard cut).
 Peak is beat: 8 (full-bleed yellow, the only red, the only struck allowed row).
@@ -188,4 +188,4 @@ Self-check (not fresh eyes), reading the strip cold:
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run, packet ready | | | |
+| 1 | composed | 1. Make the ledger the figure of the first screen (right half, twice the size, strike on the effect not the nouns, close the dead band). 2. Make frames 10 and 11 one shaped proof frame: logo row, one display quotation, three small on one grid, compliance and awards folded in. 3. Merge the three team lists into one nine-row ledger with the team as principal; take the yellow off every row. | the ledger arc: struck deny table, live rule toggles, deny revoked, the same table answered | all three made. Change 1 done with a hollow deny cell instead of striking the effect word, because a struck "deny" reads as "not denied". Also fixed: phone menu, deny alignment, arrow collision, ragged YAML highlight, closing ledger made as large as the opening one, peak mascot reduced so the revoke rows lead, caption wording. Declined: product screenshots of Hub (none captured; a drawing would pass for one) and testimonial faces (kept the page free of faces; the logos carry the proof). |

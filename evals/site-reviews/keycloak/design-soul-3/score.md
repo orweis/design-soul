@@ -29,6 +29,7 @@ The sentence only they say: "Users authenticate with Keycloak rather than indivi
 | What a visitor would miss | Amplify / carry / retire, replaced by … |
 |---|---|
 | The logo (hex icon + KEYCLOAK wordmark), top left | carry: the real `logo.svg`, same place |
+| The big hexagon mark on the right of the old first screen (missed in the draft's Keep list; the critic caught it) | carry: the real `icon.svg`, large, right half of the first screen; the first path ends at it |
 | The low-poly red-to-blue field filling the first screen | amplify: it becomes "Keycloak's ground". It fills the first screen as before and returns at the ending; the rest of the page is the application's white |
 | Headline "Open Source / Identity and Access Management" and its subline | carry verbatim |
 | Get Started and Download in the first screen | carry, first screen, same order |
@@ -36,7 +37,7 @@ The sentence only they say: "Users authenticate with Keycloak rather than indivi
 | GitHub stars badge in the header (38.3k) | carry as text with the date read |
 | The real sign-in screenshot (first picture on the old page) | amplify: it becomes the turn, at large size |
 | Admin console and account console screenshots | carry, captioned with the state each shows |
-| The 12-cell feature grid | carry every item and its own short line; retire the icon-card grid, replaced by a ruled list where each item says where it lives in the console |
+| The 12-cell feature grid | carry every item and its own short line, placed in the beat it belongs to (turn, peak, consoles, ending); retire the icon-card grid. Revision 1: the separate list is cut; the five server-side items sit above the docker command |
 | The three line diagrams (brokering, protocols, federation) | retire, replaced by the path lines drawn in type (same job: show what connects to Keycloak) |
 | CNCF incubation line + CNCF logo | carry, footer area, real logo file |
 | Nav: Guides, Docs, Downloads, Community, Blog | carry, same order |
@@ -175,3 +176,18 @@ Self-check (not fresh eyes) on questions 2, 3, 6, 7: the address motif is visibl
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
 | 1 | not run, packet ready | | | |
+
+
+## Revision 1 (after fresh eyes, round 1: "composed")
+
+Score changes, made before the page:
+- **Beat 1:** figure is now the real hexagon icon (`icon.svg`, ~440px) in the right half; the first path runs from "your application" to it. The polygon stays at full prominence. Download gets the paper fill it had on the live page so it does not vanish.
+- **Beats 2 + 3 merged** into one screen on one edge (x=632): the struck list, then directly the redirect address and "Users authenticate with Keycloak rather than individual applications." The silent beat is cut: the critic read it as a failed load, not a rest. No silent beat remains; recorded as a departure from score.md's four marked rows.
+- **Beat 4 (turn):** label made to agree with the picture: `/realms/master/protocol/openid-connect/auth`, with a caption line saying the capture uses the master realm and an application would use its own realm.
+- **Beats 6 + 7 merged:** the consoles beat holds both screens, captioned with where things are set (Realm settings tabs, Sessions, Clients › Authorization; Account console Device activity); Authorization Services gets its own sentence back. The 13-row table is cut; rows that repeated the turn and peak go; the five "in the server and your code" items move to the ending, above the command.
+- **Ending:** struck client names set at body size in ink; the action is changed by the journey: "Start it on Docker" (the docker guide) with Download beside it.
+- Space after the fan halved. Stars date moved out of the nav bar into the footer ("GitHub stars read 10 Dec 2026").
+
+Declined, in writing:
+- **Moving the sign-in screenshot into the first screen** (part of change 1). The turn is the reveal of Keycloak's own sign-in page; putting it in frame 1 would empty the turn and give away the redirect before the page follows it. The figure the critic asked for is supplied by the real hexagon mark, which the live page had there and the draft had dropped.
+- **Cutting the polygon's saturation behind the figure.** It is Keycloak's own artwork on the Keep list; I did not recolour it. The icon has enough contrast against it.

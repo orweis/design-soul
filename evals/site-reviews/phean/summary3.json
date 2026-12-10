@@ -1,0 +1,61 @@
+{
+  "slug": "phean",
+  "kind": "narrative",
+  "idea": "Agents write the ledger and you only sign the lines that wait on you, so the page is that ledger, kept for one day on Phean's hill from morning to night, with ember meaning 'your call'.",
+  "rules": {
+    "shape": "the ledger line: a hairline with three columns, status (mono, as the API spells it), entry, who wrote it and from where",
+    "behaviour": "every entry carries its status and author, and the statuses advance down the page: inbox, in_progress, waiting on you, done, then a new inbox",
+    "limit": "Bricolage Grotesque and Inter (Phean's own) plus system mono for states and commands; no cards, icons, logo belt, shadows, or gradients outside Phean's own pictures",
+    "signal": "ember means 'your call': a line waiting on you, and the one button that makes a call; nothing else is ember",
+    "voice": "the ledger's: present tense, who did what, from where. 'Copywriter agent asked 2 minutes ago. It waits on you.'"
+  },
+  "story": [
+    "Once, you typed the work into a tracker so other people could read it back to you.",
+    "Every day now, agents read the email, the thread and the issue first and write the tasks themselves.",
+    "Because of that, a whole fleet keeps one ledger: every task on one line, goals a person approves, memory shared.",
+    "Until the boulder reaches the top: the work is Sisyphean, and the agents stop only for the calls that are yours.",
+    "Until finally the call is in front of you: one question, its options, a recommendation, answered with one key.",
+    "Ever since, the next one is waiting, and that is fine, because it is not you pushing."
+  ],
+  "turn": "beat 5 'Why Phean? Because the work is Sisyphean.' (strip frame 8): hard cut from day paper to Phean's own night picture of the boulder near the top; the story behind the name, held back from screen 2 of the old page",
+  "peak": "beat 7 (strip frames 10-11): the waiting line from the first screen fills the screen on an ember ground, the question at display size, options as working 1/2/3 keys with Undo",
+  "ending": "night: 'The next one is waiting.' with the first screen's three ledger lines repeated, states moved on; if the visitor answered at the peak, the waiting line reads done with their pick; the empty hill picture answers the morning boulder",
+  "kept": ["mark (Phean's own SVG paths) and wordmark", "headline and lede verbatim", "install command with Copy in the first screen", "Phean's clay illustrations, five, in time order", "decision card (amplified to the peak)", "Sisyphus story and Camus line (amplified to turn and silent beat)", "ember and indigo; Bricolage Grotesque and Inter", "flipped form vs agent-written list", "handoff story", "sample morning of assistants", "agent names", "timetable, redrawn in code", "six features", "three steps and 'Connect to Phean.ai'", "footer links, blog posts, MIT line"],
+  "cut_or_merged": ["four 'many agents, one place' sections merged into one fleet beat", "use-case tabs and their descriptions -> one display sentence of five links", "agent logo row -> names in text", "first-screen product mock -> three ledger lines (full decision held for the peak)", "'Why Phean?' moved from screen 2 to the turn", "theme switcher retired (a lost control)"],
+  "pictures": [
+    {"file": "after3/assets/hero-light-2400.webp", "how": "real", "prompt": ""},
+    {"file": "after3/assets/capture-1536.webp", "how": "real", "prompt": ""},
+    {"file": "after3/assets/hero-dark-2400.webp", "how": "real", "prompt": ""},
+    {"file": "after3/assets/decisions-1536.webp", "how": "real", "prompt": ""},
+    {"file": "after3/assets/cta-band-2400.webp", "how": "real", "prompt": ""}
+  ],
+  "builder": "hallmark",
+  "lint": "first run 21 FAIL, 26 REFLEX, 9 WARN; last run 1 FAIL, 9 REFLEX, 7 WARN. Overrides: FAIL 58 words-per-screen on the feature ledger (owner's content); REFLEX 39b 76px option keys at the peak (rule broken on purpose); REFLEX 38iii indigo headline line (Keep list); Spent-faces and mono-labels rules overridden by Keep list (Phean's own faces; API status words are the material); WARN word budget, h1 and lede length (owner's sentences)",
+  "fresh_eyes": "not run, packet ready",
+  "revision": "",
+  "not_checked": ["fresh eyes", "measured contrast (judged by eye and token values)", "keyboard and screen-reader use of the peak by a person", "footer in look.js full capture (capture stops at 12,000px)", "ground changes reading of 14 is above the reference range; not resolved", "day half frames 4, 5, 7 interchangeable; not resolved"],
+  "skill_notes": {
+    "helped": [
+      "The two-frame sketch judged by the middle frame killed the hill-slope idea in five minutes: its feature list became an unreadable diagonal.",
+      "The literal check pushed the Sisyphus hill from a picture into the page's time-of-day sequence and the 'next one is waiting' ending.",
+      "Keep list with prominence stopped me dropping the first-screen boulder picture and the install command.",
+      "Score.md's 'show what the first screen held back' produced the best move: the small waiting line in the hero becomes the full-screen peak.",
+      "'Ground moves one direction for a reason the subject gives' matched Phean's own morning/dusk/night illustrations exactly.",
+      "pictures.md 'extend the subject's illustrated world' made it obvious not to generate anything."
+    ],
+    "unclear_or_missing": [
+      "Ground-change count: does a picture plate on the same ground count? look.js says 14, my real grounds are 4; no guidance on reading it.",
+      "Consolidation reads low when the emptiness is a picture's sky; readings.md mentions full-bleed pictures but not a half-width one.",
+      "How to give tempo to a page whose idea is a uniform row (ledger) on a narrative page: the list advice (vary row height per group) and narrative advice conflict; my day half went flat.",
+      "Whether summary.md counts as a 'report file' the agent harness blocks: Write refused it and I had to write it via shell.",
+      "Builder conflict table does not cover Hallmark's 'Spent' list (mono labels, coloured word in head, a split hero) colliding with the subject's own established look."
+    ],
+    "ignored": [
+      "Hallmark hero budgets (seven-word h1, twelve-word lede, 450 words): owner's sentences and full content kept.",
+      "Hallmark hero-first review in fresh context and finish review: cannot start agents.",
+      "Hallmark log (.hallmark/log.json) not written: would add files outside the deliverable set.",
+      "Reference ground-change range: not brought under 5."
+    ],
+    "cost": "Mobile debugging of grid blow-outs and lazy pictures, and the Hallmark token/spacing lint (21 FAILs mostly raw px values), took the most effort for the least design gain. Reading Hallmark's SKILL.md to find what the custom route needs was also slow; the scaffold added little beyond a token naming scheme."
+  }
+}

@@ -6,45 +6,87 @@
     "shape": "The edge: a 2px line ending in a round node; the page hangs from one vertical spine and every heading sits on a node.",
     "behaviour": "Things connect: facts are written user, relation, object; links end in an edge arrow; sections hand over along the spine.",
     "limit": "Space Grotesk and JetBrains Mono only; no cards, icons, gradients, shadows or third-party logo images.",
-    "signal": "Green #79ED83 means allowed / go; coral appears once, for allowed: false.",
+    "signal": "Green #79ED83 means allowed / go; coral only for allowed: false / no path (user:bob, in the call and the ending).",
     "voice": "Plain questions and answers, the way a check speaks: 'Anne is a member of the product team. The product team edits the roadmap. Editors can view. Allowed.'"
   },
   "story": [
     "Once, every app has to answer the same question: can this user do this to this thing?",
     "Every day the answer is scattered through application code, a role check here and an owner check there.",
     "Until you write it down once, as a model of types and relations anyone on the team can read.",
-    "Because of that, each fact is one tuple, and the question becomes 'does user U have relation R with object O?', a path you can walk.",
+    "Because of that, each fact is one tuple, and the check becomes a path you can walk.",
     "Until finally the check walks from Anne to the roadmap and answers allowed: true, from whichever language you call it.",
     "Ever since, teams run it in the open with a CNCF community, and the question is yours to ask with one command."
   ],
-  "turn": "Beat 6: the dot lattice the first screen held back unlit returns full width with the path from user:anne through team:product to document:roadmap drawn in green.",
-  "peak": "Beat 7: the only green ground on the page, with allowed: true set at about 200px in mono.",
-  "ending": "The last screen puts the same lattice in the same place as the first, now fully lit and joined, beside the Docker command: the question becomes the reader's to ask.",
-  "kept": ["OpenFGA logo SVGs from openfga.dev", "dot lattice artwork (amplified, three states)", "brand green as the signal", "dark slate ground", "Space Grotesk", "Quick start and Join us on GitHub in the first screen", "nav links and dated star count", "every feature claim in the owner's words", "adopter names", "ReBAC resources links", "Docker one-liner with copy button", "Linux Foundation legal line verbatim"],
-  "cut_or_merged": ["empty fake terminal, replaced by the real request and response as text", "icon-card feature grid, claims placed at their step of the check", "sliding grey logo belt, replaced by a ruled wall of names in type", "green-to-cyan gradient", "Ask AI widget, replaced by Docs link", "Adopted by, Built in the open, CNCF, Get involved and ReBAC resources merged into one open-source beat"],
+  "turn": "The dot grid returns full width with the path from user:anne through team:product to document:roadmap drawn and labelled, straight after the tuple table.",
+  "peak": "The only green ground on the page, with allowed: true set at about 200px in mono; since revision 1 it is also the silent screen.",
+  "ending": "The last screen shows the first screen's grid, labelled the same, now answered: anne's path lit to document:roadmap and user:bob's coral path stopping short, beside the Docker command.",
+  "kept": [
+    "OpenFGA logo SVGs from openfga.dev",
+    "dot lattice artwork (amplified, three states)",
+    "brand green as the signal",
+    "dark slate ground",
+    "Space Grotesk",
+    "Quick start and Join us on GitHub in the first screen",
+    "nav links and dated star count",
+    "every feature claim in the owner's words",
+    "adopter names",
+    "ReBAC resources links",
+    "Docker one-liner with copy button",
+    "Linux Foundation legal line verbatim"
+  ],
+  "cut_or_merged": [
+    "empty fake terminal, replaced by the real request and response as text",
+    "icon-card feature grid, claims placed at their step of the check",
+    "sliding grey logo belt, replaced by a ruled wall of names in type",
+    "green-to-cyan gradient",
+    "Ask AI widget, replaced by Docs link",
+    "Adopted by, Built in the open, CNCF, Get involved and ReBAC resources merged into one open-source beat",
+    "revision 1: the centred silent sentence 'Does user U have relation R with object O?' cut as a generic repeat of the opening"
+  ],
   "pictures": [
-    {"file": "after3/assets/lattice-question.svg", "how": "drawn in code", "prompt": ""},
-    {"file": "after3/assets/lattice-path.svg", "how": "drawn in code", "prompt": ""},
-    {"file": "after3/assets/lattice-joined.svg", "how": "drawn in code", "prompt": ""}
+    {
+      "file": "after3/assets/lattice-question.svg",
+      "how": "drawn in code",
+      "prompt": ""
+    },
+    {
+      "file": "after3/assets/lattice-path.svg",
+      "how": "drawn in code",
+      "prompt": ""
+    },
+    {
+      "file": "after3/assets/lattice-joined.svg (the answered grid)",
+      "how": "drawn in code",
+      "prompt": ""
+    }
   ],
   "builder": "hallmark",
-  "lint": "First run 18 FAIL, 15 REFLEX, 4 WARN, 3 NOTE; final 0 FAIL, 6 REFLEX, 2 WARN, 3 NOTE. Overrides: 80 drawn illustration (subject's own code-drawn lattice), 77 thin sections (planned silent beat; evidence section), 79 space under hero (planned emptiness), 26b no disabled controls, 49b link wraps at 320px, WARN 19 legal line verbatim, F1 quotes inside JSON, NOTE 58 word counts (owner's sentences). Stamp waivers: near-black with one neon accent and mono labels (Keep list / material).",
-  "fresh_eyes": "not run, packet ready",
-  "revision": "",
-  "not_checked": ["check API request/response shape not re-read this session (shown abridged)", "example model and tuples not validated with the FGA CLI", "star count is as read on 2026-12-10", "no screen reader pass", "clipboard copy not tested by hand"],
+  "lint": "First run 18 FAIL, 15 REFLEX, 4 WARN, 3 NOTE; after revision 0 FAIL, 5 REFLEX, 2 WARN, 3 NOTE. Overrides: 77 thin sections (evidence and link list), 26b no disabled controls, 49b link wraps at 320px, WARN 19 legal line verbatim, F1 quotes inside JSON, NOTE 58 word counts (owner's sentences). Stamp waivers: near-black with one neon accent and mono labels (Keep list / material). The earlier 80 (drawn illustration) and 79 (hero space) findings no longer fire.",
+  "fresh_eyes": "composed. 1) Make the ending the answer: closing grid = the frame-4 path lit and labelled plus bob stopping in red; label the hero's two nodes. 2) Cut the generic centred 'Does user U...' interlude and its gaps; let the check drawing follow the tuples with the rail unbroken. 3) Compress the open-source frame (one link list, dense unruled adopter run), remove the gap before the ending, about a third shorter. Protect: the lit path landing on the green allowed: true.",
+  "revision": "All three made, score first. Ending grid redrawn as the answered opening (anne path through team:product to roadmap, bob's coral 'no path'); hero nodes labelled, random stubs removed. Silent sentence cut; turn sits inside the spine after the tuples. Open-source beat: one link list, adopters as an unruled run of org: tokens, gaps cut; 8.9 to 7.3 screens. Also: Copy inside its rules, path labels fixed, decisive step weighted, star count in body face, button dots removed, phone nav complete with one left edge, phone grids fit, Quick start jumps to the command. Declined: page a full third shorter (would shrink the protected turn/peak; got 18%); adopter logo images (pictures.md refuses logo belts; names kept in type); Ask AI (widget); big wordmark headline (the question is the idea; logo stays in nav and footer). Draft captures in design-soul-3/draft/.",
+  "not_checked": [
+    "check API request/response shape not re-read this session (shown abridged)",
+    "example model and tuples not validated with the FGA CLI",
+    "star count is as read on 2026-12-10",
+    "no screen reader pass",
+    "clipboard copy not tested by hand",
+    "no second critic round after revision 1"
+  ],
   "skill_notes": {
     "helped": [
       "The two-frame sketch judged on the middle frame killed candidate A: dressing features as a model file needed fake define lines, which the True rule forbids.",
       "Keep list with 'amplify' made the existing dot lattice the page's one drawing instead of a hero ornament; pictures.md 'if the subject draws in code, extend it in code' confirmed it.",
       "The six-sentence story forced the merge of five end-of-page sections into one beat and moved the Docker command to the ending.",
       "Signal with one meaning plus 'break the rule once' produced the green peak, the strongest screen.",
-      "The finish list caught that hiding the phone nav made Docs unreachable from the first screen."
+      "The finish list caught that hiding the phone nav made Docs unreachable from the first screen.",
+      "The critic caught what the self-check half-saw: the ending only echoed the opening in form. critique.md's 'last answers the first' question produced the best change of the round."
     ],
     "unclear_or_missing": [
       "look.js counts a deliberately dim background drawing as mass, so quiet-rectangle and consolidation stay low however composed the screen; there is no guidance for a figure-plus-ground-texture first screen.",
       "Signal 'one meaning' versus a brand whose primary button is the accent colour: I had to stretch the meaning to 'allowed / go'.",
       "builders.md says take Hallmark's custom route but Hallmark's own rules (Spent list: near-black with neon accent, mono labels, drawn illustration) collide with the Keep list on almost every developer-tool brand; the override table covers it in principle but every run will repeat these waivers.",
-      "Where the score's spine (a structural element across sections) should stop and restart around full-bleed beats is not covered by space.md."
+      "Where the score's spine (a structural element across sections) should stop and restart around full-bleed beats is not covered by space.md.",
+      "score.md requires a silent beat, and the critic rightly cut mine; the skill does not say whether the peak may serve as the silent beat."
     ],
     "ignored": [
       "Hallmark's hero review and finish review in fresh context: cannot start agents here.",

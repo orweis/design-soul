@@ -23,7 +23,7 @@
       <a href="https://www.keycloak.org/community">Community</a>
       <a href="https://www.keycloak.org/blog">Blog</a>
     </nav>
-    <a class="stars" href="https://github.com/keycloak/keycloak">GitHub <b>38.3k</b> stars <span class="mono">(10 Dec 2026)</span></a>
+    <a class="stars" href="https://github.com/keycloak/keycloak">GitHub <b>38.3k</b> stars</a>
   </div>
 </header>
 
@@ -40,10 +40,11 @@
         <a class="btn" href="https://www.keycloak.org/downloads">Download</a>
       </div>
       <div class="firstpath" aria-label="The path this page follows">
-        <span class="from">your application</span>
-        <span class="addr addr--live">→ localhost:8080/realms/myrealm/protocol/openid-connect/auth</span>
+        <span class="from">your application →</span>
+        <span class="addr addr--live">localhost:8080/<wbr>realms/<wbr>myrealm/<wbr>protocol/<wbr>openid-connect/<wbr>auth</span>
       </div>
     </div>
+    <img class="mark" src="assets/icon.svg" alt="" width="440" height="397">
   </div>
 </section>
 
@@ -57,7 +58,7 @@
   </div>
 </section>
 
-<!-- 2. Every day: what the application stops doing -->
+<!-- 2-3. Every day / Until: what the application stops doing, and where the user is sent -->
 <section class="beat" aria-labelledby="h-app">
   <div class="wrap nolonger">
     <span class="addr">your application</span>
@@ -68,14 +69,10 @@
       <li>storing users.</li>
     </ul>
     <p class="struck-note">Each application used to keep its own. With Keycloak, none of them do.</p>
-  </div>
-</section>
-
-<!-- 3. Until: the silent beat, the redirect -->
-<section class="silent" aria-label="The redirect">
-  <div class="wrap">
-    <span class="addr addr--live">localhost:8080/realms/myrealm/protocol/openid-connect/auth?client_id=myclient</span>
-    <p>Users authenticate with Keycloak rather than individual applications.</p>
+    <div class="redirect">
+      <span class="addr addr--live">localhost:8080/<wbr>realms/<wbr>myrealm/<wbr>protocol/<wbr>openid-connect/<wbr>auth?client_id=myclient</span>
+      <p>Users authenticate with Keycloak rather than individual applications.</p>
+    </div>
   </div>
 </section>
 
@@ -84,10 +81,10 @@
   <div class="wrap">
     <figure class="shot">
       <img src="assets/screen-login.png" alt="Keycloak’s sign-in page in a browser: 'Sign in to your account', fields for username or email and password, and a Sign In button. The address bar reads localhost:8080/realms/master/protocol/openid-connect/auth?client_id=myclient." width="811" height="496">
-      <figcaption>Fig. 1. Keycloak’s own capture of its sign-in page.<br>State: <span class="mono">not signed in</span>. Address: <span class="mono">/realms/master/protocol/openid-connect/auth?client_id=myclient</span></figcaption>
+      <figcaption>Fig. 1. Keycloak’s own capture of its sign-in page.<br>State: <span class="mono">not signed in</span>. Realm: <span class="mono">master</span>, as captured; your applications use a realm of their own, such as <span class="mono">myrealm</span>.</figcaption>
     </figure>
     <div>
-      <span class="addr addr--live">/realms/myrealm, the sign-in page</span>
+      <span class="addr addr--live">/realms/master/protocol/openid-connect/auth</span>
       <h2 id="h-signin">Sign in to your account</h2>
       <p class="intro">One page, for every application in the realm. Every way in is added here, in the admin console. No code or changes to your application is required.</p>
       <ul class="ways">
@@ -141,48 +138,17 @@
       <h2 id="h-console">Configured in a console, not in code.</h2>
       <p>Through the admin console administrators can centrally manage all aspects of the Keycloak server: applications and services, identity brokering, user federation, fine-grained authorization policies, users, permissions and sessions.</p>
       <p>Through the account management console users manage their own accounts: profile, passwords, two-factor authentication, sessions, history and linked providers.</p>
+      <p>If role based authorization doesn’t cover your needs, fine-grained authorization services define exactly the policies you need, from the same console.</p>
     </div>
     <div class="pair">
       <figure class="shot">
         <img src="assets/screen-admin.png" alt="Keycloak admin console showing Realm settings for the master realm, with the menu: Manage realms, Clients, Client scopes, Realm roles, Users, Groups." width="920" height="433">
-        <figcaption>Fig. 2. Admin console.<br>State: <span class="mono">Current realm: master, Realm settings › General</span></figcaption>
+        <figcaption>Fig. 2. Admin console. State: <span class="mono">Current realm: master, Realm settings › General</span>.<br>Where you set it: <span class="where">Identity providers</span>, <span class="where">User Federation</span>, <span class="where">Authentication › Policies</span>, <span class="where">Realm settings › Themes</span>, <span class="where">Sessions</span>, <span class="where">Clients › Authorization</span>.</figcaption>
       </figure>
       <figure class="shot shot--small">
         <img src="assets/screen-account.png" alt="Keycloak account console, Device activity page, listing a signed in device marked Current session." width="896" height="413">
-        <figcaption>Fig. 3. Account console, at <span class="mono">/realms/{realm-name}/account</span>.<br>State: <span class="mono">Signed in devices, Current session</span></figcaption>
+        <figcaption>Fig. 3. Account console, at <span class="mono">/realms/{realm-name}/account</span>. State: <span class="mono">Signed in devices, Current session</span>.<br>Where users set it: <span class="where">Personal info</span>, <span class="where">Account security › Signing in</span>, <span class="where">Device activity</span>.</figcaption>
       </figure>
-    </div>
-  </div>
-</section>
-
-<!-- 5c. Every feature, with its address -->
-<section class="beat index" aria-labelledby="h-index">
-  <div class="wrap">
-    <div class="head">
-      <span class="addr">where it lives</span>
-      <h2 id="h-index">Everything Keycloak does, and where you set it.</h2>
-      <p>Most of it is a page in the admin console. The rest is the server and your own code.</p>
-    </div>
-    <div class="rows">
-      <div class="group">
-        <h3>In the admin console</h3>
-        <div class="row"><b>Single-Sign On</b><span class="txt">Login once to multiple applications</span><span class="where">Sessions</span></div>
-        <div class="row"><b>Centralized Management</b><span class="txt">For admins and users</span><span class="where">/admin and /realms/{realm}/account</span></div>
-        <div class="row"><b>Social Login</b><span class="txt">Easily enable social login</span><span class="where">Identity providers</span></div>
-        <div class="row"><b>Identity Brokering</b><span class="txt">OpenID Connect or SAML 2.0 IdPs</span><span class="where">Identity providers</span></div>
-        <div class="row"><b>LDAP and Active Directory</b><span class="txt">Connect to existing user directories</span><span class="where">User Federation</span></div>
-        <div class="row"><b>Password Policies</b><span class="txt">Customize password policies</span><span class="where">Authentication › Policies</span></div>
-        <div class="row"><b>Themes</b><span class="txt">Customize look and feel</span><span class="where">Realm settings › Themes</span></div>
-        <div class="row"><b>Authorization Services</b><span class="txt">Fine-grained permissions for all your services</span><span class="where">Clients › Authorization</span></div>
-      </div>
-      <div class="group">
-        <h3>In the server and your code</h3>
-        <div class="row"><b>Standard Protocols</b><span class="txt">OpenID Connect, OAuth 2.0 and SAML 2.0</span><span class="where plain">/realms/{realm}/protocol/…</span></div>
-        <div class="row"><b>Adapters</b><span class="txt">Secure applications and services easily</span><span class="where plain"><a href="https://www.keycloak.org/downloads">Downloads › Client libraries</a></span></div>
-        <div class="row"><b>Clustering</b><span class="txt">For scalability and availability</span><span class="where plain"><a href="https://www.keycloak.org/guides">Guides › Server</a></span></div>
-        <div class="row"><b>High Performance</b><span class="txt">Lightweight, fast and scalable</span><span class="where plain"><a href="https://www.keycloak.org/guides">Guides › Server</a></span></div>
-        <div class="row"><b>Extensible</b><span class="txt">Customize through code</span><span class="where plain"><a href="https://www.keycloak.org/documentation">Server Developer guide</a></span></div>
-      </div>
     </div>
   </div>
 </section>
@@ -198,14 +164,22 @@
         <span class="addr addr--off">myclient</span>
         <span class="addr addr--off">account-console</span>
         <span class="addr addr--off">your next application</span>
+        <span class="addr addr--off">a service it calls</span>
       </div>
+      <dl class="server">
+        <div><dt>Standard Protocols</dt><dd>OpenID Connect, OAuth 2.0 and SAML 2.0</dd></div>
+        <div><dt>Adapters</dt><dd>Secure applications and services easily, <a href="https://www.keycloak.org/downloads">Downloads</a></dd></div>
+        <div><dt>Clustering</dt><dd>For scalability and availability</dd></div>
+        <div><dt>High Performance</dt><dd>Lightweight, fast and scalable</dd></div>
+        <div><dt>Extensible</dt><dd>Customize through code, <a href="https://www.keycloak.org/documentation">Server Developer guide</a></dd></div>
+      </dl>
       <div class="cmd">
-        <span class="addr">and it starts with one command</span>
+        <span class="addr">all of it starts with one command</span>
         <pre><code>docker run -p 127.0.0.1:8080:8080 -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin quay.io/keycloak/keycloak:26.8.2 start-dev</code></pre>
         <p class="then">→ localhost:8080. Version 26.8.2, read 10 Dec 2026</p>
       </div>
       <div class="actions">
-        <a class="btn btn--go" href="https://www.keycloak.org/getting-started/getting-started-docker">Get Started</a>
+        <a class="btn btn--go" href="https://www.keycloak.org/getting-started/getting-started-docker">Start it on Docker</a>
         <a class="btn" href="https://www.keycloak.org/downloads">Download</a>
       </div>
     </div>
@@ -229,6 +203,7 @@
       </nav>
     </div>
     <p class="legal">© Keycloak Authors 2026. © 2026 The Linux Foundation. All rights reserved. The Linux Foundation has registered trademarks and uses trademarks. For a list of trademarks of The Linux Foundation, please see our <a href="https://www.linuxfoundation.org/trademark-usage">Trademark Usage</a> page.</p>
+    <p class="legal">GitHub star count (38.3k) and version 26.8.2 read on 10 Dec 2026.</p>
     <p class="unofficial">Unofficial design concept. Not affiliated with Keycloak or the Cloud Native Computing Foundation.</p>
   </div>
 </footer>

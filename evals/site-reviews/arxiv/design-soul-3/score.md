@@ -165,10 +165,12 @@ Declined:
 | 3 | Eight type sizes on the first screen (13 to 17 in 1px steps) | — | Collapsed to six: 13, 15, 17, 20, 26, 68 |
 | 4 (after lint) | Same figure; consolidation 0.20, largest quiet 0.14 (the space is a band right of the tagline and around the Physics head, not one region) | density range 0.14: one texture, as a directory should be; the exception lives only in frame 1 | Margin counts cut (lint 54); tokens, 4px steps, focus and states fixed |
 
+| 5 (revision 1) | Clock still the figure, top-right; the tagline block lighter. The first screen now shows Physics through hep-th. Emptiness: one region below the form, to the left of the clock (consolidation 0.15; not chased) | 3.8 screens against 4.5 (draft) and 1.8 (old). Frame 2 now carries Mathematics and CS together; frames 3 and 4 of the draft merged into one; the last frame is the week band, a full-width line of seven days with the next in red, pairing visibly with frame 1's red 20:00. Longest pause : median 2.0 (was 1.3), density range 0.15 (was 0.14) | All of revision 1 |
+
 Readings against the list score: a list page has no turn, so the flat strip is expected; the exception is in frame 1 by design. Consolidation stays low because the first screen is a working form and a directory, not a composed poster; not chased.
 
 ## 7. Fresh eyes
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run, packet ready | | | Self-check in summary.md (reach frames 1-5, no single figure after frame 1, flat strip expected for a list, ending thin) |
+| 1 | stack | (1) bring the catalogue to about three frames with rhythm: wider sub-columns, the one-line archives as a compact two-column block, gaps scaled to section size; (2) make the last frame answer the first by redrawing the announcement cycle full width; (3) make the first screen's emptiness one shape: align the clock with a column below, close the band above Physics, restore the deadline sentence on the phone | the announcement clock | 1, 2 and 3 done (see Revision 1). Declined: a 'detailed description' link for Physics (the source has none), and icon navigation on the phone (four links fit; the Keep list carries them). The orphan in the one-liner block (5 + 4) is the real count |

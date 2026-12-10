@@ -1,6 +1,6 @@
 # SQLite home page: summary (round 3)
 
-**Fresh eyes: not run, packet ready** (`design-soul-3/critique/`). This page is a draft until the critique comes back.
+**Fresh eyes: one round.** The critic answered *poster*. I made its three changes except for two parts I declined, listed below. The draft captures are in `design-soul-3/draft/`. No second critic has seen the revision.
 
 ## Idea
 
@@ -20,10 +20,10 @@ Rules
 2. You use it like `fopen()`, not like a server (page 2: field and value rows).
 3. Because it is trusted like a file, it has 590 times as much test code as library code, drawn to scale, and every file since 2004 still opens (page 3).
 4. **Turn, page 4:** the background goes dark and the list shows where SQLite already is: every Android device, iPhone, Mac, browser and more.
-5. **Peak, page 5:** a full-bleed wall of `53 51 4c 69 ... 33 00 |SQLite format 3.|` with one line lit, around "Over one trillion SQLite databases are likely in active use."
-6. Silent beat (page 6): "SQLite source code is in the public domain and is free to everyone to use for any purpose." The ending (page 7) gives the blessing the source carries instead of a license, then the sponsors, then the release row again. The footer reads "end of file, offset 28672".
+5. **Peak, page 5 (offset 16384):** a full-bleed wall of `53 51 4c 69 ... 33 00 |SQLite format 3.|` with one line lit, around "Over one trillion SQLite databases are likely in active use."
+6. Page 6 (offset 20480) has the public-domain sentence, the blessing the source carries instead of a license, and the sponsors. Then comes the end of file (offset 24576), the quiet last screen: `$ sqlite3 ex1.db` at the headline's size, the command that creates your own file, then Download, then `^D`, the end-of-file key.
 
-The first and last frames make a pair: the header every database file starts with, and the blessing the source code offers in place of a license.
+The first and last frames make a pair: the sixteen bytes every database file begins with, and the command that makes yours.
 
 ## Kept, cut, merged
 
@@ -33,20 +33,45 @@ The first and last frames make a pair: the header every database file starts wit
 - Moved: the sponsors went from the first screen to the last. This lowers their prominence. The change is deliberate and counts as a loss.
 - Added from pages the home page already links to: fopen (About), testing (How SQLite Is Tested), most deployed, the blessing (Distinctive Features), Long Term Support.
 
+## Fresh eyes and revision
+
+The critic's word was **poster**. Its three changes:
+1. Make each page look like the bytes it claims to be.
+2. Make the end answer the opening.
+3. Close the hole after the peak and fix the sequence.
+
+The thing to protect was the fold headline. I left it unchanged.
+
+What I changed:
+- Page 3 is now a to-scale grid: one blue square for the library against 590 grey squares for the tests.
+- Page 2 is now a spec table with field, value and description heads.
+- Every gutter has a third line saying what the page holds.
+- The "Every…" list is in three groups by kind, at three sizes.
+- The repeated version block is cut. The page now ends on `sqlite3 ex1.db` and `^D` (both from cli.html).
+- The empty band is cut. Public domain, the blessing and the sponsors are now one page.
+- Page 5 is labelled.
+- The faults it listed are fixed: the logo box, the phone hex break, the blessing widow, the sponsor sizes, and the phone fold, which now reaches Download.
+
+What I declined:
+- Byte rows scaled by how many copies each item stands for. SQLite publishes no per-item counts, so it would need invented numbers.
+- A `CREATE TABLE` dump of the facts. It would be invalid SQL posing as code.
+- A Menu button on the phone. The two-row bar keeps every link visible.
+
 ## Pictures
 
 No generated pictures. Every picture is either type (the hex line, the byte wall, the 1-to-590 bar drawn to scale in CSS) or one of the owner's own files (the logo and the four sponsor logos). I chose not to generate any: the material is type.
 
 ## Builder and lint
 
-I used Hallmark 2.0.0 on its custom route. Its final lint gave: 0 FAIL, 0 WARN, 1 WAIVED (77: one sentence on page 2 with an empty right third), 1 ANSWERED (F2: "More Information..." is the owner's link text), 2 DISMISSED (23: the accent area is SQLite's own nav bar; 25: the silent beat is set at 28ch) and 4 NOTE (58: the page has 733 words against a budget of 450, because the copy is carried verbatim and Common Links alone is a fifth of it).
+I used Hallmark 2.0.0 on its custom route. After the revision the lint gives: 0 FAIL, 0 WARN, 5 WAIVED, 1 ANSWERED (F2), 1 DISMISSED (23: the accent area is SQLite's own nav bar) and 5 NOTE. The waived gates are 7b (pure white paper, SQLite's own ground), 77 (page 2 at a reading measure), 82 (the 590 squares, drawn to scale) and 64 (mono gutter). The notes cover the word budget, about 800 words because the copy is carried verbatim, and Hallmark's warning that four Reflex waivers amount to a house style.
 
 ## Not checked or unsure
 
 - Verdana is not installed here, so every capture shows the fallback, DejaVu Sans. On Windows and Mac visitors would see Verdana. I did not look at it rendered in Verdana.
+- The revision has not been seen by a second critic.
 - The section offsets (4096, 8192 ...) are a conceit built on the default page size. They are not a claim about any real file. A pedant might read them as one.
 - "Nothing to install, configure or administer" is my paraphrase of zeroconf.html, not a quotation.
 - The links point at sqlite.org paths taken from the live page. I did not click through them, except the ones I fetched for facts.
 - Search is a plain link to /search. It is not the live site's search box.
 - I did not test keyboard order by hand, beyond the lint's render tier.
-- The first screen's quiet area is modest (largest quiet rectangle 0.21). That is the price of keeping the full Common Links list where it was.
+- The first screen's quiet area is modest (largest quiet rectangle 0.23). That is the price of keeping the full Common Links list where it was.

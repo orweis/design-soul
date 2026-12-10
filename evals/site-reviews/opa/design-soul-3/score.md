@@ -81,7 +81,7 @@ Chosen, and what it did with the middle frame: A. Its middle frame took the dull
 - Limit: two families (Atkinson Hyperlegible Next for prose, Atkinson Hyperlegible Mono for anything a machine prints, including the display lines); no cards, no icons, no shadows, no gradients, no logo pictures but OPA's own; no tracked capitals or eyebrows; one dark ground only.
 - Signal (colour and its one meaning): green = holds / true. Its opposite, a brick red, = false / denied, and nothing else.
 - Voice, with one sentence in it: plain, present tense, the cadence of a policy comment. "Your software asks. OPA answers."
-- The one place the rules break: the peak (beat 5): the ground goes dark, the gutter stops, the code runs full width, and the denial is set at display size in red.
+- The one place the rules break: the peak (beat 5): the ground goes dark and the denial is set at display size in red, the only place a decision value is larger than the code that produced it. (Revision 1: the gutter now runs through the band; it no longer stops.)
 
 Where the idea reaches:
 
@@ -90,11 +90,11 @@ Where the idea reaches:
 | First screen | `default allow := false` is the headline, line 3 of the page's rule; the gutter starts at the mascot |
 | Section headings | each is a line of the rule in mono (`decoupled`, `in_memory`, `audited`), numbered in the gutter |
 | Break between sections | the line number advances; the gutter rule is the shared line through every boundary |
-| List or table row | the organisation names are rows of `data.adopters`-style list, one ruled mass; the examples index is a list of query → decision |
+| List or table row | the organisation names are one Rego set literal, `adopters := {…}`, on the gutter, gutter value `16`; no ruled table (revision 1) |
 | Buttons and links | buttons are written as what they evaluate: "Evaluate in the Playground"; focus shows a gutter-coloured outline; hover underlines |
 | Numbers and data | the only numbers are the example inputs (950, 1000); they are live inputs to the rule |
 | Pictures | none but the logo; code is the picture, flat and at true scale, every block captioned with its file name |
-| Quotations and proof | proof is set as data: CNCF status and names, no quotations (none sourced) |
+| Quotations and proof | proof is set as data: `cncf_status := "graduated"` and the adopters set; the CNCF mark (real file) in the footer; no quotations (none sourced) |
 | Footer | the closing brace `}` on the gutter, then legal lines |
 | Phone layout | gutter narrows to a 3px rule at the left edge with states above each line instead of beside |
 | Last screen | `allow if {` with the three ways in as its body, closed by `}` — the rule the first screen defaulted |
@@ -124,21 +124,21 @@ Source sections cut or merged, and why:
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 1–2 | promise | rule introduced: `default allow := false`; gutter lines 1–3, state false | the headline line of code, ~72px mono | right 40% and lower third | light | open | wide | 1.0 | gutter rule continues; line 4 `allow if {` sits at the bottom edge |
 | 2 | 3 | show | one real rule evaluated: input → conditions → decision; each condition's gutter mark live | the rule with three marked lines | right of the decision, below | light (paper-2 band inside the gutter) | dense | close | 1.3 | decision value `true` points down the gutter to line 5 |
-| 3 | 4 | orient | three conditions of the page's rule, each marked `true` | the three mono condition names stepping down | left, between steps (the stair) | light | open | medium | 1.0 | last condition's links; long gap |
-| 4 | 5a | (silent) | state undefined: a single line, no mark yet | one sentence | everything else | light | silent | wide | 0.6 | sentence's last word drops into the hard cut |
-| 5 | 5b | turn + peak | rule broken: gutter stops, code full width, denial at display size in red | the agent tool-call denials, display size | left of the denial, top band | dark | dense | close | 1.6 | hard cut back to light |
-| 6 | 6a | prove | data: CNCF, 16 names, KubeCon — a ruled list, gutter back | the ruled mass of names | right third | light | dense-ish | medium | 0.8 | rule lines continue into the last rule |
+| 3 | 4 | orient | three conditions of the page's rule, flush on one edge as the body of line 2's block, each marked `true`; block closed by `}` (rev. 1) | the evaluated block | right half | light | open | medium | 0.9 | `}` closes the block; short gap; hard cut |
+| 4 | 5a | (silent) | merged into the top of beat 5 (rev. 1): the docs sentence alone on the dark ground, the band's only heading | one sentence | everything else in the first band screen | dark | silent | wide | 0.6 | the sentence hangs over the tabs |
+| 5 | 5b | turn + peak | gutter continues in the band (light rule on dark); line 7 is the deny output, gutter value `deny` in red; denial at display size | the agent tool-call denials, display size | left of the denial, top band | dark | dense | close | 1.5 | hard cut back to light |
+| 6 | 6a | prove | data: `cncf_status := "graduated"`, `adopters := {…}` set literal (16), KubeCon line | the set literal | right third | light | dense | medium | 0.7 | gutter continues into the last rule |
 | 7 | 6b | return | `allow if {` answered: three ways in, closed by `}` | `allow if {` at the first screen's size | right half | light | open | wide | 1.0 | `}` sits on the gutter and ends it; footer below |
 
 Turn is beat: 5 (ground inverts, gutter stops, scale jumps)
 Peak is beat: 5 (the denial set large; the one place red is big)
-Silent beat: 4
+Silent beat: 4, now the opening screen of the dark band (rev. 1)
 First frame and last frame, as a pair: `default allow := false` (the rule with no body, nothing holds yet) ↔ `allow if { play_with_rego … }` (the body written; the rule is the visitor's to finish), both at the same size on the same gutter, the last closed by `}`.
 
 ### Space
 
 Grid: container 1312 wide; lines: gutter rule at x=200 (states right-aligned to x=176), content edge at x=240, a second edge at x=760 for the right-hand column (decision / supporting).
-Distance tiers (inside a unit / between units / between sections): 12px / 40px / 200–240px.
+Distance tiers (inside a unit / between units / between sections): 12px / 40px / 140px (rev. 1: was 200–240px; the critic read those gaps as dead floor).
 Type stance (one size / two far apart / calm headline) and the sizes: two far apart: display mono 72px (first and last frames; 96px for the denial at the peak) against 17/18px body and 15px mono; one middle size 28px for the condition names.
 First screen: figure = `default allow := false`; emptiness = right 40% and below; order of seeing: the line of code, the mascot at the top of the rule, the definition sentence and the Playground button.
 
@@ -148,6 +148,15 @@ Medium and line: none generated. The only picture is OPA's own logo file. Code b
 Palette: logo slate (oklch ≈ 46% 0.015 210 / 62% 0.025 215), paper, ink, green for true, brick for false.
 Crop and frame: code flat, true scale, captioned by file name; no window chrome.
 Never in them: faces, other organisations' logos, screenshots.
+
+## Revision 1 (after fresh eyes, round 1)
+
+Critic's word: composed ("only just: the middle, frames 3 to 5, still stacks"). Protect: the bookend `default allow := false` ↔ `allow if { … }` and the live demo.
+
+1. Spine through the band; close the first block. Taken. Score changed: the peak no longer stops the gutter; the rule break is now only ground + denial size/colour. `}` added after `audited`. The silent sentence becomes the band's only heading; "The same engine answers…" deleted. Deny messages: kept at display size beside the gutter (line 7, gutter value `deny` in red) rather than inside the 136px gutter column, where they would be 14px and lose the peak.
+2. Cut dead floor; one edge for the three conditions. Taken: section gap 220 → 140px, silent beat merged, stair removed, conditions flush.
+3. Replace the ruled table. Taken as `adopters := {"Allstate", …}` set literal with gutter value 16 (valid Rego). Sourcing captions rewritten as Rego comments in the page's voice. Duplicate CNCF sentence replaced at line 8 by `cncf_status := "graduated"`; the footer keeps the owner's legal wording and gets back the real CNCF mark file from openpolicyagent.org. Phone: helmet no longer clipped; `default` / `allow := false` breaks after the keyword, not at the operator; tab labels larger.
+Declined: snake_case note on `in_memory` (it is ordinary Rego naming; the other two are single words). Restoring search / Ask AI / video embed: out of scope for a concept page (search and AI are site services; embed would reproduce a real face).
 
 ## 6. Look again
 

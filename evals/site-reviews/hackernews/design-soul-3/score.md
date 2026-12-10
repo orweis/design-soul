@@ -152,6 +152,7 @@ None. Medium and line: not applicable. Never in them: n/a.
 | 1 | one comb of rows hung left; the bar a dark band on top; right 40% empty | row 28's note invisible: it had collapsed to one word per line and ran through the footer; page 3.1 screens (rows 50 px apart); usernames missing (parse bug) | fixed the parser; tightened tiers 3/11/26 to 2/8/22 and line height 1.35 to 1.2; gave the note a fixed 340 px width; cut the quote to two sentences; measure 800 to 760 |
 | 2 | same: one comb, emptiness right, bar first | 2 frames. Frame 1 is the comb; frame 2 carries the 40 px "988 points, ranked 28." beside the last rows, then "31. More", the orange rule and the footer. The peak is findable without reading. First frame opens on the orange bar, last on the orange rule. Density range 0.05: one texture, as a list should be, with the note as the one event | lint fixes (spacing tokens, z-index on the note, 12 px footer line, 32 px input, :active), 44 px-ish hit areas on the phone for arrows and ledger links |
 | 3 (final) | unchanged | unchanged; 1.9 screens against 1.3 before; phone 0 px overflow; the note sits in the column after row 28 on the phone | none |
+| 4 (revision 1) | the first screen now has two masses: the comb of rows and the large note at top right; quiet area smaller (largest quiet rectangle 0.36 to 0.11) because the right column now holds the house's notes | frame 1 now carries the peak; small orange ticks run down the right column in both frames (rows 11, 19, 21, 28); page 1.9 to 1.5 screens; about 24 rows above the fold (was 19); the difference from the draft is visible in the strip | the three changes above |
 
 Self-check (not fresh eyes; questions 2, 3, 6, 7 of critique.md, read cold from the strip and squint):
 - Reach: the aligned points column is visible in every row of both frames; nothing in either frame could be lifted onto another site except the footer links, which are Hacker News' own.
@@ -163,7 +164,7 @@ Self-check (not fresh eyes; questions 2, 3, 6, 7 of critique.md, read cold from 
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run, packet ready (`design-soul-3/critique/`) | | | |
+| 1 | restrained | 1. Move the ranking note to the first screen (rows 1 and 3) and carry marks down the right column; 2. bring back density (about 25 rows above the fold, no title cap); 3. fix the phone and the tail (one-line nav, author on the ledger line, unnumbered More, note on the phone) | the note's voice: plain claim in large type, sourced quote, dated numbers | all three made (see Revision 1); "rows that disagree most" replaced by "the five highest scores", since the former needs an invented measure |
 
 ## Revision 1 (after fresh eyes, round 1: "restrained")
 
@@ -180,5 +181,5 @@ Declined: nothing. Partly declined: the critic's "small mark beside each row who
 
 - True: every row value is from the 10:44 UTC read and the page says so twice (under row 31 and in the note). The two quoted sentences are verbatim from the FAQ. The note does not say why row 28 sits at 28. Logo is the site's own y18.svg file. No pictures.
 - Kept: bar, Y, nav order, login, beige sheet in white, Verdana, rank gutter, arrow, grey second line, visited grey, "discuss", "More", orange footer rule, footer links in order, search. Pipes in the second line retired, replaced by tab stops.
-- Readable: grey #6b6b6b on #f6f6ef is 4.91:1 (Hacker News' #828282 is 3.54:1). Orange is never text on beige. Focus: 2 px black outline, checked by tabbing. One h1 (visually hidden). Phone: no overflow; arrows and ledger links have enlarged hit areas (about 44 by 30 px), titles are full-width lines, but ledger links are still below 44 px tall. No motion.
-- Whole: renders from `after3/` (style.css, tokens.css, base.css, assets/y18.svg). No web font: Verdana where installed, DejaVu Sans here. Hallmark sloplint: 0 FAIL, 0 WARN, 45 WAIVED, 2 DISMISSED, 5 NOTE.
+- Readable: grey #6b6b6b on #f6f6ef is 4.91:1 (Hacker News' #828282 is 3.54:1). Orange is never text on beige. Focus: 2 px black outline, checked by tabbing. One h1 (visually hidden). Phone: no overflow; nav on one line (scrolls sideways if needed); arrows and ledger links have enlarged hit areas, ledger links still below 44 px tall; "by user" stays on the ledger line on short rows and wraps on long ones. No motion.
+- Whole: renders from `after3/` (style.css, tokens.css, base.css, assets/y18.svg). No web font: Verdana where installed, DejaVu Sans here. Hallmark sloplint after revision: 0 FAIL, 0 WARN, 44 WAIVED, 3 DISMISSED, 5 NOTE.

@@ -131,23 +131,23 @@ Source sections cut or merged, and why:
 | # | Sentence | Job | The idea here (motif state) | Figure | Emptiness | Ground | Density | View | Height | Hand-over |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 1–2 | promise | introduced: three dashed lines, two unnamed, one lit example | headline, left, 2 lines | right half above the lines, ~45% | night `#07071a` | open | wide | 1 | the dashed lines sit on the bottom edge and continue as beat 2's top |
-| 2 | 3 | show | one line, close: a dashed unknown line and below it the same line filled, each field labelled | the filled line at large size | left third, beside the heading | `#0d0e2c` | medium | close | 1.1 | the filled line's rule becomes beat 3's first rule |
-| 3 | 4 | orient | repeated: three kinds as three lines; agent line lit last | the three names, large | above, around the heading, ~40% | `#16173f` | open | medium | 1.2 | shared left edge and rule |
-| 4 | 4 | prove | under strain: many lines, compressed: customers, McLaren 100%, Gartner, Forrester, 8,000+ integrations | the number 100% | right margin strip | dusk `#221d55` | dense | medium | 0.9 | hard cut |
-| 5 | 5 | turn + peak | broken: the one refusal; red line edge to edge, the word "denied" larger than the headline | "denied" | everything above it, ~55% | daylight `#f5f4fa` (inversion, the hard cut) | silent-open | close | 1.3 | the red line's end leads into beat 6 |
-| 6 | 5 | pause | silent beat: one sentence, Okta's own | "No one can secure the agentic future alone." | all around | `#f5f4fa` | silent | wide | 0.8 | shared left edge |
-| 7 | 6 | show | resolved: three dated news lines, all lit | the three titles | right of heading | `#fbfbfd` | medium | medium | 0.8 | rule |
-| 8 | 6 | return | transformed: daylight register, every line lit except one dashed "you · not yet registered" with three actions | the dashed "you" line | above, ~50%, mirroring beat 1 | `#ffffff` | open | wide | 1 | rule into footer |
+| 2 | 3 | show | one line, close: the `?` record level with the headline, the filled record below it, each field labelled | the filled record at large size | left third under the headline | navy `#0d0e2c` (shared with beat 3) | medium | close | 1 | the filled record's rule becomes beat 3's first rule |
+| 3 | 4 | orient | repeated, as the register itself (revision 1): one table in the hero's columns; the agent row first, lit, largest; workforce and customer rows smaller beneath; example field values | the Agentic identity row | above the table, around the heading | navy `#0d0e2c` (same band as beat 2: distance separates them) | medium | medium | 1.2 | shared columns with beat 1 and beat 8 |
+| 4 | 4 | prove | under strain, compressed (revision 1): one quiet row of real customer logo files from okta.com, McLaren 100% in the display face, then three source lines (Gartner, Forrester, integrations) on the 64 edge | the number 100% | right margin strip | dusk `#221d55` | dense | medium | 0.9 | hard cut |
+| 5 | 5 | turn + peak | broken: the one refusal; red line edge to edge, the word "denied" larger than the headline; no disclaimer inside the record (revision 1) | "denied" | above it, and the half screen below it, which is now the silent beat | daylight `#f5f4fa` (inversion, the hard cut) | silent-open | close | 1.3 | the space below "Denied" leads into beat 7 on the same ground |
+| 6 | — | (merged, revision 1) | the silent sentence becomes the heading of beat 7, anchored on the 64 edge, above the Blueprint Alliance entry it belongs to | | | | | | 0 | |
+| 7 | 6 | show | resolved: "No one can secure the agentic future alone." as heading, then three news lines on the 64 edge, same grid as the register | the heading sentence | right of the heading | daylight `#f5f4fa` (same band as beat 5) | medium | medium | 1 | rule |
+| 8 | 6 | return | transformed: daylight register, every line lit except one dashed "you" line with three actions and the decision "Pending" (revision 1) | the dashed "you" line | above, ~50%, mirroring beat 1 | `#ffffff` | open | wide | 1 | rule into footer |
 | F | — | footer | the last register: platforms, help, legal, concept notice | Okta logo | right of the logo | night `#07071a` (the real logo file is white) | dense | wide | 0.4 | — |
 
 Footer note: Okta's logo file is white; the footer is a short night strip (`#07071a`) so the real file can be used, which also closes the day back into the night the page began in.
 
 Turn is beat: 5 (the ground inverts from dusk to daylight: the only hard cut; the page shows what the first screen held back, the decision).
 Peak is beat: 5 (the refusal: the rules break, red, full-bleed, largest type).
-Silent beat: 6, just after the peak.
+Silent beat: the lower half of beat 5, "Denied" alone on the daylight ground (revision 1: the separate sentence screen read as a hole; its sentence moved to head beat 7).
 First frame and last frame, as a pair: First: night, Okta's headline, dashed unnamed agent lines at the bottom, "no owner · no decision". Last: daylight, the same register at the same place on the screen, every line lit and owned, one dashed line left: "you · not yet registered", whose actions are Start a free trial, Talk to an expert, Expert webinars.
 
-Tempo check: ground travels one way (5 steps dark, cut, 4 light). Density: open, medium, open, dense, silent, silent, medium, open. View: wide, close, medium, medium, close, wide, medium, wide. Heights rise 1 → 1.1 → 1.2, compress to 0.9, release to 1.3. Dense beat 4 is followed by the release of beat 5.
+Tempo check (revision 1): grounds are now night, navy (beats 2 and 3), dusk, cut, daylight (beats 5 and 7), white: four steps instead of seven. Density: open, medium, medium, dense, silent, medium, open. Heights 1, 1, 1.2, 0.9, 1.3, 1, 1.
 
 ### Space
 

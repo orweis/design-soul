@@ -1,6 +1,6 @@
 # Summary: Project Gutenberg home page, round 3
 
-Status: **draft**. Fresh eyes: not run, packet ready (`design-soul-3/critique/`).
+Status: one round of fresh eyes (critic's word: **composed**), revised once. The draft captures are in `design-soul-3/draft/`.
 
 ## Idea
 
@@ -23,10 +23,11 @@ Rules
 5. Until finally the line reaches No. 1, the Declaration of Independence, typed by Michael Hart in 1971.
 6. Ever since, volunteers make the next number a page at a time, and that number has not been given yet.
 
-- Turn: beat 3, the ten most-downloaded books, set in catalogue order. The numbers drop from 80,0xx to 11 through 2,701, and the covers and numbers grow.
-- Peak: beat 5, No. 1 on the one dark screen. The silent beat ("Before all of them, one.") comes just before it.
-- The only hard cut is at the peak, not at the turn. That departs from `score.md`.
-- Ending: the same composition as the opening. "No." over an empty gold underline, with an empty dashed place on the line where a cover would stand, then "The next number has not been given yet" and the Distributed Proofreaders sentence.
+- Turn: beat 4, the silent "Before all of them, one." The count stops and a hard cut follows.
+  - In the draft the turn was beat 3. I moved it after revision, because the critic read the turn at beat 4.
+  - Beat 3 (the most-downloaded books in catalogue order, 11 to 2,701) is now the development.
+- Peak: beat 5, No. 1 on the one dark screen.
+- Ending: the same composition as the opening. "No." over six empty drawn digit cells at hero size, a drawn blank cover on the line, "The next number has not been given yet", the Distributed Proofreaders and Fix and improve lines, and Donate.
 
 ## Kept, cut, merged
 
@@ -49,12 +50,11 @@ Rules
 - **Retired:**
   - the PayPal button. Donate stays, and the donate page offers PayPal.
   - The About dropdown items are no longer on the first screen. They are reachable through About and the footer.
-- **Merged:**
-  - headline, notice and New Releases into the opening
-  - categories and checkmarks into one ledger
-  - help, volunteering, newsletter and audio into the ending
-  - links and social into the footer
-- **Reordered:** the categories now come before Most Popular, so that the turn sits just before the peak.
+- **Merged (after revision):**
+  - headline, notice, subjects and New Releases into the opening
+  - "How to help" into the ending caption
+  - Get Help, Newsletter, Audio Books, the four free statements, useful links and social links into the footer
+  - The two social columns are kept as separate headed groups ("Our social media" and "Feeds of new books"), side by side, so they no longer look duplicated.
 
 ## Pictures
 
@@ -64,7 +64,7 @@ Rules
 ## Builder
 
 - Hallmark 2.0.0, custom route (scaffolded with `theme.mjs scaffold --custom`). The stamp is in `after3/styles.css`.
-- Final sloplint: **2 FAIL, 4 REFLEX, 8 WARN**. Overrides:
+- Final sloplint after revision: **2 FAIL, 5 REFLEX, 8 WARN**. FAIL 58 now counts 226 words on the footer screen, which is all owner text that moved there. Overrides:
   - **FAIL 19, dash.** The dash is in the book title "Till death—" (No. 80,003). The title stays.
   - **FAIL 58, 178 words on one screen.** This is the ending: Distributed Proofreaders plus the three help columns, all the owner's own text carried from the old page. The Keep list wins.
   - **REFLEX 23, accent covers 10.5% of the first screen.** The gold "80,012" is the figure. Kept.
@@ -76,17 +76,30 @@ Rules
 
 ## Fresh eyes
 
-Not run, packet ready: `critique/{fold,full,mobile,squint,strip}.png`, `critique/before/` and `critique/brief.txt`.
+One round (`critique/round-1.md`). Word: **composed**. The thing to protect was the dark No. 1 spread, which is untouched.
 
-Self-check (not evidence):
-- Q2 Reach: the idea shows in every frame except the help columns in frame 6, which could be lifted onto any site.
-- Q3 Figure: frames 1, 3, 4 and 5 each have one dominant thing. Frame 2 (categories) and frame 6 (help) are flat.
-- Q6 Tempo: the turn and peak can be found in the strip without reading.
-- Q7 Ending: the last frame pairs with the first, but the blank number is a weak figure.
+1. **Land the ending at full size.**
+   - Done: the next number is shown as six empty drawn digit cells at the size of 80,012, with a drawn blank cover. The proofreader caption has Donate beside it, and the help columns moved to the footer.
+   - Declined: the specific "80,013". The next number is not known. 80,005 and 80,006 returned 404 on 2026-12-10, so numbers are skipped.
+2. **Run the count unbroken.**
+   - Done: the subjects moved to the right column of the first screen (below the number on the phone), and the value statements moved to the footer. Beats 1 to 4 are now one descent.
+   - The 79,824 / 80,012 contradiction is resolved in the caption, in true words: "Numbers are not a count: the library holds 79,824 books."
+3. **Captions and phone.**
+   - Done:
+     - the author is on its own italic, muted line
+     - the new-releases row is filled to the measure with 12 slots, adding the real No. 80,000 (Audubon)
+     - 80,006 and 80,005 are drawn as blanks with a dated note
+     - wider gaps for the four-digit numerals
+     - phone header: one row with logo, a Search toggle and Donate, then one scrolling menu row
+   - Declined: "no gap in the numbers", because the gap is real.
+   - Declined: the two-line title cap. Clamping hid title text under the author (Hallmark FAIL 73), and shortening titles would rewrite them.
+
+The strip went from 7 frames to 6. The ledger frame is gone, and the ending frame now shows a large blank number where there was a thin bar. The cost: the first screen's quiet area is smaller and scattered (consolidation 0.31 to 0.16), because the subjects now sit in the right column. No second critic round was run.
 
 ## Not checked
 
-- The page has not been through fresh eyes.
+- No second fresh-eyes round after the revision.
+- The phone Search toggle needs JavaScript. Without it, the form simply shows.
 - Screen reader pass not done.
 - Contrast was computed only by the lint (no failures). It was not measured by hand on the gold over the dark ground.
 - Not checked whether the downloaded covers may be reused off-site; they are PG's own images.

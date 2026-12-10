@@ -17,9 +17,9 @@
     "Until finally the line reaches No. 1, the Declaration of Independence, typed by Michael Hart in 1971.",
     "Ever since, volunteers make the next number a page a day, and it has not been given yet."
   ],
-  "turn": "beat 3 (third screen): the ten most-downloaded books set in catalogue order; numbers drop from five digits to 11...2,701, covers and numbers double in size",
+  "turn": "beat 4 (after revision): 'Before all of them, one.' The count stops in silence and the only hard cut follows. Beat 3 (most-downloaded in catalogue order, 11 to 2,701) is the development.",
   "peak": "beat 5: No. 1 on the only dark ground, number at poster scale, full-bleed line, the book shown as its plain text; preceded by the silent beat 'Before all of them, one.'",
-  "ending": "the opening's composition repeated empty: 'No.' over a blank gold underline and an empty dashed cover place on the line, 'The next number has not been given yet', then Distributed Proofreaders",
+  "ending": "the opening's composition repeated empty: 'No.' over six empty drawn digit cells at hero size and a drawn blank cover on the line, 'The next number has not been given yet', proofreaders and Donate; the page ends on it, help moved to the footer",
   "kept": [
     "real PG logo file, same corner and size",
     "both blue top bands with search, Donate, five menu items",
@@ -31,16 +31,16 @@
     "four checkmarks and Greg Newby link",
     "Get Help, How to Help, Newsletter, Audio Books lines",
     "useful links, social and feed links, footer links, ibiblio",
-    "stickers line"
+    "stickers line",
+    "subjects restored high on the first screen (right column)"
   ],
   "cut_or_merged": [
     "PayPal button retired; Donate carries it",
-    "headline + notice + New Releases merged into the opening",
-    "categories + checkmarks merged into one ledger",
-    "help, volunteering, newsletter, audio merged into the ending",
-    "useful links + social + feeds merged into footer",
-    "About dropdown items moved off the first screen (About page and footer)",
-    "Most Popular moved after categories to sit before the peak"
+    "headline + notice + subjects + New Releases into the opening",
+    "categories ledger removed from the middle (subjects to the first screen, free statements to the footer)",
+    "How to help merged into the ending caption",
+    "Get Help, Newsletter, Audio Books, useful links, social and feeds into the footer",
+    "About dropdown items reachable via About and the footer, not the first screen"
   ],
   "pictures": [
     {
@@ -50,16 +50,17 @@
     }
   ],
   "builder": "hallmark",
-  "lint": "sloplint --render final: 2 FAIL, 4 REFLEX, 8 WARN. Overrides: FAIL 19 (dash is in the book title 'Till death—'), FAIL 58 (178 words on the ending screen: owner's help/newsletter text, Keep list), REFLEX 23 (gold 80,012 is the figure, 10.5% of viewport), REFLEX 49b x3 (long owner link labels wrap), WARN 58/77 budgets dismissed as list/verbatim content, WARN 41 accent-ink vs accent never paired. Earlier run was 12 FAIL, 42 REFLEX; fixed spacing tokens, input edge, states, meta, quotes, accented heading spans, pure white.",
-  "fresh_eyes": "not run, packet ready",
-  "revision": "",
+  "lint": "sloplint --render after revision: 2 FAIL, 5 REFLEX, 8 WARN. Overrides: FAIL 19 (dash in the real title 'Till death—'), FAIL 58 (226 words on the footer screen, all owner text carried), REFLEX 23 (gold 80,012 is the figure, 9.6% of viewport), REFLEX 49b x4 (owner link labels wrap). WARN budgets dismissed as list/verbatim content. Draft run: 2 FAIL, 4 REFLEX; first run: 12 FAIL, 42 REFLEX.",
+  "fresh_eyes": "composed. Three changes: (1) land the ending at full size (ghost next number at hero size, drawn blank cover, proofreader caption with Donate, help columns to the footer); (2) run the count unbroken from frame 1 to 5 (subjects under the hero, value statements out of the middle, fix the 79,824 vs 80,012 contradiction); (3) typeset the captions (author on its own line, two-line titles, full new-releases row with no gap, room for four-digit numerals) and fix the phone header. Protect: the dark No. 1 spread.",
+  "revision": "Changed: (1) ending now shows 'No.' over six empty drawn digit cells at hero size plus a drawn blank cover; the caption with proofreaders, Fix and improve, LibriVox and Donate; Get Help, Newsletter, Audio and the free statements moved to the footer. (2) Categories ledger removed from the middle: subjects sit in the first screen's right column (after the number on the phone); the free statements go to the footer; the caption says 'Numbers are not a count: the library holds 79,824 books.' Beats 1 to 4 are one descent; turn re-marked as beat 4 (the silence before the hard cut). (3) Author on its own italic muted line; new-releases row filled to 12 slots with the real No. 80,000 added and 80,006/80,005 drawn as blanks with a dated note; wider numeral columns; phone header is one row (logo, Search toggle, Donate) plus a scrolling menu. Declined: the literal '80,013' (the next number is unknown; numbers are skipped, as 80,005/80,006 return 404); 'no gap' (the gap is real); the two-line title clamp (it hid text and triggered Hallmark FAIL 73; shortening titles would rewrite them). No. 1 frame untouched. Cost: first-screen consolidation fell from 0.31 to 0.16.",
   "not_checked": [
-    "fresh eyes critique",
+    "second fresh-eyes round after revision",
     "screen reader pass",
     "hand-measured contrast of gold on dark",
     "Hallmark hero review, finish review and log step",
     "reuse terms of the cover images off-site",
-    "fonts offline (fallback Georgia/system mono)"
+    "fonts offline (fallback Georgia/system mono)",
+    "phone search toggle needs JavaScript (the form shows without it)"
   ],
   "skill_notes": {
     "helped": [
@@ -67,14 +68,16 @@
       "'Choose by the middle frame' made me add the rule for non-book entries and give the help links a job in the ending",
       "The Keep list stopped me from choosing the plain-ASCII candidate, which would have cut the covers",
       "True list with sources caught that 79,824 is a count, not a catalogue number, so it must not wear the signal colour",
-      "The first/last frame pair produced the blank next-number ending, which I would not have invented otherwise"
+      "The first/last frame pair produced the blank next-number ending, which I would not have invented otherwise",
+      "critique.md's rule that a change needing an invented fact is declined made the ghost '80,013' into empty digit cells, and turned the 80,005/80,006 gap into evidence on the page instead of hiding it"
     ],
     "unclear_or_missing": [
       "idea.md's own example line is almost exactly this site ('The catalogue began at No. 1 and has not stopped → one shelf'), which made the 'find the idea' step feel pre-answered; unclear whether to avoid it or take it",
       "score.md says the only hard cut belongs to the turn and the peak sits at or after it; for a list page with an exception it is unclear whether turn and peak can be one beat. I split them and put the hard cut at the peak",
       "Kind 'list' vs narrative: the list section tells me there is no story, yet step 4 and the brief ask for six sentences, a turn and a peak. I did both",
       "The template's Space section sits in step 4 but space.md is to be read at step 5",
-      "No guidance on how a summary file should be written when a harness blocks writing .md reports"
+      "No guidance on how a summary file should be written when a harness blocks writing .md reports",
+      "Revising: when a critic's fix improves one reading but worsens another (subjects in the first screen cut consolidation from 0.31 to 0.16), there is no rule for which wins; I followed the critic"
     ],
     "ignored": [
       "Did not run Hallmark's hero review, finish review or theme.mjs log: they need fresh-context reviewers or add cost with no effect on the page",

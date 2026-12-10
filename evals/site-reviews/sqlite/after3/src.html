@@ -7,11 +7,12 @@
 <title>SQLite Home Page (unofficial design concept)</title>
 <style>
 /* Hallmark · shape: the database file, read a page at a time · genre: modern-minimal · theme: custom · job: visit · idea: "The home page reads like an SQLite database file: it opens on the header bytes and every section is the next page, labelled with its offset." · vibe: "plain, exact, addressed, unhurried, public domain"
- * paper: #fbfcfc (tinted toward SQLite blue) · accent: #044a64 (SQLite's own nav blue, meaning: you can go here) · display: Menlo / DejaVu Sans Mono (system, no web font) · body: Verdana (SQLite's own) · hero: the file header, offset 0 holds the sixteen bytes set large, offset 96 holds the release, Common Links kept on the right · nav: SQLite's own blue bar, carried · footer: end of file, offset 28672 · imagery: type only, plus the sponsors' own logo files · signature: the sixteen bytes every database file begins with
- * axes: light/mono/cool · posture: document · contrast: pass · fold: pass · v2.0.0 */
+ * paper: #ffffff (SQLite's own white ground, so the logo file sits on its own ground) · accent: #044a64 (SQLite's own nav blue, meaning: you can go here) · display: Menlo / DejaVu Sans Mono (system, no web font) · body: Verdana (SQLite's own) · hero: the file header, offset 0 holds the sixteen bytes set large, offset 96 holds the release, Common Links kept on the right · nav: SQLite's own blue bar, carried · footer: end of file, offset 28672 · imagery: type only, plus the sponsors' own logo files · signature: the sixteen bytes every database file begins with
+ * surface: absolute · axes: light/mono/cool · posture: document · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: H, the first screen keeps the full Common Links list beside the figure; kept on purpose (Keep list), the figure is set eight times the body size so it still wins the squint */
-/* Hallmark · dismissed 25 · the silent beat is one sentence set large at 28ch on purpose, a single statement and not running prose */
-/* Hallmark · waive 77 · page 2 and the silent beat hold one sentence at a reading measure beside an empty right third · the emptiness is the composition, the rows below carry the mass */
+/* Hallmark · waive 82 · the 590 squares on page 3 draw the library against its test code to scale · the number 590 is also set in type in the page 3 heading; the squares show the proportion a number cannot */
+/* Hallmark · waive 7b · paper is pure white, the ground SQLite has always used · the feather logo file carries its own white ground and showed as a box on a tinted paper */
+/* Hallmark · waive 77 · page 2 holds one sentence at a reading measure beside an empty right third · the emptiness is the composition, the rows below carry the mass */
 /* Hallmark · dismissed 23 · the accent area is SQLite's own blue navigation bar, carried from the live page as a Keep item */
 /* Hallmark · answered F2 · "More Information..." is the owner's link text, carried verbatim */
 /* Hallmark · dismissed 58 · the Common Links list and the owner's paragraph are carried verbatim; the score sets the length */
@@ -21,21 +22,21 @@
 @import url("./base.css");
 
 :root{
-  --gut: 168px;          /* line A to line B: the offset gutter */
-  --col-right: 270px;    /* line C: right column */
-  --t-unit: var(--space-xs);         /* inside a unit */
-  --t-row: var(--space-lg);         /* between rows */
-  --t-page: calc(var(--space-4xl) + var(--space-xl));       /* between pages of the file */
+  --gut: 168px;
+  --col-right: 270px;
+  --t-unit: var(--space-xs);
+  --t-row: var(--space-lg);
+  --t-page: calc(var(--space-4xl) + var(--space-xl));
   --mono: var(--font-display);
   --hair: 1px solid var(--color-rule);
 }
 body{font-size:16px;line-height:1.5}
 a{color:var(--color-accent)}
 a:hover{text-decoration-thickness:2px}
-.mono{font-family:var(--mono)}
+a:active{color:var(--color-ink)}
 
 /* chrome, carried from sqlite.org */
-.top{display:flex;justify-content:space-between;align-items:flex-end;padding:var(--space-xs) var(--space-xs) var(--space-xs)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;padding:var(--space-xs)}
 .top img{width:200px;height:auto}
 .motto{font-style:italic;text-align:right;line-height:1.3;margin:0 var(--space-2xs) var(--space-2xs) 0}
 .bar{background:var(--color-accent);border-radius:4px;margin:0 var(--space-xs);display:flex;flex-wrap:wrap;padding:0 var(--space-2xs)}
@@ -44,118 +45,135 @@ a:hover{text-decoration-thickness:2px}
 .bar a:focus-visible{outline-color:var(--color-accent-ink);outline-offset:-3px}
 .bar .search{margin-left:auto}
 
-/* the shape: a header row. gutter (offset, size) | description */
+/* the shape: a header row. gutter (address, size, what it holds) | description */
 .page{padding:0 var(--space-2xl)}
 .row{display:grid;grid-template-columns:var(--gut) minmax(0,1fr);border-top:var(--hair);padding-top:var(--space-sm)}
 .addr{font-family:var(--mono);font-size:13px;color:var(--color-muted);line-height:1.6;padding-right:var(--space-md)}
 .addr b{font-weight:400;color:var(--color-ink)}
+.addr i{font-style:normal;display:block;margin-top:var(--space-2xs);color:var(--color-ink-2)}
 .note{font-size:13px;color:var(--color-muted);margin-top:var(--t-unit)}
 .boundary{margin-top:var(--t-page)}
+.lead{font-family:var(--font-body);font-weight:400;font-size:clamp(28px,3vw,44px);line-height:1.18;max-width:22ch;letter-spacing:-0.01em}
+.lead code{font-family:var(--mono);font-size:.95em}
+.more{margin-top:var(--t-row);display:flex;flex-wrap:wrap;gap:var(--space-xs) var(--space-lg)}
 
-/* page 1, offset 0: the header */
-.p1{display:grid;grid-template-columns:minmax(0,1fr) var(--col-right);column-gap:var(--space-xl);margin-top:var(--space-lg)}
+/* page 1: the header */
+.p1{display:grid;grid-template-columns:minmax(0,1fr) var(--col-right);column-gap:var(--space-2xl);margin-top:var(--space-lg)}
 .magic{font-family:var(--mono);font-weight:400;font-size:clamp(40px,5vw,74px);line-height:1;letter-spacing:-0.03em;color:var(--color-ink);white-space:nowrap}
 .magic .nul{color:var(--color-muted)}
 .hexline{font-family:var(--mono);font-size:13px;color:var(--color-muted);margin-top:var(--space-sm)}
-.intro{max-width:62ch;margin-top:var(--t-row)}
-.intro p+p{margin-top:var(--space-xs)}
-.release{margin-top:var(--space-xl)}
+.hexline span{white-space:nowrap}
+.p1 .row+.row{margin-top:var(--space-lg)}
 .vnum{font-family:var(--mono);font-size:40px;line-height:1;color:var(--color-ink)}
 .rel-line{margin-top:var(--space-xs);display:flex;flex-wrap:wrap;gap:var(--space-sm);align-items:center}
 .btn{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--color-accent);color:var(--color-accent);text-decoration:none;padding:var(--space-2xs) var(--space-sm);border-radius:4px;background:var(--color-paper)}
 .btn:active{transform:translateY(1px)}
-a:active{color:var(--color-ink)}
-.night a:active{color:var(--color-night-ink)}
 .btn:hover{background:var(--color-accent);color:var(--color-accent-ink)}
 .btn.primary{background:var(--color-accent);color:var(--color-accent-ink)}
 .btn.primary:hover{background:var(--color-ink);border-color:var(--color-ink)}
+.jump{display:none}
+.intro{max-width:64ch}
 .links{border-top:var(--hair);padding-top:var(--space-sm);font-size:15px;line-height:1.55}
 .links h2{font-family:var(--font-body);font-size:15px;font-weight:700;margin-bottom:var(--space-xs)}
 .links ul{list-style:none;margin:0;padding:0}
 .links ul ul{padding-left:var(--space-md)}
-.links li.label{color:var(--color-ink)}
 
-/* page 2: field / value */
-.lead{font-family:var(--font-body);font-weight:400;font-size:clamp(28px,3vw,44px);line-height:1.18;max-width:20ch;letter-spacing:-0.01em}
-.lead code{font-family:var(--mono);font-size:.95em}
-.fields{margin:var(--space-xl) 0 0;display:grid;grid-template-columns:var(--gut) minmax(0,560px);row-gap:0}
-.fields dt{font-family:var(--mono);font-size:15px;color:var(--color-ink);padding:var(--space-sm) var(--space-md) var(--space-sm) 0;border-top:var(--hair)}
-.fields dd{margin:0;padding:var(--space-sm) 0;border-top:var(--hair)}
-.more{margin-top:var(--t-row);display:flex;flex-wrap:wrap;gap:var(--space-xs) var(--space-lg)}
+/* page 2: a spec table, like the file format's own header table */
+.spec{margin-top:var(--space-xl);border-collapse:collapse;width:100%;max-width:760px}
+.spec th{font-family:var(--mono);font-size:13px;font-weight:400;color:var(--color-muted);text-align:left;padding:0 var(--space-md) var(--space-xs) 0;border-bottom:2px solid var(--color-ink)}
+.spec td{padding:var(--space-sm) var(--space-md) var(--space-sm) 0;border-bottom:var(--hair);vertical-align:top}
+.spec td:first-child{font-family:var(--mono);font-size:15px;white-space:nowrap;width:9.5em}
+.spec td:nth-child(2){font-family:var(--mono);font-size:15px;white-space:nowrap;width:8.5em}
 
-/* page 3: under strain */
-.p3 .lead{max-width:24ch}
-.ratio{margin:var(--space-2xl) 0 0;position:relative}
-.bars{margin-left:var(--gut);margin-right:calc(-1 * var(--space-2xl))}
-.bar-lib{height:16px;width:max(2px,calc(100% / 590));background:var(--color-ink)}
-.bar-test{height:16px;background:var(--color-ink);margin-top:var(--space-xs)}
-.bar-k{display:grid;grid-template-columns:var(--gut) 1fr;font-family:var(--mono);font-size:13px;color:var(--color-muted);margin-top:var(--space-2xs)}
-.facts{display:grid;grid-template-columns:var(--gut) minmax(0,560px);margin-top:var(--space-xl)}
-.facts dt{font-family:var(--mono);font-size:22px;line-height:1.2;padding:var(--space-sm) var(--space-md) var(--space-sm) 0;border-top:var(--hair)}
-.facts dd{margin:0;padding:var(--space-sm) 0 var(--space-sm);border-top:var(--hair)}
+/* page 3: one square against 590 */
+.squares{display:flex;gap:var(--space-2xl);align-items:flex-start;margin-top:var(--space-xl)}
+.lib{flex:none;width:16px;aspect-ratio:1;background:var(--color-accent)}
+.grid590{flex:1;display:grid;grid-template-columns:repeat(59,minmax(0,1fr));gap:var(--space-2xs)}
+.grid590 i{aspect-ratio:1;background:var(--color-ink-2)}
+.sq-key{display:flex;gap:var(--space-2xl);margin-top:var(--space-sm);font-family:var(--mono);font-size:13px;color:var(--color-muted)}
+.sq-key span:first-child{flex:none;width:16px}
+.facts{margin:var(--space-2xl) 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-xl) var(--space-2xl);max-width:980px}
+.facts div{margin:0}
+.facts dt{font-family:var(--mono);font-size:28px;line-height:1.1}
+.facts dd{margin:var(--space-xs) 0 0}
 
-/* page 4 and 5: the turn and the peak, on night ground */
+/* pages 4 and 5: the turn and the peak, on night ground */
 .night{background:var(--color-night);color:var(--color-night-ink);margin-top:var(--t-page)}
 .night a{color:var(--color-night-link)}
+.night a:active{color:var(--color-night-ink)}
 .night .row{border-top-color:var(--color-night-rule)}
 .night .addr{color:var(--color-night-muted)}
-.night .addr b{color:var(--color-night-ink)}
+.night .addr b,.night .addr i{color:var(--color-night-ink)}
 .night .note{color:var(--color-night-muted)}
-.p4{padding:var(--space-3xl) var(--space-2xl) var(--space-3xl)}
-.p4 .lead{max-width:26ch}
-.where{list-style:none;padding:0;margin:var(--space-2xl) 0 0;font-size:clamp(22px,2.3vw,34px);line-height:1.32;columns:2;column-gap:var(--space-2xl)}
-.where li{break-inside:avoid;padding:var(--space-2xs) 0;border-top:1px solid var(--color-night-rule)}
-.where li.most{color:var(--color-night-muted)}
+.p4{padding:var(--space-3xl) var(--space-2xl)}
+.where{list-style:none;padding:0;margin:0}
+.where li{padding:var(--space-2xs) 0}
+.g-devices{margin-top:var(--space-2xl)}
+.g-devices li{font-size:clamp(28px,3.4vw,48px);line-height:1.15}
+.g-soft{margin-top:var(--space-xl);columns:2;column-gap:var(--space-2xl);max-width:900px}
+.g-soft li{font-size:clamp(18px,1.6vw,24px);break-inside:avoid}
+.g-most{margin-top:var(--space-lg)}
+.g-most li{font-size:18px;color:var(--color-night-muted)}
 
-/* the peak: the one place nothing is addressed and the bytes run edge to edge */
-.field{position:relative;overflow:hidden;padding:0 0 0;}
-.dump{font-family:var(--mono);font-size:26px;line-height:1.45;color:var(--color-night-byte);white-space:pre;margin:0;user-select:none}
+.dump{font-family:var(--mono);font-size:26px;line-height:1.45;color:var(--color-night-byte);white-space:pre;margin:0;user-select:none;overflow:hidden}
 .dump .on{color:var(--color-night-ink)}
-.band{background:var(--color-night);color:var(--color-night-ink);padding:var(--space-2xl) var(--space-2xl) var(--space-2xl) calc(var(--space-2xl) + var(--gut));border-top:1px solid var(--color-night-rule);border-bottom:1px solid var(--color-night-rule)}
+.band{background:var(--color-night);color:var(--color-night-ink);padding:var(--space-2xl);border-top:1px solid var(--color-night-rule);border-bottom:1px solid var(--color-night-rule)}
+.band .row{border-top:0;padding-top:0;max-width:1520px;margin:0 auto}
 .band .big{font-family:var(--font-body);font-weight:400;font-size:clamp(34px,5.4vw,84px);line-height:1.04;max-width:16ch;letter-spacing:-0.02em}
 .band .note{max-width:62ch;font-size:15px;margin-top:var(--space-md)}
 
-/* page 6: silent */
-.silent{min-height:78vh;display:grid;align-content:center}
-.silent p{max-width:28ch !important;font-size:clamp(28px,3.4vw,48px);line-height:1.1;letter-spacing:-0.01em}
-
-/* page 7: the source's header, answering the file's */
-.blessing{font-family:var(--mono);font-size:clamp(20px,2.4vw,34px);line-height:1.35;margin:0;white-space:pre-line}
+/* page 6: who may use it */
+.pd{font-size:clamp(28px,3vw,44px)}
+.blessing{font-family:var(--mono);font-size:clamp(18px,1.9vw,28px);line-height:1.4;margin:var(--space-2xl) 0 0;white-space:pre-line}
 .sponsors{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-xl) var(--space-2xl);margin-top:var(--space-lg)}
-.sponsors img{height:auto}
-.closing{margin-top:var(--space-3xl)}
+.sponsors img{width:auto}
+.s-bb{height:64px}.s-ex{height:34px}.s-nds{height:38px}.s-bt{height:40px}
+.sp{margin-top:var(--space-3xl)}
 
-footer{margin-top:var(--t-page);padding:0 var(--space-2xl) var(--space-xl)}
-.eof{display:grid;grid-template-columns:var(--gut) 1fr auto;border-top:2px solid var(--color-ink);padding-top:var(--space-sm);gap:0 var(--space-lg);align-items:start}
-.eof ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--space-2xs) var(--space-lg)}
-.eof .motto{margin:0}
+/* end of file */
+.eofrow{margin-top:var(--t-page);min-height:62vh;align-content:start}
+.cmd{font-family:var(--mono);font-weight:400;font-size:clamp(40px,5vw,74px);line-height:1;letter-spacing:-0.03em;margin-top:var(--space-3xl)}
+.cmd .p{color:var(--color-muted)}
+.eofrow .rel-line{margin-top:var(--space-xl)}
+.ctrl{font-family:var(--mono);font-size:clamp(20px,2vw,28px);margin-top:var(--space-3xl);color:var(--color-ink-2)}
+
+footer{padding:0 var(--space-2xl) var(--space-xl);margin-top:var(--section-gap-s)}
+.pd a,.rel-line a{white-space:nowrap}
+.foot{display:grid;grid-template-columns:var(--gut) 1fr auto;border-top:2px solid var(--color-ink);padding-top:var(--space-sm);gap:0 var(--space-lg);align-items:start}
+.foot ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--space-2xs) var(--space-lg)}
+.foot .motto{margin:0}
 .concept{margin-top:var(--space-lg);font-size:13px;color:var(--color-muted)}
 
 @media (max-width: 900px){
   :root{--gut:0px;--t-page:var(--space-3xl)}
   .page,.p4,footer{padding-left:var(--space-md);padding-right:var(--space-md)}
   .top{padding:var(--space-xs) var(--space-sm)}
-  .top img{width:150px}
+  .top img{width:130px}
   .motto{font-size:13px}
   .bar{margin:0;font-size:15px}
   .bar a{padding:var(--space-2xs) var(--space-xs)}
   .bar .search{margin-left:0}
   .row{grid-template-columns:minmax(0,1fr)}
   .addr{margin-bottom:var(--space-xs)}
-  .p1{grid-template-columns:1fr;row-gap:var(--space-2xl)}
-  .magic{font-size:clamp(30px,9.4vw,60px);white-space:normal}
-  .fields,.facts{grid-template-columns:1fr}
-  .fields dt,.facts dt{padding-bottom:0}
-  .fields dd,.facts dd{border-top:0;padding-top:var(--space-2xs)}
-  .ratio{margin-left:0}
-  .bars{margin-left:0;margin-right:calc(-1 * var(--space-md))}
-  .bar-k{grid-template-columns:1fr}
-  .where{columns:1}
+  .addr i{display:inline;margin:0}
+  .addr i::before{content:"  "}
+  .p1{grid-template-columns:minmax(0,1fr);row-gap:var(--space-2xl)}
+  .magic,.cmd{font-size:clamp(28px,9vw,56px);white-space:normal}
+  .vnum{font-size:32px}
+  .jump{display:inline}
+  .spec td:first-child{width:auto}
+  .spec td:nth-child(2){white-space:normal}
+  .squares{gap:var(--space-sm)}
+  .grid590{grid-template-columns:repeat(20,minmax(0,1fr));gap:var(--space-3xs)}
+  .lib{width:12px}
+  .sq-key span:first-child{width:12px}
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .g-soft{columns:1}
   .dump{font-size:14px}
   .band{padding:var(--space-lg) var(--space-md)}
-  .eof{grid-template-columns:1fr;row-gap:var(--space-md)}
+  .foot{grid-template-columns:minmax(0,1fr);row-gap:var(--space-md)}
   .sponsors{gap:var(--space-lg) var(--space-xl)}
-  .sponsors img{width:140px}
+  .s-bb{height:48px}.s-ex{height:26px}.s-nds{height:30px}.s-bt{height:30px}
 }
 
 .page,footer,.p4>.row,.top,.bar{max-width:1520px;margin-left:auto;margin-right:auto}
@@ -179,31 +197,35 @@ footer{margin-top:var(--t-page);padding:0 var(--space-2xl) var(--space-xl)}
 </nav>
 
 <main>
-<!-- page 1, offset 0: the header -->
+<!-- page 1 -->
 <section class="page" aria-labelledby="h-magic">
   <div class="p1">
     <div>
       <div class="row">
-        <div class="addr"><b>offset 0</b><br>16 bytes</div>
+        <div class="addr"><b>offset 0</b><br>16 bytes<i>the name</i></div>
         <div>
           <h1 id="h-magic" class="magic" aria-label="SQLite format 3: the sixteen bytes every SQLite database file begins with">SQLite format 3<span class="nul">\000</span></h1>
-          <p class="hexline" aria-hidden="true">53 51 4c 69 74 65 20 66 6f 72 6d 61 74 20 33 00</p>
-          <div class="intro">
-            <p>SQLite is a C-language library that implements a <a href="https://sqlite.org/footprint.html">small</a>, <a href="https://sqlite.org/fasterthanfs.html">fast</a>, <a href="https://sqlite.org/selfcontained.html">self-contained</a>, <a href="https://sqlite.org/hirely.html">high-reliability</a>, <a href="https://sqlite.org/fullsql.html">full-featured</a>, SQL database engine. SQLite is the <a href="https://sqlite.org/mostdeployed.html">most used</a> database engine in the world. SQLite is built into all mobile phones and most computers and comes bundled inside countless other applications that people use every day. <a href="https://sqlite.org/about.html">More Information...</a></p>
-            <p class="note">Every valid SQLite database file begins with these sixteen bytes. (<a href="https://sqlite.org/fileformat2.html">Database File Format</a>, section 1.3.1)</p>
-          </div>
+          <p class="hexline" aria-hidden="true"><span>53 51 4c 69 74 65 20 66</span>  <span>6f 72 6d 61 74 20 33 00</span></p>
+          <p class="note">Every valid SQLite database file begins with these sixteen bytes. (<a href="https://sqlite.org/fileformat2.html">Database File Format</a>, section 1.3.1)</p>
         </div>
       </div>
-      <div class="row release">
-        <div class="addr"><b>offset 96</b><br>4 bytes</div>
+      <div class="row">
+        <div class="addr"><b>offset 96</b><br>4 bytes<i>the version</i></div>
         <div>
           <p class="vnum" aria-label="Latest release, version number 3055000">3055000</p>
           <div class="rel-line">
             <span>Latest release: <a href="https://sqlite.org/releaselog/3_55_0.html">Version 3.55.0</a> (2026-12-07).</span>
             <a class="btn primary" href="https://sqlite.org/download.html">Download</a>
             <a class="btn" href="https://sqlite.org/chronology.html">Prior Releases</a>
+            <a class="jump" href="#h-common">Common Links below</a>
           </div>
           <p class="note">Offset 96 of every database header holds the version number of the library that last wrote the file.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="addr"><b>offset 100</b><br>the schema<i>what it is</i></div>
+        <div class="intro">
+          <p>SQLite is a C-language library that implements a <a href="https://sqlite.org/footprint.html">small</a>, <a href="https://sqlite.org/fasterthanfs.html">fast</a>, <a href="https://sqlite.org/selfcontained.html">self-contained</a>, <a href="https://sqlite.org/hirely.html">high-reliability</a>, <a href="https://sqlite.org/fullsql.html">full-featured</a>, SQL database engine. SQLite is the <a href="https://sqlite.org/mostdeployed.html">most used</a> database engine in the world. SQLite is built into all mobile phones and most computers and comes bundled inside countless other applications that people use every day. <a href="https://sqlite.org/about.html">More Information...</a></p>
         </div>
       </div>
     </div>
@@ -230,7 +252,7 @@ footer{margin-top:var(--t-page);padding:0 var(--space-2xl) var(--space-xl)}
             <li><a href="https://sqlite.org/cintro.html">Introduction</a></li>
             <li><a href="https://sqlite.org/c3ref/funclist.html">List of C-language APIs</a></li>
           </ul></li>
-        <li class="label">Other bindings:
+        <li>Other bindings:
           <ul>
             <li><a href="https://sqlite.org/tclsqlite.html">Tcl</a></li>
             <li><a href="https://sqlite.org/android">Android</a></li>
@@ -249,140 +271,140 @@ footer{margin-top:var(--t-page);padding:0 var(--space-2xl) var(--space-xl)}
   </div>
 </section>
 
-<!-- page 2, offset 4096 -->
+<!-- page 2 -->
 <section class="page boundary" aria-labelledby="h-fopen">
   <div class="row">
-    <div class="addr"><b>page 2</b><br>offset 4096</div>
+    <div class="addr"><b>page 2</b><br>offset 4096<i>how you use it</i></div>
     <div>
       <h2 id="h-fopen" class="lead">Think of SQLite not as a replacement for Oracle but as a replacement for <code>fopen()</code></h2>
-      <dl class="fields">
-        <dt>server</dt><dd>None. SQLite reads and writes directly to ordinary disk files.</dd>
-        <dt>setup</dt><dd>None. Nothing to install, configure or administer before it is used.</dd>
-        <dt>one file</dt><dd>A complete database, with multiple tables, indices, triggers and views, is contained in a single disk file.</dd>
-        <dt>any machine</dt><dd>Copy the file freely between 32-bit and 64-bit systems, big-endian and little-endian.</dd>
-        <dt>&lt; 900 KiB</dt><dd>The whole library, with all features enabled, depending on platform and compiler settings.</dd>
-        <dt>2<sup>48</sup> bytes</dt><dd>The largest database: 281 terabytes. The largest row: 1 gigabyte.</dd>
-        <dt>ACID</dt><dd>Transactions hold even if interrupted by a system crash or power failure.</dd>
-      </dl>
+      <table class="spec">
+        <thead><tr><th scope="col">field</th><th scope="col">value</th><th scope="col">description</th></tr></thead>
+        <tbody>
+          <tr><td>server</td><td>none</td><td>SQLite reads and writes directly to ordinary disk files.</td></tr>
+          <tr><td>setup</td><td>none</td><td>Nothing to install, configure or administer before it is used.</td></tr>
+          <tr><td>database</td><td>1 file</td><td>Multiple tables, indices, triggers and views, contained in a single disk file.</td></tr>
+          <tr><td>portability</td><td>any</td><td>Copy the file freely between 32-bit and 64-bit systems, big-endian and little-endian.</td></tr>
+          <tr><td>library</td><td>&lt; 900 KiB</td><td>With all features enabled, depending on platform and compiler settings.</td></tr>
+          <tr><td>max size</td><td>2<sup>48</sup> bytes</td><td>The largest database: 281 terabytes. The largest row: 1 gigabyte.</td></tr>
+          <tr><td>transactions</td><td>ACID</td><td>Even if interrupted by a system crash or power failure.</td></tr>
+        </tbody>
+      </table>
       <p class="note">From <a href="https://sqlite.org/about.html">About SQLite</a> and <a href="https://sqlite.org/zeroconf.html">Zero-Configuration</a>.</p>
       <p class="more"><a href="https://sqlite.org/features.html">Features</a><a href="https://sqlite.org/whentouse.html">When to use SQLite</a><a href="https://sqlite.org/quickstart.html">Getting Started</a><a href="https://sqlite.org/fiddle">Try it live!</a></p>
     </div>
   </div>
 </section>
 
-<!-- page 3, offset 8192 -->
-<section class="page boundary p3" aria-labelledby="h-tested">
+<!-- page 3 -->
+<section class="page boundary" aria-labelledby="h-tested">
   <div class="row">
-    <div class="addr"><b>page 3</b><br>offset 8192</div>
+    <div class="addr"><b>page 3</b><br>offset 8192<i>how it is tested</i></div>
     <div>
       <h2 id="h-tested" class="lead">The project has 590 times as much test code as library code</h2>
+      <figure style="margin:0" aria-label="One square for the library beside 590 squares of test code, drawn to scale">
+        <div class="squares" aria-hidden="true"><div class="lib"></div><div class="grid590">{{CELLS}}</div></div>
+        <figcaption class="sq-key"><span></span><span>The blue square is the library, about 155.8 KSLOC of C. Each grey square is the same amount again of tests and test scripts: 590 of them, 92,053.1 KSLOC in all. As of version 3.42.0 (2023-05-16), from <a href="https://sqlite.org/testing.html">How SQLite Is Tested</a>.</span></figcaption>
+      </figure>
+      <dl class="facts">
+        <div><dt>100%</dt><dd>branch test coverage, in an as-deployed configuration, from four independently developed test harnesses.</dd></div>
+        <div><dt>2004-06-18</dt><dd>Every release of SQLite 3 can read and write files created by the very first, version 3.0.0, from that day. The developers promise this for all future releases of SQLite 3.</dd></div>
+        <div><dt>2050</dt><dd>The developers intend to support SQLite through the year 2050, and make design decisions with that in mind.</dd></div>
+        <div><dt>LoC</dt><dd>SQLite database files are a recommended storage format of the US Library of Congress.</dd></div>
+      </dl>
+      <p class="more"><a href="https://sqlite.org/testing.html">How SQLite Is Tested</a><a href="https://sqlite.org/onefile.html">Single-file Cross-platform Database</a><a href="https://sqlite.org/lts.html">Long Term Support</a></p>
     </div>
   </div>
-  <figure class="ratio" aria-label="Drawn to scale: 155.8 thousand lines of library code against 92,053.1 thousand lines of test code">
-    <div class="bars">
-      <div class="bar-lib"></div>
-      <div class="bar-test"></div>
-    </div>
-    <figcaption>
-      <div class="bar-k"><span></span><span>The library, about 155.8 KSLOC of C, is the short mark. The tests and test scripts, 92,053.1 KSLOC, are the long one. Drawn to scale. As of version 3.42.0 (2023-05-16), from <a href="https://sqlite.org/testing.html">How SQLite Is Tested</a>.</span></div>
-    </figcaption>
-  </figure>
-  <dl class="facts">
-    <dt>100%</dt><dd>branch test coverage, in an as-deployed configuration, from four independently developed test harnesses.</dd>
-    <dt>2004-06-18</dt><dd>Every release of SQLite 3 can read and write database files created by the very first, version 3.0.0, from that day. The developers promise this for all future releases of SQLite 3.</dd>
-    <dt>2050</dt><dd>The developers intend to support SQLite through the year 2050, and make design decisions with that in mind.</dd>
-    <dt>LoC</dt><dd>SQLite database files are a recommended storage format of the US Library of Congress.</dd>
-  </dl>
-  <p class="more"><a href="https://sqlite.org/testing.html">How SQLite Is Tested</a><a href="https://sqlite.org/onefile.html">Single-file Cross-platform Database</a><a href="https://sqlite.org/lts.html">Long Term Support</a></p>
 </section>
 
-<!-- pages 4 and 5: the turn and the peak -->
+<!-- pages 4 and 5 -->
 <div class="night">
   <section class="p4" aria-labelledby="h-where">
     <div class="row">
-      <div class="addr"><b>page 4</b><br>offset 12288</div>
+      <div class="addr"><b>page 4</b><br>offset 12288<i>where it is</i></div>
       <div>
         <h2 id="h-where" class="lead">Billions and billions of copies of SQLite exist in the wild</h2>
-        <ul class="where">
+        <ul class="where g-devices">
           <li>Every Android device</li>
           <li>Every iPhone and iOS device</li>
           <li>Every Mac</li>
           <li>Every Windows 10/11 installation</li>
+        </ul>
+        <ul class="where g-soft">
           <li>Every Firefox, Chrome, and Safari web browser</li>
           <li>Every instance of Skype</li>
           <li>Every instance of iTunes</li>
           <li>Every Dropbox client</li>
           <li>Every TurboTax and QuickBooks</li>
           <li>PHP and Python</li>
-          <li class="most">Most television sets and set-top cable boxes</li>
-          <li class="most">Most automotive multimedia systems</li>
+        </ul>
+        <ul class="where g-most">
+          <li>Most television sets and set-top cable boxes</li>
+          <li>Most automotive multimedia systems</li>
         </ul>
         <p class="note">From <a href="https://sqlite.org/mostdeployed.html">Most Widely Deployed and Used Database Engine</a>, last updated 2026-04-21.</p>
       </div>
     </div>
   </section>
 
-  <section class="field" aria-labelledby="h-trillion">
+  <section aria-labelledby="h-trillion">
 <pre class="dump" aria-hidden="true">{{DUMP_TOP}}</pre>
     <div class="band">
-      <h2 id="h-trillion" class="big">Over one trillion SQLite databases are likely in active use.</h2>
-      <p class="note">The project’s own estimate: more than 4.0 billion smartphones in active use, each holding hundreds of SQLite database files. Every one of those files begins with the same sixteen bytes.</p>
+      <div class="row">
+        <div class="addr"><b>page 5</b><br>offset 16384<i>how many</i></div>
+        <div>
+          <h2 id="h-trillion" class="big">Over one trillion SQLite databases are likely in active use.</h2>
+          <p class="note">The project’s own estimate: more than 4.0 billion smartphones in active use, each holding hundreds of SQLite database files. Every one of those files begins with the same sixteen bytes.</p>
+        </div>
+      </div>
     </div>
 <pre class="dump" aria-hidden="true">{{DUMP_BOTTOM}}</pre>
   </section>
 </div>
 
-<!-- page 6, offset 20480: silent -->
-<section class="page boundary" aria-label="Public domain">
-  <div class="row silent">
-    <div class="addr"><b>page 6</b><br>offset 20480</div>
-    <p>SQLite <a href="https://sqlite.org/src">source code</a> is in the <a href="https://sqlite.org/copyright.html">public domain</a> and is free to everyone to use for any purpose.</p>
-  </div>
-</section>
-
-<!-- page 7, offset 24576: the source's header -->
-<section class="page" aria-labelledby="h-blessing">
+<!-- page 6 -->
+<section class="page boundary" aria-labelledby="h-pd">
   <div class="row">
-    <div class="addr"><b>page 7</b><br>offset 24576</div>
+    <div class="addr"><b>page 6</b><br>offset 20480<i>who may use it</i></div>
     <div>
-      <h2 id="h-blessing" class="note" style="margin:0 0 20px;font-size:15px;font-weight:400">Instead of a license, the SQLite source code offers a blessing:</h2>
+      <h2 id="h-pd" class="lead pd">SQLite <a href="https://sqlite.org/src">source code</a> is in the <a href="https://sqlite.org/copyright.html">public domain</a> and is free to everyone to use for any purpose.</h2>
       <p class="blessing">May you do good and not evil
 May you find forgiveness for yourself and forgive others
 May you share freely, never taking more than you give.</p>
-      <p class="note" style="max-width:62ch;margin-top:28px">Every author of SQLite code has signed an affidavit dedicating their work to the public domain; the originals are kept in a firesafe at the offices of Hwaci. Open-source, not open-contribution. Organizations that need a legal document can buy a <a href="https://sqlite.org/copyright.html">Warranty of Title</a>.</p>
-    </div>
-  </div>
-
-  <div class="row closing">
-    <div class="addr"><b>sponsors</b></div>
-    <div>
-      <p>SQLite is made possible in part by sponsors and <a href="https://sqlite.org/consortium.html">SQLite Consortium</a> members, including:</p>
-      <div class="sponsors">
-        <a href="https://www.techatbloomberg.com/"><img src="assets/bloomberg.png" alt="Bloomberg Engineering" width="186" height="75"></a>
-        <a href="https://www.expensify.com/"><img src="assets/expensify.png" alt="Expensify" width="190" height="42"></a>
-        <a href="http://www.nds-association.org/"><img src="assets/nds.png" alt="Navigation Data Standard" width="180" height="37"></a>
-        <a href="https://www.bentley.com/"><img src="assets/bentley.gif" alt="Bentley" width="184" height="45"></a>
+      <p class="note" style="max-width:62ch">Instead of a license, the SQLite source code offers this blessing. Every author has signed an affidavit dedicating their work to the public domain; the originals are kept in a firesafe at the offices of Hwaci. Open-source, not open-contribution. Organizations that need a legal document can buy a <a href="https://sqlite.org/copyright.html">Warranty of Title</a>.</p>
+      <div class="sp">
+        <p>SQLite is made possible in part by sponsors and <a href="https://sqlite.org/consortium.html">SQLite Consortium</a> members, including:</p>
+        <div class="sponsors">
+          <a href="https://www.techatbloomberg.com/"><img class="s-bb" src="assets/bloomberg.png" alt="Bloomberg Engineering" width="158" height="64"></a>
+          <a href="https://www.expensify.com/"><img class="s-ex" src="assets/expensify.png" alt="Expensify" width="153" height="34"></a>
+          <a href="http://www.nds-association.org/"><img class="s-nds" src="assets/nds.png" alt="Navigation Data Standard" width="186" height="38"></a>
+          <a href="https://www.bentley.com/"><img class="s-bt" src="assets/bentley.gif" alt="Bentley" width="164" height="40"></a>
+        </div>
       </div>
     </div>
   </div>
+</section>
 
-  <div class="row closing">
-    <div class="addr"><b>offset 96</b><br>4 bytes</div>
+<!-- end of file -->
+<section class="page" aria-labelledby="h-eof">
+  <div class="row eofrow">
+    <div class="addr"><b>end of file</b><br>offset 24576<i>your file</i></div>
     <div>
-      <p class="vnum">3055000</p>
+      <h2 id="h-eof" class="cmd"><span class="p">$ </span>sqlite3 ex1.db</h2>
+      <p class="note" style="max-width:62ch">From <a href="https://sqlite.org/cli.html">the command-line shell</a>: if the named file does not exist, a new database file with that name is created. It will begin with the same sixteen bytes.</p>
       <div class="rel-line">
-        <span>Latest release: <a href="https://sqlite.org/releaselog/3_55_0.html">Version 3.55.0</a> (2026-12-07).</span>
         <a class="btn primary" href="https://sqlite.org/download.html">Download</a>
-        <a class="btn" href="https://sqlite.org/chronology.html">Prior Releases</a>
+        <span>Version 3.55.0 (2026-12-07). <a href="https://sqlite.org/quickstart.html">Getting Started</a></span>
       </div>
+      <p class="ctrl" aria-label="Control-D">^D</p>
+      <p class="note">End the shell with your system’s End-Of-File character, usually Control-D.</p>
     </div>
   </div>
 </section>
 </main>
 
 <footer>
-  <div class="eof">
-    <div class="addr"><b>end of file</b><br>offset 28672</div>
+  <div class="foot">
+    <div class="addr"><b>sqlite.org</b></div>
     <ul>
       <li><a href="https://sqlite.org/about.html">About</a></li>
       <li><a href="https://sqlite.org/docs.html">Documentation</a></li>
