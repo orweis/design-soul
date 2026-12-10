@@ -91,9 +91,10 @@ h1 { font-weight: 900; font-size: clamp(2.75rem, 3.2vw + 1.2rem, 4.5rem); line-h
 /* The other eight: two columns, smaller cars */
 .more { padding-block: var(--space-3xl) var(--space-4xl); }
 .more h2 { font-weight: 900; font-size: var(--text-section); line-height: 1.02; letter-spacing: -0.02em; max-width: 20ch; }
-.offers-more { margin-top: var(--space-xl); grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-2xl); }
-.offers-more .offer:nth-last-child(2) { border-bottom: 1px solid var(--color-rule); }
-.offers-more .offer-link { grid-template-columns: minmax(0, 140px) minmax(0, 1fr) auto; }
+.offers-more { margin-top: var(--space-xl); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--space-2xl); }
+.offers-more .offer, .offers-more .offer:last-child { border: 0; }
+.offers-more .offer-link { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "car car" "name price" "terms terms"; padding: 0 0 var(--space-md); border-bottom: 1px solid var(--color-rule); }
+.offers-more .offer-car { max-width: 400px; }
 .offers-more .offer-price .num { font-size: clamp(2rem, 1vw + 1.4rem, 2.5rem); }
 
 /* Ling's slides: the one paisley band */
@@ -111,7 +112,7 @@ h1 { font-weight: 900; font-size: clamp(2.75rem, 3.2vw + 1.2rem, 4.5rem); line-h
 .slide-prices .num { color: var(--color-money); font-weight: 900; }
 
 /* Three ways in: Ling's own tiles, unequal */
-.ways { padding-block: var(--space-4xl) var(--space-3xl); }
+.ways { padding-block: var(--space-4xl); }
 .way-grid { margin-top: var(--space-xl); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto auto; gap: var(--space-lg) var(--gap-columns); }
 .way { display: grid; align-content: start; gap: var(--space-sm); color: var(--color-ink); text-decoration: none; }
 .way-electric { grid-row: span 2; }
@@ -122,7 +123,7 @@ h1 { font-weight: 900; font-size: clamp(2.75rem, 3.2vw + 1.2rem, 4.5rem); line-h
 .way:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
 
 /* The people: Ling's four statements as type */
-.people { background: var(--color-time); color: var(--color-time-ink); padding-block: var(--space-3xl); }
+.people { background: var(--color-time); color: var(--color-time-ink); padding-block: var(--space-4xl); }
 .people-in { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: start; }
 .people h2 { font-weight: 900; font-size: clamp(2.5rem, 3vw + 1.25rem, 4.75rem); line-height: 1; letter-spacing: -0.025em; max-width: 12ch; }
 .people-head p { margin-top: var(--space-lg); font-size: var(--text-lead); max-width: 48ch; }
@@ -132,18 +133,18 @@ h1 { font-weight: 900; font-size: clamp(2.75rem, 3.2vw + 1.2rem, 4.5rem); line-h
 .pledges dd { margin: var(--space-2xs) 0 0; font-size: var(--text-lg); max-width: 40ch; }
 
 /* Quiet: the questions */
-.faq { padding-block: var(--space-4xl) var(--space-2xl); }
+.faq { padding-block: var(--space-4xl); }
 .faq-in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-2xl); }
-.faq-list { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: var(--gap-columns); }
+.faq-list { margin: 0; padding: 0; list-style: none; }
 .faq-list li { break-inside: avoid; border-top: 1px solid var(--color-rule); }
-.faq-list a { display: block; padding-block: var(--space-md); color: var(--color-ink); font-size: var(--text-lg); text-decoration: none; }
+.faq-list a { display: block; padding-block: var(--space-md); color: var(--color-ink); font-size: var(--text-xl); font-weight: 600; text-decoration: none; }
 .faq-list a:hover { color: var(--color-money); text-decoration: underline; }
 .faq-list a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 /* Quiet: the makes */
-.brands { padding-block: var(--space-3xl) var(--space-4xl); }
+.brands { padding-block: var(--space-4xl); }
 .brands-lede { margin-top: var(--space-sm); color: var(--color-ink-2); font-size: var(--text-lead); }
-.brand-list { margin: var(--space-xl) 0 0; padding: 0; list-style: none; columns: 6 9rem; column-gap: var(--gap-columns); }
+.brand-list { margin: var(--space-xl) 0 0; padding: 0; list-style: none; columns: 5 10rem; column-gap: var(--gap-columns); }
 .brand-list a { display: block; padding-block: var(--space-2xs); color: var(--color-ink); font-size: var(--text-lg); font-weight: 600; text-decoration: none; }
 .brand-list a:hover { color: var(--color-money); text-decoration: underline; }
 .brand-list a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
@@ -187,7 +188,6 @@ h1 { font-weight: 900; font-size: clamp(2.75rem, 3.2vw + 1.2rem, 4.5rem); line-h
   .board-side { position: static; }
   .slide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .offers-more { grid-template-columns: minmax(0, 1fr); }
-  .offers-more .offer:nth-last-child(2) { border-bottom: 0; }
   h1 { max-width: 14ch; }
   .people-in, .faq-in { grid-template-columns: minmax(0, 1fr); }
   .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -200,7 +200,7 @@ h1 { font-weight: 900; font-size: clamp(2.75rem, 3.2vw + 1.2rem, 4.5rem); line-h
   .call-phone { font-size: var(--text-lg); }
   .call-wa { font-size: var(--text-xs); }
   .board { padding-top: var(--space-lg); }
-  .offer-link, .offers-more .offer-link { grid-template-columns: minmax(0, 120px) minmax(0, 1fr); grid-template-areas: "car price" "name name" "terms terms"; column-gap: var(--space-md); }
+  .offer-link { grid-template-columns: minmax(0, 120px) minmax(0, 1fr); grid-template-areas: "car price" "name name" "terms terms"; column-gap: var(--space-md); }
   .offer-price { text-align: right; }
   .slide-grid, .way-grid { grid-template-columns: minmax(0, 1fr); }
   .way-electric { grid-row: auto; }

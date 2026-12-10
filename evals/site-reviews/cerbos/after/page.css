@@ -2,6 +2,9 @@
  * paper: oklch(98.6% 0.004 85) · accent: oklch(84.5% 0.168 84) (the brand's own #ffc11e, from cerbos.dev CSS) · display: Archivo condensed 800 · body: Archivo · outlier: Fira Code for real policy and log text only (the site's own code face) · brand: Cerbos (spec 2026-12-10, fetched CSS) · hero: a split, words on paper, one real decision in the yellow gate, Cerbie on the seam · nav: edge-aligned mark with GitHub count, four links, two actions; menu under 60rem · footer: a mast with the wordmark over the site's own four link columns and the What is Cerbos paragraph · imagery: none; the product's own policy and log text, marks as served · signature: the decision line, who does what to what, then the answer block and its rule
  * axes: light/display-condensed/chromatic-yellow · posture: committed (the yellow field is the gate surface; the accent stays a signal elsewhere) · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P and H, the headline is the owner's category line, so the stance is carried by the real decision beside it; set the decision as large as the head so the eye reads both */
+/* Hallmark · dismissed 58 · the 2750 window holds the trimmed sally log entry, whose JSON keys are counted as words; prose in that window is under 60 words */
+/* Hallmark · dismissed 25 · blockquote p and .q-big p are two pull quotes of one to four sentences from named customers, set at display size where 22 to 34ch holds the line */
+/* Hallmark · answered F4 · Book a demo repeats in the closing yellow gate as the same action as the hero, not a second primary */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -109,13 +112,13 @@
 .code .line { display: block; padding-inline: var(--space-xs); margin-inline: calc(var(--space-xs) * -1); }
 .code .line.is-hit { background: var(--color-field); color: var(--color-field-ink); }
 .more { margin-top: var(--space-lg); }
-.more a { font-weight: 600; }
+.more a { font-weight: 600; display: inline-block; padding-block: var(--space-2xs); }
 
 /* every decision recorded */
 .record { padding-bottom: var(--section-gap-l); }
 .parts-sec { padding-top: var(--section-gap-l); }
 .record .container { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: start; }
-.record .code pre { font-size: var(--text-sm); }
+.record .code pre { font-size: var(--text-md); line-height: 1.75; }
 .facts { margin: var(--space-xl) 0 0; display: grid; gap: 0; }
 .facts div { padding-block: var(--space-md); border-top: 1px solid var(--color-rule); }
 .facts dt { font-weight: 600; }
@@ -160,7 +163,7 @@ blockquote footer b { color: var(--color-ink); font-weight: 600; }
 .foot ul a { text-decoration: none; display: inline-block; padding-block: var(--space-2xs); }
 .foot ul a:hover { text-decoration: underline; }
 .legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); color: var(--color-ink-2); }
-.legal a { color: var(--color-ink-2); }
+.legal a { color: var(--color-ink-2); display: inline-block; padding-block: var(--space-2xs); }
 
 /* ---------- narrow ---------- */
 @media (max-width: 60rem) {
@@ -170,9 +173,10 @@ blockquote footer b { color: var(--color-ink); font-weight: 600; }
   .hero .container { grid-template-columns: minmax(0, 1fr); min-height: 0; max-height: none; padding-inline: 0; }
   .hero-words { padding: var(--space-xl) var(--gutter) var(--space-2xl); }
   .gate { background: var(--color-field); padding: var(--space-3xl) var(--gutter) var(--space-2xl); }
-  .gate { padding-top: var(--space-3xl); }
+  .gate { padding-top: var(--space-2xl); }
   .seam { top: calc(var(--space-xl) * -1); left: auto; right: var(--gutter); transform: none; width: 72px; height: 72px; }
   .decision dd { font-size: var(--text-lg); }
+  .record .code pre { font-size: var(--text-sm); }
   .logos ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .route { grid-template-columns: minmax(0, 1fr); }
   .route li + li { border-inline-start: 0; border-top: 1px solid var(--color-rule); padding-inline-start: 0; }

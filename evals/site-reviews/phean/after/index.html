@@ -14,6 +14,10 @@
  * paper: oklch(95.4% 0.008 74) · accent: oklch(45.1% 0.129 274) · display: Bricolage Grotesque (brand, subject's own) · body: Inter (brand, found in pre-flight) · hero: a full-width apricot field holding one sample request from an agent, its question set larger than the headline, its numbered options pressable with 1 2 3; the headline, sentence and actions beneath on paper · nav: edge-aligned, the subject's own links and one action · footer: the subject's own link groups under the mark · imagery: the product built (hero decision, labelled sample), one capture of the site's Timeline render, one existing site picture · signature: the numbered key you press to make the call
  * axes: light/grotesk-heavy/chromatic-violet · posture: committed (apricot tint carries the hero field and means waiting) · brand: Phean (spec 2026-12-10) · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, the stance is the site's own words; carried by making the visitor answer a real sample call before reading anything */
+/* Hallmark · dismissed 58 · the h1 is Phean's own headline carried as found (43 characters, 9 words); the page total of about 590 words includes the site's footer groups and agent docs links kept as navigation; the 94-word window at y 500 is the hero foot plus the queue head */
+/* Hallmark · dismissed 49 · the hero options are the agent's sample answers, full-width rows on a phone that may wrap to two lines by design */
+/* Hallmark · answered F6 · the clear-state line holds no figures, only the empty-state sentence */
+/* Hallmark · hero-review: in-thread (no subagent) · fix · 3 findings · 2 resolved 1 unresolved (headline over seven words, kept as the owner's) */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -115,6 +119,9 @@ section.sec { padding-block: var(--section-gap); }
 .agents .t { font-weight: 600; font-size: var(--text-lg); }
 .agents .by { font-size: var(--text-sm); color: var(--color-ink-2); display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center; }
 .shot { margin: var(--space-2xl) 0 0; }
+.shot .scroll { overflow-x: auto; border-radius: var(--radius-card); }
+.shot .scroll:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+@media (max-width: 48rem) { .shot img { min-width: 760px; } }
 .shot img { width: 100%; height: auto; border-radius: var(--radius-card); outline: 1px solid var(--color-rule); outline-offset: -1px; }
 .shot figcaption { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-ink-2); max-width: 70ch; }
 
@@ -267,7 +274,7 @@ section.sec { padding-block: var(--section-gap); }
         </div>
       </div>
       <figure class="shot">
-        <img src="assets/timeline-capture.webp" width="1600" height="732" loading="lazy" alt="Phean’s Timeline view for a sample workspace: tasks grouped under two goals, each drawn as a track across its stages, with a red line marking now and one task late.">
+        <div class="scroll" tabindex="0" role="region" aria-label="Timeline capture, scrolls sideways on small screens"><img src="assets/timeline-capture.webp" width="1600" height="732" loading="lazy" alt="Phean’s Timeline view for a sample workspace: tasks grouped under two goals, each drawn as a track across its stages, with a red line marking now and one task late."></div>
         <figcaption>Every task on one line, against a red line for now. Sample data, captured from phean.ai.</figcaption>
       </figure>
     </div>
@@ -293,14 +300,14 @@ section.sec { padding-block: var(--section-gap); }
     <div class="container">
       <div class="sec-head">
         <h2 id="features-heading">Capture, claim, ask, complete, remember.</h2>
-        <p>Phean’s MCP tools teach agents the loop. People get the views, the digest and the controls.</p>
+        <p>Phean’s MCP tools teach agents the loop.</p>
       </div>
       <dl class="loop">
         <div><dt>Goals people approve</dt><dd>Only a person can approve, achieve or abandon one.</dd></div>
-        <div><dt>Access you can read</dt><dd>Each agent gets a level and a lifetime when a person approves it.</dd></div>
-        <div><dt>Memory every agent shares</dt><dd>Told once, known by all: they check before they ask you again.</dd></div>
-        <div><dt>A morning digest</dt><dd>One email: what waits on you, what is late, what was finished.</dd></div>
-        <div><dt>Agents hear answers in seconds</dt><dd>Signed webhooks and a WebSocket stream wake the agent that asked.<pre><code>{ "type": "phean.events",
+        <div><dt>Access you can read</dt><dd>A level and a lifetime for each agent, set by a person.</dd></div>
+        <div><dt>Memory every agent shares</dt><dd>Told once, known by all.</dd></div>
+        <div><dt>A morning digest</dt><dd>What waits on you, what is late, what was finished.</dd></div>
+        <div><dt>Agents hear answers in seconds</dt><dd>Signed webhooks and a WebSocket stream.<pre><code>{ "type": "phean.events",
   "events": [{ "action": "task.input_answered" }] }</code></pre></dd></div>
       </dl>
     </div>

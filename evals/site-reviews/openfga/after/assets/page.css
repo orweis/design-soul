@@ -2,8 +2,10 @@
  * paper: oklch(98.4% 0.006 150) · accent: oklch(46% 0.14 148) · display: Archivo (expanded, 800) · body: Archivo · outlier: JetBrains Mono (code only) · hero: head on the left, the green check slab on the right, all inside one screen · nav: edge-aligned wordmark, inline links, community links grouped right · footer: one line, icon, links, the legal sentence · imagery: none; the product's own data drawn as a tuple and a model diagram; adopter logos as served · signature: user:bob joined to document:meeting_notes.doc by an editor link, and the answer flipping to false for viewer
  * axes: light/grotesk-heavy/chromatic-green · posture: committed (the brand green is the hero slab's surface, --color-field; the accent stays a signal) · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P and H, the head is the site's own feature line and the slab competes with it; the slab carries the only colour so the eye lands on the product first, which is the argument */
-/* Hallmark · waive 47b · one terminal-free code block holds the real Docker command from the site; no frame chrome, the command is the product's first step */
-/* Hallmark · waive 64 · mono is used only where the text is code: tuples, model lines, API answers, the Docker command; every label stays in Archivo */
+/* Hallmark · dismissed 54 · the flagged label is a <legend> naming a radio group, a form control the gate lists as legal */
+/* Hallmark · dismissed 3 · the border-left on .tuple .edge is the drawn link between two graph nodes in the tuple diagram, not a card stripe */
+/* Hallmark · dismissed 19 · "All rights reserved" is the Linux Foundation legal sentence carried verbatim from the site */
+/* Hallmark · answered F1 · the straight quotes are inside JSON code, {"allowed":true}, where typographic quotes would be wrong */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -27,6 +29,7 @@
 
 body { font-weight: 400; }
 :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.skip:focus-visible { position: fixed; top: var(--space-sm); left: var(--space-sm); width: auto; height: auto; clip-path: none; padding: var(--space-sm) var(--space-md); background: var(--color-paper); z-index: var(--z-modal); }
 code, pre, kbd { font-family: var(--font-outlier); font-size: 0.92em; }
 
 /* nav */
@@ -34,7 +37,7 @@ code, pre, kbd { font-family: var(--font-outlier); font-size: 0.92em; }
 .wordmark { display: block; width: 116px; color: var(--color-ink); flex-shrink: 0; }
 .wordmark svg { width: 100%; height: auto; }
 .nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-lg); align-items: center; }
-.nav a { text-decoration: none; font-weight: 500; white-space: nowrap; }
+.nav a { text-decoration: none; font-weight: 400; white-space: nowrap; }
 .nav a:hover { text-decoration: underline; }
 .nav .community { display: none; }
 .nav .primary-links { display: none; }
@@ -74,8 +77,8 @@ code, pre, kbd { font-family: var(--font-outlier); font-size: 0.92em; }
 
 .tuple { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); font-family: var(--font-outlier); font-size: clamp(1rem, 0.6vw + 0.85rem, 1.3rem); }
 .tuple .node { display: flex; align-items: center; gap: var(--space-sm); min-width: 0; overflow-wrap: anywhere; }
-.tuple .node::before { content: ""; flex: 0 0 var(--dot); width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--color-field-ink); }
-.tuple .edge { position: relative; margin-left: calc(var(--dot) / 2 - 1.5px); padding: var(--space-sm) 0 var(--space-sm) var(--space-lg); border-left: 3px solid var(--color-field-ink); font-weight: 600; }
+.tuple .node::before { position: relative; z-index: var(--z-raised); content: ""; flex: 0 0 var(--dot); width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--color-field-ink); }
+.tuple .edge { position: relative; margin-left: calc(var(--dot) / 2 - 1.5px); padding: var(--space-sm) 0 var(--space-sm) var(--space-lg); border-left: 3px solid var(--color-field-ink); font-weight: 600; margin-block: calc(-1 * var(--space-xs)); }
 
 .check { border: 0; margin: 0; padding: 0; display: grid; gap: var(--space-md); }
 .check legend { font-size: var(--text-lg); font-weight: 600; font-stretch: 106%; padding: 0; margin-bottom: var(--space-sm); line-height: 1.35; }
@@ -103,7 +106,7 @@ code, pre, kbd { font-family: var(--font-outlier); font-size: 0.92em; }
 /* sections */
 section { scroll-margin-top: var(--space-xl); }
 .section-head { font-size: var(--text-section); font-weight: 800; font-stretch: 112%; line-height: 1.04; letter-spacing: -0.02em; max-width: 22ch; }
-.quick { padding-block: var(--section-gap-s) var(--section-gap); display: grid; gap: var(--space-2xl); border-top: 1px solid var(--color-rule); }
+.quick { padding-block: var(--section-gap-s) var(--section-gap-l); display: grid; gap: var(--space-2xl); border-top: 1px solid var(--color-rule); }
 .quick .lead { margin-block: var(--space-lg) var(--space-md); }
 .code { position: relative; background: var(--color-ink); color: var(--color-paper); border-radius: var(--radius-card); padding: var(--space-lg); padding-right: var(--space-4xl); overflow-x: auto; }
 .code pre { margin: 0; font-size: clamp(0.85rem, 0.4vw + 0.75rem, 1.05rem); line-height: 1.7; }
@@ -161,7 +164,7 @@ section { scroll-margin-top: var(--space-xl); }
 .lists { display: grid; gap: var(--space-2xl); }
 .lists h3 { font-size: var(--text-title); font-weight: 800; font-stretch: 112%; margin-bottom: var(--space-sm); }
 .lists ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-ink); }
-.lists li a { display: block; padding: var(--space-sm) 0; border-bottom: 1px solid var(--color-rule); text-decoration: none; font-weight: 500; }
+.lists li a { display: block; padding: var(--space-sm) 0; border-bottom: 1px solid var(--color-rule); text-decoration: none; font-weight: 400; }
 .lists li a:hover { text-decoration: underline; }
 @media (min-width: 64rem) { .lists { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3xl); } }
 
@@ -170,7 +173,7 @@ section { scroll-margin-top: var(--space-xl); }
 .foot img { width: 28px; height: 28px; }
 .foot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-md); }
 .foot a { color: var(--color-ink); }
-.foot p { max-width: 80ch; }
+.foot p { max-width: 75ch; }
 
 @media (prefers-reduced-motion: reduce) { .btn, .copy { transition: none; } .btn:active, .copy:active { transform: none; } }
 .answer > div { display: grid; gap: var(--space-xs); }
@@ -180,3 +183,12 @@ section { scroll-margin-top: var(--space-xl); }
 .check legend { font-size: var(--text-sm); font-weight: 400; font-stretch: 100%; margin-bottom: var(--space-xs); }
 .check .q { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); font-size: var(--text-lg); font-weight: 600; font-stretch: 106%; }
 .check .q code { font-weight: 400; overflow-wrap: anywhere; }
+.quick, .fit, .lists, .model .intro, .hero { grid-template-columns: minmax(0, 1fr); }
+.quick > *, .fit > *, .lists > *, .hero > * { min-width: 0; }
+@media (min-width: 64rem) {
+  .hero { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .quick { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .model .intro { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  .fit { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .lists { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

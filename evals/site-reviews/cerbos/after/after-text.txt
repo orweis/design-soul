@@ -1,0 +1,153 @@
+Cerbos: Authorization for Enterprise Software and AI
+file:///home/user/design-soul/evals/site-reviews/cerbos/after/index.html
+
+New: A CISO’s benchmark for authorization maturity. Download the ebook
+
+GitHub 4.7k
+Solutions
+Product
+Resources
+Pricing
+Try Cerbos
+Book a call
+Authorize every identity. Govern every action.
+
+Fine-grained, continuous authorization across applications, gateways, workloads and AI agents.
+
+Book a demo
+Try Cerbos
+Who
+sally
+principal, role USER
+Does
+view
+To what
+expense1
+resource kind expense
+Answer
+Allow
+"effect": "EFFECT_ALLOW"
+Because
+resource.expense.vdefault
+policy and version behind the decision
+
+A sample entry from Cerbos audit logs, with the exact policy and version behind the decision.
+
+What happens after login
+Your IdP authenticates.
+Your IGA provisions roles.
+Cerbos controls what identities are allowed to do
+at the moment decisions are enforced.
+Policies anyone can read
+
+Replace scattered if-statements with a single function call.
+
+Principal role
+user
+admin
+Action on a document
+read
+create
+Allow
+
+Rule 2 allows role user to read document.
+
+Try Cerbos playground
+
+document.yaml, a sample policy from cerbos.dev
+apiVersion: api.cerbos.dev/v1
+resourcePolicy:
+  resource: document
+  version: default
+  rules:
+    - actions:
+        - create
+      effect: EFFECT_ALLOW
+      roles:
+        - admin
+    - actions:
+        - read
+      effect: EFFECT_ALLOW
+      roles:
+        - user
+        - admin
+The same decision, as Cerbos logs it (trimmed)
+{
+  "principal": { "id": "sally", "roles": ["USER"] },
+  "resource": { "kind": "expense", "id": "expense1" },
+  "action": "view",
+  "effect": "EFFECT_ALLOW",
+  "policy": "resource.expense.vdefault"
+}
+Every decision, every action recorded
+Trace policy lineage
+See the exact policy, version, and release behind each decision.
+
+Audit-ready for SOC 2, ISO 27001, HIPAA, GDPR, NIS2, DORA, FedRAMP.
+
+One platform, four parts
+Cerbos Hub
+
+Policy Administration Point
+
+The control plane: policy authoring, testing, versioning, distribution.
+
+Cerbos Synapse
+
+Enrichment and Orchestration
+
+Enriches requests with identity, resource and relationship data.
+
+Cerbos PDP
+
+Policy Decision Point
+
+The open source engine that returns access decisions.
+
+< 1 ms decision time
+Cerbos PEP SDK
+
+Policy Enforcement Point
+
+SDKs for JS, Python, Go, Rust, Java and .NET.
+
+Why teams choose Cerbos
+
+“We rely on Cerbos to make authorization decisions across the whole mesh - millions of times a day. And it’s fast. We don’t even think about it anymore. It just works.”
+
+Rob Crowe, Principal Engineer, Utility Warehouse
+
+“Having to modify authorization is a five-minute job now. Having to troubleshoot authorization is a five-minute job.”
+
+Karen Kim, CEO, Human Managed
+The dog at the gate
+
+Cerberus decided whether you could pass. That is authorization, and it is the job we do.
+
+Book a demo
+See pricing
+
+Cerbos is an end-to-end enterprise authorization management platform for Zero Trust environments and AI-powered systems.
+
+Platform
+Architecture
+Cerbos PDP
+Cerbos Hub
+Cerbos Synapse
+Getting started
+Documentation
+Quickstart
+Playground
+Integrations
+Resources
+Success stories
+Blog
+Compare Cerbos
+OpenID AuthZEN standards
+Community
+Community Slack support
+GitHub
+© 2026 Cerbos.dev
+Terms of Service
+Privacy Policy
+Legal Documents
