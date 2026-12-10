@@ -124,7 +124,7 @@ Where the idea reaches:
 | Quotations and proof | Customers' marks in one still row on paper; analyst marks as entries with their line |
 | Footer | Full daylight; link groups as directory columns; the unofficial-concept line |
 | Phone layout | One-row header (logo, Search, Login, menu); the ground travel holds; images full width; entries stack name over status |
-| Last screen | The opening's headline answered, at the same size, on paper: "Every identity, out of the shadows." with the three offers as the entries |
+| Last screen | The opening's headline answered, at the same size, on paper: "Every identity out of the shadows" with the three offers as the entries |
 
 ## 4. The score
 
@@ -160,13 +160,13 @@ Reference blocks: customers' wall carried as one still row of real marks; produc
 | 6 | 5 | turn + peak | Rule broken: the only full-bleed picture; INACTIVE shown; signal blue ground | product view q4 full width (Aurora Auditor deactivated) | above and below the image, the ground | Okta blue #0131ff | open | close | 1.2 | the picture's light bottom fades into paper |
 | 7 | 6 | return | Daylight: the three kinds of identity as directory entries, all managed | three entries (Agents, Workforce, Customers) | right of the entries; above the heading | paper #fbfbfa (first light step: lavender wash #eef0ff) | open | wide | 0.8 | shared left edge |
 | 8 | 2/6 | prove | Named proof: marks, one number, two analysts | the row of six customers' marks | around the row; tall margin above | paper | dense | medium | 1 | McLaren number sits on the shared left edge |
-| 9 | 6 | decide (ending) | The opening answered on paper at the same weight: the headline restated, three offers as entries | headline "Every identity, out of the shadows." | right half | paper | open | wide | 0.9 | hands over to news below |
+| 9 | 6 | decide (ending) | The opening answered on paper at the same weight: the headline restated, three offers as entries | headline "Every identity out of the shadows" | right half | paper | open | wide | 0.9 | hands over to news below |
 | 10 | — | below the ending | News, three entries | entries | — | paper | dense | close | 0.5 | footer |
 
 Turn is beat: 6. Kind of turn: viewpoint, from watching the agent (questions 1 to 3: see, scope, log) to acting on it (deactivate). The headings stop asking and start answering here.
 Peak is beat: 6. Kind of peak: the one picture at full width, on the only Okta-blue ground.
 Silent beat: 5, the question "How do I respond?" alone on the first blue ground.
-First frame and last frame, as a pair, at the same weight: first, on near-black, "Bring agents out of the shadows" beside the agent directory with 4 active issues and two buttons; last, on paper, "Every identity, out of the shadows." at the same size and position, beside three entries (start a free trial, expert webinars, talk to an expert), the same two-column frame now lit.
+First frame and last frame, as a pair, at the same weight: first, on near-black, "Bring agents out of the shadows" beside the agent directory with 4 active issues and two buttons; last, on paper, "Every identity out of the shadows" at the same size and position, beside three entries (start a free trial, expert webinars, talk to an expert), the same two-column frame now lit.
 
 Tempo check: grounds step 1→6 dark to blue, then paper; density open/open/open/dense/silent/open/open/dense/open/dense; heights 1, 0.7, 1, 1, 0.6, 1.2, 0.8, 1, 0.9 (no three within a quarter of each other in a row: 1, 0.7, 1 — the 0.7 breaks it; 1, 1, 0.6 fine). Neighbours 2 and 3 share ground family and density but differ in view (wide/medium). Hard cuts: none added; each step is one shade.
 
