@@ -196,17 +196,17 @@ code, pre { font-family: var(--font-machine); }
 .code { padding-block: 130px 140px; }
 .code h2 { max-width: 13ch; }
 .code .body { margin-top: var(--tier-2); display: grid; gap: var(--space-md); color: var(--color-muted); max-width: 40ch; }
-.snips { display: grid; gap: var(--space-xl); }
+.snips { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
 .snip { margin: 0; }
 .snip figcaption { font-size: 0.875rem; color: var(--color-muted); margin-bottom: 10px; }
 .snip pre { margin: 0; font-size: 0.9375rem; line-height: 1.6; padding: var(--space-lg) 28px; background: var(--color-code); color: var(--color-code-ink); overflow-x: auto; }
 .snip.one pre { background: var(--color-accent); color: var(--color-white); font-size: 1.0625rem; }
-.pains { margin-top: 56px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px var(--space-xl); font-size: 0.9375rem; }
+.pains { margin-top: 56px; display: grid; min-width: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px var(--space-xl); font-size: 0.9375rem; }
 .pains p b { display: block; color: var(--color-ink); }
 .pains p { color: var(--color-muted); }
 
 /* 4. the first full gate */
-.decide { padding-block: 40px 140px; }
+.decide { padding-block: var(--space-xl) 140px; }
 .decide .lede { color: var(--color-muted); font-size: 1.125rem; max-width: 56ch; }
 .flow { margin-top: var(--space-3xl); }
 .flow .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; margin-bottom: 22px; }
@@ -227,7 +227,7 @@ code, pre { font-family: var(--font-machine); }
 .decide .after { margin-top: 36px; color: var(--color-muted); max-width: 52ch; }
 
 /* 5. behind the opening: the policy, shown large */
-.policy { padding-block: 40px 140px; }
+.policy { padding-block: var(--space-xl) 140px; }
 .policy .body { color: var(--color-muted); max-width: 56ch; font-size: 1.125rem; }
 .models { margin-top: var(--space-xl); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
 .models p b { display: block; color: var(--color-ink); }
@@ -268,6 +268,7 @@ code, pre { font-family: var(--font-machine); }
 .terms p b { display: block; color: var(--color-ink); font-size: 1.0625rem; margin-bottom: var(--space-2xs); }
 .terms p i { font-style: normal; font-family: var(--font-machine); color: var(--color-accent-text); margin-right: 10px; }
 .factory { margin-top: 120px; }
+.factory .terms { margin-top: var(--tier-2); }
 .factory .tagline { color: var(--color-refuse-text); font-weight: 600; font-size: 0.9375rem; margin-bottom: var(--space-sm); }
 .factory h3 { font-size: clamp(1.625rem, 1.4vw + 1rem, 2.25rem); line-height: 1.1; font-weight: 800; letter-spacing: -0.015em; max-width: 22ch; }
 .factory .acts { margin-top: var(--tier-2); }
@@ -347,9 +348,9 @@ code, pre { font-family: var(--font-machine); }
   .links, .tools .stars, .signin, .tools .toggle { display: none; }
   .top .row { height: 60px; gap: var(--space-sm); }
   .brand { font-size: 1.25rem; }
-  .demo { padding: 10px 12px; font-size: 0.875rem; }
+  .demo { padding: 10px var(--space-sm); font-size: 0.875rem; }
   .menu { display: block; position: relative; }
-  .menu summary { list-style: none; cursor: pointer; padding: 10px 12px; border: 1px solid var(--color-rule); font-size: 0.875rem; font-weight: 600; }
+  .menu summary { list-style: none; cursor: pointer; padding: 10px var(--space-sm); border: 1px solid var(--color-rule); font-size: 0.875rem; font-weight: 600; }
   .menu summary::-webkit-details-marker { display: none; }
   .menu .panel { color: var(--color-ink); position: absolute; right: 0; top: 50px; width: min(86vw, 320px); background: var(--color-paper-2); padding: 18px 22px; display: grid; gap: var(--space-sm); z-index: var(--z-dropdown); }
   [data-theme="light"] .menu .panel { background: var(--color-white); color: var(--day-ink); }
@@ -364,7 +365,7 @@ code, pre { font-family: var(--font-machine); }
   .edge .paint { position: relative; left: auto; height: 240px; }
   .edge .paint img { object-position: 50% 28%; }
   .edge .gate { position: relative; --at: 30%; --gap: 40%; }
-  .edge .words { width: auto; margin-left: 0; padding: 28px var(--gutter) 24px; }
+  .edge .words { width: auto; margin-left: 0; padding: 28px var(--gutter) var(--space-lg); }
   .edge h1 { font-size: 2.375rem; }
   .edge .lede { font-size: 1.125rem; margin: var(--space-md) 0 var(--space-lg); }
   .edge .asked { position: static; padding: 0 var(--gutter) var(--space-xl); display: block; }

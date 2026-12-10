@@ -220,7 +220,7 @@ a:active, button:active { opacity: 0.8; }
 
 /* revision 1 */
 body { font-feature-settings: "salt" 1; }
-.holdings { grid-column: 9 / 13; padding-top: 40px; }
+.holdings { grid-column: 9 / 13; padding-top: var(--space-xl); }
 .hh { font-size: 1rem; font-weight: 700; margin-bottom: var(--space-md); }
 .holdings ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); }
 .holdings a { display: grid; grid-template-columns: 22px 72px minmax(0, 1fr); gap: var(--space-sm); align-items: baseline; color: var(--color-ink); text-decoration: none; }
@@ -235,9 +235,9 @@ body { font-feature-settings: "salt" 1; }
 .holdings .web .k { grid-column: 1 / -1; font-size: 1.125rem; color: var(--color-ink); }
 .asof { font-size: 0.875rem; color: var(--color-muted); margin-top: var(--space-md); }
 
-.mini { display: inline-grid; grid-template-columns: repeat(31, 6px); gap: 2px; align-items: end; height: 22px; margin-left: auto; align-self: end; }
-.mini i { display: block; background: var(--c-bar-quiet); min-height: 1px; }
-.mini i.on { background: var(--now); min-height: 22px; }
+.mini { display: inline-grid; grid-template-columns: repeat(31, 6px); gap: var(--space-3xs); align-items: end; height: 22px; margin-left: auto; align-self: end; }
+.mini span { display: block; background: var(--c-bar-quiet); min-height: 1px; }
+.mini span.on { background: var(--now); min-height: 22px; }
 .yh { align-items: end; }
 
 .ranked { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); }
@@ -281,7 +281,7 @@ body { font-feature-settings: "salt" 1; }
   .holdings a { grid-template-columns: 22px 60px minmax(0, 1fr); gap: var(--space-xs); }
   .holdings .web .n { font-size: 3rem; }
   .mini { display: none; }
-  .ranked a { grid-template-columns: 40px minmax(0, 1fr) 96px; grid-template-rows: auto auto; column-gap: var(--space-sm); row-gap: 4px; }
+  .ranked a { grid-template-columns: 40px minmax(0, 1fr) 96px; grid-template-rows: auto auto; column-gap: var(--space-sm); row-gap: var(--space-2xs); }
   .ranked .pic { width: 40px; height: 40px; grid-row: 1 / 3; }
   .ranked .cbar { grid-column: 2 / 4; grid-row: 2; height: 8px; }
   .ranked .ct { grid-column: 3; grid-row: 1; font-size: 0.9375rem; }

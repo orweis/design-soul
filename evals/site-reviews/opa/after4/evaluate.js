@@ -9,8 +9,10 @@
       headers: { 'content-type': 'text/plain;charset=UTF-8' },
       body: JSON.stringify({ rego: query, input: input, data: {}, rego_modules: { 'module.rego': module } })
     }).then(function (r) {
-      if (!r.ok) throw new Error('status ' + r.status);
-      return r.json();
+      return r.json().then(function (j) {
+        if (!r.ok) throw new Error((j && j.message) || ('status ' + r.status));
+        return j;
+      });
     }).then(function (j) {
       if (!j.result || !j.result.length) return undefined;
       return j.result[0].expressions[0].value;
@@ -22,43 +24,109 @@
     return JSON.stringify(v).replace(/":/g, '": ').replace(/,"/g, ', "');
   }
 
-  // 1. The payments policy in the first screen
-  var payForm = document.getElementById('pay-form');
-  var payOut = document.getElementById('pay-out');
-  var payHint = document.getElementById('pay-hint');
-  var payRego = document.getElementById('pay-rego').textContent;
-
-  function payInput() {
-    return {
-      account: { state: document.getElementById('pay-state').value },
-      user: { risk_score: document.getElementById('pay-risk').value },
-      transaction: { amount: Number(document.getElementById('pay-amount').value) }
-    };
+  function queryFor(module) {
+    var m = /^\s*package\s+([A-Za-z_][\w.]*)/m.exec(module);
+    return m ? 'data.' + m[1] : 'data';
   }
 
-  payForm.addEventListener('input', function () {
-    payOut.dataset.stale = 'true';
-    payHint.textContent = 'The input changed. Evaluate to ask OPA again.';
+  // Highlighting by weight and one slate tone: keywords heavier, strings and numbers slate, comments muted.
+  var KW = /\b(package|import|default|if|else|contains|some|every|in|not|with|as)\b/;
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function highlight(src) {
+    var out = '';
+    var re = /(#[^\n]*)|(\$?"(?:[^"\\\n]|\\.)*")|(`[^`\n]*`)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][\w]*)|([\s\S])/g;
+    var m;
+    while ((m = re.exec(src))) {
+      if (m[1]) out += '<span class="tk-c">' + esc(m[1]) + '</span>';
+      else if (m[2] || m[3]) out += '<span class="tk-s">' + esc(m[2] || m[3]) + '</span>';
+      else if (m[4]) out += '<span class="tk-n">' + m[4] + '</span>';
+      else if (m[5]) out += KW.test(m[5]) && m[5].match(KW)[0] === m[5] ? '<span class="tk-k">' + m[5] + '</span>' : m[5];
+      else out += esc(m[6]);
+    }
+    return out;
+  }
+  document.querySelectorAll('pre.rego:not(.hl), pre.json').forEach(function (p) {
+    p.innerHTML = highlight(p.textContent);
   });
 
-  payForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    payOut.dataset.busy = 'true';
-    var btn = document.getElementById('pay-eval'); btn.disabled = true;
-    evaluate('data.payments', payInput(), payRego).then(function (v) {
-      payOut.textContent = pretty(v);
-      payOut.dataset.kind = v && v.allow ? 'allow' : 'deny';
-      payHint.textContent = v && v.allow ? 'Allowed. Your service goes ahead.' : 'Refused. Your service stops here.';
-    }).catch(function () {
-      payHint.textContent = 'The Rego Playground could not be reached. Open the policy in the Playground instead.';
-    }).finally(function () {
-      delete payOut.dataset.busy;
-      btn.disabled = false;
-      delete payOut.dataset.stale;
+  // Editable policies: a textarea over a highlighted copy
+  document.querySelectorAll('.editor').forEach(function (ed) {
+    var ta = ed.querySelector('textarea');
+    var pre = ed.querySelector('pre.hl');
+    function sync() { pre.innerHTML = highlight(ta.value) + '\n'; }
+    ta.addEventListener('input', sync);
+    ta.addEventListener('keydown', function (e) {
+      if (e.key === 'Tab' && !e.shiftKey) {
+        e.preventDefault();
+        var s = ta.selectionStart;
+        ta.setRangeText('\t', s, ta.selectionEnd, 'end');
+        sync();
+      }
     });
+    sync();
   });
 
-  // 2. The agent's tool calls at the peak
+  function wire(cfg) {
+    var form = document.getElementById(cfg.form);
+    var out = document.getElementById(cfg.out);
+    var hint = document.getElementById(cfg.hint);
+    var rego = document.getElementById(cfg.rego);
+    var btn = document.getElementById(cfg.button);
+    function stale() {
+      out.dataset.stale = 'true';
+      hint.textContent = 'The request changed. Evaluate to ask OPA again.';
+    }
+    form.addEventListener('input', stale);
+    rego.addEventListener('input', stale);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      out.dataset.busy = 'true';
+      btn.disabled = true;
+      var module = rego.value;
+      evaluate(queryFor(module), cfg.input(), module).then(function (v) {
+        out.textContent = pretty(v);
+        var allowed = v === true || (v && v.allow === true);
+        out.dataset.kind = allowed ? 'allow' : 'deny';
+        hint.textContent = cfg.say(v, allowed);
+      }).catch(function (err) {
+        out.textContent = 'error';
+        out.dataset.kind = 'deny';
+        hint.textContent = 'OPA could not evaluate this: ' + err.message;
+      }).finally(function () {
+        delete out.dataset.busy;
+        delete out.dataset.stale;
+        btn.disabled = false;
+      });
+    });
+  }
+
+  // 1. The payments policy in the first screen
+  wire({
+    form: 'pay-form', out: 'pay-out', hint: 'pay-hint', rego: 'pay-rego', button: 'pay-eval',
+    input: function () {
+      return {
+        account: { state: document.getElementById('pay-state').value },
+        user: { risk_score: document.getElementById('pay-risk').value },
+        transaction: { amount: Number(document.getElementById('pay-amount').value) }
+      };
+    },
+    say: function (v, allowed) {
+      if (v === undefined) return 'Undefined: no rule matched and there is no default.';
+      return allowed ? 'Allowed. Your service goes ahead.' : 'Refused. Your service stops here.';
+    }
+  });
+
+  // 2. The visitor's own policy at the end
+  wire({
+    form: 'mine-form', out: 'mine-out', hint: 'mine-hint', rego: 'mine-rego', button: 'mine-eval',
+    input: function () { return {}; },
+    say: function (v, allowed) {
+      if (v === undefined) return 'Undefined: no rule matched and there is no default.';
+      return allowed ? 'Allowed. Your rule matched an empty input.' : 'Nothing is allowed until a rule says so.';
+    }
+  });
+
+  // 3. The agent's tool calls at the peak
   var agentForm = document.getElementById('agent-form');
   var agentOut = document.getElementById('agent-out');
   var agentEmpty = document.getElementById('agent-empty');
@@ -79,7 +147,6 @@
   }
 
   agentForm.addEventListener('input', function () { agentOut.dataset.stale = 'true'; });
-
   agentForm.addEventListener('submit', function (e) {
     e.preventDefault();
     evaluate('data.coding.tools.deny', agentInput(), agentRego).then(function (v) {
@@ -90,6 +157,7 @@
         li.textContent = r;
         agentOut.appendChild(li);
       });
+      agentEmpty.textContent = 'An empty set. The harness runs the tools.';
       agentEmpty.hidden = reasons.length > 0;
     }).catch(function () {
       agentEmpty.hidden = false;
@@ -97,12 +165,15 @@
     }).finally(function () { delete agentOut.dataset.stale; });
   });
 
-  // 3. Light and dark
+  // 4. Light and dark
+  var buttons = document.querySelectorAll('.theme');
   function setTheme(t) {
     document.documentElement.dataset.theme = t;
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false'); });
     try { localStorage.setItem('opa-theme', t); } catch (err) {}
   }
-  document.querySelectorAll('.theme').forEach(function (b) {
+  setTheme(document.documentElement.dataset.theme || 'light');
+  buttons.forEach(function (b) {
     b.addEventListener('click', function () {
       setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
     });

@@ -97,8 +97,8 @@ Allow or deny, returned to your code with the reason attached.
 Audit
 Every decision logged, explained, and forwardable to your SIEM.
 
-Example decision
 ALLOW
+Example decision
 subject
 agent:invoice-assistant for user:dana@example.com
 action
@@ -114,20 +114,21 @@ The same five steps apply whether the caller is a person clicking a button or an
 
 RBAC, ABAC, and ReBAC. One check API.
 
-Fine-grained authorization is a set of models, not a roles table. Start with RBAC, add attributes when context matters, model relationships when the graph matters.
+Fine-grained authorization is a set of models, not a roles table. Start with RBAC, add attributes when context matters, model relationships when the graph matters. Humans, services, and agents hit the same policy engine.
+
+The policy editor. The Admin role may create, delete and publish a Document; read and update stay unticked. Policy UI and policy as code: the whole team can edit permissions, and Git still owns the source of truth.
+Start with RBAC
+Open the policy editor
 
 Role-based access
 Roles mapped to actions on resource types. Start here, then layer tenancy, conditions, and relationships without changing your check API.
 
 Attribute-based access
-Context decides alongside the role: tenant, amount, time, device.
+User, resource, and environment attributes when a role is too blunt. Time of day, tenant, region, data classification — evaluated at decision time.
 
 Relationship-based access
-Ownership and membership in a graph: the folder’s editor can edit the file.
+Graphs instead of flat roles: owner, member, parent, caregiver. Policy follows the relationship, including when the subject is an agent acting for a user.
 
-The policy editor. The Admin role may create, delete and publish a Document; read and update stay unticked. The same policy can live in Git as code: the whole team edits it, and Git stays the source of truth.
-Start with RBAC
-Open the policy editor
 One agent action, four enforcement points.
 
 Put the MCP Gateway in front of an upstream server and enforce the same RBAC, ABAC, and ReBAC graph you already use in APIs and data. Each layer asks its own question of the same policy and the same identity.
@@ -136,7 +137,9 @@ MCP gateway
 
 May this agent call this tool, with these arguments?
 
-policy check: allow
+approve invoice:8841: allow
+
+approve invoice:8842: deny, outside delegated intent (below)
 
 Identify the agent, bind human delegation, and authorize each tool call against policy — not a standing API key.
 
@@ -144,7 +147,7 @@ API gateway
 
 May this delegated token reach this endpoint?
 
-policy check: allow
+approve invoice:8841: allow
 
 The gateway applies the same fine-grained authorization as your APIs — RBAC, ABAC, and ReBAC on each call, not a second permission system.
 
@@ -152,7 +155,7 @@ Application
 
 May this user approve this record in this tenant?
 
-policy check: allow
+approve invoice:8841: allow
 
 Enforce the same fine-grained policy in APIs and services with a low-latency PDP next to the workload.
 
@@ -160,37 +163,16 @@ Database
 
 May this query read this column?
 
-policy check: allow
+read invoice:8841 columns: allow
 
 Push the decision down to queries, rows, and columns so an allowed tool call still cannot over-read.
 
-Your coding agents became a factory. Secure the factory.
-
-Fleets of Claude Code, Cursor, Codex, and background agents now pick up tickets, write code, and open pull requests. Most of them still run as the developer, with the developer’s tokens, and nothing in between asks whether an action should happen.
-
-Software Factory Security puts one chain of control around the whole fleet: the Coding Agents Gateway on the endpoint, the MCP Gateway at the tools, and the Permit platform in your apps, APIs, and data.
-
-Explore Software Factory Security
-Read the blueprint
-
-01Every agent gets an identity
-Bound to the human who delegated the task. Revoke the human, and every agent acting for them stops.
-
-02Deny by default, check every call
-Egress, MCP tools, APIs, apps, and data each ask the same policy the same question, before the action runs.
-
-03Humans at the risky checkpoints
-Merge, deploy, secrets, production data, and publishing stop for an approver in the dashboard or Slack.
-
-04One decision log
-Every allow and deny with the human, the agent, the action, and the reason.
-
 Delegate access. Bind it to intent. Enforce it at runtime.
 
-Agents are first-class subjects in the same policy model. You delegate a human’s permissions, scope them, and re-check every action — including when prompt injection tries to change the job.
+Agents are first-class subjects in the same policy model. You delegate a human’s permissions, scope them with attributes and relationships, and re-check every action — including when prompt injection tries to change the job.
 
 Human delegation
-Grant an agent a subset of a user’s permissions — never a standing god key.
+Bring your own IdP. Grant an agent a subset of a user’s permissions — never a standing god key.
 
 Scoped permissions
 Read-only exploration, a single tenant, a relationship on a record, a write that needs approval.
@@ -199,12 +181,33 @@ Intent check
 Interrogate the agent at the gateway. If the requested action drifts from the delegated intent, deny it.
 
 Runtime policy
-Identity, attributes, relationships, and context, evaluated at decision time.
+Evaluate identity, attributes, relationships, and context at decision time — the same PDP path as any other request.
+
+New: Software Factory Security
+
+Your coding agents became a factory. Secure the factory.
+
+Fleets of Claude Code, Cursor, Codex, and background agents now pick up tickets, write code, and open pull requests. Most of them still run as the developer, with the developer’s tokens. Software Factory Security puts one chain of control around the whole fleet: the Coding Agents Gateway on the endpoint, the MCP Gateway at the tools, and the Permit platform in your apps, APIs, and data.
+
+01Every agent gets an identity
+Revoke the human, and every agent acting for them stops.
+
+02Deny by default, check every call
+Each asks the same policy the same question, before the action runs.
+
+03Humans at the risky checkpoints
+Merge, deploy, secrets, production data, and publishing stop for an approver.
+
+04One decision log
+Every allow and deny with the human, the agent, the action, and the reason.
+
+Explore Software Factory Security
+Read the blueprint
 
 A prompt injection that slips past one check still meets the next.
 
-Example decision, after an injected instruction
 DENY
+Example decision, after an injected instruction
 subject
 agent:invoice-assistant for user:dana@example.com
 delegated

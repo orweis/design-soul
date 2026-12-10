@@ -213,11 +213,34 @@ Self-check, labelled as such (I am not fresh eyes): Q2 reach: the pillar is at w
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run, packet ready (`design-soul-4/critique/`) | | | |
+| 1 | stack (overall 5; old vs new: better) | 1. Put the measuring idea on the first screen and make it true there: the hero's three pillars are one height. 2. End on Ling and the phone number: shorten the blue band and merge it with the number into the last frame before the footer. 3. Repair the middle and the finish: the stray BYD banner over Delivery, the 600px void beside "Simple from quote to keys", colliding labels ("£4,0875,000"), the clipped legend, car photos twice the size, the phone select. | the to-scale pillar rows and the quote-to-keys pillars | see "Revision 1" below |
+
+### Revision 1
+
+Draft captures kept in `design-soul-4/draft/`. Score changes first, then the page.
+
+Score changes:
+- Beat order is now: 1 hero (tool + promise), 2 lanes, 3 deals (list), 4 road (quote to keys), R reference (FAQ, brands), 5 close (silent line + Ling + number), footer. The silent beat and the peak are merged into the ending, as the critic asked. The turn (speaker) and peak (the one number) now sit at the end, so on this short shop page the peak and the ending are one frame. That breaks score.md's "the peak is not the closing call to action"; I took the critic's reading because the draft's ending (a staircase, then an index) was the weakest score (4/10).
+- The reference blocks are no longer below the ending: they sit between the road and the close, compressed into one two-column frame.
+
+What changed on the page:
+1. First screen: the right third now holds the lead deal drawn to scale under "The BYD, to scale": 36 of 60 months, £1,998 of £5,500 up front, 8,000 of 10,000 miles, with the arithmetic printed ("9 × £222"), and the key sentence "Every pillar on this page is to scale. The tops are 60 months, £5,500 and 10,000 miles." Feefo sits under it. The search slab now has a bottom edge on the paisley. The heading is the owner's own h1, "UK Car Leasing Deals from Newcastle" (the concept word "measured" is gone from visitor copy).
+2. Close: the blue "Real People. No Scripts. No Nonsense." band is cut to its line height (about 180px) and sits directly on the paisley frame with Ling's pillar, her signed note and 0191 460 9444. That is the last frame before the footer.
+3. Middle and finish: the stray BYD copy over the Delivery pillar is removed; "Simple from quote to keys" is top-aligned with the Delivery pillar; step texts now sit under the baseline like the deal ticks; tick labels are wider so up-front and miles never touch; the key wraps inside the page; in-stock car photos went from 200px to 340px, special-offer photos from 120px to about 290px, each car standing beside its own pillars on one baseline (as in Ling's own pictures); "See deal" sits under its price; the lane tiles lost the rule between picture and caption; the gap above "Today's deals" is shorter; phone selects are one per row so "All body styles" fits; footer social links (Facebook, Instagram, LinkedIn, YouTube) are back; "Browse by brand" is set larger.
+4. Truth: step lines now use only the owner's FAQ wording ("Choose your car, select your contract length, annual mileage and initial rental, get a quote" / "then place your order." / "Once your vehicle is ready, it's delivered to your home or workplace."). Proposal has no owner wording, so it carries its label only. "Ling's in these three" became "Ling's headline deals" (the site's own alt text calls them "Headline Deal!").
+
+Declined, in writing:
+- Redrawing the pillars inside Ling's hero picture: the picture is the owner's file and is used as found. The to-scale version stands beside it instead.
+- Restoring the carousel: the four headline deals stay still (lead plus three below). A slider hides three of the four.
+- Varying the yellow price outline by price (the critic said every price shouts equally): yellow outlined is the one signal for the monthly price; the pillars, not the price, carry the comparison.
+- The 9 × £222 figure is arithmetic from the owner's two numbers ("9 months upfront", "£222 a month inc VAT") and is printed with its working; no other derived total was added.
+
+Readings after revision: 9.2 screens (draft 8.5); no dead gaps; ground changes 1 counted (paisley and blue grounds are the subject's own); density range 0.53; worst left-edge frame 4 (6 edges, the two-column special offers, down from 7); phone overflow 0, header 64px. First-screen consolidation reads 0.12, lower than the draft's 0.34, because the right third, which was empty paisley, now holds the measured BYD card as the critic asked; the paisley ground makes this reading unreliable (readings.md), and the squint shows one mass. Get deals bottom at 1280x800: 761px (checked with Playwright).
+Lint after revision (run 4 and 5): run 5 gives 14 FAIL, 85 REFLEX, 12 WARN; the FAILs are the overrides already recorded (40 price contrast, 58 FAQ/brands words, 19 owner's sentence, 26a hidden radios, 34 hidden menu list) plus 9 spacing-token findings. Run 4 also flagged 44b (Get deals below the 1280x800 fold), fixed before run 5.
 
 ## 8. Finish and summary
 
-True: every price, term, name and quotation on the page is on the True list. Prices carry "Prices as of 10 December 2026 ... They change daily." Two short step lines are my wording built from listed facts and need the owner's check: "Your finance goes to the lender" (from "we act as a credit broker not a lender") and "Track it in your account" (from the LINGO account link). No generated pictures, no redrawn logo; all pictures are the site's own files.
+True: every price, term, name and quotation on the page is on the True list. Prices carry "Prices as of 10 December 2026 ... They change daily." After revision 1 the step lines use only the owner's FAQ wording; the one derived figure, £1,998 up front, is printed with its working (9 × £222). No generated pictures, no redrawn logo; all pictures are the site's own files.
 Kept: all six nav links, phone and WhatsApp in the header; all seven search controls (car/van, personal/business, make, model, body style, budget, Get deals); Ling's headline picture at about 900px wide (bigger than the old slider); the other three headline pictures; three cartoon tiles; paisley (hero, headline group, peak, footer); Feefo (first screen and peak), BVRLA (peak), 51 real brand marks; all twelve deals; all nine FAQ answers; legal text verbatim. Retired: the auto-sliding carousel (replaced by a still lead plus three).
 Readable: body text black on white; white on magenta/blue pillars only in the road steps (large text); cyan carries black text. Focus outlines 3px. Phone: one-row header (logo, Call, Menu), no overflow, 44px targets. Reduced motion disables the hover lifts. The yellow price fill fails the contrast lint (override above).
 Whole: renders from `after4/` (assets local; fonts from Google Fonts; Figtree and Lilita One both reported loaded by look.js). No maker's notes on the page.
@@ -226,13 +249,12 @@ The idea in one sentence: A Ling deal is a price and three pillars (how long, ho
 Rules: shape, the round-topped pillar on one baseline; behaviour, pillars measure; limit, Lilita One + Figtree, Ling's magenta/blue/yellow/cyan and paisley, no shadows, no carousel, no generated pictures; signal, yellow with a black outline is the monthly price; voice, Ling's, blunt and number-first. Break: at the peak the outlined yellow holds her phone number and the pillar holds her.
 Story: see §4; turn and peak are beat 5 (frame 6): speaker turn, "the one number alone" peak; silent beat 4 (frame 5).
 Kept, cut or merged: see Keep table and §4 "Source sections cut or merged".
-What fresh eyes said, and what changed: not run, packet ready.
+What fresh eyes said, and what changed: round 1, one critic: word "stack", overall 5, better than the old page. Changes taken: the lead deal drawn to scale in the first screen, the close merged into one last frame of Ling and her number, and the finish repaired (see Revision 1). Declined: redrawing Ling's picture, the carousel, varying the price signal. A second critic has not yet seen the revision.
 Made pictures and their prompts: none. All pictures are LINGsCARS's own files (headline deal pictures, cartoon tiles, logo, paisley, car feed views, brand marks, Feefo and BVRLA badges).
 Not checked, placeholders, and what I am unsure of:
-- Fresh eyes not run (packet ready).
+- Second critic not yet run on the revision.
 - The search form submits GET to /car-lease-deals/ with my own parameter names; the real site's query format was not checked. The body-style options (Hatchback, Saloon, SUV) are the styles in today's deals, not the real dropdown; budget has only "Any budget".
 - Keyboard focus was not walked in a browser; the radio-label focus style is unverified live.
-- The step lines for Proposal and Order (above) are inferred wording.
 - Lint was run three times; the last small CSS fixes (step text, Delivery picture position) came after the third run and were checked by eye only.
 - Screen-reader reading order and contrast of white text over the paisley headline pictures (Ling's own artwork) not checked.
 - Prices rotate daily: the page is a snapshot of 10 December 2026.
