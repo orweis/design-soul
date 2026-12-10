@@ -6,6 +6,8 @@ Stage 4. Taste is exercised on things that can be looked at. No direction is cho
 
 Run `python3 <skill-dir>/scripts/deal.py deal --seed "<subject>" --ledger <ledger>`. It gives each sketcher a different source family, first-screen move, ground, density and type approach, and steers away from what the ledger shows was used recently. Sketcher A always starts from the subject's own material. In a batch of commissions, use one shared ledger, and before judging look at the first screens the batch has already produced: five authorization products that each open on an allow/deny answer are one design made five times.
 
+Sketcher A is also dealt the move "stage the world". Pass `--keep ground,type` (or `density`) for any axis the equity audit or the character ledger has fixed, so the deal never hands a sketcher the opposite of something marked amplify.
+
 The deal is a place to start. A sketcher leaves it when the subject's material refuses it and says which part was left and why. The deal exists because three sketchers from the same model, given the same packet, produce three versions of one idea.
 
 ## The sketch

@@ -76,6 +76,10 @@ The three sketches at stage 4 are the hero candidates, each built on a different
 
 A hero that fails goes back to its move, its material or its composition, in that order of suspicion.
 
+**Facts with a date.** A live count, a day's listing or a star total is true only when captured. Print the date beside it, say in the report that the idea depends on a live feed, and name who would have to supply it.
+
+**The idea below the hero.** Before building, mark in the plan each row where the idea shows. Both rounds produced heroes that carry the idea and a middle that is an ordinary feature tour. Two rows in the middle and one ordinary place (footer, 404, empty state) is the minimum.
+
 ## Sections and pacing
 
 - Each section has one thing strong enough to be its reason: a figure set large, a picture, the product at work, something to try.

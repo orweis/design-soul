@@ -30,7 +30,7 @@ SOURCES = [
     "correspondence: letters, forms, stamps, registers",
     "nature study: specimens, seasons, growth, weather",
 ]
-HEROES = ["demonstrate", "invite", "show", "state", "index"]
+HEROES = ["demonstrate", "invite", "show", "state", "index", "stage the world"]
 GROUNDS = ["light neutral", "dark", "a full colour field", "tinted paper", "white with one saturated block"]
 DENSITY = ["packed and exact", "open with one large mass", "columnar, like a document"]
 TYPE = ["one sans family with wide range", "serif-led with a plain sans for work",
@@ -53,14 +53,19 @@ def deal(a):
         rnd.shuffle(pool)
         pool.sort(key=lambda o: sum(1 for u in used.get(key, []) if o in u or u in o))
         return pool[0]
+    fixed = [k for k in (a.keep or "").split(",") if k in ("ground", "type", "density")]
     out, ts, th, tg, td, tt = [], [], [], [], [], []
     for i in range(a.n):
         s = SOURCES[0] if i == 0 else pick(SOURCES[1:], "source", ts); ts.append(s)
-        h = pick(HEROES, "hero", th); th.append(h)
+        # sketcher A always stages the subject's own world (character.md)
+        h = "stage the world" if i == 0 else pick([x for x in HEROES if x != "stage the world"], "hero", th); th.append(h)
         g = pick(GROUNDS, "ground", tg); tg.append(g)
         d = pick(DENSITY, "density", td); td.append(d)
         t = pick(TYPE, "type", tt); tt.append(t)
-        out.append({"sketcher": "ABCDE"[i], "source": s, "hero": h, "ground": g, "density": d, "type": t})
+        c = {"sketcher": "ABCDE"[i], "source": s, "hero": h, "ground": g, "density": d, "type": t}
+        for k in fixed:  # axes the equity audit or character ledger has fixed are not dealt
+            c[k] = "kept: use the subject's own"
+        out.append(c)
     print(json.dumps({"seed": a.seed, "ledger_entries_seen": len(ledger), "deal": out}, indent=2))
 
 def log(a):
@@ -77,6 +82,7 @@ def main():
     p.add_argument("--seed", default="")
     p.add_argument("--ledger", default=os.path.expanduser("~/.design-soul/ledger.json"))
     p.add_argument("--n", type=int, default=3)
+    p.add_argument("--keep", default="", help="comma list of axes fixed by kept equity: ground,type,density")
     p.add_argument("--entry")
     a = p.parse_args()
     if a.cmd == "deal": deal(a)

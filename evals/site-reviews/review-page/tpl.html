@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Soul: fourteen sites, three versions</title>
+<meta name="claude:search" content="Design Soul skill trial review: before, round 1 and round 2 redesign concepts for Permit.io, Phean, Cerbos, Okta, Open Policy Agent, Casbin, Keycloak, OpenFGA, SQLite, arXiv, Hacker News, Berkshire Hathaway, LINGsCARS and Project Gutenberg, with critique and blind reader results.">
+<style>
+:root{
+  --paper:#f6f3ec; --card:#fffdf8; --ink:#1b1a17; --mute:#6a665d; --rule:#d9d3c5;
+  --accent:#b4381f; --good:#1f6b45; --good-bg:#e1efe4; --warn:#8a5a00; --warn-bg:#f6e9c8;
+  --bad:#9c2b1c; --bad-bg:#f6ddd6; --neutral:#4b4a45; --neutral-bg:#e8e4d9;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#161512; --card:#1f1d19; --ink:#ece8de; --mute:#a39e92; --rule:#3a372f;
+  --accent:#ef7d5f; --good:#8fd4a8; --good-bg:#1d3527; --warn:#e9c46a; --warn-bg:#3a2f12;
+  --bad:#f0a091; --bad-bg:#40201a; --neutral:#c9c4b8; --neutral-bg:#2d2b25;
+}}
+:root[data-theme=light]{--paper:#f6f3ec;--card:#fffdf8;--ink:#1b1a17;--mute:#6a665d;--rule:#d9d3c5;--accent:#b4381f;--good:#1f6b45;--good-bg:#e1efe4;--warn:#8a5a00;--warn-bg:#f6e9c8;--bad:#9c2b1c;--bad-bg:#f6ddd6;--neutral:#4b4a45;--neutral-bg:#e8e4d9}
+:root[data-theme=dark]{--paper:#161512;--card:#1f1d19;--ink:#ece8de;--mute:#a39e92;--rule:#3a372f;--accent:#ef7d5f;--good:#8fd4a8;--good-bg:#1d3527;--warn:#e9c46a;--warn-bg:#3a2f12;--bad:#f0a091;--bad-bg:#40201a;--neutral:#c9c4b8;--neutral-bg:#2d2b25}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+.wrap{max-width:1480px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;text-wrap:balance;margin:0}
+p{margin:0 0 .7em;text-wrap:pretty}
+a{color:inherit}
+.top{padding-block:clamp(40px,7vw,96px) 28px}
+.top h1{font-size:clamp(2.2rem,5.4vw,4.6rem);line-height:1.02;letter-spacing:-.015em;max-width:17ch}
+.top h1 em{font-style:italic;color:var(--accent)}
+.lede{font-size:clamp(1.05rem,1.5vw,1.3rem);max-width:62ch;margin-top:1.1rem;color:var(--ink)}
+.notice{margin-top:1.2rem;font-size:.9rem;color:var(--mute);max-width:80ch;border-left:3px solid var(--accent);padding-left:.9rem}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:2rem 0 0}
+.tally div{background:var(--card);padding:1rem 1.1rem}
+.tally b{display:block;font:600 2.4rem/1 var(--serif);font-variant-numeric:tabular-nums}
+.tally span{font-size:.85rem;color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(20px,3vw,44px);margin:2.6rem 0}
+.cols h2{font-size:1.45rem;margin-bottom:.6rem}
+.cols ul{margin:0;padding-left:1.1rem}.cols li{margin-bottom:.45rem}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-block:1px solid var(--rule)}
+.bar .wrap{display:flex;gap:1rem;align-items:center;min-height:3.4rem}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden;flex:none}
+.seg label{font-size:.85rem;padding:.38rem .85rem;cursor:pointer;white-space:nowrap}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--ink);color:var(--paper)}
+.seg label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:-3px}
+.jump{display:flex;gap:.9rem;overflow-x:auto;font-size:.85rem;white-space:nowrap;scrollbar-width:thin;padding:.3rem 0}
+.jump a{color:var(--mute);text-decoration:none}.jump a:hover{color:var(--ink);text-decoration:underline}
+.site{padding:clamp(36px,5vw,72px) 0;border-bottom:1px solid var(--rule)}
+.site>header{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:1.1rem}
+.site h2{font-size:clamp(1.7rem,3vw,2.5rem);letter-spacing:-.01em}
+.host{font:.85rem var(--mono);color:var(--mute)}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,22px)}
+.ver{margin:0;min-width:0}
+.ver figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;padding-bottom:.45rem;font-size:.8rem;color:var(--mute)}
+.ver figcaption b{font:600 1rem var(--serif);color:var(--ink)}
+.ver:last-child figcaption b{color:var(--accent)}
+.shot{display:block;width:100%;padding:0;border:1px solid var(--rule);background:var(--card);cursor:zoom-in;border-radius:4px;overflow:hidden}
+.shot:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:1100/688;object-fit:cover;object-position:top}
+body[data-view=m] .shot{max-width:300px;margin-inline:auto}
+body[data-view=m] .shot img{aspect-ratio:390/844}
+body[data-view=f] .shot{max-height:640px;overflow-y:auto;cursor:zoom-in}
+body[data-view=f] .shot img{aspect-ratio:auto}
+.notes{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:clamp(16px,2.4vw,36px);margin-top:1.5rem}
+.n h3{font:600 .78rem var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--mute);margin-bottom:.55rem}
+.n p{font-size:.95rem}.idea{color:var(--mute);font-size:.88rem!important}.idea b{color:var(--ink)}
+.small{font-size:.82rem!important;color:var(--mute)}
+.calls{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;font-size:.88rem!important}
+.chip{display:inline-block;font-size:.78rem;font-weight:600;padding:.12rem .55rem;border-radius:999px;margin-left:.3rem}
+.good{background:var(--good-bg);color:var(--good)}.warn{background:var(--warn-bg);color:var(--warn)}
+.bad{background:var(--bad-bg);color:var(--bad)}.neutral{background:var(--neutral-bg);color:var(--neutral)}
+dl{display:grid;grid-template-columns:1fr auto;gap:.3rem 1rem;margin:0 0 .8rem;font-size:.92rem}
+dt{color:var(--mute)}dd{margin:0;font-weight:600;text-align:right}
+blockquote{margin:0;padding-left:.8rem;border-left:2px solid var(--rule);font:italic .92rem/1.5 var(--serif);color:var(--mute)}
+.ctrl{margin-top:1.3rem;font-size:.9rem}.ctrl summary{cursor:pointer;color:var(--mute)}
+.ctrl img{display:block;max-width:560px;width:100%;margin:.8rem 0;border:1px solid var(--rule);border-radius:4px}
+.end{padding:clamp(36px,5vw,72px) 0 5rem}
+.end h2{font-size:1.6rem;margin-bottom:.7rem}.end ul{padding-left:1.1rem;max-width:80ch}.end li{margin-bottom:.45rem}
+dialog{border:0;padding:0;max-width:96vw;max-height:94vh;background:var(--card);color:var(--ink);border-radius:6px;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.78)}
+dialog img{display:block;max-width:min(96vw,1100px);height:auto}
+dialog form{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.5rem .8rem;background:var(--card);border-bottom:1px solid var(--rule);font-size:.9rem}
+dialog button{font:inherit;padding:.3rem .8rem;border:1px solid var(--ink);background:none;color:inherit;border-radius:999px;cursor:pointer}
+@media (max-width:900px){
+  .row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px}
+  .ver{flex:0 0 86%;scroll-snap-align:start}
+  body[data-view=m] .ver{flex-basis:62%}
+  .notes{grid-template-columns:1fr}
+  .bar .wrap{flex-wrap:wrap;padding-block:.5rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body data-view="d">
+<div class="wrap top">
+  <h1>Fourteen sites, three versions: what the skill did, and what it <em>learned</em></h1>
+  <p class="lede">Each site below is shown as it is today, as the first version of the Design Soul skill redesigned it, and as the revised skill redesigned it after that first round was reviewed and found too timid.</p>
+  <p class="notice">These are unofficial concept studies made to test a design method. They were not commissioned, approved or reviewed by the organisations shown, and they are presented as screenshots only. Names, marks and page content belong to their owners. Pictures marked as generated were made with an AI image model.</p>
+  <div class="tally">
+    <div><b>14</b><span>sites, two rounds each, one lead agent per run</span></div>
+    <div><b>4 → 10</b><span>concepts the reviewer judged better than the original, round 1 to round 2</span></div>
+    <div><b>11 of 12</b><span>redesigns where an independent reader chose round 2 over the original on both care and memory</span></div>
+    <div><b>2</b><span>sites correctly left almost untouched; the reader could not tell them from the original</span></div>
+    <div><b>0 → 32</b><span>generated pictures made, round 1 to round 2</span></div>
+  </div>
+  <div class="cols">
+    <div><h2>What round 1 got wrong</h2><ul>
+      <li><b>It subtracted.</b> Every rule removed something, and nothing required the result to be worth looking at. Seven of fourteen pages came back flatter than the original.</li>
+      <li><b>Character was not protected.</b> A mascot, an illustrated world or a habit of noise was not on the list of things to keep.</li>
+      <li><b>One idea, five times.</b> Five authorization sites each opened on an allow/deny answer in a panel, and six used the same headline-left, panel-right layout.</li>
+      <li><b>No blind check ran.</b> The lead agents could not start their own readers, so every check was self-review.</li>
+      <li><b>The builder won arguments it should have lost.</b> Owners' copy and whole sections were cut to satisfy a word budget.</li>
+    </ul></div>
+    <div><h2>What changed in the skill</h2><ul>
+      <li><b>A character ledger.</b> Each signature is amplified, carried, or retired with a named replacement of equal force.</li>
+      <li><b>The first screen needs a spectacle.</b> At most one sketch in three may use the split layout, and one must stage the subject's own world.</li>
+      <li><b>Pictures are expected</b> where the subject's world is illustrated, labelled as generated and offered with a fallback.</li>
+      <li><b>The subject outranks the builder.</b> Owner's words, legal text, real content and brand assets beat a lint.</li>
+      <li><b>Blind checks are run by the parent.</b> A new character check compares old and new first screens, unlabelled.</li>
+    </ul></div>
+    <div><h2>What round 2 still gets wrong</h2><ul>
+      <li><b>A new default appeared.</b> Seven heroes are a full-width generated scene with the headline in its sky. It beats the white split, and it is already a habit.</li>
+      <li><b>The idea often stops after the hero.</b> Several pages have a strong first screen and an ordinary middle.</li>
+      <li><b>Mascots shrank</b> inside larger scenes on two sites.</li>
+      <li><b>Generated art has faults:</b> pseudo-writing, a wrong count of figures, a clipped mark.</li>
+      <li><b>One overcorrection:</b> on Keycloak the reader preferred the original for care, and Open Policy Agent's scene is more world than the project claimed.</li>
+    </ul></div>
+  </div>
+</div>
+<div class="bar"><div class="wrap">
+  <div class="seg" role="radiogroup" aria-label="Which capture to show">
+    <label><input type="radio" name="view" value="d" checked>First screen</label>
+    <label><input type="radio" name="view" value="m">Phone</label>
+    <label><input type="radio" name="view" value="f">Full page</label>
+  </div>
+  <nav class="jump" aria-label="Sites">{{NAV}}</nav>
+</div></div>
+<main class="wrap">
+{{SECTIONS}}
+<div class="end">
+  <h2>How far to trust this</h2>
+  <ul>
+    <li>The "reviewer's call" is one reviewer's judgment of screenshots, made by the same session that wrote the skill.</li>
+    <li>The independent reader is a separate AI model with no knowledge of the brief, one reader per site, comparing first screens only. It is not a test with real visitors, and a model reader may reward novelty.</li>
+    <li>Every reader named the right organisation from the masked first screen, but masking leaked on most sites (a mascot, a tagline, a colour), so that result proves little.</li>
+    <li>Each lead agent judged its own three sketches; only the final read-back was independent.</li>
+    <li>Many real competitors could not be reached from the test network, so comparison sets were partly substitutes.</li>
+    <li>Facts on the concept pages were carried from the live sites as captured on 9 and 10 December 2026. Links, performance and screen-reader behaviour were checked by script, not by people.</li>
+  </ul>
+</div>
+</main>
+<dialog id="zoom"><form method="dialog"><span id="zt"></span><button>Close</button></form><img id="zi" alt=""></dialog>
+<script>
+(function(){
+  var body=document.body, shots=[].slice.call(document.querySelectorAll('.shot'));
+  function set(v){body.dataset.view=v;shots.forEach(function(b){var i=b.firstElementChild;i.src='img/'+b.dataset.slug+'-'+b.dataset.ver+'-'+v+'.jpg';});}
+  document.querySelectorAll('input[name=view]').forEach(function(r){r.addEventListener('change',function(){set(r.value);});});
+  var dlg=document.getElementById('zoom'), zi=document.getElementById('zi'), zt=document.getElementById('zt');
+  shots.forEach(function(b){b.addEventListener('click',function(){
+    var v=body.dataset.view; zi.src='img/'+b.dataset.slug+'-'+b.dataset.ver+'-'+(v==='d'?'d':v)+'.jpg';
+    zi.alt=b.getAttribute('aria-label'); zt.textContent=b.getAttribute('aria-label').replace('Enlarge ','');
+    if(dlg.showModal) dlg.showModal();
+  });});
+  dlg.addEventListener('click',function(e){if(e.target===dlg) dlg.close();});
+})();
+</script>
+</body>
+</html>
