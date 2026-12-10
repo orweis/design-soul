@@ -1,0 +1,138 @@
+OpenFGA: Fine-Grained Authorization (unofficial design concept)
+file:///home/user/design-soul/evals/site-reviews/openfga/design-soul-4/studies/rough.html
+
+Skip to main content
+Home
+Docs
+API
+Project
+Blog
+GitHub 6,267
+Twitter
+CNCF Slack
+Ask AI
+Quick start
+Fine-Grained Authorization
+
+Quick start
+Join us on GitHub
+
+Can user:charles read doc:2021-roadmap?
+
+user:beth
+user:anne
+user:charles
+group:contoso
+group:fabrikam
+folder:product-2021
+doc:2021-roadmap
+doc:public-roadmap
+user:*
+Write down who relates to what.
+Anne is a member of the Contoso group
+user:anne
+member
+group:contoso
+Beth is a member of the Contoso group
+user:beth
+member
+group:contoso
+Charles is a member of the Fabrikam group
+user:charles
+member
+group:fabrikam
+The “Product 2021” folder contains the “Public Roadmap” document
+folder:product-2021
+parent
+doc:public-roadmap
+The “Product 2021” folder contains the “2021 Roadmap” document
+folder:product-2021
+parent
+doc:2021-roadmap
+Members of the Fabrikam group are viewers of the “Product 2021” folder
+group:fabrikam#member
+viewer
+folder:product-2021
+Anne is an owner of the “Product 2021” folder
+user:anne
+owner
+folder:product-2021
+Beth is a viewer of the “2021 Roadmap” document
+user:beth
+viewer
+doc:2021-roadmap
+Every user is a viewer of the “Public Roadmap” document
+user:*
+viewer
+doc:public-roadmap
+Then say what each relation means.
+type doc
+  relations
+    define can_change_owner: owner
+    define can_read: viewer or owner or viewer from parent
+    define can_share: owner or owner from parent
+    define can_write: owner or owner from parent
+    define owner: [user]
+    define parent: [folder]
+    define viewer: [user, user:*, group#member]
+
+Does user U have relation R with object O?
+
+OpenFGA answers by following the path.
+user:charles
+group:fabrikam
+Charles is a member of Fabrikam.
+user:charles member group:fabrikam
+folder:product-2021
+Fabrikam’s members view the folder.
+group:fabrikam#member viewer folder:product-2021
+doc:2021-roadmap
+The folder holds the roadmap, and its viewers can read what it holds.
+folder:product-2021 parent doc:2021-roadmap
+can_read: … viewer from parent
+allowed: true
+Ask the same question from your code.
+const { allowed } = await fgaClient.check({
+  user: "user:charles",
+  relation: "can_read",
+  object: "doc:2021-roadmap",
+});
+Java
+.NET
+JavaScript
+Go
+Python
+OpenFGA
+Postgres
+MySQL
+SQLite
+Built in the open, and run by these teams.
+Ask it on your own machine.
+docker pull openfga/openfga && \
+docker run -p 8080:8080 -p 8081:8081 \
+  -p 3000:3000 openfga/openfga run
+Copy
+
+Quick start
+Join us on GitHub
+
+Can user:charles read doc:2021-roadmap? true
+
+user:beth
+user:anne
+user:charles
+group:contoso
+group:fabrikam
+folder:product-2021
+doc:2021-roadmap
+doc:public-roadmap
+user:*
+
+© 2026 The Linux Foundation®. All rights reserved. For a list of trademarks of The Linux Foundation, see our Trademark Usage page.
+
+Twitter
+CNCF Slack
+GitHub
+Mastodon
+
+Unofficial design concept. Not affiliated with OpenFGA or The Linux Foundation.

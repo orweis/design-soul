@@ -134,7 +134,7 @@ section.beat{padding-top:var(--tier-3)}
 /* ---------- 7. the peak: the address branches ---------- */
 .peak{background:var(--color-paper-2);padding:0 0 140px}
 .peak .console{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:end}
-.peak .console figure{margin:-96px 0 0;position:relative;z-index:2}
+.peak .console figure{margin:calc(-1 * var(--space-3xl)) 0 0;position:relative;z-index:2}
 .peak .console figure img{width:100%;border-radius:10px;box-shadow:var(--shadow-soft)}
 .peak .console .say{padding-bottom:var(--space-xs)}
 .peak .console .cap{margin-top:var(--space-md)}
@@ -237,6 +237,7 @@ a:focus-visible,.btn:focus-visible,.copy:focus-visible,summary:focus-visible{out
   .path{font-size:13.5px}
   .path.big{font-size:15px;height:40px}
   .cmd pre{font-size:14px}
+  .stage figcaption .path{white-space:normal;height:auto;padding:var(--space-xs) var(--space-md);border-radius:20px;line-height:1.35}
 }
 @media (max-width: 360px){.acts{flex-wrap:wrap}}
 @media (prefers-reduced-motion: reduce){.here .path,.top{transition:none}}

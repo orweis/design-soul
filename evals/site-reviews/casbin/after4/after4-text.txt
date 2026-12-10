@@ -37,8 +37,6 @@ p = sub, obj, act
 e = some(where (p.eft == allow))
 [matchers]
 m = r.sub == p.sub && r.obj == p.obj && r.act == p.act
-m = r.sub == p.sub && r.obj == p.obj \
-  && r.act == p.act
 # policy.csv
 p, alice, data1, read
 p, bob, data2, write
@@ -55,8 +53,6 @@ p = sub, obj, act
 e = some(where (p.eft == allow))
 [matchers]
 m = r.sub == p.sub && r.obj == p.obj && r.act == p.act
-m = r.sub == p.sub && r.obj == p.obj \
-  && r.act == p.act
 # policy.csv
 p, alice, data1, read
 p, bob, data2, write
@@ -103,8 +99,6 @@ g = _, _
 e = some(where (p.eft == allow))
 [matchers]
 m = g(r.sub, p.sub) && r.obj == p.obj && r.act == p.act
-m = g(r.sub, p.sub) && r.obj == p.obj \
-  && r.act == p.act
 # policy.csv
 p, alice, data1, read
 p, bob, data2, write
@@ -117,11 +111,7 @@ Through data2_admin.
 
 Move the rules into your database.
 e, _ := casbin.NewEnforcer("model.conf", "policy.csv")
-e, _ := casbin.NewEnforcer("model.conf",
-    "policy.csv")
 a, _ := mysqladapter.NewAdapter("mysql", "root:@tcp(127.0.0.1:3306)/")
-a, _ := mysqladapter.NewAdapter("mysql",
-    "root:@tcp(127.0.0.1:3306)/")
 e, _ := casbin.NewEnforcer("model.conf", a)
 
 e.Enforce("alice", "data2", "read")
@@ -152,32 +142,50 @@ The same file, in every language.
 Nothing above changes when you switch languages. Only the line that loads the model does. Star counts are from GitHub on 10 December 2026.
 
 Go
-e, err := casbin.NewEnforcer("model.conf", "policy.csv")
+e, err :=
+casbin.NewEnforcer(
+  "model.conf",
+  "policy.csv")
 
 Casbin: 20.5k stars
 
 Java
-Enforcer e = new Enforcer("model.conf", "policy.csv");
+Enforcer e =
+new Enforcer(
+  "model.conf",
+  "policy.csv");
 
 jCasbin: 2.7k stars
 
 Node.js
-const e = await newEnforcer('model.conf', 'policy.csv');
+const e =
+await newEnforcer(
+  'model.conf',
+  'policy.csv');
 
 Node-Casbin: 2.9k stars
 
 PHP
-$e = new Enforcer("model.conf", "policy.csv");
+$e =
+new Enforcer(
+  "model.conf",
+  "policy.csv");
 
 PHP-Casbin: 1.3k stars
 
 Python
-e = casbin.Enforcer("model.conf", "policy.csv")
+e =
+casbin.Enforcer(
+  "model.conf",
+  "policy.csv")
 
 PyCasbin: 1.8k stars
 
 .NET (C#)
-var e = new Enforcer("model.conf", "policy.csv");
+var e =
+new Enforcer(
+  "model.conf",
+  "policy.csv");
 
 Casbin.NET: 1.3k stars
 
@@ -225,8 +233,6 @@ g = _, _
 e = some(where (p.eft == allow))
 [matchers]
 m = g(r.sub, p.sub) && r.obj == p.obj && r.act == p.act
-m = g(r.sub, p.sub) && r.obj == p.obj \
-  && r.act == p.act
 # policy.csv
 p, alice, data1, read
 p, bob, data2, write

@@ -89,7 +89,7 @@ Hallmark's Spent list, read before the rules: "a pale ground with one timid acce
 
 - Shape: the bare link in a column, pitched evenly; groups made by distance, never by a box or a rule.
 - Behaviour: every word is a door: links underline on hover and focus and go purple once visited; nothing else moves.
-- Limit: Open Sans for everything, Times only for the wordmark; no boxes, bands, cards, shadows or rules on rows; no icons except the owner's emoji; no pictures; no new words.
+- Limit: Open Sans for everything; Times only for the wordmark and the region name, as on the old page; no boxes, bands, cards, shadows or rules on rows (the owner's grey rails, lighter, are the one enclosure, restored after the rough pass); no icons except the owner's emoji; no pictures; no new words.
 - Signal (colour and its one meaning): green #090 means "put something on the board" (post an ad, post). Link blue and visited purple are conventions kept in their own territory; the calendar's yellow means today and is the owner's.
 - Voice, with one sentence in it: the owner's own lower-case labels, unedited; the one line I add is in the same register: "unofficial design concept. not affiliated with craigslist."
 - The one place the rules break: the search field. It is the only box on the page, a full rail wide and twice the old height, with a 2 px wordmark-purple border, set directly under the wordmark. The rule that picks it: it is the control a visitor uses before any link.
@@ -101,8 +101,8 @@ Where the idea reaches:
 | First screen | the whole directory's top half, in three columns, with the left rail tools and right rail places; nothing introduces it |
 | Navigation and its smallest control | the subarea codes are bare links spaced like category links; faves/post/acct are words, post in green |
 | Where-you-are marker (long pages) | not needed at 1.5 screens; the "SF bay area" crumb heads the centre column |
-| Section headings | the group name as a bold link with its emoji, 8 px above its list and 36 px below the last group |
-| Break between sections | distance only (36 px between groups, 8 px heading to list, 0 between rows beyond line pitch) |
+| Section headings | the group name as a bold link with its emoji, 6 px above its list and 36 px below the last group |
+| Break between sections | distance only (36 px between groups, 6 px heading to list, 0 between rows beyond line pitch) |
 | List or table row | one link per line at a 24 px pitch, no rule |
 | Buttons and links | there are no buttons except the search's submit (the field itself) and the language select; links underline on hover/focus with a 2 px focus outline |
 | Numbers and data | the calendar's dates, a grid of bare numbers: past grey, today yellow, future links |
@@ -119,9 +119,9 @@ Kind of page: a list. Section 6 of the score reference applies; there is no stor
 ### For a list page, in place of the story and the beats
 
 The row: one lower-case link, 15 px Open Sans, 24 px pitch, no rule. The eye lands on the first word. Gap to the next row is the line pitch only. Two-column groups (community, services, autos, for sale) pair rows side by side with a 24 px gutter.
-The groups: 36 px between groups against 0 extra between rows (ratio 36:24 pitch, and 8 px between heading and its first row); a group starts with its emoji and bold name, which is itself a link to the whole group. No band, no box.
+The groups: 36 px between groups against 0 extra between rows (ratio 36:24 pitch, and 6 px between heading and its first row); a group starts with its emoji and bold name, which is itself a link to the whole group. No band, no box.
 The opening: real navigation, as before: wordmark, post, search, calendar in the left rail; community, housing, jobs at the top of the three centre columns; nearby cl on the right.
-The one exception, and the rule that picks it: the search field, the control used before any link: full rail width (250 px), 48 px tall, 17 px text, 2 px #551A8B border. It is the only box on the page.
+The one exception, and the rule that picks it: the search field, the control used before any link: full rail width (206 px inside the rail's padding), 48 px tall, 17 px text, 2 px #551A8B border. It is the only box on the page.
 The ends: the page starts with the wordmark and the region and ends with the old footer line of links, the © line and the disclaimer. Nothing is added below the directory.
 
 Source sections cut or merged, and why: none cut. The grey group header bands are retired (replaced by distance). The dead gaps in the left rail between calendar, help and about are closed to the group gap.
@@ -132,8 +132,8 @@ Reference blocks: the discussion forums wall (51 names) is carried as a calm mul
 
 First-screen studies made (three arrangements), and the one chosen: see section 5.
 Grid: content capped at 1240 px and centred: left rail 250, centre 3 columns, right rail 170. Vertical lines: left rail edge, centre column edge (directory and crumb), right rail edge.
-Distance tiers: 8 px heading to list / 24 px row pitch / 36 px between groups / 48 px between rail blocks.
-Type stance: one size (15 px for every link and heading; headings bold), with the wordmark the only large type (34 px Times) and the search field at 17 px.
+Distance tiers: 6 px heading to list / 24 px row pitch / 36 px between groups / 44 px between rail blocks.
+Type stance: one size (15 px for every link and heading; headings bold), with the wordmark (36 px Times) and the region name (28 px Times) the only large type, as on the old page; the search field and post an ad at 17 to 18 px; header labels 12 px.
 First screen: figure is the directory mass in the centre (as before); the emptiness is the left rail's lower half and the space above the wordmark row... order of seeing: wordmark and search, then the community/housing/jobs columns, then the calendar.
 
 ### What the visitor is shown
@@ -197,7 +197,7 @@ Self-check, cold, questions 2, 3, 6, 7 (not fresh eyes, and not evidence):
 True / Kept / Readable / Whole, with what was found:
 - True: every label, link, subarea, date and language is from the live page on 10 Dec 2026. No numbers, quotations or claims added. The logo is set in type in the owner's face and colour with the peace glyph from the owner's own icon font file; not redrawn.
 - Kept: every first-screen control on the Keep list is present and ticked: post an ad, search, event calendar and its 35 dates (6 to 9 Dec past, unlinked), 3 help links, 5 about links, charitable and craig newmark philanthropies, SF bay area and 6 subareas, faves, post, acct, language select (15), all 8 groups and resumes with every category, 18 nearby, us cities, us states, ca cities, ca provs, cl worldwide, the 7 footer links and the © line. On the phone, faves is not in the header (the old phone header did not have it either) and the subarea codes sit under the area name. The grey group header bands and the hairline under each row are retired, replaced by distance.
-- Readable: link blue #0000ee on white 9.4:1; post green darkened from #090 (3.6:1) to #008a00 (4.6:1); muted #595959 7:1. Focus outline 2 px purple on every link and control; phone tabs are radio inputs, keyboard operable, focus drawn on the label. Tap targets on the phone: tabs and category links 44 to 48 px; the subarea codes in the phone header are 20 px tall (below 44: not fixed, see below). No motion. Headings: h1 wordmark, h2 per group.
+- Readable: link blue #0000ee on white 9.4:1; post green darkened from #090 (3.8:1) to #008a00 (4.5:1); muted #595959 7:1. Focus outline 2 px purple on every link and control; phone tabs are radio inputs, keyboard operable, focus drawn on the label. Tap targets on the phone: tabs and category links 44 to 48 px; the subarea codes in the phone header are 20 px tall (below 44: not fixed, see below). No motion. Headings: h1 wordmark, h2 per group.
 - Whole: renders from `after4/` (style.css, assets/cl-icons.ttf, Open Sans from Google Fonts; look.js lists open sans as rendered). No placeholder text, no notes to self. Hallmark lint run twice.
 
 The idea in one sentence: craigslist's home page is its own index, so the page keeps every category as a bare link in the same places, groups them by distance instead of rules and bands, and makes the search field the one box on the page.

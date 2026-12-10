@@ -350,3 +350,22 @@ figcaption{font-size:14px;color:var(--ink-2);margin-top:12px}
   .compare td:last-child::before{content:"Cerbos: ";font-weight:500}
   .cols{grid-template-columns:1fr 1fr}
 }
+
+/* --- pass 2 fixes --- */
+.checks li > *{grid-row:1}
+.checks li::after{grid-row:1}
+.passthrough .why{grid-row:2}
+.lane > .mark{grid-column:gate;grid-row:2;justify-self:center;align-self:center;width:128px;position:relative;z-index:2}
+.open .head{padding-top:88px}
+.open h1{font-size:68px;max-width:none}
+.open .checks{margin-top:64px}
+.open{min-height:0;padding-bottom:56px}
+.ending > .mark{width:170px;margin-top:-20px}
+.ending h2{font-size:68px}
+@media (max-width:820px){
+  .lane > .mark{display:none}
+  .lane > .gate{background:var(--gate) url(assets/mascot-tile.svg) center/72px no-repeat}
+  .missing > .gate.empty{background:none}
+  .ending > .gate{background:url(assets/mascot-large.png) left center/auto 96px no-repeat;min-height:112px;margin:0 var(--m)}
+  .open h1,.ending h2{font-size:38px}
+}

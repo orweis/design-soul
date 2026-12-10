@@ -107,10 +107,10 @@
       </form>
     </div>
 
-    <div class="cross cross-open" aria-hidden="true"><span class="cross-q">data.payments</span></div>
+    <div class="cross cross-open" aria-hidden="true"></div>
 
     <div class="decide">
-      <p class="side-label">OPA decides with <span class="file">policy.rego</span></p>
+      <p class="side-label">OPA evaluates <code class="q">data.payments</code> with this policy</p>
 <pre class="rego" id="pay-rego"># Run your first Rego policy!
 package payments
 
@@ -182,8 +182,9 @@ allow if {
   "user": "alice@example.com"
 }</pre>
       </div>
-      <div class="cross" aria-hidden="true"><span class="cross-q">data.application.authz</span></div>
+      <div class="cross" aria-hidden="true"></div>
       <div class="decide">
+        <p class="side-label">OPA evaluates <code class="q">data.application.authz</code></p>
 <pre class="rego">package application.authz
 
 # Only owner can update the pet's information. Ownership
@@ -215,8 +216,9 @@ allow if {
   "protocol": "HTTP/1.1"
 }}}}</pre>
       </div>
-      <div class="cross" aria-hidden="true"><span class="cross-q">data.envoy.http.public.allow</span></div>
+      <div class="cross" aria-hidden="true"></div>
       <div class="decide">
+        <p class="side-label">OPA evaluates <code class="q">data.envoy.http.public.allow</code></p>
 <pre class="rego">package envoy.http.public
 
 headers := input.attributes.request.http.headers
@@ -248,8 +250,9 @@ allow if headers.authorization == "Basic charlie"</pre>
      {"image": "nginx", "name": "nginx-frontend"},
      {"image": "mysql", "name": "mysql-backend"}]}}}}</pre>
       </div>
-      <div class="cross" aria-hidden="true"><span class="cross-q">data.kubernetes.validating.existence.deny</span></div>
+      <div class="cross" aria-hidden="true"></div>
       <div class="decide">
+        <p class="side-label">OPA evaluates <code class="q">data.kubernetes.validating.existence.deny</code></p>
 <pre class="rego">package kubernetes.validating.existence
 
 deny contains msg if {
@@ -300,10 +303,10 @@ deny contains msg if {
       </form>
     </div>
 
-    <div class="cross" aria-hidden="true"><span class="cross-q">data.coding.tools.deny</span></div>
+    <div class="cross" aria-hidden="true"></div>
 
     <div class="decide">
-      <p class="side-label">OPA decides with <span class="file">policy.rego</span></p>
+      <p class="side-label">OPA evaluates <code class="q">data.coding.tools.deny</code> with this policy</p>
 <pre class="rego" id="agent-rego">package coding.tools
 
 deny contains $"Tool {tc.tool} is not allowed" if {

@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenFGA: Fine-Grained Authorization (unofficial design concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/openfga-icon.svg">
+<style>
+/* Hallmark · custom · idea: access is a path of tuples, drawn on OpenFGA's own dot field from the gdrive sample store · brand inherited: slate ground, green-to-cyan, Space Grotesk + Inter · signature: the store drawn as the brand's dot field, lit at the peak */
+/* critique: the field is the figure on the first and last screens; the peak is the only full-bleed, fully lit path; proof is the real adopter files */
+:root{
+  --ground:#262a33; --ground-deep:#1c1f26; --ink:#eef2f4; --ink-2:#b9c3ca; --ink-3:#97a1a9;
+  --dot:#2f3540; --tuple:#3f6f63; --node:#6fdcb5; --signal:#79ed83; --cyan:#20f1f5; --on-signal:#0d1a10;
+  --line:#4a5260; --code-bg:#1a1d23; --mark:#79ed83;
+  --font-display:'Space Grotesk', 'Inter', sans-serif;
+  --font-text:'Inter', system-ui, sans-serif;
+  --font-mono:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --s-1:10px; --s-2:32px; --s-3:160px;   /* inside a unit / between units / between sections */
+  --wrap:1312px; --gut:64px;
+  --t-display:64px; --t-head:40px; --t-body:18px; --t-small:15px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font-text);font-size:var(--t-body);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--line);text-underline-offset:4px;text-decoration-thickness:1.5px}
+a:hover{text-decoration-color:var(--signal)}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:4px;transition:none}
+code,pre{font-family:var(--font-mono)}
+h1,h2,.h1{font-family:var(--font-display);font-weight:500;margin:0;overflow-wrap:break-word;min-width:0;letter-spacing:-0.01em}
+h1,.h1{font-size:var(--t-display);line-height:1.02}
+h2{font-size:var(--t-head);line-height:1.1}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--signal);color:var(--on-signal);padding:8px 12px;z-index:9}
+.skip:focus{left:8px}
+
+/* header */
+.hd{position:sticky;top:0;z-index:5;background:var(--ground);border-bottom:1px solid #313743}
+.hd-in{max-width:1440px;margin:0 auto;padding:0 var(--gut);height:72px;display:flex;align-items:center;gap:28px}
+.hd-logo img{display:block;height:30px;width:auto}
+.chain{list-style:none;display:flex;align-items:center;gap:0;margin:0 8px 0 -6px;padding:0}
+.chain li{width:7px;height:7px;border-radius:50%;background:var(--dot);position:relative;margin-right:9px}
+.chain li.on{background:var(--signal)}
+.chain li.on + li.on::before{content:"";position:absolute;right:5px;top:2px;width:11px;height:3px;background:var(--signal)}
+.hd-nav{display:flex;gap:24px;font-size:var(--t-small);font-weight:500}
+.hd-nav a,.hd-side a:not(.btn){color:var(--ink-2);text-decoration:none;position:relative;padding:6px 0}
+.hd-nav a:hover,.hd-side a:not(.btn):hover{color:var(--ink)}
+.hd-nav a[aria-current]{color:var(--ink)}
+.hd-nav a[aria-current]::after{content:"";position:absolute;left:50%;bottom:-6px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--signal)}
+.hd-nav a:not([aria-current])::after{content:"";position:absolute;left:0;bottom:-4px;height:3px;width:100%;border-radius:2px;background:var(--signal);transform:scaleX(0);transform-origin:left;transition:transform .18s ease}
+.hd-nav a:hover::after{transform:scaleX(1)}
+.ext{width:9px;height:9px;margin-left:4px;vertical-align:1px;opacity:.7}
+.hd-side{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:var(--t-small);font-weight:500}
+.hd-gh span{color:var(--ink);margin-left:4px}
+.menu{display:none}
+
+/* buttons: a bar with round ends */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:500;font-size:16px;text-decoration:none;transition:background-color .15s ease, box-shadow .15s ease}
+.btn--go{background:var(--signal);color:var(--on-signal)}
+.btn--go:hover{background:#9af5a2}
+.btn--line{box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink)}
+.btn--line:hover{box-shadow:inset 0 0 0 1.5px var(--signal)}
+.btn--sm{min-height:38px;padding:0 16px;font-size:14px}
+.acts{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.lnk{font-size:var(--t-small);color:var(--ink-2)}
+
+/* sections */
+.b{position:relative}
+.deep{background:var(--ground-deep)}
+
+/* field drawing */
+.field{display:block;width:100%;height:auto}
+.field .f-grid circle,.peak-svg .f-grid circle,.sdk-svg .f-grid circle{fill:var(--dot)}
+.field .f-bar,.sdk-svg .f-bar{fill:none;stroke:var(--tuple);stroke-linecap:round;stroke-linejoin:round}
+.field .f-hop,.sdk-svg .f-hop{fill:var(--tuple)}
+.field .f-node,.sdk-svg .f-node{fill:var(--node)}
+.field .f-label{fill:var(--ink-2);font-family:var(--font-mono)}
+.field .f-label.is-lit{fill:var(--ink);font-weight:600}
+.field--phone{display:none}
+
+/* 1 + 8: the paired screens */
+.b1{padding:88px 0 120px}
+.hero{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:72px;align-items:center}
+.hero-text{padding-bottom:40px}
+.lede{margin:28px 0 40px;color:var(--ink-2);font-size:19px;max-width:30em}
+.hero-fig{margin:0 calc(var(--gut) * -1) 0 0}
+.ask{font-family:var(--font-display);font-size:26px;line-height:1.3;margin:0 0 6px 30px}
+.ask code{font-size:23px;color:var(--ink);background:none}
+.hero-fig figcaption{font-size:var(--t-small);color:var(--ink-3);max-width:36em;margin:8px 0 0 30px}
+.b8{padding:var(--s-3) 0 120px}
+.yes code{color:var(--signal);font-weight:600;margin-left:8px}
+.field--lit .f-bar:not(.is-lit),.field--lit .f-hop:not(.is-lit){opacity:.55}
+
+/* 2: tuples */
+.b2{padding:120px 0 128px}
+.tup{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:96px;align-items:start}
+.tup-head p{margin-top:24px;color:var(--ink-2);font-size:17px}
+.tuples{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:22px}
+.tuples li{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.t-say{font-size:var(--t-small);color:var(--ink-3)}
+.t-tuple{display:grid;grid-template-columns:200px minmax(120px,1fr) 190px;align-items:center;font-size:15px}
+.t-u{color:var(--ink)}
+.t-o{color:var(--ink);text-align:left;padding-left:14px}
+.t-bar{position:relative;height:20px;margin:0 0 0 6px}
+.t-bar::before{content:"";position:absolute;left:0;right:0;top:50%;height:8px;margin-top:-4px;background:var(--tuple);border-radius:4px}
+.t-bar::after{content:"";position:absolute;right:-6px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--node)}
+.t-bar span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--ground-deep);padding:0 10px;font-family:var(--font-mono);font-size:14px;color:var(--node)}
+.t-tuple .t-u::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--node);vertical-align:-2px;margin-right:10px}
+
+/* 3: model */
+.b3{padding:var(--s-3) 0 96px}
+.mdl{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:96px;align-items:end}
+.code{margin:0;background:var(--code-bg);border-radius:14px;padding:26px 30px;font-size:16px;line-height:1.7;color:#d6dde2;overflow-x:auto}
+.mdl-code h2{margin-bottom:var(--s-2)}
+.code mark{background:none;color:var(--mark);box-shadow:inset 0 -3px 0 rgba(121,237,131,.35)}
+.mdl-lead{font-family:var(--font-display);font-size:26px;line-height:1.3}
+.mdl-lead code{color:var(--signal);font-size:23px}
+.states{list-style:none;padding:0;margin:var(--s-2) 0;display:grid;gap:18px;font-size:16px;color:var(--ink-2)}
+.states li{display:grid;grid-template-columns:22px 1fr;gap:14px}
+.states code{display:block;color:var(--ink);margin-top:4px}
+.st{width:18px;height:18px;border-radius:50%;margin-top:3px}
+.st--yes{background:var(--signal)}
+.st--no{box-shadow:inset 0 0 0 2px var(--ink-3)}
+.mdl-note{font-size:var(--t-small);color:var(--ink-3)}
+
+/* 4: silent */
+.b4{padding:120px 0 40px}
+.silent{font-family:var(--font-display);font-size:var(--t-display);line-height:1.1;max-width:15em;font-weight:500}
+.silent b{font-weight:500;color:var(--signal)}
+
+/* 5: peak, full bleed */
+.b5{padding:96px 0 var(--s-3)}
+.peak-head p{margin-top:16px;color:var(--ink-2);max-width:34em}
+.peak-row{position:relative;margin-top:72px}
+.peak-svg{display:block;width:100%;height:auto}
+.peak-svg .pk-bar{fill:none;stroke-linecap:round}
+.hops{list-style:none;margin:0;padding:0}
+.hop{position:absolute;top:0;transform:translateX(-50%)}
+.hop--1{left:12.5%}.hop--2{left:32.5%}.hop--3{left:57.5%}.hop--4{left:82.5%}
+.hop-id{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:17px;color:var(--ink);font-weight:600}
+.hop{height:0;top:50%}
+.hop-id{bottom:38px}
+.hop-why{position:absolute;top:48px;right:calc(50% + 0px);width:300px;padding-right:44px;text-align:right;font-size:var(--t-small);color:var(--ink-2);line-height:1.45}
+.hop-why code{display:block;color:var(--ink);font-size:13.5px;margin-top:8px}
+.hop-why code + code{margin-top:2px;color:var(--signal)}
+.verdict{position:absolute;top:-112px;left:50%;transform:translateX(-50%);white-space:nowrap}
+.verdict code{font-size:24px;color:var(--signal);font-weight:600}
+.hop--4 .hop-id{bottom:38px}
+.peak-row{padding-bottom:150px}
+.will-walk .pk-bar{stroke-dasharray:1200;stroke-dashoffset:1200}
+.will-walk .pk-hop,.will-walk .pk-node{opacity:.25}
+.will-walk .verdict{opacity:0}
+.walk .pk-bar{transition:stroke-dashoffset .7s ease}
+.walk .pk-bar--1{stroke-dashoffset:0;transition-delay:.1s}
+.walk .pk-bar--2{stroke-dashoffset:0;transition-delay:.8s}
+.walk .pk-bar--3{stroke-dashoffset:0;transition-delay:1.5s}
+.walk .pk-hop,.walk .pk-node{opacity:1;transition:opacity .4s ease 2s}
+.walk .verdict{opacity:1;transition:opacity .4s ease 2.2s}
+@media (prefers-reduced-motion:reduce){.will-walk .pk-bar{stroke-dashoffset:0}.will-walk .pk-hop,.will-walk .pk-node,.will-walk .verdict{opacity:1}}
+
+/* 6: code */
+.b6{padding:112px 0}
+.code6{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:96px;align-items:center}
+.code6-say p{margin-top:20px;color:var(--ink-2);max-width:32em}
+.code6-say .small{font-size:var(--t-small);color:var(--ink-3)}
+.code6-say .code{margin-top:var(--s-2)}
+.code6-fig{margin:0}
+.sdk-svg{display:block;width:100%;height:auto}
+.sdk-l{fill:var(--ink-2);font-family:var(--font-text);font-size:17px}
+
+/* 7: proof */
+.b7{padding:var(--s-3) 0 64px}
+.open{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:80px;align-items:start}
+.open-say p{margin-top:20px;color:var(--ink-2)}
+.open-say .facts{font-size:var(--t-small);color:var(--ink-3)}
+.facts b{font-family:var(--font-display);font-weight:500;font-size:28px;color:var(--ink);margin-right:6px}
+.open-say .acts{margin-top:var(--s-2)}
+.logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  background-image:radial-gradient(circle, var(--dot) 5px, transparent 5.5px);background-size:25% 96px;background-position:0 0}
+.logos li{height:96px;display:flex;align-items:center;justify-content:center;padding:0 22px}
+.logos img{max-height:30px;max-width:130px;width:auto;height:auto;filter:grayscale(1) brightness(1.7);opacity:.9}
+
+/* footer */
+.ft{padding:56px 0 48px;color:var(--ink-3);font-size:var(--t-small)}
+.ft a{color:var(--ink-2)}
+.more{padding-bottom:40px;max-width:60em}
+.ft-row{display:flex;gap:20px;align-items:center;padding-top:28px;border-top:1px solid #313743}
+.ft-legal{flex:1}
+.ft-social{display:flex;gap:20px}
+.ft-note{margin-top:20px;font-size:13px}
+
+/* phone */
+@media (max-width:820px){
+  :root{--gut:22px;--t-display:40px;--t-head:30px;--t-body:17px;--s-3:96px}
+  .hd-in{height:60px;gap:12px}
+  .hd-logo img{height:26px}
+  .chain,.hd-nav,.hd-side a:not(.btn){display:none}
+  .hd-side{gap:10px}
+  .menu{display:block;position:relative}
+  .menu summary{list-style:none;cursor:pointer;width:44px;height:44px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu summary span{display:block;width:22px;height:3px;border-radius:2px;background:var(--ink)}
+  .menu-list{position:absolute;right:0;top:52px;background:var(--ground-deep);border-radius:14px;padding:12px 0;width:240px;display:grid}
+  .menu-list a{padding:10px 20px;text-decoration:none;color:var(--ink)}
+  .b1{padding:32px 0 72px}
+  .hero{grid-template-columns:minmax(0,1fr);gap:20px}
+  .hero-text{display:contents}
+  .hero h1{order:1}
+  .hero-fig{order:2;margin:0}
+  .hero .lede{order:3;margin:0}
+  .hero .acts{order:4}
+  .hero--end .h1{order:1}.hero--end .cmd{order:3}
+  .ask{font-size:19px;margin:0 0 8px}.ask code{font-size:16px}
+  .hero-fig figcaption{margin-left:0}
+  .field--desk{display:none}.field--phone{display:block}
+  .field--phone .f-label{font-size:30px}
+  .tup,.mdl,.code6,.open{grid-template-columns:minmax(0,1fr);gap:40px}
+  .t-tuple{grid-template-columns:minmax(0,1fr);gap:6px}
+  .t-bar{height:20px;width:60%;margin:0 0 0 6px}
+  .t-o{padding-left:0}
+  .code{font-size:13px;padding:18px}
+  .silent{font-size:34px}
+  .peak-svg{display:none}
+  .peak-row{margin-top:40px;padding:0 var(--gut)}
+  .hop{position:relative;left:auto;top:auto;transform:none;height:auto;padding:0 0 30px 40px}
+  .hop::before{content:"";position:absolute;left:3px;top:2px;width:18px;height:18px;border-radius:50%;background:var(--signal)}
+  .hop:not(:last-child)::after{content:"";position:absolute;left:8px;top:18px;bottom:-2px;width:8px;background:var(--signal)}
+  .hop-id,.hop-why,.verdict{position:static;transform:none;width:auto;padding:0;text-align:left;display:block}
+  .hop-why{margin-top:6px}
+  .verdict{margin-top:12px}
+  .will-walk .verdict{opacity:1}
+  .logos{grid-template-columns:repeat(3,minmax(0,1fr));background-size:33.33% 80px}
+  .logos li{height:80px;padding:0 10px}
+  .logos img{max-width:96px;max-height:24px}
+  .ft-row{flex-direction:column;align-items:flex-start}
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="hd">
+  <div class="hd-in">
+    <a class="hd-logo" href="#top" aria-label="OpenFGA home"><img src="assets/openfga_logo.svg" alt="OpenFGA" width="125" height="30"></a>
+    <ol class="chain" aria-hidden="true"><li data-b="1"></li><li data-b="2"></li><li data-b="3"></li><li data-b="4"></li><li data-b="5"></li><li data-b="6"></li><li data-b="7"></li><li data-b="8"></li></ol>
+    <nav class="hd-nav" aria-label="Main">
+      <a href="https://openfga.dev/" aria-current="page">Home</a>
+      <a href="https://openfga.dev/docs/fga">Docs<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      <a href="https://openfga.dev/docs/api/service">API<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      <a href="https://openfga.dev/project">Project</a>
+      <a href="https://openfga.dev/blog">Blog</a>
+    </nav>
+    <div class="hd-side">
+      <a class="hd-gh" href="https://github.com/openfga" title="Star count read on 10 December 2026">GitHub <span>6,267</span></a>
+      <a href="https://twitter.com/OpenFGA">Twitter</a>
+      <a href="https://openfga.dev/community">CNCF Slack</a>
+      <a class="hd-ask" href="https://openfga.dev/docs/fga">Ask AI</a>
+      <a class="btn btn--go btn--sm" href="https://openfga.dev/docs/getting-started">Quick start</a>
+    </div>
+    <details class="menu">
+      <summary aria-label="Menu"><span></span><span></span></summary>
+      <div class="menu-list">
+        <a href="https://openfga.dev/" aria-current="page">Home</a>
+        <a href="https://openfga.dev/docs/fga">Docs</a>
+        <a href="https://openfga.dev/docs/api/service">API</a>
+        <a href="https://openfga.dev/project">Project</a>
+        <a href="https://openfga.dev/blog">Blog</a>
+        <a href="https://github.com/openfga">GitHub, 6,267 stars</a>
+        <a href="https://twitter.com/OpenFGA">Twitter</a>
+        <a href="https://openfga.dev/community">CNCF Slack</a>
+        <a href="https://openfga.dev/docs/fga">Ask AI</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+<section class="b b1" id="top" data-b="1">
+  <div class="wrap hero">
+    <div class="hero-text">
+      <h1>Fine-Grained Authorization</h1>
+      
+      <p class="acts"><a class="btn btn--go" href="https://openfga.dev/docs/getting-started">Quick start</a><a class="btn btn--line" href="https://github.com/openfga/openfga">Join us on GitHub</a></p>
+    </div>
+    <figure class="hero-fig">
+      <p class="ask">Can <code>user:charles</code> read <code>doc:2021-roadmap</code>?</p>
+      <svg class="field field--desk" viewBox="0 0 768 640" role="img" aria-label="Drawing of the Google Drive sample store: users anne, beth and charles; groups contoso and fabrikam; folder product-2021; documents 2021-roadmap and public-roadmap; each line is one relationship tuple." xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="h1" x1="0" x2="768" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#79ed83"/><stop offset="1" stop-color="#20f1f5"/></linearGradient></defs><g class="f-grid"><circle cx="32" cy="32" r="14"/><circle cx="32" cy="96" r="14"/><circle cx="32" cy="160" r="14"/><circle cx="32" cy="224" r="14"/><circle cx="32" cy="288" r="14"/><circle cx="32" cy="352" r="14"/><circle cx="32" cy="416" r="14"/><circle cx="32" cy="480" r="14"/><circle cx="32" cy="544" r="14"/><circle cx="32" cy="608" r="14"/><circle cx="96" cy="32" r="14"/><circle cx="96" cy="160" r="14"/><circle cx="96" cy="224" r="14"/><circle cx="96" cy="352" r="14"/><circle cx="96" cy="416" r="14"/><circle cx="96" cy="544" r="14"/><circle cx="96" cy="608" r="14"/><circle cx="160" cy="96" r="14"/><circle cx="160" cy="224" r="14"/><circle cx="160" cy="416" r="14"/><circle cx="160" cy="544" r="14"/><circle cx="160" cy="608" r="14"/><circle cx="224" cy="96" r="14"/><circle cx="224" cy="160" r="14"/><circle cx="224" cy="416" r="14"/><circle cx="224" cy="544" r="14"/><circle cx="224" cy="608" r="14"/><circle cx="288" cy="96" r="14"/><circle cx="288" cy="160" r="14"/><circle cx="288" cy="288" r="14"/><circle cx="288" cy="416" r="14"/><circle cx="288" cy="544" r="14"/><circle cx="288" cy="608" r="14"/><circle cx="352" cy="96" r="14"/><circle cx="352" cy="160" r="14"/><circle cx="352" cy="224" r="14"/><circle cx="352" cy="288" r="14"/><circle cx="352" cy="416" r="14"/><circle cx="352" cy="544" r="14"/><circle cx="352" cy="608" r="14"/><circle cx="416" cy="96" r="14"/><circle cx="416" cy="160" r="14"/><circle cx="416" cy="224" r="14"/><circle cx="416" cy="288" r="14"/><circle cx="416" cy="480" r="14"/><circle cx="416" cy="544" r="14"/><circle cx="416" cy="608" r="14"/><circle cx="480" cy="96" r="14"/><circle cx="480" cy="160" r="14"/><circle cx="480" cy="224" r="14"/><circle cx="480" cy="288" r="14"/><circle cx="480" cy="416" r="14"/><circle cx="480" cy="480" r="14"/><circle cx="480" cy="544" r="14"/><circle cx="544" cy="96" r="14"/><circle cx="544" cy="160" r="14"/><circle cx="544" cy="224" r="14"/><circle cx="544" cy="352" r="14"/><circle cx="544" cy="480" r="14"/><circle cx="544" cy="544" r="14"/><circle cx="608" cy="32" r="14"/><circle cx="608" cy="160" r="14"/><circle cx="608" cy="288" r="14"/><circle cx="608" cy="352" r="14"/><circle cx="608" cy="416" r="14"/><circle cx="608" cy="608" r="14"/><circle cx="672" cy="32" r="14"/><circle cx="672" cy="96" r="14"/><circle cx="672" cy="288" r="14"/><circle cx="672" cy="352" r="14"/><circle cx="672" cy="416" r="14"/><circle cx="672" cy="544" r="14"/><circle cx="672" cy="608" r="14"/><circle cx="736" cy="32" r="14"/><circle cx="736" cy="96" r="14"/><circle cx="736" cy="160" r="14"/><circle cx="736" cy="224" r="14"/><circle cx="736" cy="288" r="14"/><circle cx="736" cy="352" r="14"/><circle cx="736" cy="416" r="14"/><circle cx="736" cy="480" r="14"/><circle cx="736" cy="544" r="14"/><circle cx="736" cy="608" r="14"/></g><g class="f-edges"><path class="f-bar" data-k="beth-contoso" d="M96 96 L160 160 L224 224 L288 224" stroke-width="17.5"/><path class="f-bar" data-k="anne-contoso" d="M96 288 L160 288 L224 288 L288 224" stroke-width="17.5"/><path class="f-bar" data-k="charles-fab" d="M96 480 L160 480 L224 480 L288 480" stroke-width="17.5"/><path class="f-bar" data-k="fab-folder" d="M288 480 L352 480 L416 416 L480 352" stroke-width="17.5"/><path class="f-bar" data-k="anne-folder" d="M96 288 L160 352 L224 352 L288 352 L352 352 L416 352 L480 352" stroke-width="17.5"/><path class="f-bar" data-k="folder-roadmap" d="M480 352 L544 288 L608 224 L672 224" stroke-width="17.5"/><path class="f-bar" data-k="folder-pub" d="M480 352 L544 416 L608 480 L672 480" stroke-width="17.5"/><path class="f-bar" data-k="beth-roadmap" d="M96 96 L160 32 L224 32 L288 32 L352 32 L416 32 L480 32 L544 32 L608 96 L672 160 L672 224" stroke-width="17.5"/><path class="f-bar" data-k="all-pub" d="M480 608 L544 608 L608 544 L672 480" stroke-width="17.5"/><circle class="f-hop" cx="96" cy="96" r="14"/><circle class="f-hop" cx="160" cy="160" r="14"/><circle class="f-hop" cx="224" cy="224" r="14"/><circle class="f-hop" cx="288" cy="224" r="14"/><circle class="f-hop" cx="96" cy="288" r="14"/><circle class="f-hop" cx="160" cy="288" r="14"/><circle class="f-hop" cx="224" cy="288" r="14"/><circle class="f-hop" cx="288" cy="224" r="14"/><circle class="f-hop" cx="96" cy="480" r="14"/><circle class="f-hop" cx="160" cy="480" r="14"/><circle class="f-hop" cx="224" cy="480" r="14"/><circle class="f-hop" cx="288" cy="480" r="14"/><circle class="f-hop" cx="288" cy="480" r="14"/><circle class="f-hop" cx="352" cy="480" r="14"/><circle class="f-hop" cx="416" cy="416" r="14"/><circle class="f-hop" cx="480" cy="352" r="14"/><circle class="f-hop" cx="96" cy="288" r="14"/><circle class="f-hop" cx="160" cy="352" r="14"/><circle class="f-hop" cx="224" cy="352" r="14"/><circle class="f-hop" cx="288" cy="352" r="14"/><circle class="f-hop" cx="352" cy="352" r="14"/><circle class="f-hop" cx="416" cy="352" r="14"/><circle class="f-hop" cx="480" cy="352" r="14"/><circle class="f-hop" cx="480" cy="352" r="14"/><circle class="f-hop" cx="544" cy="288" r="14"/><circle class="f-hop" cx="608" cy="224" r="14"/><circle class="f-hop" cx="672" cy="224" r="14"/><circle class="f-hop" cx="480" cy="352" r="14"/><circle class="f-hop" cx="544" cy="416" r="14"/><circle class="f-hop" cx="608" cy="480" r="14"/><circle class="f-hop" cx="672" cy="480" r="14"/><circle class="f-hop" cx="96" cy="96" r="14"/><circle class="f-hop" cx="160" cy="32" r="14"/><circle class="f-hop" cx="224" cy="32" r="14"/><circle class="f-hop" cx="288" cy="32" r="14"/><circle class="f-hop" cx="352" cy="32" r="14"/><circle class="f-hop" cx="416" cy="32" r="14"/><circle class="f-hop" cx="480" cy="32" r="14"/><circle class="f-hop" cx="544" cy="32" r="14"/><circle class="f-hop" cx="608" cy="96" r="14"/><circle class="f-hop" cx="672" cy="160" r="14"/><circle class="f-hop" cx="672" cy="224" r="14"/><circle class="f-hop" cx="480" cy="608" r="14"/><circle class="f-hop" cx="544" cy="608" r="14"/><circle class="f-hop" cx="608" cy="544" r="14"/><circle class="f-hop" cx="672" cy="480" r="14"/></g><g class="f-nodes"><circle class="f-node" cx="96" cy="96" r="21.0"/><text class="f-label" x="96" y="61" text-anchor="middle" font-size="15">user:beth</text><circle class="f-node" cx="96" cy="288" r="21.0"/><text class="f-label" x="96" y="253" text-anchor="middle" font-size="15">user:anne</text><circle class="f-node" cx="96" cy="480" r="21.0"/><text class="f-label" x="96" y="526.25" text-anchor="middle" font-size="15">user:charles</text><circle class="f-node" cx="288" cy="224" r="21.0"/><text class="f-label" x="323" y="229.25" text-anchor="start" font-size="15">group:contoso</text><circle class="f-node" cx="288" cy="480" r="21.0"/><text class="f-label" x="288" y="526.25" text-anchor="middle" font-size="15">group:fabrikam</text><circle class="f-node" cx="480" cy="352" r="21.0"/><text class="f-label" x="480" y="317" text-anchor="middle" font-size="15">folder:product-2021</text><circle class="f-node" cx="672" cy="224" r="21.0"/><text class="f-label" x="672" y="189" text-anchor="middle" font-size="15">doc:2021-roadmap</text><circle class="f-node" cx="672" cy="480" r="21.0"/><text class="f-label" x="672" y="526.25" text-anchor="middle" font-size="15">doc:public-roadmap</text><circle class="f-node" cx="480" cy="608" r="21.0"/><text class="f-label" x="445" y="613.25" text-anchor="end" font-size="15">user:*</text></g></svg>
+      <svg class="field field--phone" viewBox="0 0 768 640" role="img" aria-label="Drawing of the Google Drive sample store." xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="h1p" x1="0" x2="768" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#79ed83"/><stop offset="1" stop-color="#20f1f5"/></linearGradient></defs><g class="f-grid"><circle cx="32" cy="32" r="15"/><circle cx="32" cy="96" r="15"/><circle cx="32" cy="160" r="15"/><circle cx="32" cy="224" r="15"/><circle cx="32" cy="288" r="15"/><circle cx="32" cy="352" r="15"/><circle cx="32" cy="416" r="15"/><circle cx="32" cy="480" r="15"/><circle cx="32" cy="544" r="15"/><circle cx="32" cy="608" r="15"/><circle cx="96" cy="32" r="15"/><circle cx="96" cy="160" r="15"/><circle cx="96" cy="224" r="15"/><circle cx="96" cy="352" r="15"/><circle cx="96" cy="416" r="15"/><circle cx="96" cy="544" r="15"/><circle cx="96" cy="608" r="15"/><circle cx="160" cy="96" r="15"/><circle cx="160" cy="224" r="15"/><circle cx="160" cy="416" r="15"/><circle cx="160" cy="544" r="15"/><circle cx="160" cy="608" r="15"/><circle cx="224" cy="96" r="15"/><circle cx="224" cy="160" r="15"/><circle cx="224" cy="416" r="15"/><circle cx="224" cy="544" r="15"/><circle cx="224" cy="608" r="15"/><circle cx="288" cy="96" r="15"/><circle cx="288" cy="160" r="15"/><circle cx="288" cy="288" r="15"/><circle cx="288" cy="416" r="15"/><circle cx="288" cy="544" r="15"/><circle cx="288" cy="608" r="15"/><circle cx="352" cy="96" r="15"/><circle cx="352" cy="160" r="15"/><circle cx="352" cy="224" r="15"/><circle cx="352" cy="288" r="15"/><circle cx="352" cy="416" r="15"/><circle cx="352" cy="544" r="15"/><circle cx="352" cy="608" r="15"/><circle cx="416" cy="96" r="15"/><circle cx="416" cy="160" r="15"/><circle cx="416" cy="224" r="15"/><circle cx="416" cy="288" r="15"/><circle cx="416" cy="480" r="15"/><circle cx="416" cy="544" r="15"/><circle cx="416" cy="608" r="15"/><circle cx="480" cy="96" r="15"/><circle cx="480" cy="160" r="15"/><circle cx="480" cy="224" r="15"/><circle cx="480" cy="288" r="15"/><circle cx="480" cy="416" r="15"/><circle cx="480" cy="480" r="15"/><circle cx="480" cy="544" r="15"/><circle cx="544" cy="96" r="15"/><circle cx="544" cy="160" r="15"/><circle cx="544" cy="224" r="15"/><circle cx="544" cy="352" r="15"/><circle cx="544" cy="480" r="15"/><circle cx="544" cy="544" r="15"/><circle cx="608" cy="32" r="15"/><circle cx="608" cy="160" r="15"/><circle cx="608" cy="288" r="15"/><circle cx="608" cy="352" r="15"/><circle cx="608" cy="416" r="15"/><circle cx="608" cy="608" r="15"/><circle cx="672" cy="32" r="15"/><circle cx="672" cy="96" r="15"/><circle cx="672" cy="288" r="15"/><circle cx="672" cy="352" r="15"/><circle cx="672" cy="416" r="15"/><circle cx="672" cy="544" r="15"/><circle cx="672" cy="608" r="15"/><circle cx="736" cy="32" r="15"/><circle cx="736" cy="96" r="15"/><circle cx="736" cy="160" r="15"/><circle cx="736" cy="224" r="15"/><circle cx="736" cy="288" r="15"/><circle cx="736" cy="352" r="15"/><circle cx="736" cy="416" r="15"/><circle cx="736" cy="480" r="15"/><circle cx="736" cy="544" r="15"/><circle cx="736" cy="608" r="15"/></g><g class="f-edges"><path class="f-bar" data-k="beth-contoso" d="M96 96 L160 160 L224 224 L288 224" stroke-width="18.8"/><path class="f-bar" data-k="anne-contoso" d="M96 288 L160 288 L224 288 L288 224" stroke-width="18.8"/><path class="f-bar" data-k="charles-fab" d="M96 480 L160 480 L224 480 L288 480" stroke-width="18.8"/><path class="f-bar" data-k="fab-folder" d="M288 480 L352 480 L416 416 L480 352" stroke-width="18.8"/><path class="f-bar" data-k="anne-folder" d="M96 288 L160 352 L224 352 L288 352 L352 352 L416 352 L480 352" stroke-width="18.8"/><path class="f-bar" data-k="folder-roadmap" d="M480 352 L544 288 L608 224 L672 224" stroke-width="18.8"/><path class="f-bar" data-k="folder-pub" d="M480 352 L544 416 L608 480 L672 480" stroke-width="18.8"/><path class="f-bar" data-k="beth-roadmap" d="M96 96 L160 32 L224 32 L288 32 L352 32 L416 32 L480 32 L544 32 L608 96 L672 160 L672 224" stroke-width="18.8"/><path class="f-bar" data-k="all-pub" d="M480 608 L544 608 L608 544 L672 480" stroke-width="18.8"/><circle class="f-hop" cx="96" cy="96" r="15"/><circle class="f-hop" cx="160" cy="160" r="15"/><circle class="f-hop" cx="224" cy="224" r="15"/><circle class="f-hop" cx="288" cy="224" r="15"/><circle class="f-hop" cx="96" cy="288" r="15"/><circle class="f-hop" cx="160" cy="288" r="15"/><circle class="f-hop" cx="224" cy="288" r="15"/><circle class="f-hop" cx="288" cy="224" r="15"/><circle class="f-hop" cx="96" cy="480" r="15"/><circle class="f-hop" cx="160" cy="480" r="15"/><circle class="f-hop" cx="224" cy="480" r="15"/><circle class="f-hop" cx="288" cy="480" r="15"/><circle class="f-hop" cx="288" cy="480" r="15"/><circle class="f-hop" cx="352" cy="480" r="15"/><circle class="f-hop" cx="416" cy="416" r="15"/><circle class="f-hop" cx="480" cy="352" r="15"/><circle class="f-hop" cx="96" cy="288" r="15"/><circle class="f-hop" cx="160" cy="352" r="15"/><circle class="f-hop" cx="224" cy="352" r="15"/><circle class="f-hop" cx="288" cy="352" r="15"/><circle class="f-hop" cx="352" cy="352" r="15"/><circle class="f-hop" cx="416" cy="352" r="15"/><circle class="f-hop" cx="480" cy="352" r="15"/><circle class="f-hop" cx="480" cy="352" r="15"/><circle class="f-hop" cx="544" cy="288" r="15"/><circle class="f-hop" cx="608" cy="224" r="15"/><circle class="f-hop" cx="672" cy="224" r="15"/><circle class="f-hop" cx="480" cy="352" r="15"/><circle class="f-hop" cx="544" cy="416" r="15"/><circle class="f-hop" cx="608" cy="480" r="15"/><circle class="f-hop" cx="672" cy="480" r="15"/><circle class="f-hop" cx="96" cy="96" r="15"/><circle class="f-hop" cx="160" cy="32" r="15"/><circle class="f-hop" cx="224" cy="32" r="15"/><circle class="f-hop" cx="288" cy="32" r="15"/><circle class="f-hop" cx="352" cy="32" r="15"/><circle class="f-hop" cx="416" cy="32" r="15"/><circle class="f-hop" cx="480" cy="32" r="15"/><circle class="f-hop" cx="544" cy="32" r="15"/><circle class="f-hop" cx="608" cy="96" r="15"/><circle class="f-hop" cx="672" cy="160" r="15"/><circle class="f-hop" cx="672" cy="224" r="15"/><circle class="f-hop" cx="480" cy="608" r="15"/><circle class="f-hop" cx="544" cy="608" r="15"/><circle class="f-hop" cx="608" cy="544" r="15"/><circle class="f-hop" cx="672" cy="480" r="15"/></g><g class="f-nodes"><circle class="f-node" cx="96" cy="96" r="22.5"/><circle class="f-node" cx="96" cy="288" r="22.5"/><circle class="f-node" cx="96" cy="480" r="22.5"/><text class="f-label" x="96" y="540" text-anchor="middle" font-size="30">user:charles</text><circle class="f-node" cx="288" cy="224" r="22.5"/><circle class="f-node" cx="288" cy="480" r="22.5"/><text class="f-label" x="288" y="540" text-anchor="middle" font-size="30">group:fabrikam</text><circle class="f-node" cx="480" cy="352" r="22.5"/><text class="f-label" x="480" y="314.5" text-anchor="middle" font-size="30">folder:product-2021</text><circle class="f-node" cx="672" cy="224" r="22.5"/><text class="f-label" x="672" y="186.5" text-anchor="middle" font-size="30">doc:2021-roadmap</text><circle class="f-node" cx="672" cy="480" r="22.5"/><circle class="f-node" cx="480" cy="608" r="22.5"/></g></svg>
+      
+    </figure>
+  </div>
+</section>
+
+<section class="b b2 deep" data-b="2" aria-labelledby="h-tuples">
+  <div class="wrap tup">
+    <div class="tup-head">
+      <h2 id="h-tuples">Write down who relates to what.</h2>
+      
+    </div>
+    <ol class="tuples">
+      <li><span class="t-say">Anne is a member of the Contoso group</span><span class="t-tuple"><code class="t-u">user:anne</code><span class="t-bar"><span>member</span></span><code class="t-o">group:contoso</code></span></li>
+      <li><span class="t-say">Beth is a member of the Contoso group</span><span class="t-tuple"><code class="t-u">user:beth</code><span class="t-bar"><span>member</span></span><code class="t-o">group:contoso</code></span></li>
+      <li><span class="t-say">Charles is a member of the Fabrikam group</span><span class="t-tuple"><code class="t-u">user:charles</code><span class="t-bar"><span>member</span></span><code class="t-o">group:fabrikam</code></span></li>
+      <li><span class="t-say">The “Product 2021” folder contains the “Public Roadmap” document</span><span class="t-tuple"><code class="t-u">folder:product-2021</code><span class="t-bar"><span>parent</span></span><code class="t-o">doc:public-roadmap</code></span></li>
+      <li><span class="t-say">The “Product 2021” folder contains the “2021 Roadmap” document</span><span class="t-tuple"><code class="t-u">folder:product-2021</code><span class="t-bar"><span>parent</span></span><code class="t-o">doc:2021-roadmap</code></span></li>
+      <li><span class="t-say">Members of the Fabrikam group are viewers of the “Product 2021” folder</span><span class="t-tuple"><code class="t-u">group:fabrikam#member</code><span class="t-bar"><span>viewer</span></span><code class="t-o">folder:product-2021</code></span></li>
+      <li><span class="t-say">Anne is an owner of the “Product 2021” folder</span><span class="t-tuple"><code class="t-u">user:anne</code><span class="t-bar"><span>owner</span></span><code class="t-o">folder:product-2021</code></span></li>
+      <li><span class="t-say">Beth is a viewer of the “2021 Roadmap” document</span><span class="t-tuple"><code class="t-u">user:beth</code><span class="t-bar"><span>viewer</span></span><code class="t-o">doc:2021-roadmap</code></span></li>
+      <li><span class="t-say">Every user is a viewer of the “Public Roadmap” document</span><span class="t-tuple"><code class="t-u">user:*</code><span class="t-bar"><span>viewer</span></span><code class="t-o">doc:public-roadmap</code></span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="b b3" data-b="3" aria-labelledby="h-model">
+  <div class="wrap mdl">
+    <div class="mdl-code">
+      <h2 id="h-model">Then say what each relation means.</h2>
+      <pre class="code" aria-label="The doc type from the store’s model file"><code>type doc
+  relations
+    define can_change_owner: owner
+    define can_read: viewer or owner or <mark>viewer from parent</mark>
+    define can_share: owner or owner from parent
+    define can_write: owner or owner from parent
+    define owner: [user]
+    define parent: [folder]
+    define viewer: [user, user:*, group#member]</code></pre>
+    </div>
+    <div class="mdl-say">
+      
+    </div>
+  </div>
+</section>
+
+<section class="b b4" data-b="4" aria-label="The question">
+  <div class="wrap">
+    <p class="silent">Does user <b>U</b> have relation <b>R</b> with object <b>O</b>?</p>
+  </div>
+</section>
+
+<section class="b b5 peak" data-b="5" aria-labelledby="h-path">
+  <div class="wrap peak-head">
+    <h2 id="h-path">OpenFGA answers by following the path.</h2>
+    
+  </div>
+  <div class="peak-row">
+    <svg class="peak-svg" viewBox="0 0 1520 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pk" x1="200" x2="1320" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#79ed83"/><stop offset="1" stop-color="#20f1f5"/></linearGradient></defs><g class="f-grid"><circle cx="40" cy="40" r="15"/><circle cx="40" cy="120" r="15"/><circle cx="40" cy="200" r="15"/><circle cx="120" cy="40" r="15"/><circle cx="120" cy="120" r="15"/><circle cx="120" cy="200" r="15"/><circle cx="200" cy="40" r="15"/><circle cx="200" cy="200" r="15"/><circle cx="280" cy="40" r="15"/><circle cx="280" cy="200" r="15"/><circle cx="360" cy="40" r="15"/><circle cx="360" cy="200" r="15"/><circle cx="440" cy="40" r="15"/><circle cx="440" cy="200" r="15"/><circle cx="520" cy="40" r="15"/><circle cx="520" cy="200" r="15"/><circle cx="600" cy="40" r="15"/><circle cx="600" cy="200" r="15"/><circle cx="680" cy="40" r="15"/><circle cx="680" cy="200" r="15"/><circle cx="760" cy="40" r="15"/><circle cx="760" cy="200" r="15"/><circle cx="840" cy="40" r="15"/><circle cx="840" cy="200" r="15"/><circle cx="920" cy="40" r="15"/><circle cx="920" cy="200" r="15"/><circle cx="1000" cy="40" r="15"/><circle cx="1000" cy="200" r="15"/><circle cx="1080" cy="40" r="15"/><circle cx="1080" cy="200" r="15"/><circle cx="1160" cy="40" r="15"/><circle cx="1160" cy="200" r="15"/><circle cx="1240" cy="40" r="15"/><circle cx="1240" cy="200" r="15"/><circle cx="1320" cy="40" r="15"/><circle cx="1320" cy="200" r="15"/><circle cx="1400" cy="40" r="15"/><circle cx="1400" cy="120" r="15"/><circle cx="1400" cy="200" r="15"/><circle cx="1480" cy="40" r="15"/><circle cx="1480" cy="120" r="15"/><circle cx="1480" cy="200" r="15"/></g><path class="pk-bar pk-bar--1" d="M200 120 L520 120" stroke="url(#pk)" stroke-width="18.75"/><path class="pk-bar pk-bar--2" d="M520 120 L920 120" stroke="url(#pk)" stroke-width="18.75"/><path class="pk-bar pk-bar--3" d="M920 120 L1320 120" stroke="url(#pk)" stroke-width="18.75"/><circle class="pk-hop" cx="280" cy="120" r="15" fill="url(#pk)"/><circle class="pk-hop" cx="360" cy="120" r="15" fill="url(#pk)"/><circle class="pk-hop" cx="440" cy="120" r="15" fill="url(#pk)"/><circle class="pk-hop" cx="600" cy="120" r="15" fill="url(#pk)"/><circle class="pk-hop" cx="680" cy="120" r="15" fill="url(#pk)"/><circle class="pk-hop" cx="760" cy="120" r="15" fill="url(#pk)"/><circle class="pk-hop" cx="840" cy="120" r="15" fill="url(#pk)"/><circle class="pk-hop" cx="1000" cy="120" r="15" fill="url(#pk)"/><circle class="pk-hop" cx="1080" cy="120" r="15" fill="url(#pk)"/><circle class="pk-hop" cx="1160" cy="120" r="15" fill="url(#pk)"/><circle class="pk-hop" cx="1240" cy="120" r="15" fill="url(#pk)"/><circle class="pk-node" cx="200" cy="120" r="25.5" fill="url(#pk)"/><circle class="pk-node" cx="520" cy="120" r="25.5" fill="url(#pk)"/><circle class="pk-node" cx="920" cy="120" r="25.5" fill="url(#pk)"/><circle class="pk-node" cx="1320" cy="120" r="25.5" fill="url(#pk)"/></svg>
+    <ol class="hops">
+      <li class="hop hop--1"><code class="hop-id">user:charles</code></li>
+      <li class="hop hop--2"><code class="hop-id">group:fabrikam</code><span class="hop-why">Charles is a member of Fabrikam.<code>user:charles member group:fabrikam</code></span></li>
+      <li class="hop hop--3"><code class="hop-id">folder:product-2021</code><span class="hop-why">Fabrikam’s members view the folder.<code>group:fabrikam#member viewer folder:product-2021</code></span></li>
+      <li class="hop hop--4"><code class="hop-id">doc:2021-roadmap</code><span class="hop-why">The folder holds the roadmap, and its viewers can read what it holds.<code>folder:product-2021 parent doc:2021-roadmap</code><code>can_read: … viewer from parent</code></span><strong class="verdict"><code>allowed: true</code></strong></li>
+    </ol>
+  </div>
+</section>
+
+<section class="b b6 deep" data-b="6" aria-labelledby="h-code">
+  <div class="wrap code6">
+    <div class="code6-say">
+      <h2 id="h-code">Ask the same question from your code.</h2>
+      
+      <pre class="code"><code>const { allowed } = await fgaClient.check({
+  user: "user:charles",
+  relation: "can_read",
+  object: "doc:2021-roadmap",
+});</code></pre>
+    </div>
+    <figure class="code6-fig"><svg class="sdk-svg" viewBox="0 0 722 260" role="img" aria-label="Five SDKs, Java, .NET, JavaScript, Go and Python, all call one OpenFGA server over HTTP or gRPC; the server stores its data in Postgres, MySQL or SQLite." xmlns="http://www.w3.org/2000/svg"><g class="f-grid"><circle cx="304" cy="26" r="9"/><circle cx="304" cy="234" r="9"/><circle cx="356" cy="26" r="9"/><circle cx="356" cy="78" r="9"/><circle cx="356" cy="182" r="9"/><circle cx="356" cy="234" r="9"/><circle cx="408" cy="26" r="9"/><circle cx="408" cy="78" r="9"/><circle cx="408" cy="182" r="9"/><circle cx="408" cy="234" r="9"/><circle cx="460" cy="26" r="9"/><circle cx="460" cy="78" r="9"/><circle cx="460" cy="182" r="9"/><circle cx="460" cy="234" r="9"/><circle cx="512" cy="26" r="9"/><circle cx="512" cy="234" r="9"/><circle cx="564" cy="26" r="9"/><circle cx="564" cy="234" r="9"/><circle cx="616" cy="26" r="9"/><circle cx="616" cy="78" r="9"/><circle cx="616" cy="130" r="9"/><circle cx="616" cy="182" r="9"/><circle cx="616" cy="234" r="9"/></g><g class="f-edges"><path class="f-bar" d="M96 26 L148 26 L200 26 L252 26 L304 78 L356 130 L408 130" stroke-width="11.25"/><path class="f-bar" d="M96 78 L148 78 L200 78 L252 78 L304 78" stroke-width="11.25"/><path class="f-bar" d="M96 130 L148 130 L200 130 L252 130 L304 130 L356 130" stroke-width="11.25"/><path class="f-bar" d="M96 182 L148 182 L200 182 L252 182 L304 182 L356 130" stroke-width="11.25"/><path class="f-bar" d="M96 234 L148 234 L200 234 L252 234 L304 182" stroke-width="11.25"/><path class="f-bar" d="M408 130 L460 130 L512 78 L564 78" stroke-width="11.25"/><path class="f-bar" d="M460 130 L512 130 L564 130" stroke-width="11.25"/><path class="f-bar" d="M460 130 L512 182 L564 182" stroke-width="11.25"/><circle class="f-hop" cx="96" cy="26" r="9"/><circle class="f-hop" cx="148" cy="26" r="9"/><circle class="f-hop" cx="200" cy="26" r="9"/><circle class="f-hop" cx="252" cy="26" r="9"/><circle class="f-hop" cx="304" cy="78" r="9"/><circle class="f-hop" cx="356" cy="130" r="9"/><circle class="f-hop" cx="408" cy="130" r="9"/><circle class="f-hop" cx="96" cy="78" r="9"/><circle class="f-hop" cx="148" cy="78" r="9"/><circle class="f-hop" cx="200" cy="78" r="9"/><circle class="f-hop" cx="252" cy="78" r="9"/><circle class="f-hop" cx="96" cy="130" r="9"/><circle class="f-hop" cx="148" cy="130" r="9"/><circle class="f-hop" cx="200" cy="130" r="9"/><circle class="f-hop" cx="252" cy="130" r="9"/><circle class="f-hop" cx="304" cy="130" r="9"/><circle class="f-hop" cx="96" cy="182" r="9"/><circle class="f-hop" cx="148" cy="182" r="9"/><circle class="f-hop" cx="200" cy="182" r="9"/><circle class="f-hop" cx="252" cy="182" r="9"/><circle class="f-hop" cx="304" cy="182" r="9"/><circle class="f-hop" cx="96" cy="234" r="9"/><circle class="f-hop" cx="148" cy="234" r="9"/><circle class="f-hop" cx="200" cy="234" r="9"/><circle class="f-hop" cx="252" cy="234" r="9"/><circle class="f-hop" cx="460" cy="130" r="9"/><circle class="f-hop" cx="512" cy="78" r="9"/><circle class="f-hop" cx="564" cy="78" r="9"/><circle class="f-hop" cx="512" cy="130" r="9"/><circle class="f-hop" cx="564" cy="130" r="9"/><circle class="f-hop" cx="512" cy="182" r="9"/><circle class="f-hop" cx="564" cy="182" r="9"/></g><g class="f-nodes"><circle class="f-node" cx="96" cy="26" r="13.5"/><text class="sdk-l" x="72" y="32" text-anchor="end">Java</text><circle class="f-node" cx="96" cy="78" r="13.5"/><text class="sdk-l" x="72" y="84" text-anchor="end">.NET</text><circle class="f-node" cx="96" cy="130" r="13.5"/><text class="sdk-l" x="72" y="136" text-anchor="end">JavaScript</text><circle class="f-node" cx="96" cy="182" r="13.5"/><text class="sdk-l" x="72" y="188" text-anchor="end">Go</text><circle class="f-node" cx="96" cy="234" r="13.5"/><text class="sdk-l" x="72" y="240" text-anchor="end">Python</text><circle class="f-node" cx="408" cy="130" r="18"/><text class="sdk-l" x="408" y="100" text-anchor="middle">OpenFGA</text><circle class="f-node" cx="564" cy="78" r="13.5"/><text class="sdk-l" x="588" y="84">Postgres</text><circle class="f-node" cx="564" cy="130" r="13.5"/><text class="sdk-l" x="588" y="136">MySQL</text><circle class="f-node" cx="564" cy="182" r="13.5"/><text class="sdk-l" x="588" y="188">SQLite</text></g></svg></figure>
+  </div>
+</section>
+
+<section class="b b7" data-b="7" aria-labelledby="h-open">
+  <div class="wrap open">
+    <div class="open-say">
+      <h2 id="h-open">Built in the open, and run by these teams.</h2>
+      
+    </div>
+    <ul class="logos" aria-label="Teams that have adopted OpenFGA">
+      <li><img src="assets/adopter-agicap.svg" alt="Agicap" loading="lazy"></li>
+      <li><img src="assets/adopter-appscode.svg" alt="AppsCode" loading="lazy"></li>
+      <li><img src="assets/adopter-auth0.svg" alt="Auth0" loading="lazy"></li>
+      <li><img src="assets/adopter-canonical.svg" alt="Canonical" loading="lazy"></li>
+      <li><img src="assets/adopter-distyl.svg" alt="Distyl" loading="lazy"></li>
+      <li><img src="assets/adopter-docker.svg" alt="Docker" loading="lazy"></li>
+      <li><img src="assets/adopter-earthscope.svg" alt="EarthScope Consortium" loading="lazy"></li>
+      <li><img src="assets/adopter-eternal.svg" alt="Eternal" loading="lazy"></li>
+      <li><img src="assets/adopter-flex.svg" alt="Flex" loading="lazy"></li>
+      <li><img src="assets/adopter-grafana.svg" alt="Grafana Labs" loading="lazy"></li>
+      <li><img src="assets/adopter-headspace.svg" alt="Headspace" loading="lazy"></li>
+      <li><img src="assets/adopter-linuxfoundation.svg" alt="Linux Foundation" loading="lazy"></li>
+      <li><img src="assets/adopter-okta.svg" alt="Okta" loading="lazy"></li>
+      <li><img src="assets/adopter-openobserve.svg" alt="OpenObserve" loading="lazy"></li>
+      <li><img src="assets/adopter-platformmesh.svg" alt="Platform Mesh" loading="lazy"></li>
+      <li><img src="assets/adopter-readai.svg" alt="Read AI" loading="lazy"></li>
+      <li><img src="assets/adopter-signoz.svg" alt="SigNoz" loading="lazy"></li>
+      <li><img src="assets/adopter-skyral.svg" alt="Skyral" loading="lazy"></li>
+      <li><img src="assets/adopter-sourcegraph.svg" alt="Sourcegraph" loading="lazy"></li>
+      <li><img src="assets/adopter-supabase.svg" alt="Supabase" loading="lazy"></li>
+      <li><img src="assets/adopter-zuplo.svg" alt="Zuplo" loading="lazy"></li>
+    </ul>
+  </div>
+</section>
+
+<section class="b b8" data-b="8" aria-labelledby="h-end">
+  <div class="wrap hero hero--end">
+    <div class="hero-text">
+      <h2 id="h-end" class="h1">Ask it on your own machine.</h2>
+      
+      <div class="cmd"><pre class="code"><code id="cmd">docker pull openfga/openfga &amp;&amp; \
+docker run -p 8080:8080 -p 8081:8081 \
+  -p 3000:3000 openfga/openfga run</code></pre><button class="copy" type="button" data-copy="cmd">Copy</button></div>
+      <p class="acts"><a class="btn btn--go" href="https://openfga.dev/docs/getting-started">Quick start</a><a class="btn btn--line" href="https://github.com/openfga/openfga">Join us on GitHub</a></p>
+    </div>
+    <figure class="hero-fig">
+      <p class="ask">Can <code>user:charles</code> read <code>doc:2021-roadmap</code>? <strong class="yes"><code>true</code></strong></p>
+      <svg class="field field--desk field--lit" viewBox="0 0 768 640" role="img" aria-label="Drawing of the Google Drive sample store: users anne, beth and charles; groups contoso and fabrikam; folder product-2021; documents 2021-roadmap and public-roadmap; each line is one relationship tuple. The path from charles through fabrikam and the folder to the 2021 roadmap is lit." xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="h8" x1="0" x2="768" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#79ed83"/><stop offset="1" stop-color="#20f1f5"/></linearGradient></defs><g class="f-grid"><circle cx="32" cy="32" r="14"/><circle cx="32" cy="96" r="14"/><circle cx="32" cy="160" r="14"/><circle cx="32" cy="224" r="14"/><circle cx="32" cy="288" r="14"/><circle cx="32" cy="352" r="14"/><circle cx="32" cy="416" r="14"/><circle cx="32" cy="480" r="14"/><circle cx="32" cy="544" r="14"/><circle cx="32" cy="608" r="14"/><circle cx="96" cy="32" r="14"/><circle cx="96" cy="160" r="14"/><circle cx="96" cy="224" r="14"/><circle cx="96" cy="352" r="14"/><circle cx="96" cy="416" r="14"/><circle cx="96" cy="544" r="14"/><circle cx="96" cy="608" r="14"/><circle cx="160" cy="96" r="14"/><circle cx="160" cy="224" r="14"/><circle cx="160" cy="416" r="14"/><circle cx="160" cy="544" r="14"/><circle cx="160" cy="608" r="14"/><circle cx="224" cy="96" r="14"/><circle cx="224" cy="160" r="14"/><circle cx="224" cy="416" r="14"/><circle cx="224" cy="544" r="14"/><circle cx="224" cy="608" r="14"/><circle cx="288" cy="96" r="14"/><circle cx="288" cy="160" r="14"/><circle cx="288" cy="288" r="14"/><circle cx="288" cy="416" r="14"/><circle cx="288" cy="544" r="14"/><circle cx="288" cy="608" r="14"/><circle cx="352" cy="96" r="14"/><circle cx="352" cy="160" r="14"/><circle cx="352" cy="224" r="14"/><circle cx="352" cy="288" r="14"/><circle cx="352" cy="416" r="14"/><circle cx="352" cy="544" r="14"/><circle cx="352" cy="608" r="14"/><circle cx="416" cy="96" r="14"/><circle cx="416" cy="160" r="14"/><circle cx="416" cy="224" r="14"/><circle cx="416" cy="288" r="14"/><circle cx="416" cy="480" r="14"/><circle cx="416" cy="544" r="14"/><circle cx="416" cy="608" r="14"/><circle cx="480" cy="96" r="14"/><circle cx="480" cy="160" r="14"/><circle cx="480" cy="224" r="14"/><circle cx="480" cy="288" r="14"/><circle cx="480" cy="416" r="14"/><circle cx="480" cy="480" r="14"/><circle cx="480" cy="544" r="14"/><circle cx="544" cy="96" r="14"/><circle cx="544" cy="160" r="14"/><circle cx="544" cy="224" r="14"/><circle cx="544" cy="352" r="14"/><circle cx="544" cy="480" r="14"/><circle cx="544" cy="544" r="14"/><circle cx="608" cy="32" r="14"/><circle cx="608" cy="160" r="14"/><circle cx="608" cy="288" r="14"/><circle cx="608" cy="352" r="14"/><circle cx="608" cy="416" r="14"/><circle cx="608" cy="608" r="14"/><circle cx="672" cy="32" r="14"/><circle cx="672" cy="96" r="14"/><circle cx="672" cy="288" r="14"/><circle cx="672" cy="352" r="14"/><circle cx="672" cy="416" r="14"/><circle cx="672" cy="544" r="14"/><circle cx="672" cy="608" r="14"/><circle cx="736" cy="32" r="14"/><circle cx="736" cy="96" r="14"/><circle cx="736" cy="160" r="14"/><circle cx="736" cy="224" r="14"/><circle cx="736" cy="288" r="14"/><circle cx="736" cy="352" r="14"/><circle cx="736" cy="416" r="14"/><circle cx="736" cy="480" r="14"/><circle cx="736" cy="544" r="14"/><circle cx="736" cy="608" r="14"/></g><g class="f-edges"><path class="f-bar" data-k="beth-contoso" d="M96 96 L160 160 L224 224 L288 224" stroke-width="17.5"/><path class="f-bar" data-k="anne-contoso" d="M96 288 L160 288 L224 288 L288 224" stroke-width="17.5"/><path class="f-bar is-lit" data-k="charles-fab" d="M96 480 L160 480 L224 480 L288 480" stroke-width="17.5" stroke="url(#h8)"/><path class="f-bar is-lit" data-k="fab-folder" d="M288 480 L352 480 L416 416 L480 352" stroke-width="17.5" stroke="url(#h8)"/><path class="f-bar" data-k="anne-folder" d="M96 288 L160 352 L224 352 L288 352 L352 352 L416 352 L480 352" stroke-width="17.5"/><path class="f-bar is-lit" data-k="folder-roadmap" d="M480 352 L544 288 L608 224 L672 224" stroke-width="17.5" stroke="url(#h8)"/><path class="f-bar" data-k="folder-pub" d="M480 352 L544 416 L608 480 L672 480" stroke-width="17.5"/><path class="f-bar" data-k="beth-roadmap" d="M96 96 L160 32 L224 32 L288 32 L352 32 L416 32 L480 32 L544 32 L608 96 L672 160 L672 224" stroke-width="17.5"/><path class="f-bar" data-k="all-pub" d="M480 608 L544 608 L608 544 L672 480" stroke-width="17.5"/><circle class="f-hop" cx="96" cy="96" r="14"/><circle class="f-hop" cx="160" cy="160" r="14"/><circle class="f-hop" cx="224" cy="224" r="14"/><circle class="f-hop" cx="288" cy="224" r="14"/><circle class="f-hop" cx="96" cy="288" r="14"/><circle class="f-hop" cx="160" cy="288" r="14"/><circle class="f-hop" cx="224" cy="288" r="14"/><circle class="f-hop" cx="288" cy="224" r="14"/><circle class="f-hop is-lit" cx="96" cy="480" r="14" fill="url(#h8)"/><circle class="f-hop is-lit" cx="160" cy="480" r="14" fill="url(#h8)"/><circle class="f-hop is-lit" cx="224" cy="480" r="14" fill="url(#h8)"/><circle class="f-hop is-lit" cx="288" cy="480" r="14" fill="url(#h8)"/><circle class="f-hop is-lit" cx="288" cy="480" r="14" fill="url(#h8)"/><circle class="f-hop is-lit" cx="352" cy="480" r="14" fill="url(#h8)"/><circle class="f-hop is-lit" cx="416" cy="416" r="14" fill="url(#h8)"/><circle class="f-hop is-lit" cx="480" cy="352" r="14" fill="url(#h8)"/><circle class="f-hop" cx="96" cy="288" r="14"/><circle class="f-hop" cx="160" cy="352" r="14"/><circle class="f-hop" cx="224" cy="352" r="14"/><circle class="f-hop" cx="288" cy="352" r="14"/><circle class="f-hop" cx="352" cy="352" r="14"/><circle class="f-hop" cx="416" cy="352" r="14"/><circle class="f-hop is-lit" cx="480" cy="352" r="14" fill="url(#h8)"/><circle class="f-hop is-lit" cx="480" cy="352" r="14" fill="url(#h8)"/><circle class="f-hop is-lit" cx="544" cy="288" r="14" fill="url(#h8)"/><circle class="f-hop is-lit" cx="608" cy="224" r="14" fill="url(#h8)"/><circle class="f-hop is-lit" cx="672" cy="224" r="14" fill="url(#h8)"/><circle class="f-hop is-lit" cx="480" cy="352" r="14" fill="url(#h8)"/><circle class="f-hop" cx="544" cy="416" r="14"/><circle class="f-hop" cx="608" cy="480" r="14"/><circle class="f-hop" cx="672" cy="480" r="14"/><circle class="f-hop" cx="96" cy="96" r="14"/><circle class="f-hop" cx="160" cy="32" r="14"/><circle class="f-hop" cx="224" cy="32" r="14"/><circle class="f-hop" cx="288" cy="32" r="14"/><circle class="f-hop" cx="352" cy="32" r="14"/><circle class="f-hop" cx="416" cy="32" r="14"/><circle class="f-hop" cx="480" cy="32" r="14"/><circle class="f-hop" cx="544" cy="32" r="14"/><circle class="f-hop" cx="608" cy="96" r="14"/><circle class="f-hop" cx="672" cy="160" r="14"/><circle class="f-hop is-lit" cx="672" cy="224" r="14" fill="url(#h8)"/><circle class="f-hop" cx="480" cy="608" r="14"/><circle class="f-hop" cx="544" cy="608" r="14"/><circle class="f-hop" cx="608" cy="544" r="14"/><circle class="f-hop" cx="672" cy="480" r="14"/></g><g class="f-nodes"><circle class="f-node" cx="96" cy="96" r="21.0"/><text class="f-label" x="96" y="61" text-anchor="middle" font-size="15">user:beth</text><circle class="f-node" cx="96" cy="288" r="21.0"/><text class="f-label" x="96" y="253" text-anchor="middle" font-size="15">user:anne</text><circle class="f-node is-lit" cx="96" cy="480" r="21.0" fill="url(#h8)"/><text class="f-label is-lit" x="96" y="526.25" text-anchor="middle" font-size="15">user:charles</text><circle class="f-node" cx="288" cy="224" r="21.0"/><text class="f-label" x="323" y="229.25" text-anchor="start" font-size="15">group:contoso</text><circle class="f-node is-lit" cx="288" cy="480" r="21.0" fill="url(#h8)"/><text class="f-label is-lit" x="288" y="526.25" text-anchor="middle" font-size="15">group:fabrikam</text><circle class="f-node is-lit" cx="480" cy="352" r="21.0" fill="url(#h8)"/><text class="f-label is-lit" x="480" y="317" text-anchor="middle" font-size="15">folder:product-2021</text><circle class="f-node is-lit" cx="672" cy="224" r="21.0" fill="url(#h8)"/><text class="f-label is-lit" x="672" y="189" text-anchor="middle" font-size="15">doc:2021-roadmap</text><circle class="f-node" cx="672" cy="480" r="21.0"/><text class="f-label" x="672" y="526.25" text-anchor="middle" font-size="15">doc:public-roadmap</text><circle class="f-node" cx="480" cy="608" r="21.0"/><text class="f-label" x="445" y="613.25" text-anchor="end" font-size="15">user:*</text></g></svg>
+      <svg class="field field--phone" viewBox="0 0 768 640" role="img" aria-label="Drawing of the Google Drive sample store." xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="h8p" x1="0" x2="768" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#79ed83"/><stop offset="1" stop-color="#20f1f5"/></linearGradient></defs><g class="f-grid"><circle cx="32" cy="32" r="15"/><circle cx="32" cy="96" r="15"/><circle cx="32" cy="160" r="15"/><circle cx="32" cy="224" r="15"/><circle cx="32" cy="288" r="15"/><circle cx="32" cy="352" r="15"/><circle cx="32" cy="416" r="15"/><circle cx="32" cy="480" r="15"/><circle cx="32" cy="544" r="15"/><circle cx="32" cy="608" r="15"/><circle cx="96" cy="32" r="15"/><circle cx="96" cy="160" r="15"/><circle cx="96" cy="224" r="15"/><circle cx="96" cy="352" r="15"/><circle cx="96" cy="416" r="15"/><circle cx="96" cy="544" r="15"/><circle cx="96" cy="608" r="15"/><circle cx="160" cy="96" r="15"/><circle cx="160" cy="224" r="15"/><circle cx="160" cy="416" r="15"/><circle cx="160" cy="544" r="15"/><circle cx="160" cy="608" r="15"/><circle cx="224" cy="96" r="15"/><circle cx="224" cy="160" r="15"/><circle cx="224" cy="416" r="15"/><circle cx="224" cy="544" r="15"/><circle cx="224" cy="608" r="15"/><circle cx="288" cy="96" r="15"/><circle cx="288" cy="160" r="15"/><circle cx="288" cy="288" r="15"/><circle cx="288" cy="416" r="15"/><circle cx="288" cy="544" r="15"/><circle cx="288" cy="608" r="15"/><circle cx="352" cy="96" r="15"/><circle cx="352" cy="160" r="15"/><circle cx="352" cy="224" r="15"/><circle cx="352" cy="288" r="15"/><circle cx="352" cy="416" r="15"/><circle cx="352" cy="544" r="15"/><circle cx="352" cy="608" r="15"/><circle cx="416" cy="96" r="15"/><circle cx="416" cy="160" r="15"/><circle cx="416" cy="224" r="15"/><circle cx="416" cy="288" r="15"/><circle cx="416" cy="480" r="15"/><circle cx="416" cy="544" r="15"/><circle cx="416" cy="608" r="15"/><circle cx="480" cy="96" r="15"/><circle cx="480" cy="160" r="15"/><circle cx="480" cy="224" r="15"/><circle cx="480" cy="288" r="15"/><circle cx="480" cy="416" r="15"/><circle cx="480" cy="480" r="15"/><circle cx="480" cy="544" r="15"/><circle cx="544" cy="96" r="15"/><circle cx="544" cy="160" r="15"/><circle cx="544" cy="224" r="15"/><circle cx="544" cy="352" r="15"/><circle cx="544" cy="480" r="15"/><circle cx="544" cy="544" r="15"/><circle cx="608" cy="32" r="15"/><circle cx="608" cy="160" r="15"/><circle cx="608" cy="288" r="15"/><circle cx="608" cy="352" r="15"/><circle cx="608" cy="416" r="15"/><circle cx="608" cy="608" r="15"/><circle cx="672" cy="32" r="15"/><circle cx="672" cy="96" r="15"/><circle cx="672" cy="288" r="15"/><circle cx="672" cy="352" r="15"/><circle cx="672" cy="416" r="15"/><circle cx="672" cy="544" r="15"/><circle cx="672" cy="608" r="15"/><circle cx="736" cy="32" r="15"/><circle cx="736" cy="96" r="15"/><circle cx="736" cy="160" r="15"/><circle cx="736" cy="224" r="15"/><circle cx="736" cy="288" r="15"/><circle cx="736" cy="352" r="15"/><circle cx="736" cy="416" r="15"/><circle cx="736" cy="480" r="15"/><circle cx="736" cy="544" r="15"/><circle cx="736" cy="608" r="15"/></g><g class="f-edges"><path class="f-bar" data-k="beth-contoso" d="M96 96 L160 160 L224 224 L288 224" stroke-width="18.8"/><path class="f-bar" data-k="anne-contoso" d="M96 288 L160 288 L224 288 L288 224" stroke-width="18.8"/><path class="f-bar is-lit" data-k="charles-fab" d="M96 480 L160 480 L224 480 L288 480" stroke-width="18.8" stroke="url(#h8p)"/><path class="f-bar is-lit" data-k="fab-folder" d="M288 480 L352 480 L416 416 L480 352" stroke-width="18.8" stroke="url(#h8p)"/><path class="f-bar" data-k="anne-folder" d="M96 288 L160 352 L224 352 L288 352 L352 352 L416 352 L480 352" stroke-width="18.8"/><path class="f-bar is-lit" data-k="folder-roadmap" d="M480 352 L544 288 L608 224 L672 224" stroke-width="18.8" stroke="url(#h8p)"/><path class="f-bar" data-k="folder-pub" d="M480 352 L544 416 L608 480 L672 480" stroke-width="18.8"/><path class="f-bar" data-k="beth-roadmap" d="M96 96 L160 32 L224 32 L288 32 L352 32 L416 32 L480 32 L544 32 L608 96 L672 160 L672 224" stroke-width="18.8"/><path class="f-bar" data-k="all-pub" d="M480 608 L544 608 L608 544 L672 480" stroke-width="18.8"/><circle class="f-hop" cx="96" cy="96" r="15"/><circle class="f-hop" cx="160" cy="160" r="15"/><circle class="f-hop" cx="224" cy="224" r="15"/><circle class="f-hop" cx="288" cy="224" r="15"/><circle class="f-hop" cx="96" cy="288" r="15"/><circle class="f-hop" cx="160" cy="288" r="15"/><circle class="f-hop" cx="224" cy="288" r="15"/><circle class="f-hop" cx="288" cy="224" r="15"/><circle class="f-hop is-lit" cx="96" cy="480" r="15" fill="url(#h8p)"/><circle class="f-hop is-lit" cx="160" cy="480" r="15" fill="url(#h8p)"/><circle class="f-hop is-lit" cx="224" cy="480" r="15" fill="url(#h8p)"/><circle class="f-hop is-lit" cx="288" cy="480" r="15" fill="url(#h8p)"/><circle class="f-hop is-lit" cx="288" cy="480" r="15" fill="url(#h8p)"/><circle class="f-hop is-lit" cx="352" cy="480" r="15" fill="url(#h8p)"/><circle class="f-hop is-lit" cx="416" cy="416" r="15" fill="url(#h8p)"/><circle class="f-hop is-lit" cx="480" cy="352" r="15" fill="url(#h8p)"/><circle class="f-hop" cx="96" cy="288" r="15"/><circle class="f-hop" cx="160" cy="352" r="15"/><circle class="f-hop" cx="224" cy="352" r="15"/><circle class="f-hop" cx="288" cy="352" r="15"/><circle class="f-hop" cx="352" cy="352" r="15"/><circle class="f-hop" cx="416" cy="352" r="15"/><circle class="f-hop is-lit" cx="480" cy="352" r="15" fill="url(#h8p)"/><circle class="f-hop is-lit" cx="480" cy="352" r="15" fill="url(#h8p)"/><circle class="f-hop is-lit" cx="544" cy="288" r="15" fill="url(#h8p)"/><circle class="f-hop is-lit" cx="608" cy="224" r="15" fill="url(#h8p)"/><circle class="f-hop is-lit" cx="672" cy="224" r="15" fill="url(#h8p)"/><circle class="f-hop is-lit" cx="480" cy="352" r="15" fill="url(#h8p)"/><circle class="f-hop" cx="544" cy="416" r="15"/><circle class="f-hop" cx="608" cy="480" r="15"/><circle class="f-hop" cx="672" cy="480" r="15"/><circle class="f-hop" cx="96" cy="96" r="15"/><circle class="f-hop" cx="160" cy="32" r="15"/><circle class="f-hop" cx="224" cy="32" r="15"/><circle class="f-hop" cx="288" cy="32" r="15"/><circle class="f-hop" cx="352" cy="32" r="15"/><circle class="f-hop" cx="416" cy="32" r="15"/><circle class="f-hop" cx="480" cy="32" r="15"/><circle class="f-hop" cx="544" cy="32" r="15"/><circle class="f-hop" cx="608" cy="96" r="15"/><circle class="f-hop" cx="672" cy="160" r="15"/><circle class="f-hop is-lit" cx="672" cy="224" r="15" fill="url(#h8p)"/><circle class="f-hop" cx="480" cy="608" r="15"/><circle class="f-hop" cx="544" cy="608" r="15"/><circle class="f-hop" cx="608" cy="544" r="15"/><circle class="f-hop" cx="672" cy="480" r="15"/></g><g class="f-nodes"><circle class="f-node" cx="96" cy="96" r="22.5"/><circle class="f-node" cx="96" cy="288" r="22.5"/><circle class="f-node is-lit" cx="96" cy="480" r="22.5" fill="url(#h8p)"/><text class="f-label is-lit" x="96" y="540" text-anchor="middle" font-size="30">user:charles</text><circle class="f-node" cx="288" cy="224" r="22.5"/><circle class="f-node is-lit" cx="288" cy="480" r="22.5" fill="url(#h8p)"/><text class="f-label is-lit" x="288" y="540" text-anchor="middle" font-size="30">group:fabrikam</text><circle class="f-node is-lit" cx="480" cy="352" r="22.5" fill="url(#h8p)"/><text class="f-label is-lit" x="480" y="314.5" text-anchor="middle" font-size="30">folder:product-2021</text><circle class="f-node is-lit" cx="672" cy="224" r="22.5" fill="url(#h8p)"/><text class="f-label is-lit" x="672" y="186.5" text-anchor="middle" font-size="30">doc:2021-roadmap</text><circle class="f-node" cx="672" cy="480" r="22.5"/><circle class="f-node" cx="480" cy="608" r="22.5"/></g></svg>
+    </figure>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    
+    <div class="ft-row">
+      <img class="ft-cncf" src="assets/cncf-icon-white.svg" alt="CNCF" width="28" height="28">
+      <p class="ft-legal">© 2026 <a href="https://www.linuxfoundation.org/">The Linux Foundation</a>®. All rights reserved. For a list of trademarks of The Linux Foundation, see our <a href="https://www.linuxfoundation.org/trademark-usage">Trademark Usage page</a>.</p>
+      <p class="ft-social"><a href="https://twitter.com/OpenFGA">Twitter</a><a href="https://openfga.dev/community">CNCF Slack</a><a href="https://github.com/openfga">GitHub</a><a href="https://mastodon.social/@openfga">Mastodon</a></p>
+    </div>
+    <p class="ft-note">Unofficial design concept. Not affiliated with OpenFGA or The Linux Foundation.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var btn=document.querySelector('.copy');
+  if(btn) btn.addEventListener('click',function(){var t=document.getElementById(btn.dataset.copy).textContent;
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},1600);});}});
+  var chain=document.querySelectorAll('.chain li'), secs=document.querySelectorAll('main .b');
+  function mark(){var y=window.scrollY+window.innerHeight*0.45,n=0;secs.forEach(function(s,i){if(s.offsetTop<=y)n=i+1;});
+    chain.forEach(function(li,i){li.classList.toggle('on',i<n);});}
+  window.addEventListener('scroll',mark,{passive:true});mark();
+  var peak=document.querySelector('.peak');
+  if(peak && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    peak.classList.add('will-walk');
+    new IntersectionObserver(function(es,ob){es.forEach(function(e){if(e.isIntersecting){peak.classList.add('walk');ob.disconnect();}});},{threshold:.45}).observe(peak);
+  }
+})();
+</script>
+</body>
+</html>
