@@ -41,7 +41,7 @@ The sentence only they say: "Please don't do things to make titles stand out."
 | The grey up-arrow (real triangle.svg) | carry, tap target enlarged on phone |
 | Visited titles turn grey | carry (it is the page's one behaviour) |
 | "discuss" for zero comments | carry |
-| Density: 30 rows in about one and a half screens | carry, within 10%: the new pitch is a little looser, not airy |
+| Density: 30 rows in about 1.3 screens | carry was the aim; the build is 1.9 screens (see Space: the cost of a readable meta line) |
 | "More" at the foot of the list | carry |
 | Second orange rule above the footer | carry |
 | Footer links (8) and Search box | carry; search box made a usable width |
@@ -103,7 +103,7 @@ Where the idea reaches:
 | Section headings | None: HN has none, and adding one would be a new section |
 | Break between sections | The orange bar at the top and the orange rule before the footer; nothing between |
 | List or table row | The two-line row, meta at 12 px #5f5f57 (from 9.3 px #828282), comments link darker than the rest of the meta as the row's second door |
-| Buttons and links | The arrow, 10 px drawn, 32 px hit area (44 on phone); title hover underlines; focus ring 2 px #ff6600 offset 2 px |
+| Buttons and links | The arrow, 10 px drawn, 32 px hit area (44 on phone); title hover underlines; focus ring 2 px ink, offset 2 px (orange failed 3:1 on its own bar) |
 | Numbers and data | Points, age and comments in tabular figures inside the meta line, as HN writes them ("1184 points") |
 | Pictures | The Y only, real file; deliberately nothing else (see Keep) |
 | Quotations and proof | None on this page; the titles are the community's own words, set verbatim |
@@ -124,13 +124,14 @@ Reference blocks (table, list, wall, quotations): the footer link row is the onl
 ### For a list page, in place of the story and the beats
 
 The row (largest, smallest, where the eye lands, gap to the next):
-- Largest: the title, 15 px black (#000, HN's own), regular weight. Smallest: the meta line, 12 px #5f5f57. Rank 15 px #6b6b62, right-aligned in a 2.2em gutter.
+- Largest: the title, 14 px black (#000, HN's own), regular weight. Smallest: the meta line, 12 px #5f5f57. Rank 14 px #6b6b62, right-aligned in a 2.2em gutter.
 - The eye lands on the title's first word; the domain sits after it in brackets at 12 px, as now.
-- Inside the row: title to meta 3 px. Between rows: 13 px. Ratio about 4:1 (HN today: 2 px / 13 px with smaller type, so rows already read as rows; the change is legibility, not grouping).
+- Inside the row: title to meta 2 px. Between rows: 11 px. Ratio about 5:1 (HN today: about 2 px / 13 px with smaller type; rows already read as rows; the change is legibility, not grouping).
+- Pitch: about 48 px against HN's 34. 18 rows show in the first desktop screen against HN's 25. This is the price of a meta line at 12 px instead of 9.3 px; it breaks my Keep promise of "within 10%" and I record it rather than hide it.
 
 The groups (gap between groups against gap between rows; what starts a group): there are no groups on the front page and I add none. The list is one run of 30; its only boundaries are the bar and the closing rule.
 
-The opening (real entries or real navigation): the real bar, then rank 1 eighteen pixels below it.
+The opening (real entries or real navigation): the real bar, then rank 1 22 px below it.
 
 The one exception, and the rule that picks it: the newest story on the page (latest submission time of the 30). Its age is underlined in orange and followed by "· newest here". On 10 Dec 14:51 UTC that is rank 5, "AlphaFold Kinome", 46 minutes ago. It marks the meta line, never the title, so the guideline holds. A regular scanning "what has moved since I looked" gets the fastest arrival without reading every age.
 
@@ -140,10 +141,10 @@ Turn, silent beat: none (list page).
 
 ### Space
 
-First-screen studies made (three arrangements), and the one chosen: see section 5.
+First-screen studies made (three arrangements), and the one chosen: `studies/study-s1|s2|s3` (+ `studies/squints-compared.png`). s1: HN's 85% frame, list hung left, right third empty (consolidation 0.57, quiet rectangle 0.39). s2: a 760 px centred reading column (0.35 / 0.24): space split into two gutters, the bar shrinks to a strip, and the page stops looking like HN. s3: full-width frame with the list pushed to a 22% left margin (0.38 / 0.25): an empty left band that frames nothing. Kept s1: one mass, one quiet shape, and it is HN's own frame.
 Grid: one frame, 85% of the window, centred (HN's own). Inside it three verticals: rank right edge (gutter 2.2em), arrow column, title/meta left edge. Footer centred (HN's own formal moment).
-Distance tiers (inside a unit / between units / between sections): 3 px (title to meta) / 13 px (row to row) / 26 px (bar to list, list to More, More to rule). 
-Type stance (one size / two far apart / calm headline) and the sizes: one size with weight and tone doing the work: 15 px for titles, rank and nav; 12 px for meta, domain and footer. Bar name in bold.
+Distance tiers (inside a unit / between units / between sections): 2 px (title to meta) / 11 px (row to row) / 22 px (bar to list, list to More, More to rule). Phone: 2 / 10 / 14.
+Type stance (one size / two far apart / calm headline) and the sizes: one size with weight and tone doing the work: 14 px for titles, rank and nav (HN: 13.3); 12 px for meta, domain and footer (HN: 9.3 and 10.7). Bar name in bold. Phone: 15 / 13.
 First screen: figure is the column of titles (one mass, left two thirds); the emptiness is the right third of the frame, full height, which the titles face into. Order: bar, rank 1 title, the column. 
 
 ### What the visitor is shown
@@ -155,3 +156,74 @@ Medium and line: none made.
 Palette: #ff6600, #f6f6ef, #000, #5f5f57, white.
 Crop and frame: n/a.
 Never in them: n/a.
+
+## 5. Build
+
+Rough pass (whole page, real headings, blocks at true size): `studies/rough-*`. The strip is two frames of one texture, as a list should be; no dead gaps; one left edge per screen. What moved: on the phone the rank and arrow gutters ate a fifth of the width and "| 37 comments" wrapped with the pipe leading, so the gutter shrank (2.05em + 28 px), the pipe moved to the end of the line before, and the meta parts became unbreakable. Phone type came down from 16 to 15 px because the phone showed ten rows against HN's fifteen. The desktop gap between rows came down from 13 to 11 px for the same reason.
+
+Built from a script (`build.py` in my scratch folder) that writes the 30 real rows from the front-page HTML read at 14:51 UTC. Every href is HN's own (absolute to news.ycombinator.com), so every control works or goes to HN's login.
+
+Builder: Impeccable 4.13.1. The page is an interface people work in, and this is refinement, not redesign; its "Refinement preserves" line is the same instruction as this score's restraint. `impeccable context` loaded the site folder's PRODUCT.md, which an earlier run wrote. I read it as evidence and checked its quotations against the FAQ and guidelines myself. I read its craft floor before the build. Its detector (`impeccable detect --json`) returned `[]`. Hallmark's sloplint was run as the brief's lint.
+
+Lint (Hallmark sloplint --render), three runs: 40 FAIL, 21 REFLEX, 3 WARN. I fixed overflow-x clip, field edge contrast, colour and font literals lifted into tokens, the 11 px note to 12 px, a meta description and an :active state. That gave 19 FAIL, 24 REFLEX, 2 WARN; the new fails were the focus ring under 3:1 on the orange bar and the ground. I changed the ring from orange to ink, giving 3 FAIL, 24 REFLEX, 2 WARN.
+
+| Builder finding | Why the subject wins |
+|---|---|
+| FAIL 19: en dash "–" in copy | It is in submitters' titles ("Olo – A whole desktop…"), set verbatim. |
+| FAIL 20: no Hallmark stamp | Hallmark was the lint, not the builder. |
+| FAIL 58 / WARN 58: 296 words on a screen, 634 on the page | The content is the page: 30 real titles. `copy: verbatim`. |
+| WARN 77: one section; REFLEX 79: 870 px of nothing after the "hero" | There is no hero; the list starts under the bar. The lint read the bar as a hero. |
+| REFLEX 7b: pure #000 and #fff | HN's own ink and its white outside the frame. Kept. |
+| REFLEX 24b: spacing off a 4 px scale (2, 6, 10, 18 px…) | The bar's 2 px padding and 18 px Y are HN's own; the rest are tuned to Verdana's line, not a grid. Left. |
+| REFLEX 26b: no :disabled | Nothing on the page can be disabled. |
+| REFLEX 39b: input 34 px, outside 44–52 | An app control (32–40 by its own text), in a footer; HN's is 17 characters wide. |
+
+## 6. Look again
+
+| Run | What the squint showed | What the strip showed | What changed |
+|---|---|---|---|
+| studies s1 | one grey column under the bar, right third quiet | n/a | chosen |
+| rough | same; meta lines now read as a second tone, not a smear | 2 frames, one texture, ending on the orange rule and centred footer | phone gutter, pipe wrap, phone type 16 → 15, row gap 13 → 11 |
+| build 1 | unchanged | unchanged | lint fixes (above); focus ring to ink; phone arrow hit area widened to 44 × 44 |
+| build 2 (final, `after4/after4-*`) | one figure (the title column), one quiet shape (right third, full height); order: bar, rank 1, the column | 1.9 screens, one texture; the ends pair: orange bar over rank 1, orange rule over the footer | none |
+
+Readings, read as a list page: one left edge per screen; no dead gaps; no sideways scroll at 390; phone header 55 px with all ten links shown. Consolidation 0.59 and centre of mass 0.28 come from the list hanging left in HN's frame.
+
+## 7. Fresh eyes
+
+| Round | Their word | Three changes | Thing to protect | What I did |
+|---|---|---|---|---|
+| 1 | not run, packet ready (`design-soul-4/critique/`) | | | |
+
+Self-check (not evidence, because I made the page), from the strip and squint read cold:
+- Reach (q2): every frame is the row. Nothing on the page could be lifted onto another site except the footer link line, which is HN's own.
+- Figure (q3): frame 1 is the title column; frame 2 is the column, then the orange rule. No frame has two figures.
+- Tempo (q6): no turn, rightly. The exception is visible in frame 1 at rank 5 only if you look for it; at squint size it does not register. That follows the guideline, but it may be too quiet to count as an exception.
+- Ending (q7): the bar and the closing rule pair, but the last frame is lighter than the first: half rows, half footer. Same as HN.
+
+## 8. Finish and summary
+
+True / Kept / Readable / Whole, with what was found:
+- **True:** every row is the live front page at 14:51 UTC, 10 Dec 2026; the page says so once, in the footer. "newest here" is computed from the rows' own timestamps. No numbers, quotations or pictures were added. The Y and the arrow are HN's files.
+- **Kept:** every Keep item is present. Every first-screen link of the old page is present with HN's href: Y, Hacker News, new, past, comments, ask, show, jobs, submit, login, 30 × (arrow, title, domain, user, age, comments), More, 8 footer links, Search. Density is not kept: 18 rows in the first screen against 25 (see Space).
+- **Readable:** meta text 5.9:1 (was 3.5:1), rank 4.95:1, title 19:1. Focus ring 2 px ink on every link and the field. At 390: no sideways scroll; arrow hit area 44 × 44; the meta links (user, age, comments) are about 18 px tall, under 44, as on HN. I did not enlarge them because it would halve the rows on a screen. The phone header is two lines in one 55 px bar (HN's own), not one row; all ten links show. No motion on the page.
+- **Whole:** renders from `after4/` with its two SVGs; Verdana is a system face on purpose (HN's own). No scaffolding text. The footer line reads "Front page as of Thu 10 Dec 2026, 14:51 UTC. Unofficial design concept. Not affiliated with Hacker News or Y Combinator." Lint run three times, findings fixed or dismissed above.
+
+The idea in one sentence: HN asks that no title stand out, so every row keeps the same voice and the page only makes the row easier to read and to hit, with one exception: the newest story, marked on its age and never on its title.
+
+Rules: shape = the two-line HN row; behaviour = read rows recede (visited grey); limit = Verdana only, three sizes, no boxes, icons, pictures, sections, web font or dark mode; signal = orange is HN's frame, and in the list marks only the newest story; voice = HN's own, terse and lowercase ("46 minutes ago · newest here").
+
+Story: none (list page). Turn: none. Peak / exception: the newest row's age, picked by latest submission time.
+
+Kept, cut or merged, and why: everything kept (bar, Y, nav, login, frame, ground, Verdana, row anatomy, arrow, visited grey, "discuss", More, closing rule, footer, search). Changed: meta line 9.3 → 12 px and #828282 → #5f5f57; title 13.3 → 14 px; row gap; search box widened and given a real edge; focus rings; phone arrow targets. Nothing cut. Nothing added except the "newest here" mark and the dated unofficial line.
+
+What fresh eyes said, and what changed: not run, packet ready.
+
+Made pictures and their prompts: none. Real files: y18.svg, triangle.svg.
+
+Not checked, placeholders, and what I am unsure of:
+- Not checked in a screen reader, in Safari or in Firefox. Not checked with HN's logged-in row (hide, flag, favourite links, the orange asterisk on your own posts).
+- No job post (no points, no arrow) appeared in this snapshot, and neither did an Ask HN row without a domain. The builder handles a missing domain, but the no-points job row was not exercised.
+- Whether regulars would accept 18 rows a screen instead of 25. I think the readable meta line is worth it; a regular may not.
+- Whether "newest here" is worth its place. It is true and cheap, but it is a new device on a page that has added almost none in years.
+- No placeholders on the page.

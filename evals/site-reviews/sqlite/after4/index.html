@@ -9,7 +9,7 @@
 <style>
 /* Hallmark · shape: one-screen index · genre: modern-minimal · theme: custom · job: try · idea: "Small, fast, reliable: the home page stays one plain screen, and only the newest release is large" · vibe: "the same switchboard, easier to read"
  * paper: white (site) · accent: #044a64 teal (sqlite.css) · display: Verdana (site) · body: Verdana (site) · hero: the owner's statement opposite the newest release, the index beside them · nav: the site's teal band with a working search · footer: one italic line · imagery: the site's own logo and its four sponsors' marks · signature: Version 3.55.0 set large with the only filled control
- * axes: light/humanist-sans/cool · posture: inherited brand · contrast: pass · fold: pass · v2.0.0 */
+ * axes: light/humanist-sans/cool · posture: inherited brand · surface: absolute (the site's own #fff) · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E5 S4 R5 V4 · weakest: H, a restraint job has little hero; gave the newest release the size and the only filled control instead of adding a headline */
 /* Hallmark · waive 58 · copy: verbatim, the first screen is the owner's statement and 29 index links · a documentation index; the budget is for written copy */
 /* Hallmark · waive 7b · paper and band ink are the site's own pure white (sqlite.css) · Keep list: the brand's ground and band text are inherited */
@@ -46,7 +46,6 @@ a { color: var(--color-band); text-decoration-thickness: 1px; text-underline-off
 a:visited { color: var(--color-visited); }
 a:hover, a:active { background: var(--color-hover); }
 button:active { filter: brightness(0.92); }
-button:disabled { opacity: 0.5; }
 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 /* header: logo left, motto right, as before */
@@ -64,7 +63,7 @@ button:disabled { opacity: 0.5; }
 .band a:hover { background: var(--color-band-hi); }
 .band a[aria-current] { text-decoration: underline; text-underline-offset: 0.3em; }
 .band a:focus-visible { outline-color: var(--color-band-ink); outline-offset: -3px; }
-.search { margin-left: auto; display: flex; gap: 4px; align-items: center; }
+.search { margin-left: auto; display: flex; gap: var(--space-1); align-items: center; }
 .search select, .search input, .search button { font: inherit; font-size: 14px; border: 0; border-radius: 3px; height: 28px; }
 .search select { background: var(--color-band); color: var(--color-band-ink); padding: 0 var(--space-1); border: 1px solid var(--color-band-ink); }
 .search input { width: 220px; min-width: 0; padding: 0 var(--space-unit); background: var(--color-paper); color: var(--color-ink); }
@@ -79,7 +78,7 @@ button:disabled { opacity: 0.5; }
 /* the one exception: the newest release */
 .release { margin-top: var(--space-16); }
 .release .label { margin: 0; color: var(--color-ink-2); }
-.release .version { display: inline-block; white-space: nowrap; font-size: var(--text-release); line-height: 1.1; letter-spacing: -0.01em; text-decoration: none; margin: 2px 0 4px; }
+.release .version { display: inline-block; white-space: nowrap; font-size: var(--text-release); line-height: 1.1; letter-spacing: -0.01em; text-decoration: none; margin: 0 0 var(--space-1); }
 .release .version:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .release time { display: block; color: var(--color-ink-2); font-variant-numeric: tabular-nums; }
 .release .act { margin: var(--space-5) 0 0; display: flex; align-items: center; gap: var(--space-6); }
@@ -108,7 +107,8 @@ button:disabled { opacity: 0.5; }
 
 footer { margin-top: var(--space-12); padding-block: var(--space-5) var(--space-group); font-style: italic; color: var(--color-muted); font-size: 14px; }
 
-@media (max-width: 1180px) { .search select { display: none; } .search input { width: 150px; } .band a { padding-inline: var(--space-unit); } .screen { display: block; } .index { margin-top: var(--space-section); } .index .cols { grid-template-columns: repeat(3, auto); justify-content: start; } .statement p { max-width: 38em; } }
+@media (max-width: 1180px) { .search select { display: none; } .search input { width: 150px; } .band a { padding-inline: var(--space-unit); } .screen { display: block; } .index { margin-top: var(--space-section); } .index .cols { justify-content: start; } .statement p { max-width: 38em; } .screen > .lead { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-12); align-items: start; } .lead .release { margin-top: 0; } }
+@media (max-width: 920px) { .screen > .lead { display: block; } .lead .release { margin-top: var(--space-group); } }
 
 /* the phone */
 @media (max-width: 920px) {
@@ -134,7 +134,7 @@ footer { margin-top: var(--space-12); padding-block: var(--space-5) var(--space-
   .release { margin-top: var(--space-group); }
   .index { margin-top: var(--space-section); }
   .index .cols { columns: 1; }
-  .marks { gap: 20px 24px; }
+  .marks { gap: var(--space-5) var(--space-6); }
   .marks a { width: 150px; height: 44px; }
   .marks img { max-width: 150px; max-height: 36px; }
   .marks img.tall { max-height: 44px; }
@@ -201,7 +201,7 @@ footer { margin-top: var(--space-12); padding-block: var(--space-5) var(--space-
 
 <main class="container">
   <div class="screen">
-    <div>
+    <div class="lead">
       <p class="motto-phone">Small. Fast. Reliable. Choose any three.</p>
       <div class="statement">
         <p>SQLite is a C-language library that implements a <a href="https://sqlite.org/footprint.html">small</a>, <a href="https://sqlite.org/fasterthanfs.html">fast</a>, <a href="https://sqlite.org/selfcontained.html">self-contained</a>, <a href="https://sqlite.org/hirely.html">high-reliability</a>, <a href="https://sqlite.org/fullsql.html">full-featured</a>, SQL database engine. SQLite is the <a href="https://sqlite.org/mostdeployed.html">most used</a> database engine in the world. SQLite is built into all mobile phones and most computers and comes bundled inside countless other applications that people use every day. <a href="https://sqlite.org/about.html">More Information...</a></p>
@@ -219,6 +219,7 @@ footer { margin-top: var(--space-12); padding-block: var(--space-5) var(--space-
     <nav class="index" aria-labelledby="cl">
       <h2 id="cl">Common Links</h2>
       <div class="cols">
+        <div>
         <ul>
           <li><a href="https://sqlite.org/features.html">Features</a></li>
           <li><a href="https://sqlite.org/whentouse.html">When to use SQLite</a></li>
@@ -240,6 +241,8 @@ footer { margin-top: var(--space-12); padding-block: var(--space-5) var(--space-
           <li><a href="https://sqlite.org/cintro.html">Introduction</a></li>
           <li><a href="https://sqlite.org/c3ref/funclist.html">List of C-language APIs</a></li>
         </ul>
+        </div>
+        <div>
         <ul>
           <li class="head">Other bindings:</li>
           <li><a href="https://sqlite.org/tclsqlite.html">Tcl</a></li>
@@ -258,6 +261,7 @@ footer { margin-top: var(--space-12); padding-block: var(--space-5) var(--space-
           <li><a href="https://www.sqlite.org/src/wiki?name=Bug+Reports">Bugs</a></li>
           <li><a href="https://sqlite.org/news.html">News</a></li>
         </ul>
+        </div>
       </div>
     </nav>
   </div>

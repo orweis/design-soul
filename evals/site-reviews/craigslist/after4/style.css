@@ -27,7 +27,7 @@
   --near: 6px;          /* heading to its list */
   --group: 36px;        /* group to group */
   --block: 44px;        /* rail block to rail block */
-  --col-gap: 36px;
+  --col-gap: 32px;
   --size: 15px;         /* the one size */
   --container: 1280px;
 }
@@ -53,9 +53,12 @@ a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 0.
 
 /* ---------- the three rails ---------- */
 .page {
-  max-width: var(--container); margin-inline: auto; padding: 28px 40px 0;
-  display: grid; grid-template-columns: 250px minmax(0, 1fr) 168px; column-gap: 52px; align-items: start;
+  max-width: var(--container); margin-inline: auto; padding: 20px 32px 0;
+  display: grid; grid-template-columns: 250px minmax(0, 1fr) 170px; column-gap: 40px; align-items: start;
 }
+
+/* the rails keep the owner's grey, lighter, as the one enclosure on the page */
+.left, .right { background: var(--color-rail); padding: 24px 22px 32px; }
 
 /* left rail: the tools */
 .left > * + * { margin-top: var(--block); }
@@ -64,7 +67,7 @@ a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 0.
 .glyph::before { content: "\ed00"; font-family: var(--font-glyph); font-size: 30px; position: relative; top: 1px; margin-right: 8px; }
 
 /* the one exception: the only box on the page */
-.left .search { margin-top: 22px; }
+.left .search { margin-top: 14px; }
 .search input {
   width: 100%; height: 48px; padding: 0 14px; font-size: 17px; color: var(--color-ink);
   background: var(--color-paper); border: 2px solid var(--color-brand); border-radius: 6px;
@@ -72,7 +75,7 @@ a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 0.
 .search input::placeholder { color: var(--color-muted); }
 .search input:focus-visible { outline-offset: 1px; }
 
-.left .post-ad { display: inline-block; margin-top: 16px; font-size: 18px; font-weight: 700; color: var(--color-post); }
+.left .post-ad { display: inline-block; margin-top: 22px; font-size: 18px; font-weight: 700; color: var(--color-post); }
 .left .post-ad:visited { color: var(--color-post); }
 
 .cal-block h2 { font-weight: 700; margin-bottom: var(--near); }
@@ -89,7 +92,7 @@ a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 0.
 .animals { letter-spacing: 2px; }
 
 /* centre: the board */
-.top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-bottom: 26px; }
+.top { padding-top: 22px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-bottom: 26px; }
 .area { display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap; }
 .area .here { font-family: var(--font-display); font-size: 28px; line-height: 1.1; }
 .subs { display: flex; gap: 14px; }
@@ -98,13 +101,14 @@ a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 0.
 .user span { font-size: 22px; line-height: 1; }
 .user .post, .user .post:visited { color: var(--color-post); }
 
-.cols { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 0.95fr); column-gap: var(--col-gap); }
+.cols { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.3fr) minmax(0, 0.95fr); column-gap: var(--col-gap); }
 .grp + .grp { margin-top: var(--group); }
 .grp h2 { font-weight: 700; margin-bottom: var(--near); }
 .grp h2 a { color: var(--color-ink); }
 .grp h2 a:visited { color: var(--color-ink); }
 .emo { margin-right: 7px; font-weight: 400; }
-.cats { columns: var(--n); column-gap: 20px; }
+.cats { columns: var(--n); column-gap: 16px; }
+.cats a { white-space: nowrap; }
 .cats li { break-inside: avoid; }
 
 .tab-in, .tabs { display: none; }
@@ -125,7 +129,7 @@ a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 0.
 
 /* ---------- the phone: header in one row, the tab picker kept ---------- */
 @media (max-width: 720px) {
-  .page { display: flex; flex-direction: column; padding: 0; }
+  .page { display: flex; flex-direction: column; align-items: stretch; padding: 0; }
   .left, .centre { display: contents; }
   .wordmark { order: 1; position: absolute; top: 12px; left: 12px; font-size: 0; }
   .wordmark .glyph::before { font-size: 34px; margin: 0; top: 0; }
@@ -136,9 +140,9 @@ a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 0.
   .user { gap: 12px; font-size: 11px; }
   .user li:first-child { display: none; }
   .left .search { order: 2; margin: 12px; }
-  .dir { order: 3; display: grid; grid-template-columns: 36% minmax(0, 1fr); border-top: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); }
+  .dir { order: 3; display: grid; grid-template-columns: 39% minmax(0, 1fr); border-top: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); }
   .tabs { display: block; background: var(--color-rail); border-right: 1px solid var(--color-line); padding: 6px 0; }
-  .tabs label { display: block; padding: 0 14px; line-height: 48px; text-align: right; font-size: 17px; color: var(--color-link); cursor: pointer; }
+  .tabs label { display: block; padding: 0 12px; line-height: 48px; text-align: right; font-size: 17px; color: var(--color-link); cursor: pointer; }
   .tab-in { display: block; position: absolute; opacity: 0; pointer-events: none; }
   .cols { display: block; padding: 10px 0 18px 18px; }
   .col { display: contents; }

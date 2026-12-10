@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free eBooks | Project Gutenberg (unofficial design concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · shape: the run read backwards, No. 80,012 down to No. 1 · genre: editorial · theme: custom · job: find and read a book · idea: "Every book is given the next number in one run since 1971; the page reads that run from this week's No. 80,012 down to No. 1." · vibe: "a library reading out its shelf numbers"
+ * paper: oklch(100% 0 0) · accent: oklch(52% 0.1 80) (the logo's gold, means an eBook number) · display: Open Sans · body: Open Sans · hero: the 1706 title page of No. 80,012 at full height, headline facing it · nav: the brand's blue bar, search widest · footer: four calm columns below No. 1 · imagery: Project Gutenberg's own covers and one drawing from its Top 100 data · signature: the whole run drawn edge to edge with the hundred most-read books standing at their numbers
+ * axes: light/grotesk-humanist/chromatic-gold · posture: brand-inherited · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V4 · weakest: R (the help and category block is links by nature), carried as one calm block with the promises beside it */
+/* waive 47c: the engraving is the owner's own logo file, carried, not drawn */
+@import url("./tokens.css");
+@import url("./base.css");
+
+:root {
+  --color-paper: oklch(100% 0 0);
+  --color-paper-2: oklch(97.2% 0.008 220);   /* the site's #eef6f9 */
+  --color-paper-3: oklch(89.5% 0.025 215);   /* the site's #c7dde3 */
+  --color-band: oklch(78% 0.07 220);         /* the site's header #7ebed0 */
+  --color-ink: oklch(25% 0.008 240);         /* #1f2428 */
+  --color-ink-2: oklch(38% 0.01 240);
+  --color-muted: oklch(48% 0.015 240);
+  --color-rule: oklch(85% 0.015 220);
+  --color-accent: oklch(52% 0.1 80);         /* gold for text: #86661f, an eBook number */
+  --color-accent-mark: oklch(59% 0.11 80);   /* gold for marks: #9a772b, the logo's P and G */
+  --color-accent-ink: oklch(100% 0 0);
+  --color-act: oklch(53% 0.07 225);          /* the site's button teal #427E94 */
+  --color-act-2: oklch(45% 0.07 225);
+  --color-link: oklch(31% 0.09 250);         /* the site's link navy #003366 */
+  --color-focus: oklch(45% 0.12 250);
+  --font-display: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --container: 1440px; --gutter: 96px;
+  --in: 8px; --between: 32px; --section: 176px;
+  --run-weight: 2px;
+  --text-h1: 3rem; --text-h2: 2.25rem; --text-body: 1.125rem; --text-small: 0.875rem;
+}
+
+body { font-size: var(--text-body); line-height: 1.55; }
+a { color: var(--color-link); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: var(--run-weight); }
+.no { color: var(--color-accent); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.skip { position: absolute; left: -9999px; top: 0; }
+.skip:focus-visible { left: 16px; top: 16px; z-index: var(--z-toast); background: var(--color-paper); padding: 8px 12px; }
+
+.btn { display: inline-block; background: var(--color-act); color: var(--color-accent-ink); font-weight: 700; text-decoration: none; padding: 12px 24px; border-radius: 4px; transition: background-color var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-act-2); color: var(--color-accent-ink); }
+.btn:active { transform: translateY(1px); }
+.quiet { font-weight: 600; }
+.acts { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; }
+
+/* ---------- header: the brand's band ---------- */
+.mast { position: sticky; top: -52px; z-index: var(--z-sticky-nav); }
+.bar { background: var(--color-band); height: 72px; display: flex; align-items: center; gap: 32px; padding-right: var(--gutter); }
+.logo img { height: 72px; width: auto; }
+.search { flex: 1; max-width: 620px; display: flex; height: 44px; }
+.search input { flex: 1; min-width: 0; border: 0; border-radius: 4px 0 0 4px; padding: 0 16px; background: var(--color-paper); color: var(--color-ink); }
+.search input::placeholder { color: var(--color-muted); }
+.search button { border: 0; background: var(--color-act); color: var(--color-accent-ink); font-weight: 700; padding: 0 22px; border-radius: 0 4px 4px 0; cursor: pointer; }
+.search button:hover { background: var(--color-act-2); }
+.give { margin-left: auto; display: flex; align-items: center; gap: 24px; }
+.give .pp { display: block; }
+.menu { display: none; }
+.links { background: var(--color-paper-3); height: 52px; display: flex; align-items: center; justify-content: center; gap: 40px; }
+.links > a, .links summary { color: var(--color-ink); font-weight: 600; text-decoration: none; font-size: 1rem; cursor: pointer; }
+.links > a:hover, .links summary:hover { text-decoration: underline; }
+.about { position: relative; }
+.about summary { list-style: none; }
+.about summary::-webkit-details-marker { display: none; }
+.about summary::after { content: ""; display: inline-block; margin-left: 8px; border: 5px solid transparent; border-top-color: currentColor; transform: translateY(3px); }
+.drop { position: absolute; top: 36px; left: -16px; background: var(--color-paper); padding: 12px 0; min-width: 260px; box-shadow: 0 6px 24px oklch(25% 0.01 240 / 0.18); }
+.drop a { display: block; padding: 8px 16px; color: var(--color-ink); text-decoration: none; }
+.drop a:hover { background: var(--color-paper-2); }
+.where { background: var(--color-paper); display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 6px var(--gutter); font-size: 0.75rem; color: var(--color-muted); border-bottom: 1px solid var(--color-rule); }
+.where-line { position: relative; height: var(--run-weight); background: var(--color-band); overflow: hidden; }
+.where-track { position: absolute; inset: 0; transform: translateX(100%); }
+.where-tick { position: absolute; left: -3px; top: -4px; width: 6px; height: 10px; background: var(--color-accent-mark); }
+.where-line { overflow: visible; }
+
+/* ---------- 1. the newest number ---------- */
+.open { padding-block: 72px 120px; }
+.open-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 1fr) minmax(0, 5fr); align-items: start; }
+.open-text { grid-column: 1; padding-top: 96px; }
+h1 { font-size: var(--text-h1); line-height: 1.12; color: var(--color-accent-mark); font-weight: 700; letter-spacing: -0.01em; max-width: 14em; }
+.open .lead { margin-top: 28px; max-width: 34em; font-size: 1.1875rem; color: var(--color-ink-2); }
+.open .acts { margin-top: 40px; }
+.back { margin-top: 96px; max-width: 36em; font-size: 0.9375rem; color: var(--color-muted); }
+.back strong { color: var(--color-ink); }
+.book { margin: 0; }
+.book img { width: 100%; height: auto; }
+.book a { display: block; }
+.book figcaption { margin-top: 16px; font-size: var(--text-small); color: var(--color-muted); max-width: 30em; }
+.book figcaption .no { display: block; font-size: 1rem; margin-bottom: 2px; }
+.book-open { grid-column: 3; max-width: 420px; justify-self: end; width: 100%; }
+
+/* ---------- 2. counting down ---------- */
+.month { background: var(--color-paper-2); padding-block: 72px 80px; }
+.month-head { display: flex; align-items: baseline; justify-content: space-between; gap: 32px; margin-bottom: 48px; }
+h2 { font-size: var(--text-h2); line-height: 1.2; font-weight: 700; color: var(--color-ink); max-width: 22em; }
+.month h2 { font-size: 1.5rem; }
+.shelf { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 16px; }
+.shelf a { display: block; text-decoration: none; color: var(--color-ink); }
+.shelf img { width: 100%; aspect-ratio: 104 / 160; object-fit: cover; outline: 1px solid var(--color-rule); outline-offset: -1px; }
+.shelf .no { display: block; margin-top: 12px; font-size: 0.9375rem; }
+.shelf .t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: var(--text-small); font-weight: 600; line-height: 1.35; margin-top: 2px; }
+.shelf .a { display: block; font-size: 0.8125rem; color: var(--color-muted); line-height: 1.35; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shelf a:hover .t { text-decoration: underline; }
+.shelf .gap .slot { display: block; width: 100%; aspect-ratio: 104 / 160; border: 1px dashed var(--color-rule); }
+.shelf .gap .no { color: var(--color-muted); }
+.shelf .gap .t { font-weight: 400; color: var(--color-muted); }
+
+/* ---------- 3. any of them, any way ---------- */
+.any { padding-block: var(--section) 128px; }
+.any-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 1fr) minmax(0, 5fr); }
+.any-text { grid-column: 1; }
+.promises, .help { list-style: none; padding: 0; margin: 40px 0 0; display: grid; gap: 12px; max-width: 36em; }
+.promises strong { color: var(--color-ink); }
+.help { margin-top: 40px; font-size: 1rem; color: var(--color-ink-2); }
+.shelves { grid-column: 3; padding-top: 8px; }
+.shelves h3 { font-size: 1rem; font-weight: 700; color: var(--color-muted); margin-bottom: 16px; }
+.shelves ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.shelves li a { font-size: 1.5rem; font-weight: 600; text-decoration: none; color: var(--color-ink); line-height: 1.5; }
+.shelves li a:hover { color: var(--color-link); text-decoration: underline; }
+.shelves p { margin-top: 24px; display: flex; gap: 28px; }
+
+/* ---------- 4. the run: turn and peak ---------- */
+.run { padding-block: 96px 144px; border-top: 1px solid var(--color-rule); }
+.run-head p { margin-top: 20px; max-width: 40em; color: var(--color-ink-2); }
+.run-fig { position: relative; margin: 72px 0 0; padding-bottom: 72px; }  /* the one element that escapes the container: edge to edge */
+.run-svg { width: 100%; height: 260px; }
+.run-svg .axis { stroke: var(--color-act); stroke-width: var(--run-weight); vector-effect: non-scaling-stroke; }
+.run-svg .mark { stroke: var(--color-accent-mark); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.run-svg .mark.ex { stroke: var(--color-accent); stroke-width: 3px; }
+.run-svg .tenth { fill: var(--color-paper-2); }
+.run-end { position: absolute; top: 236px; font-size: var(--text-small); color: var(--color-muted); line-height: 1.3; }
+.run-end.run-1 { left: 8px; }
+.run-end.run-n { right: 8px; text-align: right; }
+.run-tenth { position: absolute; top: 0; left: calc(var(--x) + 12px); font-size: var(--text-small); font-weight: 700; color: var(--color-ink); }
+.run-ex { position: absolute; top: 64px; right: calc(100% - var(--x) + 12px); width: 220px; text-align: right; font-size: var(--text-small); color: var(--color-ink); text-decoration: none; line-height: 1.4; }
+.run-ex .no { display: block; }
+.run-ex:hover { text-decoration: underline; }
+.zoom { margin-top: 24px; }
+.zoom-cap { font-size: 1rem; color: var(--color-ink-2); margin-bottom: 40px; }
+.zoom-covers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 0; }
+.zoom-covers li { padding-inline: 14px; }
+.zoom-covers a { display: block; text-decoration: none; color: var(--color-ink); }
+.zoom-covers img { width: 100%; aspect-ratio: 96 / 148; object-fit: cover; }
+.zoom-covers .no { display: block; margin-top: 10px; font-size: 0.9375rem; }
+.zoom-covers .t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 0.8125rem; font-weight: 600; line-height: 1.35; }
+.zoom-covers a:hover .t { text-decoration: underline; }
+.zoom-svg { width: 100%; height: auto; margin-top: 12px; overflow: visible; }
+.zoom-svg .lead { fill: none; stroke: var(--color-accent-mark); stroke-width: 1px; }
+.zoom-svg .axis { stroke: var(--color-act); stroke-width: var(--run-weight); }
+.zoom-svg .zt { stroke: var(--color-accent-mark); stroke-width: 2px; }
+.zoom-axis { display: flex; justify-content: space-between; font-size: var(--text-small); color: var(--color-muted); margin-top: -8px; }
+.zoom-more { margin-top: 40px; }
+
+/* ---------- 5. silent ---------- */
+.silent { padding-block: 200px 200px; }
+.silent p { font-size: 2.5rem; line-height: 1.2; font-weight: 600; max-width: 17em; color: var(--color-ink); text-wrap: balance; }
+
+/* ---------- 6. the next numbers ---------- */
+.next { background: var(--color-paper-2); padding-block: 112px; }
+.next-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 1fr) minmax(0, 7fr); }
+.next h2 { grid-column: 1; }
+.next-main { grid-column: 3; }
+.dp { font-size: 1.5rem; line-height: 1.45; max-width: 26em; }
+.next-list { list-style: none; padding: 0; margin: 40px 0 0; display: grid; gap: 12px; color: var(--color-ink-2); max-width: 40em; }
+.next .acts { margin-top: 48px; }
+
+/* ---------- 7. No. 1 ---------- */
+.first { padding-block: var(--section) 160px; }
+.first-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 1fr) minmax(0, 6fr); align-items: start; }
+.book-first { grid-column: 1; max-width: 420px; }
+.first-text { grid-column: 3; padding-top: 96px; }
+.first h2 { font-size: var(--text-h1); line-height: 1.12; color: var(--color-accent-mark); letter-spacing: -0.01em; max-width: 14em; }
+.first .lead { margin-top: 28px; font-size: 1.1875rem; color: var(--color-ink-2); max-width: 34em; }
+.first blockquote { margin: 40px 0 0; padding: 0; max-width: 32em; font-size: 1.25rem; line-height: 1.5; font-style: italic; color: var(--color-ink); }
+.first .acts { margin-top: 40px; }
+
+/* ---------- footer ---------- */
+.foot { background: var(--color-paper-3); padding-block: 80px 48px; font-size: 0.9375rem; }
+.foot-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px; }
+.foot h2 { font-size: 1rem; margin-bottom: 12px; }
+.foot ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; color: var(--color-ink-2); }
+.foot-base { margin-top: 64px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 40px; }
+.foot-base nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.foot-base nav a { color: var(--color-ink); }
+.ibiblio { margin-left: auto; }
+.unofficial { width: 100%; font-size: 0.8125rem; color: var(--color-muted); }
+
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; transition: none; }
+.search input:focus-visible { outline-offset: -2px; }
+
+/* ---------- the phone ---------- */
+@media (max-width: 60rem) {
+  :root { --gutter: 24px; --section: 112px; --text-h1: 2.25rem; --text-h2: 1.75rem; }
+  .links { display: none; }
+  .mast { top: 0; }
+  .bar { height: 60px; gap: 12px; padding-right: 12px; }
+  .logo img { height: 60px; }
+  .bar .search { display: none; }
+  .give .pp { display: none; }
+  .give { gap: 12px; }
+  .give .btn { padding: 8px 14px; }
+  .menu { display: block; position: relative; }
+  .menu summary { list-style: none; cursor: pointer; font-weight: 700; color: var(--color-ink); padding: 8px 10px; border: 1px solid var(--color-ink); border-radius: 4px; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu-panel { position: absolute; right: 0; top: 48px; background: var(--color-paper); width: min(84vw, 320px); padding: 12px 0; box-shadow: 0 6px 24px oklch(25% 0.01 240 / 0.2); }
+  .menu-panel a { display: block; padding: 10px 18px; color: var(--color-ink); text-decoration: none; }
+  .where { padding: 4px var(--gutter); }
+  .open { padding-block: 0 72px; }
+  .open-grid, .any-grid, .next-grid, .first-grid { grid-template-columns: minmax(0, 1fr); }
+  .open-text, .any-text, .shelves, .next h2, .next-main, .first-text, .book-first, .book-open { grid-column: 1; }
+  .open-text { padding-top: 0; }
+  .book-open { order: -1; justify-self: stretch; max-width: none; margin: 0 calc(var(--gutter) * -1) 32px; }
+  .book-open a { height: 300px; overflow: hidden; }
+  .book-open img { height: 300px; object-fit: cover; object-position: 50% 12%; }
+  .book-open figcaption { padding-inline: var(--gutter); }
+  .mobile-search { display: flex; }
+  .back { margin-top: 48px; }
+  .month-head { flex-direction: column; gap: 8px; }
+  .shelf { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 112px; overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x mandatory; }
+  .shelf li { scroll-snap-align: start; }
+  .shelves { margin-top: 56px; }
+  .run-fig { margin-top: 48px; }
+  .run-svg { height: 200px; }
+  .run-end { top: 176px; }
+  .run-ex { top: 30px; width: 160px; font-size: 0.8125rem; }
+  .run-tenth { top: -24px; left: 8px; }
+  .zoom-covers { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 88px; overflow-x: auto; }
+  .zoom-covers li { padding-inline: 6px; }
+  .zoom-svg, .zoom-axis { display: none; }
+  .silent { padding-block: 120px; }
+  .silent p { font-size: 1.75rem; }
+  .next-main { margin-top: 32px; }
+  .dp { font-size: 1.25rem; }
+  .first-text { padding-top: 40px; }
+  .book-first { max-width: 280px; }
+  .foot-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .ibiblio { margin-left: 0; }
+}
+@media (min-width: 60.01rem) { .mobile-search { display: none; } }
+.mobile-search { margin: 0 0 32px; height: 48px; max-width: none; }
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the books</a>
+
+<header class="mast">
+  <div class="bar">
+    <a class="logo" href="https://www.gutenberg.org/"><img src="assets/pg-logo-new.jpg" alt="Project Gutenberg" width="115" height="72"></a>
+    <form class="search" method="get" action="https://www.gutenberg.org/ebooks/search/" accept-charset="utf-8" role="search">
+      <label class="visually-hidden" for="q">Search books</label>
+      <input id="q" type="search" name="query" placeholder="Search 79,824 free eBooks by title, author or number">
+      <button type="submit">Go!</button>
+    </form>
+    <div class="give">
+      <form class="paypal" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+        <input type="hidden" name="cmd" value="_s-xclick">
+        <input type="hidden" name="hosted_button_id" value="XKAL6BZL3YPSN">
+        <input class="pp" type="image" src="assets/paypal-donate.gif" alt="Donate via PayPal" width="74" height="21">
+      </form>
+      <a class="btn" href="https://www.gutenberg.org/donate/">Donate</a>
+    </div>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav class="menu-panel" aria-label="Site">
+        <a href="https://www.gutenberg.org/browse/scores/top">Frequently Downloaded</a>
+        <a href="https://www.gutenberg.org/ebooks/categories">Main Categories</a>
+        <a href="https://www.gutenberg.org/ebooks/bookshelf/">Reading Lists</a>
+        <a href="https://www.gutenberg.org/ebooks/">Search Options</a>
+        <a href="https://www.gutenberg.org/about/">About Project Gutenberg</a>
+        <a href="https://www.gutenberg.org/help/reading_options.html">Reading Options &amp; Kindle</a>
+        <a href="https://www.gutenberg.org/about/contact_information.html">Contact Us</a>
+        <a href="https://www.gutenberg.org/about/background/">History &amp; Philosophy</a>
+        <a href="https://www.gutenberg.org/help/">Help Pages</a>
+        <a href="https://www.gutenberg.org/ebooks/offline_catalogs.html">Offline Catalogs</a>
+        <a href="https://www.gutenberg.org/donate/">Donate</a>
+      </nav>
+    </details>
+  </div>
+  <nav class="links" aria-label="Main">
+    <details class="about">
+      <summary>About</summary>
+      <div class="drop">
+        <a href="https://www.gutenberg.org/about/">About Project Gutenberg</a>
+        <a href="https://www.gutenberg.org/help/reading_options.html">Reading Options &amp; Kindle</a>
+        <a href="https://www.gutenberg.org/about/contact_information.html">Contact Us</a>
+        <a href="https://www.gutenberg.org/about/background/">History &amp; Philosophy</a>
+        <a href="https://www.gutenberg.org/help/">Help Pages</a>
+        <a href="https://www.gutenberg.org/ebooks/offline_catalogs.html">Offline Catalogs</a>
+        <a href="https://www.gutenberg.org/donate/">Donate</a>
+      </div>
+    </details>
+    <a href="https://www.gutenberg.org/browse/scores/top">Frequently Downloaded</a>
+    <a href="https://www.gutenberg.org/ebooks/categories">Main Categories</a>
+    <a href="https://www.gutenberg.org/ebooks/bookshelf/">Reading Lists</a>
+    <a href="https://www.gutenberg.org/ebooks/">Search Options</a>
+  </nav>
+  <div class="where" aria-hidden="true">
+    <span class="where-end">No. 1</span>
+    <span class="where-line"><span class="where-track" id="track"><span class="where-tick"></span></span></span>
+    <span class="where-end">No. 80,012</span>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. the newest number -->
+<section class="open">
+  <div class="container">
+    <form class="search mobile-search" method="get" action="https://www.gutenberg.org/ebooks/search/" accept-charset="utf-8" role="search">
+      <label class="visually-hidden" for="q2">Search books</label>
+      <input id="q2" type="search" name="query" placeholder="Search 79,824 free eBooks">
+      <button type="submit">Go!</button>
+    </form>
+  </div>
+  <div class="container open-grid">
+    <div class="open-text">
+      <h1>Project Gutenberg is a library of 79,824 free eBooks</h1>
+      <p class="lead">The newest is <span class="no">No. 80,012</span>, a description of Portugal printed in Lisbon in 1706. Rita Farinha, Laura Natal and the Distributed Proofreaders made it ready, from pages the National Library of Portugal made available. It went on the shelf on 3 December.</p>
+      <p class="acts"><a class="btn" href="https://www.gutenberg.org/ebooks/80012">Read No. 80,012</a> <a class="quiet" href="https://www.gutenberg.org/browse/scores/top">Frequently downloaded</a></p>
+      <p class="back"><strong>WE'RE BAAAACK!!!!</strong> Thank you everyone for your patience; the delay in turning the site back on has been very frustrating for us. We'll have details in our next <a href="https://www.gutenberg.org/newsletter/">Newsletter</a>.</p>
+    </div>
+    <figure class="book book-open">
+      <a href="https://www.gutenberg.org/ebooks/80012"><img src="assets/big80012.jpg" alt="Title page: Corografia portugueza, e descripçam topografica do famoso reyno de Portugal, tomo primeyro, by Antonio Carvalho da Costa, Lisboa, 1706" width="900" height="1459"></a>
+      <figcaption><span class="no">No. 80,012</span> Corografia portugueza, vol. I, by António Carvalho da Costa. In Portuguese.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 2. counting down -->
+<section class="month" aria-labelledby="month-h">
+  <div class="container">
+    <div class="month-head">
+      <h2 id="month-h">Nos. 80,011 down to 80,001, all released on 3 December</h2>
+      <a class="quiet" href="https://www.gutenberg.org/ebooks/search/?sort_order=release_date">All new releases</a>
+    </div>
+    <ol class="shelf" reversed start="80011"><li><a href="https://www.gutenberg.org/ebooks/80011"><img src="assets/pg80011.jpg" alt="" width="104" height="160"><span class="no">No. 80,011</span><span class="t">Rocambole 5</span><span class="a">Pierre Ponson du Terrail and Werner Anttila</span></a></li><li><a href="https://www.gutenberg.org/ebooks/80010"><img src="assets/pg80010.jpg" alt="" width="104" height="160"><span class="no">No. 80,010</span><span class="t">Rocambole 4</span><span class="a">Pierre Ponson du Terrail and U. J. Vuorjoki</span></a></li><li><a href="https://www.gutenberg.org/ebooks/80009"><img src="assets/pg80009.jpg" alt="" width="104" height="160"><span class="no">No. 80,009</span><span class="t">Ödlan</span><span class="a">Mikael Lybeck</span></a></li><li><a href="https://www.gutenberg.org/ebooks/80008"><img src="assets/pg80008.jpg" alt="" width="104" height="160"><span class="no">No. 80,008</span><span class="t">Younger sister</span><span class="a">Helen R. Hull</span></a></li><li><a href="https://www.gutenberg.org/ebooks/80007"><img src="assets/pg80007.jpg" alt="" width="104" height="160"><span class="no">No. 80,007</span><span class="t">The works of Samuel Johnson, LL.D., volume 09</span><span class="a">Samuel Johnson</span></a></li><li class="gap"><span class="slot" aria-hidden="true"></span><span class="no">No. 80,006</span><span class="t">No page yet</span></li><li class="gap"><span class="slot" aria-hidden="true"></span><span class="no">No. 80,005</span><span class="t">No page yet</span></li><li><a href="https://www.gutenberg.org/ebooks/80004"><img src="assets/pg80004.jpg" alt="" width="104" height="160"><span class="no">No. 80,004</span><span class="t">Die Todtenhand</span><span class="a">F. le Prince</span></a></li><li><a href="https://www.gutenberg.org/ebooks/80003"><img src="assets/pg80003.jpg" alt="" width="104" height="160"><span class="no">No. 80,003</span><span class="t">“Till death—”</span><span class="a">Helen R. Hull</span></a></li><li><a href="https://www.gutenberg.org/ebooks/80002"><img src="assets/pg80002.jpg" alt="" width="104" height="160"><span class="no">No. 80,002</span><span class="t">Qu&#x27;est-ce qu&#x27;une banque</span><span class="a">Raphaël-Georges Lévy</span></a></li><li><a href="https://www.gutenberg.org/ebooks/80001"><img src="assets/pg80001.jpg" alt="" width="104" height="160"><span class="no">No. 80,001</span><span class="t">A bird in the hand</span><span class="a">Randall Garrett</span></a></li></ol>
+  </div>
+</section>
+
+<!-- 3. any of them, any way -->
+<section class="any" aria-labelledby="any-h">
+  <div class="container any-grid">
+    <div class="any-text">
+      <h2 id="any-h">Every number is free to read, in a browser or on the reader you already have.</h2>
+      <ul class="promises">
+        <li><strong>100% Free.</strong> No fees, no registration, completely free.</li>
+        <li><strong>No Apps Required.</strong> Only regular Web browsers or eBook readers needed.</li>
+        <li><strong>55+ Years.</strong> Pioneering free eBooks <a href="https://www.gutenberg.org/about/background/50years.html">since 1971</a>.</li>
+        <li><strong>Volunteer-based.</strong> Hundreds of volunteers have contributed over the years.</li>
+      </ul>
+      <ul class="help">
+        <li><a href="https://www.gutenberg.org/help/reading_options.html">Reading Options &amp; Kindle</a>: how to read and enjoy our ebooks.</li>
+        <li><a href="https://www.gutenberg.org/help/faq.html">Frequently Asked Questions</a> about Project Gutenberg.</li>
+        <li><a href="https://www.gutenberg.org/help/">Help, How-To and FAQs</a>: in depth information about many topics.</li>
+      </ul>
+    </div>
+    <nav class="shelves" aria-labelledby="shelves-h">
+      <h3 id="shelves-h">Nine shelves</h3>
+      <ul><li><a href="https://www.gutenberg.org/ebooks/categories.html#history">History</a></li><li><a href="https://www.gutenberg.org/ebooks/categories.html#literature">Literature</a></li><li><a href="https://www.gutenberg.org/ebooks/categories.html#science-technology">Science &amp; Technology</a></li><li><a href="https://www.gutenberg.org/ebooks/categories.html#social-sciences-society">Social Sciences &amp; Society</a></li><li><a href="https://www.gutenberg.org/ebooks/categories.html#arts-culture">Arts &amp; Culture</a></li><li><a href="https://www.gutenberg.org/ebooks/categories.html#religion-philosophy">Religion &amp; Philosophy</a></li><li><a href="https://www.gutenberg.org/ebooks/categories.html#lifestyle-hobbies">Lifestyle &amp; Hobbies</a></li><li><a href="https://www.gutenberg.org/ebooks/categories.html#health-medicine">Health &amp; Medicine</a></li><li><a href="https://www.gutenberg.org/ebooks/categories.html#education-reference">Education &amp; Reference</a></li></ul>
+      <p><a class="quiet" href="https://www.gutenberg.org/ebooks/bookshelf/">Reading lists</a> <a class="quiet" href="https://www.gutenberg.org/ebooks/">Search options</a></p>
+    </nav>
+  </div>
+</section>
+
+<!-- 4. the whole run: turn and peak -->
+<section class="run" aria-labelledby="run-h">
+  <div class="container run-head">
+    <h2 id="run-h">The books read most are the earliest numbers.</h2>
+    <p>Of the hundred eBooks downloaded most in the last 30 days, 77 are numbered 8,001 or lower: the first tenth of the run. Each gold mark is one of them, standing at its number. Its height is its downloads.</p>
+  </div>
+  <figure class="run-fig">
+    <svg class="run-svg" viewBox="0 0 1440 260" preserveAspectRatio="none" role="img" aria-labelledby="run-title">
+<title id="run-title">The hundred most-downloaded eBooks of the last 30 days, each drawn at its number on the line from No. 1 to No. 80,012, its height its downloads. 77 of them stand in the first tenth.</title>
+<rect class="tenth" x="8" y="30" width="142.4" height="190"/>
+<line class="axis" x1="0" x2="1440" y1="220" y2="220"/>
+<line class="mark" x1="164.6" x2="164.6" y1="220" y2="202.3"><title>No. 8,800: The divine comedy by Dante Alighieri, 3,933 downloads</title></line><line class="mark" x1="450.6" x2="450.6" y1="220" y2="202.1"><title>No. 24,869: The Rámáyan of Válmíki, translated into English verse by Valmiki, 3,975 downloads</title></line><line class="mark" x1="503.2" x2="503.2" y1="220" y2="202.0"><title>No. 27,827: The Kama Sutra of Vatsyayana by Vatsyayana, 4,003 downloads</title></line><line class="mark" x1="479.1" x2="479.1" y1="220" y2="201.9"><title>No. 26,471: Spoon River Anthology by Edgar Lee Masters, 4,017 downloads</title></line><line class="mark" x1="810.8" x2="810.8" y1="220" y2="201.9"><title>No. 45,109: The Enchiridion by Epictetus, 4,034 downloads</title></line><line class="mark" x1="58.1" x2="58.1" y1="220" y2="201.8"><title>No. 2,814: Dubliners by James Joyce, 4,042 downloads</title></line><line class="mark" x1="9.9" x2="9.9" y1="220" y2="201.6"><title>No. 105: Persuasion by Jane Austen, 4,100 downloads</title></line><line class="mark" x1="474.0" x2="474.0" y1="220" y2="201.2"><title>No. 26,184: Simple Sabotage Field Manual by United States. Office of Strategic Services, 4,174 downloads</title></line><line class="mark" x1="22.7" x2="22.7" y1="220" y2="201.0"><title>No. 829: Gulliver&#x27;s Travels into Several Remote Nations of the World by Jonathan Swift, 4,216 downloads</title></line><line class="mark" x1="18.7" x2="18.7" y1="220" y2="200.9"><title>No. 600: Notes from the Underground by Fyodor Dostoyevsky, 4,250 downloads</title></line><line class="mark" x1="600.3" x2="600.3" y1="220" y2="200.6"><title>No. 33,283: Calculus Made Easy by Silvanus P.  Thompson, 4,314 downloads</title></line><line class="mark" x1="46.2" x2="46.2" y1="220" y2="200.6"><title>No. 2,148: The Works of Edgar Allan Poe — Volume 2 by Edgar Allan Poe, 4,321 downloads</title></line><line class="mark" x1="8.2" x2="8.2" y1="220" y2="200.2"><title>No. 12: Through the Looking-Glass by Lewis Carroll, 4,392 downloads</title></line><line class="mark" x1="25.7" x2="25.7" y1="220" y2="200.2"><title>No. 996: Don Quixote by Miguel de Cervantes Saavedra, 4,411 downloads</title></line><line class="mark" x1="10.0" x2="10.0" y1="220" y2="199.7"><title>No. 113: The Secret Garden by Frances Hodgson Burnett, 4,515 downloads</title></line><line class="mark" x1="649.3" x2="649.3" y1="220" y2="199.6"><title>No. 36,034: White nights, and other stories by Fyodor Dostoyevsky, 4,533 downloads</title></line><line class="mark" x1="32.9" x2="32.9" y1="220" y2="199.5"><title>No. 1,399: Anna Karenina by graf Leo Tolstoy, 4,552 downloads</title></line><line class="mark" x1="12.3" x2="12.3" y1="220" y2="199.4"><title>No. 244: A Study in Scarlet by Arthur Conan Doyle, 4,575 downloads</title></line><line class="mark" x1="745.6" x2="745.6" y1="220" y2="198.9"><title>No. 41,445: Frankenstein; or, The modern Prometheus by Mary Wollstonecraft Shelley, 4,684 downloads</title></line><line class="mark" x1="110.1" x2="110.1" y1="220" y2="198.9"><title>No. 5,740: Tractatus Logico-Philosophicus by Ludwig Wittgenstein, 4,696 downloads</title></line><line class="mark" x1="761.2" x2="761.2" y1="220" y2="198.7"><title>No. 42,324: Frankenstein; or, The modern Prometheus by Mary Wollstonecraft Shelley, 4,732 downloads</title></line><line class="mark" x1="367.5" x2="367.5" y1="220" y2="198.7"><title>No. 20,203: Autobiography of Benjamin Franklin by Benjamin Franklin, 4,742 downloads</title></line><line class="mark" x1="43.6" x2="43.6" y1="220" y2="198.1"><title>No. 2,000: Don Quijote by Miguel de Cervantes Saavedra, 4,876 downloads</title></line><line class="mark" x1="58.7" x2="58.7" y1="220" y2="198.0"><title>No. 2,852: The Hound of the Baskervilles by Arthur Conan Doyle, 4,895 downloads</title></line><line class="mark" x1="1079.9" x2="1079.9" y1="220" y2="197.7"><title>No. 60,230: The Natural History of Pliny, Volume 2 (of 6) by the Elder Pliny, 4,953 downloads</title></line><line class="mark" x1="1202.2" x2="1202.2" y1="220" y2="197.5"><title>No. 67,098: Winnie-the-Pooh by A. A.  Milne, 5,008 downloads</title></line><line class="mark" x1="8.6" x2="8.6" y1="220" y2="197.0"><title>No. 36: The war of the worlds by H. G.  Wells, 5,119 downloads</title></line><line class="mark" x1="10.8" x2="10.8" y1="220" y2="196.6"><title>No. 161: Sense and Sensibility by Jane Austen, 5,203 downloads</title></line><line class="mark" x1="1124.0" x2="1124.0" y1="220" y2="196.2"><title>No. 62,704: The Natural History of Pliny, Volume 6 (of 6) by the Elder Pliny, 5,290 downloads</title></line><line class="mark" x1="629.1" x2="629.1" y1="220" y2="195.5"><title>No. 34,901: On Liberty by John Stuart Mill, 5,444 downloads</title></line><line class="mark" x1="8.7" x2="8.7" y1="220" y2="195.4"><title>No. 41: The Legend of Sleepy Hollow by Washington Irving, 5,463 downloads</title></line><line class="mark" x1="29.8" x2="29.8" y1="220" y2="195.4"><title>No. 1,228: On the Origin of Species By Means of Natural Selection by Charles Darwin, 5,466 downloads</title></line><line class="mark" x1="8.3" x2="8.3" y1="220" y2="195.4"><title>No. 16: Peter Pan : by J. M.  Barrie, 5,467 downloads</title></line><line class="mark" x1="10.3" x2="10.3" y1="220" y2="195.2"><title>No. 132: The Art of War by active 6th century B.C. Sunzi, 5,525 downloads</title></line><line class="mark" x1="85.6" x2="85.6" y1="220" y2="195.1"><title>No. 4,363: Beyond Good and Evil by Friedrich Wilhelm Nietzsche, 5,536 downloads</title></line><line class="mark" x1="159.1" x2="159.1" y1="220" y2="194.9"><title>No. 8,492: The King in Yellow by Robert W.  Chambers, 5,580 downloads</title></line><line class="mark" x1="139.2" x2="139.2" y1="220" y2="194.7"><title>No. 7,370: Second Treatise of Government by John Locke, 5,623 downloads</title></line><line class="mark" x1="66.7" x2="66.7" y1="220" y2="194.1"><title>No. 3,300: An Inquiry into the Nature and Causes of the Wealth of Nations by Adam Smith, 5,749 downloads</title></line><line class="mark" x1="43.5" x2="43.5" y1="220" y2="193.4"><title>No. 1,998: Thus Spake Zarathustra: A Book for All and None by Friedrich Wilhelm Nietzsche, 5,923 downloads</title></line><line class="mark" x1="15.2" x2="15.2" y1="220" y2="193.0"><title>No. 408: The Souls of Black Folk by W. E. B.  Du Bois, 5,993 downloads</title></line><line class="mark" x1="298.6" x2="298.6" y1="220" y2="192.9"><title>No. 16,328: Beowulf: An Anglo-Saxon Epic Poem, 6,019 downloads</title></line><line class="mark" x1="10.8" x2="10.8" y1="220" y2="192.9"><title>No. 158: Emma by Jane Austen, 6,024 downloads</title></line><line class="mark" x1="11.9" x2="11.9" y1="220" y2="192.7"><title>No. 219: Heart of Darkness by Joseph Conrad, 6,067 downloads</title></line><line class="mark" x1="17.1" x2="17.1" y1="220" y2="192.3"><title>No. 514: Little Women by Louisa May Alcott, 6,161 downloads</title></line><line class="mark" x1="34.6" x2="34.6" y1="220" y2="192.0"><title>No. 1,497: The Republic by Plato, 6,237 downloads</title></line><line class="mark" x1="10.4" x2="10.4" y1="220" y2="191.6"><title>No. 135: Les Misérables by Victor Hugo, 6,319 downloads</title></line><line class="mark" x1="100.5" x2="100.5" y1="220" y2="190.4"><title>No. 5,197: My Life — Volume 1 by Richard Wagner, 6,576 downloads</title></line><line class="mark" x1="8.2" x2="8.2" y1="220" y2="190.4"><title>No. 10: The King James Version of the Bible, 6,586 downloads</title></line><line class="mark" x1="507.3" x2="507.3" y1="220" y2="189.3"><title>No. 28,054: The Brothers Karamazov by Fyodor Dostoyevsky, 6,821 downloads</title></line><line class="mark" x1="54.1" x2="54.1" y1="220" y2="189.0"><title>No. 2,591: Grimms&#x27; Fairy Tales by Jacob Grimm and Wilhelm Grimm, 6,891 downloads</title></line><line class="mark" x1="30.4" x2="30.4" y1="220" y2="188.5"><title>No. 1,259: Twenty years after by Alexandre Dumas and Auguste Maquet, 7,000 downloads</title></line><line class="mark" x1="8.4" x2="8.4" y1="220" y2="188.3"><title>No. 23: Narrative of the Life of Frederick Douglass, an American Slave by Frederick Douglass, 7,052 downloads</title></line><line class="mark" x1="80.7" x2="80.7" y1="220" y2="188.3"><title>No. 4,085: The Adventures of Roderick Random by T.  Smollett, 7,056 downloads</title></line><line class="mark" x1="84.5" x2="84.5" y1="220" y2="188.2"><title>No. 4,300: Ulysses by James Joyce, 7,071 downloads</title></line><line class="mark" x1="10.1" x2="10.1" y1="220" y2="187.9"><title>No. 120: Treasure Island by Robert Louis Stevenson, 7,144 downloads</title></line><line class="mark" x1="128.3" x2="128.3" y1="220" y2="187.8"><title>No. 6,761: The Adventures of Ferdinand Count Fathom — Complete by T.  Smollett, 7,165 downloads</title></line><line class="mark" x1="66.6" x2="66.6" y1="220" y2="187.7"><title>No. 3,296: The Confessions of St. Augustine by Saint of Hippo Augustine, 7,178 downloads</title></line><line class="mark" x1="8.6" x2="8.6" y1="220" y2="187.6"><title>No. 35: The Time Machine by H. G.  Wells, 7,194 downloads</title></line><line class="mark" x1="8.8" x2="8.8" y1="220" y2="187.3"><title>No. 45: Anne of Green Gables by L. M.  Montgomery, 7,274 downloads</title></line><line class="mark" x1="46.4" x2="46.4" y1="220" y2="187.0"><title>No. 2,160: The Expedition of Humphry Clinker by T.  Smollett, 7,336 downloads</title></line><line class="mark" x1="65.1" x2="65.1" y1="220" y2="186.9"><title>No. 3,207: Leviathan by Thomas Hobbes, 7,366 downloads</title></line><line class="mark" x1="125.3" x2="125.3" y1="220" y2="186.6"><title>No. 6,593: History of Tom Jones, a Foundling by Henry Fielding, 7,421 downloads</title></line><line class="mark" x1="459.0" x2="459.0" y1="220" y2="185.9"><title>No. 25,344: The Scarlet Letter by Nathaniel Hawthorne, 7,577 downloads</title></line><line class="mark" x1="9.3" x2="9.3" y1="220" y2="185.8"><title>No. 76: Adventures of Huckleberry Finn by Mark Twain, 7,601 downloads</title></line><line class="mark" x1="9.0" x2="9.0" y1="220" y2="185.2"><title>No. 55: The Wonderful Wizard of Oz by L. Frank  Baum, 7,739 downloads</title></line><line class="mark" x1="15.0" x2="15.0" y1="220" y2="184.9"><title>No. 394: Cranford by Elizabeth Cleghorn Gaskell, 7,800 downloads</title></line><line class="mark" x1="299.7" x2="299.7" y1="220" y2="184.5"><title>No. 16,389: The Enchanted April by Elizabeth Von Arnim, 7,893 downloads</title></line><line class="mark" x1="53.2" x2="53.2" y1="220" y2="184.5"><title>No. 2,542: A Doll&#x27;s House : a play by Henrik Ibsen, 7,896 downloads</title></line><line class="mark" x1="38.7" x2="38.7" y1="220" y2="183.8"><title>No. 1,727: The Odyssey by Homer, 8,052 downloads</title></line><line class="mark" x1="27.2" x2="27.2" y1="220" y2="182.8"><title>No. 1,080: A Modest Proposal by Jonathan Swift, 8,265 downloads</title></line><line class="mark" x1="21.7" x2="21.7" y1="220" y2="182.7"><title>No. 768: Wuthering Heights by Emily Brontë, 8,283 downloads</title></line><line class="mark" x1="1217.8" x2="1217.8" y1="220" y2="182.4"><title>No. 67,979: The Blue Castle: a novel by L. M.  Montgomery, 8,354 downloads</title></line><line class="mark" x1="42.7" x2="42.7" y1="220" y2="179.4"><title>No. 1,952: The Yellow Wallpaper by Charlotte Perkins Gilman, 9,022 downloads</title></line><line class="mark" x1="23.0" x2="23.0" y1="220" y2="179.4"><title>No. 844: The Importance of Being Earnest: A Trivial Comedy for Serious People by Oscar Wilde, 9,031 downloads</title></line><line class="mark" x1="9.3" x2="9.3" y1="220" y2="178.6"><title>No. 74: The Adventures of Tom Sawyer, Complete by Mark Twain, 9,213 downloads</title></line><line class="mark" x1="668.4" x2="668.4" y1="220" y2="178.5"><title>No. 37,106: Little Women; Or, Meg, Jo, Beth, and Amy by Louisa May Alcott, 9,224 downloads</title></line><line class="mark" x1="29.1" x2="29.1" y1="220" y2="177.6"><title>No. 1,184: The Count of Monte Cristo by Alexandre Dumas and Auguste Maquet, 9,417 downloads</title></line><line class="mark" x1="55.0" x2="55.0" y1="220" y2="177.2"><title>No. 2,641: A Room with a View by E. M.  Forster, 9,518 downloads</title></line><line class="mark" x1="32.9" x2="32.9" y1="220" y2="174.8"><title>No. 1,400: Great Expectations by Charles Dickens, 10,057 downloads</title></line><line class="mark" x1="55.7" x2="55.7" y1="220" y2="174.2"><title>No. 2,680: Meditations by Emperor of Rome Marcus Aurelius, 10,181 downloads</title></line><line class="mark" x1="53.4" x2="53.4" y1="220" y2="174.0"><title>No. 2,554: Crime and Punishment by Fyodor Dostoyevsky, 10,235 downloads</title></line><line class="mark" x1="54.3" x2="54.3" y1="220" y2="173.2"><title>No. 2,600: War and Peace by graf Leo Tolstoy, 10,407 downloads</title></line><line class="mark" x1="100.5" x2="100.5" y1="220" y2="171.7"><title>No. 5,200: Metamorphosis by Franz Kafka, 10,730 downloads</title></line><line class="mark" x1="11.6" x2="11.6" y1="220" y2="171.5"><title>No. 205: Walden, and On The Duty Of Civil Disobedience by Henry David Thoreau, 10,779 downloads</title></line><line class="mark" x1="29.9" x2="29.9" y1="220" y2="170.1"><title>No. 1,232: The Prince by Niccolò Machiavelli, 11,090 downloads</title></line><line class="mark" x1="30.4" x2="30.4" y1="220" y2="167.8"><title>No. 1,260: Jane Eyre: An Autobiography by Charlotte Brontë, 11,610 downloads</title></line><line class="mark" x1="8.7" x2="8.7" y1="220" y2="166.5"><title>No. 43: The strange case of Dr. Jekyll and Mr. Hyde by Robert Louis Stevenson, 11,898 downloads</title></line><line class="mark" x1="8.8" x2="8.8" y1="220" y2="166.4"><title>No. 46: A Christmas Carol in Prose; Being a Ghost Story of Christmas by Charles Dickens, 11,910 downloads</title></line><line class="mark" x1="11.1" x2="11.1" y1="220" y2="164.2"><title>No. 174: The Picture of Dorian Gray by Oscar Wilde, 12,412 downloads</title></line><line class="mark" x1="10.6" x2="10.6" y1="220" y2="163.2"><title>No. 145: Middlemarch by George Eliot, 12,639 downloads</title></line><line class="mark ex" x1="1152.7" x2="1152.7" y1="220" y2="162.5"><title>No. 64,317: The Great Gatsby by F. Scott  Fitzgerald, 12,784 downloads</title></line><line class="mark" x1="34.9" x2="34.9" y1="220" y2="162.3"><title>No. 1,513: Romeo and Juliet by William Shakespeare, 12,834 downloads</title></line><line class="mark" x1="9.8" x2="9.8" y1="220" y2="158.5"><title>No. 100: The Complete Works of William Shakespeare by William Shakespeare, 13,681 downloads</title></line><line class="mark" x1="9.7" x2="9.7" y1="220" y2="158.0"><title>No. 98: A Tale of Two Cities by Charles Dickens, 13,781 downloads</title></line><line class="mark" x1="14.1" x2="14.1" y1="220" y2="143.4"><title>No. 345: Dracula by Bram Stoker, 17,025 downloads</title></line><line class="mark" x1="37.5" x2="37.5" y1="220" y2="132.6"><title>No. 1,661: The Adventures of Sherlock Holmes by Arthur Conan Doyle, 19,434 downloads</title></line><line class="mark" x1="8.2" x2="8.2" y1="220" y2="90.9"><title>No. 11: Alice&#x27;s Adventures in Wonderland by Lewis Carroll, 28,715 downloads</title></line><line class="mark" x1="56.1" x2="56.1" y1="220" y2="87.2"><title>No. 2,701: Moby Dick; Or, The Whale by Herman Melville, 29,533 downloads</title></line><line class="mark" x1="9.5" x2="9.5" y1="220" y2="53.7"><title>No. 84: Frankenstein; or, The modern Prometheus by Mary Wollstonecraft Shelley, 36,973 downloads</title></line><line class="mark" x1="31.9" x2="31.9" y1="220" y2="30.0"><title>No. 1,342: Pride and Prejudice by Jane Austen, 42,248 downloads</title></line>
+</svg>
+    <span class="run-end run-1">No. 1<br>1971</span>
+    <span class="run-end run-n">No. 80,012<br>2026</span>
+    <span class="run-tenth" style="--x: 10.00%">The first tenth: 77 of the hundred</span>
+    <a class="run-ex" style="--x: 80.38%" href="https://www.gutenberg.org/ebooks/64317"><span class="no">No. 64,317</span> The Great Gatsby, released 17 January 2021. 12,784 downloads.</a>
+    <figcaption class="visually-hidden">Downloads in the 30 days to 10 December 2026, from Project Gutenberg's Top 100 list.</figcaption>
+  </figure>
+  <div class="container zoom">
+    <p class="zoom-cap">The first 3,000 numbers, drawn wider. 65 of the hundred stand here, and so do the ten on the old front page.</p>
+    <ol class="zoom-covers"><li><a href="https://www.gutenberg.org/ebooks/11"><img src="assets/pg11.jpg" alt="" width="96" height="148" loading="lazy"><span class="no">No. 11</span><span class="t">Alice&#x27;s Adventures in Wonderland</span></a></li><li><a href="https://www.gutenberg.org/ebooks/84"><img src="assets/pg84.jpg" alt="" width="96" height="148" loading="lazy"><span class="no">No. 84</span><span class="t">Frankenstein</span></a></li><li><a href="https://www.gutenberg.org/ebooks/98"><img src="assets/pg98.jpg" alt="" width="96" height="148" loading="lazy"><span class="no">No. 98</span><span class="t">A Tale of Two Cities</span></a></li><li><a href="https://www.gutenberg.org/ebooks/100"><img src="assets/pg100.jpg" alt="" width="96" height="148" loading="lazy"><span class="no">No. 100</span><span class="t">The Complete Works of William Shakespeare</span></a></li><li><a href="https://www.gutenberg.org/ebooks/174"><img src="assets/pg174.jpg" alt="" width="96" height="148" loading="lazy"><span class="no">No. 174</span><span class="t">The Picture of Dorian Gray</span></a></li><li><a href="https://www.gutenberg.org/ebooks/345"><img src="assets/pg345.jpg" alt="" width="96" height="148" loading="lazy"><span class="no">No. 345</span><span class="t">Dracula</span></a></li><li><a href="https://www.gutenberg.org/ebooks/1342"><img src="assets/pg1342.jpg" alt="" width="96" height="148" loading="lazy"><span class="no">No. 1,342</span><span class="t">Pride and Prejudice</span></a></li><li><a href="https://www.gutenberg.org/ebooks/1513"><img src="assets/pg1513.jpg" alt="" width="96" height="148" loading="lazy"><span class="no">No. 1,513</span><span class="t">Romeo and Juliet</span></a></li><li><a href="https://www.gutenberg.org/ebooks/1661"><img src="assets/pg1661.jpg" alt="" width="96" height="148" loading="lazy"><span class="no">No. 1,661</span><span class="t">The Adventures of Sherlock Holmes</span></a></li><li><a href="https://www.gutenberg.org/ebooks/2701"><img src="assets/pg2701.jpg" alt="" width="96" height="148" loading="lazy"><span class="no">No. 2,701</span><span class="t">Moby Dick; Or, The Whale</span></a></li></ol>
+    <svg class="zoom-svg" viewBox="0 0 1248 150" aria-hidden="true">
+<path class="lead" d="M62.4 0 C 62.4 70, 4.6 60, 4.6 130"/><path class="lead" d="M187.2 0 C 187.2 70, 34.9 60, 34.9 130"/><path class="lead" d="M312.0 0 C 312.0 70, 40.8 60, 40.8 130"/><path class="lead" d="M436.8 0 C 436.8 70, 41.6 60, 41.6 130"/><path class="lead" d="M561.6 0 C 561.6 70, 72.4 60, 72.4 130"/><path class="lead" d="M686.4 0 C 686.4 70, 143.5 60, 143.5 130"/><path class="lead" d="M811.2 0 C 811.2 70, 558.3 60, 558.3 130"/><path class="lead" d="M936.0 0 C 936.0 70, 629.4 60, 629.4 130"/><path class="lead" d="M1060.8 0 C 1060.8 70, 691.0 60, 691.0 130"/><path class="lead" d="M1185.6 0 C 1185.6 70, 1123.6 60, 1123.6 130"/>
+<line class="axis" x1="0" x2="1248" y1="130" y2="130"/>
+<line class="zt" x1="558.3" x2="558.3" y1="130" y2="120"/><line class="zt" x1="34.9" x2="34.9" y1="130" y2="120"/><line class="zt" x1="1123.6" x2="1123.6" y1="130" y2="120"/><line class="zt" x1="4.6" x2="4.6" y1="130" y2="120"/><line class="zt" x1="691.0" x2="691.0" y1="130" y2="120"/><line class="zt" x1="143.5" x2="143.5" y1="130" y2="120"/><line class="zt" x1="40.8" x2="40.8" y1="130" y2="120"/><line class="zt" x1="41.6" x2="41.6" y1="130" y2="120"/><line class="zt" x1="629.4" x2="629.4" y1="130" y2="120"/><line class="zt" x1="60.3" x2="60.3" y1="130" y2="120"/><line class="zt" x1="72.4" x2="72.4" y1="130" y2="120"/><line class="zt" x1="19.1" x2="19.1" y1="130" y2="120"/><line class="zt" x1="17.9" x2="17.9" y1="130" y2="120"/><line class="zt" x1="524.2" x2="524.2" y1="130" y2="120"/><line class="zt" x1="512.5" x2="512.5" y1="130" y2="120"/><line class="zt" x1="85.3" x2="85.3" y1="130" y2="120"/><line class="zt" x1="1081.6" x2="1081.6" y1="130" y2="120"/><line class="zt" x1="1062.5" x2="1062.5" y1="130" y2="120"/><line class="zt" x1="1114.9" x2="1114.9" y1="130" y2="120"/><line class="zt" x1="582.4" x2="582.4" y1="130" y2="120"/><line class="zt" x1="1098.7" x2="1098.7" y1="130" y2="120"/><line class="zt" x1="492.5" x2="492.5" y1="130" y2="120"/><line class="zt" x1="30.8" x2="30.8" y1="130" y2="120"/><line class="zt" x1="351.1" x2="351.1" y1="130" y2="120"/><line class="zt" x1="812.0" x2="812.0" y1="130" y2="120"/><line class="zt" x1="319.5" x2="319.5" y1="130" y2="120"/><line class="zt" x1="449.3" x2="449.3" y1="130" y2="120"/><line class="zt" x1="718.4" x2="718.4" y1="130" y2="120"/><line class="zt" x1="1057.5" x2="1057.5" y1="130" y2="120"/><line class="zt" x1="163.9" x2="163.9" y1="130" y2="120"/><line class="zt" x1="22.9" x2="22.9" y1="130" y2="120"/><line class="zt" x1="31.6" x2="31.6" y1="130" y2="120"/><line class="zt" x1="898.6" x2="898.6" y1="130" y2="120"/><line class="zt" x1="18.7" x2="18.7" y1="130" y2="120"/><line class="zt" x1="14.6" x2="14.6" y1="130" y2="120"/><line class="zt" x1="49.9" x2="49.9" y1="130" y2="120"/><line class="zt" x1="9.6" x2="9.6" y1="130" y2="120"/><line class="zt" x1="523.7" x2="523.7" y1="130" y2="120"/><line class="zt" x1="1077.9" x2="1077.9" y1="130" y2="120"/><line class="zt" x1="4.2" x2="4.2" y1="130" y2="120"/><line class="zt" x1="56.2" x2="56.2" y1="130" y2="120"/><line class="zt" x1="622.8" x2="622.8" y1="130" y2="120"/><line class="zt" x1="213.8" x2="213.8" y1="130" y2="120"/><line class="zt" x1="91.1" x2="91.1" y1="130" y2="120"/><line class="zt" x1="65.7" x2="65.7" y1="130" y2="120"/><line class="zt" x1="169.7" x2="169.7" y1="130" y2="120"/><line class="zt" x1="831.2" x2="831.2" y1="130" y2="120"/><line class="zt" x1="54.9" x2="54.9" y1="130" y2="120"/><line class="zt" x1="6.7" x2="6.7" y1="130" y2="120"/><line class="zt" x1="510.8" x2="510.8" y1="130" y2="120"/><line class="zt" x1="17.1" x2="17.1" y1="130" y2="120"/><line class="zt" x1="67.0" x2="67.0" y1="130" y2="120"/><line class="zt" x1="15.0" x2="15.0" y1="130" y2="120"/><line class="zt" x1="1186.4" x2="1186.4" y1="130" y2="120"/><line class="zt" x1="832.0" x2="832.0" y1="130" y2="120"/><line class="zt" x1="101.5" x2="101.5" y1="130" y2="120"/><line class="zt" x1="582.0" x2="582.0" y1="130" y2="120"/><line class="zt" x1="47.0" x2="47.0" y1="130" y2="120"/><line class="zt" x1="414.3" x2="414.3" y1="130" y2="120"/><line class="zt" x1="5.0" x2="5.0" y1="130" y2="120"/><line class="zt" x1="893.6" x2="893.6" y1="130" y2="120"/><line class="zt" x1="249.6" x2="249.6" y1="130" y2="120"/><line class="zt" x1="344.9" x2="344.9" y1="130" y2="120"/><line class="zt" x1="43.7" x2="43.7" y1="130" y2="120"/><line class="zt" x1="1170.6" x2="1170.6" y1="130" y2="120"/>
+</svg>
+    <div class="zoom-axis"><span>No. 1</span><span>No. 1,000</span><span>No. 2,000</span><span>No. 3,000</span></div>
+    <p class="zoom-more"><a class="quiet" href="https://www.gutenberg.org/browse/scores/top">The full Top 100, updated daily</a></p>
+  </div>
+</section>
+
+<!-- 5. silent -->
+<section class="silent">
+  <div class="container">
+    <p>Most new numbers begin as a single page that a volunteer proofread.</p>
+  </div>
+</section>
+
+<!-- 6. where the next numbers come from -->
+<section class="next" aria-labelledby="next-h">
+  <div class="container next-grid">
+    <h2 id="next-h">Help with the next numbers</h2>
+    <div class="next-main">
+      <p class="dp"><a href="https://www.pgdp.net">Distributed Proofreaders</a> welcomes new volunteers. This is the main source of new Project Gutenberg eBooks. Getting started is easy, and just a page a day will help!</p>
+      <ul class="next-list">
+        <li><a href="https://www.gutenberg.org/help/errata.html">Fix and improve</a> Project Gutenberg by reporting errors, bugs, typos, and suggesting changes.</li>
+        <li>Record audiobooks with our friends at <a href="https://librivox.org">LibriVox</a>.</li>
+        <li>New this month: we're giving out stickers! <a href="https://www.gutenberg.org/donate/">Donate</a> to keep every number free.</li>
+      </ul>
+      <p class="acts"><a class="btn" href="https://www.gutenberg.org/donate/">Donate</a> <a class="quiet" href="https://www.gutenberg.org/about/newby.html">Read about our late CEO, Dr. Greg Newby</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. No. 1 -->
+<section class="first" aria-labelledby="first-h">
+  <div class="container first-grid">
+    <figure class="book book-first">
+      <a href="https://www.gutenberg.org/ebooks/1"><img src="assets/big1.jpg" alt="Cover: The Declaration of Independence, over a facsimile of the engrossed copy" width="800" height="1195" loading="lazy"></a>
+      <figcaption><span class="no">No. 1</span> The Declaration of Independence of the United States of America, by Thomas Jefferson.</figcaption>
+    </figure>
+    <div class="first-text">
+      <h2 id="first-h">It began with No. 1, on 1 December 1971</h2>
+      <p class="lead">Michael S. Hart typed the Declaration of Independence into a mainframe at the University of Illinois and released it as the first eBook. Every book since has been given the next number, and every one still opens with the same promise:</p>
+      <blockquote><p>This eBook is for the use of anyone anywhere in the United States and most other parts of the world at no cost and with almost no restrictions whatsoever.</p></blockquote>
+      <p class="acts"><a class="btn" href="https://www.gutenberg.org/ebooks/1">Read No. 1</a> <a class="quiet" href="https://www.gutenberg.org/about/background/history_and_philosophy.html">History and philosophy</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="container foot-grid">
+    <div>
+      <h2>Useful links</h2>
+      <ul>
+        <li><a href="https://www.gutenberg.org/donate/">Donate to Project Gutenberg</a></li>
+        <li><a href="https://www.gutenberg.org/ebooks/feeds.html">Feeds</a> of new eBooks</li>
+        <li><a href="https://www.gutenberg.org/policy/linking.html">Linking to Project Gutenberg</a> and <a href="https://www.gutenberg.org/policy/robot_access.html">roboting or crawling</a> the site</li>
+        <li><a href="https://www.gutenberg.org/about/partners_affiliates.html">Partners and affiliates</a></li>
+        <li><a href="https://www.gutenberg.org/policy/permission.html">Permissions, copyright, licensing, and trademark information</a></li>
+        <li>What does <a href="https://www.gutenberg.org/about/background/free_ebook.html">free eBook</a> (No Cost or Freedom?) mean?</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Monthly newsletter</h2>
+      <ul>
+        <li>View <a href="https://www.gutenberg.org/newsletter/">this month's newsletter</a>.</li>
+        <li>We send out one email at the beginning of each month: every eBook we released that month, plus some editorial content.</li>
+        <li><a href="https://lists.pglaf.org/mailman3/lists/gmonthly.lists.pglaf.org/">Subscribe and unsubscribe</a> whenever you like.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Audio books</h2>
+      <ul>
+        <li><a href="https://librivox.org">LibriVox</a> produces high-quality human-read recordings of Project Gutenberg texts.</li>
+        <li><a href="https://www.gutenberg.org/browse/categories/1">662 of our own titles</a> are read by people.</li>
+        <li>The <a href="https://marhamilresearch4.blob.core.windows.net/gutenberg-public/Website/index.html">Open Audiobook Collection</a> adds almost 5,000 computer-generated titles.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Follow</h2>
+      <ul class="social">
+        <li>Project Gutenberg on <a href="https://www.facebook.com/project.gutenberg">Facebook</a>, <a href="https://mastodon.social/@gutenberg_org">Mastodon</a> and <a href="https://bsky.app/profile/gutenberg.org">Bluesky</a></li>
+        <li>New books as they are released on <a href="https://www.facebook.com/gutenberg.new">Facebook</a>, <a href="https://mastodon.social/@gutenberg_new">Mastodon</a> and <a href="https://bsky.app/profile/new.gutenberg.org">Bluesky</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container foot-base">
+    <nav aria-label="Footer">
+      <a href="https://www.gutenberg.org/about/">About Project Gutenberg</a>
+      <a href="https://www.gutenberg.org/policy/privacy_policy.html">Privacy policy</a>
+      <a href="https://www.gutenberg.org/policy/permission.html">Permissions</a>
+      <a href="https://www.gutenberg.org/policy/terms_of_use.html">Terms of Use</a>
+      <a href="https://www.gutenberg.org/a11y/">Accessibility</a>
+      <a href="https://www.gutenberg.org/about/contact_information.html">Contact Us</a>
+      <a href="https://www.gutenberg.org/help/">Help</a>
+    </nav>
+    <a class="ibiblio" href="https://www.ibiblio.org/" title="Project Gutenberg is hosted by ibiblio"><img src="assets/ibiblio-logo.png" alt="ibiblio" width="110" height="32"></a>
+    <p class="unofficial">Unofficial design concept. Not affiliated with Project Gutenberg.</p>
+  </div>
+</footer>
+
+<script>
+// where you are: the gold tick walks the run from No. 80,012 (top of the page) to No. 1 (the end)
+(function () {
+  var track = document.getElementById('track');
+  function update() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    track.style.transform = 'translateX(' + ((1 - p) * 100).toFixed(2) + '%)';
+  }
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+})();
+</script>
+</body>
+</html>
