@@ -271,3 +271,7 @@ kbd { font-family: var(--font-body); font-size: var(--text-sm); font-weight: 600
 @media (max-width: 60rem) { .foot-top { grid-template-columns: minmax(0, 1fr); } .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 @media (prefers-reduced-motion: reduce) { .stage img { transition: none; } }
+@media (min-width: 68.75rem) {
+  .hero-text h1, .hero-text .lede { transition: color var(--dur-scene) var(--ease-in-out); }
+  .hero[data-state="ship"] .hero-text h1, .hero[data-state="ship"] .hero-text .lede { color: var(--color-on-night); }
+}

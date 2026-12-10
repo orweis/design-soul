@@ -78,7 +78,7 @@ menu_m = f'<details class="menu-m"><summary>Menu</summary><ul>{flat}<li><a href=
 model_opts = ''.join(f'<option value="{E(o[1].split(" ",1)[1])}" data-make="{E(o[0])}">{E(o[0])} {E(o[1].split(" ",1)[1])}</option>' for o in {(o[0],o[1]):o for o in offers}.values())
 make_opts = ''.join(f'<option>{E(n)}</option>' for n in names)
 
-wall_posters = ''.join(f'<a class="poster p{i+1}" href="{L}{E(u)}"><img src="assets/slide-{s}.webp" alt="{E(a)}" width="1600" height="900"{" fetchpriority=\"high\"" if i==0 else ""}></a>' for i,(s,u,a) in enumerate(slides))
+wall_posters = ''.join(f'<a class="poster p{i+1}" href="{L}{E(u)}"><img src="assets/slide-{s}.webp" srcset="assets/slide-{s}-800.webp 800w, assets/slide-{s}.webp 1600w" sizes="{"(max-width: 820px) 92vw, 900px" if i==0 else "(max-width: 820px) 30vw, 300px"}" alt="{E(a)}" width="1600" height="900"{" fetchpriority=\"high\"" if i==0 else ""}></a>' for i,(s,u,a) in enumerate(slides))
 
 wall_parts = re.findall(r'<a class="poster.*?</a>', wall_posters)
 wall_lead = wall_parts[0]
