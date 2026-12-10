@@ -4,6 +4,8 @@
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V3 · weakest: V, the page is close to the current one by design; the variety is spent on the register and the notice block, nothing else moves */
 /* Hallmark · waive 7b · surface: absolute declared, navy #000080 on white passes 40 and 41 at 16:1 · the live Berkshire home page sets bgcolor #ffffff under #000080 text, white is the owner's own paper */
 /* Hallmark · waive 49b · real phrases that cannot shorten, the owner's document titles carried verbatim · these are Berkshire's own link titles in the register, not footer links or tabs */
+/* Hallmark · answered F20 · fifteen documents below the notice is Berkshire's own count; the last row holds one, Sustainability, as the live page's last row ends the list */
+/* Hallmark · dismissed 77 · the live home page is a list of documents, a GEICO notice and a footer; adding sections would invent content Berkshire never published */
 /* Hallmark · answered F23 · the live page has no meta description; writing one would put words in Berkshire's mouth that the owner never wrote */
 /* Hallmark · answered F-face · one family: the wordmark is the owner's own construction (two sizes of bold capitals), so it takes the family's bold, not an outlier */
 @import url("./tokens.css");
@@ -14,9 +16,10 @@ body { font-size: 1.0625rem; line-height: 1.45; }
 
 /* The mast: the owner's name, built as the live site builds it, from two sizes of bold capitals */
 .mast { text-align: center; padding-block: var(--space-lg) var(--space-md); }
-.wm { font-family: var(--font-display); font-weight: 700; font-size: 1.75rem; line-height: 1.1; letter-spacing: 0; color: var(--color-ink); }
-.wm .cap { font-size: 2.5rem; }
-.wm .inc { font-size: 1rem; }
+.wm { font-family: var(--font-display); font-weight: 700; font-size: 1.375rem; line-height: 1.1; letter-spacing: 0; color: var(--color-ink); }
+.wm .cap { font-size: 1.875rem; }
+.wm .inc { font-size: 0.875rem; }
+@media (min-width: 30rem) { .wm { font-size: 1.75rem; } .wm .cap { font-size: 2.5rem; } .wm .inc { font-size: 1rem; } }
 .addr { font-style: normal; font-weight: 700; font-size: 0.9375rem; line-height: 1.35; margin-top: var(--space-xs); }
 .official { font-weight: 700; font-size: 1.1875rem; margin-top: var(--space-2xs); max-width: none; }
 
@@ -31,8 +34,9 @@ body { font-size: 1.0625rem; line-height: 1.45; }
 
 /* The register: the owner's documents in the owner's order */
 .register { list-style: none; margin: 0; padding: var(--space-sm) 0 var(--space-xl); display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--space-2xl); }
-.register li { padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
-.register a { color: var(--color-link); font-size: 1.125rem; line-height: 1.35; text-decoration-thickness: 1px; }
+.register li { padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.register li:last-child { border-bottom: 0; }
+.register a { color: var(--color-link); font-size: 1.125rem; line-height: 1.35; text-decoration-thickness: 1px; display: block; padding-block: var(--space-2xs); }
 .register a:visited { color: var(--color-visited); }
 .register a:hover { text-decoration-thickness: 2px; }
 .register a:active { color: var(--color-ink); }
@@ -42,7 +46,7 @@ body { font-size: 1.0625rem; line-height: 1.45; }
 /* GEICO, as the owner places it */
 .geico { text-align: center; padding-block: var(--space-lg); font-size: 0.8125rem; line-height: 1.5; }
 .geico img { margin: 0 auto var(--space-2xs); }
-.geico a { color: var(--color-link); }
+.geico a { color: var(--color-link); display: inline-block; padding-block: var(--space-2xs); }
 .geico a:visited { color: var(--color-visited); }
 .geico a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 .geico p { max-width: none; }
@@ -51,6 +55,7 @@ body { font-size: 1.0625rem; line-height: 1.45; }
 .foot { padding-block: var(--space-lg) var(--space-2xl); font-size: 0.9375rem; }
 .comment { max-width: 75ch; padding-bottom: var(--space-lg); }
 .foot .legal { margin-top: var(--space-lg); }
+.foot .legal a { display: inline-block; padding-block: var(--space-2xs); }
 .foot a { color: var(--color-link); }
 .foot a:visited { color: var(--color-visited); }
 .foot a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
@@ -59,9 +64,11 @@ body { font-size: 1.0625rem; line-height: 1.45; }
 @media (min-width: 48rem) {
   .wm { font-size: 2rem; }
   .wm .cap { font-size: 3rem; }
-  .register { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .notice { padding: var(--space-xl) var(--space-xl) var(--space-xl); }
-  .notice a { font-size: 1.875rem; }
+  .register { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: var(--space-md) var(--space-lg); }
+  /* On wide screens the rows sit unruled, as on the live page, so all sixteen documents stay within one 900px screen */
+  .register li { border-bottom: 0; padding-block: var(--space-2xs); }
+  .notice { padding: var(--space-lg) var(--space-xl) var(--space-lg); margin-top: var(--space-md); }
+  .notice a { font-size: 2rem; max-width: 34ch; }
 }
 
 @media print {

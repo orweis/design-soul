@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open-Source Access Control and Authorization Library for ACL, RBAC and ABAC | Apache Casbin (Incubating)</title>
+<meta name="description" content="A powerful and efficient open-source access control library that supports multiple authorization models">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Hepta+Slab:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="nav">
+  <div class="container">
+    <a class="wordmark" href="https://casbin.apache.org/"><img src="assets/casbin.svg" alt="" width="30" height="32">Apache Casbin</a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="https://casbin.apache.org/docs/overview/">Docs</a></li>
+        <li><a href="https://casbin.apache.org/docs/download/">Download</a></li>
+        <li><a href="https://casbin.apache.org/ecosystem/">Plugins</a></li>
+        <li><a href="https://editor.casbin.org/gallery">Authorization Models</a></li>
+        <li><a href="https://editor.casbin.org/">GUI Policy Editor</a></li>
+        <li><a href="https://casbin.apache.org/blog/">Blog</a></li>
+        <li><a href="https://www.apache.org/">ASF</a></li>
+        <li><a href="https://casbin.apache.org/help/">Help</a></li>
+      </ul>
+    </nav>
+    <div class="nav-end">
+      <a href="https://casbin.apache.org/zh/" hreflang="zh">中文</a>
+      <a href="https://github.com/apache/casbin">GitHub</a>
+      <a href="https://discord.gg/S5UjpzGZjN">Discord</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-head">
+  <div class="container">
+    <div>
+      <h1 id="hero-head">Access control models in a CONF file</h1>
+      <p class="lede">Change or upgrade your authorization mechanism by modifying the configuration file.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://casbin.apache.org/docs/get-started/">Get Started</a>
+        <a class="btn" href="https://editor.casbin.org/">Try Online Editor</a>
+      </div>
+      <p class="notes"><a href="https://github.com/apache/casbin/releases/tag/v3.11.0">v3.11.0 Released</a><a href="https://www.bestpractices.dev/projects/15229">OpenSSF Best Practices: Passing</a></p>
+    </div>
+    <pre class="file" aria-label="A complete ACL model file"><b>[request_definition]</b><span>r = sub, obj, act</span><b>[policy_definition]</b><span>p = sub, obj, act</span><b>[policy_effect]</b><span>e = some(where (p.eft == allow))</span><b>[matchers]</b><span>m = r.sub == p.sub &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</span><a class="src" href="https://casbin.apache.org/docs/how-it-works/">The minimal ACL model, from How It Works</a></pre>
+  </div>
+</section>
+
+<section class="band editor" aria-labelledby="editor-head">
+  <div class="container">
+    <div class="head">
+      <h2 id="editor-head">For RBAC, add a role section</h2>
+      <p>Write and test your Apache Casbin model and policy in real-time with the interactive online editor. Try different access control models and see results instantly.</p>
+    </div>
+    <figure>
+      <img src="assets/editor-model-policy-result.png" width="1800" height="1048" alt="The Apache Casbin online editor with an RBAC model that adds [role_definition] g = _, _. Policy: reader, writer and admin roles on data; alice is reader and writer. Requests: alice, data, read is true; alice, data, write is true; alice, data, delete is false; bob, data, write is false.">
+      <figcaption><span>The online editor running RBAC with multiple roles (site preview image).</span><a class="btn primary" href="https://editor.casbin.org/">Open Full Editor</a></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band models" aria-labelledby="models-head">
+  <div class="container">
+    <div class="head">
+      <h2 id="models-head">Hybrid access control models</h2>
+      <p>Apache Casbin uses CONF files to define access control models based on the PERM metamodel (Policy, Effect, Request, Matchers).</p>
+    </div>
+    <ul>
+<li>ACL</li>
+<li>ACL with superuser</li>
+<li>ACL without users</li>
+<li>ACL without resources</li>
+<li>RBAC</li>
+<li>RBAC with resource roles</li>
+<li>RBAC with domains/tenants</li>
+<li>ABAC</li>
+<li>ReBAC</li>
+<li>PBAC</li>
+<li>BLP</li>
+<li>Biba</li>
+<li>LBAC</li>
+<li>OrBAC</li>
+<li>UCON</li>
+<li>RESTful</li>
+<li>IP Match</li>
+<li>Deny-override</li>
+<li>Allow-and-deny</li>
+<li>Priority</li>
+    </ul>
+    <p class="more"><a href="https://casbin.apache.org/docs/supported-models/">All supported models</a></p>
+  </div>
+</section>
+
+<section class="band langs" aria-labelledby="langs-head">
+  <div class="container">
+    <div class="head">
+      <h2 id="langs-head">All implementations share the same API and behavior</h2>
+      <p>Apache Casbin is implemented in multiple languages including Golang, Java, PHP, Node.js, Python, .NET, Rust, and more.</p>
+    </div>
+    <div class="grid">
+      <table>
+        <caption class="visually-hidden">Main implementations and their GitHub stars</caption>
+        <thead><tr><th scope="col">Library</th><th scope="col">Language</th><th scope="col" class="num">Stars</th></tr></thead>
+        <tbody>
+<tr><th scope="row"><a href="https://github.com/apache/casbin">Casbin</a></th><td>Go</td><td class="num">20.5k</td></tr>
+<tr><th scope="row"><a href="https://github.com/apache/casbin-node-casbin">Node-Casbin</a></th><td>Node.js</td><td class="num">2.9k</td></tr>
+<tr><th scope="row"><a href="https://github.com/apache/casbin-jcasbin">jCasbin</a></th><td>Java</td><td class="num">2.7k</td></tr>
+<tr><th scope="row"><a href="https://github.com/apache/casbin-pycasbin">PyCasbin</a></th><td>Python</td><td class="num">1.8k</td></tr>
+<tr><th scope="row"><a href="https://github.com/php-casbin/php-casbin">PHP-Casbin</a></th><td>PHP</td><td class="num">1.3k</td></tr>
+<tr><th scope="row"><a href="https://github.com/apache/casbin-Casbin.NET">Casbin.NET</a></th><td>.NET</td><td class="num">1.3k</td></tr>
+<tr><th scope="row"><a href="https://github.com/apache/casbin-rs">Casbin-RS</a></th><td>Rust</td><td class="num">1.2k</td></tr>
+<tr><th scope="row"><a href="https://github.com/apache/casbin-cpp">Casbin-CPP</a></th><td>C++</td><td class="num">258</td></tr>
+        </tbody>
+      </table>
+      <div>
+        <ul class="marks">
+<li><a href="https://github.com/casbin"><img src="assets/langs/go-logo-1.svg" alt="Golang" width="40" height="40" loading="lazy"></a></li>
+<li><a href="https://github.com/apache/casbin-jcasbin"><img src="assets/langs/jee-3.svg" alt="Java" width="40" height="40" loading="lazy"></a></li>
+<li><a href="https://github.com/apache/casbin-cpp"><img src="assets/langs/c.svg" alt="C/C++" width="40" height="40" loading="lazy"></a></li>
+<li><a href="https://github.com/apache/casbin-node-casbin"><img src="assets/langs/nodejs-1.svg" alt="Node.js" width="40" height="40" loading="lazy"></a></li>
+<li><a href="https://github.com/apache/casbin-casbin.js"><img src="assets/langs/logo-javascript.svg" alt="Front-end JavaScript" width="40" height="40" loading="lazy"></a></li>
+<li><a href="https://github.com/php-casbin/php-casbin"><img src="assets/langs/PHP-logo.svg" alt="PHP" width="40" height="40" loading="lazy"></a></li>
+<li><a href="https://github.com/php-casbin/laravel-authz"><img src="assets/langs/laravel-2.svg" alt="Laravel" width="40" height="40" loading="lazy"></a></li>
+<li><a href="https://github.com/apache/casbin-pycasbin"><img src="assets/langs/python-5.svg" alt="Python" width="40" height="40" loading="lazy"></a></li>
+<li><a href="https://github.com/apache/casbin-Casbin.NET"><img src="assets/langs/dotnet-logo.svg" alt=".NET (C#)" width="40" height="40" loading="lazy"></a></li>
+<li><a href="https://github.com/casbin4d/Casbin4D"><img src="assets/langs/delphi-2.svg" alt="Delphi" width="40" height="40" loading="lazy"></a></li>
+<li><a href="https://github.com/apache/casbin-rs"><img src="assets/langs/rust.svg" alt="Rust" width="40" height="40" loading="lazy"></a></li>
+<li><a href="https://github.com/CasbinRuby/casbin-ruby"><img src="assets/langs/ruby.svg" alt="Ruby" width="40" height="40" loading="lazy"></a></li>
+<li><a href="https://github.com/apache/casbin-SwiftCasbin"><img src="assets/langs/swift-15.svg" alt="Swift (Objective-C)" width="40" height="40" loading="lazy"></a></li>
+<li><a href="https://github.com/apache/casbin-lua-casbin"><img src="assets/langs/lua-5.svg" alt="Lua (OpenResty, Kong, APISIX)" width="40" height="40" loading="lazy"></a></li>
+<li><a href="https://github.com/apache/casbin-dart-casbin"><img src="assets/langs/dart.svg" alt="Dart (Flutter)" width="40" height="40" loading="lazy"></a></li>
+<li><a href="https://github.com/apache/casbin-ex"><img src="assets/langs/elixir-lang-icon.svg" alt="Elixir" width="40" height="40" loading="lazy"></a></li>
+<li><a href="https://casbin.apache.org/docs/cloud-native/"><img src="assets/langs/kubernetes.svg" alt="Cloud Native (Kubernetes, Istio, Envoy, KubeSphere)" width="40" height="40" loading="lazy"></a></li>
+        </ul>
+        <p class="caption">Every language and platform with an implementation or integration. Each mark links to its repository.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band store" aria-labelledby="store-head">
+  <div class="container">
+    <div class="head">
+      <h2 id="store-head">Policies in memory, files, or databases</h2>
+      <p>We support dozens of storage backends through adapters. See the <a href="https://casbin.apache.org/docs/adapters/">full list of adapters</a>.</p>
+    </div>
+    <ul class="names">
+      <li>MySQL</li><li>Postgres</li><li>Oracle</li><li>MongoDB</li><li>Redis</li><li>Cassandra</li><li>AWS S3</li>
+    </ul>
+    <div class="notes">
+      <div>
+        <h3>Policy enforcement at scale</h3>
+        <p>Some adapters support filtered policy loading, so Apache Casbin loads only a subset of policies. Useful for large-scale, multi-tenant applications.</p>
+      </div>
+      <div>
+        <h3>Role manager</h3>
+        <p>Role data can come from Apache Casbin policy rules or from LDAP, Okta, Auth0, Azure AD, etc. See all available <a href="https://casbin.apache.org/docs/role-managers/">role-managers</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band users" aria-labelledby="users-head">
+  <div class="container">
+    <div class="head">
+      <h2 id="users-head">Who&#8217;s using Apache Casbin?</h2>
+      <p>Hundreds of projects use Apache Casbin, from Fortune 500 companies to new startups. To see what can be built with it, <a href="https://casbin.apache.org/users/">check out these apps</a>.</p>
+    </div>
+    <ul class="logos">
+<li><a href="https://github.com/awslabs/visual-asset-management-system"><img src="assets/users/aws.svg" alt="AWS" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://github.com/intel/rmd"><img src="assets/users/intel.png" alt="Intel RMD" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://github.com/goharbor/harbor"><img src="assets/users/vmware.png" alt="Vmware Harbor" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://github.com/dsx-ai-factory/infra-controller"><img src="assets/users/nvidia.svg" alt="NVIDIA Infra Controller" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://docs.docker.com/engine/extend/legacy_plugins/#authorization-plugins"><img src="assets/users/docker.png" alt="Docker" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://github.com/orange-cloudfoundry/gobis"><img src="assets/users/orange.png" alt="Orange Gobis" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://www.linkedin.com/in/openmohan/"><img src="assets/users/cisco.png" alt="Cisco" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://github.com/microsoft/mouselog"><img src="assets/users/microsoft.png" alt="Microsoft" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://github.com/apache/casbin/pull/56"><img src="assets/users/verizon.png" alt="Verizon" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://github.com/dragonflyoss/Dragonfly2/search?q=casbin&amp;type=code"><img src="assets/users/alibaba.png" alt="Alibaba" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://github.com/skydive-project/skydive"><img src="assets/users/redhat.png" alt="Redhat" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://github.com/tkestack/tke"><img src="assets/users/tencent.png" alt="Tencent" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://github.com/netsec-ethz/"><img src="assets/users/eth.png" alt="ETH Zurich" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://github.com/tmobile/jazz"><img src="assets/users/t-mobile.png" alt="T-Mobile" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://loopback.io/doc/en/lb4/migration-auth-access-control-example.html#using-casbin"><img src="assets/users/ibm.png" alt="IBM" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://github.com/apache/casbin/issues/299"><img src="assets/users/f5.png" alt="F5" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://github.com/apache/casbin/issues/302"><img src="assets/users/bose.png" alt="Bose" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://github.com/r-spacex/SpaceX-API/commit/f8daa8f9878dcd7a281fc8081e3aeb8e5d216089"><img src="assets/users/rspacex.png" alt="r/SpaceX" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://www.elastic.co/guide/en/cloud-on-k8s/master/k8s-dependencies.html"><img src="assets/users/elastic.png" alt="Elastic" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://www.linkedin.com/search/results/people/?keywords=casbin%20honeywell"><img src="assets/users/honeywell.png" alt="Honeywell" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://www.linkedin.com/in/raghavbabu"><img src="assets/users/hpe.png" alt="HPE" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://www.linkedin.com/in/peterjotoole"><img src="assets/users/se.png" alt="Schneider Electric" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://www.linkedin.com/in/kshitij-rastogi19"><img src="assets/users/siemens.png" alt="SIEMENS" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://www.musma.net/"><img src="assets/users/musma.png" alt="Musma" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://jdlt.co.uk/"><img src="assets/users/jdlt.png" alt="Jdlt" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://www.linkedin.com/in/andrew-weng/"><img src="assets/users/360.png" alt="360" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://github.com/bytebase/bytebase/blob/740afc6286cd855fecc3cc54875583c6b650a41a/server/server.go"><img src="assets/users/bytebase.png" alt="Bytebase" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://github.com/milvus-io/milvus/blob/d7f38a803d5d23d3e061702e73770cb68aee1dc2/internal/proxy/privilege_interceptor.go"><img src="assets/users/zilliz.png" alt="zilliz" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://www.linkedin.com/in/nihalpandit"><img src="assets/users/ontario.png" alt="Ontario Government" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://apachecon.com/acasia2021/sessions/1049.html"><img src="assets/users/pulsar.png" alt="Apache Pulsar" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://github.com/coinbase/baseca"><img src="assets/users/coinbase.png" alt="Coinbase" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://github.com/superplanehq/superplane"><img src="assets/users/superplane.png" alt="Superplane" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://github.com/bloom-housing/bloom"><img src="assets/users/bloom-housing.png" alt="Bloom Housing" width="160" height="64" loading="lazy"></a></li>
+<li><a href="https://github.com/Sphereon-Opensource/SSI-SDK"><img src="assets/users/sphereon.svg" alt="Sphereon" width="160" height="64" loading="lazy"></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="cols">
+      <div>
+        <h2>Docs</h2>
+        <ul>
+          <li><a href="https://casbin.apache.org/docs/download/">Download</a></li>
+          <li><a href="https://casbin.apache.org/docs/get-started/">Getting Started</a></li>
+          <li><a href="https://casbin.apache.org/docs/management-api/">Management API</a></li>
+          <li><a href="https://casbin.apache.org/docs/rbac-api/">RBAC API</a></li>
+          <li><a href="https://casbin.apache.org/docs/middlewares/">Middlewares</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Community</h2>
+        <ul>
+          <li><a href="https://discord.gg/S5UjpzGZjN">Discord</a></li>
+          <li><a href="https://stackoverflow.com/search?q=casbin">Stack Overflow</a></li>
+          <li><a href="https://groups.google.com/g/casbin">Google Groups</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul class="stars">
+          <li><a href="https://github.com/apache/casbin">Casbin <span>20.5k</span></a></li>
+          <li><a href="https://github.com/apache/casbin-jcasbin">jCasbin <span>2.7k</span></a></li>
+          <li><a href="https://github.com/apache/casbin-node-casbin">Node-Casbin <span>2.9k</span></a></li>
+          <li><a href="https://github.com/php-casbin/php-casbin">PHP-Casbin <span>1.3k</span></a></li>
+          <li><a href="https://github.com/apache/casbin-pycasbin">PyCasbin <span>1.8k</span></a></li>
+          <li><a href="https://github.com/apache/casbin-Casbin.NET">Casbin.NET <span>1.3k</span></a></li>
+          <li><a href="https://github.com/apache/casbin-cpp">Casbin-CPP <span>258</span></a></li>
+          <li><a href="https://github.com/apache/casbin-rs">Casbin-RS <span>1.2k</span></a></li>
+          <li><a href="https://twitter.com/casbinHQ">Follow @casbinHQ</a></li>
+          <li><a href="https://casbin.apache.org/docs/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="https://casbin.apache.org/docs/terms-of-service/">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <a href="https://incubator.apache.org/"><img src="assets/incubator_feather_egg_logo_sm.png" alt="Apache Incubator" width="200" height="50"></a>
+      <p>Apache Casbin (Incubating) is an effort undergoing incubation at The Apache Software Foundation (ASF), sponsored by the Apache Incubator. Incubation is required of all newly accepted projects until a further review indicates that the infrastructure, communications, and decision making process have stabilized in a manner consistent with other successful ASF projects. While incubation status is not necessarily a reflection of the completeness or stability of the code, it does indicate that the project has yet to be fully endorsed by the ASF.</p>
+      <p>Copyright © 2026 The Apache Software Foundation, Licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License, Version 2.0</a>.</p>
+      <p>Apache, the names of Apache projects, and the feather logo are either registered trademarks or trademarks of the Apache Software Foundation in the United States and/or other countries. All other marks mentioned may be trademarks or registered trademarks of their respective owners.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

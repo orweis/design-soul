@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runtime Access Control for the AI Era | Permit.io</title>
+<meta name="description" content="Fine-grained authorization as a service, for applications, APIs, and AI agents. Unofficial concept.">
+<link rel="icon" href="assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · shape: the decision record, then how it was made · genre: modern-minimal · theme: custom · job: sign up · idea: "the product's answer is the picture: one decision with its reason opens the page" · vibe: "exact, plain, warm only where the dog is"
+ * paper: oklch(97.6% 0.006 290) · accent: oklch(68.6% 0.195 45) · display: Manrope 800 · body: Manrope · hero: the site's own example decision set as large as a picture beside the headline · nav: brand nav kept, wordmark left, six items, stars, two actions right · footer: navy link map under the tagline · imagery: the product's decision record, real customer logos, two of the brand's own Akita illustrations · signature: the verdict Allow, huge, over its reason in a sentence
+ * footer: decided, a navy close with the tagline beside five link columns from the current site, kept because returning users navigate by it
+ * axes: light/grotesk-heavy/warm · posture: Stage · contrast: pass · fold: pass · brand: Permit.io (spec 2026-12-10, from live CSS) · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: S, the record form is shared by any PDP vendor; made particular by the reason sentence about Dana's invoice and by the Akita closing the page */
+/* Hallmark · waive 49b · Review our security program in the Trust Center wraps to two lines at 320 only · the security program link is the site's own phrase for its Trust Center and a shorter label loses what it opens */
+/* Hallmark · dismissed 42 · the footer is named in the stamp, five link columns carried from the current Permit footer for returning users */
+@import url("assets/tokens.css");
+@import url("assets/base.css");
+
+
+body { font-weight: 400; }
+a:hover { text-decoration-thickness: 2px; }
+.skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); background: var(--color-ink); color: var(--color-paper); padding: var(--space-xs) var(--space-md); z-index: var(--z-modal); }
+.skip:focus-visible { top: var(--space-md); }
+
+/* the announcement */
+.bar { background: var(--color-night); color: var(--color-night-ink); font-size: var(--text-sm); }
+.bar .container { display: flex; justify-content: center; gap: var(--space-sm); padding-block: var(--space-xs); flex-wrap: wrap; text-align: center; }
+.bar a { color: var(--color-collar); font-weight: 600; }
+.bar a:focus-visible { outline-color: var(--color-collar); }
+
+/* nav */
+.nav .container { display: flex; align-items: center; gap: var(--space-lg); min-height: 72px; }
+.brand { display: inline-flex; align-items: center; gap: var(--space-xs); font-weight: 800; font-size: var(--text-lg); letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
+.brand img { width: 30px; height: 42px; }
+.nav-links { display: none; gap: var(--space-lg); list-style: none; margin: 0; padding: 0; font-size: var(--text-sm); }
+.nav-links a { text-decoration: none; white-space: nowrap; }
+.nav-links a:hover { text-decoration: underline; }
+.nav-right { margin-inline-start: auto; display: flex; align-items: center; gap: var(--space-md); font-size: var(--text-sm); }
+.stars, .getstarted { display: none; white-space: nowrap; }
+.stars { text-decoration: none; border: 1px solid var(--color-rule); border-radius: var(--radius-pill); padding: var(--space-2xs) var(--space-sm); }
+.menu summary { list-style: none; cursor: pointer; padding: var(--space-xs) var(--space-sm); border: 1px solid var(--color-ink); border-radius: var(--radius-control); min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu:not([open]) ul { display: none; }
+.menu[open] ul { position: absolute; inset-inline: 0; top: 100%; background: var(--color-paper); border-bottom: 1px solid var(--color-rule); list-style: none; margin: 0; padding: var(--space-md) var(--gutter); display: grid; gap: var(--space-sm); z-index: var(--z-dropdown); }
+.nav { position: relative; }
+
+/* buttons: one primary style, one secondary */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-lg); border-radius: var(--radius-control); font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--color-accent); color: var(--color-accent-ink); border: 1px solid var(--color-accent); }
+.btn-primary:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+.btn-quiet { border: 1px solid var(--color-ink); color: var(--color-ink); background: transparent; }
+.btn-quiet:hover { background: var(--color-paper-2); }
+.btn-small { min-height: 44px; padding: 0 var(--space-md); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+
+/* hero */
+.hero .container { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); padding-block: var(--space-lg) var(--space-2xl); align-items: center; }
+.hero h1 { font-size: var(--text-display); font-weight: 800; line-height: 1.02; letter-spacing: var(--tracking-display); max-width: 12ch; }
+.hero .lede { font-size: var(--text-lead); color: var(--color-muted); max-width: 34ch; margin-block: var(--space-md) var(--space-lg); }
+.record { margin: 0; background: var(--color-paper-3); border: 1px solid var(--color-rule); border-radius: var(--radius-card); padding: var(--space-lg); min-width: 0; }
+.record figcaption { font-size: var(--text-sm); color: var(--color-muted); }
+.verdict { font-size: var(--text-verdict); font-weight: 800; line-height: 0.86; letter-spacing: -0.05em; color: var(--color-allow); margin-block: var(--space-xs) var(--space-lg); }
+.record dl { display: grid; grid-template-columns: minmax(0, 6.5em) minmax(0, 1fr); gap: var(--space-sm) var(--space-md); margin: 0; border-top: 1px solid var(--color-rule); padding-top: var(--space-md); }
+.record dt { font-size: var(--text-sm); color: var(--color-muted); padding-top: var(--space-3xs); }
+.record dd { margin: 0; font-family: var(--font-outlier); font-size: var(--text-sm); overflow-wrap: anywhere; }
+.record dd.reason { font-family: var(--font-body); font-weight: 600; font-size: var(--text-xl); line-height: 1.3; letter-spacing: -0.01em; overflow-wrap: break-word; }
+
+/* proof */
+.proof .container { padding-block: var(--space-2xl) var(--space-3xl); border-top: 1px solid var(--color-rule); }
+.proof h2 { font-size: var(--text-title); font-weight: 600; letter-spacing: -0.01em; }
+.logos { list-style: none; margin: var(--space-lg) 0 var(--space-2xl); padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--space-xl); align-items: center; }
+.logos img { height: 30px; width: auto; max-width: 100%; filter: grayscale(1) contrast(1.1); opacity: 0.8; }
+.facts { list-style: none; margin: 0 0 var(--space-lg); padding: 0; display: grid; gap: var(--space-lg); }
+.facts li { border-top: 2px solid var(--color-ink); padding-top: var(--space-sm); }
+.facts b { display: block; font-weight: 600; }
+.facts span { color: var(--color-muted); font-size: var(--text-sm); }
+
+/* the staircase */
+.why { background: var(--color-paper-2); }
+.why .container { padding-block: var(--section-gap-s); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+.why h2, .how h2, .figs h2 { font-size: var(--text-section); font-weight: 800; line-height: 1.04; letter-spacing: var(--tracking-display); max-width: 18ch; }
+.stairs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-md); font-size: var(--text-2xl); font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
+.stairs li:nth-child(2) { padding-inline-start: var(--space-lg); }
+.stairs li:nth-child(3) { padding-inline-start: calc(var(--space-lg) * 2); }
+.stairs li:nth-child(4) { padding-inline-start: calc(var(--space-lg) * 3); }
+.stairs li:nth-child(5) { padding-inline-start: calc(var(--space-lg) * 4); color: var(--color-ink); font-weight: 800; }
+.stairs li:first-child { color: var(--color-muted); font-weight: 400; }
+.why .close { font-size: var(--text-lead); max-width: 40ch; }
+
+/* how a decision is made */
+.how .container { padding-block: var(--section-gap); }
+.steps { list-style: none; margin: var(--space-2xl) 0 0; padding: 0; display: grid; gap: var(--space-lg); counter-reset: step; }
+.steps li { border-top: 1px solid var(--color-ink); padding-top: var(--space-md); display: grid; gap: var(--space-xs); align-content: start; }
+.steps h3 { font-size: var(--text-title); font-weight: 800; letter-spacing: -0.01em; }
+.steps .field { font-family: var(--font-outlier); font-size: var(--text-sm); color: var(--color-allow); }
+.steps p { color: var(--color-muted); }
+.how .after { margin-top: var(--space-xl); max-width: 60ch; }
+
+/* agents: the dark band */
+.agents { background: var(--color-night); color: var(--color-night-ink); }
+.agents .container { padding-block: var(--section-gap); }
+.factory { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); align-items: center; }
+.factory figure { margin: 0; min-width: 0; }
+.factory img { width: 100%; border-radius: var(--radius-card); }
+.factory figcaption { font-size: var(--text-xs); color: var(--color-night-muted); margin-top: var(--space-xs); }
+.agents h2 { font-size: var(--text-section); font-weight: 800; line-height: 1.04; letter-spacing: var(--tracking-display); max-width: 16ch; }
+.agents .lede { color: var(--color-night-muted); font-size: var(--text-lead); margin-block: var(--space-md) var(--space-lg); max-width: 40ch; }
+.rules { list-style: none; margin: 0 0 var(--space-xl); padding: 0; display: grid; gap: var(--space-md); }
+.rules li { border-top: 1px solid var(--color-night-rule); padding-top: var(--space-sm); }
+.rules li { font-size: var(--text-lg); font-weight: 600; }
+.agents a:not(.btn) { color: var(--color-collar); }
+.agents :focus-visible { outline-color: var(--color-collar); }
+
+.route { margin-top: var(--section-gap-s); }
+.route h2 { max-width: 20ch; }
+.stops { list-style: none; margin: var(--space-xl) 0 var(--space-lg); padding: 0; display: grid; gap: 0; }
+.stops li { display: grid; grid-template-columns: minmax(0, 9em) minmax(0, 1fr); gap: var(--space-md); padding-block: var(--space-md); border-top: 1px solid var(--color-night-rule); }
+.stops b { font-weight: 800; }
+.stops span { font-size: var(--text-lg); }
+.stops li:first-child b { color: var(--color-collar); }
+.route .after { color: var(--color-night-muted); max-width: 52ch; }
+
+/* figures */
+.figs .container { padding-block: var(--section-gap); }
+.figs .intro { font-size: var(--text-lead); color: var(--color-muted); margin-top: var(--space-md); }
+.figlist { margin: var(--space-2xl) 0 var(--space-lg); display: grid; gap: var(--space-xl); }
+.figlist div { border-top: 2px solid var(--color-ink); padding-top: var(--space-sm); display: flex; flex-direction: column-reverse; gap: var(--space-xs); }
+.figlist dt { color: var(--color-muted); }
+.figlist dd { margin: 0; font-size: var(--text-figure); font-weight: 800; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.figs .note { font-size: var(--text-sm); color: var(--color-muted); }
+
+/* close */
+.close-section .container { padding-block: var(--space-2xl) var(--section-gap); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); align-items: center; }
+.close-section figure { margin: 0; min-width: 0; }
+.close-section img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 35%; border-radius: var(--radius-card); }
+.close-section h2 { font-size: var(--text-display-s); font-weight: 800; line-height: 1.02; letter-spacing: var(--tracking-display); max-width: 12ch; }
+.close-section .lede { font-size: var(--text-lead); color: var(--color-muted); max-width: 36ch; margin-block: var(--space-md) var(--space-lg); }
+.close-section .docs { display: inline-block; margin-top: var(--space-md); }
+
+/* footer */
+.foot { background: var(--color-night); color: var(--color-night-muted); font-size: var(--text-sm); }
+.foot .container { padding-block: var(--space-2xl) var(--space-xl); display: grid; gap: var(--space-xl); }
+.foot .brand { color: var(--color-night-ink); }
+.foot .tag { font-size: var(--text-xl); font-weight: 800; color: var(--color-night-ink); letter-spacing: -0.02em; margin-top: var(--space-sm); max-width: 22ch; }
+.cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); gap: var(--space-xl) var(--space-lg); }
+.cols h2 { font-family: var(--font-body); font-size: var(--text-sm); font-weight: 600; color: var(--color-night-ink); margin-bottom: var(--space-sm); }
+.cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); }
+.foot a { text-decoration: none; }
+.cols a, .menu a { white-space: nowrap; }
+.foot a:hover { text-decoration: underline; color: var(--color-night-ink); }
+.foot :focus-visible { outline-color: var(--color-collar); }
+.attest { list-style: none; margin: 0; padding: var(--space-lg) 0 0; border-top: 1px solid var(--color-night-rule); display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
+
+.menudemo { display: none; }
+@media (max-width: 26rem) { .navdemo { display: none; } .menudemo { display: list-item; } }
+@media (min-width: 40rem) {
+  .logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .record { padding: var(--space-xl); }
+}
+@media (min-width: 64rem) {
+  .nav-links, .stars, .getstarted { display: flex; }
+  .menu { display: none; }
+  .hero .container { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); padding-block: var(--space-xl) var(--space-3xl); min-height: calc(100svh - 112px); }
+  .record { padding: var(--space-xl) var(--space-2xl); }
+  .record dl { grid-template-columns: minmax(0, 7em) minmax(0, 1fr); gap: var(--space-md) var(--space-lg); }
+  .record dd { font-size: var(--text-md); }
+  .record dd.reason { font-size: var(--text-2xl); }
+  .logos { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .why .container { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-2xl); }
+  .why .close { grid-column: 2; }
+  .steps { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .factory { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-2xl); }
+  .route { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-2xl); }
+  .route .stops { margin-top: 0; }
+  .route .after { grid-column: 2; }
+  .figlist { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .close-section .container { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); }
+  .foot .container { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .attest { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { transform: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="bar" role="region" aria-label="Announcement">
+  <div class="container"><span>Software Factory Security for fleets of AI coding agents is live</span> <a href="https://www.permit.io/software-factory-security">Learn more</a></div>
+</div>
+
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="https://www.permit.io/"><img src="assets/permit-logo.svg" alt="" width="30" height="42">Permit.io</a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="https://www.permit.io/app-and-api-permissions">Products</a></li>
+        <li><a href="https://www.permit.io/solutions/developers">Solutions</a></li>
+        <li><a href="https://docs.permit.io">Developers</a></li>
+        <li><a href="https://www.permit.io/blog">Resources</a></li>
+        <li><a href="https://www.permit.io/trust">Trust</a></li>
+        <li><a href="https://www.permit.io/pricing">Pricing</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <a class="stars" href="https://github.com/permitio" aria-label="GitHub, 5.5k stars">GitHub 5.5k</a>
+      <a class="getstarted" href="https://app.permit.io/">Get Started</a>
+      <a class="btn btn-primary btn-small navdemo" href="https://www.permit.io/demo">Book a demo</a>
+      <details class="menu">
+        <summary aria-label="Menu">Menu</summary>
+        <ul>
+          <li><a href="https://www.permit.io/app-and-api-permissions">Products</a></li>
+          <li><a href="https://www.permit.io/solutions/developers">Solutions</a></li>
+          <li><a href="https://docs.permit.io">Developers</a></li>
+          <li><a href="https://www.permit.io/blog">Resources</a></li>
+          <li><a href="https://www.permit.io/trust">Trust</a></li>
+          <li><a href="https://www.permit.io/pricing">Pricing</a></li>
+          <li><a href="https://app.permit.io/">Get Started</a></li>
+          <li class="menudemo"><a href="https://www.permit.io/demo">Book a demo</a></li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="container">
+      <div>
+        <h1 id="hero-h">Authentication says who. Permit decides what.</h1>
+        <p class="lede">Fine-grained authorization as a service, for applications, APIs, and AI agents.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://app.permit.io/">Start building</a>
+          <a class="btn btn-quiet" href="https://io.permit.io/slack">Talk with our engineers</a>
+        </div>
+      </div>
+      <figure class="record" aria-labelledby="rec-cap">
+        <figcaption id="rec-cap">Example decision</figcaption>
+        <p class="verdict">Allow</p>
+        <dl>
+          <dt>subject</dt><dd>agent:invoice-assistant for user:dana@example.com</dd>
+          <dt>action</dt><dd>approve</dd>
+          <dt>resource</dt><dd>invoice:8841 (tenant: example-co)</dd>
+          <dt>reason</dt><dd class="reason">dana is finance-approver on example-co; amount 4,200 is under her 10,000&nbsp;limit</dd>
+          <dt>decided by</dt><dd>PDP in your VPC</dd>
+        </dl>
+      </figure>
+    </div>
+  </section>
+
+  <section class="proof" aria-labelledby="proof-h">
+    <div class="container">
+      <h2 id="proof-h">Shipped by developers at the world’s leading products</h2>
+      <ul class="logos">
+        <li><img src="assets/logos/cisco.svg" alt="Cisco"></li>
+        <li><img src="assets/logos/intel.svg" alt="Intel"></li>
+        <li><img src="assets/logos/honeycomb.svg" alt="Honeycomb"></li>
+        <li><img src="assets/logos/paloalto.svg" alt="Palo Alto Networks"></li>
+        <li><img src="assets/logos/rhapsody.svg" alt="Rhapsody"></li>
+        <li><img src="assets/logos/stigg.svg" alt="Stigg"></li>
+        <li><img src="assets/logos/foxit.svg" alt="Foxit"></li>
+        <li><img src="assets/logos/salt.svg" alt="Salt"></li>
+        <li><img src="assets/logos/risksmart.svg" alt="RiskSmart"></li>
+        <li><img src="assets/logos/wingwork.svg" alt="WingWork"></li>
+        <li><img src="assets/logos/granulate.svg" alt="Granulate"></li>
+        <li><img src="assets/logos/oec.svg" alt="OEC"></li>
+        <li><img src="assets/logos/bp.svg" alt="bp"></li>
+        <li><img src="assets/logos/nebula.svg" alt="Nebula"></li>
+      </ul>
+      <ul class="facts">
+        <li><b>SOC 2 Type II attested</b><span>Security, Availability, Confidentiality</span></li>
+        <li><b>Cloud, hybrid, or on-prem</b><span>Decisions run in your network</span></li>
+        <li><b>Every decision logged</b><span>Explained, and forwardable to your SIEM</span></li>
+        <li><b>Built on open standards</b><span>OPA, Cedar, and OPAL</span></li>
+      </ul>
+      <a href="https://www.permit.io/trust">Review our security program in the Trust Center</a>
+    </div>
+  </section>
+
+  <section class="why" aria-labelledby="why-h">
+    <div class="container">
+      <h2 id="why-h">Stop rebuilding permissions in application code</h2>
+      <div>
+        <ol class="stairs">
+          <li>Most products start with a roles table and a pile of if statements.</li>
+          <li>Then tenants show up.</li>
+          <li>Then attributes.</li>
+          <li>Then relationship graphs.</li>
+          <li>Then agents acting on behalf of users.</li>
+        </ol>
+      </div>
+      <p class="close">Fine-grained authorization is infrastructure, not a feature you rewrite every quarter.</p>
+    </div>
+  </section>
+
+  <section class="how" aria-labelledby="how-h">
+    <div class="container">
+      <h2 id="how-h">How a permission decision is made</h2>
+      <ol class="steps">
+        <li><h3>Identity</h3><span class="field">subject</span><p>A human, service, or AI agent.</p></li>
+        <li><h3>Request</h3><span class="field">action, resource</span><p>Can this identity perform this action on this resource, right now?</p></li>
+        <li><h3>Policy decision point</h3><span class="field">decided by</span><p>RBAC, ABAC, and ReBAC with OPA or Cedar, in your network.</p></li>
+        <li><h3>Decision</h3><span class="field">allow, reason</span><p>Allow or deny, returned to your code with the reason attached.</p></li>
+        <li><h3>Audit</h3><span class="field">the whole record</span><p>Every decision logged, and forwardable to your SIEM.</p></li>
+      </ol>
+      <p class="after">Only the identity changes.</p>
+    </div>
+  </section>
+
+  <section class="agents" aria-labelledby="factory-h">
+    <div class="container">
+      <div class="factory">
+        <figure>
+          <img src="assets/software-factory.webp" alt="Illustration from Permit.io: the Permit Akita in a workshop of small glowing agents at their benches." width="1400" height="933" loading="lazy">
+          <figcaption>Illustration: Permit.io</figcaption>
+        </figure>
+        <div>
+          <h2 id="factory-h">Your coding agents became a factory. Secure the factory.</h2>
+          <p class="lede">Most of them still run as the developer, with the developer’s tokens.</p>
+          <ul class="rules">
+            <li>Every agent gets an identity</li>
+            <li>Deny by default, check every call</li>
+            <li>Humans at the risky checkpoints</li>
+            <li>One decision log</li>
+          </ul>
+          <a class="btn btn-primary" href="https://www.permit.io/software-factory-security">Explore Software Factory Security</a>
+        </div>
+      </div>
+
+      <div class="route">
+        <h2 id="route-h">One agent action, four enforcement points</h2>
+        <ol class="stops" aria-labelledby="route-h">
+          <li><b>MCP gateway</b><span>May this agent call this tool, with these arguments?</span></li>
+          <li><b>API gateway</b><span>May this delegated token reach this endpoint?</span></li>
+          <li><b>Application</b><span>May this user approve this record in this tenant?</span></li>
+          <li><b>Database</b><span>May this query read this column?</span></li>
+        </ol>
+        <p class="after">A prompt injection that slips past one check still meets the next. <a href="https://www.permit.io/mcp-gateway">See the MCP Gateway</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="figs" aria-labelledby="figs-h">
+    <div class="container">
+      <h2 id="figs-h">A distributed PDP for trillions of decisions</h2>
+      <p class="intro">Nexus PDP, measured server-side.</p>
+      <dl class="figlist">
+        <div><dt>P99 for an RBAC check</dt><dd>5.6&nbsp;ms</dd></div>
+        <div><dt>P99 for a three-hop ReBAC check</dt><dd>11.3&nbsp;ms</dd></div>
+        <div><dt>RBAC checks on one 2 CPU pod</dt><dd>658/s</dd></div>
+      </dl>
+      <p class="note">One 2 CPU pod, measured October 2026. <a href="https://www.permit.io/nexus-pdp#benchmarks">See the Nexus PDP benchmarks</a></p>
+    </div>
+  </section>
+
+  <section class="close-section" aria-labelledby="close-h">
+    <div class="container">
+      <figure>
+        <img src="assets/nature.webp" alt="The Permit.io Akita in its purple collar, sitting on a ridge above the sea at dusk." width="1600" height="892" loading="lazy">
+      </figure>
+      <div>
+        <h2 id="close-h">Never build permissions again</h2>
+        <p class="lede">Fine-grained authorization for your application, your APIs, and your agents.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://app.permit.io/">Start building</a>
+          <a class="btn btn-quiet" href="https://www.permit.io/demo">Book a demo</a>
+        </div>
+        <a class="docs" href="https://docs.permit.io">Or explore the docs</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <div>
+      <a class="brand" href="https://www.permit.io/"><img src="assets/permit-logo.svg" alt="" width="30" height="42">Permit.io</a>
+      <p class="tag">Runtime Access Control for the AI Era</p>
+    </div>
+    <div class="cols">
+      <div><h2>Products</h2><ul>
+        <li><a href="https://www.permit.io/app-and-api-permissions">App and API Permissions</a></li>
+        <li><a href="https://www.permit.io/nexus-pdp">Nexus PDP</a></li>
+        <li><a href="https://www.permit.io/mcp-gateway">MCP Gateway</a></li>
+        <li><a href="https://www.permit.io/coding-agents-gateway">Coding Agents Gateway</a></li>
+        <li><a href="https://www.permit.io/software-factory-security">Software Factory Security</a></li>
+        <li><a href="https://www.permit.io/elements">Elements</a></li>
+        <li><a href="https://www.permit.io/pricing">Pricing</a></li></ul></div>
+      <div><h2>Solutions</h2><ul>
+        <li><a href="https://www.permit.io/solutions/finance">Finance</a></li>
+        <li><a href="https://www.permit.io/healthcare">Healthcare</a></li>
+        <li><a href="https://www.permit.io/solutions/government">Government</a></li>
+        <li><a href="https://www.permit.io/solutions/security-teams">Security teams</a></li></ul></div>
+      <div><h2>Developers</h2><ul>
+        <li><a href="https://docs.permit.io">Docs</a></li>
+        <li><a href="https://www.permit.io/cli">CLI</a></li>
+        <li><a href="https://www.permit.io/open-source">Open Source</a></li>
+        <li><a href="https://permit-io.instatus.com/">Service Status</a></li></ul></div>
+      <div><h2>Company</h2><ul>
+        <li><a href="https://www.permit.io/about">About</a></li>
+        <li><a href="https://www.permit.io/blog">Blog</a></li>
+        <li><a href="https://www.permit.io/customers">Customers</a></li>
+        <li><a href="https://www.permit.io/trust">Trust Center</a></li>
+        <li><a href="https://io.permit.io/slack">Community Slack</a></li>
+        <li><a href="https://www.permit.io/legal/privacy-policy">Privacy Policy</a></li>
+        <li><a href="https://www.permit.io/legal/terms-and-conditions">Terms</a></li></ul></div>
+    </div>
+    <ul class="attest">
+      <li>SOC 2 Type II attested</li><li>HIPAA BAA available</li><li>GDPR</li><li>CCPA</li><li>CNCF Silver Member</li><li>© 2026 Permit Inc.</li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

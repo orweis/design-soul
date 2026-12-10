@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sketch C: A morning observed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#ece6d9;--ink:#1d1f24;--muted:#565a62;--rule:#c9c1b1;--inbox:#2486a7;--todo:#9e4f98;--prog:#5360b3;--done:#2d8b61;--late:#c52b30;--accent:#414c9c;--f:"Alegreya Sans",sans-serif}
+*{box-sizing:border-box;margin:0}html,body{overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font-family:var(--f);font-size:16px}
+nav{display:flex;align-items:center;gap:20px;padding:14px 20px;border-bottom:1px solid var(--rule)}
+nav .mark{display:flex;gap:8px;align-items:center;font-weight:800;color:var(--ink);text-decoration:none;font-size:19px}
+nav .links{display:none;gap:20px}nav a{color:var(--ink);text-decoration:none}
+nav .cta{margin-left:auto;background:var(--accent);color:#fff;padding:9px 14px;border-radius:4px;font-weight:500}
+.top{display:grid;gap:12px;padding:20px 20px 12px}
+h1{font-weight:800;font-size:40px;line-height:1}
+.top p{color:var(--muted);max-width:44ch}
+.top .act{display:flex;gap:14px;align-items:center}
+.top .act a{color:var(--accent);font-weight:500}
+.top .act a.p{background:var(--accent);color:#fff;padding:10px 14px;border-radius:4px;text-decoration:none}
+.sheet{margin:8px 20px 24px;border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:48px 1fr;gap:8px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.row time{font-variant-numeric:tabular-nums;color:var(--muted)}
+.row b{font-weight:500}
+.row .tag{font-size:13px;padding:1px 6px;border-radius:3px;margin-left:6px}
+.wait{background:#f7a55f;color:#321707}.ok{background:#ddf3e6;color:#115e3e}.in{background:#def1f8;color:#005e7a}
+.track{display:none}
+@media(min-width:900px){nav{padding:16px 56px}nav .links{display:flex}.top{grid-template-columns:1fr 1fr;padding:36px 56px 20px;align-items:end;column-gap:56px}h1{font-size:68px}.sheet{margin:8px 56px 40px;display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+.row{grid-template-columns:56px 180px 1fr}.track{display:block;height:2px;margin-top:9px;position:relative}
+}
+</style></head><body>
+<nav><a class="mark" href="#"><img src="phean-icon.svg" width="26" height="26" alt="">Phean</a><div class="links"><a href="#">Product</a><a href="#">Use cases</a><a href="#">Agents</a><a href="#">Docs</a><a href="#">Blog</a></div><a class="cta" href="#">Get started</a></nav>
+<section class="top"><h1>Your agents' night, on one line each.</h1><div><p>Agents capture, claim and finish the work. What needs you waits on one page.</p><div class="act"><a class="p" href="#">Create a workspace</a><a href="#">Read the docs</a></div></div></section>
+<section class="sheet" aria-label="A sample morning, illustrative">
+<div>
+<div class="row"><time>06:40</time><div><b>Inbox assistant</b><span class="tag in">captured</span><br>Captured 3 things you promised in last night's email: the deck for Sam, the school form, the dentist.</div></div>
+<div class="row"><time>07:05</time><div><b>Travel assistant</b><span class="tag wait">waiting on you</span><br>Asked: the 7:40 to Boston or the 9:15? It recommends the 9:15, so your 8:30 call stays put.</div></div>
+<div class="row"><time>07:06</time><div><b>You</b><br>Picked 9:15 on your phone, from the morning digest.</div></div>
+</div><div>
+<div class="row"><time>07:07</time><div><b>Travel assistant</b><span class="tag ok">done</span><br>Booked it with an aisle seat, a preference it recalled from what you told the calendar assistant.</div></div>
+<div class="row"><time>07:30</time><div><b>Calendar assistant</b><span class="tag ok">done</span><br>Moved the dentist to Friday and closed the task.</div></div>
+<div class="row"><time></time><div style="color:var(--muted)">A sample morning. Illustrative.</div></div>
+</div>
+</section>
+</body></html>

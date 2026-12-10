@@ -1,0 +1,36 @@
+Sketch C: Call sheet
+file:///home/user/design-soul/evals/site-reviews/cerbos/design-soul/directions/C/index.html
+
+Solutions
+Product
+Resources
+Pricing
+GitHub 4.7k
+Authorize every identity. Govern every action.
+
+Fine-grained, continuous authorization across applications, gateways, workloads and AI agents.
+
+Book a demo
+Try Cerbos
+Principal
+role: user
+role: admin
+Action
+read
+create
+Resource
+document
+
+EFFECT_ALLOW by rule 2
+
+apiVersion: api.cerbos.dev/v1
+resourcePolicy:
+  resource: document
+  version: default
+  rules:
+    - actions: [create]
+      effect: EFFECT_ALLOW
+      roles: [admin]
+    - actions: [read]
+      effect: EFFECT_ALLOW
+      roles: [user, admin]

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQLite Home Page</title>
+<meta name="description" content="SQLite is a C-language library that implements a small, fast, self-contained, high-reliability, full-featured, SQL database engine. Latest release: version 3.55.0 (2026-12-07).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="strip">
+  <div class="container">
+    <a class="logo" href="https://sqlite.org/index.html"><img src="assets/sqlite370_banner.svg" alt="SQLite" width="208" height="94"></a>
+    <nav class="nav" aria-label="Main">
+      <ul class="wide">
+        <li><a href="https://sqlite.org/index.html" aria-current="page">Home</a></li>
+        <li><a href="https://sqlite.org/about.html">About</a></li>
+        <li><a href="https://sqlite.org/docs.html">Documentation</a></li>
+        <li><a href="https://sqlite.org/download.html">Download</a></li>
+        <li><a href="https://sqlite.org/copyright.html">License</a></li>
+        <li><a href="https://sqlite.org/support.html">Support</a></li>
+        <li><a href="https://sqlite.org/prosupport.html">Purchase</a></li>
+      </ul>
+      <details class="menu-only">
+        <summary>Menu</summary>
+        <div class="drop">
+          <ul>
+            <li><a href="https://sqlite.org/index.html">Home</a></li>
+            <li><a href="https://sqlite.org/about.html">About</a></li>
+            <li><a href="https://sqlite.org/docs.html">Documentation</a></li>
+            <li><a href="https://sqlite.org/download.html">Download</a></li>
+            <li><a href="https://sqlite.org/copyright.html">License</a></li>
+            <li><a href="https://sqlite.org/support.html">Support</a></li>
+            <li><a href="https://sqlite.org/prosupport.html">Purchase</a></li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>Search</summary>
+        <div class="drop">
+          <form class="searchform" method="GET" action="https://sqlite.org/search">
+            <select name="s" id="s-top" aria-label="Search in"><option value="d">Search Documentation</option><option value="c">Search Changelog</option></select>
+            <input type="search" name="q" id="q-top" aria-label="Search terms">
+            <button type="submit">Go</button>
+          </form>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="band hero" aria-labelledby="h-hero">
+    <div class="container">
+      <h1 id="h-hero">Small. Fast. Reliable.<br>Choose any three.</h1>
+      <div class="said">
+        <p class="lede">SQLite is a C-language library that implements an SQL database engine.</p>
+        <div class="actions">
+          <a class="button" href="https://sqlite.org/download.html">Download 3.55.0</a>
+          <p class="release"><a href="https://sqlite.org/releaselog/3_55_0.html">Version 3.55.0</a> (2026-12-07). <a href="https://sqlite.org/chronology.html">Prior Releases</a></p>
+        </div>
+      </div>
+      <form class="shell" id="shell" aria-label="Try it live">
+        <label for="shell-sql">Try it live</label>
+        <div class="line"><span class="prompt" aria-hidden="true">sqlite&gt;</span><textarea id="shell-sql" spellcheck="false" autocapitalize="off" autocomplete="off" rows="2">select sqlite_version();</textarea></div>
+        <div class="run">
+          <button class="button-quiet" id="shell-run" type="submit">Run</button>
+          <p class="nojs">Scripts are off here. <a href="https://sqlite.org/fiddle">Run it in SQLite Fiddle</a>.</p>
+        </div>
+        <output id="shell-out" for="shell-sql" role="status" aria-live="polite"></output>
+        <p class="note">SQLite 3.55.0 for WebAssembly, running in this page. The full shell is <a href="https://sqlite.org/fiddle">SQLite Fiddle</a>.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-links">
+    <div class="container">
+      <h2 id="h-links">Common Links</h2>
+      <nav class="index" aria-labelledby="h-links">
+        <div>
+          <ul>
+            <li><a href="https://sqlite.org/features.html">Features</a></li>
+            <li><a href="https://sqlite.org/whentouse.html">When to use SQLite</a></li>
+            <li><a href="https://sqlite.org/quickstart.html">Getting Started</a></li>
+            <li><a href="https://sqlite.org/fiddle">Try it live!</a></li>
+          </ul>
+          <ul>
+            <li class="head"><a href="https://sqlite.org/lang.html">SQL Syntax</a></li>
+            <li class="sub"><a href="https://sqlite.org/pragma.html#toc">Pragmas</a></li>
+            <li class="sub"><a href="https://sqlite.org/lang_corefunc.html">SQL functions</a></li>
+            <li class="sub"><a href="https://sqlite.org/lang_datefunc.html">Date &amp; time functions</a></li>
+            <li class="sub"><a href="https://sqlite.org/lang_aggfunc.html#aggfunclist">Aggregate functions</a></li>
+            <li class="sub"><a href="https://sqlite.org/windowfunctions.html#biwinfunc">Window functions</a></li>
+            <li class="sub"><a href="https://sqlite.org/lang_mathfunc.html">Math functions</a></li>
+            <li class="sub"><a href="https://sqlite.org/json1.html">JSON functions</a></li>
+          </ul>
+        </div>
+        <div>
+          <ul>
+            <li class="head"><a href="https://sqlite.org/c3ref/intro.html">C/C++ Interface Spec</a></li>
+            <li class="sub"><a href="https://sqlite.org/cintro.html">Introduction</a></li>
+            <li class="sub"><a href="https://sqlite.org/c3ref/funclist.html">List of C-language APIs</a></li>
+          </ul>
+          <ul>
+            <li class="head plain">Other bindings:</li>
+            <li class="sub"><a href="https://sqlite.org/tclsqlite.html">Tcl</a></li>
+            <li class="sub"><a href="https://sqlite.org/android">Android</a></li>
+            <li class="sub"><a href="https://system.data.sqlite.org">C#</a></li>
+            <li class="sub"><a href="https://sqlite.org/wasm">JavaScript/WASM</a></li>
+          </ul>
+        </div>
+        <div>
+          <ul>
+            <li><a href="https://sqlite.org/cli.html">The CLI (Command-Line Interface)</a></li>
+            <li><a href="https://sqlite.org/quirks.html">Quirks and Gotchas</a></li>
+            <li><a href="https://sqlite.org/faq.html">Frequently Asked Questions</a></li>
+            <li><a href="https://www.sqlite.org/src/timeline">Commit History</a></li>
+            <li><a href="https://sqlite.org/chronology.html">Prior Releases</a></li>
+            <li><a href="https://www.sqlite.org/src/wiki?name=Bug+Reports">Bugs</a></li>
+            <li><a href="https://sqlite.org/news.html">News</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section statement" aria-labelledby="h-fopen">
+    <div class="container">
+      <div>
+        <h2 id="h-fopen">SQLite competes with fopen().</h2>
+        <p class="cite">From <a href="https://sqlite.org/whentouse.html">Appropriate Uses For SQLite</a></p>
+      </div>
+      <div class="body">
+        <p>SQLite is a C-language library that implements a <a href="https://sqlite.org/footprint.html">small</a>, <a href="https://sqlite.org/fasterthanfs.html">fast</a>, <a href="https://sqlite.org/selfcontained.html">self-contained</a>, <a href="https://sqlite.org/hirely.html">high-reliability</a>, <a href="https://sqlite.org/fullsql.html">full-featured</a>, SQL database engine. SQLite is the <a href="https://sqlite.org/mostdeployed.html">most used</a> database engine in the world. SQLite is built into all mobile phones and most computers and comes bundled inside countless other applications that people use every day. <a href="https://sqlite.org/about.html">More Information&hellip;</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section record" aria-labelledby="h-pd">
+    <div class="container">
+      <div>
+        <h2 id="h-pd">SQLite source code is in the public domain.</h2>
+        <p class="lede">Free to everyone to use for any purpose. Read the <a href="https://sqlite.org/src">source code</a> and the <a href="https://sqlite.org/copyright.html">public-domain dedication</a>.</p>
+      </div>
+      <div>
+        <table class="files">
+          <caption>Version 3.55.0 files</caption>
+          <thead><tr><th scope="col">File</th><th scope="col">Size</th><th scope="col">What it is</th></tr></thead>
+          <tbody>
+            <tr><td class="file"><a href="https://sqlite.org/2026/sqlite-amalgamation-3550000.zip">sqlite-amalgamation-3550000.zip</a></td><td class="num">2.93&nbsp;MiB</td><td class="desc">C source as an amalgamation.</td></tr>
+            <tr><td class="file"><a href="https://sqlite.org/2026/sqlite-src-3550000.zip">sqlite-src-3550000.zip</a></td><td class="num">14.55&nbsp;MiB</td><td class="desc">Canonical source tree, with tests.</td></tr>
+            <tr><td class="file"><a href="https://sqlite.org/2026/sqlite-wasm-3550000.zip">sqlite-wasm-3550000.zip</a></td><td class="num">732.29&nbsp;KiB</td><td class="desc">sqlite3.wasm and its JavaScript APIs.</td></tr>
+            <tr><td class="file"><a href="https://sqlite.org/2026/sqlite-doc-3550000.zip">sqlite-doc-3550000.zip</a></td><td class="num">11.45&nbsp;MiB</td><td class="desc">Documentation as static HTML.</td></tr>
+          </tbody>
+        </table>
+        <p class="more">Binaries and SHA3-256 hashes: <a href="https://sqlite.org/download.html">Download page</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sponsors" aria-labelledby="h-sponsors">
+    <div class="container">
+      <h2 id="h-sponsors">Sponsors</h2>
+      <p>SQLite is made possible in part by sponsors and <a href="https://sqlite.org/consortium.html">SQLite Consortium</a> members, including:</p>
+      <ul class="logos" id="sponsor-logos">
+        <li><a href="https://www.techatbloomberg.com/"><img src="assets/bloomberg.png" alt="Bloomberg" width="1261" height="510"></a></li>
+        <li><a href="https://www.bentley.com/"><img src="assets/bentley.gif" alt="Bentley" width="250" height="61"></a></li>
+        <li><a href="http://www.nds-association.org/"><img src="assets/nds.png" alt="NDS" width="255" height="52"></a></li>
+        <li><a href="https://www.expensify.com/"><img src="assets/expensify.png" alt="Expensify" width="500" height="111"></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="band foot">
+  <div class="container">
+    <div>
+      <p class="tag">Small. Fast. Reliable.<br>Choose any three.</p>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="https://sqlite.org/index.html">Home</a></li>
+          <li><a href="https://sqlite.org/about.html">About</a></li>
+          <li><a href="https://sqlite.org/docs.html">Documentation</a></li>
+          <li><a href="https://sqlite.org/download.html">Download</a></li>
+          <li><a href="https://sqlite.org/copyright.html">License</a></li>
+          <li><a href="https://sqlite.org/support.html">Support</a></li>
+          <li><a href="https://sqlite.org/prosupport.html">Purchase</a></li>
+        </ul>
+      </nav>
+    </div>
+    <form class="searchform" method="GET" action="https://sqlite.org/search" role="search">
+      <label for="q-foot">Search</label>
+      <select name="s" id="s-foot" aria-label="Search in"><option value="d">Search Documentation</option><option value="c">Search Changelog</option></select>
+      <input type="search" name="q" id="q-foot">
+      <button type="submit">Go</button>
+    </form>
+    <p class="small">Unofficial concept for the SQLite home page. Every fact and link is taken from sqlite.org as captured on 9 and 10 December 2026.</p>
+  </div>
+</footer>
+
+<script src="assets/shell.js"></script>
+</body>
+</html>

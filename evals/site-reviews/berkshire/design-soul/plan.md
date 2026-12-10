@@ -31,6 +31,8 @@ Welcome, wait, recovery: welcome is "Official Home Page"; there is no wait (stat
 1. "News Releases from Berkshire Hathaway.(including archived releases from Warren Buffett)" → "News Releases from Berkshire Hathaway (including archived releases from Warren Buffett)": the stray full stop and missing space.
 2. Added "December 1, 2026" above the announcement, taken from the subject's own 2026 news-release list (`captures/subject/news_2026news-text.txt`), owner to confirm.
 3. The "GEICO logo" alt text stays; the gif link gets no new words.
+4. Detail pass: straight apostrophes in five possessives (Buffett's, Abel's, Berkshire's, Munger's) set as typographic apostrophes.
+5. Not copy, but visible: visited links go #b00000 instead of #ff0000 (the live red is 4.0:1 on white and fails AA).
 
 ## Wiring
 

@@ -1,0 +1,144 @@
+Open-Source Access Control and Authorization Library for ACL, RBAC and ABAC | Apache Casbin (Incubating)
+file:///home/user/design-soul/evals/site-reviews/casbin/after/index.html
+
+Skip to main content
+Apache Casbin
+Docs
+Download
+Plugins
+Authorization Models
+GUI Policy Editor
+Blog
+ASF
+Help
+中文
+GitHub
+Discord
+Access control models in a CONF file
+
+Change or upgrade your authorization mechanism by modifying the configuration file.
+
+Get Started
+Try Online Editor
+
+v3.11.0 Released
+OpenSSF Best Practices: Passing
+
+[request_definition]
+r = sub, obj, act
+[policy_definition]
+p = sub, obj, act
+[policy_effect]
+e = some(where (p.eft == allow))
+[matchers]
+m = r.sub == p.sub && r.obj == p.obj && r.act == p.act
+The minimal ACL model, from How It Works
+For RBAC, add a role section
+
+Write and test your Apache Casbin model and policy in real-time with the interactive online editor. Try different access control models and see results instantly.
+
+The online editor running RBAC with multiple roles (site preview image).
+Open Full Editor
+Hybrid access control models
+
+Apache Casbin uses CONF files to define access control models based on the PERM metamodel (Policy, Effect, Request, Matchers).
+
+ACL
+ACL with superuser
+ACL without users
+ACL without resources
+RBAC
+RBAC with resource roles
+RBAC with domains/tenants
+ABAC
+ReBAC
+PBAC
+BLP
+Biba
+LBAC
+OrBAC
+UCON
+RESTful
+IP Match
+Deny-override
+Allow-and-deny
+Priority
+
+All supported models
+
+All implementations share the same API and behavior
+
+Apache Casbin is implemented in multiple languages including Golang, Java, PHP, Node.js, Python, .NET, Rust, and more.
+
+Main implementations and their GitHub stars
+Library	Language	Stars
+Casbin	Go	20.5k
+Node-Casbin	Node.js	2.9k
+jCasbin	Java	2.7k
+PyCasbin	Python	1.8k
+PHP-Casbin	PHP	1.3k
+Casbin.NET	.NET	1.3k
+Casbin-RS	Rust	1.2k
+Casbin-CPP	C++	258
+
+Every language and platform with an implementation or integration. Each mark links to its repository.
+
+Policies in memory, files, or databases
+
+We support dozens of storage backends through adapters. See the full list of adapters.
+
+MySQL
+Postgres
+Oracle
+MongoDB
+Redis
+Cassandra
+AWS S3
+Policy enforcement at scale
+
+Some adapters support filtered policy loading, so Apache Casbin loads only a subset of policies. Useful for large-scale, multi-tenant applications.
+
+Role manager
+
+Role data can come from Apache Casbin policy rules or from LDAP, Okta, Auth0, Azure AD, etc. See all available role-managers.
+
+Who’s using Apache Casbin?
+
+Hundreds of projects use Apache Casbin, from Fortune 500 companies to new startups. To see what can be built with it, check out these apps.
+
+Docs
+Download
+Getting Started
+Management API
+RBAC API
+Middlewares
+Community
+Discord
+Stack Overflow
+Google Groups
+More
+Casbin
+20.5k
+jCasbin
+2.7k
+Node-Casbin
+2.9k
+PHP-Casbin
+1.3k
+PyCasbin
+1.8k
+Casbin.NET
+1.3k
+Casbin-CPP
+258
+Casbin-RS
+1.2k
+Follow @casbinHQ
+Privacy Policy
+Terms of Service
+
+Apache Casbin (Incubating) is an effort undergoing incubation at The Apache Software Foundation (ASF), sponsored by the Apache Incubator. Incubation is required of all newly accepted projects until a further review indicates that the infrastructure, communications, and decision making process have stabilized in a manner consistent with other successful ASF projects. While incubation status is not necessarily a reflection of the completeness or stability of the code, it does indicate that the project has yet to be fully endorsed by the ASF.
+
+Copyright © 2026 The Apache Software Foundation, Licensed under the Apache License, Version 2.0.
+
+Apache, the names of Apache projects, and the feather logo are either registered trademarks or trademarks of the Apache Software Foundation in the United States and/or other countries. All other marks mentioned may be trademarks or registered trademarks of their respective owners.
