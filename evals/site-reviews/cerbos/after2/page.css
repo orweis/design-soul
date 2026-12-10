@@ -79,9 +79,9 @@ section { position: relative; }
 .teams { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); padding-block: var(--section-gap-s); }
 .team { border-top: 3px solid var(--color-ink); padding-top: var(--space-md); }
 .team h3 { font-size: var(--text-title); font-weight: 800; margin-bottom: var(--space-lg); }
-.team dl { margin: 0; display: grid; gap: var(--space-lg); }
+.team dl { margin: 0; }
 .team dt { font-weight: 600; font-size: var(--text-lg); line-height: 1.25; }
-.team dd { margin: var(--space-xs) 0 0; color: var(--color-ink-2); }
+.team dd { margin: var(--space-xs) 0 var(--space-lg); color: var(--color-ink-2); }
 
 /* ---------- 5 · the gap (dark) ---------- */
 .gap { background: var(--color-night); color: var(--color-night-ink); padding-block: var(--section-gap); }
@@ -310,6 +310,13 @@ th.c img { display: inline-block; vertical-align: -4px; margin-right: var(--spac
   .pass-foot { grid-column: 1 / 3; grid-row: 3; justify-self: end; flex-wrap: wrap; }
   .pass-ctx { grid-column: 1 / 3; justify-self: end; }
   .part { padding: var(--space-lg); }
+  table { min-width: 0; }
+  thead { display: none; }
+  table, tbody, tr, th, td { display: block; width: auto; }
+  tbody tr { border-top: 3px solid var(--color-ink); padding-top: var(--space-sm); margin-bottom: var(--space-lg); }
+  tbody th { padding: 0 0 var(--space-xs); border: 0; font-size: var(--text-lg); }
+  td { padding: var(--space-sm) var(--space-md); }
+  td::before { content: attr(data-label); display: block; font-size: var(--text-sm); font-weight: 600; color: var(--color-ink); margin-bottom: var(--space-2xs); }
   .legal p { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {

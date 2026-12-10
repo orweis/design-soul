@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en" class="own-art">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keycloak: Open Source Identity and Access Management</title>
+<meta name="description" content="Add authentication to applications and secure services with minimum effort. No need to deal with storing users or authenticating users.">
+<meta property="og:title" content="Keycloak: Open Source Identity and Access Management">
+<meta property="og:description" content="Add authentication to applications and secure services with minimum effort.">
+<meta name="theme-color" content="#1b1d2a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;800&family=Red+Hat+Mono&family=Red+Hat+Text:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/land-wide.webp" media="(min-width: 44rem)">
+<link rel="preload" as="image" href="assets/land-tall.webp" media="(max-width: 43.99rem)">
+<link rel="stylesheet" href="../../after2/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a class="nav-mark" href="https://www.keycloak.org/"><img src="../../after2/assets/logo.svg" alt="Keycloak" width="182" height="38"></a>
+  <ul class="nav-links">
+    <li><a href="https://www.keycloak.org/guides">Guides</a></li>
+    <li><a href="https://www.keycloak.org/documentation">Docs</a></li>
+    <li><a href="https://www.keycloak.org/downloads">Downloads</a></li>
+    <li><a href="https://www.keycloak.org/community">Community</a></li>
+    <li><a href="https://www.keycloak.org/blog">Blog</a></li>
+  </ul>
+  <a class="nav-stars" href="https://github.com/keycloak/keycloak"><img src="../../after2/assets/stars-large.svg" alt="GitHub stars: 38.3k" width="150" height="22"></a>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="land" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 43.99rem)" srcset="../../after2/assets/land-tall.webp" width="768" height="1152">
+      <img class="land-back" src="../../after2/assets/land-wide.webp" width="1536" height="1024" alt="" fetchpriority="high">
+    </picture>
+    <img class="rise" src="../../after2/assets/icon.svg" width="167" height="151" alt="">
+    <picture>
+      <source media="(max-width: 43.99rem)" srcset="../../after2/assets/land-front-tall.webp" width="768" height="1152">
+      <img class="land-front" src="../../after2/assets/land-front-wide.webp" width="1536" height="1024" alt="">
+    </picture>
+  </div>
+  <div class="sky">
+    <h1 id="hero-title"><span class="h1-light">Open Source</span> <span class="h1-heavy">Identity and Access Management</span></h1>
+    <p class="lede">Add authentication to applications and secure services with minimum effort.</p>
+    <div class="actions">
+      <a class="btn btn-ink" href="https://www.keycloak.org/guides">Get Started</a>
+      <a class="btn btn-paper" href="https://www.keycloak.org/downloads">Download</a>
+    </div>
+  </div>
+</section>
+
+<section class="news" aria-labelledby="news-title">
+  <div class="container news-in">
+    <h2 id="news-title"><a href="https://www.keycloak.org/blog">News</a></h2>
+    <ul>
+      <li><time datetime="2026-12-08">08 Dec</time> <a href="https://www.keycloak.org/2026/12/node-js-connect-eol">Keycloak Node.js Adapter End-of-Life</a></li>
+      <li><time datetime="2026-11-27">27 Nov</time> <a href="https://www.keycloak.org/2026/11/workflows-part-1-automating-identity-lifecycle">Keycloak Workflows in Practice, Part 1: Automating Identity Lifecycle</a></li>
+      <li><time datetime="2026-11-20">20 Nov</time> <a href="https://www.keycloak.org/2026/11/preparing-fosdem-2027">Meet Keycloak at FOSDEM on Jan 30/31!</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sso" aria-labelledby="sso-title">
+  <div class="ground" aria-hidden="true"><img src="../../after2/assets/facets.svg" alt="" width="1970" height="1232" loading="lazy"></div>
+  <div class="container">
+    <div class="sso-head">
+      <h2 id="sso-title">Single-Sign On</h2>
+      <p class="sso-lead">No need to deal with storing users or authenticating users.</p>
+    </div>
+    <figure class="shot">
+      <img src="../../after2/assets/screen-login.png" width="811" height="496" loading="lazy" alt="Keycloak’s sign-in page in a browser at localhost:8080/realms/master: Sign in to your account, with Username or email, Password and a Sign In button, on a dark faceted ground.">
+    </figure>
+    <div class="sso-text">
+      <p>Users authenticate with Keycloak rather than individual applications. This means that your applications don’t have to deal with login forms, authenticating users, and storing users. Once logged-in to Keycloak, users don’t have to login again to access a different application.</p>
+      <p>This also applies to logout. Keycloak provides single-sign out, which means users only have to logout once to be logged-out of all applications that use Keycloak.</p>
+    </div>
+    <div class="run">
+      <h3 class="run-title"><a href="https://www.keycloak.org/getting-started/getting-started-docker">Start Keycloak on Docker</a></h3>
+      <div class="cmd">
+        <pre><code id="cmd-docker">docker run -p 127.0.0.1:8080:8080 -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin quay.io/keycloak/keycloak:26.8.2 start-dev</code></pre>
+        <button class="copy" type="button" data-copy="cmd-docker" hidden>Copy</button>
+      </div>
+      <p class="run-note" id="copy-status" role="status">This command starts Keycloak exposed on the local port 8080 and creates an initial admin user with the username admin and password admin.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section broker" aria-labelledby="broker-title">
+  <div class="container">
+    <div class="pair">
+      <h2 id="broker-title">Identity Brokering and Social Login</h2>
+      <div class="prose">
+        <p>Enabling login with social networks is easy to add through the admin console. It’s just a matter of selecting the social network you want to add. No code or changes to your application is required.</p>
+        <p>Keycloak can also authenticate users with existing OpenID Connect or SAML 2.0 Identity Providers. Again, this is just a matter of configuring the Identity Provider through the admin console.</p>
+      </div>
+    </div>
+    <figure class="diagram wide"><img src="../../after2/assets/dia-identity-brokering.png" width="1037" height="381" loading="lazy" alt="Diagram: Keycloak in front of Sign in with Google, GitHub and Facebook buttons, and OpenID Connect, SAML 2.0 and Kerberos providers."></figure>
+  </div>
+</section>
+
+<section class="section fed" aria-labelledby="fed-title">
+  <div class="container fed-grid">
+    <figure class="diagram"><img src="../../after2/assets/dia-user-fed.png" width="1010" height="411" loading="lazy" alt="Diagram: Keycloak connected to Active Directory, LDAP and a relational database."></figure>
+    <div>
+      <h2 id="fed-title">User Federation</h2>
+      <p>Keycloak has built-in support to connect to existing LDAP or Active Directory servers. You can also implement your own provider if you have users in other stores, such as a relational database.</p>
+    </div>
+  </div>
+</section>
+
+<section class="consoles" aria-label="Admin and account consoles">
+  <div class="container">
+    <div class="console">
+      <div class="console-text">
+        <h2 id="admin-title">Admin Console</h2>
+        <p>Through the admin console administrators can centrally manage all aspects of the Keycloak server.</p>
+        <p>They can enable and disable various features. They can configure identity brokering and user federation.</p>
+        <p>They can create and manage applications and services, and define fine-grained authorization policies.</p>
+        <p>They can also manage users, including permissions and sessions.</p>
+      </div>
+      <figure class="screen"><img src="../../after2/assets/screen-admin.png" width="920" height="433" loading="lazy" alt="The Keycloak admin console on the master realm: realm settings with General, Login, Email, Themes, Keys, Events and Localization tabs, and Clients, Client scopes, Realm roles, Users and Groups in the side menu."></figure>
+    </div>
+    <div class="console console-flip">
+      <div class="console-text">
+        <h2 id="account-title">Account Management Console</h2>
+        <p>Through the account management console users can manage their own accounts. They can update the profile, change passwords, and setup two-factor authentication.</p>
+        <p>Users can also manage sessions as well as view history for the account.</p>
+        <p>If you’ve enabled social login or identity brokering users can also link their accounts with additional providers to allow them to authenticate to the same account with different identity providers.</p>
+      </div>
+      <figure class="screen"><img src="../../after2/assets/screen-account.png" width="896" height="413" loading="lazy" alt="The Keycloak account console: Device activity, listing signed-in devices with Linux, Chrome and the current session."></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section protocols" aria-labelledby="proto-title">
+  <div class="container">
+    <div class="proto">
+      <div>
+        <h2 id="proto-title">Standard Protocols</h2>
+        <p class="statement">Keycloak is based on standard protocols and provides support for OpenID Connect, OAuth 2.0, and SAML.</p>
+      </div>
+      <figure class="diagram marks"><img src="../../after2/assets/dia-protocols.png" width="397" height="150" loading="lazy" alt="OpenID Certified, SAML xml.org and OAuth 2.0 marks, as shown on keycloak.org."></figure>
+    </div>
+    <div class="pair authz">
+      <h2 id="authz-title">Authorization Services</h2>
+      <div class="prose">
+        <p>If role based authorization doesn’t cover your needs, Keycloak provides fine-grained authorization services as well. This allows you to manage permissions for all your services from the Keycloak admin console and gives you the power to define exactly the policies you need.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section features" aria-labelledby="features-title">
+  <div class="container">
+    <h2 id="features-title">Features</h2>
+    <dl class="feature-list">
+      <div><dt>Single-Sign On</dt><dd>Login once to multiple applications</dd></div>
+      <div><dt>Standard Protocols</dt><dd>OpenID Connect, OAuth 2.0 and SAML 2.0</dd></div>
+      <div><dt>Centralized Management</dt><dd>For admins and users</dd></div>
+      <div><dt>Adapters</dt><dd>Secure applications and services easily</dd></div>
+      <div><dt>LDAP and Active Directory</dt><dd>Connect to existing user directories</dd></div>
+      <div><dt>Social Login</dt><dd>Easily enable social login</dd></div>
+      <div><dt>Identity Brokering</dt><dd>OpenID Connect or SAML 2.0 IdPs</dd></div>
+      <div><dt>High Performance</dt><dd>Lightweight, fast and scalable</dd></div>
+      <div><dt>Clustering</dt><dd>For scalability and availability</dd></div>
+      <div><dt>Themes</dt><dd>Customize look and feel</dd></div>
+      <div><dt>Extensible</dt><dd>Customize through code</dd></div>
+      <div><dt>Password Policies</dt><dd>Customize password policies</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="close" aria-labelledby="start-title">
+  <div class="ground" aria-hidden="true"><img src="../../after2/assets/facets.svg" alt="" width="1970" height="1232" loading="lazy"></div>
+  <div class="container">
+    <div class="sheet">
+      <h2 id="start-title">Start Keycloak</h2>
+      <ul class="routes">
+        <li><a href="https://www.keycloak.org/getting-started/getting-started-zip">OpenJDK</a></li>
+        <li><a href="https://www.keycloak.org/getting-started/getting-started-docker">Docker</a></li>
+        <li><a href="https://www.keycloak.org/getting-started/getting-started-podman">Podman</a></li>
+        <li><a href="https://www.keycloak.org/getting-started/getting-started-kube">Kubernetes</a></li>
+        <li><a href="https://www.keycloak.org/getting-started/getting-started-openshift">OpenShift</a></li>
+      </ul>
+      <div class="sheet-actions">
+        <a class="btn btn-ink" href="https://www.keycloak.org/downloads">Download Keycloak 26.8.2</a>
+        <a class="sheet-link" href="https://www.keycloak.org/guides">All guides</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <p class="cncf"><img src="../../after2/assets/cncf_logo.png" width="300" height="48" alt="Cloud Native Computing Foundation" loading="lazy"> <span>Keycloak is a Cloud Native Computing Foundation incubation project</span></p>
+    <p class="legal">&copy; Keycloak Authors 2026. &copy; 2026 The Linux Foundation. All rights reserved. The Linux Foundation has registered trademarks and uses trademarks. For a list of trademarks of The Linux Foundation, please see our <a href="https://www.linuxfoundation.org/trademark-usage">Trademark Usage page</a>.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    if (!navigator.clipboard) return;
+    btn.hidden = false;
+    var code = document.getElementById(btn.dataset.copy);
+    var status = document.getElementById('copy-status');
+    var note = status.textContent;
+    btn.addEventListener('click', function () {
+      navigator.clipboard.writeText(code.textContent).then(function () {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 2000);
+      }, function () {
+        var r = document.createRange(); r.selectNodeContents(code);
+        var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        status.textContent = 'The command is selected. Press Ctrl+C to copy it.';
+        setTimeout(function () { status.textContent = note; }, 4000);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
