@@ -1,0 +1,31 @@
+
+file:///home/user/design-soul/evals/site-reviews/opa/design-soul-4/studies/s1.html
+
+The 2026 OPA Community Survey is open - We need your input
+Docs
+Resources
+Projects
+Ecosystem
+Play
+Search
+Ask AI
+Open Policy Agent decides for your software, at every layer of the stack.
+
+OPA is a policy engine that streamlines policy management across your stack for improved development, security and audit capability.
+
+# Run your first Rego policy!
+package payments
+
+default allow := false
+
+allow if {
+	input.account.state == "open"
+	input.user.risk_score in ["low", "medium"]
+	input.transaction.amount <= 1000
+}
+
+input  {"account":{"state":"open"}, "user":{"risk_score":"low"}, "transaction":{"amount":950}}
+
+Evaluate →
+
+{"allow": true}

@@ -1,0 +1,58 @@
+{
+  "slug": "berkshire",
+  "opens": "content",
+  "body": "list",
+  "scope": "restraint",
+  "idea": "Berkshire writes to its owners as letters from one address in Omaha and will not answer back, so the home page is that letterhead with its enclosures listed below, in the owner's own order and words.",
+  "rules": {
+    "shape": "the centred letterhead over two columns of enclosures; nothing boxed",
+    "behaviour": "each entry is a title that goes straight to its document, with the owner's 'Updated' date under it when there is one",
+    "limit": "one face (Times New Roman, Tinos fallback); navy, purple, red and a grey rule only; no bullets, boxes, icons, menus, motion, new words, or pictures beyond the owner's GEICO GIF",
+    "signal": "purple = a document not yet opened, red = opened (the owner's own link/vlink convention; red darkened to #c00000 for contrast)",
+    "voice": "the owner's, verbatim: 'If you have any comments about our WEB page, you can write us at the address shown above.'"
+  },
+  "story": null,
+  "turn": null,
+  "peak": "the one exception: the first item the office lists (today the announcement of Warren Buffett's passing, December 1, 2026), lifted out of the table and set at 26 px alone under the letterhead with its date",
+  "habits_used": ["the page as a record or document, softened to a letterhead and list of documents: the owner's page has been exactly this since the 1990s and the restraint job keeps it", "no pictures beyond the owner's GEICO GIF: Berkshire's home page has never shown a photograph and adding one would be a new device in a restraint job"],
+  "shown": {
+    "the_one_picture": "none made; the letterhead set in the owner's type is the mark, and the documents themselves are one click away",
+    "real_views": ["none: no thumbnails of letters or reports were added"],
+    "proof_kept": ["GEICO logo (the site's own geicoimg.gif, 75 x 15) with its capitalised rate-quote line and phone number"]
+  },
+  "ending": "the owner's note 'write us at the address shown above' closes the page under a hairline, pointing back at the letterhead's address; it answers in words but at 19 px against the 60 px letterhead, so lighter than the opening",
+  "kept": ["centred letterhead with large-and-small capitals, address and 'Official Home Page' (larger)", "all 16 links with verbatim labels and absolute targets, in the owner's row and column order", "the five 'Updated' dates", "Times New Roman, navy ink, white ground, purple links, red visited links, underlines", "GEICO logo, line and phone number", "the comment note, verbatim", "Legal Disclaimer and copyright 1977-2026", "two of the three grey rules"],
+  "cut_or_merged": ["first table row (announcement and fraud warning) lifted into one notice block above the table, so the other 14 keep their places", "bullets: replaced by distance", "third grey rule: replaced by distance", "Google Analytics script: not visitor-facing", "owner's #ff0000 visited red darkened to #c00000 (4.0:1 failed contrast)"],
+  "pictures": [{"file": "after4/assets/geicoimg.gif", "how": "real", "prompt": ""}],
+  "builder": "hallmark",
+  "lint": "Run 1: 13 FAIL, 10 REFLEX, 1 WARN, 10 NOTE. Run 2: 6 FAIL, 9 REFLEX, 0 WARN, 2 REJECTED, 5 NOTE. Run 3: 6 FAIL, 3 REFLEX, 0 WARN, 5 WAIVED, 5 NOTE. Three runs. Remaining 6 FAIL are 49a (Floor, unwaivable): verbatim document titles wrap at 320 and 1024 px; 3 REFLEX are 49b for the same reason. Waived 7b (pure white: the owner's bgcolor). Notes 44c/58/59/77 (thin hero, words per screen, section count) dismissed: a list page with verbatim copy.",
+  "fresh_eyes": "not run, packet ready",
+  "revision": "",
+  "not_checked": ["rendering with Times New Roman absent (Tinos fallback not visually checked)", "screen reader pass", "tap targets on a real phone: single-line list links are about 32 px tall", "the linked PDFs and most linked pages (five were fetched)", "whether regular visitors read the lifted notice block as 'same place'"],
+  "skill_notes": {
+    "helped": [
+      "material.md's 'When the right change is small' named the job in one step: this page is its character, and the restraint label stopped me inventing sections, pictures or a story",
+      "The two-frame sketch chosen by the middle frame killed candidate B (a dated register) at once: eleven of sixteen links have no date, so its middle frame was a column of dashes",
+      "Keep list with prominence: it is why study 2 (best readings) was rejected, since it moved the owner's centred letterhead into a side column",
+      "score.md section 6 (lists): 'the rule that picks the exception' gave the one change a reason that survives the next news item",
+      "builders.md override table: the verbatim-copy and Keep-wins rows settled every lint conflict without debate; the 'spend the lint once' advice limited churn",
+      "space.md three distance tiers: replacing bullets and one rule with 4 / 26 / 64-96 px gaps is most of the visible improvement"
+    ],
+    "unclear_or_missing": [
+      "Three first-screen studies (figure left / right / bottom) assume a page that may move its figure. On a restraint job with a centred mark, two of the three are ruled out by the Keep list before they are drawn; the skill does not say whether to skip or vary something else",
+      "readings.md tells list pages to ignore consolidation, but the studies step still asks to compare squints by 'one shape of emptiness', which centred owner layouts cannot have; the two instructions pull against each other",
+      "'The header is one row, about sixty pixels' (space.md, finish list, look.js flag) assumes a nav bar. A letterhead that is the figure and has no menu gets flagged 'rebuild as one row'; there is no exemption for pages with no navigation",
+      "score.md says the ending carries the weight of the opening; section 6 says an index 'can still close by answering its top' but not at what weight. For a list page whose last words are a fixed small note, I could not tell whether enlarging the owner's note is required or a violation of restraint",
+      "The template's step 4 has story and beat-table headings that do not apply to a list page; the score template could branch",
+      "'Rough pass of the whole page' is meaningless on a 1.3-screen page; it was the build",
+      "deal.json in the site folder (three sketcher directions) is not mentioned in SKILL.md or this brief; unclear whether a solo lead should use it"
+    ],
+    "ignored": [
+      "Phone header one row: not rebuilt; the letterhead is the figure and there is no navigation to put in a row",
+      "Ending at equal weight: not enlarged, because the note is the owner's small-print voice and the job is restraint; flagged as unsure",
+      "Rough pass as a separate artefact: merged with the build for a page this short",
+      "Hallmark 49a (Floor): left failing; the wrapped labels are verbatim titles"
+    ],
+    "cost": "The three first-screen studies cost the most for the least on this page: the Keep list decided the answer before the captures did. Reading Hallmark (scaffold, gates, direction) and three lint runs cost more than the build itself for a list page whose main lint findings were all overrides. The material/keep/true lists were cheap and decided nearly everything."
+  }
+}

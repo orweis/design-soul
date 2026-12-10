@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SQLite is a C-language library that implements a small, fast, self-contained, high-reliability, full-featured, SQL database engine. Unofficial design concept.">
 <title>SQLite Home Page</title>
 <link rel="icon" href="assets/sqlite370_banner.svg">
 <style>
@@ -10,11 +11,16 @@
  * paper: white (site) · accent: #044a64 teal (sqlite.css) · display: Verdana (site) · body: Verdana (site) · hero: the owner's statement opposite the newest release, the index beside them · nav: the site's teal band with a working search · footer: one italic line · imagery: the site's own logo and its four sponsors' marks · signature: Version 3.55.0 set large with the only filled control
  * axes: light/humanist-sans/cool · posture: inherited brand · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E5 S4 R5 V4 · weakest: H, a restraint job has little hero; gave the newest release the size and the only filled control instead of adding a headline */
-/* Hallmark · waive 58: the index is the owner's 29 links, copy verbatim; the screen budget applies to written copy (builders.md) */
-/* Hallmark · waive fonts: Verdana is the site's own face and is not on a public font host; it is kept by the Keep list, DejaVu Sans is the named fallback */
+/* Hallmark · waive 58 · copy: verbatim, the first screen is the owner's statement and 29 index links · a documentation index; the budget is for written copy */
+/* Hallmark · waive 7b · paper and band ink are the site's own pure white (sqlite.css) · Keep list: the brand's ground and band text are inherited */
+/* Hallmark · waive 78 · every head is 16px bold · one-size stance of the old page; the one large thing is the newest release */
+/* Hallmark · waive 77 · three sections in one screen · restraint job: the home page is one screen and stays one */
+/* Hallmark · waive 59 · gaps 72 and 48 · the page is one screen; the gap between sections is three times the gap between groups */
+/* Verdana is the site's own face (sqlite.css) and is on no public font host; DejaVu Sans is the named fallback */
 
 :root {
-  --space-unit: 8px;     /* inside a unit */
+  --space-1: 4px; --space-unit: 8px; --space-3: 12px; --space-5: 20px; --space-6: 24px; --space-12: 48px; --space-16: 64px;
+  /* three tiers: inside a unit / between groups / between sections */
   --space-group: 28px;   /* between groups */
   --space-section: 72px; /* between sections */
   --text-md: 16px; --text-run: 17px; --text-motto: 18px; --text-release: 56px;
@@ -38,58 +44,61 @@ img { display: block; max-width: 100%; height: auto; }
 /* links: the site's own three states */
 a { color: var(--color-band); text-decoration-thickness: 1px; text-underline-offset: 0.17em; }
 a:visited { color: var(--color-visited); }
-a:hover { background: var(--color-hover); }
+a:hover, a:active { background: var(--color-hover); }
+button:active { filter: brightness(0.92); }
+button:disabled { opacity: 0.5; }
 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 /* header: logo left, motto right, as before */
-.top { display: flex; justify-content: space-between; align-items: flex-end; padding-top: 10px; }
+.top { display: flex; justify-content: space-between; align-items: flex-end; padding-top: var(--space-3); }
 .top .home { display: block; line-height: 0; }
 .top .home:hover { background: none; }
 .top img { width: 208px; height: auto; }
-.motto { margin: 0 0 6px; font-style: italic; font-size: var(--text-motto); line-height: 1.35; text-align: right; color: var(--color-ink); }
+.motto { margin: 0 0 var(--space-unit); font-style: italic; font-size: var(--text-motto); line-height: 1.35; text-align: right; color: var(--color-ink); }
 
 /* the band */
-.band { margin-top: 10px; background: var(--color-band); border-radius: 6px; display: flex; align-items: center; min-height: 40px; padding: 0 6px 0 4px; }
+.band { margin-top: var(--space-3); background: var(--color-band); color: var(--color-band-ink); border-radius: 6px; display: flex; align-items: center; min-height: 40px; padding: 0 var(--space-1); }
 .band ul { list-style: none; margin: 0; padding: 0; display: flex; }
-.band a { display: block; color: var(--color-band-ink); text-decoration: none; padding: 8px 12px; line-height: 24px; }
+.band a { display: block; color: var(--color-band-ink); text-decoration: none; padding: var(--space-unit) var(--space-3); line-height: 24px; white-space: nowrap; }
 .band a:visited { color: var(--color-band-ink); }
 .band a:hover { background: var(--color-band-hi); }
 .band a[aria-current] { text-decoration: underline; text-underline-offset: 0.3em; }
 .band a:focus-visible { outline-color: var(--color-band-ink); outline-offset: -3px; }
 .search { margin-left: auto; display: flex; gap: 4px; align-items: center; }
 .search select, .search input, .search button { font: inherit; font-size: 14px; border: 0; border-radius: 3px; height: 28px; }
-.search select { background: var(--color-band); color: var(--color-band-ink); padding: 0 4px; }
-.search input { width: 220px; padding: 0 8px; background: var(--color-paper); color: var(--color-ink); }
-.search button { background: var(--color-band-hi); color: var(--color-band-ink); padding: 0 12px; cursor: pointer; }
+.search select { background: var(--color-band); color: var(--color-band-ink); padding: 0 var(--space-1); border: 1px solid var(--color-band-ink); }
+.search input { width: 220px; min-width: 0; padding: 0 var(--space-unit); background: var(--color-paper); color: var(--color-ink); }
+.search button { background: var(--color-band); color: var(--color-band-ink); border: 1px solid var(--color-band-ink); padding: 0 var(--space-3); cursor: pointer; }
 .search :focus-visible { outline: 2px solid var(--color-band-ink); outline-offset: 1px; }
 .phone-only { display: none; }
 
 /* the screen: statement and release on the left, index on the right (the old side) */
-.screen { display: grid; grid-template-columns: minmax(0, 7.4fr) minmax(0, 4.6fr); column-gap: 72px; padding-top: 48px; }
-.statement p { font-size: var(--text-run); line-height: 1.55; max-width: 41em; margin: 0 0 14px; hyphens: manual; }
+.screen { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-section); padding-top: var(--space-12); }
+.statement p { font-size: var(--text-run); line-height: 1.55; max-width: 41em; margin: 0 0 var(--space-3); hyphens: manual; }
 
 /* the one exception: the newest release */
-.release { margin-top: 64px; }
+.release { margin-top: var(--space-16); }
 .release .label { margin: 0; color: var(--color-ink-2); }
-.release .version { display: inline-block; font-size: var(--text-release); line-height: 1.1; letter-spacing: -0.01em; text-decoration: none; margin: 2px 0 4px; }
+.release .version { display: inline-block; white-space: nowrap; font-size: var(--text-release); line-height: 1.1; letter-spacing: -0.01em; text-decoration: none; margin: 2px 0 4px; }
 .release .version:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .release time { display: block; color: var(--color-ink-2); font-variant-numeric: tabular-nums; }
-.release .act { margin: 20px 0 0; display: flex; align-items: center; gap: 24px; }
-.release .download { background: var(--color-band); color: var(--color-band-ink); text-decoration: none; padding: 9px 20px; border-radius: 6px; }
+.release .act { margin: var(--space-5) 0 0; display: flex; align-items: center; gap: var(--space-6); }
+.release .download { background: var(--color-band); color: var(--color-band-ink); text-decoration: none; padding: var(--space-3) var(--space-5); border-radius: 6px; }
 .release .download:visited { color: var(--color-band-ink); }
 .release .download:hover { background: var(--color-band-hi); }
 
 /* the index: the owner's own nesting, grouped by distance */
-.index h2 { font-size: var(--text-md); font-weight: bold; margin: 0 0 var(--space-unit); color: var(--color-ink); }
-.index .cols { columns: 2; column-gap: 40px; }
-.index ul { list-style: none; margin: 0 0 var(--space-group); padding: 0; break-inside: avoid; }
+.index h2 { text-wrap: balance; font-size: var(--text-md); font-weight: bold; margin: 0 0 var(--space-unit); color: var(--color-ink); }
+.index .cols { display: grid; grid-template-columns: auto auto; column-gap: var(--space-12); }
+.index ul { list-style: none; margin: 0 0 var(--space-group); padding: 0; }
+.index li { white-space: nowrap; }
 .index li { line-height: 26px; }
 .index li.head, .index li.head a { font-weight: bold; }
 .index li.head { color: var(--color-ink); }
 
 /* sponsors: one even row, the real marks */
-.sponsors { margin-top: var(--space-section); padding-bottom: 8px; }
-.sponsors p { margin: 0 0 18px; }
+.sponsors { margin-top: var(--space-section); padding-bottom: var(--space-unit); }
+.sponsors p { margin: 0 0 var(--space-5); }
 .marks { list-style: none; margin: 0; padding: 0; display: flex; gap: 56px; align-items: center; flex-wrap: wrap; }
 .marks a { display: flex; align-items: center; justify-content: flex-start; width: 176px; height: 52px; }
 .marks a:hover { background: none; }
@@ -97,12 +106,12 @@ a:hover { background: var(--color-hover); }
 .marks img.tall { max-height: 60px; }
 .marks a:has(.tall) { height: 60px; }
 
-footer { margin-top: 40px; padding-block: 18px 28px; font-style: italic; color: var(--color-muted); font-size: 14px; }
+footer { margin-top: var(--space-12); padding-block: var(--space-5) var(--space-group); font-style: italic; color: var(--color-muted); font-size: 14px; }
 
-@media (max-width: 1120px) { .search select { display: none; } .search input { width: 150px; } .band a { padding-inline: 9px; } .screen { column-gap: 48px; } }
+@media (max-width: 1180px) { .search select { display: none; } .search input { width: 150px; } .band a { padding-inline: var(--space-unit); } .screen { display: block; } .index { margin-top: var(--space-section); } .index .cols { grid-template-columns: repeat(3, auto); justify-content: start; } .statement p { max-width: 38em; } }
 
 /* the phone */
-@media (max-width: 760px) {
+@media (max-width: 920px) {
   :root { --gutter: 16px; --space-group: 20px; --space-section: 48px; --text-release: 40px; --text-run: 16px; }
   .top { align-items: center; height: 60px; padding-top: 0; }
   .top img { width: 112px; }
@@ -110,19 +119,19 @@ footer { margin-top: 40px; padding-block: 18px 28px; font-style: italic; color: 
   .phone-only { display: flex; }
   .band { display: none; }
   .phone-ctl { display: flex; gap: 2px; background: var(--color-band); border-radius: 6px; }
-  .phone-ctl summary { list-style: none; color: var(--color-band-ink); padding: 0 14px; line-height: 40px; cursor: pointer; }
+  .phone-ctl summary { list-style: none; color: var(--color-band-ink); padding: 0 var(--space-3); line-height: 40px; cursor: pointer; }
   .phone-ctl summary::-webkit-details-marker { display: none; }
   .phone-ctl details[open] summary { background: var(--color-band-hi); border-radius: 6px; }
-  .drop { position: absolute; left: 16px; right: 16px; top: 64px; background: var(--color-band); border-radius: 6px; padding: 8px; z-index: 10; }
+  .drop { position: absolute; left: var(--gutter); right: var(--gutter); top: 64px; background: var(--color-band); border-radius: 6px; padding: var(--space-unit); z-index: 10; }
   .drop ul { list-style: none; margin: 0; padding: 0; }
-  .drop a { display: block; color: var(--color-band-ink); text-decoration: none; padding: 10px 12px; }
+  .drop a { display: block; color: var(--color-band-ink); text-decoration: none; padding: var(--space-3); }
   .drop a:visited { color: var(--color-band-ink); }
-  .drop .search { margin: 0; padding: 4px; }
+  .drop .search { margin: 0; padding: var(--space-1); }
   .drop .search input { flex: 1; width: auto; }
   .container.head { position: relative; }
-  .screen { display: block; padding-top: 16px; }
-  .motto-phone { display: block; font-style: italic; margin: 0 0 14px; }
-  .release { margin-top: 28px; }
+  .screen { display: block; padding-top: var(--space-3); }
+  .motto-phone { display: block; font-style: italic; margin: 0 0 var(--space-3); }
+  .release { margin-top: var(--space-group); }
   .index { margin-top: var(--space-section); }
   .index .cols { columns: 1; }
   .marks { gap: 20px 24px; }
@@ -131,7 +140,8 @@ footer { margin-top: 40px; padding-block: 18px 28px; font-style: italic; color: 
   .marks img.tall { max-height: 44px; }
 }
 .motto-phone { display: none; }
-@media (max-width: 760px) { .motto-phone { display: block; } }
+@media (max-width: 920px) { .motto-phone { display: block; } }
+@media (max-width: 600px) { .index .cols { grid-template-columns: 1fr; } .index li { white-space: normal; } }
 </style>
 </head>
 <body>

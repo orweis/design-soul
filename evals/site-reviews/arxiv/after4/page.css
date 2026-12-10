@@ -1,0 +1,183 @@
+/* Hallmark · shape: the code index · genre: editorial · theme: custom · job: visit · idea: "Readers know arXiv by its class codes, so the home page is the index filed by those codes, every row hung from its code" · vibe: "the whole archive, filed, one glance"
+ * paper: oklch(100% 0 0) · accent: oklch(45% 0.17 18) · display: IBM Plex Sans · body: IBM Plex Sans · hero: one real paper, its class stamped up the margin, beside the owner's tagline and both search tools · nav: the site's dark bar, then the eight groups as a sticky row · footer: the acknowledgement and site links on white · imagery: the product (one real paper page) · signature: the class code, as filing key and as the stamp on a paper
+ * axes: light/grotesk/chromatic-red · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P3 H3 E3 S4 R4 V3 · weakest: E (no motion, plain index), kept on purpose: this is a restraint job on a directory its readers chose for plainness */
+/* waive 58 (about 80 words a screen): copy: verbatim. The index of 146 subject classes is the content; budgets apply to copy we write. */
+/* waive 44b hero shape: the hero is a working tool and the owner's tagline, not a headline; the search and browse form are visible at 1280 x 800. */
+/* answered 64 (mono labels): mono is the material. The codes are identifiers; arXiv's own brand sets identifiers in IBM Plex Mono. */
+@import url("./tokens.css");
+@import url("./base.css");
+
+:root {
+  /* the brand's colours (info.arxiv.org/brand/colors) */
+  --color-paper: #ffffff;
+  --color-paper-2: #f6f5f3;
+  --color-paper-3: #eeece9;
+  --color-ink: #1c1a17;          /* Repository Brown */
+  --color-ink-2: #3a3631;
+  --color-muted: #6b6459;        /* Library Grey: codes at rest */
+  --color-rule: #d9d5cf;
+  --color-link: #1f5e96;         /* Archival Blue: links, by convention */
+  --color-accent: #aa142d;       /* the chi in the logo: "this class", and nothing else */
+  --color-accent-ink: #ffffff;
+  --color-focus: #1f5e96;
+  --color-bar: #1c1a17;
+  --color-bar-ink: #ffffff;
+  --font-display: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-code: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* the shape: two vertical lines every entry hangs from */
+  --gutter: 48px;
+  --code-col: 160px;             /* code line to name line */
+  --sub-code-col: 132px;
+  --container: 1440px;
+
+  /* three tiers of distance: inside a pair / between archives / between groups */
+  --pitch: 26px;
+  --gap-archive: 28px;
+  --gap-archive-solo: 10px;
+  --gap-group: 104px;
+
+  /* four sizes, far enough apart */
+  --size-group: 30px;
+  --size-entry: 20px;
+  --size-text: 16px;
+  --size-small: 14px;
+}
+
+body { font-size: var(--size-text); }
+
+.skip { position: absolute; left: var(--gutter); top: -48px; background: var(--color-paper); color: var(--color-ink); padding: 8px 12px; z-index: var(--z-modal); }
+.skip:focus-visible { top: 8px; }
+
+a { color: var(--color-link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; text-decoration: underline; }
+
+/* the site's own bar, carried */
+.bar { background: var(--color-bar); }
+.bar-in { max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); height: 56px; display: flex; align-items: center; justify-content: space-between; }
+.logo img { height: 38px; width: auto; }
+.logo:focus-visible, .bar a:focus-visible { outline-color: var(--color-bar-ink); }
+.bar ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 28px; align-items: center; }
+.bar nav a { color: var(--color-bar-ink); font-size: var(--size-small); font-weight: 500; }
+.bar .login { padding-left: 28px; border-left: 1px solid var(--color-muted); }
+
+/* the opening: one paper at the left edge, the tools on the third line */
+.open {
+  max-width: var(--container); margin-inline: auto;
+  display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); column-gap: 93px;
+  padding-right: var(--gutter);
+}
+.paper { margin: 0; padding-top: 0; }
+.sheet { display: block; height: 560px; overflow: hidden; }
+.sheet img { width: 100%; height: auto; }
+.sheet:hover { text-decoration: none; }
+.paper figcaption { margin-top: 14px; padding-left: var(--gutter); max-width: 470px; font-size: var(--size-small); line-height: 1.5; color: var(--color-muted); }
+.stamp { font-family: var(--font-code); color: var(--color-ink); white-space: nowrap; }
+.stamp a { color: var(--color-accent); }
+
+.tools { padding-top: 76px; max-width: 760px; }
+.tagline { font-size: var(--size-entry); line-height: 1.5; color: var(--color-ink); max-width: 37em; }
+.find { margin-top: 32px; display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.find input { height: 52px; border: 1.5px solid var(--color-ink); border-right: 0; padding: 0 16px; font-size: var(--size-text); color: var(--color-ink); background: var(--color-paper); border-radius: 0; min-width: 0; }
+.find input::placeholder { color: var(--color-muted); }
+.find input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 0; }
+.find button { height: 52px; padding: 0 24px; border: 1.5px solid var(--color-ink); background: var(--color-ink); color: var(--color-paper); font-weight: 600; cursor: pointer; border-radius: 0; }
+.find button:hover { background: var(--color-ink-2); }
+.find button:active { transform: translateY(1px); }
+.find button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.adv { margin-top: 8px; font-size: var(--size-small); }
+
+.browse { margin-top: 36px; font-size: var(--size-small); }
+.browse label { display: block; font-weight: 600; color: var(--color-ink); margin-bottom: 8px; font-size: var(--size-small); }
+.browse-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.browse select, .browse input { height: 40px; font-size: var(--size-small); color: var(--color-ink); border: 1px solid var(--color-muted); background: var(--color-paper); border-radius: 0; padding: 0 12px; }
+.browse select { min-width: 220px; }
+.browse input { cursor: pointer; }
+.browse input:hover, .browse select:hover { border-color: var(--color-ink); }
+.browse input:active { transform: translateY(1px); }
+.browse input:focus-visible, .browse select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.sched { margin-top: 14px; font-size: var(--size-small); color: var(--color-muted); }
+
+/* where you are: the eight groups, sticky */
+.groups { position: sticky; top: 0; z-index: var(--z-sticky); background: var(--color-paper); margin-top: 56px; }
+.groups ul { list-style: none; margin: 0 auto; max-width: var(--container); padding: 14px var(--gutter) 14px calc(var(--gutter) + var(--code-col)); display: flex; flex-wrap: wrap; gap: 4px 26px; font-size: var(--size-small); }
+.groups a { color: var(--color-muted); }
+.groups a:hover, .groups a.here { color: var(--color-ink); }
+.groups a.here { font-weight: 600; text-decoration: none; }
+
+/* the index */
+.index { max-width: var(--container); margin-inline: auto; padding: 0 var(--gutter) 0; }
+.group { padding-top: var(--gap-group); scroll-margin-top: 0; }
+.group:first-child { padding-top: 40px; }
+.group h2 { margin-left: var(--code-col); font-size: var(--size-group); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+.archives, .subs { list-style: none; margin: 0; padding: 0; }
+.archive { margin-top: var(--gap-archive); scroll-margin-top: 72px; }
+.archive.solo + .archive.solo { margin-top: var(--gap-archive-solo); }
+.group h2 + .archives > .archive:first-child { margin-top: 22px; }
+
+.pair.head { display: grid; grid-template-columns: var(--code-col) minmax(0, 1fr); align-items: baseline; }
+.head .code { font-family: var(--font-code); font-size: var(--size-entry); color: var(--color-ink); overflow-wrap: anywhere; padding-right: 12px; }
+.head .line { font-size: var(--size-text); max-width: none; }
+.head .name { font-size: var(--size-entry); font-weight: 600; color: var(--color-ink); margin-right: 10px; }
+.verbs a { white-space: nowrap; }
+.detail { margin-left: 14px; font-size: var(--size-small); color: var(--color-muted); }
+
+.subs {
+  margin: 10px 0 0 var(--code-col);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: column;
+  grid-template-rows: repeat(var(--rows), auto); column-gap: 32px;
+}
+.sub a { display: grid; grid-template-columns: var(--sub-code-col) minmax(0, 1fr); align-items: baseline; padding: 2px 0; min-height: var(--pitch); color: var(--color-link); }
+.sub .code { font-family: var(--font-code); font-size: 13px; color: var(--color-muted); }
+.sub .name { font-size: 15px; line-height: 1.45; }
+.sub a:hover { text-decoration: none; }
+.sub a:hover .name { text-decoration: underline; }
+
+/* behaviour: pointing at a pair lights its code; red means "this class" */
+.head:hover .code, .head:focus-within .code,
+.sub a:hover .code, .sub a:focus-visible .code,
+.archive:target > .head .code, .sub:target .code { color: var(--color-accent); }
+.archive:target > .head .name, .sub:target .name { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
+
+/* the end: arXiv files itself */
+.group.last .head .code { font-size: var(--size-small); color: var(--color-muted); padding-top: 4px; }
+
+.foot { max-width: var(--container); margin: 0 auto; padding: 88px var(--gutter) 56px calc(var(--gutter) + var(--code-col)); font-size: var(--size-small); color: var(--color-ink-2); }
+.ack { max-width: 60ch; }
+.ack a { color: var(--color-link); }
+.foot ul { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.unofficial { margin-top: 28px; color: var(--color-muted); }
+
+/* the phone */
+@media (max-width: 60rem) {
+  :root { --gutter: 24px; --code-col: 120px; }
+  .open { grid-template-columns: minmax(0, 1fr); padding-right: 0; }
+  .tools { order: -1; padding: 32px var(--gutter) 0; max-width: none; }
+  .paper { margin-top: 36px; }
+  .sheet { height: 300px; max-width: 520px; }
+  .subs { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(calc(var(--rows) * 3 / 2), auto); grid-auto-flow: row; }
+}
+@media (max-width: 40rem) {
+  :root { --gutter: 16px; --code-col: 0px; --sub-code-col: 112px; --size-group: 26px; --size-entry: 18px; --gap-group: 72px; }
+  .bar-in { height: 52px; }
+  .logo img { height: 30px; }
+  .bar ul { gap: 16px; }
+  .bar .login { padding-left: 16px; }
+  .bar nav a { font-size: 13px; }
+  .tagline { font-size: 17px; }
+  .find button { padding: 0 16px; }
+  .browse select { min-width: 0; flex: 1 1 100%; }
+  .sheet { height: 230px; }
+  .groups { margin-top: 32px; }
+  .groups ul { flex-wrap: nowrap; overflow-x: auto; padding: 12px var(--gutter); scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .groups li { flex: none; }
+  .pair.head { grid-template-columns: minmax(0, 1fr); }
+  .head .code { font-size: 15px; color: var(--color-muted); }
+  .subs { margin-left: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
+  .group h2 { margin-left: 0; }
+  .foot { padding-left: var(--gutter); }
+  .paper figcaption { padding-left: var(--gutter); }
+}

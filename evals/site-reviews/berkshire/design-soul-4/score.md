@@ -138,3 +138,73 @@ Medium and line: none made.
 Palette: n/a.
 Crop and frame: the GIF at its true pixels.
 Never in them: n/a.
+
+## 5. Build
+
+First-screen studies (`design-soul-4/studies/study-1-centred`, `study-2-left`, `study-3-band`, each with fold, squint and readings):
+
+| Study | Squint | Readings | Verdict |
+|---|---|---|---|
+| 1. Letterhead centred, notice centred under it at 34 px | two figures of near-equal weight: the name and the notice | quiet rect 0.19, consolidation 0.23 | kept, with the notice brought down to 26 px so the name is the one figure |
+| 2. Letterhead hung in a left column, notice opposite at 44 px | one figure (the notice), one emptiness under the letterhead | quiet rect 0.30, consolidation 0.36 | best numbers; rejected because it moves the owner's centred letterhead to a side column, the mark a visitor knows |
+| 3. Letterhead as a thin band, notice at 56 px | notice is the figure; the name shrinks to a strip | 0.22 / 0.28 | rejected: retires the letterhead's prominence |
+
+Chosen: study 1, adjusted. The squint now shows the name as the one heavy mass, the notice second, the list third.
+
+Rough pass (whole page, real headings, blocks at true size): `design-soul-4/studies/rough-*`. The page is 1.3 desktop screens, so the rough pass was the whole page with its real content and no polish. The strip showed two frames with no dead gap; what moved: synthesized small capitals were off (Hallmark's base sets `font-synthesis: none`, so the owner's B-ERKSHIRE H-ATHAWAY capitals collapsed to lowercase); turned back on. Footer lines sat off the centre axis; centred. The rule under the letterhead was wider than the list; matched to the list. Seven type sizes cut to five (14, 19, 26, and the letterhead's 37/60).
+Builder: Hallmark 2.0.0, `scaffold --brand --redesign polish` (a real brand exists, so its marks are inherited; the idea is the score's). tokens.css filled from the owner's colours; base.css used as written except the font-synthesis override.
+
+| Builder finding | Why the subject wins |
+|---|---|
+| 49a FAIL (Floor): link labels wrap at 320 px and 1024 px | They are the owner's document titles, verbatim; a list of titles wraps. Copy is fixed. Left reporting FAIL. |
+| 49b REFLEX: the two notice links wrap | Same reason. |
+| 7b REFLEX: pure #fff paper | Waived with `surface: absolute`: the owner's `bgcolor="#ffffff"` is a kept mark. |
+| Spent list: off-white with a high-contrast serif | Not off-white; Times New Roman is the owner's face (Keep). |
+| 44c / 58 / 59 / 77 notes: hero ends at 294 px, 127 words a screen, 3 sections, thin sections | A list page; the score decides length and sections. Copy verbatim. |
+| F1 straight quotes | Fixed: apostrophes set as ’ (setting, not rewriting). |
+| 26b no :active state | Fixed. |
+| 24a raw spacing values | Fixed with tokens. |
+| 75 leading under 1.3 | Fixed (1.35). |
+
+Visited red changed from the owner's #ff0000 (4.0:1 on white, fails) to #c00000 (6.5:1). Same meaning, same hue family.
+
+## 6. Look again
+
+| Run | What the squint showed | What the strip showed | What changed |
+|---|---|---|---|
+| rough | name and notice nearly equal; name in lowercase | 2 frames, no dead gaps, density flat (a list page, expected) | small caps restored, sizes cut to five, rule width matched, footer centred |
+| after4 | one figure: the letterhead; notice second; list third | frame 1 letterhead + notice + first group; frame 2 letters group, GEICO, note, footer. No gaps listed. Left edges 1 and 2. 69 characters a line. | final for this round |
+
+Readings read as a list page (readings.md): consolidation 0.18 is centred-stack range and expected of the owner's centred letterhead; left edges 2 at most; measure 69; no sideways overflow on the phone. Phone header reads 231 px "over 80": the letterhead is not a navigation bar and there is no menu to reach; every link is in the body in the owner's order, and the first phone screen shows the letterhead and the notice. Not rebuilt; recorded.
+
+Self-check (not a critique; I made the page): (2) the letterhead-and-enclosures idea is at work in both frames; the GEICO block could sit on the old page unchanged, which is the point. (3) frame 1: the letterhead; frame 2: no single dominant thing, the list and the note are similar weight. (6) no turn, as a list page; the groups read by distance; the exception (the announcement) reads at once. (7) the last frame answers the first in words ("the address shown above") but at 19 px against a 60 px letterhead: lighter than the opening. That is the weakest point I can see.
+
+## 7. Fresh eyes
+
+| Round | Their word | Three changes | Thing to protect | What I did |
+|---|---|---|---|---|
+| 1 | not run | packet ready at `design-soul-4/critique/` (five captures, `before/`, `about.txt`, `fresh-eyes.md`) | | |
+
+## 8. Finish and summary
+
+True / Kept / Readable / Whole, with what was found:
+- True: every word on the page is the owner's, from the home page of 10 Dec 2026, plus the date "December 1, 2026" under the announcement (from the news release list) and the footer's concept line. No numbers, quotations or pictures added. The GEICO GIF is the site's own file.
+- Kept: all 16 links, GEICO logo and line with phone number, the comment note, Legal Disclaimer, copyright, the letterhead (larger), the navy/purple/red colours, Times New Roman, white ground. Retired: bullets (replaced by distance), one of three rules (replaced by distance), analytics. Visited red darkened for contrast.
+- Readable: navy #000080 on white 16:1; purple #800080 9.4:1; visited #c00000 6.5:1; muted concept line #4a4a8a 8.0:1. Focus: 2 px navy outline on every link. Headings: one h1. GEICO image has alt text. Phone: no sideways scroll; list links get 4 px block padding, about 32 px tall per line (below 44 px for single-line entries; not raised further, rows are 20 px apart so the target areas do not overlap). No motion.
+- Whole: renders from its folder (style.css, tokens.css, base.css, assets/geicoimg.gif). Times New Roman rendered; Tinos loaded as the named fallback. Lint run three times (see summary).
+
+### Summary
+
+The idea in one sentence: Berkshire writes to its owners as letters from one address in Omaha and will not answer back, so the home page is that letterhead with its enclosures listed below, in the owner's own order and words.
+
+Rules: shape, the centred letterhead over two columns of enclosures, nothing boxed; behaviour, each entry is a title that goes straight to its document, with the owner's date under it; limit, one face, navy/purple/red/grey only, no bullets, boxes, icons, pictures beyond the GEICO GIF, menus or motion, no new words; signal, purple unopened and red opened, the owner's own convention; voice, the owner's verbatim ("you can write us at the address shown above").
+
+Kind of page: opens with the content; body is a list; restraint job. No story, turn or silent beat. The one exception: the first item the office lists (today, the announcement of Warren Buffett's passing) set at 26 px alone under the letterhead with its date.
+
+Kept, cut or merged, and why: every link and line kept; the first table row (announcement and fraud warning) lifted into a notice block so every other link keeps its row and column; bullets and one rule replaced by distance (three tiers: 4 / 26 / 64-96 px); analytics removed; visited red darkened to pass contrast.
+
+What fresh eyes said, and what changed: not run, packet ready.
+
+Made pictures and their prompts: none. The only picture is the owner's GEICO GIF.
+
+Not checked, placeholders, and what I am unsure of: no placeholders. Not checked: the page with Times New Roman absent (Tinos fallback not visually checked); a screen reader pass; real tap-target sizes on a device; the PDFs and pages linked (only five were fetched). Unsure: whether the ending, at reading size, carries enough weight against the letterhead; whether lifting the first row out of the table counts as "same place" for regular visitors; whether a centred page (consolidation 0.18) is right or merely faithful.

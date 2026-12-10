@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="base.css"><style> .hero{height:740px;padding:60px 48px 0;position:relative}h1{font-size:44px;line-height:1.1;max-width:900px;margin:0 0 16px}
+.dia{display:grid;grid-template-columns:1fr 160px 1.3fr 160px 0.8fr;align-items:center;margin-top:60px;gap:0}.dia .q{border-top:2px solid var(--blue);text-align:center;font-size:13px}
+.foot{position:absolute;left:48px;right:48px;bottom:20px}</style></head><body><div class=bar>The 2026 OPA Community Survey is open - We need your input</div><header><img src="../../after4/assets/opa-logo-text-light.png" alt="Open Policy Agent"><nav><span>Docs</span><span>Resources</span><span>Projects</span><span>Ecosystem</span><span>Play</span><span>Search</span><span>Ask AI</span></nav></header>
+<div class=hero><h1>Open Policy Agent decides for your software, at every layer of the stack.</h1><p style="max-width:700px">OPA is a policy engine that streamlines policy management across your stack for improved development, security and audit capability.</p>
+<div class=dia><div class=code>your service
+{"transaction":{"amount":950},…}</div><div class=q>query →</div><div class=code># Run your first Rego policy!
+package payments
+
+default allow := false
+
+allow if {
+	input.account.state == "open"
+	input.user.risk_score in ["low", "medium"]
+	input.transaction.amount &lt;= 1000
+}</div><div class=q>← decision</div><div class=ans>{"allow": true}</div></div>
+<div class=foot><div class=marks><img src="../../after4/assets/logo-allstate.svg" alt=""><img src="../../after4/assets/logo-atlassian.svg" alt=""><img src="../../after4/assets/logo-bankdata.svg" alt=""><img src="../../after4/assets/logo-bloomberg.svg" alt=""><img src="../../after4/assets/logo-bny.svg" alt=""><img src="../../after4/assets/logo-capitalone.svg" alt=""><img src="../../after4/assets/logo-cisco.svg" alt=""><img src="../../after4/assets/logo-goldman-sachs.svg" alt=""><img src="../../after4/assets/logo-intuit.svg" alt=""><img src="../../after4/assets/logo-marsh-mclennan.svg" alt=""><img src="../../after4/assets/logo-pinterest.svg" alt=""><img src="../../after4/assets/logo-sugarcrm.svg" alt=""><img src="../../after4/assets/logo-t-mobile.svg" alt=""><img src="../../after4/assets/logo-tripadvisor.svg" alt=""><img src="../../after4/assets/logo-vodafone.svg" alt=""><img src="../../after4/assets/logo-zalando.svg" alt=""></div></div></div></body></html>
