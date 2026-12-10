@@ -60,6 +60,7 @@ The sentence only they say: "Bring agents out of the shadows."
 | Founded 2009 by Todd McKinnon and Frederic Kerrest; Identity-as-a-Service | okta.com/company | 2026-12-10 |
 | "Okta is the neutral, powerful, and extensible platform that puts identity at the heart of your stack." | okta.com nav panel | 2026-12-10 |
 | 30-day free trial | okta.com home | 2026-12-10 |
+| "Securely manage all of your AI agents from a single control plane." | okta.com/pricing (AI agents add-on) | 2026-12-10 |
 | +1 (800) 588-1656 (top bar), +1-800-425-1267 (footer) | okta.com home | 2026-12-10 |
 | Okta Platform, Auth0 Platform, Okta Platform Status, Auth0 Platform Status | okta.com footer | 2026-12-10 |
 
@@ -94,7 +95,7 @@ Where the idea reaches:
 | Slot | What the idea does there |
 |---|---|
 | First screen | Okta's headline over three dashed, unnamed agent lines at the bottom of a night ground; one of them already lit (example) |
-| Section headings | each carries a mono field label before it (`kind`, `record`, `decision`, `latest`) as if it were a field being filled |
+| Section headings | each heading sits at the head of the register that follows it, on the same left edge as the names in the lines (planned as mono field labels above headings; changed in the build because Hallmark's floor bans eyebrow labels and the label added nothing the line did not) |
 | Break between sections | a register line: each section's last line is the next one's top edge; the ground steps one shade lighter |
 | List or table row | it is the register line itself: dot, name, fields, action |
 | Buttons and links | the primary action is the blue lit state ("Contact sales" filled blue); secondary are underlined record actions with an arrow; focus draws a blue 2px ring like the lit dot |
@@ -134,10 +135,10 @@ Source sections cut or merged, and why:
 | 3 | 4 | orient | repeated: three kinds as three lines; agent line lit last | the three names, large | above, around the heading, ~40% | `#16173f` | open | medium | 1.2 | shared left edge and rule |
 | 4 | 4 | prove | under strain: many lines, compressed: customers, McLaren 100%, Gartner, Forrester, 8,000+ integrations | the number 100% | right margin strip | dusk `#221d55` | dense | medium | 0.9 | hard cut |
 | 5 | 5 | turn + peak | broken: the one refusal; red line edge to edge, the word "denied" larger than the headline | "denied" | everything above it, ~55% | daylight `#f5f4fa` (inversion, the hard cut) | silent-open | close | 1.3 | the red line's end leads into beat 6 |
-| 6 | 5 | pause | silent beat: one sentence | "Once it has a name, it can be told no." | all around | `#f5f4fa` | silent | wide | 0.8 | shared left edge |
+| 6 | 5 | pause | silent beat: one sentence, Okta's own | "No one can secure the agentic future alone." | all around | `#f5f4fa` | silent | wide | 0.8 | shared left edge |
 | 7 | 6 | show | resolved: three dated news lines, all lit | the three titles | right of heading | `#fbfbfd` | medium | medium | 0.8 | rule |
 | 8 | 6 | return | transformed: daylight register, every line lit except one dashed "you · not yet registered" with three actions | the dashed "you" line | above, ~50%, mirroring beat 1 | `#ffffff` | open | wide | 1 | rule into footer |
-| F | — | footer | the last register: platforms, help, legal, concept notice | Okta logo | | `#ffffff` with ink logo on a dark tile? no: logo stays white on a night strip | dense | | 0.5 | |
+| F | — | footer | the last register: platforms, help, legal, concept notice | Okta logo | right of the logo | night `#07071a` (the real logo file is white) | dense | wide | 0.4 | — |
 
 Footer note: Okta's logo file is white; the footer is a short night strip (`#07071a`) so the real file can be used, which also closes the day back into the night the page began in.
 
@@ -147,3 +148,46 @@ Silent beat: 6, just after the peak.
 First frame and last frame, as a pair: First: night, Okta's headline, dashed unnamed agent lines at the bottom, "no owner · no decision". Last: daylight, the same register at the same place on the screen, every line lit and owned, one dashed line left: "you · not yet registered", whose actions are Start a free trial, Talk to an expert, Expert webinars.
 
 Tempo check: ground travels one way (5 steps dark, cut, 4 light). Density: open, medium, open, dense, silent, silent, medium, open. View: wide, close, medium, medium, close, wide, medium, wide. Heights rise 1 → 1.1 → 1.2, compress to 0.9, release to 1.3. Dense beat 4 is followed by the release of beat 5.
+
+### Space
+
+Grid: twelve columns inside a 1440 container, 64 px gutters. Three vertical lines: the gutter (headlines, dots, register lines), column 5 (the close-up record and the silent sentence), and the field columns of the register.
+Distance tiers: inside a unit 6–8 px (label to value) / between units 24–48 px (line to line) / between sections 160–200 px. Ratio about 1 : 4 : 25.
+Type stance: calm headline. Display 92 px light over 17–21 px body (5.2 : 1), mono 15–22 px for field values only. The peak breaks it: "Denied" at about 300 px.
+First screen: figure is the headline, hung left on the gutter; emptiness is the right half above the register (largest quiet rectangle 0.32, consolidation 0.40); order of seeing: headline, the lit register line, Contact sales.
+
+### Pictures
+
+None. pictures.md not read: the score places no picture. The register lines are the pictures; the old Midjourney office scene is retired. The only image file is Okta's own logo, downloaded from okta.com.
+
+## 5. Build notes
+
+- Builder: Hallmark 2.0.0, custom route (`theme.mjs scaffold --custom`), stamp and pre-emit critique at the top of `after3/style.css`, tokens filled in `after3/tokens.css`.
+- Built in order: opening and ending together (the same register at the same place on the screen), then the refusal (turn and peak), then the rest.
+- Overrides of the builder, with reasons:
+  - Gate 63 (status dots, FAIL): kept on register lines, the close-up record and the refusal, where the dot is the record's state (named, unnamed, denied). Removed from the product, proof and news lists after the first lint, where it had become decoration.
+  - Gate 19 (buzzword "Empower", FAIL): Okta's own product line "Empower your workforce, human and non-human." Owner's sentence stays. ("seamless" was cut with the McLaren sentence to meet the word budget.)
+  - Gate 58 (102 words on the screen from y=650, FAIL): the example register rows and the close-up record are data shown as a picture.
+  - Gate 58 hero paragraph 14 words (WARN): Okta's own sentence.
+  - Waived 77 (thin section): the silent beat. Waived 79 (empty fold): the register is the hero's picture; the lint does not count a table as one.
+  - direction.md lists "rows of label and value between hairlines" as the page a model makes anyway. Overridden: the register line is the subject's native object, chosen against two other candidates.
+
+## 6. Look again
+
+| Run | What the squint showed | What the strip showed | What changed |
+|---|---|---|---|
+| 1 | headline as figure, but three-line headline and the register cut by the fold | night to day travel visible; the turn found at frame 5 without reading; peak there; dense beat 4 did not read as denser | headline to 14ch (two lines), tighter hero spacing so the whole register sits in the first screen |
+| 2 (after lint) | one figure (headline), one quiet shape top right, the register as a band at the foot | same arc; close-up record too small to be the figure of frame 2; refusal not the tallest section | close-up record enlarged (name 40 px, values 22 px); unnamed lines dimmed further; "Denied" enlarged; refusal given 200 px above and below; proof band compressed |
+| 3 | unchanged | value by frame 0.0 0.1 0.1 0.2 0.9 1.0 1.0 0.0: one rise, one cut; first and last frames read as a pair; density range 0.12 (still near one texture), height variation 0.23 (still under 0.3) | Login restored on the phone nav. Density and height readings left: the page's tempo is carried on ground and scale; noted in the summary |
+
+## 7. Fresh eyes
+
+| Round | Their word | Three changes | Thing to protect | What I did |
+|---|---|---|---|---|
+| 1 | not run, packet ready (`design-soul-3/critique/`) | | | |
+
+Self-check (not evidence; answered cold from the strip and squint):
+- Reach (Q2): the register line is visible in frames 1, 2, 4, 5, 7 and the footer; frame 3 (three kinds) carries it in rules and fields but could be lifted to another site; frame 6 (latest) is the most generic.
+- Figure (Q3): frame 1 headline; frame 2 the named record; frame 3 the three names, equal weight on purpose; frame 4 "100%"; frame 5 "Denied"; frame 7 the headline then the dashed "you" line.
+- Tempo (Q6): it moves on ground and scale; turn and peak at frame 5. Frames 6 and 7 (latest, and the light half of frame 5's silent beat) are the closest to interchangeable.
+- Ending (Q7): frame 1 and frame 8 share composition (headline top left, register at the foot), invert the ground, and the dashed lines become one dashed line labelled "you".

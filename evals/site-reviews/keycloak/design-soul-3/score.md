@@ -163,7 +163,12 @@ Decision: no generated pictures (pictures.md list stops at item 1: the subject's
 
 | Run | What the squint showed | What the strip showed | What changed |
 |---|---|---|---|
-| | | | |
+| 1 | one figure: the headline block, left; quiet right half of the field (reading 0.12 quiet rectangle, 0.16 consolidation: the script reads the polygon texture as busy; by eye the right half is calm) | turn findable (frame 4, the only dark frame); first path wrapped; ending headline sat on the dark-red corner of the field (unreadable); index rows' middle column wrapped to four lines; console section on a tint added a ground change | first path set on one line, running to the right gutter; ending field cropped to its pale/blue end (190%, 88% 85%) so the last frame is the blue end of the same field; index head column narrowed, rows widened; console tint removed; fan lines 3px, trunk 8px, fan 560px tall |
+| 2 (after Hallmark lint) | unchanged | turn 4, peak 5-6, pair 1/9 visible; frames 7 and 8 (consoles, index) close in texture | lint fixes: svh, tokens for spacing, minmax tracks, focus ring on dark, captions without middle dots, typographic apostrophes, meta description; "signed in" label lifted above the trunk so the line is unbroken; phone nav fitted; lazy loading removed (console screens were blank in full-page capture) |
+
+Readings I did not obey: ground changes 11 (reference 0-5). Real jumps: header → field → news (dark, carried) → white → turn (dark) → white → field (ending) → footer. The news band and the field are Keep items; the turn's dark is the planned hard cut. Recorded as an override.
+
+Self-check (not fresh eyes) on questions 2, 3, 6, 7: the address motif is visible in frames 1-9; frame 8 (index) is the one most like any site, saved only by the blue console paths. Every frame has one dominant except 7, where the two console screens compete. Turn at frame 3-4 is unmistakable; the peak (frame 5-6) is quieter in the strip than the turn, a weakness: it is light, with thin lines. First and last frames pair: same field, same left column, red end to blue end.
 
 ## 7. Fresh eyes
 

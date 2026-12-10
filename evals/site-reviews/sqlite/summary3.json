@@ -1,0 +1,91 @@
+{
+  "slug": "sqlite",
+  "kind": "narrative",
+  "idea": "Every SQLite database is one file that opens with the same sixteen bytes, so the home page reads like that file: the header at offset 0, then each section as the next 4096-byte page, labelled with its offset, to end of file.",
+  "rules": {
+    "shape": "the header row: mono offset/size gutter, hairline, description",
+    "behaviour": "everything is addressed: sections open at their offset, numbers name their source document",
+    "limit": "Verdana plus one mono, no web fonts, no cards, icons, gradients, shadows or generated pictures",
+    "signal": "SQLite's nav blue means 'you can go here' and nothing else",
+    "voice": "plain, exact, owner's sentences verbatim: 'Offset 96 of every database header holds the version number of the library that last wrote the file.'"
+  },
+  "story": [
+    "SQLite is a C library and a whole database is one file that opens with sixteen known bytes.",
+    "You use it like fopen(), not like a server: no process, no setup, one file you can copy anywhere.",
+    "Because it is trusted like a file, it carries 590 times as much test code as library code and every file since 2004 still opens.",
+    "Then the page looks up: it is already in every Android device, iPhone, Mac and browser.",
+    "By the project's own estimate over a trillion of these files are in use, every one beginning with the same sixteen bytes.",
+    "It has always been free to everyone, given with a blessing instead of a license, kept going by sponsors, with the latest release where it was at the top."
+  ],
+  "turn": "beat 4 (page 4, offset 12288): hard cut to a dark ground; the gaze turns from your one file to everywhere SQLite already is, set as a large wall of names",
+  "peak": "beat 5: full-bleed wall of the header bytes in hexdump form, the only unaddressed block, around 'Over one trillion SQLite databases are likely in active use.'",
+  "ending": "the first frame is the header every database file begins with (offset 0, SQLite format 3\\000); the last is the blessing the source code offers in place of a license, set in the same mono rows, followed by the offset 96 release row again and an 'end of file' footer",
+  "kept": [
+    "feather logo (real SVG), same place and size",
+    "'Small. Fast. Reliable. Choose any three.' top right, repeated in footer",
+    "blue nav bar",
+    "every Common Link with nesting, first screen right",
+    "opening paragraph verbatim with its links",
+    "latest release with Download and Prior Releases (amplified into the offset 96 row)",
+    "public-domain sentence (amplified into the silent beat)",
+    "sponsor logos, real files (moved to the end)",
+    "Verdana body"
+  ],
+  "cut_or_merged": [
+    "Common Links box retired, replaced by hairline and distance",
+    "sponsors moved from first screen to the ending: prominence lowered, recorded as a loss",
+    "Latest Release and the header merged into one row at offset 96",
+    "added material from linked pages: fopen (about), testing, most deployed, blessing, long-term support"
+  ],
+  "pictures": [
+    {
+      "file": "assets/sqlite370_banner.svg",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "assets/bloomberg.png, expensify.png, nds.png, bentley.gif",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "hex line, byte wall, 1:590 bar (inline in index.html)",
+      "how": "drawn in code",
+      "prompt": ""
+    }
+  ],
+  "builder": "hallmark",
+  "lint": "sloplint --render: 0 FAIL, 0 WARN, 1 WAIVED (77), 1 ANSWERED (F2), 2 DISMISSED (23, 25), 4 NOTE (58 word budget: 733 words, copy verbatim). First run was 19 FAIL / 19 REFLEX, mostly raw spacing (24a/24b), fixed.",
+  "fresh_eyes": "not run, packet ready",
+  "revision": "",
+  "not_checked": [
+    "rendering in real Verdana (captures show DejaVu Sans fallback)",
+    "outbound links not clicked through",
+    "keyboard order by hand",
+    "search is a plain link, not the live search box",
+    "section offsets are a conceit on the 4096 default page size; could be misread as a claim",
+    "'Nothing to install, configure or administer' paraphrases zeroconf.html"
+  ],
+  "skill_notes": {
+    "helped": [
+      "material.md's 'native object' pushed me from adjectives to the file header; the fact that offset 96 holds the version number turned the release line into the idea instead of a box",
+      "the two-frame sketch, judged on the middle frame, killed the 2050 ruler idea in one minute: links have no dates",
+      "Keep with prominence stopped me from moving Common Links below the fold, which every 'narrative' instinct wanted",
+      "the turn/peak/silent/ending marks gave the long page a shape; the 'first and last frame as a pair' prompt found the header/blessing pairing",
+      "the readings caught nothing the eye did not, but the strip made it obvious the peak sentence was smaller than the silent beat's"
+    ],
+    "unclear_or_missing": [
+      "no guidance for a page that is both a link board and a story: the first screen must stay a tool (Keep) while the rest tells a story; I had to invent the hybrid and the 'kind' field forces one word",
+      "material.md says the plain link-board page is a restraint candidate, the brief and the skill reward narrative; when to choose restraint is left to taste",
+      "space.md's 'one connected emptiness' collides with carrying a dense Common Links column in the first screen; no rule says which wins",
+      "Hallmark's mono-label gate 64 guard checks the font tokens, not the content, so the waiver was rejected until I reordered the mono face into --font-display; builders.md does not mention this",
+      "builders.md says copy: verbatim for documentation indexes, but Hallmark still reports 58 as notes; unclear whether that is a pass"
+    ],
+    "ignored": [
+      "pictures.md 'show a state' for product pictures: the page has no product screenshots at all; the header bytes are the state",
+      "Hallmark's 450-word and seven-word-hero budgets, overridden because the owner's paragraph and Common Links are carried verbatim",
+      "score.md 'one motif in a different state at the end' only partly: the gutter motif is resolved by 'end of file' but the bytes themselves do not change state after the peak"
+    ],
+    "cost": "the Hallmark lint's first pass (19 FAIL of raw px spacing against tokens) cost the most for the least visible gain; the full beat table with ten columns took long to fill and the Ground/Density/View columns mostly restated what the turn and peak already decided"
+  }
+}

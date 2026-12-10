@@ -19,13 +19,18 @@
     <img src="assets/casbin.svg" alt="" width="30" height="32">
     <span>Apache Casbin</span>
   </a>
-  <nav aria-label="Main">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu</button>
+  <nav aria-label="Main" id="main-nav">
     <ul>
       <li><a href="https://casbin.apache.org/docs/overview/">Docs</a></li>
-      <li><a href="https://casbin.apache.org/editor/">Editor</a></li>
+      <li><a href="https://casbin.apache.org/docs/downloads/">Download</a></li>
       <li><a href="https://casbin.apache.org/ecosystem/">Plugins</a></li>
+      <li><a href="https://editor.casbin.org/gallery">Model gallery</a></li>
+      <li><a href="https://editor.casbin.org/">Policy editor</a></li>
       <li><a href="https://casbin.apache.org/blog/">Blog</a></li>
+      <li><a href="https://casbin.apache.org/help/">Help</a></li>
       <li><a href="https://github.com/apache/casbin">GitHub</a></li>
+      <li><a href="https://discord.gg/S5UjpzGZjN">Discord</a></li>
     </ul>
   </nav>
   <a class="news" href="https://github.com/apache/casbin/releases">v3.11.0 released</a>
@@ -41,6 +46,7 @@
     <a class="btn" href="https://casbin.apache.org/editor/">Open the online editor</a>
     <a class="link" href="https://casbin.apache.org/docs/get-started/">Get started</a>
     <span class="badge">OpenSSF Best Practices: passing</span>
+    <a class="badge news-m" href="https://github.com/apache/casbin/releases">v3.11.0 released</a>
   </p>
 
   <div class="file" aria-label="An ACL model and its policy">
@@ -245,7 +251,7 @@
       <ul>
         <li><a href="https://casbin.apache.org/blog/">Blog</a></li>
         <li><a href="https://github.com/apache/casbin">GitHub</a></li>
-        <li><a href="https://casbin.apache.org/help/">Help</a></li>
+        <li><a href="https://www.apache.org/">The ASF</a></li>
         <li><a href="https://casbin.apache.org/docs/privacy-policy/">Privacy Policy</a></li>
         <li><a href="https://casbin.apache.org/docs/terms-of-service/">Terms of Service</a></li>
       </ul>
@@ -258,5 +264,16 @@
     <p class="unofficial">Unofficial design concept. Not affiliated with Apache Casbin or The Apache Software Foundation.</p>
   </div>
 </footer>
+<script>
+(function () {
+  var b = document.querySelector('.menu-btn'), n = document.getElementById('main-nav');
+  if (!b || !n) return;
+  b.hidden = false; document.documentElement.classList.add('js');
+  b.addEventListener('click', function () {
+    var open = b.getAttribute('aria-expanded') === 'true';
+    b.setAttribute('aria-expanded', String(!open)); n.classList.toggle('is-open', !open);
+  });
+})();
+</script>
 </body>
 </html>

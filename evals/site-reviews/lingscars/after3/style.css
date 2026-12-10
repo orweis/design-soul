@@ -20,7 +20,7 @@ body { font-size: 18px; line-height: 1.45; }
 
 /* shout: Ling's outlined caps */
 .shout { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; line-height: 0.92; letter-spacing: 0; }
-.shout--lit { color: var(--color-white); -webkit-text-stroke: var(--stroke) var(--color-ink); paint-order: stroke fill; text-shadow: 0.04em 0.05em 0 var(--color-ink); }
+.shout--lit { color: var(--color-white); text-shadow: 3px 0 0 var(--color-ink), -3px 0 0 var(--color-ink), 0 3px 0 var(--color-ink), 0 -3px 0 var(--color-ink), 6px 8px 0 var(--color-ink); }
 .money { color: var(--color-accent); }
 .shout--lit.money { color: var(--color-accent); }
 
@@ -29,7 +29,7 @@ body { font-size: 18px; line-height: 1.45; }
 
 /* pillars */
 .pillar { display: flex; flex-direction: column; align-items: center; text-align: center; border-radius: var(--pillar-radius); padding: 34px 12px 20px; color: var(--color-white); }
-.pillar b { font-family: var(--font-display); font-weight: 400; font-size: 54px; line-height: 1; }
+.pillar b { font-family: var(--font-display); font-weight: 400; font-size: 48px; line-height: 1; }
 .pillar span { font-weight: 700; font-size: 17px; line-height: 1.2; margin-top: var(--tier-in); }
 .pillar--money { background: var(--color-accent); color: var(--color-accent-ink); }
 .pillar--m { background: var(--color-magenta); }
@@ -57,15 +57,15 @@ body { font-size: 18px; line-height: 1.45; }
 
 /* 1. headline deal */
 .deal { position: relative; z-index: 2; }
-.deal .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 380px; column-gap: 56px; min-height: 790px; padding-top: 52px; }
-.deal h1 { font-size: 150px; grid-column: 1; }
-.deal .spec { grid-column: 1; margin-top: 18px; color: var(--color-white); font-weight: 800; font-size: 21px; max-width: 34ch; text-shadow: 0 1px 0 var(--color-ink), 0 0 10px var(--color-ink); }
-.deal .stage { grid-column: 1; position: relative; align-self: end; height: 400px; margin-top: 8px; }
+.deal .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 360px; column-gap: 56px; grid-template-rows: auto auto 1fr; min-height: 690px; padding-top: 44px; }
+.deal h1 { font-size: 112px; grid-column: 1; white-space: nowrap; }
+.deal .spec { grid-column: 1; margin-top: 18px; color: var(--color-white); font-weight: 800; font-size: 21px; max-width: 44ch; text-shadow: 0 1px 0 var(--color-ink), 0 0 10px var(--color-ink); }
+.deal .stage { grid-column: 1; position: relative; align-self: end; height: 350px; margin-top: 12px; }
 .deal .pillars { position: absolute; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, var(--pillar-w)); gap: 14px; }
 .deal .pillars .pillar { height: var(--pillar-h); }
-.deal .car { position: absolute; left: -36px; bottom: -64px; width: 640px; z-index: 3; }
+.deal .car { position: absolute; left: -40px; bottom: -66px; width: 560px; z-index: 3; }
 .deal .biz { position: absolute; right: 0; bottom: calc(-1 * var(--kerb) - 34px); color: var(--color-ink); font-weight: 800; font-size: 16px; }
-.finder { grid-column: 2; grid-row: 1 / span 3; align-self: end; background: var(--color-white); border-radius: 190px 190px 0 0; padding: 120px 34px 34px; display: grid; gap: 14px; }
+.finder { grid-column: 2; grid-row: 1 / span 3; align-self: end; background: var(--color-white); border-radius: 180px 180px 0 0; padding: 96px 30px 30px; display: grid; gap: 12px; }
 .finder .legend { font-family: var(--font-display); font-size: 34px; text-transform: uppercase; text-align: center; line-height: 1; margin-bottom: 6px; }
 .seg { display: grid; grid-template-columns: 1fr 1fr; border-radius: 999px; background: var(--color-paper-2); padding: 4px; border: 0; margin: 0; }
 .seg input { position: absolute; opacity: 0; }
@@ -145,8 +145,8 @@ body { font-size: 18px; line-height: 1.45; }
 .makes a:focus-visible { outline-color: var(--color-accent); }
 
 /* 8. the dealer, answering the deal */
-.dealer .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 380px; column-gap: 56px; padding-top: 110px; min-height: 860px; }
-.dealer h2 { font-size: 150px; grid-column: 1; }
+.dealer .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 360px; column-gap: 56px; grid-template-rows: auto auto 1fr; padding-top: 110px; min-height: 820px; }
+.dealer h2 { font-size: 112px; grid-column: 1; white-space: nowrap; }
 .dealer .who { grid-column: 1; margin-top: 18px; color: var(--color-white); font-weight: 800; font-size: 21px; text-shadow: 0 1px 0 var(--color-ink), 0 0 10px var(--color-ink); }
 .dealer .pillars { grid-column: 1; align-self: end; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 56px; }
 .dealer .pillar { height: var(--pillar-h); text-decoration: none; transition: transform var(--dur-short) var(--ease-out); }
@@ -166,7 +166,7 @@ body { font-size: 18px; line-height: 1.45; }
 .foot .concept { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--color-rule); }
 
 @media (max-width: 1180px) {
-  .deal h1, .dealer h2 { font-size: 110px; }
+  .deal h1, .dealer h2 { font-size: 92px; }
   .deal .car { width: 500px; }
   :root { --pillar-w: 120px; --pillar-h: 250px; }
   .pillar b { font-size: 42px; }
@@ -182,7 +182,7 @@ body { font-size: 18px; line-height: 1.45; }
   .top .call .tel { font-size: 21px; }
   .top .call .wa { font-size: 14px; }
   .deal .wrap, .dealer .wrap { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: 32px; }
-  .deal h1, .dealer h2 { font-size: 72px; }
+  .deal h1, .dealer h2 { font-size: 64px; white-space: normal; }
   .deal .spec, .dealer .who { font-size: 17px; }
   .deal .stage { height: auto; margin-top: 28px; padding-bottom: 0; }
   .deal .pillars, .dealer .pillars { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }

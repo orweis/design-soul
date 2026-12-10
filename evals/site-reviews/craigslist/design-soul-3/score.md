@@ -101,7 +101,7 @@ Where the idea reaches:
 
 ### The row
 
-One category link: a lowercase word at 15 px (body size, up from 14), link blue #0000cc on white, line height 1.55 (23 px). No underline at rest, underline on hover, purple when visited. The gap to the next row (8 px of leading) is the smallest distance on the page; the gap between the two sub-columns of a group is 24 px; groups are 40 px apart. Eye lands on the left edge of the word, so every word in a column hangs from one left edge. Long names wrap under themselves, not under the column.
+One category link: a lowercase word at 15 px on desktop, 17 px on the phone (body size, up from 14), link blue #0000cc on white, line height 1.55 (23 px). No underline at rest, underline on hover, purple when visited. The gap to the next row (8 px of leading) is the smallest distance on the page; the gap between the two sub-columns of a group is 24 px; groups are 40 px apart. Eye lands on the left edge of the word, so every word in a column hangs from one left edge. Long names wrap under themselves, not under the column.
 
 ### The groups
 
@@ -110,7 +110,7 @@ Nine groups in the old three-column arrangement, read top to bottom:
 - col 2: housing (1), autos (2), for sale (2)
 - col 3: jobs (1), gigs (2), resumes (1)
 
-A group starts with its head: emoji, bold word, 16 px, 6 px above its first row, 40 px below the previous group's last row. Space only; no rules inside the board. The board's columns are separated by 40 px of white.
+A group starts with its head: emoji, bold word, 15 px, 6 px above its first row, 40 px below the previous group's last row. Space only; no rules inside the board. The board's columns are separated by 40 px of white.
 
 ### The opening
 
@@ -133,7 +133,7 @@ The board carries its own tempo through content: single columns (housing, jobs) 
 
 ### Space
 
-Grid: container 1240 px centred (the old page was 960 px with cramped two-up columns that truncated "missed connections" against "lost + found"). Three tracks: left margin 232 px, board 1fr (about 860 px), right margin 188 px. Vertical lines everything hangs from: the left margin's inner edge, the board's three column edges, the right margin's inner edge.
+Grid: container 1320 px centred (1240 in the first build; widened in step 6) (the old page was 960 px with cramped two-up columns that truncated "missed connections" against "lost + found"). Three tracks: left margin 232 px, board 1fr (about 860 px), right margin 188 px. Vertical lines everything hangs from: the left margin's inner edge, the board's three column edges, the right margin's inner edge.
 Distance tiers: inside a unit 8 px (row leading) and 6 px (head to list) / between units 40 px (group to group, column to column) / between regions 0 px of gap but a change of ground (white board to grey margin), padded 28 px inside each margin.
 Type stance: one size (15 px) for the board, 14 px for margins and forums, 16 px bold for heads; the name at 34 px and the region at 28 px in Times are the only display type. Calm.
 First screen: figure is the board as one field of blue words. Emptiness: the white under the shorter columns (housing, jobs) and the long grey of the right margin below its lists. Order: name, region, board, margins.

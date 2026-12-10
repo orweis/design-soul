@@ -114,7 +114,7 @@ code,pre,.mono{font-family:var(--font-display)}
 .b2 .body{padding-bottom:var(--gap-section)}
 .b2 .open{font-family:var(--font-display);font-size:var(--t-title)}
 .b2 h2{font-size:var(--t-title);margin-top:var(--gap-in);max-width:28ch;font-weight:500}
-.eval{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr) minmax(0,190px);gap:var(--cols);margin-top:56px;align-items:start}
+.eval{display:grid;grid-template-columns:max-content max-content minmax(0,200px);gap:var(--cols);margin-top:56px;align-items:start}
 .cap{font-family:var(--font-display);font-size:var(--t-small);color:var(--color-muted);margin-bottom:var(--gap-in);display:block}
 .json{font-family:var(--font-display);font-size:var(--t-small);line-height:2.1}
 .json label{display:block;padding-left:1.2em;white-space:nowrap}
@@ -181,8 +181,8 @@ code,pre,.mono{font-family:var(--font-display)}
 .b6 .body{padding-top:var(--gap-section);padding-bottom:var(--gap-section)}
 .b6 .state{padding-top:var(--gap-section)}
 .b6 h2{font-size:var(--t-title);font-weight:500;max-width:34ch}
-.names{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:880px;border-top:1px solid var(--color-hair)}
-.names li{padding:var(--space-md) 0;border-bottom:1px solid var(--color-hair);font-size:var(--t-lead);font-weight:500}
+.names{list-style:none;padding:0;margin:56px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--color-hair)}
+.names li{padding:var(--space-md) 0;border-bottom:1px solid var(--color-hair);font-size:var(--t-title);font-weight:500;line-height:1.25}
 .b6 .note{font-size:var(--t-small);color:var(--color-muted);margin-top:var(--gap-in)}
 .b6 .event{margin-top:56px}
 
@@ -204,6 +204,7 @@ footer p + p{margin-top:var(--space-xs)}
 footer .unofficial{margin-top:20px;color:var(--color-muted)}
 
 /* phone: the gutter narrows to a rule at the edge; states sit above their lines */
+@media (max-width: 80rem){ .eval{grid-template-columns:max-content minmax(0,1fr)} }
 @media (max-width: 60rem){
   :root{--page-pad:24px;--state-w:0px;--hang:20px;--gap-section:120px}
   .line,.head-mark{grid-template-columns:minmax(0,1fr)}
