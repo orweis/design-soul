@@ -170,4 +170,18 @@ First frame and last frame, as a pair, at the same weight: First: "Open-source a
 
 ### Space
 
-(filled after the studies)
+First-screen studies made (three arrangements), and the one chosen: `studies/study1-3` (+ squints, `studies/studies-compare.png`). 1: headline top left, file lower right running to the fold, quiet field upper right (quiet rectangle 0.29, consolidation 0.37, 4 masses). 2: file left, headline right (0.22 / 0.27; the file's left margin and the space under the text are two separate quiet areas). 3: headline and sub on one line, file under the headline, buttons bottom right (0.30 / 0.35 but 6 masses: buttons orphaned far from the text). **Chosen: 1**, with the headline cut from 76 to 60px so that the file, not the slogan, is the heaviest mass, and the file raised so the answer `→ true` stays above the fold.
+Grid: 12 columns in 1200px, margin 120px. Three verticals: x=120 (headline, prose, headings), x=560 (the file's left edge, used by every file on the page), x=1320 (right edge).
+Distance tiers: 8 inside a unit (label to value, line to its answer) / 32 between units / 192 between sections (24x).
+Type stance: calm headline. Inter 60 (h1) and 40 (section heads), 17 body, 14 small; JetBrains Mono 16 in files. Four sizes.
+First screen: figure = the model file with its answer; emptiness = the field above the file to the right of the headline, about a quarter of the screen, reaching the right edge; order of seeing: file (1), headline (2), the answer `true` and Get Started (3).
+
+### What the visitor is shown (one hand)
+
+The one picture only this subject could have: the real Online Editor screenshot (`assets/online_editor_homepage_preview.png`), at the peak, true proportions.
+Real views of the thing itself, and where each sits: the model file and policy in type at beats 1, 2, 3, 4, 9 (a drawing in type of the real syntax, which is what the product is); the editor at beat 7.
+Proof marks kept: 35 users' logos (real files), 17 language icons (real files), OpenSSF Passing (as text, as on the old page), Apache Incubator logo (real file), star counts.
+Medium and line: everything made for the page is type: the file in JetBrains Mono on a pale panel, marks as 3px indigo bars. No generated pictures: the material (the file and the real editor) serves the idea better than any made picture. Declining to generate is recorded.
+Palette: white ground, ink #1b1930, muted #5b5873, pale panel #f6f5fa, indigo #443d80 (signal), footer dark #1b1930.
+Crop and frame: the screenshot uncropped, flat, no tilt, no glow; logos in one tone (greyscale at 60% ink) at even visual weight.
+Never in them: gradients, drawn icons, illustrations, faces.

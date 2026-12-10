@@ -65,8 +65,8 @@ a:hover { background: var(--color-hover); }
 .phone-only { display: none; }
 
 /* the screen: statement and release on the left, index on the right (the old side) */
-.screen { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 96px; padding-top: 48px; }
-.statement p { font-size: var(--text-run); line-height: 1.55; max-width: 36em; margin: 0 0 14px; }
+.screen { display: grid; grid-template-columns: minmax(0, 7.4fr) minmax(0, 4.6fr); column-gap: 72px; padding-top: 48px; }
+.statement p { font-size: var(--text-run); line-height: 1.55; max-width: 41em; margin: 0 0 14px; hyphens: manual; }
 
 /* the one exception: the newest release */
 .release { margin-top: 64px; }
@@ -94,9 +94,12 @@ a:hover { background: var(--color-hover); }
 .marks a { display: flex; align-items: center; justify-content: flex-start; width: 176px; height: 52px; }
 .marks a:hover { background: none; }
 .marks img { max-width: 176px; max-height: 44px; width: auto; height: auto; object-fit: contain; }
-.marks img.tall { max-height: 52px; }
+.marks img.tall { max-height: 60px; }
+.marks a:has(.tall) { height: 60px; }
 
 footer { margin-top: 40px; padding-block: 18px 28px; font-style: italic; color: var(--color-muted); font-size: 14px; }
+
+@media (max-width: 1120px) { .search select { display: none; } .search input { width: 150px; } .band a { padding-inline: 9px; } .screen { column-gap: 48px; } }
 
 /* the phone */
 @media (max-width: 760px) {
@@ -133,7 +136,7 @@ footer { margin-top: 40px; padding-block: 18px 28px; font-style: italic; color: 
 </head>
 <body>
 
-<div class="container head">
+<header class="container head">
   <div class="top">
     <a class="home" href="https://sqlite.org/index.html"><img src="assets/sqlite370_banner.svg" alt="SQLite" width="208" height="94"></a>
     <p class="motto">Small. Fast. Reliable.<br>Choose any three.</p>
@@ -184,7 +187,7 @@ footer { margin-top: 40px; padding-block: 18px 28px; font-style: italic; color: 
       <button type="submit">Go</button>
     </form>
   </nav>
-</div>
+</header>
 
 <main class="container">
   <div class="screen">

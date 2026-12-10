@@ -99,7 +99,7 @@ Where the idea reaches:
 | List or table row | title at 19 px, its "Updated" date at 14 px 4 px below, 26 px to the next row; two columns 96 px apart |
 | Buttons and links | underlined purple; red once visited; hover thickens the underline; focus a navy outline |
 | Numbers and data | the dates, in `<time>` with the owner's wording ("Updated November 7, 2026") |
-| Pictures | the GEICO GIF at its true 75 × 15, shown at 2x size crisp-edged? No: shown at true size ×1.6 with `image-rendering: auto` would blur; shown at native size, centred |
+| Pictures | the GEICO GIF at its true 75 × 15 pixels, centred, as the owner shows it; enlarging a 75-pixel GIF would blur it |
 | Quotations and proof | the owner's closing note is the only quotation; it is the page's ending |
 | Footer | Legal Disclaimer, copyright 1977-2026, then one quiet line: "Unofficial design concept. Not affiliated with Berkshire Hathaway Inc." |
 | Phone layout | letterhead stays centred and fits on one screen with the notice; table becomes one column in the owner's row order |
