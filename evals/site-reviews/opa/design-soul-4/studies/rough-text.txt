@@ -1,0 +1,253 @@
+Open Policy Agent: policy decisions for every layer of the stack (unofficial concept)
+file:///home/user/design-soul/evals/site-reviews/opa/after4/index.html
+
+Skip to main content
+
+The 2026 OPA Community Survey is open - We need your input
+
+Open Policy Agent
+Docs
+Resources
+Projects
+Ecosystem
+Play
+Light
+Search
+Ask AI
+Open Policy Agent decides for your software, at every layer of the stack.
+
+OPA is a policy engine that streamlines policy management across your stack for improved development, security and audit capability.
+
+Your service sends
+
+input.account.state
+open
+closed
+input.user.risk_score
+low
+medium
+high
+input.transaction.amount
+
+OPA evaluates data.payments with this policy
+
+# Run your first Rego policy!
+package payments
+
+default allow := false
+
+allow if {
+    input.account.state == "open"
+    input.user.risk_score in ["low", "medium"]
+    input.transaction.amount <= 1000
+}
+Evaluate
+Open in Playground
+{"allow": true}
+
+Change the amount above 1000 and evaluate again.
+
+OPA at KubeCon + CloudNativeCon North America 2026: see the schedule
+
+Open Policy Agent is a Cloud Native Computing Foundation Graduated project.
+
+Today policy is often a hard-coded feature of the software service it actually governs.
+
+OPA decouples policy decision-making from policy enforcement. When your software needs a decision, it sends OPA structured data as input and enforces what comes back.
+
+Your service asks. OPA decides. Your service enforces.
+
+One language, Rego, at every layer that has to say yes or no.
+
+You can use OPA to enforce policies in applications, proxies, Kubernetes, CI/CD pipelines, API gateways, and more. Here are three of them, each evaluated by the Rego Playground.
+
+In your application
+
+Applications can directly integrate with OPA using the REST API or SDKs. This is great when your application needs to make domain specific runtime decisions.
+
+The application sends
+
+{
+  "role": "staff",
+  "owner": "bob@example.com",
+  "path": ["pets", "pet113-987"],
+  "user": "alice@example.com"
+}
+
+OPA evaluates data.application.authz
+
+package application.authz
+
+# Only owner can update the pet's information. Ownership
+# information is provided as part of the request data from
+# the application.
+default allow := false
+
+allow if {
+    input.method == "PUT"
+    some petid
+    input.path = ["pets", petid]
+    input.user == input.owner
+}
+{"allow": false}
+
+Alice is not the owner, and no method was sent.
+
+Open in Playground
+
+At the proxy, with Envoy
+
+OPA has a native integration with the Envoy External Authorization API. This example shows a simple policy using the input document supplied from that API to authorize requests.
+
+Envoy sends
+
+{"attributes": {"request": {"http": {
+  "headers": {"authorization": "Basic bob"},
+  "method": "GET",
+  "path": "/",
+  "protocol": "HTTP/1.1"
+}}}}
+
+OPA evaluates data.envoy.http.public.allow
+
+package envoy.http.public
+
+headers := input.attributes.request.http.headers
+
+default allow := false
+
+allow if {
+    input.attributes.request.http.method == "GET"
+    input.attributes.request.http.path == "/"
+}
+
+allow if headers.authorization == "Basic charlie"
+true
+
+A GET to the root path is public, whoever sends it.
+
+Open in Playground
+
+In the cluster, with Kubernetes
+
+OPA can be used to control which Kubernetes resources can be created in a given cluster. By configuring the Kubernetes API to send admission requests to OPA, you can create custom policies to enforce your organization's rules.
+
+The Kubernetes API sends
+
+{"kind": "AdmissionReview",
+ "request": {"kind": {"kind": "Pod", "version": "v1"},
+  "object": {"metadata": {"name": "myapp",
+    "labels": {"costcenter": "engineering"}},
+   "spec": {"containers": [
+     {"image": "nginx", "name": "nginx-frontend"},
+     {"image": "mysql", "name": "mysql-backend"}]}}}}
+
+OPA evaluates data.kubernetes.validating.existence.deny
+
+package kubernetes.validating.existence
+
+deny contains msg if {
+    value := input.request.object.metadata.labels.costcenter
+    not startswith(value, "cccode-")
+    msg := sprintf("Costcenter must start `cccode-`; found `%v`", [value])
+}
+
+deny contains msg if {
+    not input.request.object.metadata.labels.costcenter
+    msg := "Every resource must have a costcenter label"
+}
+["Costcenter must start `cccode-`; found `engineering`"]
+Open in Playground
+
+Policy decisions are not limited to simple yes/no or allow/deny answers.
+
+Before an AI agent runs a tool
+
+The harness asks OPA first, and gets back the reasons to refuse.
+
+The harness is the Policy Enforcement Point. Before it runs a tool call, it asks OPA, the Policy Decision Point, for a decision. If the set of reasons is empty, the harness runs the tools.
+
+The model wants to run
+
+Bash ls -la, timeout 5000
+WebFetch, timeout 5000
+WebSearch open policy agent latest release, results
+Evaluate
+
+OPA evaluates data.coding.tools.deny with this policy
+
+package coding.tools
+
+deny contains $"Tool {tc.tool} is not allowed" if {
+    some tc in input.tool_calls
+    tc.tool in _disallowed_tools
+}
+
+deny contains $"WebFetch can only load from HTTPS URLs" if {
+    some tc in input.tool_calls
+    tc.tool == "WebFetch"
+    not startswith(tc.params.url, "https://")
+}
+
+deny contains $"WebSearch cannot load more than {_max_results} results" if {
+    some tc in input.tool_calls
+    tc.tool == "WebSearch"
+    tc.params.num_results > _max_results
+}
+
+deny contains $"Tool timeout cannot be more than 10s" if {
+    some tc in input.tool_calls
+    tc.params.timeout > 10000
+}
+
+_disallowed_tools := {"Bash", "Write", "Edit"}
+
+_max_results := 10
+
+OPA answers deny
+
+Tool Bash is not allowed
+WebFetch can only load from HTTPS URLs
+
+Untick Bash, change the URL to https, and evaluate again. Learn more about agent tool calling policy
+
+Security and platform teams own the rules. Developer teams keep shipping.
+Watch the OPA Introduction on YouTube
+
+Interested to see more? Watch the Maintainer Track Session from KubeCon.
+
+Developer productivity
+OPA helps teams focus on delivering business value by decoupling policy from application logic. Security & platform teams centrally manage shared policies, while developer teams extend them as needed within the policy system.
+Performance
+Rego, our domain-specific policy language, is built for speed. By operating on pre-loaded, in-memory data, OPA acts as a fast policy decision point for your applications.
+Audit and compliance
+OPA generates comprehensive audit trails for every policy decision. This detailed history supports auditing and compliance efforts and enables decisions to be replayed for analysis or debugging.
+Now write the first policy for your own software.
+
+Start from default allow := false in the Playground, then bring your questions to the people who maintain OPA.
+
+Rego Playground
+
+Write your first Rego Policy
+
+Play with Rego
+
+OPA Slack Community
+
+Talk to other users and maintainers
+
+Join us on Slack
+
+Contribute to OPA
+
+Get involved with our project
+
+Get started
+
+© 2026 Open Policy Agent contributors. Licensed under the Apache License, Version 2.0. See the contributing documentation for information about contributing.
+
+Copyright Open Policy Agent a Series of LF Projects, LLC. For website terms of use, trademark policy and other project policies please see lfprojects.org/policies/
+
+Unofficial design concept. Not affiliated with the Open Policy Agent project.
+
+Open Policy Agent is a Cloud Native Computing Foundation Graduated project.

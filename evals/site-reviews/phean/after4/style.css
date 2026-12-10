@@ -90,7 +90,7 @@ a:hover { text-decoration-thickness: 2px; }
 .open h1 span { color: var(--color-accent); }
 .open .act { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .cmd { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
-.cmd code { font-size: 0.8125rem; color: var(--color-ink-2); overflow-wrap: anywhere; }
+.cmd code { font-size: 0.75rem; white-space: nowrap; color: var(--color-ink-2); overflow-wrap: anywhere; }
 .copy { font: inherit; font-size: 0.8125rem; font-weight: 600; color: var(--color-accent); background: none; border: 0; padding: 10px 0; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
 .cmd-note { font-size: 0.8125rem; color: var(--color-muted); margin-top: 18px; }
 
@@ -328,12 +328,16 @@ a:hover { text-decoration-thickness: 2px; }
   .menu[open] .sheet { position: absolute; right: 0; top: 52px; width: min(320px, 86vw); background: var(--color-card); border-radius: var(--radius); padding: 16px 20px; box-shadow: 0 30px 60px -30px oklch(25% 0.08 295 / 0.6); display: grid; gap: 2px; }
   .menu .sheet a { color: var(--color-ink); text-decoration: none; padding: 10px 0; min-height: 44px; display: flex; align-items: center; }
   .top .right { gap: 12px; }
-  .open { height: auto; max-height: none; min-height: 0; padding-bottom: 0; background: linear-gradient(var(--color-paper), var(--color-sky) 70%); }
+  .open { height: auto; max-height: none; min-height: 0; padding-bottom: 0; display: flex; flex-direction: column; background: linear-gradient(var(--color-paper), var(--color-sky) 70%); }
+  .open .words { order: 1; }
+  .open .scene { order: 2; }
+  .cmd code { white-space: normal; }
   .open .words { grid-template-columns: minmax(0, 1fr); padding-top: 40px; gap: 20px; }
   .open .scene { position: relative; top: auto; height: 340px; margin-top: 8px; }
   .open .scene img { height: 100%; object-fit: cover; object-position: 80% 50%; }
   .open .act { flex-wrap: wrap; }
-  .open .req { left: 20px; top: auto; bottom: 230px; width: 230px; }
+  .open .req { left: 20px; top: auto; bottom: 170px; width: 260px; padding: 12px 14px 14px; }
+  .open .req .opts { flex-wrap: nowrap; }
   .loop .s1, .loop .s2, .loop .s3 { left: auto; top: auto; width: auto; }
   .marks .wrap, .name .wrap, .flip .head, .flip .pair, .hand .wrap, .feat .head, .done-list, .morning .head, .dawnpair, .start .more { grid-template-columns: minmax(0, 1fr); }
   .marks .fine { grid-column: 1; }

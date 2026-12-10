@@ -52,6 +52,7 @@ a{color:inherit}
 .banner{background:var(--canvas);color:var(--canvas-muted);font-size:var(--size-small);text-align:center;padding:10px 16px;border-bottom:1px solid #1B2738}
 .banner a{color:var(--canvas-ink);font-weight:600;text-decoration:none}
 .banner a:hover{text-decoration:underline}
+.b-short{display:none}
 .hdr{position:sticky;top:0;z-index:300;background:color-mix(in oklab, var(--canvas) 94%, transparent);backdrop-filter:saturate(1.2) blur(8px)}
 .hdr .wrap{display:flex;align-items:center;gap:40px;height:76px}
 .hdr .logo img{height:34px;width:auto}
@@ -318,7 +319,8 @@ footer .soc{display:flex;gap:18px}
   .hdr .wrap{height:60px;gap:12px}
   .hdr .logo img{height:26px}
   .hdr .pill{min-height:40px;padding:0 14px;font-size:15px}
-  .banner{font-size:13px;padding:8px 12px}
+  .banner{font-size:12.5px;padding:8px 12px;white-space:nowrap}
+  .b-long{display:none}.b-short{display:inline}
   .start{padding-top:56px}
   .start .lede,.end .lede{font-size:18px}
   .start .acts,.end .acts{flex-wrap:wrap}
@@ -355,7 +357,7 @@ footer .soc{display:flex;gap:18px}
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 
-<div class="banner">See how Descope is moving to post-quantum cryptography. <a href="https://www.descope.com/blog/post/descope-post-quantum-cryptography">Learn more ›</a></div>
+<div class="banner"><span class="b-long">See how Descope is moving to post-quantum cryptography.</span><span class="b-short">Descope is moving to post-quantum cryptography.</span> <a href="https://www.descope.com/blog/post/descope-post-quantum-cryptography">Learn more ›</a></div>
 <header class="hdr">
   <div class="wrap">
     <a class="logo" href="https://www.descope.com/" aria-label="Descope, go to homepage"><img src="assets/descope-logo-white.svg" alt="Descope" width="145" height="34"></a>
