@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-/* Hallmark · shape: register · genre: editorial · theme: custom · job: visit · copy: verbatim · idea: "Every entry is a document with a date, so the home page is the office's register: one ruled line per document, dates in their own column." · vibe: "same sheet from Omaha, easier to read"
- * paper: oklch(100% 0 0) (theirs, #ffffff) · surface: absolute white, the bgcolor of the owner page · accent: oklch(39% 0.18 328) (theirs, link #800080) · display: Tinos (Times metrics, theirs) · body: Tinos · hero: none; the centred letterhead over the register, as the owner set it · nav: none, the register is the navigation · footer: comments paragraph, Legal Disclaimer, copyright, concept line · imagery: none but GEICO's own GIF · signature: the dated register under the letterhead
+/* Hallmark · shape: register · genre: editorial · theme: custom · job: visit · copy: verbatim · idea: "Every entry is a document with a date, so the home page is the office's register: each document filed under its kind with its date beneath it, under the one notice that matters." · vibe: "same sheet from Omaha, easier to read"
+ * paper: oklch(100% 0 0) (theirs, #ffffff) · surface: absolute white, the bgcolor of the owner page · accent: oklch(39% 0.18 328) (theirs, link #800080) · display: Tinos (Times metrics, theirs) · body: Tinos · hero: none; the centred letterhead over the register, as the owner set it · nav: none, the register is the navigation · footer: comments paragraph, Legal Disclaimer, copyright, concept line · imagery: none but GEICO's own GIF · signature: the announcement of Warren Buffett's passing, set at the wordmark's size
  * pre-emit critique: P4 H4 E4 S5 R5 V3 · weakest: V, it is deliberately the same page; the owner's page is its character, so variety was spent nowhere
  */
 /* Hallmark · waive 7b · paper is #ffffff, the bgcolor on the owner's own page · white paper is on the Keep list for this Omaha letterhead page */
@@ -25,21 +25,19 @@
   --color-accent: #800080;       /* their link colour: "a document you can open" */
   --color-visited: #c00000;      /* their visited red (#ff0000), darkened for contrast */
   --color-rule: #8c8c8c;         /* their grey <hr> */
-  --color-hair: #cfcfe0;         /* the hairline above each entry */
+  --color-hair: #cfcfe0;         /* selection only */
   --color-focus: #000080;
   --font-body: "Tinos", "Times New Roman", Times, serif;
 
   --rule-part: 1px;
   --rule-exception: 2px;
   --gap-in: 4px;                 /* inside a unit */
-  --gap-row: 10px;               /* half the distance between rows */
+  --gap-entry: 16px;             /* between entries: four times the inside gap */
   --gap-part: 44px;              /* between parts of the page */
   --gap-columns: 72px;
-  --date-col: 172px;
 
   --text-mark: 34px;
   --text-mark-small: 22px;
-  --text-exception: 22px;
   --text-entry: 18px;
   --text-small: 13px;
   --container: 1320px;
@@ -76,40 +74,42 @@ a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; te
 .letterhead .official { display: block; font-size: var(--text-entry); margin-top: var(--gap-in); }
 
 
-/* The register */
-.register { list-style: none; margin: 16px 0 0; padding: 0;
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap-columns); }
-.entry { display: grid; grid-template-columns: minmax(0, 1fr) var(--date-col); column-gap: 24px; align-items: baseline;
-  border-top: 1px solid var(--color-hair); padding: var(--gap-row) 0; }
-.entry .date { font-size: var(--text-small); text-align: right; white-space: nowrap; }
-.entry:has(.date:empty) { grid-template-columns: minmax(0, 1fr); }
-.entry .date:empty { display: none; }
+/* The exception: the announcement is the page's one figure */
+.notice { border-top: var(--rule-exception) solid var(--color-ink); padding: 32px 0 32px; }
+.notice p { margin: 0; }
+.notice .figure { font-size: var(--text-mark); line-height: 1.15; }
+.notice .figure a { color: var(--color-ink); text-decoration-thickness: 2px; }
+.notice .figure a:hover { text-decoration-thickness: 3px; }
+.notice .date { display: block; font-size: var(--text-small); margin-top: var(--gap-in); }
+.notice .warning { font-size: var(--text-small); margin-top: 16px; }
 
-/* The one exception: the old table's first row, the two notices, opened to full width.
-   The only entries across both columns, the only navy rule, the only entry set larger. */
-.entry.notice { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); }
-.entry.notice.first { border-top: var(--rule-exception) solid var(--color-ink); padding: 12px 0 12px; font-size: var(--text-exception); }
+/* Two columns that run on their own: the letters, the company */
+.columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap-columns);
+  border-top: var(--rule-part) solid var(--color-rule); padding: 20px 0 24px; }
+.register { list-style: none; margin: 0; padding: 0; }
+.entry { margin: 0 0 var(--gap-entry); }
+.entry:last-child { margin-bottom: 0; }
+.entry .date { display: block; font-size: var(--text-small); margin-top: var(--gap-in); }
 
 /* The advert, ruled off like everything else */
 .advert { text-align: center; font-size: var(--text-small); line-height: 1.45; margin: 0; padding: 16px 0; }
 .advert img { display: block; margin: 0 auto 8px; width: 75px; height: 15px; image-rendering: pixelated; }
 .advert-rule { border: 0; border-top: var(--rule-part) solid var(--color-rule); margin: 0; }
-.register + .advert-rule { margin-top: 0; }
 
 .closing { padding-top: 16px; font-size: var(--text-entry); line-height: 1.4; }
 .closing p { margin: 0; max-width: 72ch; }
 .closing .legal { margin-top: 12px; font-size: var(--text-small); }
-.closing .concept { margin-top: var(--gap-in); font-size: var(--text-small); }
+.closing .concept { margin-top: 24px; font-size: var(--text-small); }
 
 @media (max-width: 760px) {
-  :root { --gutter: 20px; --text-mark: 30px; --text-mark-small: 19px; --gap-row: 12px; }
-  .register { grid-template-columns: minmax(0, 1fr); }
-  .entry { grid-template-columns: minmax(0, 1fr); row-gap: var(--gap-in); }
-  .entry .date { text-align: left; padding-bottom: var(--gap-row); }
-  /* phone: the whole line is the tap target, at least 44px tall */
-  .entry, .entry.notice.first { padding: 0; row-gap: 0; }
-  .entry a { display: block; padding: var(--gap-row) 0; }
-  .entry:has(.date:not(:empty)) a { padding-bottom: 12px; }
+  :root { --gutter: 20px; --text-mark: 28px; --text-mark-small: 18px; --gap-entry: 0px; }
+  .notice { padding: 20px 0; }
+  .notice .figure { font-size: 26px; }
+  .columns { grid-template-columns: minmax(0, 1fr); row-gap: 16px; padding-top: 8px; }
+  /* phone: each link is a 44px tap target; the date tucks under it */
+  .entry a { display: block; padding: 10px 0; }
+  .entry .date { margin-top: -8px; padding-bottom: 8px; }
+  .notice .warning a { display: inline-block; padding: 12px 0; }
   .advert { padding: 12px 0; }
   .advert a, .closing .legal a { display: inline-block; padding: 16px 0; }
   .closing .legal { margin-top: 0; }
@@ -124,24 +124,31 @@ a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; te
     <p class="addr">3555 Farnam Street<br>Omaha, NE 68131</p>
     <p class="official">Official Home Page</p>
   </header>
-  <ul class="register">
-    <li class="entry notice first"><a href="https://www.berkshirehathaway.com/dec0126.pdf">Announcement of the Passing of Warren Buffett, and a Tribute from Greg Abel</a></li>
-    <li class="entry notice"><a href="https://www.berkshirehathaway.com/webfraud.pdf">Fraudulent Claims Regarding Warren Buffett’s Endorsements of Investment Products and Political Candidates</a><span class="date"></span></li>
-    <li class="entry"><a href="https://www.berkshirehathaway.com/message.html">Archived: A Message from Warren Buffett</a><span class="date"></span></li>
-    <li class="entry"><a href="https://www.berkshirehathaway.com/news/2026news.html">News Releases from Berkshire Hathaway.(including archived releases from Warren Buffett)</a><span class="date">Updated December 1, 2026</span></li>
-    <li class="entry"><a href="https://www.berkshirehathaway.com/reports.html">Annual &amp; Interim Reports</a><span class="date">Updated November 7, 2026</span></li>
-    <li class="entry"><a href="https://www.berkshirehathaway.com/sharehold.html">Annual Meeting Information</a><span class="date">Updated December 4, 2026</span></li>
-    <li class="entry"><a href="http://www.sec.gov/cgi-bin/browse-edgar?company=berkshire+hathaway&amp;match=&amp;CIK=&amp;filenum=&amp;State=&amp;Country=&amp;SIC=&amp;owner=exclude&amp;Find=Find+Companies&amp;action=getcompany">Link to SEC Filings</a><span class="date"></span></li>
-    <li class="entry"><a href="https://www.berkshirehathaway.com/subs/sublinks.html">Links to Berkshire Operating Companies</a><span class="date"></span></li>
-    <li class="entry"><a href="https://www.berkshirehathaway.com/letters/gealetters.html">Greg Abel’s Letters to Berkshire Shareholders</a><span class="date">Updated February 28, 2026</span></li>
-    <li class="entry"><a href="https://www.berkshirehathaway.com/bhenergy/bhenergypresentations.html">Berkshire Hathaway Energy Investor Presentations</a><span class="date"></span></li>
-    <li class="entry"><a href="https://www.berkshirehathaway.com/letters/letters.html">Warren Buffett’s Letters to Berkshire Shareholders</a><span class="date">Updated February 22, 2025</span></li>
-    <li class="entry"><a href="https://www.berkshirehathaway.com/govern/govern.html">Corporate Governance</a><span class="date"></span></li>
-    <li class="entry"><a href="https://www.berkshirehathaway.com/SpecialLetters/WEBCTMLtr.html">Berkshire’s 50th Anniversary Letters from Warren Buffett &amp; Charlie Munger: Past, Present and Future</a><span class="date"></span></li>
-    <li class="entry"><a href="https://www.berkshirehathaway.com/brkshareholderinfo/brkshareholderinfo.html">Common Stock Information</a><span class="date"></span></li>
-    <li class="entry"><a href="https://www.berkshirehathaway.com/wesco/WescoHome.html">Charlie Munger’s Letters to Wesco Shareholders</a><span class="date"></span></li>
-    <li class="entry"><a href="https://www.berkshirehathaway.com/sustainability/sustainabilityintro.html">Sustainability</a><span class="date"></span></li>
-  </ul>
+  <section class="notice" aria-label="Notices">
+    <p class="figure"><a href="https://www.berkshirehathaway.com/dec0126.pdf">Announcement of the Passing of Warren Buffett, and a Tribute from Greg Abel</a><span class="date">December 1, 2026</span></p>
+    <p class="warning"><a href="https://www.berkshirehathaway.com/webfraud.pdf">Fraudulent Claims Regarding Warren Buffett’s Endorsements of Investment Products and Political Candidates</a></p>
+  </section>
+
+  <div class="columns">
+    <ul class="register letters">
+      <li class="entry"><a href="https://www.berkshirehathaway.com/letters/gealetters.html">Greg Abel’s Letters to Berkshire Shareholders</a><span class="date">Updated February 28, 2026</span></li>
+      <li class="entry"><a href="https://www.berkshirehathaway.com/letters/letters.html">Warren Buffett’s Letters to Berkshire Shareholders</a><span class="date">Updated February 22, 2025</span></li>
+      <li class="entry"><a href="https://www.berkshirehathaway.com/SpecialLetters/WEBCTMLtr.html">Berkshire’s 50th Anniversary Letters from Warren Buffett &amp; Charlie Munger: Past, Present and Future</a></li>
+      <li class="entry"><a href="https://www.berkshirehathaway.com/wesco/WescoHome.html">Charlie Munger’s Letters to Wesco Shareholders</a></li>
+      <li class="entry"><a href="https://www.berkshirehathaway.com/message.html">Archived: A Message from Warren Buffett</a></li>
+    </ul>
+    <ul class="register company">
+      <li class="entry"><a href="https://www.berkshirehathaway.com/news/2026news.html">News Releases from Berkshire Hathaway.(including archived releases from Warren Buffett)</a><span class="date">Updated December 1, 2026</span></li>
+      <li class="entry"><a href="https://www.berkshirehathaway.com/reports.html">Annual &amp; Interim Reports</a><span class="date">Updated November 7, 2026</span></li>
+      <li class="entry"><a href="https://www.berkshirehathaway.com/sharehold.html">Annual Meeting Information</a><span class="date">Updated December 4, 2026</span></li>
+      <li class="entry"><a href="http://www.sec.gov/cgi-bin/browse-edgar?company=berkshire+hathaway&amp;match=&amp;CIK=&amp;filenum=&amp;State=&amp;Country=&amp;SIC=&amp;owner=exclude&amp;Find=Find+Companies&amp;action=getcompany">Link to SEC Filings</a></li>
+      <li class="entry"><a href="https://www.berkshirehathaway.com/subs/sublinks.html">Links to Berkshire Operating Companies</a></li>
+      <li class="entry"><a href="https://www.berkshirehathaway.com/bhenergy/bhenergypresentations.html">Berkshire Hathaway Energy Investor Presentations</a></li>
+      <li class="entry"><a href="https://www.berkshirehathaway.com/govern/govern.html">Corporate Governance</a></li>
+      <li class="entry"><a href="https://www.berkshirehathaway.com/brkshareholderinfo/brkshareholderinfo.html">Common Stock Information</a></li>
+      <li class="entry"><a href="https://www.berkshirehathaway.com/sustainability/sustainabilityintro.html">Sustainability</a></li>
+    </ul>
+  </div>
 
   <hr class="advert-rule">
   <p class="advert">

@@ -165,3 +165,33 @@ Palette: ink, paper, a mid grey, and the one cyan for the travelled path. Custom
 Crop and frame: flat, true scale, no frame, no tilt, each drawing captioned as a drawing.
 Never in them: faces, fake screenshots, invented node names, glow.
 Generated pictures: none. The subject draws its pictures in code (its own Flow canvas), so they are extended in code.
+
+## 5. Compose (notes)
+
+Built in that order: turn and peak (condition node + split) first, then the start/end pair, then the rest. Builder: Hallmark 2.0.0, custom route (`theme.mjs scaffold --custom`), with this score as the direction; its intake questions answered from the score (inferred: audience developers and product/security leads; action sign up; tone technical, dry). Stamp and waivers at the top of after3/page.css.
+
+Overrides of the builder, recorded:
+- `copy: verbatim`: nearly all copy is Descope's own; the 450-word page budget and 80-words-per-screen notes are reported, not obeyed. The run log (nine quotations) and the node palette (eleven methods) are the content.
+- 64 waived: mono only for node types/names inside the Flow drawings, the strings the editor prints.
+- 54 fixed by making "Condition" the figcaption of the condition node (it is a label in a drawing), not an eyebrow.
+- 59 (11 sections) and 42 (five-column footer) dismissed with reasons in the stamp.
+- NOTES left: "Learn more" ×7 and "game-changer"/"unlock" are Descope's own words; the hero's second action "Book a demo" is on the Keep list.
+
+## 6. Look again
+
+| Run | What the squint showed | What the strip showed | What changed |
+|---|---|---|---|
+| 1 | One figure: the headline, hung left; quiet rectangle upper right (0.27, consolidation 0.36). Node chain reads as second. | Rail visible in all frames; turn at 5 (paper→ink), split at 6; pause ratio only 1.8, the silent beat at 7 ran straight into the run log heading; peak lane titles small (24px), so the peak was not the most intense screen. | Silent beat padding 208→288px; lane titles 24→39px; turn and palette compressed (shorter bottoms) so the release into the split is larger; phone: first quote smaller. |
+| 2 (after lint fixes) | Same figure, same emptiness. | Pause ratio 2.4; frame 6 the densest of the dark run with the full-width lines; 7 quiet; 12 end node on the same rail as frame 1's start. Run log (1.6 screens) is taller than the peak (1.4) — planned that way in the table, but the peak is not the tallest section. Left edges: 6 on frame 6 (four lanes), 1–3 elsewhere. | Lint fixes only: accent-ink pairing, footer column widths, "Condition" as figcaption, typographic apostrophes, meta description. |
+
+Self-check (not fresh eyes; questions 2, 3, 6, 7 read cold from strip and squint):
+- Reach: the rail and ports are visible in 12 of 12 frames; the idea is doing work (not just a line in the margin) in 1, 3, 4, 5, 6, 7, 12. In 8–9 (run log) and 11 (frameworks) the line is present but the content would lift onto another site unchanged.
+- Figure: one dominant in 1, 2, 3, 5, 7, 12; 6 has four equal lanes by design; 8–9 several quotes of near-equal weight after the large first one.
+- Tempo: the turn is findable without reading (5); the peak (6) is findable by the full-width lines. Frames 8 and 9 are interchangeable.
+- Ending: frame 12 pairs with frame 1 (same rail, same left edge, hollow Start → filled End, same display size).
+
+## 7. Fresh eyes
+
+| Round | Their word | Three changes | Thing to protect | What I did |
+|---|---|---|---|---|
+| 1 | not run, packet ready (design-soul-3/critique/) | | | |

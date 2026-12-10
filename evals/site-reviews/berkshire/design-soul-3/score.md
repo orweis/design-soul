@@ -29,11 +29,11 @@ The sentence only they say: "due to the limited number of personnel in our corpo
 | What a visitor would miss | Amplify / carry / retire, replaced by … |
 |---|---|
 | The letterhead: name in capitals with large B and H, address, "Official Home Page", centred | carry, same place, same proportions, set in real type |
-| The two-column table, read row by row, same sixteen links in the same order | carry: order and pairing unchanged on desktop; on the phone one column in the same reading order |
-| The "Updated" dates | amplify: they get their own aligned column, so they can be scanned down the page |
+| The two-column table, read row by row, same sixteen links in the same order | revised after fresh eyes: retire the row-by-row pairing, replaced by two columns that each run on their own: the letters (left, as most of them already were) and the company's documents (right, in their old relative order). Same sixteen links, same words; the notices stay on top. Reason: tied rows made dead cells and mixed the phone order |
+| The "Updated" dates | carry: directly under their titles, as the old page set them (the draft's right-hand date column left them up to 450px from their links) |
 | Purple links, navy text, red visited links | carry (red darkened from #ff0000 to #c00000 for contrast, still plainly red) |
 | Times / a Times-metric serif, one family | carry (Tinos, metric-compatible with Times New Roman, so it renders the same everywhere) |
-| Disc bullets | retire, replaced by the hairline row rule, which now does the bullet's job of saying "an entry starts here" and also ties a title to its date |
+| Disc bullets | retire, replaced by distance: a 4px gap inside an entry, 16px between entries, so each title starts a unit without a mark |
 | Grey horizontal rules between parts | carry, as the page's one way of grouping |
 | The GEICO advert with the real GIF and the phone number in capitals | carry, centred between rules, same place, a size larger for legibility |
 | The "limited number of personnel" paragraph | carry verbatim, measure cut from 206 to about 70 characters |
@@ -51,6 +51,7 @@ The sentence only they say: "due to the limited number of personnel in our corpo
 | GEICO advert text, 1-888-395-6349, www.geico.com, geicoimg.gif | home page | 2026-12-10 |
 | The comments paragraph | home page | 2026-12-10 |
 | Copyright © 1977-2026 Berkshire Hathaway Inc. | home page | 2026-12-10 |
+| Announcement dated December 1, 2026 | dec0126.pdf (the linked release, "FOR IMMEDIATE RELEASE December 1, 2026") | 2026-12-10 |
 
 No other fact appears on the page. Links point to the live site's absolute URLs.
 
@@ -69,12 +70,12 @@ Chosen, and what it did with the middle frame: B. In its middle frame the GEICO 
 
 ## 3. The rules
 
-- Shape: the ruled line. One hairline above every entry; a full-width grey rule between the parts of the page. No boxes.
-- Behaviour: every entry files itself: title on the left, its "Updated" date on the right in one column; an undated entry leaves that column empty.
+- Shape: the ruled line, only between parts: the navy rule over the notice, the grey rules round the advert. Entries are grouped by distance alone. No boxes. (Revised: the draft's hairline under every entry made a ledger grid, fresh eyes round 1.)
+- Behaviour: every entry files itself under its kind (letters left, company right) and carries its date directly under its title; an undated entry carries nothing.
 - Limit: one type family (Tinos, Times metrics); three sizes on desktop (34 letterhead capital, 18 entries, 13 dates and advert); no icons, no cards, no pictures but GEICO's own GIF, no motion, no new words.
 - Signal: purple means "a document you can open" and nothing else is purple. Red means "you have opened it" (the site's own visited colour).
 - Voice: the owner's, unchanged. "If you have any comments about our WEB page, you can write us at the address shown above."
-- The one place the rules break: the old table's first row, the two notices (the announcement of Warren Buffett's passing and the fraud warning), opened to full width: the only entries across both columns, under the only navy rule, with the announcement the only entry set larger.
+- The one place the rules break: the announcement of Warren Buffett's passing, full width under the only navy rule, at 34px (the wordmark's size, about twice a row), in navy instead of link purple, with its release date; the fraud warning follows as a small line beneath it. (Revised after fresh eyes: the draft's announcement was 4px larger than a row and did not read as the figure.)
 
 Where the idea reaches:
 
@@ -102,25 +103,25 @@ Not told. (A register has no "once upon a time". The six sentences are replaced 
 
 Source sections cut or merged, and why: none. Every link, line and the advert are kept in their order; this is a restraint job and order is a habit.
 
-### The row
+### The row (revised after fresh eyes, round 1)
 
 - Largest: the title, 18px, purple, underlined.
-- Smallest: the date, 13px navy, right-aligned in a 172px column on the same baseline as the title's first line.
+- Smallest: the date, 13px navy, directly under the title.
 - Eye lands on: the title's first word, on the column's left edge.
-- Gap inside the row: title to date 24px horizontally; undated rows give the title the full width (phone: date 12px under the title, the link itself padded so the row is the tap target).
-- Gap between rows: 10px above and below the hairline, so a one-line row is about 44px; line spacing within a wrapped title (1.3) is well under the row gap.
+- Gap inside the entry: title to date 4px.
+- Gap between entries: 16px, four times the inside gap; no rule. Phone: each link padded to a 44px tap target, entries closer.
 
 ### The groups
 
-There are two columns of peers, paired by row as in the old table. Grouping by column gap (72px) against row gap (26px). No labels: the old page has none and adding them would be new copy.
+Two columns that run on their own: left, the letters (five entries); right, the company's documents (nine). Column gap 72px. No labels (declined: new copy; the titles say what they are). Draft version: two columns paired by row, hairline between rows; retired after fresh eyes.
 
 ### The opening
 
-Letterhead centred, the navy rule, then the exception, then the register. No headline, no promise.
+Letterhead centred, the navy rule, then the exception, then the two columns. No headline, no promise.
 
 ### The one exception
 
-The old table's first row, opened: the announcement of Warren Buffett's passing (22px) and the fraud warning (18px), each full width across both columns, under a 2px navy rule that replaces the grey rule after the letterhead. It is the peak. It sits first because the owner put it first. (First built as the announcement alone; that shifted every later pair by one, so the warning joined it.)
+The announcement of Warren Buffett's passing: full width, 34px navy (the only link not in purple, the same size as the wordmark's capitals), its release date December 1, 2026 under it, 32px clear above and below; the fraud warning under it as a 13px link line. It is the peak and the page's figure. A grey rule then opens the columns. (Draft: announcement at 22px and warning at 18px, both as rows; read as "one more grey bar".)
 
 ### The ends
 
@@ -131,8 +132,8 @@ Order down the page (desktop, one screen):
 | # | Part | Figure | Emptiness | Density | Height | Hand-over |
 |---|---|---|---|---|---|---|
 | 1 | Letterhead | the name | either side (centred, formal) | open | ~120px | navy rule |
-| 2 | Exception: the two notices | the announcement | right of each line | open | ~100px | hairline into the register |
-| 3 | Register, 7 rows x 2, old pairs | the column of titles | right of each title before the date | dense | ~370px | grey rule |
+| 2 | Exception: the announcement and the warning | the announcement, 34px | right of the line, 32px above and below | open | ~170px | grey rule into the columns |
+| 3 | Two columns: letters, company | the letters column | below the shorter letters column | dense | ~420px | grey rule |
 | 4 | GEICO advert | the GIF | wide margins (centred) | open | ~70px | grey rule |
 | 5 | Comments, disclaimer, copyright, concept line | the paragraph | right half of the page | open | ~150px | page ends |
 
@@ -172,3 +173,14 @@ Self-check (not fresh eyes; read cold from the strip and squint): reach: the rul
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
 | 1 | not run, packet ready (design-soul-3/critique/) | | | |
+
+
+## Revision after fresh eyes, round 1 (word: restrained)
+
+Changes taken, in order:
+
+1. The announcement is the figure: 34px navy, its date (December 1, 2026, from the release) under it, 32px clear above and below; the fraud warning a small line beneath it, still a link (its words verbatim).
+2. Two independent columns grouped by kind: left the letters (Greg Abel's, Warren Buffett's, the 50th Anniversary letters, Charlie Munger's to Wesco, the archived message); right the company (news, reports, meeting, SEC, operating companies, energy presentations, governance, stock, sustainability, in their old relative order). Row heights no longer tied. Phone order: letters, then company. **Declined: the small-caps column headings.** They would be new words on a page whose copy is fixed, and small-caps labels are what Hallmark's floor forbids; each title already says what it is ("…Letters to…").
+3. Dates directly under their titles, 4px; the right-hand date column is gone. Hairlines between entries removed (distance groups them). Phone rows tightened.
+
+Also from the faults list: the concept line separated from the copyright by a gap. Declined: adding a space in "Hathaway.(including" (the owner's text, carried verbatim).

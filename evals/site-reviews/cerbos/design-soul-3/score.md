@@ -173,7 +173,16 @@ Never in them: generated pictures, other companies' logos, screenshots, faces.
 
 | Run | What the squint showed | What the strip showed | What changed |
 |---|---|---|---|
-| | | | |
+| 1 | headline the one figure, hung left; quiet right two fifths (largest quiet rect 0.39, consolidation 0.5) | dark turn at frame 6, yellow peak at 8 to 9, silent 7; frames 4 and 5 (teams, compare) read alike | nav actions stopped short of the right edge (nav not pushed); CTA under the 1280x800 fold; phone gutter stuck at 64px because my :root overrode the scaffold's media query; rows stacked three lines deep on the phone; headline broke mid-sentence ("identity. Govern"); turn defaulted to the empty "no policy" state so its figure was three comment lines |
+| 2 | same figure; three masses | same arc; the policy file now fills the turn | nav pushed right; hero tightened; gutter tokens left to the scaffold; phone rows kept on one line (auto columns); each headline sentence held whole; turn defaults to "+ owner rule" (file with its new lines marked, response half allowed); compliance names as separate items; eyebrows under the component names moved below them (Hallmark 54); focus rings 3:1 on every ground; spacing to the token scale; policy file set at 20px |
+
+Hallmark lint, final: `0 FAIL, 3 WARN, 4 WAIVED, 1 ANSWERED, 4 NOTE`. WARNs confirmed: 23 (yellow full bleed at the peak: the planned rule break), 25 (silent beat measure 24ch: one sentence), 42 (four link columns in the footer: carried from cerbos.dev). Waived: 1 (Poppins, the subject's face), 59 (eleven sections: the score), 71 (mono decision line sits above each head by design), 77 (the silent beat). NOTE 58 word budget (1198 words against 450): not cut; the policy file, response, decision rows and quotations are evidence.
+
+Self-check (not fresh eyes), reading the strip cold:
+- Reach (q2): the idea visibly works in frames 1, 2 (rule: none yet), 4 to 5 (allow column), 5 to 6 (struck vs marked table), 6 to 7 (policy and response), 8 to 9 (revoked row), 11 (answered rows). Frames 3 (architecture) and 10 (quotations) could sit on another site with light changes.
+- Figure (q3): first screen, the headline. Frame 3 has several near-equal parts (three columns); frame 10 has the large quotation.
+- Tempo (q6): turn at 6 (dark), peak at 8 to 9 (yellow). Frames 4 and 5 are close to interchangeable in texture.
+- Ending (q7): frame 11 restates frame 1's rows, answered, and the headline turned into a statement. Pair holds.
 
 ## 7. Fresh eyes
 

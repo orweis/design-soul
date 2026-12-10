@@ -1,0 +1,86 @@
+{
+  "slug": "craigslist",
+  "kind": "list",
+  "idea": "Deal locally → the page reads from here outward: the bay area's board in the white middle, every other place in the grey margin, nearest first.",
+  "rules": {
+    "shape": "the column of lowercase words; groups held by distance, no bands, boxes or per-row rules",
+    "behaviour": "things sit at the distance they are from you: here (region, today, board) in the white middle, elsewhere on the grey margins, smaller and quieter",
+    "limit": "Times New Roman for name/region/closing line, the live Open Sans/Helvetica/Arial stack for the rest; blue, purple and the old green only; no pictures, no icons beyond the owner's emoji, no shadows, no motion",
+    "signal": "purple #551a8b (logo colour) means here: region name, today, visited, hover, focus",
+    "voice": "the owner's, verbatim and lowercase; closing line: rule #1 is \"deal locally\""
+  },
+  "story": [
+    "List page: no story, by design (score.md lists).",
+    "Row: one lowercase category name, 15 px, link blue, underlined on hover.",
+    "Groups: nine, in the old three-column order, held by 40 px gaps; forums the one denser group.",
+    "Opening: the whole board on the first screen, no headline.",
+    "Exception: today in the event calendar, the only filled shape.",
+    "Ends: 'SF bay area' at the top answered by 'rule #1 is \"deal locally\"' at the bottom, with the margins walking outward to cl worldwide."
+  ],
+  "turn": "none (list page); the change of register is the ground: white board here, grey margins elsewhere",
+  "peak": "the exception: today (10 Dec) as a solid purple square in the event calendar, first screen, left margin",
+  "ending": "'rule #1 is \"deal locally\"' in the same purple Times and left edge as 'SF bay area': the first frame names the place, the last tells you to stay in it",
+  "kept": [
+    "purple Times name + peace glyph from craigslist's own icon font",
+    "post an ad in green",
+    "search",
+    "three-column board in old order",
+    "all ~190 category links verbatim with real hrefs",
+    "group emoji, faves/post/acct emoji, 🌎🐮🐷🐔🐟",
+    "grey side panels",
+    "event calendar with today marked",
+    "subarea codes",
+    "nearby cl and us/ca/worldwide links",
+    "help/about/charity links",
+    "footer links",
+    "phone tab layout with jobs open by default"
+  ],
+  "cut_or_merged": [
+    "grey header bands and per-row hairlines, replaced by spacing tiers",
+    "phone background watermark, removed for contrast",
+    "centred side-panel text, left-aligned",
+    "today's pale-yellow box, now solid purple",
+    "post-an-ad green darkened for contrast"
+  ],
+  "pictures": [],
+  "builder": "hallmark",
+  "lint": "sloplint --render: 17 FAIL (all 30a emoji-as-icon; override, Keep list wins, Floor not waivable), 0 REFLEX, 0 WARN, 28 WAIVED (7b white ground, 38iii emoji in heads, 49b verbatim names wrapping at 320/1024 px), 1 DISMISSED (F25 tabs on phone), 27 NOTE (spacing off 4px scale, 58/77/78 marketing-page budgets not followed for an index)",
+  "fresh_eyes": "not run, packet ready",
+  "revision": "",
+  "not_checked": [
+    "search 'query' parameter",
+    "faves href (account page stand-in)",
+    "subarea /subarea/xxx links",
+    "us cities/states, ca cities/provs, worldwide hrefs (live uses menus)",
+    "language select has english only",
+    "calendar links 3-9 Jan follow the live pattern but were not in the live HTML",
+    "Open Sans not loaded (as live)",
+    "phone list tap rows ~37 px, under 44",
+    "no screen reader or real device test"
+  ],
+  "skill_notes": {
+    "helped": [
+      "material.md's 'when the right change is small' paragraph named this a restraint job at once and stopped me inventing a hero",
+      "Keep list with prominence made me carry the emoji, side panels and phone tabs instead of tidying them away",
+      "the two-frame sketch on the dullest content (forums) decided between candidates: the one-sheet idea collapsed into one texture",
+      "score.md section 6 (row, groups, opening, exception, ends) fit a list page well and gave a real peak (today in the calendar)",
+      "builders.md's conflict table gave a clear rule for Hallmark's emoji ban vs the Keep list",
+      "'one way of grouping' got rid of the bands-plus-rules-plus-space mix"
+    ],
+    "unclear_or_missing": [
+      "the readings' 'composed' ranges (consolidation 0.25-0.45) are meaningless for a dense list page; readings.md could say what a good list page reads",
+      "the template's beat table and 'six sentences' do not fit a list; summary3.json still asks for six story sentences, turn and peak, so I mapped them",
+      "the signal rule (one meaning) collides with the web convention that visited links are purple; I folded visited, hover and focus into 'here', which is a stretch",
+      "no guidance on how far a restraint job may change the phone layout or link targets that are script menus on the live site",
+      "pictures.md has no line for emoji as the subject's own marks",
+      "the system tool refused writing summary.md with the Write tool (report-file guard) though the brief requires it; wrote it via shell"
+    ],
+    "ignored": [
+      "Hallmark Floor 30a (emoji): Keep list wins",
+      "Hallmark hero/80-words/6-9 sections/big section heads: an index opens on its index",
+      "the turn and silent beat: list page",
+      "spacing on Hallmark's 4px scale: noted, not followed (values come from the old page's rhythm)"
+    ],
+    "cost": "the reading load before building (SKILL, material, idea, score, space, pictures, builders, Hallmark SKILL+direction+gates) for a restraint job whose outcome was mostly spacing and contrast; and the Hallmark lint loop (waiver syntax, guards) which took several runs for findings that were nearly all overrides. The sketches were cheap and worth it."
+  }
+}

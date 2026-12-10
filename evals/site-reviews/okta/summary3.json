@@ -1,0 +1,92 @@
+{
+  "slug": "okta",
+  "kind": "narrative",
+  "idea": "Okta names what acts in the dark, so the page moves from night into a lit register, one identity line at a time.",
+  "rules": {
+    "shape": "the register line: a hairline with fixed fields, dashed when unnamed, solid with a lit dot when named; no boxes or cards",
+    "behaviour": "things get named: blanks fill in as the page goes down",
+    "limit": "Inter Tight plus IBM Plex Mono for fields only; two hues; no pictures, icons, sparkles or glows other than the dot",
+    "signal": "Okta blue = named, with an owner and a decision; red = denied, used once",
+    "voice": "plain, present tense, record-like, Okta's own lines kept: 'Every agent gets a name, an owner and an answer.'"
+  },
+  "story": [
+    "Once, the things that signed in to your apps were people you could name.",
+    "Every day now, AI agents sign in as well, holding tokens and calling apps with no owner and no record.",
+    "Until Okta gives each one an identity: a name, an owner, what it may reach, and a decision every time.",
+    "Because of that, agents, employees and customers sit in one register, the one Fortune 100s, governments and global brands already run on.",
+    "Until finally a rogue agent asks for access and is told no.",
+    "Ever since, the register is lit, and the only line left unnamed is yours."
+  ],
+  "turn": "beat 5 (about 55% down): the one hard cut, from dusk violet to daylight, where the page shows the decision the first screen held back",
+  "peak": "beat 5: the refusal, a red line edge to edge and 'Denied' at about 300 px, the only red and the only type larger than the headline",
+  "ending": "beat 8 repeats the first frame's composition (headline top left, register at the foot) in daylight; every line is lit except one dashed 'you' line whose actions are the free trial, an expert and webinars",
+  "kept": [
+    "real Okta logo file",
+    "headline and sub-headline verbatim, same place",
+    "Contact sales / Dive deeper",
+    "masterclass promo, Login, Free trial, Contact us, phone numbers",
+    "three product lines with their own sentences",
+    "McLaren 100% line and customer names (in type)",
+    "Gartner and Forrester lines",
+    "Blueprint Alliance, Agent SSO, Okta Secures AI items",
+    "three end offers",
+    "footer link groups",
+    "night navy-violet ground (amplified into the page's direction of travel)"
+  ],
+  "cut_or_merged": [
+    "Midjourney office hero picture and glowing stars, replaced by the register and its lit dot",
+    "hero tab strip and tabbed news row, merged into one 'Latest from Okta' register",
+    "logo belt, names set in type",
+    "four boxed bands, now one ground moving night to day",
+    "Midjourney disclosure (no generated pictures remain)"
+  ],
+  "pictures": [
+    {
+      "file": "after3/assets/okta.svg",
+      "how": "real",
+      "prompt": ""
+    }
+  ],
+  "builder": "hallmark",
+  "lint": "sloplint final: 3 FAIL, 5 WARN, 2 WAIVED (first run 43 FAIL, 21 REFLEX, 8 WARN). FAILs kept as overrides: 19 'Empower' (Okta's own product sentence), 58 102 words on a screen (the example register drawn as a picture), 63 status dots (kept only where the dot is a record's state). Waived 77 (silent beat) and 79 (register is the hero picture). WARNs: 46a McLaren 100% (on okta.com), 58 page 492 words, 58 hero sentence 14 words (Okta's own), F19 four weights, 25 silent sentence 18ch.",
+  "fresh_eyes": "not run, packet ready",
+  "revision": "",
+  "not_checked": [
+    "example records (support-assistant, invoice-agent, unregistered agent asking for payroll records) are invented and labelled as illustrations",
+    "'granted per request' / 'signs in with Okta' fields are the concept's description, not a verified Okta feature",
+    "Aeonik replaced by Inter Tight; brand blue matched by eye, not taken from Okta CSS",
+    "no phone menu: main nav items hidden below 60rem",
+    "footer link tap targets under 44 px on phone",
+    "source of the 700 weight the lint reports",
+    "contrast estimated from OKLCH lightness, not measured",
+    "keyboard and screen-reader order not walked",
+    "links point to #",
+    "density range 0.12 and height variation 0.23 still under the reference ranges"
+  ],
+  "skill_notes": {
+    "helped": [
+      "Choosing by the middle frame in step 2: the hub/junction candidate looked fine as an opening and collapsed into the category's stock diagram on the product-lines frame, so it died quickly",
+      "'Nothing dropped without a named replacement' in the Keep list made me turn the glowing AI stars into the lit dot, not just delete them",
+      "The ten-slot 'where the idea reaches' table found the empty spots before any markup (footer, pictures, last screen)",
+      "The first/last frame pair rule produced the ending ('Out of the shadows. Except one.' with the dashed 'you' line). I would not have got there from 'end with a CTA'",
+      "The tempo rule 'let the ground move one direction when the subject gives the reason' fitted 'out of the shadows' exactly and cut ground changes from 8 to 3",
+      "The strip made the turn checkable at a glance"
+    ],
+    "unclear_or_missing": [
+      "SKILL.md says fill the score top to bottom, but the template has no section 5 and nowhere to record builder overrides. I added one",
+      "How turn and peak relate when the skill says the peak sits 'at or just after' the turn: is putting both in one section acceptable or a shortcut? I guessed acceptable",
+      "Hallmark's direction.md names 'rows of label and value between hairlines' as the default page, and that is exactly a register. builders.md has no row for 'the builder's anti-default list bans the subject's native object'",
+      "Hallmark floor 9 (no eyebrows) forbids part of what idea.md suggests for section headings (field labels). The skill does not warn about this clash",
+      "Hallmark marks some gates (63, 19, 58) as un-waivable FAILs, yet builders.md tells you to override them. The lint then reports FAIL forever, and a reader cannot tell an override from a defect without the summary",
+      "Waivers must 'share a word with the page'. This is undocumented in builders.md and cost a re-run",
+      "material.md asks for 'ten facts, no adjectives', but for a marketing-led site most facts are the company's own claims. It is unclear whether a claim counts as a fact"
+    ],
+    "ignored": [
+      "Hallmark's hero review and finish review in fresh context: I cannot start agents",
+      "Hallmark's log step (theme.mjs log): it writes outside the brief's file list, and Design Soul does not ask for it",
+      "Hallmark's 450-word and 80-words-per-screen budgets where the content was Okta's own lines or the example register (recorded as overrides)",
+      "Readings left under range (density range, height variation) after two passes. readings.md says the numbers do not decide"
+    ],
+    "cost": "Hallmark's lint loop cost the most for the least: about 40 of the 43 first-run FAILs were mechanical (placeholder tokens left in the scaffold's tokens.css, raw px that matched a spacing token). They improved nothing a visitor sees. The two-frame sketches were cheap and decisive. Writing the True list was cheap and kept the example records honestly labelled."
+  }
+}

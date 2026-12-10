@@ -168,3 +168,28 @@ Medium and line: Permit's own digital paintings of the Akita mascot (real files 
 Palette: as painted by Permit: dusk violet, warm orange fur, sunrise gold. The page around them stays paper, ink, violet.
 Crop and frame: both at true proportion, cropped to the dog, run to a screen edge, no border, no rounding, no shadow.
 Never in them: overlaid text, chips or captions on the dog; generated additions; faces of people.
+
+## 5. Compose (notes)
+
+Built the turn (night, four doors) and the peak (DENY) first, then the first and last slips together, then the rest. Hallmark 2.0.0 custom route under the score: scaffold `--custom`, tokens filled from the rules, Floor kept. Overrides recorded in `page.css` lines 1–8 and in the summary.
+
+## 6. Look again
+
+| Run | What the squint showed | What the strip showed | What changed |
+|---|---|---|---|
+| 1 | Dog panel is the figure, headline second, slip and buttons third. Quiet area is the band above the headline and the gutter beside the slip; largest quiet rectangle 0.13, consolidation 0.26. | Light for five frames, hard cut to night at frame 6, red at 8, light again, gate picture, night footer. Turn and peak visible without reading. Headings in the night and ending beats rendered thin and loose (h2 only styled inside `.beat`). Ground changes 8, above the 0–5 reference. | Global h2 style; decision slip at beat 4 enlarged to read as the native object at full size; ending stamp a size up; gate picture recropped lower; phone hero picture shortened to 5:4 so the headline and slip reach the phone fold sooner; lazy loading removed (gate picture missing from full-page captures). |
+| 2 (after lint) | Same order. | Same sequence; frames 3 and 4 (code pile, decision table) are the closest pair, both light with mono rows: they are the two "every day / because of that" beats and differ in view (close code vs medium table) but not in ground or density. | Spacing put on the 4px token scale, weights cut to 400/600/800, the eyebrow over DENY folded into the slip as a `door` field, contrast on the red slip labels raised. |
+
+Readings against the score: consolidation 0.26 is at the low edge of "composed"; the emptiness the score asked for (upper-left field) is there but smaller than planned, because the slip and two buttons sit under the lead. Ground changes 8 is high: bar, night turn, red peak, return to light, the gate picture and the footer each count. The only hard cut is the turn, as planned; the red is the peak. Left as is for the fresh eyes to judge.
+
+Self-check (not fresh eyes; questions 2, 3, 6, 7 answered cold from the strip):
+- Reach: the slip is visible in frames 1, 3, 4, 7, 8, 9, 11; frames 2 (code pile) and 5 (timing number) carry it only as a rule; frame 6 is the silence.
+- Figure: 1 the dog; 2 the code; 3 the slip; 4 the table; 5 the number; 6 the four doors; 7 the sentence; 8 DENY; 10 the gate. Frames 3–4 are the weakest: several medium things.
+- Tempo: turn at frame 6, peak at frame 8. Frames 3 and 4 are the most interchangeable pair.
+- Ending: the first frame (dog facing you, slip pending) and the last (dog walking through the gate, slip ALLOW) read as a pair; the picture moves from the side to the top, which weakens the rhyme a little.
+
+## 7. Fresh eyes
+
+| Round | Their word | Three changes | Thing to protect | What I did |
+|---|---|---|---|---|
+| 1 | not run, packet ready (`design-soul-3/critique/`) | | | |
