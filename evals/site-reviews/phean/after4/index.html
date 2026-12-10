@@ -52,7 +52,13 @@
 
 <!-- 1. Opening: the climb, one request waiting at the top -->
 <section class="open" aria-labelledby="h1">
-  <div class="scene"><img src="assets/hero-light-1600.avif" alt="Three small violet figures push a large glowing ember boulder up a long violet hill under a dusk sky." width="1600" height="900" fetchpriority="high"></div>
+  <div class="scene">
+  <div class="req" role="group" aria-label="A request waiting on you">
+    <span class="who">Waits on you, from 3 agents</span>
+    <span class="q">The launch is ready. Ship it on Monday?</span>
+    <ul class="opts"><li><span class="opt"><b>1</b>Ship it</span></li><li><span class="opt"><b>2</b>Hold a week</span></li></ul>
+  </div>
+  <img src="assets/hero-light-1600.avif" alt="Three small violet figures push a large glowing ember boulder up a long violet hill under a dusk sky." width="1600" height="900" fetchpriority="high"></div>
   <div class="wrap words">
     <h1 id="h1">AI agents do the tasks. <span>You make the calls.</span></h1>
     <div>
@@ -64,11 +70,6 @@
       <p class="cmd-note">Or connect Claude Code now, and approve it in your browser:</p>
       <div class="cmd"><code id="cmd1">claude mcp add --transport http phean https://phean.ai/mcp</code><button class="copy" type="button" data-copy="cmd1">Copy</button></div>
     </div>
-  </div>
-  <div class="req" role="group" aria-label="A request waiting on you">
-    <span class="who">Waits on you, from 3 agents</span>
-    <span class="q">The launch is ready. Ship it on Monday?</span>
-    <ul class="opts"><li><span class="opt"><b>1</b>Ship it</span></li><li><span class="opt"><b>2</b>Hold a week</span></li></ul>
   </div>
 </section>
 

@@ -96,8 +96,8 @@ This skill's habits the chosen idea uses, and the subject's reason for each:
 
 Hallmark's Spent list checked before the rules: "purple into blue" is Okta's own brand glow; it is on the Keep list and appears once, at the top, as the shadows. "A hue picked for the category (blue for software)": Okta's blue is its brand of many years; kept. "Eyebrow, tracked capitals": avoided; Okta's old page uses them for its tabs, the new one sets those as plain links.
 
-Two-frame sketches made for: B (light travel, rows) and A (four questions as the spine, each a full screen).
-Chosen, and what it did with the middle frame: see sketches below; recorded after capture.
+Two-frame sketches made for: B (light travel, directory rows) and A (four questions as the spine). Files: `sketches/B.html`, `sketches/B-frames.png`, `sketches/A.html`, `sketches/A-frames.png`.
+Chosen, and what it did with the middle frame: B. Its middle frame (the three product lines and the two analysts, the dullest content on the page) still read as Okta's directory: entries in daylight after the dark opening. A's middle frame fell straight back into three equal columns on a blue band; once the four questions were spent the idea had nothing to say about products. The A sketch did show one useful thing: Okta's own product views sit seamlessly on Okta blue, because their top edge is that blue. That decided where the questions sit in the ground's travel. A's index of four questions was folded into B as beat 2.
 
 ## 3. The rules
 
@@ -106,7 +106,7 @@ Chosen, and what it did with the middle frame: see sketches below; recorded afte
 - Limit: one family (General Sans, standing in for Aeonik), weights 300/400/500; no cards with shadows, no glows, no icons, no eyebrows or tracked capitals, no carousel, no generated pictures; Okta's purple-blue glow only once, behind the opening.
 - Signal: Okta blue #0131ff means "managed by Okta" (the status that matters, and the brand's own button, which is also the act of putting something under Okta); orange #ff6217 means only "unmanaged, still in the shadows", and appears only where something is.
 - Voice: Okta's own short questions, answered in the present tense with what the product does. "Where are my agents? Every agent gets an identity, an owner and a status."
-- The one place the rules break: the peak, "How do I respond?": the only full-bleed picture, the only screen whose ground is Okta blue itself, and the only INACTIVE status on the page.
+- The one place the rules break: the peak, "How do I respond?": the only full-bleed picture (every other view sits at true proportions in a column), shown larger than its native size, and the only INACTIVE status on the page. (First written as "the only Okta-blue ground"; the A sketch showed the questions' own product views have Okta blue along their top edge, so the blue ground had to begin at question 1. Changed here before the build.)
 
 Where the idea reaches:
 
@@ -172,7 +172,11 @@ Tempo check: grounds step 1→6 dark to blue, then paper; density open/open/open
 
 ### Space
 
-(filled at step 5)
+First-screen studies made (three arrangements), and the one chosen: `studies/study-1-right` (figure right, text left), `study-2-left` (figure left, bleeding off the left edge), `study-3-below` (headline across the top, figure below). Squints: study 1 has one figure (the directory view, right) and one quiet field (lower left, under the buttons, running to the tabs); study 2 crops the "4 Active Issues" flag off the edge, and that flag is the one state in the picture; study 3 pushes half the figure below the fold, so the first screen is a headline strip with a picture coming. Readings (consolidation 0.17 / 0.20 / 0.27) favoured study 3, but its extra quiet is an empty lower-left that frames nothing. Chosen: study 1.
+Grid: 12 columns at 1440; two vertical lines carry nearly everything: the page edge (64px) and the half (720px). Text hangs from the edge; second columns and entry descriptions from the half.
+Distance tiers (inside a unit / between units / between sections): 12px / 40px / 200px (phone 12 / 28 / 96).
+Type stance and sizes: calm headline. 80 (opening and ending), 56 (question headings), 96 (the held question, once), 32 (entries), 18 body, 14 captions.
+First screen: figure is the agent-directory view, right half, bleeding off the right edge; emptiness is the lower-left field below the buttons and the band above the headline; order of seeing: the headline, the directory with its orange "4 Active Issues", then the buttons.
 
 ### What the visitor is shown
 

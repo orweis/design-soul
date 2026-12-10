@@ -101,7 +101,7 @@ a:hover { text-decoration-thickness: 2px; }
 .opts { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
 .opt { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border-radius: 10px; background: var(--color-paper-2); color: var(--color-ink); font-size: 0.875rem; font-weight: 500; border: 0; text-decoration: none; }
 .opt b { font-variant-numeric: tabular-nums; color: var(--color-muted); font-weight: 600; }
-.open .req { position: absolute; z-index: 1; width: 290px; left: 47%; top: 500px; }
+.open .req { position: absolute; z-index: 1; width: 290px; left: 47%; top: 210px; }
 
 /* ---------- 2. marks ---------- */
 .marks { padding: 72px 0 0; }
@@ -328,15 +328,17 @@ a:hover { text-decoration-thickness: 2px; }
   .menu[open] .sheet { position: absolute; right: 0; top: 52px; width: min(320px, 86vw); background: var(--color-card); border-radius: var(--radius); padding: 16px 20px; box-shadow: 0 30px 60px -30px oklch(25% 0.08 295 / 0.6); display: grid; gap: 2px; }
   .menu .sheet a { color: var(--color-ink); text-decoration: none; padding: 10px 0; min-height: 44px; display: flex; align-items: center; }
   .top .right { gap: 12px; }
-  .open { height: auto; max-height: none; min-height: 0; padding-bottom: 0; display: flex; flex-direction: column; background: linear-gradient(var(--color-paper), var(--color-sky) 70%); }
-  .open .words { order: 1; }
+  .open { height: auto; max-height: none; min-height: 0; padding-bottom: 0; display: flex; flex-direction: column; background: var(--color-paper); }
+  .open .words { display: contents; }
+  .open h1 { order: 1; padding: 36px var(--gutter) 0; }
+  .open .words > div { order: 3; padding: 28px var(--gutter) 48px; }
   .open .scene { order: 2; }
   .cmd code { white-space: normal; }
   .open .words { grid-template-columns: minmax(0, 1fr); padding-top: 40px; gap: 20px; }
-  .open .scene { position: relative; top: auto; height: 340px; margin-top: 8px; }
+  .open .scene { position: relative; top: auto; height: 360px; margin-top: 0; }
   .open .scene img { height: 100%; object-fit: cover; object-position: 80% 50%; }
   .open .act { flex-wrap: wrap; }
-  .open .req { left: 20px; top: auto; bottom: 170px; width: 260px; padding: 12px 14px 14px; }
+  .open .req { left: 20px; top: 40px; width: 250px; padding: 12px 14px 14px; }
   .open .req .opts { flex-wrap: nowrap; }
   .loop .s1, .loop .s2, .loop .s3 { left: auto; top: auto; width: auto; }
   .marks .wrap, .name .wrap, .flip .head, .flip .pair, .hand .wrap, .feat .head, .done-list, .morning .head, .dawnpair, .start .more { grid-template-columns: minmax(0, 1fr); }
