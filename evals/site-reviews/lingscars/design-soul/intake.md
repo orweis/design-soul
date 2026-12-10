@@ -21,7 +21,7 @@ Date: 10 December 2026. Lead: one agent, working every role in sequence (no Agen
 - Twelve special-offer cards: make, model, derivative, initial payment, contract length, miles per annum, monthly price inc VAT, "In stock" flag on four. Car images from the leasing platform's image service (downloaded).
 - "Why Choose LINGsCARS?" block: four headed paragraphs ("Real People. No Scripts. No Nonsense.", "We Love Saving You Money", "You're Not Just Another Order Number", "Simple From Quote To Keys") ending "Proudly North East. Delivering Across The UK."
 - FAQ list (nine questions; answers not captured, collapsed).
-- Brand list: 52 makes. BVRLA Leasing Broker mark. Feefo logo link (image broken on capture). "Powered by motorcomplete" in footer.
+- Brand list: 51 makes. BVRLA Leasing Broker mark. Feefo logo link (image broken on capture). "Powered by motorcomplete" in footer.
 - Paisley background tile (`paisley-bg.png`, 1920 x 1280).
 - About page: an interview with Ling Valentine (Chengdu; Finland; "contract hire's Ryanair" quoted from Fleet News, January 2006; a 2008 customer letter from Alan Johnston). Dated material; not used as current claims.
 - Mazda 6E deal page: £279.39 per month inc VAT, £2,514.51 initial payment + £225.00 processing fee, 9 months / 24 months / 8,000 miles; spec 0 to 62 in 7.9 secs, 258 bhp, 348 mi range, 78 kWh, 8 yrs battery warranty.

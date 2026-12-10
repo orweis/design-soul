@@ -10,7 +10,7 @@
 | 3 | Can I narrow it another way? | Electric, in stock, special offers | Ling's three tiles (caricature on rocket truck, motorbike, tank) | three wide tiles, unequal text, each a link | medium | who am I dealing with? |
 | 4 | Who am I dealing with? | Real people, no scripts | the site's four statements | type set large, one column, a line each | slow, reading | what about my questions? |
 | 5 | What does leasing involve? | Nine questions, answered on the FAQ page | the site's FAQ list | two-column list of links | quiet | which makes? |
-| 6 | Do they do my make? | 52 makes | the make list | text index in columns, each a link | quiet | how do I start? |
+| 6 | Do they do my make? | 51 makes | the make list | text index in columns, each a link | quiet | how do I start? |
 | 7 | How do I start? | Ring Ling's team | 0191 460 9444 at sign scale, hours, email, WhatsApp, "Proudly North East. Delivering Across The UK." | one large mass | loud | — |
 | 8 | Is this regulated? | FCA, ICO, company details, legal links | verbatim text, BVRLA mark | footer, quiet | quiet | — |
 
