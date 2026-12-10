@@ -182,6 +182,63 @@ Palette: white, cream #fcf5e6, ink #222, red #ab2e33.
 Crop and frame: real pictures at their own proportions, never cropped to fit; collection images contained in square tiles.
 Never in them: generated imagery, faces made up, redrawn logos, text inside drawings except axis years.
 
+First-screen studies (`studies/study-1..3-*`, compared in `studies/studies-compare.png`):
+1. Figure left (Wayback logo, field, catalogue search stacked on columns 1-7), emptiness the right five columns, counts across the bottom: consolidation 0.49, 2 masses. Chosen.
+2. Figure right, description and counts bottom-left: 0.39, 3 masses; two figures competing.
+3. Figure across the top, search and counts across the bottom: 0.56 but 3 masses and the middle band empty with nothing in it; read as a page that had not loaded.
+Kept study 1. Its right field is a planned emptiness, not a picture; this is the weakest choice on the page (see summary).
+
 ## 5. Build
 
-(see below)
+Rough pass (whole page, real headings, blocks at true size): `studies/rough-*`. The strip showed: (a) the 2005 heading orphaned at the foot of frame 4, its text centred against a 1,350 px scan and pushed into frame 5; fixed by capping the scan at 760 px and hanging the text from the top; (b) a 417 px band in frame 7: it is the field round the 8 px square at the peak, which is the point, so kept, and the silent beat's approach cut from 220 to 168 px; (c) the strip carried no year labels, so the turn could only be found by reading; labels added under 1996, 2000, 2005, 2026. Nothing moved between sections: the order held.
+Phone fix: the grid's bare 1fr let the form's min-content push the column to 480 px; changed to minmax(0, 1fr). Catalogue select narrowed on the phone.
+
+Builder: Hallmark 2.0.0, custom route (`theme.mjs scaffold archive --custom`), stamp and critique line at the top of `after4/style.css`. Spent list read before the rules: the page avoids cream-and-serif (the cream is the Wayback panel's own, with a sans), mono labels, stamps and eyebrows. Face checked clear with `theme.mjs check --face`.
+
+| Builder finding | Why the subject wins |
+|---|---|
+| 58: 128 words on one screen; 824 words on the page (450 max) | The words are the Archive's: its 24 collection names with counts, eight help links, three news headlines. List content is the page (builders.md). Collection names `copy: verbatim`. |
+| 59: 10 sections (6-9) | The score's beats; the holdings row is a crossing, not a section. |
+| 59: smallest gap 18 px | That is the holdings row crossing the panel's edge, on purpose (the first screen's hand-over). |
+| 78: section heads 27 px under a 40 px hero head | Year headings are 56 px; the 27 px is the topic word beside the year. Kept. |
+| 39b: controls 69 px tall | The Wayback field is the first screen's figure; the old page's field is also oversized. |
+| F4: two filled buttons in the hero | "Go" (Wayback) and "Search" (catalogue): the old page has both searches in its first screen; the catalogue's button is outlined, not filled, the lint reads its border as fill. |
+| 49b: help links wrap at 1024 | Owner's link labels, verbatim. |
+| 25: 34ch measure on the peak's caption | Caption beside the 8 px square, a caption measure. |
+| F15: three column gaps | The 64 px gap at the peak separates the two squares; it is part of the drawing. |
+| 26b: no :disabled styles | No control on the page is ever disabled. |
+| 7b / 22: pure white and zero-chroma neutrals | Fixed: neutrals tinted 0.002 toward the cream hue. Remaining 7b is on the tokens file's accent ink, left. |
+| 19: dash in copy | The About page sentence uses " - "; restored to the owner's hyphen. |
+| 63: middle-dot strings | Fixed: captions use line breaks, app links are lists. |
+| 26a: focus ring on dark bar; year links | Fixed: white ring on dark grounds; year bars get a 28 px hit area. Not re-linted after the hit-area change. |
+
+## 6. Look again
+
+| Run | What the squint showed | What the strip showed | What changed |
+|---|---|---|---|
+| rough | Wayback logo is the figure; field and catalogue search second and third; right half empty | orphaned 2005 heading; peak visible in frame 7; frames 2-6 one white texture | scan capped, text hung from top, strip labels |
+| build 1 | same; consolidation 0.43, 3 masses | 9 frames; turn findable only by the year headings | phone grid overflow found in mobile capture; fixed |
+| build 2 (final) | same; consolidation 0.45; 7 masses counted (the nine count cells merge as one row by eye) | peak square frame 7; frames 1 and 8 a cream pair; 2 to 6 all white, open-to-dense range 0.21 | catalogue select narrowed on phone, strip hit areas |
+
+Self-check (not fresh eyes; I made the page): Q2 the idea is visible in frames 1 (date, strip), 4-7 (years, two dates on each picture, the peak) and 8; frame 2-3's news and help lists could sit on any site. Q3 frame 1 figure: the Wayback logo and field; frames 3 and 5 have one dominant (Gov Docs tile, the title page); frame 4 (the collection list) has none. Q6 the strip moves on scale more than ground: frames 2 to 4 are interchangeable white lists; the turn (frame 5, 2005) is readable only through its large scan; the peak (frame 7) is unmistakable. Q7 frame 8 answers frame 1 at the same weight: same panel, date, logo, field, headline size.
+
+## 7. Fresh eyes
+
+| Round | Their word | Three changes | Thing to protect | What I did |
+|---|---|---|---|---|
+| 1 | not run | packet ready at `design-soul-4/critique/` | | |
+
+## 8. Finish and summary
+
+True: every number on the page is on the True list with its source and date; counts carry "10 December 2026" at group heads; the drawing's caption says count, not size. No placeholders. No made pictures. Logos are the site's own SVGs, unaltered except the removed 1em width/height attributes.
+Kept: all Keep items present or moved with a named replacement (second link bar → footer and phone menu; fundraising banner → header Donate and the ending's donate block). Old first-screen links: Wayback, Texts, Video, Audio, Software, Images, Sign up, Log in, Upload, Donate in the header; About ... Volunteer in the footer and the phone menu (not the new first screen on desktop: a recorded loss). Terms line kept verbatim.
+Readable: text contrast computed (link blue 7.1:1 on white, 6.5:1 on cream; red 6.6:1 / 6.1:1; muted 5.3:1+). Focus rings on all links; white on dark grounds. Phone: no sideways scroll, header one row with a menu that reaches every header and footer link. No motion except the marker's state change; nothing is hidden with reduced motion.
+Whole: renders from `after4/` (assets local; only the Google font is remote). Hallmark lint run (counts in summary). No gaps that frame nothing except the peak's field, which frames the 8 px square.
+
+The idea in one sentence: everything the Archive holds has two dates, made and saved, so the page goes back along the years the Archive began saving each kind of thing (today, 2005 books, 2000 television, 1996 the web) and ends by saving a page today.
+Rules: shape, the 31-year strip drawn from real items-per-year; behaviour, everything dated, scrolling moves the red marker back; limit, one face, the Archive's own marks only, no cards, stamps, mono or carousels; signal, Wayback red = the moment you are looking at; voice, a librarian's plain present tense with the date.
+Story: the six sentences in section 4. Turn at 2005 (time); peak at the web drawn to scale (frame 7); silent beat 1996; ending Save Page Now on the first frame's panel.
+Kept, cut or merged, and why: see Keep table and section 4. Cut: the big columns logo in the white box (a second figure repeating the header mark); the help carousel became a list (it hid six of eight links).
+What fresh eyes said, and what changed: not run, packet ready (`design-soul-4/critique/`). This page is a draft until it has been through step 7.
+Made pictures and their prompts: none. Pictures are real (24 collection images, Principia title page scan, five 9/11 TV thumbnails, the Archive's logos and media icons) or drawn in code from real counts (the strip, the peak squares).
+Not checked, placeholders, and what I am unsure of: web.archive.org could not be reached from here, so the Wayback and Save Page Now forms' target URLs (`/web/*/<url>`, `/save/<url>`) are from knowledge of the service, not tested; the catalogue form's `sin` values are guessed from the old select's labels and not tested; `addeddate` on TV items equals air date for some records, so the per-year bars mean "by the date each record says it was added", which may differ from upload date; the 1T/130M ratio compares unlike units (said on the page); TV thumbnails are 180 px originals shown at about 240 px and are soft; no screen reader pass; lint not re-run after the last two small CSS fixes; the right five columns of the first screen are empty cream, which a critic may read as unfinished; frames 2-4 are one white texture.
