@@ -37,12 +37,14 @@ p = sub, obj, act
 e = some(where (p.eft == allow))
 [matchers]
 m = r.sub == p.sub && r.obj == p.obj && r.act == p.act
+m = r.sub == p.sub && r.obj == p.obj \
+  && r.act == p.act
 # policy.csv
 p, alice, data1, read
 p, bob, data2, write
 
 e.Enforce("alice", "data1", "read")
-true
+→ true
 
 Four sections decide every request.
 [request_definition]
@@ -53,12 +55,14 @@ p = sub, obj, act
 e = some(where (p.eft == allow))
 [matchers]
 m = r.sub == p.sub && r.obj == p.obj && r.act == p.act
+m = r.sub == p.sub && r.obj == p.obj \
+  && r.act == p.act
 # policy.csv
 p, alice, data1, read
 p, bob, data2, write
 
 e.Enforce("alice", "data2", "read")
-false
+→ false
 No line lets alice near data2.
 
 Request
@@ -99,6 +103,8 @@ g = _, _
 e = some(where (p.eft == allow))
 [matchers]
 m = g(r.sub, p.sub) && r.obj == p.obj && r.act == p.act
+m = g(r.sub, p.sub) && r.obj == p.obj \
+  && r.act == p.act
 # policy.csv
 p, alice, data1, read
 p, bob, data2, write
@@ -106,16 +112,20 @@ p, data2_admin, data2, read
 g, alice, data2_admin
 
 e.Enforce("alice", "data2", "read")
-true
+→ true
 Through data2_admin.
 
 Move the rules into your database.
 e, _ := casbin.NewEnforcer("model.conf", "policy.csv")
+e, _ := casbin.NewEnforcer("model.conf",
+    "policy.csv")
 a, _ := mysqladapter.NewAdapter("mysql", "root:@tcp(127.0.0.1:3306)/")
+a, _ := mysqladapter.NewAdapter("mysql",
+    "root:@tcp(127.0.0.1:3306)/")
 e, _ := casbin.NewEnforcer("model.conf", a)
 
 e.Enforce("alice", "data2", "read")
-true
+→ true
 Same model, same answer. The policy lines are now rows.
 
 Policy lines can live in
@@ -215,6 +225,8 @@ g = _, _
 e = some(where (p.eft == allow))
 [matchers]
 m = g(r.sub, p.sub) && r.obj == p.obj && r.act == p.act
+m = g(r.sub, p.sub) && r.obj == p.obj \
+  && r.act == p.act
 # policy.csv
 p, alice, data1, read
 p, bob, data2, write
@@ -222,7 +234,7 @@ p, data2_admin, data2, read
 g, alice, data2_admin
 
 e.Enforce("alice", "data2", "read")
-true
+→ true
 
 Docs
 Download

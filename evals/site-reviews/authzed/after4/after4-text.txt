@@ -1,0 +1,302 @@
+AuthZed: permissions as a graph you can ask (unofficial concept)
+file:///home/user/design-soul/evals/site-reviews/authzed/after4/index.html
+
+> Base Layer EP 06: Ari Shamash on Your Agent Shouldn't Have Your Password Listen now
+> github.com/authzed/spicedb ★ 7,270 (10 Dec 2026)
+Platform
+Deploy
+Use cases
+Resources
+Docs
+Pricing
+What's new
+Sign in
+Book a demo
+Who can see this?
+Ask the graph.
+
+Fine-grained permissions for AI and modern apps, answered by SpiceDB. Fully managed by the team that built it.
+
+Book a demo
+Try the Playground —→
+member
+reader
+user:emilia
+team:eng
+resource:readme
+CheckPermission view → HAS_PERMISSION
+
+Example: emilia is on the eng team, the team reads the readme, so emilia may view it.
+
+Trusted by
+
+Every app ends up writing its own permission checks.
+
+Sharing links, teams, tenants, and now AI agents and retrievers that ask on every step. Each gets its own if-statement, its own cache and its own bug, and none of them know about each other.
+
+if (user.isAdmin || doc.ownerId === user.id)
+cache.get(`acl:${docId}`)
+WHERE tenant_id = ? AND role IN (...)
+// TODO: agents?
+if (shareLink.expires > now)
+user:emilia
+team:eng
+agent:support-bot
+document:readme
+tenant:acme
+tool:search_docs
+SpiceDB writes down who relates to what, and answers by walking it.
+
+SpiceDB is the open source, Google Zanzibar-inspired permissions database, built by AuthZed. You write a schema, store relationships, and ask. Authorization becomes version-controlled, testable and reviewable, like code.
+
+document:readme
+resource
+#
+editor
+relation
+@
+user:emilia
+subject
+
+The Playground
+
+Write a schema, add relationships, assert what should be allowed, in the browser. This is its schema tab.
+
+Open the Playground —→
+
+Web app
+API
+Search
+AI agents
+MCP servers
+Admin UI
+Okta
+Auth0
+Entra ID
+Cognito
+SpiceDB
+CheckPermission · LookupResources · WriteRelationships
+your services ask
+your identity providers say who
+
+Define permissions once
+Every service asks the same graph. Okta, Auth0, Entra ID or Cognito still say who someone is.
+
+Never the bottleneck
+Most optimized production deployments achieve sub-25ms permission checks at millions of queries per second.
+
+Open source
+Apache-2.0. Runs on Spanner, CockroachDB, PostgreSQL or MySQL. Run locally —→
+
+One schema. Every kind of access.
+
+Each use case is a path through the same graph. The ids are examples.
+
+For AI
+invoke
+agent:support-bot
+tool:search_docs
+AI agents
+
+Define and enforce what agents can do before they act. Agents are subjects with scoped, time-bound, audited access.
+
+How it works —→
+view
+user:emilia
+document:readme
+Retrieval-augmented generation
+
+The retriever only fetches what the asker may read. Revocations are reflected immediately, not minutes or hours later.
+
+How it works —→
+member
+tenant:acme
+user:emilia
+Multi-tenant AI
+
+Build AI features without mixing customer data across tenants. One schema handles ten tenants or ten thousand.
+
+How it works —→
+
+How ChatGPT enforces permissions across 37 billion documents —→
+
+For the product you already have
+Sharing and link access
+viewer
+document:readme
+user:*
+Users share with individuals, teams, or by link. Permissions just work.
+Team-based access
+reader
+team:eng#member
+resource:readme
+Join a team and you get access. Leave it and access goes.
+Customer-managed permissions
+admin
+org:acme
+user:aiko
+Enterprise customers manage their own access.
+Permission-aware lists and search
+view
+user:emilia
+document:*
+LookupResources returns only what this user may see.
+Replacing legacy authorization
+→
+legacy_acl
+schema
+Stop maintaining authorization code and build features instead.
+
+Take someone's access away, and the very next check knows.
+
+Try it. Emilia leaves the eng team. Delete the relationship, then ask again.
+
+Remove emilia from team:eng
+member
+reader
+deleted
+user:emilia
+team:eng
+resource:readme
+CheckPermission resource:readme view user:emilia
+→ HAS_PERMISSION
+
+No stale permissions. The delete returns a ZedToken. Pass it with the next check and SpiceDB answers from at least that moment, so a user who just lost access cannot slip through on a cached result.
+
+An example, played in your browser.
+
+You own the product.
+We run the authorization.
+
+AuthZed Cloud is SpiceDB operated by the people who write it. What we carry, so your team doesn't:
+
+authzed
+A proven engine
+
+Built on the same principles that power Google Drive and Cloud IAM. You don't build it, and you don't maintain it.
+
+Scale
+
+Millions of queries per second. Authorization never becomes the bottleneck.
+
+Updates
+
+Automated updates and datastore migrations, run by AuthZed. No change-window war room.
+
+Audit logs
+
+Every permission check and policy change is logged, so compliance gets its evidence without instrumenting each service.
+
+Security patches
+
+AuthZed applies critical security patches for you.
+
+The pager
+
+AuthZed operates your permissions system in production, so your team stops owning authorization operations.
+
+“One of the beautiful things about SpiceDB is that we're using the SaaS option so that we're not carrying the pagers for the authorization itself.”
+Adam Safran, API Services Team Lead, Turo ·
+Read the story —→
+Teams who stopped building it themselves.
+“We're ingesting billions of documents from our customers, and every single document needs its own very fine-grained permission. The volume of data we are materializing is very, very high.”
+Member of Technical Staff, OpenAI
+How ChatGPT enforces permissions across 37 billion documents —→
+“SpiceDB inspired the most confidence. There was so much documentation. We were impressed by the faithfulness to the Zanzibar paper and by the team behind SpiceDB.”
+Braden Groom, Staff Engineer, Reddit · Read the story —→
+“I wanted something that wasn’t coupled to an identity provider, had proven scalability that could sustain any growth our product experienced, that was flexible, without the constraints of JWTs, and that could run across multiple regions to a global scale.”
+Gautam Pachnanda, Principal Engineer, Matillion · Read the story —→
+“Vendor lock-in was an issue and openness was another issue. The open source part of SpiceDB was very attractive.”
+Santiago Jimenez Giraldo, Infrastructure Software Engineer, Redpanda · Read the story —→
+Your engineers have better things to build than authorization.
+
+Every app, agent and tool asks one graph. AuthZed keeps it answering.
+
+Book a demo
+Run SpiceDB locally —→
+
+We're on a mission to fix access control. Join us.
+
+member
+reader
+user:emilia
+team:eng
+resource:readme
+user:*
+user:aiko
+folder:handbook
+agent:support-bot
+Four ways to run it
+Option	What it is	Pricing	
+Action
+
+Open source	Self-service SpiceDB, deployable anywhere	Free, Apache-2.0	Get started —→
+AuthZed Cloud	Managed SpiceDB, self-service resources	Deploy a permissions system for $2/hr	See Cloud —→
+AuthZed Dedicated	Private managed infrastructure, multi-region	Tailored, reserved capacity	Schedule a consult —→
+Self-Hosted	Enterprise SpiceDB in your environment, with support	Annual licence per region and vCPU	Request a quote —→
+
+Pricing as listed on 10 December 2026. Compare plans —→
+
+New releases, features and announcements, by email.
+Subscribe
+Products
+AuthZed Cloud
+AuthZed Dedicated
+Self-hosted
+Self-Hosted
+AuthZed Support
+SpiceDB Enterprise
+Open source
+SpiceDB
+SpiceDB Operator
+SpiceDB Clients
+Industries
+Enterprise SaaS
+Financial Services
+AI Platforms
+By team
+Platform Teams
+AI Teams
+Security Teams
+Use cases
+Team-Based Access Control
+Customer-Managed Permissions
+Sharing & Link Access
+Permission-Aware Lists & Search
+Retrieval-Augmented Generation
+Replacing Legacy Authorization
+Learn
+Docs
+MCP
+Playground
+AI Authorization
+OpenAI + AuthZed
+Customer Stories
+SpiceDB Showcase
+Schema Examples
+Schema Validator
+Learn about Google Zanzibar
+Building an Authorization Platform
+Agent authorization: 5 common mistakes
+Company
+About Us
+Blog
+Brand
+Changelog
+Contact
+Careers
+Events
+Partners
+Podcast
+Press
+Support
+Security
+Status Page
+Community
+Discord
+GitHub
+Twitter
+YouTube
+LinkedIn
+Privacy Policy · Do Not Sell or Share
+Unofficial design concept. Not affiliated with AuthZed.
