@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runtime Access Control for the AI Era | Permit.io</title>
+<meta name="description" content="Fine-grained authorization as a service, for applications, APIs, and AI agents. Unofficial concept.">
+<meta property="og:title" content="Authentication says who. Permit decides what.">
+<meta property="og:image" content="assets/gate-dusk.webp">
+<link rel="icon" href="assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/gate-dusk.webp" media="(min-width: 761px)">
+<link rel="preload" as="image" href="assets/gate-dusk-tall.webp" media="(max-width: 760px)">
+<style>
+/* Hallmark · shape: the town gate, then the town, road by road · genre: atmospheric · theme: custom · job: sign up · idea: "the guard at the gate: Permit's Akita decides who passes the walled town, people and agents alike, and every decision is written in the ledger" · vibe: "painted dusk town, plain exact words, one lantern"
+ * paper: oklch(93.5% 0.032 82) · accent: oklch(68.6% 0.195 45) · display: Manrope 800 · body: Manrope · hero: the Akita on the threshold of the walled harbour town at dusk with a queue of people and glowing agents, the owner's line in the sky · nav: brand nav kept over the scene, six items, stars, Get Started, Book a demo · footer: dusk, the tagline over the six link columns carried from the current site · imagery: the owner's illustration series (time-march frames, factory, portal, miniature) and three generated scenes in that style, listed · signature: the dog at the gate with agents in the queue
+ * footer: decided, six link columns and the compliance line from the current site, kept because returning users navigate by it
+ * axes: dark/grotesk-heavy/warm · posture: Stage · contrast: pass · fold: pass · brand: Permit.io (round 1 brand spec from live CSS, 2026-12-10) · copy: verbatim (owner's words kept; lead-written lines listed in summary2.json) · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V4 · weakest: E, the page is long because every owner section is kept; paced by alternating dusk scenes and parchment ledgers */
+/* Hallmark · waive 80 · drawn illustration · the subject's signature is its own painted Akita series; extending it is required by the commission (design-soul builders.md, Pictures) and every generated scene is listed for the owner */
+/* Hallmark · dismissed 58 · word budget · the owner's home page is about 2,000 words and every section is kept by rule (subject outranks builder); copy is the owner's */
+@import url("assets/tokens.css");
+@import url("assets/base.css");
+
+body { background: var(--color-dusk); color: var(--color-on-dusk); }
+.wrap { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
+.skip { position: absolute; left: var(--space-md); top: -80px; background: var(--color-accent); color: var(--color-accent-ink); padding: var(--space-xs) var(--space-md); z-index: var(--z-modal); }
+.skip:focus-visible { top: var(--space-md); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--color-collar); outline-offset: 3px; }
+.parch :focus-visible { outline-color: var(--color-focus); }
+
+/* actions */
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-lg); border-radius: 10px; font-weight: 700; text-decoration: none; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); white-space: nowrap; }
+.btn-go { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn-go:hover { background: color-mix(in oklab, var(--color-accent) 86%, var(--color-on-dusk)); }
+.btn-go:active { background: color-mix(in oklab, var(--color-accent) 86%, var(--color-ink)); }
+.btn-line { border: 1px solid color-mix(in oklab, currentColor 55%, transparent); }
+.btn-line:hover { border-color: currentColor; background: color-mix(in oklab, currentColor 8%, transparent); }
+.acts { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
+.more { font-weight: 600; text-underline-offset: 0.2em; }
+
+/* announcement */
+.bar { background: var(--color-veil); font-size: var(--text-sm); text-align: center; padding: 10px var(--gutter); }
+.bar a { color: var(--color-accent); font-weight: 600; margin-left: var(--space-xs); }
+.bar .new { background: var(--color-accent); color: var(--color-accent-ink); border-radius: 999px; padding: 1px 8px; margin-right: var(--space-xs); font-weight: 700; font-size: var(--text-xs); }
+
+/* nav */
+.nav { position: absolute; inset: 0 0 auto 0; z-index: var(--z-raised); }
+.nav .wrap { display: flex; align-items: center; gap: var(--space-lg); padding-block: var(--space-md); }
+.mark { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.35rem; text-decoration: none; letter-spacing: -0.01em; }
+.mark img { width: 30px; height: auto; }
+.links { display: flex; gap: var(--space-lg); list-style: none; padding: 0; margin: 0 0 0 var(--space-lg); font-size: var(--text-sm); }
+.links a { text-decoration: none; color: var(--color-on-dusk-2); }
+.links a:hover { color: var(--color-on-dusk); text-decoration: underline; }
+.nav-r { margin-left: auto; display: flex; gap: var(--space-md); align-items: center; font-size: var(--text-sm); }
+.gh { border: 1px solid color-mix(in oklab, var(--color-on-dusk) 30%, transparent); border-radius: 999px; padding: 6px 12px; text-decoration: none; }
+.nav-r .btn { min-height: 44px; }
+.menu { display: none; }
+
+/* hero: the gate */
+.gate { position: relative; min-height: max(700px, min(100svh - 40px, 980px)); display: grid; align-items: start; overflow: clip; isolation: isolate; }
+.gate figure { margin: 0; grid-area: 1 / 1; }
+.gate > .wrap { grid-area: 1 / 1; }
+.gate picture, .gate picture img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gate picture { z-index: -2; }
+.gate picture img { object-fit: cover; object-position: 62% 70%; transform-origin: 74% 72%; animation: approach 30s var(--ease-in-out) both; }
+@keyframes approach { from { transform: scale(1); } to { transform: scale(1.05); } }
+.gate::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, color-mix(in oklab, var(--color-veil) 78%, transparent) 0%, color-mix(in oklab, var(--color-veil) 30%, transparent) 40%, transparent 58%), linear-gradient(180deg, color-mix(in oklab, var(--color-veil) 55%, transparent) 0, transparent 22%); }
+.gate > .wrap { padding-top: clamp(130px, 17vh, 190px); }
+.gate h1 { font-size: clamp(3rem, 5.4vw + 0.5rem, 6rem); line-height: 0.94; letter-spacing: var(--tracking-display); font-weight: 800; max-width: 11.5ch; text-indent: -0.04em; }
+.gate .lead { font-size: var(--text-lead); max-width: 30ch; margin: var(--space-lg) 0 var(--space-xl); color: var(--color-on-dusk); }
+.gate .see { display: inline-block; margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-on-dusk-2); }
+.gate figcaption { position: absolute; right: var(--gutter); bottom: var(--space-lg); max-width: 26ch; font-size: var(--text-xs); color: var(--color-on-dusk-2); text-align: right; text-shadow: 0 1px 8px var(--color-veil); }
+
+/* parchment */
+.parch { background: var(--color-paper); color: var(--color-ink); }
+.parch a.more { color: var(--color-collar-ink); }
+.parch .btn-line { color: var(--color-ink); }
+
+/* 2 trust */
+.trust { padding-block: var(--space-2xl); }
+.trust .said { font-size: var(--text-lead); max-width: 56ch; color: var(--color-ink-2); }
+.trust h2 { font-size: var(--text-sm); font-weight: 600; color: var(--color-muted); margin: var(--space-xl) 0 var(--space-md); }
+.logos { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-lg) var(--space-xl); align-items: center; list-style: none; padding: 0; margin: 0; }
+.logos img { max-height: 30px; width: auto; max-width: 100%; margin-inline: auto; filter: grayscale(1) contrast(1.4) brightness(0.35); }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); margin-top: var(--space-2xl); padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); list-style: none; padding-left: 0; }
+.facts b { display: block; font-size: var(--text-lg); }
+.facts span { color: var(--color-muted); font-size: var(--text-sm); }
+.tag { display: inline-grid; place-items: center; width: 1.15em; height: 1.15em; border-radius: 50%; background: var(--color-collar-ink); color: var(--color-on-dusk); font-size: 0.8em; margin-right: 0.4em; vertical-align: -0.12em; }
+.tag::before { content: "✓"; font-weight: 800; line-height: 1; }
+.trust .tc { display: inline-block; margin-top: var(--space-lg); }
+
+/* 3 eras */
+.eras { padding-block: var(--section-gap-s) var(--space-3xl); }
+.eras h2, .sec-h { font-size: var(--text-section); line-height: 1.02; letter-spacing: var(--tracking-display); font-weight: 800; max-width: 18ch; }
+.frieze { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; list-style: none; padding: 0; margin: var(--space-2xl) 0 0; align-items: end; counter-reset: era; }
+.frieze li { display: grid; gap: var(--space-sm); }
+.frieze img { width: 100%; aspect-ratio: 560 / 600; object-fit: cover; object-position: 50% 30%; border-radius: 3px; }
+.frieze li:last-child img { aspect-ratio: 560 / 670; outline: 2px solid var(--color-collar); outline-offset: 4px; }
+.frieze p { font-size: var(--text-sm); color: var(--color-on-dusk-2); max-width: 24ch; }
+.frieze li:last-child p { color: var(--color-on-dusk); font-weight: 600; }
+.why { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); margin-top: var(--space-3xl); }
+.why .belief { font-size: var(--text-xl); line-height: 1.3; font-weight: 600; }
+.why dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--space-xl); margin: 0; }
+.why dt { font-weight: 800; }
+.why dd { margin: var(--space-2xs) 0 0; color: var(--color-on-dusk-2); font-size: var(--text-sm); }
+.why .acts { margin-top: var(--space-xl); grid-column: 2; }
+
+/* 4 the ledger */
+.ledger { padding-block: var(--section-gap-s); }
+.ledger .intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: end; }
+.ledger .intro p { color: var(--color-ink-2); font-size: var(--text-lead); }
+.book { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--space-2xl); background: var(--color-paper-2); border: 1px solid var(--color-rule); border-radius: 4px; box-shadow: 0 30px 60px -30px color-mix(in oklab, var(--color-ink) 45%, transparent); }
+.steps { list-style: none; margin: 0; padding: var(--space-xl); border-right: 1px solid var(--color-rule); counter-reset: s; }
+.steps li { padding-block: var(--space-md); border-bottom: 1px solid var(--color-rule); counter-increment: s; display: grid; grid-template-columns: 2em minmax(0, 1fr); }
+.steps li:last-child { border-bottom: 0; }
+.steps li::before { content: counter(s); font-weight: 800; color: var(--color-muted); }
+.steps b { display: block; }
+.steps span { color: var(--color-ink-2); font-size: var(--text-sm); }
+.entry { padding: var(--space-xl) var(--space-2xl); }
+.entry .label { font-size: var(--text-sm); color: var(--color-muted); }
+.verdict { font-size: clamp(4rem, 9vw, 8.5rem); font-weight: 800; letter-spacing: -0.05em; line-height: 0.9; color: var(--color-allow); margin: var(--space-xs) 0 var(--space-lg); }
+.entry dl { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: var(--space-sm) var(--space-md); margin: 0; border-top: 1px solid var(--color-rule); padding-top: var(--space-lg); }
+.entry dt { color: var(--color-muted); font-size: var(--text-sm); }
+.entry dd { margin: 0; font-family: var(--font-outlier); font-size: var(--text-sm); overflow-wrap: anywhere; }
+.entry dd.reason { font-family: var(--font-body); font-size: var(--text-xl); font-weight: 600; line-height: 1.25; }
+.ledger .after { margin-top: var(--space-xl); display: flex; flex-wrap: wrap; gap: var(--space-lg); align-items: center; justify-content: space-between; }
+.ledger .after p { max-width: 52ch; color: var(--color-ink-2); }
+
+/* 5 factory */
+.factory { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.factory figure { margin: 0; min-height: 100%; }
+.factory figure img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+.factory .body { padding: var(--section-gap-s) var(--gutter); max-width: 720px; }
+.factory .new { font-size: var(--text-sm); color: var(--color-accent); font-weight: 700; }
+.factory h2 { margin-top: var(--space-sm); }
+.factory .body > p { color: var(--color-on-dusk-2); margin-top: var(--space-md); }
+.controls { list-style: none; padding: 0; margin: var(--space-xl) 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--space-xl); counter-reset: c; }
+.controls li { counter-increment: c; border-top: 1px solid color-mix(in oklab, var(--color-on-dusk) 22%, transparent); padding-top: var(--space-sm); }
+.controls b { display: block; }
+.controls b::before { content: "0" counter(c) "  "; color: var(--color-accent); white-space: pre; }
+.controls span { font-size: var(--text-sm); color: var(--color-on-dusk-2); }
+.factory .acts { margin-top: var(--space-lg); }
+
+/* 6 models */
+.models { padding-block: var(--section-gap-s); }
+.models .intro { max-width: 62ch; color: var(--color-ink-2); margin-top: var(--space-md); font-size: var(--text-lead); }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); margin-top: var(--space-2xl); }
+.three div { border-top: 3px solid var(--color-ink); padding-top: var(--space-md); }
+.three div + div { border-top-color: var(--color-rule); }
+.three h3 { font-size: var(--text-2xl); letter-spacing: -0.02em; }
+.three p { color: var(--color-ink-2); margin-top: var(--space-xs); font-size: var(--text-sm); }
+.policy { margin-top: var(--space-2xl); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: center; }
+.policy blockquote { margin: 0; font-size: clamp(2.2rem, 4vw, 3.6rem); font-weight: 800; letter-spacing: var(--tracking-display); line-height: 1; }
+.policy blockquote small { display: block; font-size: var(--text-sm); font-weight: 600; color: var(--color-muted); letter-spacing: 0; margin-bottom: var(--space-sm); }
+.policy p { color: var(--color-ink-2); }
+.policy .acts { margin-top: var(--space-md); }
+
+/* 7 infrastructure */
+.infra { padding-block: var(--section-gap-s); background: radial-gradient(ellipse at 50% 55%, var(--color-dusk-2), var(--color-dusk) 70%); }
+.infra .cols { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-2xl); align-items: center; margin-top: var(--space-xl); }
+.infra img { width: 100%; height: auto; mix-blend-mode: lighten; }
+.infra ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-lg); }
+.infra li b { display: block; }
+.infra li span { color: var(--color-on-dusk-2); font-size: var(--text-sm); }
+.infra .plane { max-width: 70ch; margin-top: var(--space-xl); color: var(--color-on-dusk-2); }
+.infra .more { color: var(--color-collar); display: inline-block; margin-top: var(--space-md); }
+
+/* 8 the road */
+.road { position: relative; isolation: isolate; padding-block: var(--section-gap-s) var(--space-2xl); overflow: clip; }
+.road > picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.road::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, color-mix(in oklab, var(--color-veil) 88%, transparent) 0, color-mix(in oklab, var(--color-veil) 35%, transparent) 30%, color-mix(in oklab, var(--color-veil) 20%, transparent) 62%, var(--color-veil) 100%); }
+.road .sub { color: var(--color-on-dusk-2); max-width: 56ch; margin-top: var(--space-md); }
+.points { list-style: none; padding: 0; margin: clamp(160px, 22vw, 340px) 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); }
+.points li { background: color-mix(in oklab, var(--color-veil) 82%, transparent); border-top: 2px solid var(--color-accent); padding: var(--space-md); border-radius: 0 0 4px 4px; }
+.points b { display: block; }
+.points span { display: block; font-size: var(--text-sm); color: var(--color-on-dusk-2); margin-top: var(--space-2xs); }
+.points em { display: block; font-style: normal; font-size: var(--text-xs); color: var(--color-collar); margin-top: var(--space-xs); }
+.points .who { border-top-color: var(--color-collar); }
+.road .note { margin-top: var(--space-lg); max-width: 64ch; }
+.gad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); margin-top: var(--space-2xl); }
+.gad h3 { font-size: var(--text-lg); }
+.gad p { color: var(--color-on-dusk-2); font-size: var(--text-sm); margin-top: var(--space-2xs); }
+.road .close { margin-top: var(--space-xl); color: var(--color-on-dusk-2); max-width: 70ch; }
+.road .acts { margin-top: var(--space-lg); }
+
+/* 9 index of four */
+.index { padding-block: var(--section-gap-s); }
+.index .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3xl) var(--space-2xl); }
+.index h2 { font-size: var(--text-2xl); letter-spacing: -0.02em; line-height: 1.1; max-width: 22ch; }
+.index .p { color: var(--color-ink-2); margin-top: var(--space-sm); }
+.index dl { margin: var(--space-lg) 0 0; display: grid; gap: var(--space-md); }
+.index dt { font-weight: 800; }
+.index dd { margin: 2px 0 0; color: var(--color-ink-2); font-size: var(--text-sm); }
+.index .more { display: inline-block; margin-top: var(--space-md); }
+
+/* 10 stack */
+.stack { padding-block: 0 var(--section-gap-s); }
+.stack .inner { border-top: 1px solid var(--color-rule); padding-top: var(--space-3xl); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-2xl); }
+.stack p { color: var(--color-ink-2); margin-top: var(--space-md); }
+.stack ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); align-content: start; font-weight: 600; }
+.stack .around { grid-column: 2; border-top: 1px solid var(--color-rule); padding-top: var(--space-lg); }
+.stack .around h3 { font-size: var(--text-lg); }
+
+/* 11 nexus */
+.nexus { padding-block: var(--section-gap-s); }
+.nexus .top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: end; }
+.nexus .label { color: var(--color-accent); font-weight: 700; font-size: var(--text-sm); }
+.nexus .top p { color: var(--color-on-dusk-2); }
+.figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); margin: var(--space-3xl) 0 var(--space-md); border-top: 1px solid color-mix(in oklab, var(--color-on-dusk) 22%, transparent); padding-top: var(--space-xl); }
+.figs b { display: block; font-size: clamp(3.4rem, 8vw, 7.5rem); font-weight: 800; letter-spacing: -0.05em; line-height: 0.9; font-variant-numeric: tabular-nums; }
+.figs b small { font-size: 0.4em; letter-spacing: -0.02em; margin-left: 0.08em; }
+.figs span { color: var(--color-on-dusk-2); font-size: var(--text-sm); }
+.nexus .method { font-size: var(--text-sm); color: var(--color-on-dusk-2); }
+.nexus ul { list-style: none; padding: 0; margin: var(--space-2xl) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); }
+.nexus li { font-size: var(--text-sm); color: var(--color-on-dusk-2); }
+.nexus li b { color: var(--color-on-dusk); display: block; font-size: var(--text-md); }
+.nexus .acts { margin-top: var(--space-xl); }
+.nexus .more { color: var(--color-collar); }
+
+/* 12 mission critical */
+.critical { padding-block: var(--section-gap-s); }
+.critical .grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-2xl); }
+.critical p { color: var(--color-ink-2); margin-top: var(--space-md); }
+.critical ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--space-xl); font-weight: 600; align-content: center; }
+
+/* 13 close */
+.close-scene { position: relative; isolation: isolate; min-height: 720px; display: grid; align-items: end; overflow: clip; }
+.close-scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; z-index: -2; }
+.close-scene::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, var(--color-veil) 0, color-mix(in oklab, var(--color-veil) 55%, transparent) 35%, transparent 65%); }
+.close-scene .wrap { padding-block: var(--space-3xl); text-align: center; }
+.close-scene h2 { font-size: clamp(2.8rem, 6vw, 5.5rem); line-height: 0.95; letter-spacing: var(--tracking-display); font-weight: 800; max-width: 13ch; margin-inline: auto; }
+.close-scene p { margin: var(--space-md) auto 0; max-width: 52ch; color: var(--color-on-dusk); }
+.close-scene .acts { justify-content: center; margin-top: var(--space-xl); }
+.close-scene .docs { display: inline-block; margin-top: var(--space-md); color: var(--color-on-dusk-2); }
+
+/* footer */
+footer { background: var(--color-veil); padding-block: var(--space-3xl) var(--space-xl); font-size: var(--text-sm); }
+footer .head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-lg); align-items: end; padding-bottom: var(--space-xl); border-bottom: 1px solid color-mix(in oklab, var(--color-on-dusk) 18%, transparent); }
+footer .tagline { font-size: var(--text-2xl); font-weight: 800; letter-spacing: -0.02em; max-width: 18ch; margin-top: var(--space-md); }
+footer .social { display: flex; gap: var(--space-md); list-style: none; padding: 0; margin: 0; }
+footer nav { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-lg); padding-block: var(--space-xl); }
+footer h2 { font-size: var(--text-sm); font-weight: 700; color: var(--color-on-dusk); margin-bottom: var(--space-sm); }
+footer nav ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-xs); }
+footer a { color: var(--color-on-dusk-2); text-decoration: none; }
+footer a:hover { color: var(--color-on-dusk); text-decoration: underline; }
+footer .legal { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); border-top: 1px solid color-mix(in oklab, var(--color-on-dusk) 18%, transparent); padding-top: var(--space-lg); color: var(--color-on-dusk-2); list-style: none; padding-left: 0; margin: 0; }
+footer .copy { margin-top: var(--space-md); color: var(--color-on-dusk-2); }
+.concept { margin-top: var(--space-xs); color: var(--color-on-dusk-2); }
+
+@media (max-width: 1100px) {
+  .links { display: none; }
+  .menu { display: block; position: relative; }
+  .menu summary { list-style: none; cursor: pointer; border: 1px solid color-mix(in oklab, var(--color-on-dusk) 40%, transparent); border-radius: 10px; min-height: 44px; padding: 0 var(--space-md); display: grid; place-items: center; font-weight: 600; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu ul { position: absolute; right: 0; top: calc(100% + 8px); background: var(--color-veil); border-radius: 8px; list-style: none; margin: 0; padding: var(--space-sm); min-width: 220px; display: grid; gap: 2px; z-index: var(--z-dropdown); }
+  .menu ul a { display: block; padding: var(--space-sm); text-decoration: none; }
+  .logos { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .facts, .points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  footer nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .nav-r .gh, .nav-r .gs { display: none; }
+  .nav .wrap { gap: var(--space-sm); }
+  .nav-r { gap: var(--space-xs); }
+  .nav-r .btn, .menu summary { padding: 0 var(--space-sm); }
+  .mark { font-size: 1.1rem; gap: 6px; }
+  .mark img { width: 24px; }
+  .gate { min-height: 100svh; }
+  .gate picture img { object-position: 6% 100%; transform-origin: 20% 80%; }
+  .gate::before { background: linear-gradient(180deg, color-mix(in oklab, var(--color-veil) 80%, transparent) 0, color-mix(in oklab, var(--color-veil) 45%, transparent) 46%, transparent 64%); }
+  .gate > .wrap { padding-top: 104px; }
+  .gate h1 { font-size: clamp(2.2rem, 10vw, 3.4rem); max-width: 11ch; }
+  .gate .lead { margin: var(--space-md) 0 var(--space-lg); }
+  .gate figcaption { display: none; }
+  .logos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); }
+  .frieze { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .frieze li:last-child { grid-column: 1 / -1; }
+  .why, .ledger .intro, .book, .factory, .policy, .infra .cols, .index .grid, .stack .inner, .nexus .top, .critical .grid { grid-template-columns: minmax(0, 1fr); }
+  .why dl, .controls, .three, .gad, .figs, .nexus ul, .stack ul, .critical ul { grid-template-columns: minmax(0, 1fr); }
+  .why .acts, .stack .around { grid-column: auto; }
+  .steps { border-right: 0; border-bottom: 1px solid var(--color-rule); padding: var(--space-lg); }
+  .entry { padding: var(--space-lg); }
+  .entry dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .entry dd { margin-bottom: var(--space-sm); }
+  .factory figure { aspect-ratio: 4 / 3; }
+  .points { grid-template-columns: minmax(0, 1fr); margin-top: 220px; }
+  .facts { grid-template-columns: minmax(0, 1fr); }
+  footer nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .close-scene { min-height: 620px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gate picture img { animation: none; }
+  .btn { transition: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<p class="bar"><span class="new">NEW</span>Software Factory Security for fleets of AI coding agents is live<a href="https://www.permit.io/software-factory-security">Learn more</a></p>
+
+<main id="main">
+<section class="gate" aria-labelledby="h1">
+  <header class="nav">
+    <div class="wrap">
+      <a class="mark" href="https://www.permit.io/"><img src="assets/permit-logo.svg" alt="" width="76" height="107">Permit.io</a>
+      <ul class="links">
+        <li><a href="https://www.permit.io/products">Products</a></li>
+        <li><a href="https://www.permit.io/solutions">Solutions</a></li>
+        <li><a href="https://docs.permit.io/">Developers</a></li>
+        <li><a href="https://www.permit.io/blog">Resources</a></li>
+        <li><a href="https://www.permit.io/trust">Trust</a></li>
+        <li><a href="https://www.permit.io/pricing">Pricing</a></li>
+      </ul>
+      <div class="nav-r">
+        <a class="gh" href="https://github.com/permitio">GitHub 5.5k</a>
+        <a class="gs" href="https://app.permit.io/">Get Started</a>
+        <a class="btn btn-go" href="https://www.permit.io/demo">Book a demo</a>
+        <details class="menu"><summary>Menu</summary>
+          <ul>
+            <li><a href="https://www.permit.io/products">Products</a></li>
+            <li><a href="https://www.permit.io/solutions">Solutions</a></li>
+            <li><a href="https://docs.permit.io/">Developers</a></li>
+            <li><a href="https://www.permit.io/blog">Resources</a></li>
+            <li><a href="https://www.permit.io/trust">Trust</a></li>
+            <li><a href="https://www.permit.io/pricing">Pricing</a></li>
+            <li><a href="https://github.com/permitio">GitHub 5.5k</a></li>
+            <li><a href="https://app.permit.io/">Get Started</a></li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </header>
+  <figure>
+    <picture>
+      <source media="(max-width: 760px)" srcset="assets/gate-dusk-tall.webp" width="900" height="1350">
+      <img src="assets/gate-dusk.webp" width="1536" height="1024" alt="Painted scene at dusk: an Akita in a purple collar with a check-mark tag sits at the open gate of a walled harbour town, beside a lectern with an open ledger. People with a cart and a satchel queue to pass, and two glowing violet figures wait in the same line.">
+    </picture>
+    <figcaption>People, services and agents queue at the same gate.</figcaption>
+  </figure>
+  <div class="wrap">
+    <h1 id="h1">Authentication says who. Permit decides what.</h1>
+    <p class="lead">Fine-grained authorization as a service, for applications, APIs, and AI agents.</p>
+    <div class="acts">
+      <a class="btn btn-go" href="https://app.permit.io/">Start building</a>
+      <a class="btn btn-line" href="https://www.permit.io/demo">Talk with our engineers</a>
+    </div>
+    <a class="see" href="https://www.permit.io/software-factory-security">Securing AI coding agents? See how</a>
+  </div>
+</section>
+
+<section class="parch trust" aria-labelledby="trust-h">
+  <div class="wrap">
+    <p class="said">Policy as code, a no-code editor, and local PDPs. Used by teams shipping permissions in enterprise, fintech, healthcare, and government.</p>
+    <h2 id="trust-h">Shipped by developers at the world’s leading products</h2>
+    <ul class="logos">
+      <li><img src="assets/logos/cisco.svg" alt="Cisco"></li>
+      <li><img src="assets/logos/intel.svg" alt="Intel"></li>
+      <li><img src="assets/logos/honeycomb.svg" alt="Honeycomb"></li>
+      <li><img src="assets/logos/paloalto.svg" alt="Palo Alto Networks"></li>
+      <li><img src="assets/logos/rhapsody.svg" alt="Rhapsody"></li>
+      <li><img src="assets/logos/stigg.svg" alt="Stigg"></li>
+      <li><img src="assets/logos/foxit.svg" alt="Foxit"></li>
+      <li><img src="assets/logos/salt.svg" alt="Salt"></li>
+      <li><img src="assets/logos/risksmart.svg" alt="RiskSmart"></li>
+      <li><img src="assets/logos/wingwork.svg" alt="WingWork"></li>
+      <li><img src="assets/logos/granulate.svg" alt="Granulate"></li>
+      <li><img src="assets/logos/oec.svg" alt="OEC"></li>
+      <li><img src="assets/logos/bp.svg" alt="bp"></li>
+      <li><img src="assets/logos/nebula.svg" alt="Nebula"></li>
+    </ul>
+    <ul class="facts">
+      <li><b><span class="tag" aria-hidden="true"></span>SOC 2 Type II attested</b><span>Security, Availability, Confidentiality</span></li>
+      <li><b><span class="tag" aria-hidden="true"></span>Cloud, hybrid, or on-prem</b><span>Decisions run in your network</span></li>
+      <li><b><span class="tag" aria-hidden="true"></span>Every decision logged</b><span>Explained, and forwardable to your SIEM</span></li>
+      <li><b><span class="tag" aria-hidden="true"></span>Built on open standards</b><span>OPA, Cedar, and OPAL</span></li>
+    </ul>
+    <a class="more tc" href="https://www.permit.io/trust">Review our security program in the Trust Center</a>
+  </div>
+</section>
+
+<section class="eras" aria-labelledby="eras-h">
+  <div class="wrap">
+    <h2 id="eras-h">Stop rebuilding permissions in application code</h2>
+    <ol class="frieze">
+      <li><img src="assets/era-1.webp" width="560" height="670" alt="The Akita before a castle on a cliff over a harbour." loading="lazy"><p>Most products start with a roles table and a pile of if statements.</p></li>
+      <li><img src="assets/era-2.webp" width="560" height="670" alt="The Akita before a busy harbour town." loading="lazy"><p>Then tenants show up.</p></li>
+      <li><img src="assets/era-3.webp" width="560" height="670" alt="The Akita before an industrial port with chimneys." loading="lazy"><p>Then attributes.</p></li>
+      <li><img src="assets/era-4.webp" width="560" height="670" alt="The Akita before a modern city skyline." loading="lazy"><p>Then relationship graphs.</p></li>
+      <li><img src="assets/era-5.webp" width="560" height="670" alt="The Akita before a future city where glowing figures move between the towers." loading="lazy"><p>Then agents acting on behalf of users.</p></li>
+    </ol>
+    <div class="why">
+      <p class="belief">Fine-grained authorization is infrastructure — RBAC, ABAC, and ReBAC with an audit trail — not a feature you rewrite every quarter.</p>
+      <dl>
+        <div><dt>Role explosion</dt><dd>Static roles cannot express tenancy, ownership, or context without multiplying forever.</dd></div>
+        <div><dt>Checks in code</dt><dd>if/else authorization cannot be reviewed by security, reused by agents, or proven in an audit.</dd></div>
+        <div><dt>Missing models</dt><dd>ABAC and ReBAC get bolted on too late, after the roles table has already calcified.</dd></div>
+        <div><dt>New subjects</dt><dd>Services and AI agents need the same policy as users — not a second permission system.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="parch ledger" aria-labelledby="ledger-h">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="ledger-h" class="sec-h">How a permission decision is made</h2>
+      <p>Keep your identity provider for sign-in. Permit is the authorization layer behind it: a policy decision point that answers one question for every human, service, and agent, and logs why.</p>
+    </div>
+    <div class="book">
+      <ol class="steps">
+        <li><div><b>Identity</b><span>A human, service, or AI agent, authenticated by your identity provider.</span></div></li>
+        <li><div><b>Request</b><span>Can this identity perform this action on this resource, right now?</span></div></li>
+        <li><div><b>Policy decision point</b><span>Evaluates RBAC, ABAC, and ReBAC policy with OPA or Cedar, in your network.</span></div></li>
+        <li><div><b>Decision</b><span>Allow or deny, returned to your code with the reason attached.</span></div></li>
+        <li><div><b>Audit</b><span>Every decision logged, explained, and forwardable to your SIEM.</span></div></li>
+      </ol>
+      <div class="entry">
+        <p class="label">Example decision</p>
+        <p class="verdict">Allow</p>
+        <dl>
+          <dt>subject</dt><dd>agent:invoice-assistant for user:dana@example.com</dd>
+          <dt>action</dt><dd>approve</dd>
+          <dt>resource</dt><dd>invoice:8841 (tenant: example-co)</dd>
+          <dt>reason</dt><dd class="reason">dana is finance-approver on example-co; amount 4,200 is under her 10,000&nbsp;limit</dd>
+          <dt>decided by</dt><dd>PDP in your VPC</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="after">
+      <p>The same five steps apply whether the caller is a person clicking a button or an agent calling a tool. Only the identity changes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="factory" aria-labelledby="factory-h">
+  <figure><img src="assets/factory.webp" width="1400" height="933" alt="The Akita sits among small glowing agent figures working at benches in a timbered workshop at night, while a person reviews a tablet." loading="lazy"></figure>
+  <div class="body">
+    <p class="new">New: Software Factory Security</p>
+    <h2 id="factory-h" class="sec-h">Your coding agents became a factory. Secure the factory.</h2>
+    <p>Fleets of Claude Code, Cursor, Codex, and background agents now pick up tickets, write code, and open pull requests while people approve at checkpoints. Most of them still run as the developer, with the developer’s tokens, and nothing in between asks whether an action should happen.</p>
+    <p>Software Factory Security puts one chain of control around the whole fleet: the Coding Agents Gateway on the endpoint, the MCP Gateway at the tools, and the Permit platform in your apps, APIs, and data. Same identities, same policy, same audit trail.</p>
+    <ol class="controls">
+      <li><b>Every agent gets an identity</b><span>Bound to the human who delegated the task, the client it runs as, the workflow, and its declared intent. Revoke the human, and every agent acting for them stops.</span></li>
+      <li><b>Deny by default, check every call</b><span>Egress, MCP tools, APIs, apps, and data each ask the same policy the same question, outside the model, before the action runs.</span></li>
+      <li><b>Humans at the risky checkpoints</b><span>Merge, deploy, secrets, production data, and publishing stop for an approver in the dashboard or Slack. Everything else runs on trust levels.</span></li>
+      <li><b>One decision log</b><span>Every allow and deny with the human, the agent, the action, and the reason. The audit trail for code your agents wrote.</span></li>
+    </ol>
+    <p>Hosted, customer-controlled, or fully on-premises for an air-gapped dark factory. Start with one team, tune on real blocks and approvals, then expand.</p>
+    <div class="acts">
+      <a class="btn btn-go" href="https://www.permit.io/software-factory-security">Explore Software Factory Security</a>
+      <a class="btn btn-line" href="https://www.permit.io/blog">Read the blueprint</a>
+    </div>
+  </div>
+</section>
+
+<section class="parch models" aria-labelledby="models-h">
+  <div class="wrap">
+    <h2 id="models-h" class="sec-h">RBAC, ABAC, and ReBAC. One check API.</h2>
+    <p class="intro">Fine-grained authorization is a set of models, not a roles table. Start with RBAC, add attributes when context matters, model relationships when the graph matters. Humans, services, and agents hit the same policy engine.</p>
+    <div class="three">
+      <div><h3>RBAC</h3><p>Role-based access. Roles mapped to actions on resource types. Start here, then layer tenancy, conditions, and relationships without changing your check API.</p></div>
+      <div><h3>ABAC</h3><p>Attribute-based access.</p></div>
+      <div><h3>ReBAC</h3><p>Relationship-based access.</p></div>
+    </div>
+    <div class="policy">
+      <blockquote><small>Example policy</small>“Banker can Approve Loan”</blockquote>
+      <div>
+        <p>When an agent calls a tool, it is still a subject, an action, and a resource. MCP Gateway applies the same RBAC, ABAC, and ReBAC policies at the edge — it does not invent a second permission system.</p>
+        <div class="acts"><a class="btn btn-line" href="https://docs.permit.io/">Start with RBAC</a><a class="more" href="https://app.permit.io/">Open the policy editor</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="infra" aria-labelledby="infra-h">
+  <div class="wrap">
+    <h2 id="infra-h" class="sec-h">Authorization as infrastructure</h2>
+    <div class="cols">
+      <ul>
+        <li><b><span class="tag" aria-hidden="true"></span>Policy UI + policy as code</b><span>The whole team can edit permissions; Git still owns the source of truth.</span></li>
+        <li><b><span class="tag" aria-hidden="true"></span>Local PDP</b><span>OPA or Cedar in your VPC, updated by OPAL, decisions next to the workload.</span></li>
+        <li><b><span class="tag" aria-hidden="true"></span>Any model</b><span>RBAC, ABAC, and ReBAC in one engine — not three products to stitch together.</span></li>
+        <li><b><span class="tag" aria-hidden="true"></span>Any subject</b><span>Users, services, and agents evaluated with the same check API.</span></li>
+      </ul>
+      <img src="assets/miniature.webp" width="1400" height="788" alt="An isometric miniature of a walled stone town with towers, the Akita standing in its courtyard." loading="lazy">
+    </div>
+    <p class="plane">Permit.io is the control, data, and enforcement plane — not a dashboard in front of someone else’s PDP. Author policy in the editor or Git, keep users, roles, and relationships in the graph, and enforce every check locally. Same stack for the software you already ship and the agents you add to it.</p>
+    <a class="more" href="https://docs.permit.io/">Read the architecture</a>
+  </div>
+</section>
+
+<section class="road" aria-labelledby="road-h">
+  <picture><img src="assets/four-gates.webp" width="1536" height="1024" alt="Night over the walled town: one lantern-lit road runs from the outer gate over a drawbridge to the great hall and a vault door under the keep. An Akita stands watch at each checkpoint, and a glowing violet figure walks the road." loading="lazy"></picture>
+  <div class="wrap">
+    <h2 id="road-h" class="sec-h">The same policies follow agents to every tool they call.</h2>
+    <p class="sub">Put the MCP Gateway URL in front of an upstream server and enforce the same RBAC, ABAC, and ReBAC graph you already use in APIs and data. One policy plane — session, service, row.</p>
+    <ol class="points" aria-label="One agent action, four enforcement points">
+      <li><b>MCP gateway</b><span>May this agent call this tool, with these arguments?</span><em>policy check</em></li>
+      <li><b>API gateway</b><span>May this delegated token reach this endpoint?</span><em>policy check</em></li>
+      <li><b>Application</b><span>May this user approve this record in this tenant?</span><em>policy check</em></li>
+      <li><b>Database</b><span>May this query read this column?</span><em>policy check</em></li>
+    </ol>
+    <p class="note">One agent action, four enforcement points: an AI agent, acting for a person. Each layer asks its own question of the same policy and the same identity. A prompt injection that slips past one check still meets the next.</p>
+    <div class="gad">
+      <div><h3>Gateway</h3><p>Identify the agent, bind human delegation, and authorize each tool call against policy — not a standing API key.</p></div>
+      <div><h3>Application</h3><p>Enforce the same fine-grained policy in APIs and services with a low-latency PDP next to the workload.</p></div>
+      <div><h3>Data</h3><p>Push the decision down to queries, rows, and columns so an allowed tool call still cannot over-read.</p></div>
+    </div>
+    <p class="close">The gateway applies the same fine-grained authorization as your APIs — RBAC, ABAC, and ReBAC on each tool call, not a second permission system.</p>
+    <div class="acts">
+      <a class="btn btn-go" href="https://app.permit.io/">Start building</a>
+      <a class="btn btn-line" href="https://www.permit.io/demo">Book a demo</a>
+      <a class="more" href="https://www.permit.io/demo">Talk with our engineers</a>
+    </div>
+  </div>
+</section>
+
+<section class="parch index" aria-label="Delegation, identity, teams and monitoring">
+  <div class="wrap grid">
+    <div>
+      <h2>Delegate access. Bind it to intent. Enforce it at runtime.</h2>
+      <p class="p">Agents are first-class subjects in the same policy model. You delegate a human’s permissions, scope them with attributes and relationships, and re-check every action — including when prompt injection tries to change the job.</p>
+      <dl>
+        <div><dt>Human delegation</dt><dd>Bring your own IdP. Grant an agent a subset of a user’s permissions — never a standing god key.</dd></div>
+        <div><dt>Scoped permissions</dt><dd>Map trust to real FGA: read-only exploration, a single tenant, a relationship on a record, a write that needs approval.</dd></div>
+        <div><dt>Intent check</dt><dd>Interrogate the agent at the gateway. If the requested action drifts from the delegated intent, deny it.</dd></div>
+        <div><dt>Runtime policy</dt><dd>Evaluate identity, attributes, relationships, and context at decision time — the same PDP path as any other request.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h2>Keep your IdP. Add authorization.</h2>
+      <p class="p">Authentication stays where it is. Permit.io is the missing layer: fine-grained authorization as a service — SDKs, CLI, Terraform, GitOps, and a PDP beside your code.</p>
+      <dl>
+        <div><dt>Distributed</dt><dd>Decisions happen in-VPC at the edge.</dd></div>
+        <div><dt>Fast</dt><dd>Low-latency decisions from a PDP running next to your services.</dd></div>
+        <div><dt>Flexible</dt><dd>RBAC, ABAC, and ReBAC out of the box.</dd></div>
+        <div><dt>Open</dt><dd>Built on OPA, Cedar, and OPAL.</dd></div>
+      </dl>
+      <p class="p">Works with your identity provider, gateways, APIs, cloud, and policy engines. Managed or self-hosted. Hybrid by design — including when the caller is an agent.</p>
+      <a class="more" href="https://docs.permit.io/">Read the docs</a>
+    </div>
+    <div>
+      <h2>Developers first. The rest of the company can finally help.</h2>
+      <dl>
+        <div><dt>Developers</dt><dd>SDKs, APIs, Terraform, GitOps, and a local PDP. Policy as code you can review in a pull request — including when the subject is an agent.</dd></div>
+        <div><dt>Architects</dt><dd>One authorization plane across apps, APIs, data, and MCP. RBAC, ABAC, and ReBAC without stitching point products.</dd></div>
+        <div><dt>Security &amp; IAM</dt><dd>Least privilege, human delegation, decision traces, and a path to AI features that does not bypass the policy you already wrote.</dd></div>
+        <div><dt>Product &amp; Ops</dt><dd>A no-code policy editor, embedded Elements, and approval flows so support and customers can manage access without a deploy.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h2>Watch the decisions, not just the logs</h2>
+      <dl>
+        <div><dt>Monitor</dt><dd>Agents that watch authorization decisions and audit logs.</dd></div>
+        <div><dt>Detect</dt><dd>Spot anomalies static roles miss — including agent drift.</dd></div>
+        <div><dt>Recommend</dt><dd>Propose tighter policies back into the same GitOps flow.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="parch stack" aria-labelledby="stack-h">
+  <div class="wrap inner">
+    <div>
+      <h2 id="stack-h" class="sec-h">Control, data, and enforcement in one stack</h2>
+      <p>Authorization is more than a yes/no. Permit.io is the control, data, and enforcement plane: you author policy in the editor or Git, users, roles, and relationships live in the graph, and a local PDP enforces every check — from the API call to the row, including the agent tool call in between.</p>
+      <p>One platform for application permissions and agent permissions. Same models. Same check. Same logs.</p>
+    </div>
+    <ul>
+      <li><span class="tag" aria-hidden="true"></span>RBAC, ABAC, and ReBAC</li>
+      <li><span class="tag" aria-hidden="true"></span>Policy as code</li>
+      <li><span class="tag" aria-hidden="true"></span>Embedded approval &amp; access UIs</li>
+      <li><span class="tag" aria-hidden="true"></span>Audit logs &amp; decision traces</li>
+      <li><span class="tag" aria-hidden="true"></span>Hybrid PDP deployment</li>
+      <li><span class="tag" aria-hidden="true"></span>Apps, APIs, agents, and data</li>
+    </ul>
+    <div class="around">
+      <h3>Elements, GitOps, and audit in one flow</h3>
+      <p>Embed user management, approval flows, and audit logs in your product. Manage policy in Git. Propagate every decision to the logger you already use.</p>
+    </div>
+  </div>
+</section>
+
+<section class="nexus" aria-labelledby="nexus-h">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <p class="label">Permit Nexus PDP</p>
+        <h2 id="nexus-h" class="sec-h">A distributed PDP for trillions of decisions.</h2>
+      </div>
+      <p>When agents multiply, so do permission checks. Nexus PDP is built on SurrealDB, NATS, and OPA, and deploys next to your enforcement points so decisions stay fast as your relationship graph grows.</p>
+    </div>
+    <div class="figs">
+      <div><b>5.6<small>ms</small></b><span>P99 for an RBAC check</span></div>
+      <div><b>11.3<small>ms</small></b><span>P99 for a three-hop ReBAC check</span></div>
+      <div><b>658<small>/s</small></b><span>RBAC checks on one 2 CPU pod</span></div>
+    </div>
+    <p class="method">Measured, server-side. One 2 CPU pod, measured October 2026. Full methodology in the benchmark docs.</p>
+    <ul>
+      <li><b>Relationships in a graph.</b>ReBAC data lives in an embedded on-disk graph store, so memory stays bounded as identities and relationships grow.</li>
+      <li><b>No network in the decision path.</b>Nexus runs beside the service that asks, so the check stays a local hop instead of a round trip.</li>
+      <li><b>Built for agent-scale traffic.</b>Every agent call is a permission check. Nexus is the PDP designed for trillions of decisions and billions of identities.</li>
+    </ul>
+    <div class="acts"><a class="more" href="https://docs.permit.io/">See the Nexus PDP benchmarks</a></div>
+  </div>
+</section>
+
+<section class="parch critical" aria-labelledby="crit-h">
+  <div class="wrap grid">
+    <div>
+      <h2 id="crit-h" class="sec-h">Trusted where access control is mission-critical</h2>
+      <p>From regulated workloads to high-scale product platforms, Permit.io is the authorization layer developers put in front of apps, APIs, and agents — without giving up speed, control, or where the PDP runs. Built for production scale, with every decision made next to your services.</p>
+    </div>
+    <ul>
+      <li><span class="tag" aria-hidden="true"></span>SOC 2 Type II</li>
+      <li><span class="tag" aria-hidden="true"></span>HIPAA / GDPR / CCPA</li>
+      <li><span class="tag" aria-hidden="true"></span>Low-latency PDP</li>
+      <li><span class="tag" aria-hidden="true"></span>Hybrid deployment</li>
+      <li><span class="tag" aria-hidden="true"></span>GitOps-ready</li>
+      <li><span class="tag" aria-hidden="true"></span>Fine-grained policy</li>
+      <li><span class="tag" aria-hidden="true"></span>Human-to-agent delegation</li>
+      <li><span class="tag" aria-hidden="true"></span>High availability</li>
+    </ul>
+  </div>
+</section>
+
+<section class="close-scene" aria-labelledby="close-h">
+  <img src="assets/portal.webp" width="1376" height="768" alt="The Akita stands in a great glowing gateway, looking out at a city at sunrise." loading="lazy">
+  <div class="wrap">
+    <h2 id="close-h">Never build permissions again</h2>
+    <p>Fine-grained authorization for your application, your APIs, and your agents. RBAC, ABAC, and ReBAC — as a service. Ship faster — without hiding access control in code.</p>
+    <div class="acts">
+      <a class="btn btn-go" href="https://app.permit.io/">Start building</a>
+      <a class="btn btn-line" href="https://www.permit.io/demo">Book a demo</a>
+      <a class="btn btn-line" href="https://www.permit.io/demo">Talk with our engineers</a>
+    </div>
+    <a class="docs" href="https://docs.permit.io/">Or explore the docs</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <a class="mark" href="https://www.permit.io/"><img src="assets/permit-logo.svg" alt="" width="76" height="107">Permit.io</a>
+        <p class="tagline">Runtime Access Control for the AI Era</p>
+      </div>
+      <ul class="social">
+        <li><a href="https://github.com/permitio">GitHub</a></li>
+        <li><a href="https://io.permit.io/slack">Slack</a></li>
+        <li><a href="https://x.com/permit_io">X</a></li>
+        <li><a href="https://www.youtube.com/@permitio">YouTube</a></li>
+        <li><a href="https://www.linkedin.com/company/permitio">LinkedIn</a></li>
+      </ul>
+    </div>
+    <nav aria-label="Footer">
+      <div><h2>Products</h2><ul><li><a href="https://www.permit.io/products">App and API Permissions</a></li><li><a href="https://www.permit.io/products">Nexus PDP</a></li><li><a href="https://www.permit.io/mcp-gateway">MCP Gateway</a></li><li><a href="https://www.permit.io/products">Coding Agents Gateway</a></li><li><a href="https://www.permit.io/software-factory-security">Software Factory Security</a></li><li><a href="https://www.permit.io/products">AI Access Control</a></li><li><a href="https://www.permit.io/products">Elements</a></li><li><a href="https://www.permit.io/pricing">Pricing</a></li></ul></div>
+      <div><h2>Solutions</h2><ul><li><a href="https://www.permit.io/solutions">Finance</a></li><li><a href="https://www.permit.io/solutions">Insurance</a></li><li><a href="https://www.permit.io/solutions">Healthcare</a></li><li><a href="https://www.permit.io/solutions">Government</a></li><li><a href="https://www.permit.io/solutions">Cybersecurity</a></li><li><a href="https://www.permit.io/solutions">RBAC</a></li><li><a href="https://www.permit.io/solutions">ABAC</a></li><li><a href="https://www.permit.io/solutions">ReBAC</a></li><li><a href="https://www.permit.io/solutions">PBAC</a></li><li><a href="https://www.permit.io/solutions">Access Control Compliance</a></li></ul></div>
+      <div><h2>Teams</h2><ul><li><a href="https://www.permit.io/solutions">Developers</a></li><li><a href="https://www.permit.io/solutions">Security</a></li><li><a href="https://www.permit.io/solutions">Compliance</a></li><li><a href="https://www.permit.io/solutions">Identity</a></li><li><a href="https://www.permit.io/solutions">Product</a></li></ul></div>
+      <div><h2>Developers</h2><ul><li><a href="https://docs.permit.io/">Docs</a></li><li><a href="https://docs.permit.io/">Policy Engine</a></li><li><a href="https://docs.permit.io/">Audit Logs</a></li><li><a href="https://docs.permit.io/">CLI</a></li><li><a href="https://github.com/permitio">Open Source</a></li><li><a href="https://status.permit.io/">Service Status</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="https://www.permit.io/blog">Blog</a></li><li><a href="https://www.permit.io/blog">AI Access Control Center</a></li><li><a href="https://www.permit.io/customers">Customers</a></li><li><a href="https://www.permit.io/blog">Videos</a></li><li><a href="https://www.permit.io/blog">FAQ's</a></li></ul></div>
+      <div><h2>Company</h2><ul><li><a href="https://www.permit.io/about">About</a></li><li><a href="https://www.permit.io/trust">Trust Center</a></li><li><a href="https://www.permit.io/demo">Contact sales</a></li><li><a href="https://io.permit.io/slack">Community Slack</a></li><li><a href="https://www.permit.io/about">Email</a></li><li><a href="https://www.permit.io/privacy-policy">Privacy Policy</a></li><li><a href="https://www.permit.io/terms">Terms &amp; Conditions</a></li></ul></div>
+    </nav>
+    <ul class="legal">
+      <li>SOC 2 Type II attested</li><li>HIPAA BAA available</li><li>GDPR</li><li>CCPA</li><li>CNCF Silver Member</li>
+    </ul>
+    <p class="copy">© 2026 Permit Inc.</p>
+    <p class="concept">Unofficial concept. Two scenes on this page (the gate at dusk and the night road) are generated in the style of Permit’s own illustrations and await the owner’s approval.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,88 @@
+/* Hallmark · shape: the owner's page, kept · genre: editorial · theme: custom · job: visit (fetch one official document) · idea: "The page stays exactly what it is, sixteen even links under the owner's typed name, and now works on a phone." · vibe: "the owner's page, unchanged in voice and volume"
+ * paper: #ffffff · ink: #000080 · accent: #800080 (links) · display: system serif (Times New Roman) · body: system serif · hero: the owner's masthead over the owner's sixteen links, no emphasis · nav: none, the list is the navigation · footer: the owner's comment line, disclaimer and copyright · imagery: none (the captured GEICO gif only) · signature: the refusal itself, carried
+ * brand: Berkshire Hathaway (from the fetched home page HTML attributes, 10 Dec 2026) · surface: absolute · copy: verbatim · contrast: pass · fold: pass · route: restraint, project's own system, Hallmark lint as outside check · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V2 · weakest: V, by design the page is the current page; the variety the ledger wants was spent in the sketches (B, C) and refused for the subject */
+/* Hallmark · waive 7b · bgcolor="#ffffff" on the live page's body tag · white is the owner's own paper, kept equity, not a default */
+/* Hallmark · waive 49b · the 16 labels are the owner's document titles, carried verbatim · wrapping them is right; shortening them would edit the owner's words (builders.md precedence) */
+/* Hallmark · waive 75 · line-height 1.15 is the browser default the live page has always rendered with · titles are links of one to three lines, not running prose; the comment paragraph is set at 1.35 */
+/* Hallmark · waive 79 · the gate reads the masthead as the hero; the owner's list starts 30px under it and fills the screen to y 540 · the space below is where the owner's page ends; filling it would add content */
+/* Hallmark · dismissed F1 · straight apostrophes are in the owner's titles as published; curling them edits the owner's words on an official page */
+/* Hallmark · dismissed 58 · copy: verbatim; 176 words on the first screen are the owner's sixteen titles and dates, an index, not prose */
+/* Hallmark · dismissed 77 · the live page is one list, one ad and a footer; adding sections would invent content */
+/* Hallmark · answered F23 · no meta description: the live page has none, and writing one would put words in the owner's mouth */
+
+:root {
+  --color-paper: #ffffff;
+  --color-ink: #000080;      /* body text="#000080" */
+  --color-link: #800080;     /* body link="#800080" */
+  --color-visited: #e00000;  /* body vlink="#ff0000" (4.0:1), darkened to the nearest red at AA (5.0:1) */
+  --color-rule: #9a9a9a;
+  --color-rule-light: #eeeeee; /* the lower edge of the browser's default inset rule */
+  --font-serif: "Times New Roman", Tinos, "Liberation Serif", Times, serif;
+  --size-1: 13px;            /* font size=2, and the raised size=1 */
+  --size-body: 16px;
+  --size-4: 18px;            /* font size=4 */
+  --size-6: 32px;            /* font size=6 */
+}
+
+html, body { overflow-x: clip; }
+body {
+  margin: 0;
+  padding: 8px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: var(--size-body);
+  line-height: 1.15;
+}
+a { color: var(--color-link); }
+a:visited { color: var(--color-visited); }
+a:active { color: var(--color-visited); }   /* the old browser default: a link turns red as it is pressed */
+a:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+::selection { background: var(--color-ink); color: var(--color-paper); }
+
+hr { border: 0; border-top: 1px solid var(--color-rule); border-bottom: 1px solid var(--color-rule-light); margin: 8px 0; }
+
+/* The masthead: the owner's construction, two sizes of bold capitals */
+.mast { text-align: center; font-weight: 700; margin: 8px 0 0; }
+.wm { margin: 0; font-size: var(--size-4); font-weight: 700; line-height: 1.1; overflow-wrap: break-word; min-width: 0; }
+.wm .c { font-size: var(--size-6); }
+.wm .inc { font-size: var(--size-1); }
+.addr { display: block; font-size: var(--size-1); line-height: 1.25; }
+.official { display: block; font-size: var(--size-body); line-height: 1.3; }
+
+/* The list: the owner's table, row by row, left then right */
+.reg { list-style: disc; width: 90%; margin: 20px auto 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.reg li { margin: 0 24px 8px 40px; min-height: 44px; }
+.reg a { padding: 4px 0; }            /* hit area to 24px+ without moving the text */
+.upd { display: block; font-size: var(--size-1); margin-top: 2px; }
+
+.ad { text-align: center; font-size: var(--size-1); line-height: 1.3; margin: 16px 0; }
+.ad a { padding: 8px 0; }
+.ad img { display: inline-block; vertical-align: bottom; }
+.note { font-size: var(--size-1); line-height: 1.35; margin: 16px 0; }
+.foot { font-size: var(--size-1); margin: 16px 0; }
+.foot p { margin: 0 0 12px; }
+.foot a { padding: 8px 0; }
+
+@media (max-width: 700px) {
+  body { padding: 8px 24px; }  /* padding, not margin: the hung bullets must sit inside the clip */
+  .reg { grid-template-columns: minmax(0, 1fr); width: auto; margin-top: 16px; }
+  /* bullets hang in the margin, so every title starts on the rule's left edge */
+  .reg li { margin: 0 0 12px 0; min-height: 0; font-size: 17px; line-height: 1.3; }
+  .reg a { padding: 4px 0; }
+}
+@media (max-width: 340px) {
+  .wm { font-size: 16px; }
+  .wm .c { font-size: 28px; }
+}
+
+@media print {
+  body { padding: 0; }
+  .reg { width: auto; }
+  .reg li { min-height: 0; margin-bottom: 8px; }
+  .reg a::after { content: " (" attr(href) ")"; font-size: 9pt; color: var(--color-ink); text-decoration: none; word-break: break-all; }
+  .reg a, .reg a:visited { color: var(--color-link); }
+}
+.lost { font-weight: 400; }

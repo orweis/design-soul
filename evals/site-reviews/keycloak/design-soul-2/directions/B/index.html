@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sketch B: Open Source, cut from the facets</title>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;500;900&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:oklch(21% .015 260);--paper:oklch(96.5% .004 250);--font-d:"Red Hat Display",sans-serif;--font-t:"Red Hat Text",sans-serif}
+*{box-sizing:border-box;margin:0}html,body{overflow-x:clip}
+body{font-family:var(--font-t);color:var(--ink);background:var(--paper)}
+nav{display:flex;align-items:center;gap:28px;padding:18px clamp(20px,4vw,64px)}
+nav img{height:34px}nav ul{display:flex;gap:26px;list-style:none;padding:0;margin-left:auto;font-size:17px}nav a{color:var(--ink);text-decoration:none}
+.hero{padding:clamp(8px,3vh,40px) clamp(20px,4vw,64px) 0;min-height:calc(100svh - 70px);display:flex;flex-direction:column}
+.big{font-family:var(--font-d);font-weight:900;font-size:clamp(84px,19.5vw,300px);line-height:.86;letter-spacing:-.045em;
+ background:url(assets/facets.svg) center/cover;-webkit-background-clip:text;background-clip:text;color:transparent}
+.big span{display:block}
+.under{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end;margin-top:clamp(16px,3vh,36px)}
+h1{font-family:var(--font-d);font-weight:900;font-size:clamp(30px,4vw,60px);line-height:1;letter-spacing:-.02em}
+.lede{font-size:20px;line-height:1.45;max-width:36ch}
+.act{display:flex;gap:14px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;height:50px;padding:0 26px;border-radius:4px;font:500 18px var(--font-t);text-decoration:none;border:2px solid var(--ink)}
+.p{background:var(--ink);color:var(--paper)}.q{color:var(--ink)}
+@media (max-width:700px){nav ul{display:none}.under{grid-template-columns:1fr;gap:16px}}
+</style></head><body>
+<nav><img src="assets/logo.svg" alt="Keycloak"><ul><li><a href="#">Guides</a></li><li><a href="#">Docs</a></li><li><a href="#">Downloads</a></li><li><a href="#">Community</a></li><li><a href="#">Blog</a></li></ul></nav>
+<section class="hero">
+<p class="big" aria-hidden="true"><span>Open</span><span>Source</span></p>
+<div class="under">
+<h1><span class="sr" style="position:absolute;left:-9999px">Open Source </span>Identity and Access Management</h1>
+<div><p class="lede">Add authentication to applications and secure services with minimum effort.</p>
+<div class="act"><a class="btn p" href="#">Get Started</a><a class="btn q" href="#">Download</a></div></div>
+</div>
+</section>
+</body></html>

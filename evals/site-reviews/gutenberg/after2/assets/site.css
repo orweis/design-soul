@@ -1,0 +1,168 @@
+/* Hallmark · shape: the reading hall · genre: editorial · theme: custom · job: read (find a free book) · idea: "You stand in the library: a reading hall drawn in the logo's own engraving manner, with the real shelf running across its floor from No. 1 (1971) to No. 80012 (Dec 3, 2026)." · vibe: "a volunteers' library hall, engraved, earnest, open"
+ * paper: oklch(92.9% 0.016 227) the logo's own ground · accent: oklch(76.4% 0.113 86.2) gilt, on cloth only; oklch(50.8% 0.077 223.6) link and focus blue · display: Alegreya 800 · body: Alegreya Sans · hero: the owner's h1 inside a full-bleed engraved hall, search and the volunteers' slip under it, the real shelf of covers along the foot from No. 1 to No. 80012 · nav: the live blue bar with a larger logo tile, About as a disclosure, PayPal and Donate · footer: the owner's link lists on paper-2, closing on the latest eBook number on a gilt label · imagery: two generated line engravings in the logo's manner (hall, shelf; illustrative, owner approval needed), the site's own covers, captured · signature: the engraved hall with the numbered shelf of real books
+ * axes: light/humanist-serif/chromatic-yellow · posture: index-first · contrast: pass · fold: pass · brand: Project Gutenberg (colours from live CSS and pixels, round 1 spec 2026-12-10) · copy: verbatim · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: H, the hero image is generated and the owner has never used a picture; a plain paper fallback is specified and the real covers carry the facts */
+/* Hallmark · waive 49b · the wrapping links are the book title "Corografia portugueza e descripçam topografica do famoso reyno de Portugal" and the footer label "Permissions, copyright, licensing, and trademark information" · both are the owner's words (a catalogue title and a legal link), carried verbatim */
+/* Hallmark · dismissed 42 · the footer is the owner's own five link groups in three columns (Useful Links; Monthly Newsletter and Audio Books; Social Media and Feeds), closing on the latest eBook number, as named in the stamp */
+/* Hallmark · dismissed 47c · the hall and shelf plates extend the subject's own press engraving (its logo), a kept asset; Design Soul rule 9 and builders.md: kept equity and an illustrated world outrank the spent list */
+@import url("./tokens.css");
+@import url("./base.css");
+
+body { font-size: 1.125rem; line-height: 1.5; }
+a { color: var(--color-ink); }
+a:hover { color: var(--color-accent); }
+.num { font-variant-numeric: lining-nums tabular-nums; }
+
+/* ---------- bar: the live site's blue bar and logo tile, the logo larger ---------- */
+.bar { background: var(--color-bar); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; position: relative; z-index: var(--z-raised); }
+.bar .logo { display: block; background: var(--color-paper); }
+.bar .logo img { width: 216px; height: 135px; object-fit: cover; }
+.bar nav { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); padding: var(--space-xs) var(--space-lg); font-weight: 700; align-items: center; }
+.bar nav > a, .bar summary { text-decoration: none; padding: var(--space-2xs) 0; min-height: 44px; display: inline-flex; align-items: center; }
+.bar nav > a:hover, .bar summary:hover { text-decoration: underline; color: var(--color-ink); }
+.bar details { position: relative; }
+.bar summary { cursor: pointer; list-style: none; }
+.bar summary::-webkit-details-marker { display: none; }
+.bar summary::after { content: "\00a0▾"; }
+.bar details[open] summary::after { content: "\00a0▴"; }
+.bar details ul { position: absolute; z-index: var(--z-dropdown); top: 100%; left: 0; margin: 0; padding: var(--space-xs) 0; list-style: none; background: var(--color-paper-3); border: 1px solid var(--color-rule); min-width: 15rem; font-weight: 400; }
+.bar details li a { display: block; padding: var(--space-2xs) var(--space-md); text-decoration: none; }
+.bar details li a:hover { background: var(--color-paper); }
+.bar :focus-visible { outline-color: var(--color-ink); }
+.give { display: flex; gap: var(--space-xs); align-items: center; padding: 0 var(--space-lg); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--space-md); border: 2px solid var(--color-ink); background: var(--color-ink); color: var(--color-paper-3); font-weight: 800; text-decoration: none; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-ink-2); color: var(--color-paper-3); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; transform: none; }
+.btn.pill { background: var(--color-paper-3); color: var(--color-ink); border-radius: var(--radius-pill); font-style: italic; }
+.btn.pill:hover { background: var(--color-paper); color: var(--color-ink); }
+
+/* ---------- the hall ---------- */
+.hall { position: relative; display: flex; flex-direction: column; min-height: max(680px, calc(100svh - 135px)); background: var(--color-paper); isolation: isolate; }
+.hall-picture { position: absolute; inset: 0; z-index: -2; }
+.hall-picture img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 34%; }
+.hall::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, color-mix(in oklab, var(--color-paper) 88%, transparent) 0%, color-mix(in oklab, var(--color-paper) 70%, transparent) 42%, color-mix(in oklab, var(--color-paper) 0%, transparent) 64%); }
+.hall-words { display: flex; flex-direction: column; align-items: center; text-align: center; padding: var(--space-2xl) var(--gutter) var(--space-xl); }
+.hall h1 { font-size: clamp(2.5rem, 4.4vw + 0.4rem, 4.6rem); line-height: 0.98; font-weight: 800; letter-spacing: -0.012em; max-width: 16ch; color: var(--color-ink); }
+.lede { font-size: var(--text-lead); margin-top: var(--space-sm); font-weight: 700; }
+.search { display: flex; margin-top: var(--space-lg); width: min(36rem, 100%); }
+.search input { flex: 1; min-width: 0; min-height: 52px; padding: 0 var(--space-md); border: 2px solid var(--color-ink); border-right: 0; background: var(--color-paper-3); color: var(--color-ink); font-size: 1.25rem; }
+.search input::placeholder { color: var(--color-muted); }
+.search input:focus-visible { outline-offset: 0; }
+.search .btn { min-height: 52px; font-size: 1.25rem; padding: 0 var(--space-lg); }
+.slip { margin-top: var(--space-md); max-width: 36rem; background: var(--color-paper-3); border: 1px solid var(--color-ink); padding: var(--space-xs) var(--space-md); font-size: 1rem; text-align: left; }
+.slip strong { font-weight: 800; }
+
+/* the shelf along the foot of the hall: No. 1 at the left end, the newest at the right */
+.shelf { margin-top: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(var(--space-xl), 2fr) repeat(10, minmax(0, 1fr)); align-items: end; gap: 0 var(--space-sm); padding: 0 var(--gutter); background: linear-gradient(to bottom, transparent calc(100% - 46px), var(--color-cloth) calc(100% - 46px)); }
+.book { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.book a { display: block; width: 100%; }
+.book img { width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; background: var(--color-cloth); box-shadow: 0 1px 0 var(--color-cloth-2); transition: transform var(--dur-short) var(--ease-out); }
+.book a:hover img, .book a:focus-visible img { transform: translateY(-8px); }
+.shelf .book a:focus-visible { outline-color: var(--color-ink); outline-offset: 4px; }
+.tag { display: inline-block; background: var(--color-cloth-2); color: var(--color-gilt); font-weight: 800; font-size: 0.9375rem; line-height: 1.2; padding: var(--space-2xs) var(--space-xs); }
+.shelf .tag { margin-block: var(--space-xs) var(--space-sm); white-space: nowrap; }
+.shelf .end .tag { font-size: 1.0625rem; text-align: center; }
+.shelf .end .when { display: block; font-weight: 400; font-size: 0.8125rem; color: var(--color-on-cloth); }
+.shelf .end.first { margin-right: 0; }
+
+/* ---------- section heads ---------- */
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-xs) var(--space-lg); border-top: 2px solid var(--color-ink); padding-top: var(--space-sm); margin-bottom: var(--space-lg); }
+.head h2, .project h2, .volunteer h2 { font-size: var(--text-section); line-height: 1; font-weight: 800; }
+.more { font-weight: 700; }
+
+/* ---------- New Releases: a numbered list ---------- */
+.releases { padding-block: var(--space-4xl) var(--space-3xl); }
+.list { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: var(--gap-columns); }
+.list li { break-inside: avoid; display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--space-md); align-items: baseline; padding: var(--space-sm) 0; border-bottom: 1px solid var(--color-rule); }
+.list .tag { justify-self: start; }
+.list a { font-weight: 700; }
+
+/* ---------- Most Popular: the cloth bay ---------- */
+.popular { background: var(--color-cloth); color: var(--color-on-cloth); padding-block: var(--space-2xl) var(--space-3xl); }
+.popular .head { border-top-color: var(--color-gilt); }
+.popular a { color: var(--color-on-cloth); }
+.popular a:focus-visible { outline-color: var(--color-focus-on-cloth); }
+.bay { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); }
+.bay .book { align-items: stretch; }
+.bay a { text-decoration: none; display: flex; flex-direction: column; }
+.bay .tag { align-self: flex-start; margin-top: var(--space-sm); background: var(--color-cloth-2); }
+.bay .t { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; line-height: 1.15; margin-top: var(--space-xs); }
+.bay .a { font-size: 1rem; }
+.bay a:hover .t { text-decoration: underline; }
+
+/* ---------- Main Categories: a typeset list ---------- */
+.cats { padding-block: var(--space-4xl) var(--space-3xl); }
+.cats ul { list-style: none; margin: 0; padding: 0; columns: 3; column-gap: var(--gap-columns); }
+.cats li { break-inside: avoid; border-bottom: 1px solid var(--color-rule); }
+.cats a { display: block; padding: var(--space-sm) 0; font-family: var(--font-display); font-weight: 700; font-size: var(--text-title); text-decoration: none; }
+.cats a:hover { text-decoration: underline; }
+
+/* ---------- Project Gutenberg: the owner's check list ---------- */
+.project { background: var(--color-paper-2); padding-block: var(--space-3xl); }
+.project-in { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--gap-columns); align-items: start; }
+.checks { list-style: none; margin: var(--space-lg) 0 0; padding: 0; font-size: 1.25rem; }
+.checks li { position: relative; padding: var(--space-xs) 0 var(--space-xs) 2.25rem; }
+.checks li::before { content: "✓"; position: absolute; left: 0; top: var(--space-xs); font-weight: 800; color: var(--color-accent); font-size: 1.4rem; line-height: 1.2; }
+.checks strong { font-weight: 800; }
+.stickers { background: var(--color-paper-3); border: 2px solid var(--color-ink); padding: var(--space-lg); margin-top: var(--space-2xl); }
+.stickers p { font-family: var(--font-display); font-weight: 800; font-size: var(--text-2xl); line-height: 1.1; margin-bottom: var(--space-md); }
+
+/* ---------- How to Help, with the shelf plate ---------- */
+.volunteer { padding-block: var(--space-3xl); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap-columns); align-items: center; }
+.engraving { margin: 0; }
+.engraving img { width: 100%; height: auto; mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, black 62%, transparent 100%); mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, black 62%, transparent 100%); }
+.volunteer .big { font-family: var(--font-display); font-weight: 700; font-size: var(--text-xl); line-height: 1.3; margin-top: var(--space-md); max-width: 30ch; }
+.volunteer h3 { font-size: var(--text-xl); margin-top: var(--space-xl); }
+.plain { list-style: none; margin: var(--space-sm) 0 0; padding: 0; }
+.plain li { padding: var(--space-2xs) 0; }
+
+/* ---------- footer ---------- */
+footer { background: var(--color-paper-2); padding-block: var(--space-2xl) var(--space-lg); border-top: 2px solid var(--color-ink); }
+footer .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
+footer h2 { font-size: var(--text-lg); font-weight: 800; }
+footer h2.next { margin-top: var(--space-lg); }
+footer .plain { font-size: 1rem; }
+.latest { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-top: var(--space-2xl); padding-top: var(--space-md); border-top: 1px solid var(--color-rule); }
+.latest .tag { color: var(--color-gilt); text-decoration: none; }
+.latest .tag:hover { text-decoration: underline; }
+.legal { list-style: none; margin: var(--space-md) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); font-size: 1rem; }
+
+/* ---------- narrower ---------- */
+@media (max-width: 75rem) {
+  .shelf { grid-template-columns: minmax(0, 1fr) minmax(var(--space-lg), 1fr) repeat(6, minmax(0, 1fr)); }
+  .shelf .book.mid { display: none; }
+  .shelf .book.mid:nth-last-child(-n+6) { display: flex; }
+}
+@media (max-width: 60rem) {
+  .bar { grid-template-columns: auto minmax(0, 1fr); }
+  .bar nav { grid-column: 1 / -1; grid-row: 2; background: var(--color-paper); justify-content: center; }
+  .give { justify-self: end; }
+  .bay { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cats ul { columns: 2; }
+  .project-in, .volunteer { grid-template-columns: minmax(0, 1fr); }
+  .stickers { margin-top: 0; }
+  footer .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 40rem) {
+  .bar .logo img { width: 160px; height: 100px; }
+  .bar nav { gap: 0 var(--space-md); font-size: 1rem; padding: var(--space-2xs) var(--space-sm); }
+  .give { padding: 0 var(--space-sm); gap: var(--space-2xs); }
+  .give .btn { padding: 0 var(--space-sm); }
+  .hall { min-height: 0; }
+  .hall-words { padding-top: var(--space-lg); }
+  .hall::before { background: linear-gradient(to bottom, color-mix(in oklab, var(--color-paper) 90%, transparent) 0%, color-mix(in oklab, var(--color-paper) 75%, transparent) 55%, color-mix(in oklab, var(--color-paper) 0%, transparent) 80%); }
+  .slip { font-size: 0.9375rem; }
+  .shelf { grid-template-columns: minmax(0, 1fr) var(--space-sm) repeat(3, minmax(0, 1fr)); gap: 0 var(--space-xs); margin-top: var(--space-md); }
+  .shelf .book.mid { display: none !important; }
+  .shelf .tag { font-size: 0.8125rem; padding: var(--space-3xs) var(--space-2xs); }
+  .shelf .end .tag { font-size: 0.875rem; }
+  .list { columns: 1; }
+  .bay { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cats ul { columns: 1; }
+  footer .cols { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book a:hover img, .book a:focus-visible img { transform: none; }
+}

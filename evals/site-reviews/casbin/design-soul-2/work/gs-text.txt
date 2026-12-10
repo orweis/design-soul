@@ -1,0 +1,323 @@
+Get Started | Apache Casbin (Incubating)
+https://casbin.apache.org/docs/get-started/
+
+Skip to main content
+Apache Casbin
+Docs
+Download
+Plugins
+Authorization Models
+GUI Policy Editor
+Blog
+ASF
+Help
+English
+Search
+Ctrl
+K
+Apache Casbin
+Download
+Basics
+Overview
+Get Started
+How It Works
+Tutorials
+Guides
+RBAC in Go with Gin
+RBAC in Node.js with Express
+RBAC in Python with FastAPI
+RBAC in Java with Spring Boot
+RBAC in NestJS
+RBAC in Rust with Axum
+gRPC Authorization in Go
+ABAC in Go
+ABAC in Node.js with Express
+ABAC in Python with Flask
+Authorization for AI Agents and MCP Tools
+Whitepapers
+Zero Trust Authorization for AI Agents
+Access Control Models
+Choosing a Model
+Supported Models
+Model Syntax
+Effector
+Functions
+RBAC
+RBAC
+RBAC with Pattern
+RBAC with Domains
+RBAC with Conditions
+RBAC vs. RBAC96
+ReBAC
+ABAC
+PBAC
+MAC
+BLP
+Biba Integrity Model: No Read Down, No Write Up
+What is LBAC? Lattice-Based Access Control in Casbin
+OrBAC
+Priority Model
+What is Usage Control (UCON)? Continuous Authorization
+Super Administrator in Casbin: Bypass Policy Checks
+Storage
+Model Storage
+Policy Storage
+Loading Policy Subsets
+Use Cases
+Data Permissions
+Nested Organizations
+List Filtering
+Menu Permissions
+Plugins
+Enforcers
+Adapters
+Watchers
+Dispatchers
+Role Managers
+Middleware
+Kong Authorization
+GraphQL Middleware
+Cloud Native
+API
+API Overview
+Management API
+RBAC API
+RBAC with Domains API
+RBAC with Conditions API
+Role Manager API
+Advanced Usage
+Production Deployment
+Multithreading
+Benchmarks
+Performance Optimization
+Kubernetes Admission Webhook
+Envoy (Service Mesh Authorization)
+Management
+Admin Portal
+Casbin Service
+Command-line Tools
+Logging & Error Handling
+Frontend Integration
+Editors & Tools
+Online Editor
+IDE Plugins
+Comparisons
+Casbin vs. OpenFGA
+Casbin vs. Open Policy Agent (OPA)
+Casbin vs. CASL
+Casbin vs. Cedar
+About & More
+Adopters
+Contributing
+Privacy Policy
+Terms of Service
+BasicsGet Started
+Get Started
+
+New to Casbin? Read what Casbin is, then choose a model: RBAC, ABAC, ReBAC, or compare all access control models.
+
+Installation​
+go get github.com/casbin/casbin/v3
+
+MIGRATING FROM V2 TO V3
+
+If you're upgrading from Casbin v2 to v3, update your import paths from github.com/casbin/casbin/v2 to github.com/casbin/casbin/v3. This applies to all subpackages as well (e.g., v2/model becomes v3/model).
+
+For Go modules, run:
+
+go get -u github.com/casbin/casbin/v3
+
+
+Then update all imports in your code from /v2 to /v3.
+
+Create a Casbin Enforcer​
+
+Casbin relies on configuration files to specify the access control model.
+
+You need two configuration files: model.conf and policy.csv. The model file defines your access control model; the policy file holds the permission rules. In practice you work with a single component—the Enforcer—which loads both files when it is created.
+
+To create an Enforcer, provide a Model and an Adapter.
+
+Casbin provides a FileAdapter that you can use. See Adapter for more information.
+
+Example using a Model file with the default FileAdapter:
+import "github.com/casbin/casbin/v3"
+
+
+
+e, err := casbin.NewEnforcer("path/to/model.conf", "path/to/policy.csv")
+
+Example using Model text with an alternative Adapter:
+import (
+
+    "log"
+
+
+
+    "github.com/casbin/casbin/v3"
+
+    "github.com/casbin/casbin/v3/model"
+
+    xormadapter "github.com/casbin/xorm-adapter/v2"
+
+    _ "github.com/go-sql-driver/mysql"
+
+)
+
+
+
+// Initialize a Xorm adapter with MySQL database.
+
+a, err := xormadapter.NewAdapter("mysql", "mysql_username:mysql_password@tcp(127.0.0.1:3306)/")
+
+if err != nil {
+
+    log.Fatalf("error: adapter: %s", err)
+
+}
+
+
+
+m, err := model.NewModelFromString(`
+
+[request_definition]
+
+r = sub, obj, act
+
+
+
+[policy_definition]
+
+p = sub, obj, act
+
+
+
+[policy_effect]
+
+e = some(where (p.eft == allow))
+
+
+
+[matchers]
+
+m = r.sub == p.sub && r.obj == p.obj && r.act == p.act
+
+`)
+
+if err != nil {
+
+    log.Fatalf("error: model: %s", err)
+
+}
+
+
+
+e, err := casbin.NewEnforcer(m, a)
+
+if err != nil {
+
+    log.Fatalf("error: enforcer: %s", err)
+
+}
+
+Check Permissions​
+
+Add an enforcement check in your code immediately before the resource is accessed:
+
+sub := "alice" // the user that wants to access a resource.
+
+obj := "data1" // the resource that is going to be accessed.
+
+act := "read" // the operation that the user performs on the resource.
+
+
+
+ok, err := e.Enforce(sub, obj, act)
+
+
+
+if err != nil {
+
+    // handle err
+
+}
+
+
+
+if ok == true {
+
+    // permit alice to read data1
+
+} else {
+
+    // deny the request, show an error
+
+}
+
+
+
+// You could use BatchEnforce() to enforce some requests in batches.
+
+// This method returns a bool slice, and this slice's index corresponds to the row index of the two-dimensional array.
+
+// e.g. results[0] is the result of {"alice", "data1", "read"}
+
+results, err := e.BatchEnforce([][]interface{}{{"alice", "data1", "read"}, {"bob", "data2", "write"}, {"jack", "data3", "read"}})
+
+
+Casbin provides APIs for runtime permission management. For instance, you can retrieve all roles assigned to a user:
+
+roles, err := e.GetRolesForUser("alice")
+
+
+For more examples, see Management API and RBAC API. You can also browse the test cases in each language repository.
+
+Edit this page
+Previous
+Overview
+Next
+How It Works
+
+Comments are powered by giscus and GitHub Discussions. They load from giscus.app and GitHub only after you click the button below.
+
+Show comments
+Installation
+GraalVM Native Image Support
+Create a Casbin Enforcer
+Check Permissions
+Docs
+Download
+Getting Started
+Management API
+RBAC API
+Middlewares
+Community
+Discord
+Stack Overflow
+Google Groups
+More
+Casbin
+20.5k
+jCasbin
+2.7k
+Node-Casbin
+2.9k
+PHP-Casbin
+1.3k
+PyCasbin
+1.8k
+Casbin.NET
+1.3k
+Casbin-CPP
+258
+Casbin-RS
+1.2k
+Follow @casbinHQ
+Privacy Policy
+Terms of Service
+
+Apache Casbin (Incubating) is an effort undergoing incubation at The Apache Software Foundation (ASF), sponsored by the Apache Incubator. Incubation is required of all newly accepted projects until a further review indicates that the infrastructure, communications, and decision making process have stabilized in a manner consistent with other successful ASF projects. While incubation status is not necessarily a reflection of the completeness or stability of the code, it does indicate that the project has yet to be fully endorsed by the ASF.
+
+Copyright © 2026 The Apache Software Foundation, Licensed under the Apache License, Version 2.0.
+
+Apache, the names of Apache projects, and the feather logo are either registered trademarks or trademarks of the Apache Software Foundation in the United States and/or other countries. All other marks mentioned may be trademarks or registered trademarks of their respective owners.

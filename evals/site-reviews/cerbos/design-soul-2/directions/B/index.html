@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sketch B: the gate, staged</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f8f0e1;--ink:#1b1c1e;--yellow:#ffc11e;--amber:#77520a;--allow:#1f6b3a;--deny:#a3261b;--font:"Rubik",sans-serif}
+*{box-sizing:border-box}html,body{margin:0;overflow-x:clip}body{background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--font)}
+.bar{background:var(--ink);color:var(--paper);text-align:center;font-size:14px;padding:8px 16px}.bar a{color:var(--yellow)}
+nav{display:flex;align-items:center;gap:24px;padding:14px 48px;max-width:1440px;margin:auto}nav .links{display:flex;gap:28px;margin-left:auto}nav a{color:inherit;text-decoration:none}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:2px solid var(--ink);border-radius:10px;font-weight:500;color:var(--ink);text-decoration:none}.btn.p{background:var(--ink);color:var(--paper)}
+.head{text-align:center;padding:28px 24px 0}
+h1{font-weight:800;font-size:clamp(2.4rem,5.4vw,5rem);line-height:.98;letter-spacing:-.03em;margin:0 auto;max-width:15ch}
+.head p{max-width:46ch;margin:16px auto 20px;font-size:18px}
+.acts{display:flex;gap:10px;justify-content:center}
+.stage{position:relative;margin-top:8px;height:470px}
+.floor{position:absolute;inset:auto 0 0 0;height:150px;background:var(--yellow)}
+.gate{position:absolute;left:50%;bottom:20px;width:600px;transform:translateX(-50%)}
+.cerbie{position:absolute;left:50%;bottom:150px;width:150px;transform:translateX(-50%)}
+.q{position:absolute;bottom:62px;display:flex;gap:10px}
+.q.in{right:calc(50% + 330px)}.q.out{left:calc(50% + 330px)}
+.chip{white-space:nowrap;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:500;font-size:15px}
+.out .chip.y::before{content:"✓ ";color:var(--allow)}.out .chip.n::before{content:"✕ ";color:var(--deny)}
+@media (max-width:700px){nav .links,nav .hide{display:none}nav{padding:12px 16px}.stage{height:330px}.gate{width:360px}.cerbie{width:92px;bottom:118px}.floor{height:120px}.q{bottom:14px}.q.in{right:auto;left:8px}.q.out{left:auto;right:8px}.q .chip:nth-child(n+3){display:none}.chip{font-size:13px;padding:4px 10px}.head p{font-size:16px}}
+</style></head><body>
+<div class="bar">New: A CISO’s benchmark for authorization maturity. <a href="#">Download the ebook</a></div>
+<nav><img src="../../../after2/assets/marks/cerbos-xmas.svg" alt="Cerbos" width="120"><span class="hide">GitHub 4.7k</span>
+<div class="links"><a href="#">Solutions</a><a href="#">Product</a><a href="#">Resources</a><a href="#">Pricing</a></div>
+<a class="btn hide" href="#">Try Cerbos</a><a class="btn p" href="#">Book a call</a></nav>
+<header class="head"><h1>Authorize every identity. Govern every action.</h1>
+<p>Enforce fine-grained, contextual, and continuous authorization across applications, gateways, workloads, and AI agents.</p>
+<div class="acts"><a class="btn p" href="#">Book a demo</a><a class="btn" href="#">Try Cerbos</a></div></header>
+<div class="stage" aria-hidden="true"><div class="floor"></div>
+<img class="gate" src="../../../after2/assets/gate-stage.webp" alt="">
+<img class="cerbie" src="../../../after2/assets/marks/cerbie.svg" alt="">
+<div class="q in"><span class="chip">MCP client</span><span class="chip">Workload</span><span class="chip">User</span><span class="chip">AI agent</span></div>
+<div class="q out"><span class="chip y">User</span><span class="chip n">AI agent</span><span class="chip y">API</span><span class="chip y">Workload</span></div>
+</div>
+</body></html>

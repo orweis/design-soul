@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sketch A: Faceted country</title>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;800&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:oklch(22% .02 270);--paper:oklch(98% .006 60);--blue:oklch(50% .14 255);--font-d:"Red Hat Display",sans-serif;--font-t:"Red Hat Text",sans-serif}
+*{box-sizing:border-box;margin:0}html,body{overflow-x:clip}
+body{font-family:var(--font-t);color:var(--ink);background:var(--paper)}
+.hero{position:relative;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;isolation:isolate}
+.land{position:absolute;inset:0;z-index:-1;background:url(assets/gen-landscape.webp) center 62%/cover}
+nav{display:flex;align-items:center;gap:28px;padding:18px clamp(20px,4vw,64px);background:oklch(98% .006 60 / .88)}
+nav img{height:34px}nav ul{display:flex;gap:26px;list-style:none;padding:0;margin-left:auto;font-size:17px}nav a{color:var(--ink);text-decoration:none}
+.sky{padding:clamp(28px,6vh,72px) clamp(20px,4vw,64px) 0;text-align:center}
+h1{font-family:var(--font-d);font-weight:800;font-size:clamp(40px,7.4vw,116px);line-height:.98;letter-spacing:-.02em}
+h1 .os{display:block;font-weight:300;font-size:.62em;letter-spacing:-.01em;margin-bottom:.08em}
+h1 .nb{white-space:nowrap}
+.lede{font-size:clamp(18px,1.5vw,22px);max-width:40ch;margin:22px auto 0;line-height:1.45}
+.act{display:flex;gap:14px;justify-content:center;margin-top:26px}
+.btn{display:inline-flex;align-items:center;height:50px;padding:0 26px;border-radius:4px;font:500 18px var(--font-t);text-decoration:none}
+.p{background:var(--ink);color:var(--paper)}.q{background:var(--paper);color:var(--ink)}
+.monument{display:flex;justify-content:center;align-items:flex-end}
+.monument img{width:clamp(150px,22vw,330px);margin-bottom:clamp(-60px,-4vw,-20px);filter:drop-shadow(0 18px 24px oklch(20% .05 20 / .35))}
+.news{background:var(--ink);color:var(--paper);padding:22px clamp(20px,4vw,64px);display:flex;gap:28px;flex-wrap:wrap;font-size:16px;position:relative;z-index:1}
+.news a{color:oklch(82% .09 220)}
+@media (max-width:700px){nav ul{display:none}.sky{padding-top:28px}.monument img{width:150px}}
+</style></head><body>
+<section class="hero">
+<div class="land" role="img" aria-label="Illustration, generated: a low-poly country of flat triangular facets, crimson to peach to slate blue"></div>
+<nav><img src="assets/logo.svg" alt="Keycloak"><ul><li><a href="#">Guides</a></li><li><a href="#">Docs</a></li><li><a href="#">Downloads</a></li><li><a href="#">Community</a></li><li><a href="#">Blog</a></li></ul></nav>
+<div class="sky">
+<h1><span class="os">Open Source</span>Identity and Access <span class="nb">Management</span></h1>
+<p class="lede">Add authentication to applications and secure services with minimum effort.</p>
+<div class="act"><a class="btn p" href="#">Get Started</a><a class="btn q" href="#">Download</a></div>
+</div>
+<div class="monument"><img src="assets/icon.svg" alt=""></div>
+</section>
+<div class="news"><strong>News</strong><span>08 Dec <a href="#">Keycloak Node.js Adapter End-of-Life</a></span><span>27 Nov <a href="#">Keycloak Workflows in Practice, Part 1</a></span></div>
+</body></html>

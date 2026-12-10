@@ -1,0 +1,156 @@
+/* Hacker News front page, round 2 concept.
+   Geometry is HN's own news.css, carried value for value. Every accessibility
+   fix sits outside the layout: no fix adds a pixel of row height or indent. */
+:root {
+  --hn-orange: #ff6600;
+  --page: #f6f6ef;
+  --outside: #ffffff;
+  --ink: #000000;
+  --bar-ink: #222222;
+  --quiet: #707070;     /* HN #828282 (3.54:1) -> smallest step passing 4.5:1 (4.56:1) */
+  --tri: #8e8e8e;       /* HN #999 (2.62:1) -> 3.02:1, non-text contrast */
+  --tri-hot: #ff6600;   /* the reached-for triangle */
+  --focus: #000000;
+  --select: #ffd2b3;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #1d1d1b;
+    --outside: #121211;
+    --ink: #e8e6df;
+    --quiet: #a3a199;
+    --tri: #7a7a76;
+    --focus: #f6f6ef;
+    --select: #7a3a12;
+    color-scheme: dark;
+  }
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 8px;
+  background: var(--outside);
+  color: var(--quiet);
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 10pt;
+}
+::selection { background: var(--select); color: var(--ink); }
+a:link { color: var(--ink); text-decoration: none; }
+a:visited { color: var(--quiet); text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 1px; }
+
+.skip {
+  position: absolute; left: 8px; top: -40px; z-index: 3;
+  padding: 4px 8px; background: var(--page); color: var(--ink);
+}
+.skip:focus { top: 8px; }
+
+#hnmain {
+  width: 85%; min-width: min(796px, 100%); margin: 0 auto;
+  background: var(--page);
+}
+
+/* the bar: HN's 2px padding, 18px mark + 4px, 12px line-height */
+.bar {
+  display: flex; align-items: center;
+  background: var(--hn-orange); padding: 2px;
+}
+.bar .mark { display: block; flex: none; margin-right: 4px; }
+.bar .mark .ymark { display: block; border: 1px solid #fff; }  /* served y18.svg, inlined so the mark cannot fail to load */
+.pagetop { color: var(--bar-ink); font-size: 10pt; line-height: 12px; }
+.pagetop a:link, .pagetop a:visited { color: #000; }
+.bar a:focus-visible { outline-color: #000; }
+.hnname { margin-left: 1px; margin-right: 5px; }
+.pagetop nav { display: inline; }
+.bar .login { margin-left: auto; padding-right: 4px; }
+
+/* the list: HN's table, as a grid sharing one max-content rank column */
+main {
+  padding-top: 10px;
+  display: grid; grid-template-columns: max-content max-content minmax(0, 1fr);
+}
+ol.stories {
+  list-style: none; margin: 0; padding: 0;
+  grid-column: 1 / -1; display: grid; grid-template-columns: subgrid;
+}
+.story {
+  grid-column: 1 / -1;
+  display: grid; grid-template-columns: subgrid;
+  margin-bottom: 5px;               /* HN's spacer row */
+}
+.rank, .title { font-size: 10pt; line-height: normal; }
+.rank { grid-row: 1; grid-column: 1; text-align: right; align-self: start; justify-self: end; }
+.votelinks { grid-row: 1; grid-column: 2; align-self: start; display: flex; justify-content: center; }
+.title { grid-row: 1; grid-column: 3; align-self: center; }
+.subtext { grid-row: 2; grid-column: 3; font-size: 7pt; line-height: normal; }
+
+.vote { position: relative; display: block; }
+.votearrow {
+  display: block; width: 10px; height: 10px; margin: 3px 2px 6px;
+  background: var(--tri);
+  -webkit-mask: url("TRI_URL") 0 0 / 10px no-repeat;
+          mask: url("TRI_URL") 0 0 / 10px no-repeat;
+}
+/* hit area: 24px tall, reaching left over the rank (not a target) and never
+   right into the title, drawn out of flow so the row does not grow */
+.vote::before {
+  content: ""; position: absolute;
+  top: -4px; height: 24px; right: 0; width: 40px;
+}
+/* the one human mark: the triangle takes the bar's colour when a reader reaches for it */
+.vote:hover .votearrow, .vote:focus-visible .votearrow { background: var(--tri-hot); }
+.vote:focus-visible { outline-offset: -2px; }  /* inside the 14x19 cell: never over the rank or the title */
+
+.titleline > a { word-break: break-word; }
+.sitebit { font-size: 8pt; }
+.sitebit a:link, .sitebit a:visited { color: var(--quiet); }
+.sitebit a:hover, .subtext a:hover, .yclinks a:hover { text-decoration: underline; }
+.sitestr { overflow-wrap: anywhere; }
+.subtext a:link, .subtext a:visited { color: var(--quiet); }
+.subtext { overflow-wrap: anywhere; }
+
+.more { grid-column: 3; margin: 10px 0 0; font-size: 10pt; line-height: normal; }
+.more a:link { color: var(--ink); }
+
+/* the foot: 10px gap, 2px orange rule, links, search */
+footer { padding: 10px 0 0; text-align: center; }
+footer .rule { height: 2px; background: var(--hn-orange); margin-bottom: 14px; }
+.yclinks { font-size: 8pt; color: var(--quiet); }
+.yclinks a:link, .yclinks a:visited { color: var(--ink); }
+footer form { margin: 18px 0 0; padding-bottom: 14px; color: var(--quiet); font-size: 10pt; }
+footer input {
+  font-family: monospace; font-size: 10pt;
+  background: var(--outside); color: var(--ink);
+  border: 1px solid var(--quiet); border-radius: 2px; padding: 1px 3px;
+}
+footer input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+
+/* phones: HN's own breakpoint and values */
+@media only screen and (max-width: 750px) {
+  body { margin: 0; }
+  #hnmain { width: 100%; min-width: 0; }
+  .pagetop { display: block; margin: 3px 5px; font-size: 12px; line-height: normal; }
+  .hnname { display: block; font-size: 15px; }
+  .bar .login { margin-left: auto; }
+  .rank, .title { font-size: 11pt; line-height: 14pt; }
+  .subtext { font-size: 9pt; }
+  .votelinks { min-width: 18px; }
+  .vote { margin-bottom: 3px; }   /* HN: 9px, collapsing with the arrow's 6px; flex does not collapse */
+  .votearrow { transform: scale(1.3); margin-right: 6px; }
+  .vote::before { top: -5px; height: 28px; width: 44px; }
+  .more { font-size: 11pt; line-height: 14pt; }
+  footer input { font-size: 16px; width: 60%; }
+}
+/* no horizontal scroll at 320: long domains and names wrap */
+@media only screen and (max-width: 360px) {
+  .title, .sitestr { overflow-wrap: anywhere; }
+}
+
+@media print {
+  body { margin: 0; background: #fff; color: #444; }
+  #hnmain { width: auto; min-width: 0; background: #fff; }
+  .bar nav, .bar .login, .votelinks, .skip, footer form { display: none; }
+  .bar { background: none; border-bottom: 2px solid var(--hn-orange); }
+  a:link, a:visited { color: #000; }
+}

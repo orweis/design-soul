@@ -1,0 +1,146 @@
+{
+ "slug": "arxiv",
+ "name": "arXiv",
+ "round": 2,
+ "idea": "The front door shows the day: the latest announcement's date and each archive's count of new submissions, in the codes researchers say aloud, on arXiv's red.",
+ "world": "the daily announcement",
+ "source": "arXiv's own listing pages (\"Showing new listings for Wednesday, 9 December 2026\", \"New submissions (showing N of N entries)\" on the twenty /list/<archive>/new pages, fetched 10 Dec 2026) and its legacy header red #b31b1b from arXiv.css",
+ "signature": [
+  {
+   "what": "archive codes spoken aloud (hep-th, cond-mat, CoRR)",
+   "verdict": "amplify",
+   "replacement": null,
+   "shows_in": "first screen: twenty codes at display size in Plex Mono, each a link to its new listing; index rows; 404"
+  },
+  {
+   "what": "the red (#b31b1b header red, red X in the logo)",
+   "verdict": "amplify",
+   "replacement": null,
+   "shows_in": "full-bleed red field holding the day; 404; selection colour"
+  },
+  {
+   "what": "plainness and refusal: text only, no featured or ranked papers",
+   "verdict": "carry",
+   "replacement": null,
+   "shows_in": "no images anywhere; tiles in arXiv order, hep-lat 1 beside CoRR 963 at equal size"
+  },
+  {
+   "what": "the daily rhythm of new listings",
+   "verdict": "amplify",
+   "replacement": null,
+   "shows_in": "headline is the announcement date; counts beside every 'new' link in the index"
+  },
+  {
+   "what": "Repository Brown bar with Search, Submit, Donate, Log in",
+   "verdict": "carry",
+   "replacement": null,
+   "shows_in": "top of every screen"
+  }
+ ],
+ "spectacle": "A full-bleed arXiv-red field with the announcement date at display size and twenty archive codes set large, each with that day's count of new submissions",
+ "direction_chosen": "A",
+ "given_up": "B: one archive's real listing (hep-th) as a serif sheet under a 200px code, because it features one archive and puts real names in the hero; C: '3.2 million' as a 290px figure on grey paper, because it is the stats-hero baseline enlarged and needed reworded copy; A's dealt dark ground (round 1's A was dark).",
+ "first_screen_move": "demonstrate",
+ "layout": "full-bleed colour field with type inside, a five-by-four ledger of code tiles",
+ "ground": "arXiv red #b31b1b for the first screen; white warmed toward Repository Brown below",
+ "type": "IBM Plex Sans (arXiv design-system face) for everything read, 96px for the date; IBM Plex Mono for archive codes only",
+ "device": "the code-and-count pair: large on the red field, small beside 'new' in each index row, without counts on the 404",
+ "changed_from_round_1": "Round 1 made the index orderly and left the page without a moment; round 2 puts the day's announcement, in arXiv's own red and codes, as the whole first screen and keeps round 1's index below it. The red, which round 1 kept only inside the logo, is amplified, and the daily rhythm hidden on listing pages is brought to the front door.",
+ "human_marks": [
+  "Headline pulled left 0.055em so the N's stem aligns optically with the sentence; date broken by hand after 'Wednesday,'",
+  "Headline taken from arXiv's own listing phrase ('New listings for …'); footer line gives the source and date of the counts",
+  "404 is the red field with every archive by its code; selection colour is arXiv red",
+  "hep-lat (1) gets the same tile as CoRR (963): arXiv order kept, no ranking"
+ ],
+ "overrides": [
+  {
+   "builder_rule": "Hallmark 58: about 80 words per screen, 450 per page, hero = headline + sentence + actions",
+   "kept": "arXiv's full taxonomy verbatim and its intro sentence plus peer-review line in the first screen",
+   "reason": "the owner's list is the page and the sentence is equity; stamped copy: verbatim; linter rejected a waiver (Floor) so it stands as 3 NOTEs"
+  },
+  {
+   "builder_rule": "Hallmark 77: six to nine sections",
+   "kept": "one index of eight fields rather than eight bands",
+   "reason": "the taxonomy is one table; dismissed on the record"
+  },
+  {
+   "builder_rule": "Hallmark 82: no numbers drawn as marks",
+   "kept": "twenty counts",
+   "reason": "set as type, not bars; dismissed on the record"
+  }
+ ],
+ "checks": {
+  "true": "pass (lead): every count traced to the dated listing pages; 2,085 is their sum, listed for the owner; all other copy verbatim",
+  "decided": "self-review: largest choice the red field of codes and counts; left out a search-pill hero, featured papers, subject cards, stats strip",
+  "deep": "self-review: econ row shows 'new 7' (named in advance); 404 carries the code field",
+  "task_walk": "scripted, not a person: no overflow at 320/390/1280/1440, no page errors, 283 links (all of round 1's 262 kept), visible focus on every stop, all 20 tiles above the fold at 1280x800 and 14 at 390x844; subject Search needs JS (carried); links not followed live",
+  "builder": "Hallmark 2.0.0 custom route: sloplint --render 0 FAIL, 0 WARN, 1 DISMISSED, 3 NOTE (58); fresh-context hero and finish reviews not run",
+  "blind_reader": "not run, packet ready",
+  "character": "not run, packet ready"
+ },
+ "generated_images": [],
+ "hypotheses": [
+  "Home-page visitors are on their way to one archive's new listing",
+  "The day's counts mean something to researchers rather than reading as trivia",
+  "Red still reads as arXiv to returning researchers although the current bar is brown",
+  "arXiv could serve the counts live at each announcement"
+ ],
+ "absent": [
+  "live counts (the page carries a dated snapshot of 9 December 2026)",
+  "counts for categories within archives",
+  "anything from info.arxiv.org (refused by the network)",
+  "usage and referrer data",
+  "funder and member names (only linked)"
+ ],
+ "changed_copy": [
+  {
+   "before": "(none)",
+   "after": "h1 'New listings for Wednesday, 9 December 2026' (from listing pages: 'Showing new listings for Wednesday, 9 December 2026')"
+  },
+  {
+   "before": "(none)",
+   "after": "'2,085 new submissions across twenty archives. Catchup' (sum of the twenty listing counts; Catchup links to arxiv.org/catchup)"
+  },
+  {
+   "before": "(none)",
+   "after": "twenty tiles 'astro-ph 109' … 'econ 7', each linking to /list/<archive>/new"
+  },
+  {
+   "before": "new",
+   "after": "new 109 (count beside each archive's new link)"
+  },
+  {
+   "before": "Subject search and browse:",
+   "after": "Subject search and browse (h2 over the form band)"
+  },
+  {
+   "before": "(none)",
+   "after": "footer line 'Counts from each archive's new listing for Wednesday, 9 December 2026.'"
+  },
+  {
+   "before": "(none)",
+   "after": "404: 'No archive has that address. Every archive, by its code:'"
+  },
+  {
+   "before": "logo alt 'archive'",
+   "after": "alt 'arXiv' (carried from round 1), plus round 1's other carried changes: visible 'Search in' label, header search field on wide screens, field jump list, footer links without middle dots"
+  }
+ ],
+ "dropped_content": [],
+ "misses": [
+  "No blind judge, blind reader, character check or Hallmark fresh-context reviews ran (no subagents); packet in design-soul-2/readback/",
+  "The counts are a dated snapshot; the idea depends on arXiv serving them live, which is an ask, not a fact",
+  "Direct competitors not reachable; only-ness unchecked against bioRxiv, SSRN, OpenReview, Semantic Scholar",
+  "info.arxiv.org refused by the network",
+  "Masking cannot hide the subject: the codes are the content",
+  "The deal's dark ground was left for arXiv red; sketches by one agent in sequence; B shipped with a descender collision as sketch roughness",
+  "Only four human marks found; no motion moment"
+ ],
+ "skill_feedback": [
+  "character.md's 'Making pictures' reads as an expectation; for a subject whose signature is refusal of pictures, say plainly that declining is a valid verdict when the spectacle comes from the subject's own data",
+  "Hallmark rejects any waiver on 58 because it is Floor, so builders.md's 'use the builder's escape' for index pages lands as NOTEs, not waivers; the precedence table should say that NOTE under copy: verbatim is the expected outcome",
+  "The skill has no guidance for time-bound facts (a daily count on a long-lived page): how to date them, where to cite the source, and how to judge a concept that needs a live feed",
+  "The 'differ from round 1' rule and the deal pulled against kept equity (deal said dark; the subject's red is a colour field); a line saying the deal yields to amplified signature colour, not only to kept typefaces, would help",
+  "Without subagents the character-check packet needs a randomised pair order; capture.js could emit an unlabelled shuffled pair and key automatically"
+ ]
+}

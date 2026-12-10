@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sketch A: the field, read</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ground:#272b33;--ink:#f3f6f8;--muted:#aeb6c2;--a:#79ed83;--b:#20f1f5;--line:#3a3f49;
+--display:"Space Grotesk",sans-serif;--body:Inter,sans-serif;--mono:"JetBrains Mono",monospace}
+*{box-sizing:border-box}html,body{margin:0;overflow-x:clip;background:var(--ground);color:var(--ink);font-family:var(--body)}
+.top{height:2px;background:linear-gradient(90deg,var(--a),var(--b))}
+nav{display:flex;align-items:center;gap:28px;padding:18px 48px;border-bottom:1px solid var(--line);position:relative;z-index:2}
+nav img{height:38px}nav a{color:var(--ink);text-decoration:none;font-family:var(--display);font-weight:500;font-size:16px}
+nav .l{display:flex;gap:26px}nav .r{margin-left:auto;display:flex;gap:20px;font-size:14px}nav .r a{font-family:var(--body);font-size:14px;color:var(--muted)}
+.hero{position:relative;height:calc(100svh - 76px);min-height:700px}
+svg.field{position:absolute;inset:0;width:100%;height:100%;--field-a:#79ed83;--field-b:#20f1f5;--field-ground:#272b33;--field-dim:.4}
+.copy{position:absolute;left:96px;top:120px;max-width:540px;z-index:1}
+.copy .wm{width:420px;color:var(--ink);display:block}
+h1{font-family:var(--display);font-weight:500;font-size:44px;line-height:1.05;margin:22px 0 18px}
+.copy p{font-size:18px;line-height:1.55;color:var(--muted);margin:0 0 28px;max-width:30em}
+.btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:8px;font-weight:500;text-decoration:none;margin-right:12px}
+.btn.p{background:var(--a);color:#13201a}.btn.s{border:1px solid var(--line);color:var(--ink);background:#30353e}
+.f-label{font-family:var(--mono);font-size:14px;fill:var(--ink)}.f-rel{font-family:var(--mono);font-size:13px;fill:var(--muted)}
+.f-rel.is-lit{fill:var(--ink)}.f-label-ground{fill:var(--ground)}
+.f-ring{fill:none;stroke:var(--ink);stroke-width:2;opacity:.35}.f-ring.is-lit{opacity:1}
+.f-link.is-data.is-lit{stroke:var(--ink)}.f-pulse{fill:var(--ground);stroke:var(--ink);stroke-width:3}
+.f-dot{opacity:0;transition:opacity .5s ease-out var(--d)}.is-drawn .f-dot{opacity:1}
+.f-link{transition:opacity .6s}.f-link.is-leaving,.f-link.is-arriving{opacity:0}
+.check{position:absolute;right:56px;bottom:40px;z-index:1;font-family:var(--mono);font-size:14px;background:var(--ground);padding:14px 16px;border:1px solid var(--line);border-radius:8px}
+.check b{display:block;font-size:22px;color:var(--a);font-weight:500;margin-top:6px}
+@media (max-width:700px){nav{padding:14px 20px}nav .l,nav .r{display:none}nav img{height:30px}
+.hero{height:auto;min-height:0;display:flex;flex-direction:column}.copy{order:0}svg.field{order:1}.check{order:2}.copy{position:relative;left:auto;top:auto;padding:28px 20px 0}.copy .wm{width:240px}h1{font-size:30px}.copy p{font-size:16px}
+svg.field{position:relative;display:block;height:420px}.check{position:relative;right:auto;bottom:auto;margin:0 20px 20px}}
+@media (prefers-reduced-motion:reduce){.f-dot,.f-link{transition:none}}
+</style></head><body>
+<div class="top"></div>
+<nav><img src="openfga_logo.svg" alt="OpenFGA"><span class="l"><a href="#">Docs</a><a href="#">API</a><a href="#">Project</a><a href="#">Blog</a></span><span class="r"><a href="#">GitHub | 6267</a><a href="#">Twitter</a><a href="#">CNCF Slack</a><a href="#">Ask AI</a></span></nav>
+<header class="hero">
+<svg class="field" aria-label="A field of dots joined by links; the labelled dots are relationship tuples from the OpenFGA docs" role="img"></svg>
+<div class="copy" id="copy"><img class="wm" src="wordmark-light.svg" alt="OpenFGA"><h1>Fine-Grained Authorization</h1>
+<p>OpenFGA is an open-source authorization solution that allows developers to build granular access control using an easy-to-read modeling language and friendly APIs.</p>
+<a class="btn p" href="#">Quick start</a><a class="btn s" href="#">Join us on GitHub</a></div>
+<div class="check" id="check">check user:anne viewer document:new-roadmap<b>{"allowed": true}</b></div>
+</header>
+<script src="field.js"></script>
+<script>
+var nodes=[{id:'anne',label:'user:anne',fx:.56,fy:.22,side:'t'},{id:'planning',label:'folder:planning',fx:.80,fy:.22,side:'t'},
+{id:'roadmap',label:'document:new-roadmap',fx:.80,fy:.52,side:'l'},{id:'contoso',label:'team:contoso',fx:.56,fy:.55,side:'l'},
+{id:'product',label:'team:product',fx:.70,fy:.72,side:'b'},{id:'all',label:'user:*',fx:.92,fy:.72,side:'t'},
+{id:'bob',label:'user:bob',fx:.44,fy:.86,side:'b'},{id:'notes',label:'document:meeting_notes.doc',fx:.58,fy:.94,side:'r'}];
+var nodesN=[{id:'anne',label:'user:anne',fx:.12,fy:.12,side:'r'},{id:'planning',label:'folder:planning',fx:.55,fy:.30,side:'r'},{id:'roadmap',label:'document:new-roadmap',fx:.12,fy:.55,side:'r'},{id:'contoso',label:'team:contoso',fx:.12,fy:.80,side:'r'},{id:'product',label:'team:product',fx:.62,fy:.92,side:'t'}];
+var edges=[{id:'e1',from:'anne',to:'planning',rel:'viewer'},{id:'e2',from:'planning',to:'roadmap',rel:'parent_folder',dx:.9},
+{id:'e3',from:'anne',to:'contoso',rel:'member',dx:-.9},{id:'e4',from:'contoso',to:'product',rel:'member'},{id:'e5',from:'all',to:'product',rel:'member'},{id:'e6',from:'bob',to:'notes',rel:'editor'}];
+var f=new OpenFGAField(document.querySelector('svg.field'),{nodes:nodes,nodesNarrow:nodesN,edges:edges,clear:[document.getElementById('copy'),document.getElementById('check')],
+checks:[{user:'anne',object:'roadmap',path:['e1','e2']}],seed:7});
+</script></body></html>

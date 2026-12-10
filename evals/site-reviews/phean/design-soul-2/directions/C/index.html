@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sketch C: The ticket at the top</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ground:oklch(93% 0.006 280);--ink:oklch(21% 0.017 269);--muted:oklch(46% 0.017 264);--paper:oklch(99.5% 0.003 68);--btn:oklch(45.1% 0.129 274);--wait:oklch(78.9% 0.13 60);--rule:oklch(85% 0.01 270);--font-d:"Bricolage Grotesque",sans-serif;--font-b:"Inter",sans-serif}
+*{box-sizing:border-box;margin:0}html,body{overflow-x:clip}
+body{background:var(--ground);color:var(--ink);font-family:var(--font-b)}
+nav{display:flex;align-items:center;gap:28px;padding:18px clamp(20px,4vw,64px);font-size:15px}
+nav b{font-family:var(--font-d);font-size:21px;display:flex;gap:8px;align-items:center}nav .sp{flex:1}
+nav .cta{background:var(--btn);color:var(--paper);padding:10px 16px;border-radius:999px}
+.hide{display:none}@media(min-width:900px){.hide{display:inline}}
+main{display:grid;justify-items:center;padding:8px 16px 40px;text-align:center}
+h1{font-family:var(--font-d);font-weight:800;font-size:clamp(2.2rem,4.6vw,4.2rem);line-height:1;letter-spacing:-.03em;max-width:16ch}
+.ticket{margin-top:28px;width:min(560px,100%);background:var(--paper);text-align:left;padding:22px 26px 26px;position:relative;
+ -webkit-mask:radial-gradient(circle 9px at 50% 0,#0000 98%,#000) 0 0/22px 100% repeat-x;mask:radial-gradient(circle 9px at 50% 0,#0000 98%,#000) 0 0/22px 100% repeat-x}
+.row{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);border-bottom:1px dashed var(--rule);padding:8px 0}
+.q{font:800 clamp(1.6rem,3vw,2.3rem)/1.08 var(--font-d);margin:16px 0}
+.opt{display:flex;gap:12px;align-items:center;border:1px solid var(--rule);border-radius:10px;padding:12px 14px;margin-top:8px;font-weight:600}
+.opt kbd{border:1px solid var(--ink);border-radius:6px;padding:1px 8px;font:600 14px var(--font-b)}
+.opt.r{border-color:var(--wait)}.opt.r em{margin-left:auto;font-style:normal;font-size:13px;color:oklch(47% 0.121 48)}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+.acts{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.acts a{padding:13px 20px;border-radius:999px;font-weight:600;text-decoration:none;background:var(--btn);color:var(--paper)}
+.acts a+a{background:none;color:var(--ink);border:1px solid var(--ink)}
+</style></head><body>
+<nav><b><img src="../../../after2/assets/phean-icon.svg" width="26" alt="">Phean</b><span class="hide">Product</span><span class="hide">Use cases</span><span class="hide">Agents</span><span class="hide">Docs</span><span class="hide">Blog</span><span class="sp"></span><span class="hide">Sign in</span><span class="cta">Get started</span></nav>
+<main><h1>AI agents do the tasks. You make the calls.</h1>
+<div class="ticket"><div class="row"><span>Decision · Launch email for the spring release</span><span>2 min ago</span></div>
+<div class="row"><span>Copywriter agent, in Claude</span><span>1 of 2 waiting</span></div>
+<p class="q">Which subject line goes out on Monday?</p>
+<div class="opt"><kbd>1</kbd>Meet the spring release</div><div class="opt r"><kbd>2</kbd>What shipped in March<em>Recommended</em></div><div class="opt"><kbd>3</kbd>Split the send 50/50</div>
+<p class="note">Option 2 read best with the pilot list, so I recommend it.</p></div>
+<div class="acts"><a href="#">Create a workspace</a><a href="#">See how decisions work</a></div></main>
+</body></html>

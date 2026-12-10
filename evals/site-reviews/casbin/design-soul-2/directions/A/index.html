@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sketch A: the model, built</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--violet:#443d80;--violet-2:#2f2862;--violet-3:#5a4fa3;--lilac:#d9d2ff;--paper:#fff;--ink:#1d1840;--pink:#ec4899}
+*{box-sizing:border-box}html,body{margin:0;overflow-x:clip}body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+nav{display:flex;align-items:center;gap:22px;height:60px;padding:0 24px;font-size:14px;background:#fff}
+nav .brand{display:flex;gap:8px;align-items:center;font-weight:700;font-size:16px}nav .brand img{width:28px}
+nav .links{display:flex;gap:20px}nav .r{margin-left:auto;display:flex;gap:16px;align-items:center}
+.search{border:1px solid #ccc7e6;border-radius:8px;padding:6px 10px;color:#666;min-width:160px}
+.block{background:var(--violet);color:#fff;min-height:calc(100vh - 60px);display:grid;grid-template-rows:auto 1fr;padding:28px 24px 0}
+.top{display:flex;flex-wrap:wrap;align-items:end;gap:16px 40px;justify-content:space-between}
+h1{margin:0;font-weight:800;font-size:clamp(32px,4vw,56px);letter-spacing:-.02em;line-height:1}
+h1 small{display:block;font-weight:500;font-size:.45em;letter-spacing:0;margin-top:10px;color:var(--lilac)}
+h1 u{text-decoration:underline wavy var(--pink);text-underline-offset:8px;color:#fff}
+.acts{display:flex;gap:10px;align-items:center}.btn{padding:12px 18px;border-radius:8px;font-weight:700;font-size:15px;border:2px solid #fff}.btn.p{background:#fff;color:var(--violet)}
+.switch{display:flex;gap:0;border:2px solid var(--lilac);border-radius:999px;overflow:hidden;font:600 14px 'JetBrains Mono'}.switch b{padding:8px 16px}.switch b.on{background:var(--lilac);color:var(--violet)}
+.bldg{margin-top:24px;display:grid;align-content:end}
+.floor{border-top:2px solid rgba(255,255,255,.35);padding:10px 0 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:12px}
+.floor h2{margin:0;font-weight:900;font-size:clamp(30px,6.4vw,104px);letter-spacing:-.04em;line-height:.9;color:#fff}
+.floor h2 span{color:var(--lilac);font-weight:400}
+.floor code{font:500 clamp(13px,1.3vw,20px)/1.3 'JetBrains Mono';color:var(--lilac);text-align:right}
+.floor.new{background:var(--violet-3)}
+@media (max-width:700px){.floor{grid-template-columns:1fr}.floor code{text-align:left}nav .links,.search{display:none}.acts{flex-wrap:wrap}}
+</style></head><body>
+<nav><span class="brand"><img src="../casbin.svg" alt="">Apache Casbin</span><span class="links">Docs · Download · Plugins · Authorization Models · GUI Policy Editor · Blog · ASF · Help</span><span class="r">English ▾ <span class="search">Search Ctrl K</span> ◐</span></nav>
+<section class="block">
+ <div class="top">
+  <h1>Apache Casbin<small>Open-source authorization for <u>applications</u></small></h1>
+  <div class="acts"><span class="switch"><b>ACL</b><b class="on">RBAC</b></span><span class="btn p">Get Started</span><span class="btn">Try Online Editor</span></div>
+ </div>
+ <div class="bldg">
+  <div class="floor"><h2><span>[</span>request_definition<span>]</span></h2><code>r = sub, obj, act</code></div>
+  <div class="floor"><h2><span>[</span>policy_definition<span>]</span></h2><code>p = sub, obj, act</code></div>
+  <div class="floor new"><h2><span>[</span>role_definition<span>]</span></h2><code>g = _, _</code></div>
+  <div class="floor"><h2><span>[</span>policy_effect<span>]</span></h2><code>e = some(where (p.eft == allow))</code></div>
+  <div class="floor"><h2><span>[</span>matchers<span>]</span></h2><code>m = g(r.sub, p.sub) &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</code></div>
+ </div>
+</section>
+</body></html>

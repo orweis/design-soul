@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sketch B: At the top, they ask</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:oklch(21% 0.017 269);--ink-2:oklch(34.9% 0.02 270);--paper:oklch(99% 0.004 74);--btn:oklch(45.1% 0.129 274);--wait:oklch(78.9% 0.13 60);--wait-tint:oklch(94.4% 0.03 66);--font-d:"Bricolage Grotesque",sans-serif;--font-b:"Inter",sans-serif}
+*{box-sizing:border-box;margin:0}html,body{overflow-x:clip}
+body{font-family:var(--font-b);color:var(--ink)}
+.scene{position:relative;min-height:100svh;background:url(../../../after2/assets/crest-wide.webp) 70% 100%/cover no-repeat;display:flex;flex-direction:column}
+nav{display:flex;align-items:center;gap:28px;padding:18px clamp(20px,4vw,64px);font-size:15px}
+nav b{font-family:var(--font-d);font-size:21px;display:flex;gap:8px;align-items:center}nav .sp{flex:1}
+nav .cta{background:var(--btn);color:var(--paper);padding:10px 16px;border-radius:999px}
+.hide{display:none}@media(min-width:900px){.hide{display:inline}}
+.head{padding:clamp(16px,5vw,64px) clamp(20px,4vw,64px) 0;max-width:820px}
+h1{font-family:var(--font-d);font-weight:800;font-size:clamp(2.6rem,6.2vw,6rem);line-height:.98;letter-spacing:-.03em}
+.lede{font-size:clamp(1.05rem,1.4vw,1.3rem);color:var(--ink-2);max-width:40ch;margin-top:16px;line-height:1.5}
+.acts{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.acts a{padding:13px 20px;border-radius:999px;font-weight:600;text-decoration:none;color:var(--ink);background:oklch(99% 0.004 74 / .7)}
+.acts a:first-child{background:var(--btn);color:var(--paper)}
+.ask{position:absolute;left:clamp(16px,48vw,760px);top:clamp(420px,40vw,600px);background:var(--paper);border-radius:16px;padding:18px 20px;width:min(380px,calc(100% - 32px));box-shadow:0 18px 40px -18px oklch(30% 0.08 290 / .5)}
+.ask:after{content:"";position:absolute;left:62%;bottom:-9px;width:18px;height:18px;background:var(--paper);transform:rotate(45deg)}
+.tag{display:inline-block;background:var(--wait-tint);color:oklch(47% 0.121 48);font-weight:600;font-size:13px;padding:3px 9px;border-radius:999px}
+.ask small{color:var(--ink-2);font-size:13px;margin-left:6px}
+.ask p{font:700 1.3rem/1.2 var(--font-d);margin:10px 0 14px}
+.ask button{font:600 15px var(--font-b);padding:10px 14px;border-radius:999px;border:1.5px solid var(--ink-2);background:none;margin-right:6px}
+.ask button:first-of-type{border-color:var(--btn);color:var(--btn)}
+@media(max-width:700px){.scene{background-image:url(../../../after2/assets/crest-tall.webp);background-position:60% 100%}.ask{left:16px;top:auto;bottom:150px}}
+</style></head><body>
+<div class="scene">
+<nav><b><img src="../../../after2/assets/phean-icon.svg" width="26" alt="">Phean</b><span class="hide">Product</span><span class="hide">Use cases</span><span class="hide">Agents</span><span class="hide">Docs</span><span class="hide">Blog</span><span class="sp"></span><span class="hide">Sign in</span><span class="cta">Get started</span></nav>
+<div class="head"><h1>AI agents do the tasks. You make the calls.</h1>
+<p class="lede">They push the work uphill all day, and stop at the top only for the calls that are yours.</p>
+<div class="acts"><a href="#">Create a workspace</a><a href="#">See how decisions work</a></div></div>
+<div class="ask"><span class="tag">Decision</span><small>from 3 agents</small><p>The launch is ready. Ship it on Monday?</p><button>1 Ship it</button><button>2 Hold a week</button></div>
+</div></body></html>

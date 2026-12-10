@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sketch C: one file, nine languages</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--field:#5b2a86;--deep:#3a1f63;--pink:#f472b6;--lilac:#e9d5ff;--ink:#fff}
+*{box-sizing:border-box}html,body{margin:0;overflow-x:clip}body{font-family:Inter,sans-serif;background:var(--field);color:#fff}
+nav{display:flex;align-items:center;gap:18px;height:56px;padding:0 24px;font-size:14px;border-bottom:1px solid rgba(255,255,255,.2)}
+nav b{display:flex;gap:8px;align-items:center}nav img{width:26px}nav .r{margin-left:auto;opacity:.85}
+.hero{padding:28px 24px;display:grid;gap:22px}
+h1{font-family:Fraunces,serif;font-weight:700;font-size:clamp(36px,5.2vw,80px);line-height:.98;margin:0;letter-spacing:-.02em;max-width:16ch}
+.sub{font-size:18px;max-width:60ch;color:var(--lilac);margin:0}
+.acts{display:flex;gap:10px}.btn{padding:11px 16px;border:2px solid #fff;border-radius:6px;font-weight:600}.btn.p{background:#fff;color:var(--deep)}
+.bench{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.25)}
+.cell{background:var(--deep);padding:12px 14px;font:13px/1.45 'JetBrains Mono';color:#efe7ff;min-height:84px}
+.cell em{display:block;font:600 12px Inter;font-style:normal;color:var(--pink);margin-bottom:6px}
+.cell mark{background:none;color:#fff;border-bottom:2px solid var(--pink)}
+@media (max-width:700px){.bench{grid-template-columns:1fr}.cell:nth-child(n+4){display:none}nav .r{display:none}}
+</style></head><body>
+<nav><b><img src="../casbin.svg" alt="">Apache Casbin</b><span>Docs</span><span>Download</span><span class="r">English ▾ · Search Ctrl K · ◐</span></nav>
+<section class="hero">
+<h1>All implementations share the same API</h1>
+<p class="sub">Apache Casbin is implemented in Golang, Java, PHP, Node.js, Python, .NET, Rust and more. Every one opens the same model file.</p>
+<div class="acts"><span class="btn p">Get Started</span><span class="btn">Try Online Editor</span></div>
+<div class="bench">
+<div class="cell"><em>Go</em>e, err := casbin.NewEnforcer("<mark>path/to/model.conf</mark>", "path/to/policy.csv")</div>
+<div class="cell"><em>Java</em>Enforcer e = new Enforcer("<mark>path/to/model.conf</mark>", "path/to/policy.csv");</div>
+<div class="cell"><em>Node.js</em>const e = await newEnforcer('<mark>path/to/model.conf</mark>', 'path/to/policy.csv');</div>
+<div class="cell"><em>PHP</em>$e = new Enforcer("<mark>path/to/model.conf</mark>", "path/to/policy.csv");</div>
+<div class="cell"><em>Python</em>e = casbin.Enforcer("<mark>path/to/model.conf</mark>", "path/to/policy.csv")</div>
+<div class="cell"><em>.NET</em>var e = new Enforcer("<mark>path/to/model.conf</mark>", "path/to/policy.csv");</div>
+<div class="cell"><em>C++</em>casbin::Enforcer e("<mark>path/to/model.conf</mark>", "path/to/policy.csv");</div>
+<div class="cell"><em>Rust</em>let mut e = Enforcer::new("<mark>path/to/model.conf</mark>", "path/to/policy.csv").await?;</div>
+<div class="cell"><em>Lua</em>local e = Enforcer:new("<mark>path/to/model.conf</mark>", "path/to/policy.csv")</div>
+</div>
+</section>
+</body></html>
