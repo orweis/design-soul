@@ -1,0 +1,134 @@
+{
+  "slug": "opa",
+  "opens": "tool",
+  "body": "story with a list inside",
+  "scope": "rebuild",
+  "idea": "OPA splits the decision from the software that enforces it, so the page is cut by one seam: what asks on one side, OPA's answer on the other, at every layer of the stack.",
+  "rules": {
+    "shape": "one vertical seam at 5/12 of the width, the docs' PEP/PDP boundary, running from the first screen to the footer",
+    "behaviour": "the query crosses the seam as a short arrow from the asking side; OPA's answer comes back on the decide side",
+    "limit": "Public Sans and JetBrains Mono (code and results only); ink, paper, OPA blue, refusal red; no cards, icons, shadows, gradients or dark band",
+    "signal": "OPA blue is OPA allowing (true) and the Evaluate control; red is OPA refusing (false or a deny reason); nothing else carries either",
+    "voice": "OPA's docs voice, present tense, naming who asks and who decides: 'Your service asks. OPA decides. Your service enforces.'"
+  },
+  "story": [
+    "Once, policy was a hard-coded feature of the software service it governs.",
+    "Every day, each layer of the stack (the app, the proxy, the cluster) re-implements its own rules its own way.",
+    "Until OPA takes the decision out: the service sends JSON, OPA answers with JSON, the service enforces.",
+    "Because of that, one language decides at every layer: an application API call, an Envoy request, a Kubernetes admission; and teams split the work, decide in memory and keep an audit trail.",
+    "Until finally the answer is more than yes or no: an AI agent's tool calls come back with the reasons they are refused, and the visitor can change the calls and ask again.",
+    "Ever since, the first policy is the visitor's to write: Playground, Slack, GitHub."
+  ],
+  "turn": "Beat 3's last row (Kubernetes admission). Kind: the thing held back. Every answer so far was a boolean; here the answer is a sentence, set larger in the text face, and from then on decisions are data.",
+  "peak": "Beat 5, agent tool calling. Kind: the one thing the visitor can work (tick tool calls, edit the URL and result count, Evaluate against the live Rego Playground). The rule breaks once: the refusal reasons run full width across the seam at display size, on the page's only tinted ground.",
+  "habits_used": [
+    "code shown as evidence: the subject's own five policies with real outputs, evaluated live; prose and headings stay in a text face",
+    "a vertical line: not at the left edge and without dots; it is OPA's own decision/enforcement boundary (PEP/PDP in its agent docs)",
+    "no pictures made: the subject's material is text and its real proof is marks and a video; nothing generated would carry more than the real files"
+  ],
+  "shown": {
+    "the_one_picture": "the decision itself as the page's structure: real input on the ask side, real Rego and the real Playground answer on the decide side, the query crossing between",
+    "real_views": [
+      "payments policy with live Evaluate and editable input (first screen)",
+      "application, Envoy and Kubernetes policies with their inputs and real outputs (beat 3)",
+      "agent tool-calling policy, workable, with live refusal reasons (peak)",
+      "OPA Introduction video thumbnail with Charlie Egan, OPA maintainer (beat 6)"
+    ],
+    "proof_kept": [
+      "sixteen organisation marks as the site's own SVGs, in the first screen's foot",
+      "CNCF Graduated line and CNCF mark",
+      "OPA helmet mark"
+    ]
+  },
+  "ending": "The last frame repeats the first's headline size and position ('Now write the first policy for your own software.') on the ask side; where the first had one answer across the seam, the last has three: Playground, Slack, contributing.",
+  "kept": [
+    "survey bar",
+    "every header control (Docs, Resources, Projects, Ecosystem, Play, GitHub, Slack, theme toggle, Search, Ask AI)",
+    "working Evaluate and Open in Playground",
+    "owner's lede and three feature paragraphs",
+    "KubeCon NA 2026 link",
+    "sixteen marks",
+    "CNCF graduated line",
+    "video (as real thumbnail link) and Maintainer Track Session link",
+    "all four integration examples",
+    "three community doors",
+    "legal footer verbatim"
+  ],
+  "cut_or_merged": [
+    "'Context-aware, Expressive, Fast, Portable' heading cut; its paragraph merged into the layers intro",
+    "tab strip cut: all four examples shown in sequence",
+    "three clip-art icons retired, replaced by the seam crossing",
+    "feature paragraphs and the video box merged into one beat",
+    "KubeCon peach box compressed to one line",
+    "YouTube embed replaced by its thumbnail linking to YouTube"
+  ],
+  "pictures": [
+    {
+      "file": "after4/assets/opa-logo.png",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after4/assets/logo-*.svg (16 organisations)",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after4/assets/cncf-light.svg, cncf-dark.svg",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after4/assets/github.png, slack.png",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after4/assets/opa-introduction-video.jpg",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "the seam and query arrows",
+      "how": "drawn in code",
+      "prompt": ""
+    }
+  ],
+  "builder": "hallmark",
+  "lint": "Run 1: 6 FAIL, 29 REFLEX, 9 WARN. Run 2: 5 FAIL, 4 REFLEX, 4 WARN. Run 3 (confirming): 3 FAIL, 4 REFLEX, 4 WARN. Three runs. Overrides: FAIL 19 'streamlines' (owner's lede), FAIL 58 words on one screen (real code as evidence), FAIL 58 hero text blocks (the third is the working form); REFLEX 39b 36px form fields, 49b owner's KubeCon title wraps at 320, 77 thin sections (planned empty decide side and silent beat), 78 calm headline stance; WARN F1 straight quotes are JSON, WARN 58 h1/hero lengths.",
+  "fresh_eyes": "not run, packet ready",
+  "revision": "",
+  "not_checked": [
+    "fresh eyes",
+    "Search and Ask AI link to the docs; their widgets (pagefind, kapa) are not reproduced",
+    "Resources and Projects menus hold only the links in the home page markup",
+    "screen reader pass",
+    "Safari and Firefox",
+    "Evaluate needs the network; offline the recorded answers stay and an error line is shown",
+    "five of the sixteen marks (Allstate, Bankdata, Bloomberg, SugarCRM, Zalando) did not match a name in ADOPTERS.md; they are shown unlabelled as on the old page",
+    "WebSearch tool call in the peak comes from the agent docs page, not the home page"
+  ],
+  "skill_notes": {
+    "helped": [
+      "Choosing by the middle frame: sketch C (a gutter) looked fine on the first frame and said nothing in the middle; A turned the hidden tabs into four answers that change kind, which became the turn and the peak.",
+      "The rule 'an answer shown for a query is the answer the tool gives: run it' sent me to find the Playground endpoint the site already calls, so every answer on the page is real and the Evaluate buttons stay live.",
+      "Keep list with prominence: stopped me from moving the marks below the fold or dropping the survey bar and theme toggle.",
+      "Habits list and Hallmark's Spent list read before the rules: I removed the dots from the seam and kept the answer at 36px instead of a giant word (study s3).",
+      "The rough pass caught a real bug (every ask column boxed by a class clash) and the equal-height layer rows before the build was finished."
+    ],
+    "unclear_or_missing": [
+      "A redesign whose first screen is a working tool: score.md's beat table assumes a promise; I had to decide whether the input form counts as the figure, the supporting text or the action. Hallmark's hero budget then flags it.",
+      "No guidance on what to do when the only way to verify outputs is an external service (running a downloaded binary was refused here); I used the subject's own public Playground API, which the skill neither endorses nor forbids.",
+      "The ending rule ('at least the weight of the opening') is hard to meet when the old page's ending is three link cards; the skill says what weight but not where the weight should come from without inventing content.",
+      "'Silent beat before or after the peak' plus 'no dead gaps over a third of a screen' pull against each other; the reading flagged my silent beat's approach as a dead band.",
+      "look.js counts the survey bar into the phone header height; the 'over 80: rebuild' advice is misleading for sites with a notice bar."
+    ],
+    "ignored": [
+      "Hallmark's hero budget (headline seven words, one sentence, actions): the hero is a working tool and the owner's lede, recorded as overrides.",
+      "Hallmark's scaffold tokens and base.css were not imported; I wrote equivalent tokens and the Floor rules directly to keep one file.",
+      "Hallmark's hero review and finish review in fresh context: not possible without other agents; step 7 packet stands in.",
+      "Five first-screen type sizes: the first screen has seven because mono labels, code and the answer each need their own; not cut."
+    ],
+    "cost": "Most effort for least gain: aligning the query arrow with the Evaluate button and answer by measuring pixel positions (the arrow is absolutely placed per section, so every layout change moves it). Second: spacing lint (22 off-scale values) fixed by hand. The three first-screen studies were quick and paid off; the two-frame sketches were cheap and decisive."
+  }
+}
