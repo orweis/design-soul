@@ -24,7 +24,7 @@ reader
 user:emilia
 team:eng
 resource:readme
-CheckPermission view → HAS_PERMISSION
+view → HAS_PERMISSION
 
 Example: emilia is on the eng team, the team reads the readme, so emilia may view it.
 
@@ -110,8 +110,8 @@ The retriever only fetches what the asker may read. Revocations are reflected im
 
 How it works —→
 member
-tenant:acme
 user:emilia
+tenant:acme
 Multi-tenant AI
 
 Build AI features without mixing customer data across tenants. One schema handles ten tenants or ten thousand.
@@ -123,8 +123,8 @@ How ChatGPT enforces permissions across 37 billion documents —→
 For the product you already have
 Sharing and link access
 viewer
-document:readme
 user:*
+document:readme
 Users share with individuals, teams, or by link. Permissions just work.
 Team-based access
 reader
@@ -133,8 +133,8 @@ resource:readme
 Join a team and you get access. Leave it and access goes.
 Customer-managed permissions
 admin
-org:acme
 user:aiko
+org:acme
 Enterprise customers manage their own access.
 Permission-aware lists and search
 view
@@ -142,7 +142,7 @@ user:emilia
 document:*
 LookupResources returns only what this user may see.
 Replacing legacy authorization
-→
+replaced_by
 legacy_acl
 schema
 Stop maintaining authorization code and build features instead.
@@ -222,10 +222,10 @@ reader
 user:emilia
 team:eng
 resource:readme
-user:*
 user:aiko
-folder:handbook
 agent:support-bot
+user:*
+folder:handbook
 Four ways to run it
 Option	What it is	Pricing	
 Action
