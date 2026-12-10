@@ -1,0 +1,30 @@
+<!doctype html><meta charset=utf-8><style>
+body{margin:0;font:18px/1.5 ui-monospace,monospace;background:#f6f5f1;color:#1d1b2e}
+.f{height:900px;width:1440px;box-sizing:border-box;padding:110px 120px;border-bottom:2px dashed #999;position:relative}
+h1{font:600 64px/1.05 system-ui;max-width:15ch;margin:0 0 40px}
+pre{margin:0;font-size:22px;line-height:1.6}.add{background:#e4ddff;color:#3b1fa3}.k{color:#888}
+.note{position:absolute;left:760px;top:120px;font:16px system-ui;max-width:30ch;color:#555}
+.row{display:grid;grid-template-columns:140px 1fr;font-size:22px;padding:14px 0;border-top:1px solid #ddd}
+.lab{font:12px system-ui;position:absolute;top:10px;left:10px;color:#c00}
+</style>
+<div class=f><span class=lab>B / frame 1: opening</span>
+<h1>Change how you authorize by editing a file.</h1>
+<pre><span class=k># model.conf</span>
+[request_definition]
+r = sub, obj, act
+[policy_definition]
+p = sub, obj, act
+[policy_effect]
+e = some(where (p.eft == allow))
+[matchers]
+m = r.sub == p.sub && r.obj == p.obj && r.act == p.act</pre>
+<div class=note>This is ACL. Scroll: the same file becomes RBAC, then ABAC. Your code calls <b>e.Enforce("alice","data1","read")</b> throughout.</div></div>
+<div class=f><span class=lab>B / frame 2: middle (dull content: languages list)</span>
+<h1 style="font-size:40px">The same call, in every language.</h1>
+<div class=row><span>Go</span><code>e.Enforce("alice", "data1", "read")</code></div>
+<div class=row><span>Java</span><code>enforcer.enforce("alice", "data1", "read")</code></div>
+<div class=row><span>Node.js</span><code>await e.enforce("alice", "data1", "read")</code></div>
+<div class=row><span>Python</span><code>e.enforce("alice", "data1", "read")</code></div>
+<div class=row><span>PHP</span><code>$e->enforce("alice", "data1", "read")</code></div>
+<div class=row><span>Rust</span><code>e.enforce(("alice", "data1", "read"))?</code></div>
+<div class=note style="top:330px;left:1000px">one model.conf, one policy.csv, every row answers <span class=add>true</span></div></div>

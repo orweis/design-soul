@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><style>
+body{margin:0;font:16px/1.5 ui-monospace,monospace;background:#fff;color:#1d2226}
+.f{height:900px;box-sizing:border-box;padding:90px 120px;border-bottom:2px dashed #ccc;position:relative}
+.row{display:grid;grid-template-columns:140px 260px 1fr 120px;gap:20px;padding:18px 0;border-top:1px solid #ddd}
+.lab{position:absolute;top:10px;left:10px;font:12px system-ui;color:#c00}
+.big{font:600 56px/1.05 system-ui;margin:0 0 40px}
+</style>
+<div class=f><span class=lab>C / frame 1 opening</span><p class=big>Decision log</p>
+<div class=row><span>decision_id 001</span><span>data.payments.allow</span><span>{"amount":950,"risk":"low"}</span><b>true</b></div>
+<div class=row><span>decision_id 002</span><span>data.envoy.allow</span><span>{"authorization":"Basic bob"}</span><b>false</b></div>
+<div class=row><span>decision_id 003</span><span>data.k8s.deny</span><span>{"costcenter":"engineering"}</span><b>["Costcenter must…"]</b></div></div>
+<div class=f><span class=lab>C / frame 2 middle: features as log entries</span>
+<div class=row><span>004</span><span>why.decouple</span><span>Security and platform teams centrally manage shared policy</span><b>—</b></div>
+<div class=row><span>005</span><span>why.performance</span><span>pre-loaded, in-memory data</span><b>—</b></div>
+<div class=row><span>006</span><span>why.audit</span><span>audit trail for every decision</span><b>—</b></div>
+<p style="color:#999;margin-top:60px">(the "result" column has nothing to say for prose: the log form strains)</p></div>
