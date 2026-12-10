@@ -348,7 +348,13 @@ h3.layer-name { font-family: var(--font-display); }
   .proof-foot .cncf-line, .event { grid-column: 1; }
   .peak-head { font-size: 1.75rem; padding-bottom: 48px; }
   .peak > .ask, .peak > .decide, .verdict { grid-row: auto; }
-  .call { grid-template-columns: 20px minmax(0, max-content) max-content; }
+  .call { grid-template-columns: 20px minmax(0, 1fr); }
+  .call .inline { grid-column: 2; }
+  .layers-head, .layers-lede { grid-row: auto; }
+  .layers-head { margin-bottom: 16px; }
+  .layers-lede { margin-bottom: 48px; }
+  .opening .decide, .ending .decide { padding-top: 0; }
+  .opening .cross .arrow, .peak .cross .arrow, .ending .cross .arrow { top: 22px; }
   .cross .arrow, .opening .cross .arrow, .peak .cross .arrow, .layer > .cross .arrow { left: 8px; top: 22px; width: 48px; height: 12px; transform: rotate(90deg); transform-origin: 24px 6px; }
   .opening .decide { padding-top: 88px; }
   .opening .hint { display: block; }

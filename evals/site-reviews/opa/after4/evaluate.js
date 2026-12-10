@@ -91,7 +91,7 @@
       }).catch(function (err) {
         out.textContent = 'error';
         out.dataset.kind = 'deny';
-        hint.textContent = 'OPA could not evaluate this: ' + err.message;
+        hint.textContent = 'OPA could not evaluate this policy. Check the Rego, or open it in the Playground for the full error.';
       }).finally(function () {
         delete out.dataset.busy;
         delete out.dataset.stale;
