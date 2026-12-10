@@ -1,0 +1,54 @@
+{
+  "slug": "berkshire",
+  "kind": "list",
+  "idea": "Every entry is a document with a date, so the home page is the office's register: one ruled line per document, its Updated date in its own column, under the letterhead as the owner set it.",
+  "rules": {
+    "shape": "the ruled line: a hairline above every entry, a full grey rule between parts, no boxes",
+    "behaviour": "every entry files itself: title left, Updated date right in one column; undated entries take the full width",
+    "limit": "one family (Tinos, Times metrics), four sizes, no icons, cards, motion, new words or pictures beyond GEICO's own GIF",
+    "signal": "purple means a document you can open; red (their visited colour) means you have opened it",
+    "voice": "the owner's, verbatim: 'If you have any comments about our WEB page, you can write us at the address shown above.'"
+  },
+  "story": [
+    "Not told: this is a list page, scored as row, groups, exception and ends.",
+    "The row: an underlined purple title on the left, its Updated date in a right-hand column, a hairline above.",
+    "The groups: the old table's two columns, paired row by row in the old order.",
+    "The opening: the centred letterhead and address, then a navy rule.",
+    "The exception: the old first row, the two notices about Warren Buffett, opened to full width, the announcement set larger.",
+    "The ends: the closing line's 'address shown above' links back to the letterhead."
+  ],
+  "turn": "none as such (list page); the change of register is the full-width notices under the navy rule giving way to the two-column hairline register",
+  "peak": "the exception: the announcement of Warren Buffett's passing and the fraud warning, full width under the only navy rule",
+  "ending": "the comments paragraph says 'write us at the address shown above' and that phrase now links to the letterhead's address; visually the last frame is still the old footer",
+  "kept": ["centred letterhead with enlarged capitals, address, Official Home Page", "all sixteen links, old order and old pairs", "the five Updated dates, amplified into an aligned column", "purple links, navy text, red visited links (red darkened for contrast)", "Times-metric serif", "grey rules between parts", "GEICO advert with its real GIF and phone number", "the limited-personnel paragraph, verbatim", "Legal Disclaimer and copyright", "whole page on one desktop screen", "the odd 'Hathaway.(including' punctuation"],
+  "cut_or_merged": ["disc bullets retired, replaced by the hairline above each entry", "grey rule under the letterhead replaced by the navy rule over the notices", "the two notices in the old first row merged into one full-width exception"],
+  "pictures": [{"file": "after3/assets/geicoimg.gif", "how": "real", "prompt": ""}],
+  "builder": "hallmark",
+  "lint": "sloplint --render: 0 FAIL, 0 WARN, 13 WAIVED, 1 DISMISSED, 2 NOTE. Waived 7b (owner's pure white, surface: absolute), 49b (verbatim titles wrap on phones, 12 hits), 79 (lint read the register as empty space under the 'hero'); dismissed 77 (one-section list page); NOTE 58 words-per-screen left (verbatim index).",
+  "fresh_eyes": "not run, packet ready",
+  "revision": "",
+  "not_checked": ["fresh eyes", "currency of linked documents after 2026-12-10", "screen reader pass", "web font blocked fallback rendering", "Windows and Safari rendering"],
+  "skill_notes": {
+    "helped": [
+      "material.md's 'When the right change is small' named this as a restraint job at once and stopped me inventing sections; the Keep table with 'prominence is part of what you keep' made me keep the centred letterhead and the old row pairs",
+      "the two-frame sketch chose by the dull end: candidate A (left-set memo) lost the letterhead and went loose at the advert; B held the advert and footer in the same ruled grammar",
+      "the slot table ('where the idea reaches') turned up the empty date column as the empty state and the footer's 'address shown above' as the ending",
+      "look.js caught that the page had grown to 1.2 screens and six type sizes, which broke the 'one screen' habit on the Keep list",
+      "the finish list's 44px tap target line found 23px phone links I would have shipped"
+    ],
+    "unclear_or_missing": [
+      "the score template and SKILL step 4 are written for narrative pages; for a list page I had to blank the six-sentence story and the turn/silent beat, and summary3.json still asks for six story sentences and a turn",
+      "space.md's distance tiers (each 2-3x the one below, sections 5-10x) conflict with a one-screen index whose habit is separation by rules; nothing says how a restraint job trades those off",
+      "'one exception' interacts with a paired grid: spanning one item shifted every later pair; the skill could warn that an exception in a grid must take a whole row",
+      "the brief says 'turn and peak' while score.md says lists have neither, only an exception",
+      "builders.md does not say that Hallmark's theme.mjs scaffold writes tokens.css/base.css into the current directory (it wrote into .upstream/hallmark; I deleted them) nor that waivers need Hallmark's exact three-field format and guards such as 'surface: absolute' in the stamp"
+    ],
+    "ignored": [
+      "space.md 'decide the emptiness first / one connected quiet area': the owner's page is a full sheet; consolidation ended at 0.25 by widening, not by composing emptiness",
+      "score.md tempo rules (ground, density, view must vary): a one-screen index has no tempo and should not get one",
+      "Hallmark Floor 12/13 (hero headline, 80 words a screen) and its section count: verbatim index, recorded in the stamp",
+      "Hallmark's hero-first review and log step: no hero, and the log would write outside my folder"
+    ],
+    "cost": "Hallmark lint round-trips (four runs to get waiver syntax and guards right, plus moving its .hallmark/shots out of the page folder) cost the most for the least design gain; the beat table and tempo sections of the score were also effort spent filling in 'not applicable'."
+  }
+}

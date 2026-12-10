@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internet Archive: Digital Library of Free &amp; Borrowable Texts, Movies, Music &amp; Wayback Machine (unofficial concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · shape: a timeline of saves, one axis from 1996 to today · genre: editorial · theme: custom · job: visit · idea: "Every saved page carries the second it was saved, so every part of the page is stamped and hangs on one axis from 1996 to today" · vibe: "a library that dates everything it keeps"
+ * paper: oklch(97.4% 0.003 250) · accent: oklch(49% 0.165 24), the Wayback Machine logo red, meaning saved · display: Archivo condensed · body: Archivo · hero: the Wayback Machine box, working, with the axis starting at the oldest copy of this page · nav: the archive's black bar with media links · footer: the black bar again, links and the terms line · imagery: none; the archive's own logo and media icons · signature: the 14-digit capture stamp 19970126045828, read out at display size
+ * axes: light/grotesk-condensed/warm · posture: restrained, one red for saved, the carried donation yellow only for the ask · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a home page that is mostly a tool; the argument is carried by the turn and the peak, the first screen stays a tool on purpose */
+@import url("./tokens.css");
+@import url("./base.css");
+
+:root {
+  --font-outlier: "IBM Plex Mono", ui-monospace, monospace;
+  /* the rules, as properties */
+  --axis: 1px solid currentColor;          /* shape: the time axis */
+  --tick-h: 14px;
+  --saved: var(--color-accent);            /* signal: red means saved */
+  --saved-on-dark: oklch(70% 0.15 24);
+  --ask: oklch(83.5% 0.155 80);            /* the carried donation yellow: the ask, nothing else */
+  --night: oklch(22% 0.005 250);
+  --bar: oklch(25% 0.004 250);
+  --m: 96px;                               /* outer margin, line 1 */
+  --col2: 600px;                           /* line 2 */
+  --t-unit: 8px; --t-units: 28px; --t-section: 200px;
+  --display: clamp(3rem, 8.5vw, 9.5rem);
+}
+
+body { font-size: 1.0625rem; line-height: 1.5; font-variation-settings: "wdth" 100; }
+h1, h2 { font-weight: 600; font-variation-settings: "wdth" 72; letter-spacing: -0.01em; line-height: 1.04; }
+.wrap { padding-inline: var(--m); }
+.stamp { font-family: var(--font-outlier); font-size: 0.875rem; letter-spacing: 0.02em; color: var(--saved); font-variant-numeric: tabular-nums; }
+.dark .stamp { color: var(--saved-on-dark); }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.dark :focus-visible { outline-color: var(--saved-on-dark); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* the axis: one hairline with ticks; every section begins or ends on it */
+.axis { position: relative; border-top: var(--axis); height: 0; }
+.axis .tick { position: absolute; top: calc(var(--tick-h) / -2); width: 1px; height: var(--tick-h); background: var(--saved); }
+.dark .axis .tick { background: var(--saved-on-dark); }
+.axis .label { position: absolute; top: 12px; white-space: nowrap; }
+.axis .label.end { right: 0; text-align: right; }
+
+/* ---------- the ask, as found: one line ---------- */
+.ask-strip { background: var(--ask); color: var(--color-ink); font-size: 0.9375rem; }
+.ask-strip .wrap { display: flex; gap: 24px; align-items: center; min-height: 44px; padding-block: 8px; }
+.ask-strip strong { font-weight: 700; }
+.ask-strip a { font-weight: 600; }
+.ask-strip .close { margin-left: auto; background: none; border: 0; width: 32px; height: 32px; cursor: pointer; font-size: 1.25rem; line-height: 1; color: inherit; border-radius: 50%; }
+.ask-strip .close:hover { background: oklch(0% 0 0 / 0.08); }
+
+/* ---------- the black bar, carried ---------- */
+.bar { background: var(--bar); color: oklch(92% 0.004 250); }
+.bar .wrap { display: flex; align-items: center; gap: 40px; height: 60px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand img { width: 28px; height: auto; filter: invert(1); }
+.brand span { font-family: var(--font-body); font-variation-settings: "wdth" 110; font-weight: 500; letter-spacing: 0.12em; font-size: 0.8125rem; line-height: 1.1; text-transform: uppercase; }
+.bar nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: 0.9375rem; }
+.bar nav a { text-decoration: none; }
+.bar nav a:hover { text-decoration: underline; }
+.bar .acct { margin-left: auto; display: flex; gap: 20px; font-size: 0.9375rem; }
+.bar .acct a { text-decoration: none; }
+.bar .acct a:hover { text-decoration: underline; }
+
+/* ---------- 1. the first screen: the tool ---------- */
+.open { min-height: calc(100vh - 104px); display: grid; grid-template-rows: 1fr auto; padding-top: 56px; padding-bottom: 72px; }
+.open-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); column-gap: 120px; align-items: start; }
+.open h1 { font-size: clamp(2.25rem, 3.4vw, 3.25rem); max-width: 17ch; margin-bottom: 36px; }
+.wb { display: grid; grid-template-columns: auto 1fr; gap: 0 28px; align-items: center; }
+.wb img { width: 215px; height: auto; }
+.field { display: flex; border: 1.5px solid var(--color-ink); background: oklch(99.5% 0.002 250); }
+.field input, .field select { border: 0; background: transparent; color: var(--color-ink); min-width: 0; }
+.field input { flex: 1; padding: 0 20px; }
+.field input:focus-visible, .field select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -3px; }
+.field button { border: 0; background: var(--color-ink); color: var(--color-paper); padding: 0 26px; cursor: pointer; font-weight: 600; }
+.field button:hover { background: var(--color-ink-2); }
+.field button:active { transform: translateY(1px); }
+.wb .field { height: 72px; font-size: 1.375rem; }
+.wb .field input::placeholder { color: var(--color-muted); }
+.lib { margin-top: 44px; }
+.lib p { margin-bottom: 12px; color: var(--color-ink-2); max-width: 60ch; }
+.lib .field { height: 52px; font-size: 1.0625rem; }
+.lib select { padding: 0 14px; border-right: 1px solid var(--color-rule); cursor: pointer; }
+.kinds { display: flex; flex-wrap: wrap; gap: 8px 30px; list-style: none; padding: 0; margin: 28px 0 0; }
+.kinds a { display: flex; align-items: center; gap: 8px; text-decoration: none; padding: 4px 0; }
+.kinds a:hover span:last-child { text-decoration: underline; }
+.kinds img { width: 22px; height: 22px; }
+.kinds b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.kinds span:last-child { color: var(--color-muted); font-size: 0.9375rem; }
+.news h2 { font-size: 1.5rem; margin-bottom: 20px; font-variation-settings: "wdth" 90; }
+.news ul { list-style: none; margin: 0; padding: 0; }
+.news li { padding: 14px 0; border-top: 1px solid var(--color-rule); }
+.news li a { text-decoration: none; }
+.news li a:hover { text-decoration: underline; }
+.news .more { display: inline-block; margin-top: 14px; font-weight: 600; }
+.open .axis { margin-top: 72px; color: var(--color-ink); }
+
+/* ---------- 2. the ledger ---------- */
+.ledger { padding-top: 120px; padding-bottom: 72px; }
+.ledger-grid { display: grid; grid-template-columns: 504px 1fr; column-gap: 0; align-items: start; }
+.ledger h2 { font-size: 3rem; max-width: 11ch; margin-top: 20px; }
+.ledger .big { margin-top: 64px; }
+.ledger .big b { display: block; font-size: clamp(3.5rem, 6vw, 5.75rem); font-weight: 600; font-variation-settings: "wdth" 66; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.ledger .big span { display: block; margin-top: 10px; color: var(--color-ink-2); max-width: 30ch; }
+.rows { list-style: none; margin: 0; padding: 0; counter-reset: row; }
+.rows li { border-top: 1px solid var(--color-rule); }
+.rows li:last-child { border-bottom: 1px solid var(--color-rule); }
+.rows a { display: grid; grid-template-columns: 1fr auto; gap: 24px; padding: 13px 0; text-decoration: none; align-items: baseline; }
+.rows a:hover .n { text-decoration: underline; }
+.rows .c { font-variant-numeric: tabular-nums; font-weight: 500; }
+.rows .c small { font-size: 0.875rem; color: var(--color-muted); font-weight: 400; margin-left: 6px; }
+.ledger .foot { display: flex; justify-content: space-between; gap: 24px; margin-top: 20px; color: var(--color-muted); font-size: 0.9375rem; }
+.ledger .foot a { color: var(--color-ink); font-weight: 600; }
+.ledger .axis { margin-top: 120px; color: var(--color-ink); }
+
+/* ---------- 3 and 4. dark: the turn and the peak ---------- */
+.dark { background: var(--night); color: oklch(93% 0.004 250); }
+.silent { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; padding-top: 56px; padding-bottom: 0; }
+.silent .axis { color: oklch(55% 0.005 250); }
+.silent blockquote { margin: 0; align-self: center; max-width: 21ch; font-size: clamp(2.25rem, 4.6vw, 4.5rem); font-weight: 500; font-variation-settings: "wdth" 76; line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; }
+.silent figcaption { padding-bottom: 72px; color: oklch(72% 0.005 250); font-size: 0.9375rem; }
+
+.peak { padding-top: 200px; padding-bottom: 168px; }
+.peak h2 { font-size: 1.75rem; font-variation-settings: "wdth" 90; font-weight: 500; margin-bottom: 40px; }
+.readout { display: grid; grid-template-columns: repeat(6, auto); justify-content: start; column-gap: clamp(12px, 2.2vw, 40px); }
+.readout span { font-family: var(--font-display); font-weight: 600; font-variation-settings: "wdth" 62; font-size: var(--display); line-height: 0.92; color: var(--saved-on-dark); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.readout small { font-size: 0.875rem; color: oklch(72% 0.005 250); margin-top: 12px; }
+.readout .r2 { grid-row: 2; }
+.peak .axis.full { margin: 120px calc(var(--m) * -1) 0; color: oklch(62% 0.005 250); }
+.peak .axis.full .tick { height: 28px; top: -14px; }
+.caps { position: relative; height: 132px; list-style: none; margin: 0; padding: 0; }
+.caps li { position: absolute; top: 28px; transform: translateX(0); max-width: 220px; }
+.caps li:last-child { transform: translateX(-100%); text-align: right; }
+.caps a { text-decoration: none; display: block; }
+.caps a:hover .when { text-decoration: underline; }
+.caps .stamp { display: block; }
+.caps .when { display: block; margin-top: 4px; font-size: 1rem; }
+.peak .note { margin-top: 56px; color: oklch(78% 0.005 250); max-width: 62ch; }
+
+/* ---------- 5. save a page ---------- */
+.save { padding-top: 168px; padding-bottom: 168px; }
+.save-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: 120px; align-items: end; }
+.save .blank { font-size: 1.375rem; letter-spacing: 0.06em; }
+.save .blank i { font-style: normal; color: var(--color-muted); }
+.save .blank-cap { display: block; margin-top: 6px; color: var(--color-muted); font-size: 0.9375rem; }
+.save h2 { font-size: clamp(3rem, 5.4vw, 5rem); margin: 56px 0 20px; }
+.save p { max-width: 46ch; color: var(--color-ink-2); }
+.save form { margin-top: 36px; }
+.save .field { height: 64px; font-size: 1.25rem; border-color: var(--color-ink); }
+.save .field button { background: var(--saved); color: var(--color-accent-ink); }
+.save .field button:hover { background: oklch(43% 0.16 24); }
+.save .err { color: var(--color-error); margin-top: 8px; font-size: 0.9375rem; min-height: 1.4em; }
+.help h3 { font-size: 1.125rem; font-weight: 600; margin: 0 0 12px; font-family: var(--font-body); }
+.help ul { list-style: none; margin: 0; padding: 0; }
+.help li { padding: 9px 0; border-top: 1px solid var(--color-rule); }
+.help a { text-decoration: none; }
+.help a:hover { text-decoration: underline; }
+
+/* ---------- 6. the ask, answered ---------- */
+.answer { background: var(--ask); color: var(--color-ink); min-height: 100vh; display: grid; grid-template-rows: 1fr auto; padding-top: 168px; padding-bottom: 72px; }
+.answer h2 { font-size: var(--display); font-variation-settings: "wdth" 66; max-width: 9ch; line-height: 0.95; }
+.answer p { margin-top: 36px; max-width: 46ch; font-size: 1.1875rem; }
+.amounts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+.amounts a { display: inline-flex; align-items: center; justify-content: center; min-width: 96px; height: 52px; padding: 0 20px; border: 1.5px solid var(--color-ink); text-decoration: none; font-weight: 600; font-variant-numeric: tabular-nums; }
+.amounts a:hover { background: oklch(21% 0.006 250 / 0.08); }
+.amounts a.main { background: var(--color-ink); color: var(--ask); }
+.amounts a.main:hover { background: var(--color-ink-2); }
+.answer .axis { margin-top: 120px; color: var(--color-ink); }
+.answer .axis .tick { background: var(--color-ink); }
+.answer .axis .next { position: absolute; right: -40px; top: -7px; width: 14px; height: 14px; border: 1.5px dashed var(--color-ink); border-radius: 50%; }
+.answer .axis .label { color: var(--color-ink); }
+.answer .stamp { color: var(--color-ink); }
+
+/* ---------- footer ---------- */
+footer { background: var(--bar); color: oklch(86% 0.004 250); padding-block: 56px 44px; font-size: 0.9375rem; }
+footer .wrap { display: grid; grid-template-columns: auto 1fr; gap: 24px 80px; }
+footer ul { display: flex; flex-wrap: wrap; gap: 10px 28px; list-style: none; margin: 0; padding: 0; }
+footer a { text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+footer .small { grid-column: 1 / -1; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: oklch(72% 0.004 250); font-size: 0.875rem; padding-top: 28px; border-top: 1px solid oklch(40% 0.004 250); }
+
+/* ---------- phone ---------- */
+@media (max-width: 960px) {
+  :root { --m: 22px; }
+  .bar nav, .bar .acct .opt { display: none; }
+  .bar .wrap { gap: 16px; }
+  .ask-strip .wrap { font-size: 0.875rem; }
+  .open { min-height: 0; padding-top: 36px; }
+  .open-grid, .ledger-grid, .save-grid { grid-template-columns: 1fr; }
+  .wb { grid-template-columns: 1fr; gap: 16px; }
+  .wb img { width: 180px; }
+  .wb .field { height: 60px; font-size: 1.125rem; }
+  .field button { padding: 0 16px; }
+  .news { margin-top: 64px; }
+  .ledger { padding-top: 96px; }
+  .ledger h2 { font-size: 2.5rem; }
+  .ledger .big { margin: 40px 0 48px; }
+  .silent blockquote { font-size: 2.25rem; }
+  .peak { padding-top: 120px; }
+  .readout { grid-template-columns: repeat(3, auto); row-gap: 20px; }
+  .readout .r2 { grid-row: auto; }
+  .readout span { font-size: 4.25rem; }
+  /* on the phone the axis stands up: a left-hand line with the captures on it */
+  .peak .axis.full { display: none; }
+  .caps { height: auto; margin-top: 64px; border-left: 1px solid oklch(62% 0.005 250); }
+  .caps li { position: static; transform: none !important; text-align: left !important; padding: 0 0 28px 20px; max-width: none; position: relative; }
+  .caps li::before { content: ""; position: absolute; left: -7px; top: 9px; width: 14px; height: 1px; background: var(--saved-on-dark); }
+  .save { padding-block: 120px; }
+  .help { margin-top: 72px; }
+  .answer { padding-top: 120px; }
+  .answer .axis .next { right: 0; }
+  .answer .axis .label.end { right: 24px; }
+  footer .wrap { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<a class="vh" href="#main">Skip to main content</a>
+
+<div class="ask-strip" id="ask-strip" role="region" aria-label="Donation request">
+  <div class="wrap">
+    <p><strong>Please Don't Scroll Past This.</strong> We run on donations averaging about $14. <a href="https://archive.org/donate">Please pitch in.</a></p>
+    <button class="close" type="button" aria-label="Hide this message" onclick="document.getElementById('ask-strip').hidden = true">&times;</button>
+  </div>
+</div>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="https://archive.org/"><img src="assets/ia-logo.svg" alt="" width="76" height="86"><span>Internet<br>Archive</span></a>
+    <nav aria-label="Media">
+      <ul>
+        <li><a href="https://web.archive.org/">Web</a></li>
+        <li><a href="https://archive.org/details/texts">Texts</a></li>
+        <li><a href="https://archive.org/details/movies">Video</a></li>
+        <li><a href="https://archive.org/details/audio">Audio</a></li>
+        <li><a href="https://archive.org/details/software">Software</a></li>
+        <li><a href="https://archive.org/details/image">Images</a></li>
+      </ul>
+    </nav>
+    <div class="acct"><a class="opt" href="https://archive.org/create">Sign up</a><a href="https://archive.org/account/login">Log in</a><a class="opt" href="https://archive.org/upload">Upload</a></div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. the tool, and the start of the axis -->
+<section class="open wrap" aria-labelledby="h-open">
+  <div class="open-grid">
+    <div>
+      <h1 id="h-open">Search the history of more than 1&nbsp;trillion web pages.</h1>
+      <form class="wb" action="https://web.archive.org/web/" method="get" onsubmit="event.preventDefault(); var q=this.url.value.trim(); if(q){ location.href='https://web.archive.org/web/*/'+encodeURIComponent(q); }">
+        <img src="assets/wayback-logo-small.png" alt="Wayback Machine" width="215" height="60">
+        <div class="field">
+          <label class="vh" for="wb-url">Enter a URL or keywords</label>
+          <input id="wb-url" name="url" type="text" placeholder="Enter a URL or keywords" autocomplete="url">
+          <button type="submit">Go</button>
+        </div>
+      </form>
+
+      <div class="lib">
+        <p>Internet Archive is a non-profit library of millions of free texts, movies, software, music, websites, and more.</p>
+        <form class="field" action="https://archive.org/search" method="get" role="search">
+          <label class="vh" for="lib-kind">Search in</label>
+          <select id="lib-kind" name="sin" aria-label="Search in">
+            <option value="">All</option><option value="TXT">Text contents</option><option value="TV">TV</option><option value="RADIO">Radio</option>
+          </select>
+          <label class="vh" for="lib-q">Search the Archive</label>
+          <input id="lib-q" name="query" type="search" placeholder="Search the Archive">
+          <button type="submit">Search</button>
+        </form>
+        <ul class="kinds" aria-label="Holdings by kind, as shown on archive.org on 10 December 2026">
+          <li><a href="https://web.archive.org/"><img src="assets/icon-web.svg" alt=""><b>1T</b><span>web</span></a></li>
+          <li><a href="https://archive.org/details/texts"><img src="assets/icon-texts.svg" alt=""><b>53M</b><span>texts</span></a></li>
+          <li><a href="https://archive.org/details/movies"><img src="assets/icon-video.svg" alt=""><b>17M</b><span>video</span></a></li>
+          <li><a href="https://archive.org/details/audio"><img src="assets/icon-audio.svg" alt=""><b>14M</b><span>audio</span></a></li>
+          <li><a href="https://archive.org/details/tv"><img src="assets/icon-tv.svg" alt=""><b>4.7M</b><span>TV</span></a></li>
+          <li><a href="https://archive.org/details/software"><img src="assets/icon-software.svg" alt=""><b>1.5M</b><span>software</span></a></li>
+          <li><a href="https://archive.org/details/image"><img src="assets/icon-images.svg" alt=""><b>5.8M</b><span>images</span></a></li>
+          <li><a href="https://archive.org/details/etree"><img src="assets/icon-concerts.svg" alt=""><b>298K</b><span>concerts</span></a></li>
+          <li><a href="https://archive.org/details/collections"><img src="assets/icon-collections.svg" alt=""><b>3.8M</b><span>collections</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <aside class="news" aria-labelledby="h-news">
+      <h2 id="h-news">Archive News</h2>
+      <ul>
+        <li><a href="https://blog.archive.org/">Celebrate &ldquo;The Joy of the Public Domain&rdquo; with the Internet Archive in January</a></li>
+        <li><a href="https://blog.archive.org/">Are Frankenstein and Dracula in the Public Domain?</a></li>
+        <li><a href="https://blog.archive.org/">Democracy&rsquo;s Library Enriched with Addition of Local Government Documents</a></li>
+      </ul>
+      <a class="more" href="https://blog.archive.org/">More posts</a>
+    </aside>
+  </div>
+
+  <div class="axis" aria-hidden="true">
+    <span class="tick" style="left:0"></span>
+    <span class="label stamp" style="left:0">19970126045828, the oldest saved copy of this page</span>
+    <span class="tick" style="right:0"></span>
+    <span class="label end stamp">today</span>
+  </div>
+</section>
+
+<!-- 2. the ledger: counted today -->
+<section class="ledger wrap" aria-labelledby="h-ledger">
+  <div class="ledger-grid">
+    <div>
+      <p class="stamp">20261210, counted today</p>
+      <h2 id="h-ledger">What the library holds, collection by collection.</h2>
+      <p class="big"><b>4,751,728</b><span>items in US Government Mirrored Documents, the largest collection on this list.</span></p>
+    </div>
+    <div>
+      <ol class="rows">
+        <li><a href="https://archive.org/details/collections"><span class="n">US Government Mirrored Documents (Citizen Collection)</span><span class="c">4,751,728<small>items</small></span></a></li>
+        <li><a href="https://archive.org/details/collections"><span class="n">Radio News Archive</span><span class="c">3,828,627<small>items</small></span></a></li>
+        <li><a href="https://archive.org/details/collections"><span class="n">Thingiverse Archive</span><span class="c">2,637,507<small>items</small></span></a></li>
+        <li><a href="https://archive.org/details/collections"><span class="n">U.S. State Department</span><span class="c">1,878,456<small>items</small></span></a></li>
+        <li><a href="https://archive.org/details/collections"><span class="n">The PastPages News Homepage Archive</span><span class="c">1,673,904<small>items</small></span></a></li>
+        <li><a href="https://archive.org/details/collections"><span class="n">Arxiv.org</span><span class="c">1,076,003<small>items</small></span></a></li>
+        <li><a href="https://archive.org/details/collections"><span class="n">Miscellaneous Podcasts</span><span class="c">838,308<small>items</small></span></a></li>
+        <li><a href="https://archive.org/details/collections"><span class="n">Microfilm</span><span class="c">609,194<small>items</small></span></a></li>
+        <li><a href="https://archive.org/details/collections"><span class="n">JSTOR Early Journal Content</span><span class="c">452,031<small>items</small></span></a></li>
+        <li><a href="https://archive.org/details/collections"><span class="n">University of Toronto</span><span class="c">412,107<small>items</small></span></a></li>
+        <li><a href="https://archive.org/details/collections"><span class="n">78 RPMs and Cylinder Recordings</span><span class="c">334,166<small>items</small></span></a></li>
+        <li><a href="https://archive.org/details/collections"><span class="n">Internet Arcade</span><span class="c">2,663<small>items</small></span></a></li>
+      </ol>
+      <p class="foot"><span>Counted on 10 December 2026. The numbers go up every day.</span><a href="https://archive.org/details/collections">All collections</a></p>
+    </div>
+  </div>
+  <div class="axis" aria-hidden="true">
+    <span class="tick" style="right:0"></span>
+    <span class="label end stamp">20261210</span>
+  </div>
+</section>
+
+<!-- 3. the turn: silent, back to 1996 -->
+<section class="dark" aria-label="Why the archive began">
+  <figure class="silent wrap">
+    <div class="axis" aria-hidden="true">
+      <span class="tick" style="left:0"></span>
+      <span class="label stamp" style="left:0">1996</span>
+    </div>
+    <blockquote>Like newspapers, the content published on the web was ephemeral. But unlike newspapers, no one was saving it.</blockquote>
+    <figcaption>From the Internet Archive&rsquo;s About page. We began in 1996 by archiving the Internet itself.</figcaption>
+  </figure>
+
+<!-- 4. the peak: this page, saved -->
+  <div class="peak wrap" role="region" aria-labelledby="h-peak">
+    <h2 id="h-peak">This page, saved. The oldest copy the Wayback Machine holds:</h2>
+    <p class="readout" aria-label="Capture 19970126045828: 1997, January 26, 04:58:28">
+      <span>1997</span><span>01</span><span>26</span><span>04</span><span>58</span><span>28</span>
+      <small class="r2">year</small><small class="r2">month</small><small class="r2">day</small><small class="r2">hour</small><small class="r2">minute</small><small class="r2">second</small>
+    </p>
+
+    <div class="axis full" aria-hidden="true">
+      <span class="tick" style="left:calc(var(--m) + (100% - 2 * var(--m)) * 1 / 30)"></span>
+      <span class="tick" style="left:calc(var(--m) + (100% - 2 * var(--m)) * 10 / 30)"></span>
+      <span class="tick" style="left:calc(var(--m) + (100% - 2 * var(--m)) * 20 / 30)"></span>
+      <span class="tick" style="left:calc(var(--m) + (100% - 2 * var(--m)) * 30 / 30)"></span>
+    </div>
+    <ol class="caps" aria-label="Four saved copies of archive.org">
+      <li style="left:calc(100% * 1 / 30)"><a href="https://web.archive.org/web/19970126045828/http://www.archive.org:80/"><span class="stamp">19970126045828</span><span class="when">26 Jan 1997</span></a></li>
+      <li style="left:calc(100% * 10 / 30)"><a href="https://web.archive.org/web/20061209234301/http://www.archive.org:80/"><span class="stamp">20061209234301</span><span class="when">9 Dec 2006</span></a></li>
+      <li style="left:calc(100% * 20 / 30)"><a href="https://web.archive.org/web/20161211000042/https://archive.org/"><span class="stamp">20161211000042</span><span class="when">11 Dec 2016</span></a></li>
+      <li style="left:100%"><a href="https://web.archive.org/web/20261206051604/https://archive.org/"><span class="stamp">20261206051604</span><span class="when">6 Dec 2026</span></a></li>
+    </ol>
+    <p class="note">Every page in the Wayback Machine is filed this way, to the second. More than 1&nbsp;trillion of them. A single copy of the whole collection takes more than 200 petabytes, and we keep at least two copies of everything.</p>
+  </div>
+</section>
+
+<!-- 5. decide: save a page -->
+<section class="save wrap" aria-labelledby="h-save">
+  <div class="save-grid">
+    <div>
+      <p class="stamp blank" aria-hidden="true">20261210<i>&middot;&middot;&middot;&middot;&middot;&middot;</i></p>
+      <span class="blank-cap">The last six digits are filled in when the archive saves your page.</span>
+      <h2 id="h-save">Save a page now.</h2>
+      <p>Capture a web page as it appears now for use as a trusted citation in the future.</p>
+      <form id="spn" novalidate>
+        <div class="field">
+          <label class="vh" for="spn-url">Web address to save</label>
+          <input id="spn-url" type="url" placeholder="https://" inputmode="url" aria-describedby="spn-err">
+          <button type="submit">Save page</button>
+        </div>
+        <p class="err" id="spn-err" aria-live="polite"></p>
+      </form>
+    </div>
+    <nav class="help" aria-labelledby="h-help">
+      <h3 id="h-help">New to the Archive?</h3>
+      <ul>
+        <li><a href="https://help.archive.org/">How to search the archive</a></li>
+        <li><a href="https://help.archive.org/">How to download files</a></li>
+        <li><a href="https://help.archive.org/">Listening to music on the archive</a></li>
+        <li><a href="https://help.archive.org/">How do I find old web pages?</a></li>
+        <li><a href="https://help.archive.org/">How to upload to the archive</a></li>
+        <li><a href="https://help.archive.org/">Print disability resources</a></li>
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<!-- 6. the ask, answered -->
+<section class="answer wrap" aria-labelledby="h-answer">
+  <div>
+    <h2 id="h-answer">You scrolled past it.</h2>
+    <p>That&rsquo;s all right. We are an independent nonprofit. We don&rsquo;t charge for access, sell user information, or run ads. We are powered by online donations averaging about $14.</p>
+    <div class="amounts">
+      <a href="https://archive.org/donate">$10</a>
+      <a class="main" href="https://archive.org/donate">$14</a>
+      <a href="https://archive.org/donate">$50</a>
+      <a href="https://archive.org/donate">Other amount</a>
+    </div>
+  </div>
+  <div class="axis" aria-hidden="true">
+    <span class="tick" style="left:0"></span>
+    <span class="label stamp" style="left:0">1996</span>
+    <span class="tick" style="right:0"></span>
+    <span class="label end stamp">today</span>
+    <span class="next"></span>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="https://archive.org/"><img src="assets/ia-logo.svg" alt="" width="76" height="86"><span>Internet<br>Archive</span></a>
+    <ul>
+      <li><a href="https://archive.org/about/">About</a></li>
+      <li><a href="https://blog.archive.org/">Blog</a></li>
+      <li><a href="https://archive.org/events">Events</a></li>
+      <li><a href="https://archive.org/projects/">Projects</a></li>
+      <li><a href="https://help.archive.org/">Help</a></li>
+      <li><a href="https://archive.org/donate">Donate</a></li>
+      <li><a href="https://archive.org/about/contact">Contact</a></li>
+      <li><a href="https://archive.org/about/jobs">Jobs</a></li>
+      <li><a href="https://archive.org/about/volunteer-positions">Volunteer</a></li>
+    </ul>
+    <p class="small"><a href="https://archive.org/about/terms">Terms of Service (last updated 12/31/2014)</a><span>Unofficial design concept. Not affiliated with the Internet Archive.</span></p>
+  </div>
+</footer>
+
+<script>
+document.getElementById('spn').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = document.getElementById('spn-url'), err = document.getElementById('spn-err'), v = f.value.trim();
+  if (!/^https?:\/\/\S+\.\S+/.test(v)) { err.textContent = 'Please enter a valid web address, starting with http:// or https://'; f.setAttribute('aria-invalid', 'true'); f.focus(); return; }
+  err.textContent = ''; f.removeAttribute('aria-invalid');
+  location.href = 'https://web.archive.org/save/' + v;
+});
+</script>
+</body>
+</html>

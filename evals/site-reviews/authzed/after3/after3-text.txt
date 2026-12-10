@@ -1,0 +1,303 @@
+AuthZed: authorization infrastructure for the AI era (unofficial concept)
+file:///home/user/design-soul/evals/site-reviews/authzed/after3/index.html
+
+> Base Layer EP 06: Ari Shamash on Your Agent Shouldn't Have Your Password listen now
+
+> github.com/authzed/spicedb ★ 7,270 (read 10 Dec 2026)
+
+Platform
+Deploy
+Use cases
+Resources
+Docs
+Pricing
+Sign in
+BOOK A DEMO
+AuthZ infrastructure for the AI era
+
+can agent:support-bot invoke tool:search_docs ?
+
+Fine-grained permissions and infrastructure for AI and modern apps. Fully managed by the team that built SpiceDB.
+
+BOOK A DEMO
+Run SpiceDB locally
+
+CheckPermission(tool:search_docs#invoke@agent:support-bot)
+
+#asks
+Your engineers have better things to build than authorization.
+
+AuthZed gives you production-ready permissions infrastructure built on SpiceDB, so your team ships product instead of rebuilding core infrastructure.
+
+Web app
+can user view document ?
+API
+can token write project ?
+Search
+which documents can user view ?
+AI agents
+can agent invoke tool ?
+MCP servers
+can client call tool ?
+Admin UI
+can user manage tenant ?
+
+Define permissions once; enforce them everywhere.
+
+Who each user is still comes from your identity provider: Okta, Auth0, Entra ID, Cognito.
+
+the questions are illustrative
+#stores
+SpiceDB: the open source permissions database
+
+Open-source, Google Zanzibar-inspired permissions database for real-time, security-critical authorization. It stores relationships, and answers every check by walking them.
+
+Can user emilia edit document readme?
+
+document:readme#editor
+start at the resource and its relation
+team:engineering#member
+follow editor
+user:emilia
+follow member: the subject is reached
+
+HAS_PERMISSION
+
+// schema.zed
+definition user {}
+
+definition team {
+  relation member: user
+}
+
+definition document {
+  relation editor: user | team#member
+}
+
+// relationships
+team:engineering#member@user:emilia
+document:readme#editor@team:engineering#member
+Example from the SpiceDB documentation, Relationships
+EXPLORE SPICEDB
+Try it in the Playground
+#guarantees
+What SpiceDB guarantees
+
+team:engineering#member@user:emilia
+deleted
+
+check document:readme#editor@user:emilia
+→
+NO_PERMISSION
+
+consistency
+No stale permissions
+
+SpiceDB eliminates an entire class of security bugs from stale permission caches. ZedTokens guarantee consistent permission reads, so a user who just lost access cannot slip through on a cached result.
+
+performance
+Never the bottleneck
+
+Most optimized production deployments achieve sub-25ms permission checks at millions of queries per second.
+
+schema
+Authorization as code
+
+Authorization logic is version-controlled, testable, and reviewable like code, not tribal knowledge embedded in application layers.
+
+#covers
+Every authorization use case. One system.
+
+collaborate
+
+Sharing & link access
+document#viewer → user:*
+
+Users share with individuals, teams, or via links. Permissions just work.
+
+Team-based access control
+project#editor → team#member → user
+
+When someone joins a team, they get access. When they leave, it disappears.
+
+govern
+
+Customer-managed permissions
+org#admin → role#member → user
+
+Enterprise customers expect to manage their own access.
+
+Replacing legacy authorization
+CheckPermission(resource#permission@subject)
+
+Stop maintaining authorization code and start building features.
+
+query
+
+Retrieval-augmented generation
+chunk#view → document#viewer → user
+
+Build AI applications that respect data boundaries.
+
+Permission-aware lists & search
+LookupResources(document, view, user)
+
+Show users only what they're allowed to see. Instantly.
+
+paths are illustrative schema shapes
+
+Before support-bot runs a tool, check that it may.
+
+The answer
+
+check tool:search_docs#invoke@agent:support-bot
+
+resource
+tool:search_docs
+permission
+#invoke
+subject
+agent:support-bot
+
+HAS_PERMISSION
+
+A path exists, so the agent may act. Where none exists the answer is NO_PERMISSION, and the tool does not run.
+
+#authorizes
+Authorization infrastructure that scales with your AI.
+
+Deploy AI that respects every permission, prevents data leaks, and maintains complete audit trails.
+
+AI agents
+
+Define and enforce what agents can do before they act. Model agents as first-class subjects with scoped, time-bound, audited access.
+
+RAG
+
+Bring access control to every step of your RAG pipeline. Revocations reflected immediately, not minutes or hours later.
+
+Multi-tenant AI
+
+Build AI features without mixing customer data across tenants. One schema handles ten tenants or ten thousand.
+
+import { v1 } from "@authzed/authzed-node";
+
+const client = v1.NewClient(token, "grpc.authzed.com:443");
+
+// Before support-bot runs a tool, check that it may.
+const request = v1.CheckPermissionRequest.create({
+  resource: ref("tool", "search_docs"),
+  permission: "invoke",
+  subject: v1.SubjectReference.create({
+    object: ref("agent", "support-bot"),
+  }),
+});
+const { permissionship } =
+  await client.promises.checkPermission(request);
+
+if (permissionship !== HAS_PERMISSION) {
+  throw new Error(
+    "agent:support-bot can't invoke tool:search_docs",
+  );
+}
+Shortened from the code sample on authzed.com
+How ChatGPT enforces permissions across 37 billion documents
+Read the case study
+
+“We're ingesting billions of documents from our customers, and every single document needs its own very fine-grained permission. The volume of data we are materializing is very, very high.”
+
+Member of Technical Staff, OpenAI
+#runs
+You own the product. We run the authorization.
+
+AuthZed removes authorization bottlenecks so teams can innovate and scale without building or maintaining permissions themselves.
+
+A proven authorization engine
+
+Built on the same principles that power Google Drive and Cloud IAM. You don't build it, and you don't maintain it.
+
+Built to scale
+
+Millions of queries per second. Authorization never becomes the bottleneck.
+
+Automated updates
+
+Automated updates and datastore migrations, run by AuthZed. No change-window war room.
+
+Audit logging
+
+Every permission check and policy change is logged, so compliance teams get their evidence trail.
+
+Security patches
+
+AuthZed applies critical security patches for you.
+
+Stop carrying the pager
+
+AuthZed operates your permissions systems in production, so your team stops owning authorization operations.
+
+“One of the beautiful things about SpiceDB is that we're using the SaaS option so that we're not carrying the pagers for the authorization itself.”
+
+Adam Safran, API Services Team Lead, Turo. Turo's authorization journey
+BOOK A DEMO
+#trusts
+You're in great company.
+
+“SpiceDB inspired the most confidence. There was so much documentation. We were impressed by the faithfulness to the Zanzibar paper and by the team behind SpiceDB.”
+
+Braden Groom, Staff Engineer, Reddit
+
+“We decided to buy instead of build early on. This is an authorization system with established patterns.”
+
+Member of Technical Staff, OpenAI
+
+“Vendor lock-in was an issue and openness was another issue. The open source part of SpiceDB was very attractive.”
+
+Santiago Jimenez Giraldo, Infrastructure Software Engineer, Redpanda
+
+“I wanted something that wasn’t coupled to an identity provider, had proven scalability that could sustain any growth our product experienced.”
+
+Gautam Pachnanda, Principal Engineer, Matillion
+
+Teams named on authzed.com: OpenAI, Zoom, Workday, Reddit, Turo, Redpanda, Matillion, Modal, Anyscale, National Bank, Clear Street, Calendly, Profound, Heidi, Neo Financial, Spot AI.
+
+We're on a mission to fix access control.
+
+can agent:support-bot invoke tool:search_docs 
+yes
+
+Your services ask. SpiceDB walks the path. AuthZed runs it in production.
+
+BOOK A DEMO
+Run SpiceDB locally
+Products
+AuthZed Cloud
+AuthZed Dedicated
+Self-Hosted
+SpiceDB Enterprise
+Open source
+SpiceDB
+SpiceDB Operator
+SpiceDB Clients
+Use cases
+Team-Based Access Control
+Sharing & Link Access
+Retrieval-Augmented Generation
+Learn
+Docs
+Playground
+Learn about Google Zanzibar
+Customer Stories
+Company
+About Us
+Blog
+Changelog
+Careers
+Newsletter
+Community
+Discord
+GitHub
+Status Page
+Privacy Policy
+
+Unofficial design concept. Not affiliated with AuthZed.

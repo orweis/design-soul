@@ -1,118 +1,158 @@
-# Score: <subject>
+# Score: SQLite (sqlite.org home page)
 
-Kind of page: narrative / list or tool / restraint job
-Copy: may be rewritten / fixed as the owner wrote it
+Kind of page: narrative, built on a link board. The first screen keeps the board's job (links, latest release, download) and the page below it tells the story. Not a restraint job, but restrained in surface: one body face (Verdana, as now), one mono, no web fonts, no pictures that are not type or the owner's own files.
+Copy: may be rewritten, but the owner's own sentences are used verbatim wherever one exists.
 
 ## 1. Look
 
+`design-soul-3/before-*`. Readings: one mass, centre of mass 0.51, three type sizes 14/16/19 (one-size stance, by accident), one ground, density range 0, one box (Common Links), Verdana only, 87 characters a line. A plain document page with a link board on the right. Squint: a grey paragraph block on the left, a tall link column on the right, the sponsor logos as the only dark mass.
+
 ### Material (ten facts, no adjectives)
 
-1.
-2.
-3.
-4.
-5.
-6.
-7.
-8.
-9.
-10.
+1. A complete SQLite database (tables, indices, triggers, views) is one ordinary disk file. (about.html)
+2. Every database file begins with the 16-byte header string `SQLite format 3\000` at offset 0. (fileformat2.html)
+3. Offset 96 of the header holds SQLITE_VERSION_NUMBER, the version of the library that last wrote the file; for 3.55.0 that is 3055000. (fileformat2.html; release page)
+4. There is no server process; SQLite reads and writes ordinary files. "Think of SQLite not as a replacement for Oracle but as a replacement for fopen()". (about.html)
+5. Every SQLite 3 release reads and writes files made by 3.0.0, 2004-06-18; the developers promise this for all future 3.x releases. (onefile.html)
+6. The library is about 155.8 KSLOC of C; the project has 590 times as much test code, 92053.1 KSLOC, as of 3.42.0 (2023-05-16). 100% branch coverage. (testing.html)
+7. Found in every Android device, iPhone, Mac, Windows 10/11 installation, Firefox, Chrome and Safari, and more; the project estimates over one trillion SQLite databases in active use. (mostdeployed.html, updated 2026-04-21)
+8. The code is in the public domain; instead of a license the source offers a blessing. (copyright.html, different.html)
+9. The developers intend to support SQLite through the year 2050. Project started 2000-05-09. (about.html, lts.html)
+10. 379 releases over 26.3 years (chronology.html, updated 2026-03-20); latest 3.55.0 on 2026-12-07 (home page).
 
-Native object:
-Its states:
-The sentence only they say:
+Native object: the database file, and specifically its header: a fixed table of offset, size and description, starting with sixteen bytes that are the same in every file in the world.
+Its states: a file at offset 0 (just its name), a file being written (journal, WAL, hot journal), a file last written by version N (offset 96), a file read by a release twenty years newer.
+The sentence only they say: "May you do good and not evil. May you find forgiveness for yourself and forgive others. May you share freely, never taking more than you give." And, on every page header: "Small. Fast. Reliable. Choose any three."
 
 ### Keep
 
 | What a visitor would miss | Amplify / carry / retire, replaced by … |
 |---|---|
-| | |
+| The feather logo, top left, at banner size (real SVG from sqlite.org) | carry, same place, same size |
+| "Small. Fast. Reliable. Choose any three." top right, italic | carry, same place; amplified once more at the end of the page |
+| The SQLite blue navigation bar with Home, About, Documentation, Download, License, Support, Purchase, Search | carry, same place, same blue |
+| Common Links, the full list with its nesting, in the first screen on the right | carry, same place, every link; its box is retired, replaced by the page's hairline and gutter (distance groups it) |
+| Latest release line with date, Download and Prior Releases buttons, in the first screen | amplify: it becomes the offset 96 row of the header |
+| The owner's opening paragraph | carry, verbatim |
+| "source code is in the public-domain and is free to everyone to use for any purpose" | amplify: it becomes the silent beat |
+| Sponsors and Consortium logos (Bloomberg, Bentley, NDS, Expensify) | carry, real files, but moved to the ending; prominence lowered from first-screen-ish to the last screen. Recorded as a loss. |
+| Verdana, one size of type, density, no pictures | carry: Verdana stack stays; type sizes stay few |
+| Blue underlined links | carry |
 
 ### True
 
 | Fact, number, name or quotation | Source | Date read |
 |---|---|---|
-| | | |
+| Version 3.55.0 (2026-12-07) | sqlite.org home | 2026-12-10 |
+| Header string "SQLite format 3\000", offset 0, size 16 | sqlite.org/fileformat2.html | 2026-12-10 |
+| Offset 96, size 4: SQLITE_VERSION_NUMBER; 3.55.0 → 3055000 (encoding X*1000000+Y*1000+Z, from the same spec) | fileformat2.html | 2026-12-10 |
+| Default page size 4096 bytes (used only as the page's section addressing conceit, not stated as a claim) | known SQLite default since 3.12.0; not re-verified on a fetched page | not verified |
+| Opening paragraph, verbatim | sqlite.org home | 2026-12-10 |
+| "Think of SQLite not as a replacement for Oracle but as a replacement for fopen()" | about.html | 2026-12-10 |
+| No separate server process; reads and writes ordinary disk files; one file holds tables, indices, triggers, views | about.html | 2026-12-10 |
+| Cross-platform file: 32/64-bit, big/little-endian | about.html, onefile.html | 2026-12-10 |
+| Library less than 900 KiB with all features enabled | about.html | 2026-12-10 |
+| Max database 281 TB (2^48 bytes); max row 1 GB | about.html | 2026-12-10 |
+| ACID transactions, even after power loss | about.html | 2026-12-10 |
+| 155.8 KSLOC library, 92053.1 KSLOC test, 590 times, as of 3.42.0 (2023-05-16) | testing.html | 2026-12-10 |
+| 100% branch test coverage; four independent test harnesses | testing.html | 2026-12-10 |
+| All SQLite 3 releases read files from 3.0.0, 2004-06-18 | onefile.html | 2026-12-10 |
+| Recommended storage format, US Library of Congress | about.html, onefile.html | 2026-12-10 |
+| Support intended through 2050; started 2000-05-09 | about.html, lts.html | 2026-12-10 |
+| "Every Android device … Most automotive multimedia systems" list | mostdeployed.html (updated 2026-04-21) | 2026-12-10 |
+| "it seems likely that there are over one trillion (1e12) SQLite databases in active use" | mostdeployed.html | 2026-12-10 |
+| Public domain; affidavits kept in a firesafe at Hwaci; open-source, not open-contribution | copyright.html | 2026-12-10 |
+| The blessing, verbatim | different.html | 2026-12-10 |
+| Sponsors: Bloomberg, Bentley, NDS, Expensify; "made possible in part by sponsors and SQLite Consortium members" | sqlite.org home (sponsor script) | 2026-12-10 |
+| 379 releases over 26.3 years | chronology.html (updated 2026-03-20) | 2026-12-10, not used |
 
 ## 2. The idea
 
-The one fact true here and of no rival:
+The one fact true here and of no rival: every SQLite database in the world is one ordinary file that opens with the same sixteen bytes, and the file is the product.
 
 | Candidate (truth → what the page does) | Kind: layout / material / behaviour | Phone sentence | Fits a rival? | Questions answered, of ten |
 |---|---|---|---|---|
-| A | | | | |
-| B | | | | |
-| C | | | | |
+| A. A database is one file with a fixed header → the page is that file, read from offset 0, a page at a time | material + layout | "The home page reads like the database file itself: it opens on the header bytes, and every section is the next page of the file, labelled with its offset." | No. Postgres has no file; DuckDB's header says something else. | 9: table (the header's own offset/size/description anatomy), button (a row's action), quotation (the blessing set as the source's header), number (every value in the header mono, with its offset), empty state (header bytes reserved for expansion, must be zero), picture (hex dump drawn in type), section break (a page boundary at the next multiple of 4096), footer (end of file), phone (gutter rides above each row), last screen (the source's header answers the file's). Weak only on "price". |
+| B. Supported 2000 to 2050 → the page is a fifty-year ruler, you stand at 2026 | layout | "The page is a ruler from 2000 to 2050 and every fact is pinned to its date." | Barely: no rival promises 2050. | 6: the link board, the logos and the features have no date to sit on. |
+| C. Choose any three → every section offers all three, nothing traded | behaviour | "Every section shows small, fast and reliable at once." | Fits any database with a slogan. | 3. |
 
-Two-frame sketches made for:
-Chosen, and what it did with the middle frame:
+Two-frame sketches made for: A and B (`sketches/a-file*`, `sketches/b-ruler*`). Middle frame chosen as the least promising content: the documentation link board.
+Chosen, and what it did with the middle frame: A. The link board became "page 2, offset 4096", a ruled run of rows hanging from the same gutter as the header, and read as part of the file. B's middle frame had nothing to say: links carry no dates, they fell off the ruler.
 
 ## 3. The rules
 
-- Shape:
-- Behaviour:
-- Limit:
-- Signal (colour and its one meaning):
-- Voice, with one sentence in it:
-- The one place the rules break:
+- Shape: the header row: a narrow mono gutter (offset and size) on the left, a hairline across, the description to the right. Everything hangs from that gutter line.
+- Behaviour: everything is addressed. Each section opens at its page offset (0, 4096, 8192 …), each value carries where it lives; sources are named under numbers.
+- Limit: Verdana (as now) and one mono, no web fonts (zero-configuration); no cards, no icons, no gradients, no shadows, no rounded panels, no generated pictures; ink, paper and one blue.
+- Signal: SQLite blue (#044a64, from their nav bar) means "you can go here": links, buttons, and the nav. Nothing decorative is blue. On the dark ground the same meaning is carried by a pale blue.
+- Voice: plain, exact, first person plural only when quoting the developers; facts with their source. "Offset 96 holds the version of the library that last wrote the file. Today that is 3055000."
+- The one place the rules break: the peak (page 5). The gutter disappears and the sixteen bytes run full-bleed, edge to edge, row after row, unaddressed: the one place a thing is not labelled with where it lives, because it is everywhere.
 
 Where the idea reaches:
 
 | Slot | What the idea does there |
 |---|---|
-| First screen | |
-| Section headings | |
-| Break between sections | |
-| List or table row | |
-| Buttons and links | |
-| Numbers and data | |
-| Pictures | |
-| Quotations and proof | |
-| Footer | |
-| Phone layout | |
-| Last screen | |
+| First screen | the header: offset 0 holds `SQLite format 3\000` set large; offset 96 holds 3055000 and the release with Download |
+| Section headings | each heading sits on a row whose gutter reads "page n" and its byte offset |
+| Break between sections | a page boundary: hairline plus the next offset; nothing else |
+| List or table row | the header's anatomy: gutter (mono key) / description |
+| Buttons and links | blue, underlined; buttons are plain bordered rectangles like the old grey ones, in blue; visible focus ring |
+| Numbers and data | mono, with the source document named beneath in small type |
+| Pictures | type only: the hex of the header string; the 1-to-590 line drawing of code against tests; sponsor logos as real files in one ruled row |
+| Quotations and proof | the blessing set as the source's own header, in mono, in the ending |
+| Footer | end of file: the final offset, the last links, the concept line |
+| Phone layout | the gutter moves above each row as a small mono line; Common Links follow the release row; the hex field wraps to fewer columns |
+| Last screen | the blessing (what opens the source) answers the header string (what opens the file) |
 
 ## 4. The score
 
 ### The story
 
-1. Once …
-2. Every day …
-3. Until …
-4. Because of that …
-5. Until finally …
-6. Ever since …
+1. Once: you need to keep data inside a program, and SQLite is a C library whose whole database is one ordinary file that opens with sixteen known bytes.
+2. Every day: you open it like a file, not a server: no process, no configuration, one file you can copy to any machine.
+3. Because of that: it has to be trusted like a file, so it is tested past reason (590 times more test code than code) and every file since 2004 still opens.
+4. Until: you look up and find it is already in every phone, browser and car around you.
+5. Until finally: by the project's own estimate over a trillion of these files are in use, every one beginning with the same sixteen bytes.
+6. Ever since: it has been free to everyone, given away with a blessing instead of a license, kept up by its sponsors, and the latest release sits where it did at the top.
 
 Source sections cut or merged, and why:
+- Opening paragraph → beat 1, verbatim.
+- Latest Release → merged into beat 1 as the offset 96 row; repeated at the ending beside Download.
+- Common Links → beat 1, right column (carried). Its documentation part is also echoed nowhere else; no duplication.
+- Public-domain sentence → beat 6 silent beat.
+- Sponsors → beat 7, the ending.
+- New, from linked pages: fopen (about), testing (testing.html), most deployed (mostdeployed.html), blessing (different.html). All are pages the home already links to.
 
 ### Beats
 
 | # | Sentence | Job | The idea here (motif state) | Figure | Emptiness | Ground | Density | View | Height | Hand-over |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | | | | | | | | | | |
-| 2 | | | | | | | | | | |
-| 3 | | | | | | | | | | |
+| 1 | 1 Once | orient | offset 0: the bytes introduced, labelled | `SQLite format 3\000` in mono, ~80px | below the release row, left two thirds, lower quarter | light | dense (link board right) | close | 1 | shared gutter line and hairline: "page 2, offset 4096" |
+| 2 | 2 Every day | show | page 2: the header anatomy applied to what it is (field / value) | the fopen sentence, large | right third beside the rows | light | open | medium | 1 | shared gutter |
+| 3 | 3 Because of that | prove | page 3: values under strain: 1 line against 590 | the 590-long bar, running off the right edge | above and below the bar | light | dense, compressed | close | 0.9 | hard cut |
+| 4 | 4 Until (TURN) | turn | page 4: the address now points outward: the list of where | wall of names ("Every Android device …") set large | left gutter column only | dark | dense | wide | 1.2 | the bytes start under the last name |
+| 5 | 5 Until finally (PEAK) | peak | the rule breaks: bytes full-bleed, no gutter, unaddressed | field of `53 51 4c 69 74 65 20 66 6f 72 6d 61 74 20 33 00` rows | a calm band in the middle holding one sentence | dark | dense to edges | wide | 1.3 | hard cut back to light |
+| 6 | 6 Ever since (SILENT) | return | one sentence, addressed again | "free to everyone to use for any purpose." | everything else: about 80% of the screen | light | silent | close | 0.8 | shared gutter |
+| 7 | 6 Ever since (ENDING) | return | the source's header: the blessing in mono, set as rows like offset 0; sponsors in one ruled row; release + Download again | the three lines of the blessing | right third | light | open | medium | 1.2 | into footer: "end of file" |
 
-Turn is beat:
-Peak is beat:
-Silent beat:
-First frame and last frame, as a pair:
-
-(For a list or tool page, replace the table with: the row, the groups, the opening, the one exception, the ends.)
+Turn is beat: 4 (third quarter starts; ground inverts, the gaze turns from your one file to the world).
+Peak is beat: 5 (between 0.55 and 0.75 of the page; the only full-bleed, the only unaddressed block).
+Silent beat: 6.
+First frame and last frame, as a pair: first, "offset 0 · 16 bytes · SQLite format 3\000 · what every database file begins with". Last, "the source's first lines · May you do good and not evil … · what the code begins with instead of a license". The file's header answered by the code's header.
 
 ### Space
 
-Grid: columns, and the two or three vertical lines everything hangs from:
-Distance tiers (inside a unit / between units / between sections):
-Type stance (one size / two far apart / calm headline) and the sizes:
-First screen: figure, where the emptiness is, order of seeing (first, second, third):
+Grid: 1440 wide, 64px outer margin. Line A: x=64, the gutter (offset/size), 160px wide. Line B: x=248, the content start. Line C: x=1040, the right column (Common Links in beat 1, notes in later beats).
+Distance tiers: inside a unit 6–8px; between units (rows) 24–32px; between sections (pages) 160–200px. Ratio ~25×.
+Type stance: two sizes far apart, plus a small. Body 16px Verdana; gutter and notes 13px mono; display 80–112px mono (the bytes, the fopen sentence in Verdana at 44px is the one mid size; accepted). 
+First screen: figure is the header string; emptiness is the lower left below the release row; order of seeing: 1 the bytes, 2 the release row 3055000 with Download, 3 the Common Links column.
 
 ### Pictures
 
-Medium and line:
-Palette:
-Crop and frame:
-Never in them:
+Medium and line: type only, the page's mono; one 2px line weight for the test/code bar. Sponsor logos are the sponsors' own files, shown as found.
+Palette: paper, ink, SQLite blue, and on the dark band a deep blue-ink ground with pale text.
+Crop and frame: none; the hex field and the bar run to the screen edge.
+Never in them: generated imagery, icons, people, redrawn logos. (Declined generation: the material is type.)
 
 ## 6. Look again
 
@@ -124,4 +164,4 @@ Never in them:
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| | | | | |
+| 1 | not run, packet ready | | | |

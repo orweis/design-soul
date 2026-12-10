@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cerbos: authorize every identity, govern every action (unofficial concept)</title>
+<meta name="description" content="Unofficial redesign concept of the Cerbos home page. Authorization for applications, workloads and AI agents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="announce"><div class="container">New: a CISO’s benchmark for authorization maturity. <a href="https://www.cerbos.dev/">Download the ebook</a></div></div>
+
+<header class="nav">
+  <div class="container">
+    <a class="logo" href="https://www.cerbos.dev/"><img src="assets/cerbos-xmas.svg" alt="Cerbos" width="128" height="37"></a>
+    <a class="stars" href="https://github.com/cerbos/cerbos">4.7k stars on GitHub</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="https://www.cerbos.dev/">Solutions</a></li>
+        <li><a href="https://www.cerbos.dev/">Product</a></li>
+        <li><a href="https://docs.cerbos.dev/">Docs</a></li>
+        <li><a href="https://www.cerbos.dev/pricing">Pricing</a></li>
+      </ul>
+    </nav>
+    <div class="actions">
+      <a class="btn secondary" href="https://www.cerbos.dev/">Try Cerbos</a>
+      <a class="btn primary" href="https://www.cerbos.dev/">Book a call</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 1. opening: three requests, no policy loaded -->
+<section class="open" aria-labelledby="h-open">
+  <div class="container grid">
+    <div class="requests">
+      <p class="lede-row"><b>No policy loaded.</b> Every request is denied.</p>
+      <div class="req" role="table" aria-label="Three requests with no policy loaded">
+        <div class="row is-head" role="row"><span role="columnheader">principal</span><span role="columnheader">action</span><span role="columnheader">resource</span><span role="columnheader">effect</span></div>
+        <div class="row is-denied" role="row"><span role="cell">customer</span><span role="cell">view</span><span role="cell">account</span><span role="cell" class="effect deny">deny</span></div>
+        <div class="row is-denied" role="row"><span role="cell">auditor</span><span role="cell">publish</span><span role="cell">report</span><span role="cell" class="effect deny">deny</span></div>
+        <div class="row is-denied" role="row"><span role="cell">ai_agent</span><span role="cell">approve</span><span role="cell">transfer</span><span role="cell" class="effect deny">deny</span></div>
+      </div>
+    </div>
+    <h1 id="h-open"><span class="s">Authorize every identity.</span> <span class="s">Govern every action.</span></h1>
+    <p class="sub">Fine-grained, contextual, continuous authorization for apps, gateways, workloads and AI agents.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://www.cerbos.dev/">Book a demo</a>
+      <a class="btn secondary" href="https://www.cerbos.dev/">Try Cerbos</a>
+    </div>
+  </div>
+</section>
+
+<!-- 2. the gap -->
+<section class="gap" aria-labelledby="h-gap">
+  <div class="container grid">
+    <p class="lede-row" style="grid-column:1/-1"><b>Every day</b> more kinds of identity ask for something.</p>
+    <h2 id="h-gap">Authorization was always the gap. AI is making it impossible to ignore.</h2>
+    <div class="who req">
+      <div class="row is-head"><span>principal</span><span>rule</span></div>
+      <div class="row"><span>users</span><span class="k">none yet</span></div>
+      <div class="row"><span>service accounts</span><span class="k">none yet</span></div>
+      <div class="row"><span>workloads</span><span class="k">none yet</span></div>
+      <div class="row"><span>ai agents</span><span class="k">none yet</span></div>
+    </div>
+    <div class="gaps">
+      <div><h3>Over-permissioned access</h3><p>AI agents and services can do more than they should. One mistake can expose sensitive data or trigger unauthorized actions.</p></div>
+      <div><h3>AI agents blur identity lines</h3><p>Agents act for users through MCP clients, masking who started the action, and inherit permissions they should never have.</p></div>
+      <div><h3>Standing access never expires</h3><p>Long-lived tokens and shared credentials stay valid long after they are needed.</p></div>
+      <div><h3>No fine-grained kill switch</h3><p>If an agent goes beyond its scope, access continues until someone rotates credentials or restarts systems.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. the decision point -->
+<section class="point" aria-labelledby="h-point">
+  <div class="container grid">
+    <h2 id="h-point">Your IdP authenticates. Your IGA provisions roles. Cerbos decides what happens next.</h2>
+    <p class="lede">Take the question out of your code. Your app makes one call, the decision point answers from policy, at runtime, for every identity type.</p>
+    <div class="path" aria-label="The path of one request">
+      <div class="part">
+        <span class="role">Policy Enforcement Point</span>
+        <h3>Cerbos PEP SDKs</h3>
+        <p>Language-native libraries in your app ask the question and enforce the answer.</p>
+        <ul><li>JS</li><li>Python</li><li>Go</li><li>Rust</li><li>Java</li><li>.NET</li><li>PHP</li><li>Ruby</li></ul>
+      </div>
+      <div class="arrow" aria-hidden="true">request →<br>← effect</div>
+      <div class="part pdp">
+        <img src="assets/cerbos-logo.svg" alt="The Cerbos mascot, standing for the decision point" width="112" height="112">
+        <span class="role">Policy Decision Point</span>
+        <h3>Cerbos PDP</h3>
+        <p>The open source engine. Stateless, scales out, returns allow or deny for each action.</p>
+        <p class="speed"><span class="effect allow">&lt; 1 ms</span> per decision</p>
+      </div>
+      <div class="arrow" aria-hidden="true">← policies<br>← context</div>
+      <div class="part">
+        <span class="role">Policy Administration Point</span>
+        <h3>Cerbos Hub</h3>
+        <p>Author, test, version and distribute policies; see every decision.</p>
+        <span class="role" style="margin-top:32px">Enrichment and orchestration</span>
+        <h3>Cerbos Synapse</h3>
+        <p>Fetches identity, resource and relationship data so each decision has full context.</p>
+      </div>
+    </div>
+    <div class="below">
+      <p class="req"><b>models</b>RBAC, ABAC, ReBAC, PBAC</p>
+      <p class="req"><b>runs</b>cloud, self-hosted, on-premise, air-gapped</p>
+      <p class="req"><b>identity providers it takes context from</b>Okta, Auth0, Microsoft, Google Cloud, AWS, Keycloak, Clerk, Stytch, WorkOS, Zitadel</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. three principals, granted -->
+<section class="teams" aria-labelledby="h-teams">
+  <div class="container grid">
+    <p class="lede-row" style="grid-column:1/-1"><b>Policy loaded.</b> Three teams, nine things each is now allowed to do.</p>
+    <h2 id="h-teams">One place for authorization, three teams that can work in it.</h2>
+    <div class="team">
+      <h3>Security<small>principal: security_team</small></h3>
+      <div>
+        <div class="grant"><b>See and govern every access decision</b><p>Full visibility into what every identity can access. No scattered logic, no blind spots.</p><span class="effect allow">allow</span></div>
+        <div class="grant"><b>Control AI agent access</b><p>Set agent and MCP boundaries before they go live; revoke through policy in seconds.</p><span class="effect allow">allow</span></div>
+        <div class="grant"><b>Prove compliance at any time</b><p>A log for every decision: who, what, when, which policy.</p><span class="effect allow">allow</span></div>
+      </div>
+    </div>
+    <div class="team">
+      <h3>Engineering<small>principal: engineering_team</small></h3>
+      <div>
+        <div class="grant"><b>Control authorization in one place</b><p>Replace scattered if-statements with a single function call.</p><span class="effect allow">allow</span></div>
+        <div class="grant"><b>Ship authorization in one sprint</b><p>Deploy roles and permissions without code changes.</p><span class="effect allow">allow</span></div>
+        <div class="grant"><b>Scale with your architecture</b><p>Millions of decisions per second across distributed systems and agents.</p><span class="effect allow">allow</span></div>
+      </div>
+    </div>
+    <div class="team">
+      <h3>IAM<small>principal: iam_team</small></h3>
+      <div>
+        <div class="grant"><b>Close the gap in your IAM stack</b><p>Control what identities actually do at the resource level, at runtime.</p><span class="effect allow">allow</span></div>
+        <div class="grant"><b>Govern every identity type</b><p>One set of policies for users, service accounts, NHIs and AI agents.</p><span class="effect allow">allow</span></div>
+        <div class="grant"><b>Secure AI agents with guardrails</b><p>Define what each agent can access before it goes live.</p><span class="effect allow">allow</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. compare -->
+<section class="compare" aria-labelledby="h-compare">
+  <div class="container grid">
+    <h2 id="h-compare">Purpose-built authorization, not a generic policy engine.</h2>
+    <table>
+      <thead><tr><th scope="col">criterion</th><th scope="col">generic policy engines</th><th scope="col">Cerbos</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Policy language</th><td class="gen">General-purpose languages designed for broader use</td><td class="cb"><mark>YAML built for authorization</mark>, readable by security teams</td></tr>
+        <tr><th scope="row">Authorization model</th><td class="gen">Assembled from generic primitives</td><td class="cb"><mark>First-class RBAC, ABAC, PBAC, ReBAC</mark> with principal, resource and action</td></tr>
+        <tr><th scope="row">Evaluation latency</th><td class="gen">Varies with policy and engine</td><td class="cb"><mark>Sub-millisecond</mark>, per request</td></tr>
+        <tr><th scope="row">Policy lifecycle</th><td class="gen">Custom sync, manual distribution, separate CI/CD</td><td class="cb"><mark>Managed lifecycle</mark> with CI/CD, testing and real-time distribution</td></tr>
+        <tr><th scope="row">Audit</th><td class="gen">Extra infrastructure to capture and correlate</td><td class="cb"><mark>Structured decision logs</mark> with policy version lineage, built in</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 6. the turn: the rule itself -->
+<section class="turn" aria-labelledby="h-turn">
+  <div class="container grid">
+    <p class="lede-row"><b>bugs_bunny</b>, role user, asks to view:public and comment on two albums.</p>
+    <h2 id="h-turn">One rule changes the answer.</h2>
+    <p class="lede">This is the Cerbos quickstart. Start with no policy, then add a rule at a time and watch the response.</p>
+    <fieldset class="steps">
+      <legend>policies/ loaded</legend>
+      <input type="radio" name="step" id="s0"><label for="s0">none</label>
+      <input type="radio" name="step" id="s1" checked><label for="s1">+ owner rule</label>
+      <input type="radio" name="step" id="s2"><label for="s2">+ public rule</label>
+    </fieldset>
+    <div class="files">
+      <div>
+        <p class="filename">policies/resource_album.yaml</p>
+<pre class="file state s0"><span class="c"># no file yet.
+# with no policy for album:object,
+# Cerbos denies every action.</span></pre>
+<pre class="file state s1"><span class="c">---</span>
+apiVersion: api.cerbos.dev/v1
+resourcePolicy:
+  version: "default"
+  importDerivedRoles:
+    - common_roles
+  resource: "album:object"
+  rules:
+<span class="new">    - actions: ['*']
+      effect: EFFECT_ALLOW
+      derivedRoles:
+        - owner</span></pre>
+<pre class="file state s2"><span class="c">---</span>
+apiVersion: api.cerbos.dev/v1
+resourcePolicy:
+  version: "default"
+  importDerivedRoles:
+    - common_roles
+  resource: "album:object"
+  rules:
+    - actions: ['*']
+      effect: EFFECT_ALLOW
+      derivedRoles:
+        - owner
+<span class="new">    - actions: ['view:public']
+      effect: EFFECT_ALLOW
+      roles:
+        - user
+      condition:
+        match:
+          expr: request.resource.attr.public == true</span></pre>
+      </div>
+      <div class="resp">
+        <p class="filename">response</p>
+        <div class="req state s0">
+          <div class="row"><span>BUGS001</span><span class="k">view:public</span><span class="effect deny">deny</span></div>
+          <div class="row"><span>BUGS001</span><span class="k">comment</span><span class="effect deny">deny</span></div>
+          <div class="row"><span>DAFFY002</span><span class="k">view:public</span><span class="effect deny">deny</span></div>
+          <div class="row"><span>DAFFY002</span><span class="k">comment</span><span class="effect deny">deny</span></div>
+          <p class="note">Even his own album is denied. Nothing says he may.</p>
+        </div>
+        <div class="req state s1">
+          <div class="row"><span>BUGS001</span><span class="k">view:public</span><span class="effect allow">allow</span></div>
+          <div class="row"><span>BUGS001</span><span class="k">comment</span><span class="effect allow">allow</span></div>
+          <div class="row"><span>DAFFY002</span><span class="k">view:public</span><span class="effect deny">deny</span></div>
+          <div class="row"><span>DAFFY002</span><span class="k">comment</span><span class="effect deny">deny</span></div>
+          <p class="note">Owners get every action on their own albums. The derived role owner matches when the album’s owner is the principal.</p>
+        </div>
+        <div class="req state s2">
+          <div class="row"><span>BUGS001</span><span class="k">view:public</span><span class="effect allow">allow</span></div>
+          <div class="row"><span>BUGS001</span><span class="k">comment</span><span class="effect allow">allow</span></div>
+          <div class="row"><span>DAFFY002</span><span class="k">view:public</span><span class="effect allow">allow</span></div>
+          <div class="row"><span>DAFFY002</span><span class="k">comment</span><span class="effect deny">deny</span></div>
+          <p class="note">Public albums can be viewed by any user. Commenting on someone else’s is still denied: no rule allows it.</p>
+        </div>
+      </div>
+    </div>
+    <p class="source">Policies and responses from the <a href="https://docs.cerbos.dev/cerbos/latest/quickstart.html">Cerbos PDP quickstart</a>, version 0.58.0.</p>
+  </div>
+</section>
+
+<!-- 7. silence -->
+<section class="silent" aria-label="Interlude">
+  <p>Then an agent goes beyond its scope.</p>
+</section>
+
+<!-- 8. the peak: revoked -->
+<section class="peak" aria-labelledby="h-peak">
+  <img class="mascot" src="assets/cerbos-logo.svg" alt="" width="980" height="980">
+  <div class="container grid inner">
+    <h2 id="h-peak">Revoke the action in seconds. Through policy.</h2>
+    <div class="revoke req" role="table" aria-label="The agent's access, before and after revocation">
+      <div class="row is-head" role="row"><span role="columnheader">principal</span><span role="columnheader">action</span><span role="columnheader">resource</span><span role="columnheader">effect</span></div>
+      <div class="row was" role="row"><span role="cell">ai_agent</span><span role="cell">approve</span><span role="cell">transfer</span><span role="cell">allow</span></div>
+      <div class="row" role="row"><span role="cell">ai_agent</span><span role="cell">approve</span><span role="cell">transfer</span><span role="cell" class="revoked">deny, revoked</span></div>
+    </div>
+    <p class="lede">No credentials to rotate, no systems to restart. Change the rule and the next request gets the new answer.</p>
+  </div>
+</section>
+
+<!-- 9. proof -->
+<section class="proof" aria-labelledby="h-proof">
+  <div class="container grid">
+    <p class="lede-row" style="grid-column:1/-1"><b>Logged.</b> The revocation, like every decision, leaves a record.</p>
+    <h2 id="h-proof">Every decision, human or AI, with the policy behind it.</h2>
+    <div class="record req">
+      <div class="row"><span class="k">who</span><span>principal, its roles and attributes</span></div>
+      <div class="row"><span class="k">what</span><span>action, resource, effect</span></div>
+      <div class="row"><span class="k">when</span><span>time of the decision, at the PDP that made it</span></div>
+      <div class="row"><span class="k">which policy</span><span>the exact policy, version and release</span></div>
+      <p class="caption">Drawing of what a Cerbos decision record holds, as described on cerbos.dev. Not a real log.</p>
+    </div>
+
+    <div class="quotes">
+      <figure>
+        <blockquote>“We rely on Cerbos to make authorization decisions across the whole mesh, millions of times a day. And it’s fast. We don’t even think about it anymore. It just works.”</blockquote>
+        <figcaption><b>Rob Crowe</b>, Principal Engineer, Utility Warehouse</figcaption>
+      </figure>
+      <figure>
+        <blockquote>“Having to modify authorization is a five-minute job now. Having to troubleshoot authorization is a five-minute job.”</blockquote>
+        <figcaption><b>Karen Kim</b>, CEO, Human Managed</figcaption>
+      </figure>
+      <figure>
+        <blockquote>“We have strict latency tolerances. When it comes to Cerbos, you can call it a hundred times during a request and it doesn’t matter.”</blockquote>
+        <figcaption><b>Steve High</b>, Staff Engineer, Complex</figcaption>
+      </figure>
+      <figure>
+        <blockquote>“I found that the cost of managing authorization and authentication in-house over the entire lifespan of the company was in the 7 figures. Cerbos saved that.”</blockquote>
+        <figcaption><b>Chuck Hardy</b>, Head of Engineering, Salesroom</figcaption>
+      </figure>
+    </div>
+
+    <div class="ready">
+      <h3>Audit-ready for</h3>
+      <div><ul class="names"><li>SOC 2</li><li>SOC 3</li><li>HIPAA</li><li>ISO 27001</li><li>GDPR</li><li>FedRAMP</li><li>PCI DSS</li><li>NIS2</li><li>DORA</li></ul><p>Centralized, structured decision logs, kept on-premise if you need them, to support audits.</p></div>
+    </div>
+    <div class="ready">
+      <h3>Recognized</h3>
+      <p>Hackernoon Startup Awards 2025, Startups 100 Index 2025, API World 2025 Awards, Intellyx Digital Innovator 2023. Cerbos’ CPO, Alex Olivier, co-chairs the OpenID AuthZEN working group.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10. the answer -->
+<section class="answer" aria-labelledby="h-answer">
+  <div class="container grid">
+    <div class="requests">
+      <p class="lede-row"><b>Policy loaded.</b> Every request answered.</p>
+      <div class="req" role="table" aria-label="The three opening requests, answered">
+        <div class="row is-head" role="row"><span role="columnheader">principal</span><span role="columnheader">action</span><span role="columnheader">resource</span><span role="columnheader">effect</span></div>
+        <div class="row" role="row"><span role="cell">customer</span><span role="cell">view</span><span role="cell">account</span><span role="cell" class="effect allow">allow</span></div>
+        <div class="row" role="row"><span role="cell">auditor</span><span role="cell">publish</span><span role="cell">report</span><span role="cell" class="effect allow">allow</span></div>
+        <div class="row" role="row"><span role="cell">ai_agent</span><span role="cell">approve</span><span role="cell">transfer</span><span role="cell" class="effect deny">deny</span></div>
+      </div>
+      <p class="caption">Example requests, after the diagram on cerbos.dev.</p>
+    </div>
+    <h2 id="h-answer"><span class="s">Every identity authorized.</span> <span class="s">Every action governed.</span></h2>
+    <div class="cta">
+      <a class="btn primary" href="https://www.cerbos.dev/">Book a demo</a>
+      <a class="btn secondary" href="https://www.cerbos.dev/">Try Cerbos</a>
+      <a class="btn secondary" href="https://www.cerbos.dev/pricing">See pricing</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="cols">
+      <div><h3>Platform</h3><ul><li><a href="https://www.cerbos.dev/">Architecture</a></li><li><a href="https://www.cerbos.dev/">Cerbos PDP</a></li><li><a href="https://www.cerbos.dev/">Cerbos Hub</a></li><li><a href="https://www.cerbos.dev/">Cerbos Synapse</a></li></ul></div>
+      <div><h3>Getting started</h3><ul><li><a href="https://docs.cerbos.dev/">Documentation</a></li><li><a href="https://docs.cerbos.dev/cerbos/latest/quickstart.html">Quickstart</a></li><li><a href="https://play.cerbos.dev/">Playground</a></li><li><a href="https://www.cerbos.dev/">Integrations</a></li></ul></div>
+      <div><h3>Resources</h3><ul><li><a href="https://www.cerbos.dev/">Success stories</a></li><li><a href="https://www.cerbos.dev/blog">Blog</a></li><li><a href="https://www.cerbos.dev/">OpenID AuthZEN</a></li><li><a href="https://www.cerbos.dev/">Compare Cerbos</a></li></ul></div>
+      <div><h3>Community</h3><ul><li><a href="https://www.cerbos.dev/">Slack</a></li><li><a href="https://github.com/cerbos/cerbos">GitHub</a></li></ul></div>
+    </div>
+    <p class="what">Cerbos is an authorization management platform: an open source Policy Decision Point, enforcement SDKs, Cerbos Hub for managing policy, and Cerbos Synapse for context, across apps, APIs, AI agents, MCP servers, services and workloads.</p>
+    <p class="legal"><span>© 2026 Cerbos.dev</span><a href="https://www.cerbos.dev/">Terms of Service</a><a href="https://www.cerbos.dev/">Privacy Policy</a></p>
+    <p class="unofficial">Unofficial design concept. Not affiliated with Cerbos.</p>
+  </div>
+</footer>
+
+</body>
+</html>

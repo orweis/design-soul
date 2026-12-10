@@ -1,0 +1,161 @@
+OpenFGA: can user:anne view document:roadmap? (unofficial concept)
+file:///home/user/design-soul/evals/site-reviews/openfga/after3/index.html
+
+Skip to content
+Docs
+API
+Project
+Blog
+GitHub ★ 6,267 · 10 Dec 2026
+Twitter
+CNCF Slack
+Can user:anne view document:roadmap?
+
+OpenFGA is an open-source authorization solution that allows developers to build granular access control using an easy-to-read modeling language and friendly APIs.
+
+Quick start
+Join us on GitHub
+
+Most apps answer that question inside their own code: a role check in one service, an owner check in another.
+
+OpenFGA moves authorization logic outside of application code, making it easier to write, change and audit.
+
+Write it down once, as a model.
+
+OpenFGA takes the best ideas from Google's Zanzibar paper for Relationship-Based Access Control, and also solves problems for Role-based Access Control and Attribute-Based Access Control use cases.
+
+The modeling language is powerful enough for engineers, but friendly enough for other stakeholders on your team as well.
+
+Get started with modeling
+model
+  schema 1.1
+
+type user
+
+type team
+  relations
+    define member: [user]
+
+type document
+  relations
+    define owner: [user]
+    define editor: [user, team#member] or owner
+    define viewer: [user] or editor
+An example model. Every member of a team that edits a document is an editor; every editor can view.
+Then record what is true, one tuple at a time.
+user	relation	object
+user:anne	member	team:product
+team:product#member	editor	document:roadmap
+user:bob	owner	document:budget
+
+Tuples and models live in a store. You can keep a separate store for each environment, backed by Postgres, MySQL or SQLite in production.
+
+Does user U have relation R with object O?
+
+The question every check asks, from the OpenFGA modeling guide.
+
+Check user:anne · viewer · document:roadmap
+user:anne
+team:product
+member
+editor
+document:roadmap
+viewer (via editor)
+user:anne is member of team:product
+team:product#member is editor of document:roadmap
+editor implies viewer, so the path is complete
+A drawing of how the check resolves through the example model above. Not a screenshot.
+
+allowed:
+true
+
+user:anne · viewer · document:roadmap
+
+OpenFGA is designed to answer authorization check calls in milliseconds, which lets it scale with projects of any size.
+
+Ask from your own code.
+
+SDKs for the most popular languages have already been written, making it easy to integrate and grow alongside your applications. OpenFGA also makes it trivial to contribute new SDKs to support your project's language.
+
+Java
+.NET
+JavaScript
+Go
+Python
+CLI
+
+Over HTTP or gRPC.
+
+The check, over HTTP
+
+POST /stores/{store_id}/check
+{"tuple_key": {"user": "user:anne",
+               "relation": "viewer",
+               "object": "document:roadmap"}}
+
+{"allowed": true}
+
+The same question for someone with no path
+
+{"tuple_key": {"user": "user:bob",
+               "relation": "viewer",
+               "object": "document:roadmap"}}
+
+{"allowed": false}
+
+Built in the open.
+
+Transparency and peer review are important for building secure, stable, and sustainable software. OpenFGA's RFC process and governance model invite anyone to become a contributor, and collaboratively develop the public roadmap.
+
+A Cloud Native Computing Foundation incubating project.
+RFCs
+CONTRIBUTING.md
+Public roadmap
+Slack and GitHub community
+GitHub 6,267 stars, 10 Dec 2026
+Zanzibar Academy
+Auth0 FGA Playground
+Podcast: Authorization in Software
+
+Adopted by teams at, as listed on openfga.dev
+
+org:agicap
+org:appscode
+org:auth0
+org:canonical
+org:distyl
+org:docker
+org:earthscope
+org:eternal
+org:flex
+org:grafana
+org:headspace
+org:linuxfoundation
+org:okta
+org:openobserve
+org:platformmesh
+org:readai
+org:signoz
+org:skyral
+org:sourcegraph
+org:supabase
+org:zuplo
+Ask it on your own machine.
+docker pull openfga/openfga && \
+docker run -p 8080:8080 -p 8081:8081 \
+  -p 3000:3000 openfga/openfga run
+Copy
+
+OpenFGA will be running at localhost:8080 on your machine.
+
+Getting started
+README.md
+
+Twitter
+CNCF Slack
+GitHub
+Mastodon
+
+© 2026 The Linux Foundation®. All rights reserved. For a list of trademarks of The Linux Foundation, see our Trademark Usage page.
+
+Unofficial design concept. Not affiliated with OpenFGA.

@@ -1,0 +1,204 @@
+Apache Casbin: your access control model is a file (unofficial concept)
+file:///home/user/design-soul/evals/site-reviews/casbin/after3/index.html
+
+Skip to content
+Apache Casbin
+Docs
+Editor
+Plugins
+Blog
+GitHub
+v3.11.0 released
+Your access control model is a file.
+
+Apache Casbin is an open-source authorization library for web apps, clouds and AI gateways. You change how it decides by editing the file. Your code keeps making one call.
+
+Open the online editor
+Get started
+OpenSSF Best Practices: passing
+
+model.conf
+
+1[request_definition]
+2r = sub, obj, act
+3[policy_definition]
+4p = sub, obj, act
+5[policy_effect]
+6e = some(where (p.eft == allow))
+7[matchers]
+8m = r.sub == p.sub && r.obj == p.obj && r.act == p.act
+
+policy.csv
+
+1p, alice, data1, read
+2p, bob, data2, write
+
+e.Enforce("alice", "data2", "write")
+→ false
+
+Only Bob may write data2. Now edit the file, not the code.
+
+Four sections. Nothing else.
+
+Casbin calls the shape PERM: Policy, Effect, Request, Matchers. Every model it supports is written in these four.
+
+[request_definition]
+What a question looks like. Usually who, what, and which action.
+[policy_definition]
+What a rule looks like. Each line in policy.csv is one.
+[policy_effect]
+How matching rules combine into one answer.
+[matchers]
+How a question is compared with a rule.
+Add a role. Alice is an admin now.
+
+model.conf ACL → RBAC
+
+1[request_definition]
+2r = sub, obj, act
+3[policy_definition]
+4p = sub, obj, act
++[role_definition]
++g = _, _
+5[policy_effect]
+6e = some(where (p.eft == allow))
+7[matchers]
+−m = r.sub == p.sub && r.obj == p.obj && r.act == p.act
++m = g(r.sub, p.sub) && r.obj == p.obj && r.act == p.act
+
+policy.csv
+
+1p, alice, data1, read
+2p, bob, data2, write
++p, data2_admin, data2, read
++p, data2_admin, data2, write
++g, alice, data2_admin
+
+e.Enforce("alice", "data2", "write")
+→ true
+
+A role definition, a changed matcher, and the lines that give Alice the data2_admin role. The program that asks the question was not rebuilt.
+
+Every model is an edit to the same file.
+
+The line that changes, from each example in the Casbin repository.
+
+Supported models and the model line that defines each
+Model	The line that makes it
+ACL	m = r.sub == p.sub && r.obj == p.obj && r.act == p.act
+ACL with superuser	m = … && r.act == p.act || r.sub == "root"
+ACL without users	r = obj, act
+ACL without resources	r = sub, act
+RBAC	m = g(r.sub, p.sub) && r.obj == p.obj && r.act == p.act
+RBAC with resource roles	m = g(r.sub, p.sub) && g2(r.obj, p.obj) && r.act == p.act
+RBAC with domains	g = _, _, _
+ABAC	m = r.sub == r.obj.Owner
+RESTful	m = r.sub == p.sub && keyMatch(r.obj, p.obj) && regexMatch(r.act, p.act)
+Priority	e = priority(p.eft) || deny
+Deny-override	e = some(where (p.eft == allow)) && !some(where (p.eft == deny))
+
+All supported models
+The example files
+
+Through all of that, your code has not changed.
+
+e.Enforce("alice", "data2", "write")
+
+Change the effect. Deny wins.
+
+model.conf
+
+4p = sub, obj, act, eft
+5[policy_effect]
+−e = some(where (p.eft == allow))
++e = some(where (p.eft == allow)) && !some(where (p.eft == deny))
+
+policy.csv
+
++p, alice, data2, write, deny
+7g, alice, data2_admin
+
+Alice still holds the data2_admin role, and the role may write data2. One deny line for her, and the effect says a deny overrides every allow.
+
+e.Enforce("alice", "data2", "write")
+
+false
+
+The same file, read in every language.
+
+Every implementation shares the same API and behaviour. One model, one policy, one call.
+
+Casbin implementations, their repositories, GitHub stars and the enforce call
+Language	Repository	Stars	The call
+Go	apache/casbin	20.5k	e.Enforce(sub, obj, act)
+Java	casbin/jcasbin	2.7k	enforcer.enforce(sub, obj, act)
+Node.js	casbin/node-casbin	2.9k	await enforcer.enforce(sub, obj, act)
+Python	casbin/pycasbin	1.8k	e.enforce(sub, obj, act)
+PHP	php-casbin/php-casbin	1.3k	$e->enforce($sub, $obj, $act)
+.NET	casbin-net/Casbin.NET	1.3k	e.Enforce(sub, obj, act)
+Rust	casbin/casbin-rs	1.2k	e.enforce((sub, obj, act))?
+C++	casbin/casbin-cpp	258	e.Enforce({ sub, obj, act })
+
+Stars as shown on casbin.apache.org, read 10 December 2026. More languages are listed in the docs.
+
+Where policy lives
+In memory, in files, or in a database through an adapter: MySQL, Postgres, Oracle, MongoDB, Redis, Cassandra, AWS S3 and dozens more. Adapter code stays outside the core to keep the library lightweight. Adapters
+At scale
+Filtered loading reads only the part of the policy a tenant needs, instead of all of it. Filtered loading
+Where roles come from
+From g lines in the policy, or from LDAP, Okta, Auth0 or Azure AD through a role manager. Role managers
+What it does not do
+Authentication, or keeping your user list. Casbin decides what a known user may do; it is not designed as a password container.
+Hundreds of projects use Apache Casbin, from Fortune 500 companies to new startups.
+
+Alibaba, AWS, Bose, Bytebase, Cisco, Coinbase, Docker, Elastic, ETH Zürich, F5, Honeywell, HPE, IBM, Intel, Microsoft, NVIDIA, Orange, Apache Pulsar, Red Hat, Schneider Electric, Siemens, T‑Mobile, Tencent, Verizon, VMware, Zilliz
+
+Names as listed on the Apache Casbin home page. All adopters
+
+Write yours.
+
+model.conf
+
+1[request_definition]
+2r = 
+3[policy_definition]
+4p =
+5[policy_effect]
+6e =
+7[matchers]
+8m =
+
+Try a model and its policy in the browser, then add one call to your code.
+
+Open the online editor
+Get started
+
+go get github.com/casbin/casbin/v3
+
+# end of model.conf
+
+Docs
+Getting started
+Management API
+RBAC API
+Middlewares
+Download
+Community
+Discord
+Stack Overflow
+Google Groups
+Follow @casbinHQ
+More
+Blog
+GitHub
+Help
+Privacy Policy
+Terms of Service
+
+Apache Casbin (Incubating) is an effort undergoing incubation at The Apache Software Foundation (ASF), sponsored by the Apache Incubator. Incubation is required of all newly accepted projects until a further review indicates that the infrastructure, communications, and decision making process have stabilized in a manner consistent with other successful ASF projects. While incubation status is not necessarily a reflection of the completeness or stability of the code, it does indicate that the project has yet to be fully endorsed by the ASF.
+
+Copyright © 2026 The Apache Software Foundation, Licensed under the Apache License, Version 2.0.
+
+Apache, the names of Apache projects, and the feather logo are either registered trademarks or trademarks of the Apache Software Foundation in the United States and/or other countries. All other marks mentioned may be trademarks or registered trademarks of their respective owners.
+
+Unofficial design concept. Not affiliated with Apache Casbin or The Apache Software Foundation.

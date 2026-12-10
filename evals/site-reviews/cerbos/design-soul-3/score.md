@@ -1,118 +1,173 @@
-# Score: <subject>
+# Score: Cerbos (cerbos.dev home page)
 
-Kind of page: narrative / list or tool / restraint job
-Copy: may be rewritten / fixed as the owner wrote it
+Kind of page: narrative
+Copy: may be rewritten (unofficial concept); the owner's headline, product names, quotations and compliance names carried verbatim.
 
 ## 1. Look
 
+`look.js` on https://www.cerbos.dev, 2026-12-10: 14.3 screens, 14 sections, one ground the whole way down (value range 0.06, density range 0.18), centred stacks (largest quiet rectangle 0.14, consolidation 0.2), 3 rows of equal items, cookie banner over the first screen. Strip: thirteen frames of the same pale-yellow-and-white texture; no turn can be found without reading. The quotation carousel repeats its twelve quotations three times in the text.
+
 ### Material (ten facts, no adjectives)
 
-1.
-2.
-3.
-4.
-5.
-6.
-7.
-8.
-9.
-10.
+1. A request names a principal (id, roles, attributes), a resource (kind, id, attributes) and actions; the answer is an effect per action: `EFFECT_ALLOW` or `EFFECT_DENY`. (docs quickstart)
+2. With no policy loaded, the PDP answers `EFFECT_DENY` to everything, even for the owner of the resource. (docs quickstart)
+3. Policies are YAML files, one policy per file; a resource policy lists rules of actions, effect, roles or derived roles, and a condition expression. (docs quickstart; home page comparison)
+4. Adding one derived role (`owner`) and one rule flips BUGS001 from deny to allow; adding a second rule with condition `request.resource.attr.public == true` allows `view:public` on DAFFY002 and leaves `comment` denied. (docs quickstart, PDP 0.58.0)
+5. The product is four named parts from the standard authorization architecture: Cerbos PDP (Policy Decision Point, open source, stateless), Cerbos Hub (Policy Administration Point), Cerbos Synapse (enrichment and orchestration), Cerbos PEP SDKs (Policy Enforcement Point). (home page)
+6. Decision time "< 1 ms"; "sub-millisecond". (home page)
+7. Every decision is logged: who, what, when, which policy; the exact policy, version and release behind each decision. (home page)
+8. Access for an AI agent can be revoked "in seconds through policy", without rotating credentials or restarting systems. (home page)
+9. "Your IdP authenticates. Your IGA provisions roles. Cerbos controls what identities actually do at the resource level, at runtime." (home page)
+10. Its CPO co-chairs the OpenID AuthZEN working group; 4.7k GitHub stars (read 2026-12-10). (home page)
 
-Native object:
-Its states:
-The sentence only they say:
+Native object: the decision: principal, action, resource, and the effect that comes back.
+Its states: no policy (denied), allowed by a rule, denied by a rule, revoked, logged.
+The sentence only they say: "Your IdP authenticates. Your IGA provisions roles. Cerbos controls what identities actually do."
 
 ### Keep
 
 | What a visitor would miss | Amplify / carry / retire, replaced by … |
 |---|---|
-| | |
+| The mascot: black horned creature on a yellow rounded tile, at the centre of every diagram | amplify: it stands where decisions are made (the PDP), and fills the peak |
+| Yellow #FFC11E | carry, given one meaning: a policy allowed this |
+| Wordmark, currently in its Christmas hat | carry, top left, the live seasonal file |
+| Poppins | carry as the one text face (Hallmark lists it as a reflex face; the Keep list wins) |
+| Headline "Authorize every identity. Govern every action." | carry verbatim in the first screen; answered in the last |
+| Book a demo / Try Cerbos, both in the first screen | carry |
+| GitHub star count beside the logo | carry, dated |
+| Announcement bar (CISO benchmark ebook) | carry, quieter, one line |
+| Security / Engineering / IAM audience tabs and their nine benefits | carry, set as three principals and what each is granted |
+| Diagram: Customer, Auditor, AI agent → Cerbos → allowed / denied actions | amplify: becomes the page's opening and closing rows |
+| PAP / PDP / PEP / Synapse architecture | amplify: drawn as the path a request takes |
+| Purpose-built vs generic policy engine table | carry |
+| Quotation carousel (12 quotations, repeated three times) | carry four, set as attributed entries, no carousel |
+| Grey customer-logo belt | retire, replaced by company names in the quotations |
+| Compliance badge row | retire as images, replaced by the names set in type |
+| Integration and SDK logo grids | retire as images, replaced by a typeset list under the PEP |
+| Awards and AuthZEN paragraph | carry, short list |
+| Four problems ("Authorization was always the gap") | carry |
 
 ### True
 
 | Fact, number, name or quotation | Source | Date read |
 |---|---|---|
-| | | |
+| "Authorize every identity. Govern every action." | home page | 2026-12-10 |
+| "Enforce fine-grained, contextual, and continuous authorization across applications, gateways, workloads, and AI agents." | home page | 2026-12-10 |
+| 4.7k GitHub stars | home page nav | 2026-12-10 |
+| "< 1 ms decision time"; "Sub-millisecond" | home page | 2026-12-10 |
+| PDP, Hub, Synapse, PEP SDK names and one-line roles | home page | 2026-12-10 |
+| RBAC, ABAC, ReBAC, PBAC; cloud, self-hosted, on-premise, air-gapped | home page | 2026-12-10 |
+| SDKs: JS, Python, Go, Rust, Java, .NET (also PHP, Ruby in docs) | home page, docs quickstart | 2026-12-10 |
+| IdPs and platforms present in the page's integration logos: Okta, Auth0, Microsoft, Google Cloud, AWS, Keycloak, Clerk, Stytch, WorkOS, Zitadel | home page asset names | 2026-12-10 |
+| Four problems: over-permissioned access; agents blur identity lines; standing access never expires; no fine-grained kill switch | home page | 2026-12-10 |
+| Nine benefits for security, engineering and IAM teams | home page | 2026-12-10 |
+| Audit: who, what, when, which policy; policy, version and release behind each decision | home page | 2026-12-10 |
+| Supports audits for SOC 2, SOC 3, HIPAA, ISO 27001, GDPR, FedRAMP, PCI DSS, NIS2, DORA (the page says "audit-ready" / "compliance-ready", not certified) | home page | 2026-12-10 |
+| Comparison table rows (policy language, model, latency, lifecycle, audit) | home page | 2026-12-10 |
+| Quickstart policies and responses (bugs_bunny, BUGS001, DAFFY002, album:object) | docs.cerbos.dev quickstart, 0.58.0 | 2026-12-10 |
+| Quotations: Rob Crowe (Utility Warehouse), Karen Kim (Human Managed), Steve High (Complex), Chuck Hardy (Salesroom) | home page | 2026-12-10 |
+| Awards: Hackernoon Startup Awards 2025, Startups 100 Index 2025, API World 2025 Awards, Intellyx Digital Innovator 2023; recognized since 2021; CPO Alex Olivier co-chairs OpenID AuthZEN working group | home page | 2026-12-10 |
+| Example rows Customer/view/Account, Auditor/publish/Report, AI agent/approve/Transfer | home page diagram (illustrative, labelled so) | 2026-12-10 |
 
 ## 2. The idea
 
-The one fact true here and of no rival:
+The one fact true here and of no rival: Cerbos' own first lesson starts with every request denied and changes the answer by adding readable YAML rules with principal, resource and action in them; the product's parts are named for where the decision is made.
 
-| Candidate (truth → what the page does) | Kind: layout / material / behaviour | Phone sentence | Fits a rival? | Questions answered, of ten |
+| Candidate (truth → what the page does) | Kind | Phone sentence | Fits a rival? | Questions answered, of ten |
 |---|---|---|---|---|
-| A | | | | |
-| B | | | | |
-| C | | | | |
+| A. Every decision is logged → the page is one audit log, each section a log entry | layout | "The page reads like Cerbos' decision log." | Partly: every authz vendor logs decisions | 7 (picture, section break and phone weak; nothing changes down the page) |
+| B. Nothing is allowed until a policy says so → the page opens denied and grants itself rule by rule | behaviour | "Everything starts struck out, and each section is a rule that lets something through." | Less: the request/effect vocabulary and YAML rule are Cerbos' own; a generic engine would show code | 10 |
+| C. Policies are YAML anyone can read → the page is a policy file, sections as rules | material | "The whole page is set as Cerbos YAML." | No, but a CISO audience bounces off a page of YAML; it is a borrowed terminal look | 6 |
 
-Two-frame sketches made for:
-Chosen, and what it did with the middle frame:
+Ten questions for B: table = rows whose effect cell is granted or struck; button = the action being requested; quotation = an entry with its principal (person, company); number = a value in the effect column, dated; empty state = the struck, denied row; picture = the mascot only, where the decision is made; section break = the hairline of the next decision row; footer = the plain list of what is allowed; phone = the row folds to two lines with the effect on its own; last screen = the opening rows, answered.
+
+Two-frame sketches made for: B (`sketches/b-grant.png`) and A (`sketches/a-log.png`).
+Chosen, and what it did with the middle frame: B. Its middle frame (the comparison table) has a behaviour of its own: the generic column is struck, the Cerbos column is granted. A's middle frame was a log dump that looked the same as its first.
 
 ## 3. The rules
 
-- Shape:
-- Behaviour:
-- Limit:
-- Signal (colour and its one meaning):
-- Voice, with one sentence in it:
-- The one place the rules break:
+- Shape: the decision row: principal, action, resource and effect on one hairline. Every section opens on one.
+- Behaviour: nothing shows as granted until a rule grants it; denied is struck through in grey, granted is set in ink with a yellow effect.
+- Limit: Poppins and JetBrains Mono only; ink, paper and one yellow; no cards, icons, badges, logo images (other than Cerbos' own), gradients or shadows; no centred sections except the silent beat.
+- Signal (colour and its one meaning): yellow #FFC11E means "a policy allowed this". The mascot tile is yellow because it is the thing that allows.
+- Voice, with one sentence in it: plain, in the request's own terms. "With no policy loaded, every request is denied. That is where you start."
+- The one place the rules break: the peak. The ground turns yellow, full bleed, and an allowed row is struck through: the agent's access revoked. The only red on the page marks the revocation.
 
 Where the idea reaches:
 
 | Slot | What the idea does there |
 |---|---|
-| First screen | |
-| Section headings | |
-| Break between sections | |
-| List or table row | |
-| Buttons and links | |
-| Numbers and data | |
-| Pictures | |
-| Quotations and proof | |
-| Footer | |
-| Phone layout | |
-| Last screen | |
+| First screen | three requests, all struck: no policy loaded; the headline below them |
+| Section headings | each section opens with its decision row in mono, then the head in Poppins |
+| Break between sections | the next section's decision row, on its hairline; no bands |
+| List or table row | principal / action / resource / effect; granted or struck |
+| Buttons and links | the action being asked for; focus draws the yellow underline of an allowed effect |
+| Numbers and data | sit in the effect column, mono, dated where they change |
+| Pictures | the mascot only, at the decision point; everything else drawn in type |
+| Quotations and proof | log entries: principal (person, company), what they said |
+| Footer | links as a plain allowed list; the unofficial line |
+| Phone layout | rows fold to two lines, effect on its own line; one column |
+| Last screen | the three opening requests, answered: two allowed, the agent still denied; the headline as a statement |
 
 ## 4. The score
 
 ### The story
 
-1. Once …
-2. Every day …
-3. Until …
-4. Because of that …
-5. Until finally …
-6. Ever since …
+1. Once, authorization lived in if-statements scattered across every service.
+2. Every day more kinds of identity ask for something: people, services, workloads, and now AI agents acting for people.
+3. Until Cerbos takes the question out of the code: one call to a decision point that answers from policy, and denies whatever no policy allows.
+4. Because of that, each team gets what it needs, the rules are YAML a security team can read, and one rule changes the answer everywhere.
+5. Until finally, when an agent goes beyond its scope, its access is revoked in seconds through policy, and the log shows who, what, when and which policy.
+6. Ever since, every identity is authorized and every action governed: the requests that opened the page now have answers.
 
 Source sections cut or merged, and why:
+- Hero tabs (Security / Engineering / IAM) and "See how Cerbos works for your team" merged into beat 4 (three principals, one sentence).
+- "Authorization was always the gap" kept as beat 2.
+- "Access control for every use case" and "Authorization software that scales" (models, deployment, identity types) folded into beat 3 as one line each; they complete no sentence alone.
+- "Authorization loved by engineers and leadership" (100x, 12 months) cut: "100x faster launch" has no source behind it on the page; the quotations carry the same claim with names.
+- "Why Cerbos? After login" becomes beat 3's opening line.
+- Compliance block and decision log merged into beat 9 (proof).
+- "Cerbos plugs into your stack" merged into beat 3 under the PEP.
+- "End-to-end authorization platform" becomes beat 3's path.
+- Awards and AuthZEN folded into beat 9.
+- Customer logo belt cut; names live in quotations.
+- Quotation carousel reduced to four.
+- Comparison table kept as beat 5.
+- Closing CTA band becomes beat 10, the answer to beat 1.
 
 ### Beats
 
 | # | Sentence | Job | The idea here (motif state) | Figure | Emptiness | Ground | Density | View | Height | Hand-over |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | | | | | | | | | | |
-| 2 | | | | | | | | | | |
-| 3 | | | | | | | | | | |
+| 1 | 3 (promise) | promise | introduced: three requests, all struck, "no policy loaded" | headline, left | right two fifths, full height | light | open | wide | 1 | the last struck row's hairline continues as beat 2's rule |
+| 2 | 1–2 | orient | strain: identity types listed as principals with no rule; four gaps | the four gaps, two by two by distance | left third above the list | light | dense | medium | 1.1 | shared left edge |
+| 3 | 3 | show | the decision point: request goes in, effect comes out; mascot at the PDP | the path PEP → PDP ← Hub, Synapse, with the mascot tile | below the path, wide | light (paper-2) | open | medium | 1.2 | the effect "allow" crosses into beat 4 |
+| 4 | 4 | show | granted: three principals, nine rows, each allowed | the nine granted rows | right of the team names | light | dense | medium | 1.4 | hairline |
+| 5 | 4 | compare | struck vs granted, column against column | the table | above, a short head | light | dense, compressed | close | 0.8 | hard cut |
+| 6 | 4 | turn | the rule itself: policy file and response; pick a rule and the effects flip | the YAML file, large | right of the response, below | dark | medium | close | 1.5 | the last line, `comment: deny`, sits alone |
+| 7 | 5 | silence | one sentence, one struck row waiting | "Then an agent goes beyond its scope." | everything else | light | silent | wide | 0.8 | the row drops into the yellow |
+| 8 | 5 | peak | broken: yellow full bleed, the agent's allowed row struck in red; mascot huge | mascot tile, bleeding off the right edge | left half under the line | yellow | open | close | 1.2 | the struck row reappears as the first log line |
+| 9 | 5 | prove | logged: the decision trail; quotations as entries; compliance and awards in type | four quotations | right margin wide | light | dense | medium | 1.4 | hairline |
+| 10 | 6 | return | resolved: the three opening requests, answered | the headline restated | right two fifths, as beat 1 | light | open | wide | 1 | footer |
 
-Turn is beat:
-Peak is beat:
-Silent beat:
-First frame and last frame, as a pair:
-
-(For a list or tool page, replace the table with: the row, the groups, the opening, the one exception, the ends.)
+Turn is beat: 6 (dark ground, the real policy file at full size, the one hard cut).
+Peak is beat: 8 (full-bleed yellow, the only red, the only struck allowed row).
+Silent beat: 7.
+First frame and last frame, as a pair: first, "No policy loaded" over three struck requests and "Authorize every identity. Govern every action."; last, "Policy loaded" over the same three requests answered (allow, allow, deny) and "Every identity authorized. Every action governed."
 
 ### Space
 
-Grid: columns, and the two or three vertical lines everything hangs from:
-Distance tiers (inside a unit / between units / between sections):
-Type stance (one size / two far apart / calm headline) and the sizes:
-First screen: figure, where the emptiness is, order of seeing (first, second, third):
+Grid: 12 columns in a 1312 container; lines at column 1 (everything), column 5 (supporting text, effects in rows), column 9 (the right-hand quiet edge of the first and last screens).
+Distance tiers (inside a unit / between units / between sections): 8 / 32 / 176 (22x).
+Type stance (one size / two far apart / calm headline) and the sizes: calm headline. 80 px display, 40 px section head, 18 px body, 15 px mono. The peak mascot is the scale event, not the words.
+First screen: figure, the headline, left on column 1; emptiness, the right two fifths, full height; order of seeing: headline, the struck rows above it, the two buttons.
 
 ### Pictures
 
-Medium and line:
-Palette:
-Crop and frame:
-Never in them:
+Medium and line: the real Cerbos mascot SVG and wordmark; everything else drawn in type and hairlines.
+Palette: paper, ink, yellow #FFC11E, one red for revoked.
+Crop and frame: the mascot appears twice, small at the PDP in beat 3, huge and cropped by the right edge at the peak.
+Never in them: generated pictures, other companies' logos, screenshots, faces.
 
 ## 6. Look again
 
@@ -124,4 +179,4 @@ Never in them:
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| | | | | |
+| 1 | not run, packet ready | | | |

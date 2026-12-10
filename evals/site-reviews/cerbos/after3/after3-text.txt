@@ -1,0 +1,328 @@
+Cerbos: authorize every identity, govern every action (unofficial concept)
+file:///home/user/design-soul/evals/site-reviews/cerbos/after3/index.html
+
+New: a CISO’s benchmark for authorization maturity. Download the ebook
+4.7k stars on GitHub
+Solutions
+Product
+Docs
+Pricing
+Try Cerbos
+Book a call
+
+No policy loaded. Every request is denied.
+
+principal
+action
+resource
+effect
+customer
+view
+account
+deny
+auditor
+publish
+report
+deny
+ai_agent
+approve
+transfer
+deny
+Authorize every identity. Govern every action.
+
+Fine-grained, contextual, continuous authorization for apps, gateways, workloads and AI agents.
+
+Book a demo
+Try Cerbos
+
+Every day more kinds of identity ask for something.
+
+Authorization was always the gap. AI is making it impossible to ignore.
+principal
+rule
+users
+none yet
+service accounts
+none yet
+workloads
+none yet
+ai agents
+none yet
+Over-permissioned access
+
+AI agents and services can do more than they should. One mistake can expose sensitive data or trigger unauthorized actions.
+
+AI agents blur identity lines
+
+Agents act for users through MCP clients, masking who started the action, and inherit permissions they should never have.
+
+Standing access never expires
+
+Long-lived tokens and shared credentials stay valid long after they are needed.
+
+No fine-grained kill switch
+
+If an agent goes beyond its scope, access continues until someone rotates credentials or restarts systems.
+
+Your IdP authenticates. Your IGA provisions roles. Cerbos decides what happens next.
+
+Take the question out of your code. Your app makes one call, the decision point answers from policy, at runtime, for every identity type.
+
+Policy Enforcement Point
+Cerbos PEP SDKs
+
+Language-native libraries in your app ask the question and enforce the answer.
+
+JS
+Python
+Go
+Rust
+Java
+.NET
+PHP
+Ruby
+request →
+← effect
+Policy Decision Point
+Cerbos PDP
+
+The open source engine. Stateless, scales out, returns allow or deny for each action.
+
+< 1 ms per decision
+
+← policies
+← context
+Policy Administration Point
+Cerbos Hub
+
+Author, test, version and distribute policies; see every decision.
+
+Enrichment and orchestration
+Cerbos Synapse
+
+Fetches identity, resource and relationship data so each decision has full context.
+
+models
+RBAC, ABAC, ReBAC, PBAC
+
+runs
+cloud, self-hosted, on-premise, air-gapped
+
+identity providers it takes context from
+Okta, Auth0, Microsoft, Google Cloud, AWS, Keycloak, Clerk, Stytch, WorkOS, Zitadel
+
+Policy loaded. Three teams, nine things each is now allowed to do.
+
+One place for authorization, three teams that can work in it.
+Security
+principal: security_team
+See and govern every access decision
+
+Full visibility into what every identity can access. No scattered logic, no blind spots.
+
+allow
+Control AI agent access
+
+Set agent and MCP boundaries before they go live; revoke through policy in seconds.
+
+allow
+Prove compliance at any time
+
+A log for every decision: who, what, when, which policy.
+
+allow
+Engineering
+principal: engineering_team
+Control authorization in one place
+
+Replace scattered if-statements with a single function call.
+
+allow
+Ship authorization in one sprint
+
+Deploy roles and permissions without code changes.
+
+allow
+Scale with your architecture
+
+Millions of decisions per second across distributed systems and agents.
+
+allow
+IAM
+principal: iam_team
+Close the gap in your IAM stack
+
+Control what identities actually do at the resource level, at runtime.
+
+allow
+Govern every identity type
+
+One set of policies for users, service accounts, NHIs and AI agents.
+
+allow
+Secure AI agents with guardrails
+
+Define what each agent can access before it goes live.
+
+allow
+Purpose-built authorization, not a generic policy engine.
+criterion	generic policy engines	Cerbos
+Policy language	General-purpose languages designed for broader use	YAML built for authorization, readable by security teams
+Authorization model	Assembled from generic primitives	First-class RBAC, ABAC, PBAC, ReBAC with principal, resource and action
+Evaluation latency	Varies with policy and engine	Sub-millisecond, per request
+Policy lifecycle	Custom sync, manual distribution, separate CI/CD	Managed lifecycle with CI/CD, testing and real-time distribution
+Audit	Extra infrastructure to capture and correlate	Structured decision logs with policy version lineage, built in
+
+bugs_bunny, role user, asks to view:public and comment on two albums.
+
+One rule changes the answer.
+
+This is the Cerbos quickstart. Start with no policy, then add a rule at a time and watch the response.
+
+policies/ loaded
+none
++ owner rule
++ public rule
+
+policies/resource_album.yaml
+
+---
+apiVersion: api.cerbos.dev/v1
+resourcePolicy:
+  version: "default"
+  importDerivedRoles:
+    - common_roles
+  resource: "album:object"
+  rules:
+    - actions: ['*']
+      effect: EFFECT_ALLOW
+      derivedRoles:
+        - owner
+
+response
+
+BUGS001
+view:public
+allow
+BUGS001
+comment
+allow
+DAFFY002
+view:public
+deny
+DAFFY002
+comment
+deny
+
+Owners get every action on their own albums. The derived role owner matches when the album’s owner is the principal.
+
+Policies and responses from the Cerbos PDP quickstart, version 0.58.0.
+
+Then an agent goes beyond its scope.
+
+Revoke the action in seconds. Through policy.
+principal
+action
+resource
+effect
+ai_agent
+approve
+transfer
+allow
+ai_agent
+approve
+transfer
+deny, revoked
+
+No credentials to rotate, no systems to restart. Change the rule and the next request gets the new answer.
+
+Logged. The revocation, like every decision, leaves a record.
+
+Every decision, human or AI, with the policy behind it.
+who
+principal, its roles and attributes
+what
+action, resource, effect
+when
+time of the decision, at the PDP that made it
+which policy
+the exact policy, version and release
+
+Drawing of what a Cerbos decision record holds, as described on cerbos.dev. Not a real log.
+
+“We rely on Cerbos to make authorization decisions across the whole mesh, millions of times a day. And it’s fast. We don’t even think about it anymore. It just works.”
+Rob Crowe, Principal Engineer, Utility Warehouse
+“Having to modify authorization is a five-minute job now. Having to troubleshoot authorization is a five-minute job.”
+Karen Kim, CEO, Human Managed
+“We have strict latency tolerances. When it comes to Cerbos, you can call it a hundred times during a request and it doesn’t matter.”
+Steve High, Staff Engineer, Complex
+“I found that the cost of managing authorization and authentication in-house over the entire lifespan of the company was in the 7 figures. Cerbos saved that.”
+Chuck Hardy, Head of Engineering, Salesroom
+Audit-ready for
+SOC 2
+SOC 3
+HIPAA
+ISO 27001
+GDPR
+FedRAMP
+PCI DSS
+NIS2
+DORA
+
+Centralized, structured decision logs, kept on-premise if you need them, to support audits.
+
+Recognized
+
+Hackernoon Startup Awards 2025, Startups 100 Index 2025, API World 2025 Awards, Intellyx Digital Innovator 2023. Cerbos’ CPO, Alex Olivier, co-chairs the OpenID AuthZEN working group.
+
+Policy loaded. Every request answered.
+
+principal
+action
+resource
+effect
+customer
+view
+account
+allow
+auditor
+publish
+report
+allow
+ai_agent
+approve
+transfer
+deny
+
+Example requests, after the diagram on cerbos.dev.
+
+Every identity authorized. Every action governed.
+Book a demo
+Try Cerbos
+See pricing
+Platform
+Architecture
+Cerbos PDP
+Cerbos Hub
+Cerbos Synapse
+Getting started
+Documentation
+Quickstart
+Playground
+Integrations
+Resources
+Success stories
+Blog
+OpenID AuthZEN
+Compare Cerbos
+Community
+Slack
+GitHub
+
+Cerbos is an authorization management platform: an open source Policy Decision Point, enforcement SDKs, Cerbos Hub for managing policy, and Cerbos Synapse for context, across apps, APIs, AI agents, MCP servers, services and workloads.
+
+© 2026 Cerbos.dev
+Terms of Service
+Privacy Policy
+
+Unofficial design concept. Not affiliated with Cerbos.

@@ -1,0 +1,120 @@
+/* Hallmark · shape: ranked rows on a ledger line · genre: editorial · theme: custom · job: visit · idea: "Rank is points weighed against age, so every row sets its points and its age in the same columns and the order explains itself" · vibe: "same board, numbers lined up, plain" · copy: verbatim
+ * paper: #f6f6ef (HN's own) · accent: #ff6600 (HN's own; means the house speaking) · display: Verdana stack (HN's own) · body: Verdana stack · surface: absolute · hero: no hero; the first screen is rows 1 to 18 under the bar, as on HN · nav: HN's orange bar, carried · footer: HN's orange rule, centred links and search, carried · imagery: none · signature: the points column running straight down the page, and the one note beside row 28
+ * axes: light/humanist-sans/warm · posture: brand-carried · contrast: pass · fold: pass (no hero; list page) · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H3 E4 S4 R5 V4 · weakest: H, there is no hero by design; the first screen is the list itself, which is what the visitor came for */
+/* Hallmark · waive 7b · black titles on #f6f6ef in a white field · pure #000 ink and #fff field are Hacker News' own colours, on the Keep list */
+/* Hallmark · waive 79 · list page, the bar then thirty rows · the first screen is real rows under the orange bar; the lint reads the bar as a hero */
+/* Hallmark · waive 49b · story titles wrap on phones · titles are the submitters' own words, carried verbatim, and wrap as they do on Hacker News */
+/* Hallmark · waive 39b · search input 32px in the footer · Hacker News' footer search is a small utility field, not a marketing control */
+/* Hallmark · waive 26b · no disabled controls on this board · the page has no control that can be disabled; links carry hover, focus, active and visited */
+/* Hallmark · dismissed 77 · one list section by design · a link board is one ranked list between its bar and its footer */
+/* Hallmark · dismissed 23 · the orange bar is Hacker News' own surface, posture brand-carried, declared in the stamp */
+/* Hallmark · answered body-16 · titles 15px and ledger 12px keep the board's density within a quarter of the original row pitch */
+@import url("./tokens.css");
+@import url("./base.css");
+
+:root {
+  --color-house: var(--color-accent);
+  --color-field: var(--color-paper-2);
+  --text-title: 15px;
+  --text-ledger: 12px;
+  --text-bar: 14px;
+  --text-peak: 40px;
+  --gap-unit: 2px;
+  --gap-row: 8px;
+  --gap-ten: 22px;
+  --gap-end: 64px;
+  --gutter-rank: 40px;
+  --gutter-vote: 22px;
+  --tab-points: 11.5ch;
+  --tab-age: 15ch;
+  --tab-comments: 14ch;
+  --measure-title: 760px;
+  --sheet: min(85%, 1224px);
+}
+
+body { background: var(--color-field); font-size: var(--text-title); line-height: 1.2; }
+.sheet { width: var(--sheet); margin: var(--space-xs) auto 0; background: var(--color-paper); }
+
+a { text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:active { color: var(--color-muted); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+/* the house: orange, only where Hacker News itself speaks */
+.bar { display: flex; align-items: center; gap: var(--space-xs); background: var(--color-house); padding: var(--space-2xs) var(--space-xs) var(--space-2xs) var(--space-2xs); min-height: 32px; font-size: var(--text-bar); color: var(--color-ink); }
+.bar a { color: var(--color-ink); }
+.mark img { border: 1px solid var(--color-paper-2); display: block; }
+.pagetop { flex: 1; min-width: 0; }
+.hnname { margin-right: var(--space-xs); }
+.login { margin-left: auto; }
+
+/* the row */
+.rows { list-style: none; margin: var(--space-md) 0 0; padding: 0 var(--space-xs) 0 0; }
+.row { position: relative; display: grid; grid-template-columns: var(--gutter-rank) var(--gutter-vote) minmax(0, var(--measure-title)); align-items: baseline; margin-bottom: var(--gap-row); }
+.row.ten { margin-bottom: var(--gap-ten); }
+.rank { grid-column: 1; text-align: right; padding-right: var(--space-2xs); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.vote { grid-column: 2; display: inline-grid; place-items: center; min-width: 22px; min-height: 22px; margin-block: calc(-1 * var(--space-2xs)); font-size: 10px; color: var(--color-muted); }
+.vote:hover { color: var(--color-ink); text-decoration: none; }
+.vote { position: relative; }
+.vote::after { content: ""; position: absolute; inset: calc(-1 * var(--space-sm)) calc(-1 * var(--space-2xs)); }
+.title { grid-column: 3; max-width: none; }
+.story { color: var(--color-ink); }
+.story:visited { color: var(--color-muted); }
+.domain { font-size: var(--text-ledger); color: var(--color-muted); }
+
+/* the ledger line: the two forces of rank, always in the same columns */
+.ledger { grid-column: 3; margin-top: var(--gap-unit); display: grid; grid-template-columns: var(--tab-points) var(--tab-age) var(--tab-comments) auto; font-size: var(--text-ledger); color: var(--color-muted); font-variant-numeric: tabular-nums; white-space: nowrap; max-width: none; }
+.ledger a { color: var(--color-muted); }
+.points { text-align: right; padding-right: 2ch; }
+.force { color: var(--color-ink); }
+.by { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* the end of the list is a row */
+.more { margin-top: calc(var(--gap-ten) - var(--gap-row)); }
+.more .story { color: var(--color-ink); }
+.read-at { margin: var(--space-xs) 0 0 calc(var(--gutter-rank) + var(--gutter-vote)); font-size: var(--text-ledger); color: var(--color-muted); padding-bottom: var(--gap-end); }
+
+/* the one exception: beside row 28, the only large type and the only orange inside the list */
+.house-note { grid-column: 1 / -1; line-height: 1.5; margin: var(--space-md) 0 var(--space-xs) calc(var(--gutter-rank) + var(--gutter-vote)); padding-left: var(--space-md); z-index: var(--z-raised); border-left: 2px solid var(--color-house); max-width: 34rem; font-size: 13px; line-height: 1.5; color: var(--color-ink); }
+.peak { margin: 0 0 var(--space-sm); font-size: var(--text-peak); line-height: 1.08; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; max-width: none; }
+.peak-figure { display: block; }
+.house-note blockquote { margin: 0; }
+.house-note blockquote p { max-width: 46ch; }
+.note-source { margin-top: var(--space-xs); font-size: var(--text-ledger); color: var(--color-muted); }
+.note-source a { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-muted); }
+
+@media (min-width: 1180px) {
+  .house-note { position: absolute; top: calc(-1 * var(--space-xs)); left: calc(var(--gutter-rank) + var(--gutter-vote) + var(--measure-title) + 24px); width: 340px; margin: 0; }
+  .house-note blockquote p { max-width: none; }
+}
+@media (min-width: 1180px) and (max-width: 1399px) {
+  :root { --measure-title: 600px; }
+  .house-note { width: 300px; }
+}
+@media (min-width: 1180px) {
+  .read-at { padding-bottom: var(--space-3xl); }
+}
+
+/* the footer: the house's rule answers the house's bar */
+.foot { border-top: 2px solid var(--color-house); padding: var(--space-md) var(--space-xs) var(--space-xl); text-align: center; font-size: var(--text-ledger); }
+.footlinks { max-width: none; }
+.footlinks a { color: var(--color-ink); }
+.search { margin-top: var(--space-sm); color: var(--color-muted); }
+.search input { font-size: 13px; min-height: 32px; padding: var(--space-3xs) var(--space-2xs); border: 1px solid var(--color-muted); background: var(--color-paper-2); color: var(--color-ink); }
+.unofficial { margin: var(--space-lg) auto 0; color: var(--color-muted); font-size: var(--text-ledger); max-width: none; }
+
+/* the phone: the columns hold for points, age and comments; the user drops a line */
+@media (max-width: 640px) {
+  :root { --text-title: 16px; --text-ledger: 12.5px; --gutter-rank: 30px; --gutter-vote: 22px; --tab-points: 10.5ch; --tab-age: 14.5ch; --tab-comments: 13ch; --text-peak: 32px; }
+  .sheet { width: 100%; margin-top: 0; }
+  .bar { flex-wrap: wrap; align-items: flex-start; padding: var(--space-xs); font-size: 15px; row-gap: var(--space-3xs); }
+  .mark { padding-top: var(--space-3xs); }
+  .hnname { display: block; margin: 0 0 var(--space-3xs); font-size: 18px; }
+  .navlinks { line-height: 1.6; }
+  .rows { padding-right: var(--space-sm); }
+  .ledger { grid-template-columns: var(--tab-points) var(--tab-age) var(--tab-comments); }
+  .by { grid-column: 1 / -1; padding-left: 0; text-align: left; }
+  .points { padding-right: 1.2ch; }
+  .ledger a, .domain { padding-block: var(--space-xs); }
+}

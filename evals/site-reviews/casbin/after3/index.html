@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apache Casbin: your access control model is a file (unofficial concept)</title>
+<meta name="description" content="Apache Casbin is an open-source authorization library. Change ACL into RBAC, ABAC or deny-override by editing one model file; your code keeps making one call.">
+<link rel="icon" href="assets/casbin.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav container">
+  <a class="brand" href="https://casbin.apache.org/" aria-label="Apache Casbin home">
+    <img src="assets/casbin.svg" alt="" width="30" height="32">
+    <span>Apache Casbin</span>
+  </a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="https://casbin.apache.org/docs/overview/">Docs</a></li>
+      <li><a href="https://casbin.apache.org/editor/">Editor</a></li>
+      <li><a href="https://casbin.apache.org/ecosystem/">Plugins</a></li>
+      <li><a href="https://casbin.apache.org/blog/">Blog</a></li>
+      <li><a href="https://github.com/apache/casbin">GitHub</a></li>
+    </ul>
+  </nav>
+  <a class="news" href="https://github.com/apache/casbin/releases">v3.11.0 released</a>
+</header>
+
+<main id="main">
+
+<!-- Beat 1: the file, as someone wrote it -->
+<section class="beat open container" aria-labelledby="h-open">
+  <h1 id="h-open">Your access control model is a file.</h1>
+  <p class="lead">Apache Casbin is an open-source authorization library for web apps, clouds and AI gateways. You change how it decides by editing the file. Your code keeps making one call.</p>
+  <p class="actions">
+    <a class="btn" href="https://casbin.apache.org/editor/">Open the online editor</a>
+    <a class="link" href="https://casbin.apache.org/docs/get-started/">Get started</a>
+    <span class="badge">OpenSSF Best Practices: passing</span>
+  </p>
+
+  <div class="file" aria-label="An ACL model and its policy">
+    <p class="fname">model.conf</p>
+<pre class="code"><span class="ln">1</span><span class="h">[request_definition]</span>
+<span class="ln">2</span>r = sub, obj, act
+<span class="ln">3</span><span class="h">[policy_definition]</span>
+<span class="ln">4</span>p = sub, obj, act
+<span class="ln">5</span><span class="h">[policy_effect]</span>
+<span class="ln">6</span>e = some(where (p.eft == allow))
+<span class="ln">7</span><span class="h">[matchers]</span>
+<span class="ln">8</span>m = r.sub == p.sub &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</pre>
+    <p class="fname">policy.csv</p>
+<pre class="code"><span class="ln">1</span>p, alice, data1, read
+<span class="ln">2</span>p, bob, data2, write</pre>
+    <p class="ask"><code>e.Enforce("alice", "data2", "write")</code><span class="verdict">&rarr; false</span></p>
+    <p class="aside">Only Bob may write data2. Now edit the file, not the code.</p>
+  </div>
+</section>
+
+<!-- Beat 2: the four sections -->
+<section class="beat perm container" aria-labelledby="h-perm">
+  <h2 id="h-perm">Four sections. Nothing else.</h2>
+  <p class="sub">Casbin calls the shape PERM: Policy, Effect, Request, Matchers. Every model it supports is written in these four.</p>
+  <dl class="parts">
+    <div><dt>[request_definition]</dt><dd>What a question looks like. Usually who, what, and which action.</dd></div>
+    <div><dt>[policy_definition]</dt><dd>What a rule looks like. Each line in policy.csv is one.</dd></div>
+    <div><dt>[policy_effect]</dt><dd>How matching rules combine into one answer.</dd></div>
+    <div><dt>[matchers]</dt><dd>How a question is compared with a rule.</dd></div>
+  </dl>
+</section>
+
+<!-- Beat 3: first edit, ACL to RBAC -->
+<section class="beat edit container" aria-labelledby="h-rbac">
+  <h2 id="h-rbac">Add a role. Alice is an admin now.</h2>
+  <div class="edit-grid">
+    <div class="file">
+      <p class="fname">model.conf <span class="was">ACL &rarr; RBAC</span></p>
+<pre class="code"><span class="ln">1</span><span class="h">[request_definition]</span>
+<span class="ln">2</span>r = sub, obj, act
+<span class="ln">3</span><span class="h">[policy_definition]</span>
+<span class="ln">4</span>p = sub, obj, act
+<span class="ln add">+</span><ins><span class="h">[role_definition]</span></ins>
+<span class="ln add">+</span><ins>g = _, _</ins>
+<span class="ln">5</span><span class="h">[policy_effect]</span>
+<span class="ln">6</span>e = some(where (p.eft == allow))
+<span class="ln">7</span><span class="h">[matchers]</span>
+<span class="ln del">&minus;</span><del>m = r.sub == p.sub &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</del>
+<span class="ln add">+</span><ins>m = g(r.sub, p.sub) &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</ins></pre>
+      <p class="fname">policy.csv</p>
+<pre class="code"><span class="ln">1</span>p, alice, data1, read
+<span class="ln">2</span>p, bob, data2, write
+<span class="ln add">+</span><ins>p, data2_admin, data2, read</ins>
+<span class="ln add">+</span><ins>p, data2_admin, data2, write</ins>
+<span class="ln add">+</span><ins>g, alice, data2_admin</ins></pre>
+      <p class="ask"><code>e.Enforce("alice", "data2", "write")</code><span class="verdict">&rarr; true</span></p>
+    </div>
+    <p class="note">A role definition, a changed matcher, and the lines that give Alice the <code>data2_admin</code> role. The program that asks the question was not rebuilt.</p>
+  </div>
+</section>
+
+<!-- Beat 4: the ledger -->
+<section class="beat ledger container" aria-labelledby="h-ledger">
+  <h2 id="h-ledger">Every model is an edit to the same file.</h2>
+  <p class="sub">The line that changes, from each example in the Casbin repository.</p>
+  <table>
+    <caption class="visually-hidden">Supported models and the model line that defines each</caption>
+    <thead><tr><th scope="col">Model</th><th scope="col">The line that makes it</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">ACL</th><td><code>m = r.sub == p.sub &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</code></td></tr>
+      <tr><th scope="row">ACL with superuser</th><td><code>m = … &amp;&amp; r.act == p.act <ins>|| r.sub == "root"</ins></code></td></tr>
+      <tr><th scope="row">ACL without users</th><td><code>r = <ins>obj, act</ins></code></td></tr>
+      <tr><th scope="row">ACL without resources</th><td><code>r = <ins>sub, act</ins></code></td></tr>
+      <tr><th scope="row">RBAC</th><td><code>m = <ins>g(r.sub, p.sub)</ins> &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</code></td></tr>
+      <tr><th scope="row">RBAC with resource roles</th><td><code>m = g(r.sub, p.sub) &amp;&amp; <ins>g2(r.obj, p.obj)</ins> &amp;&amp; r.act == p.act</code></td></tr>
+      <tr><th scope="row">RBAC with domains</th><td><code>g = <ins>_, _, _</ins></code></td></tr>
+      <tr><th scope="row">ABAC</th><td><code>m = <ins>r.sub == r.obj.Owner</ins></code></td></tr>
+      <tr><th scope="row">RESTful</th><td><code>m = r.sub == p.sub &amp;&amp; <ins>keyMatch(r.obj, p.obj)</ins> &amp;&amp; <ins>regexMatch(r.act, p.act)</ins></code></td></tr>
+      <tr><th scope="row">Priority</th><td><code>e = <ins>priority(p.eft) || deny</ins></code></td></tr>
+      <tr><th scope="row">Deny-override</th><td><code>e = some(where (p.eft == allow)) <ins>&amp;&amp; !some(where (p.eft == deny))</ins></code></td></tr>
+    </tbody>
+  </table>
+  <p class="more"><a class="link" href="https://casbin.apache.org/docs/supported-models/">All supported models</a> <a class="link" href="https://github.com/apache/casbin/tree/master/examples">The example files</a></p>
+</section>
+
+<!-- Beat 5: silent -->
+<section class="beat silent container" aria-labelledby="h-silent">
+  <h2 id="h-silent">Through all of that, your code has not changed.</h2>
+  <p><code>e.Enforce("alice", "data2", "write")</code></p>
+</section>
+
+<!-- Beat 6: turn and peak -->
+<section class="beat peak" aria-labelledby="h-peak">
+  <div class="container">
+    <h2 id="h-peak">Change the effect. Deny wins.</h2>
+    <div class="edit-grid">
+      <div class="file">
+        <p class="fname">model.conf</p>
+<pre class="code"><span class="ln">4</span>p = sub, obj, act<ins>, eft</ins>
+<span class="ln">5</span><span class="h">[policy_effect]</span>
+<span class="ln del">&minus;</span><del>e = some(where (p.eft == allow))</del>
+<span class="ln add">+</span><ins>e = some(where (p.eft == allow)) &amp;&amp; !some(where (p.eft == deny))</ins></pre>
+        <p class="fname">policy.csv</p>
+<pre class="code"><span class="ln add">+</span><ins>p, alice, data2, write, deny</ins>
+<span class="ln">7</span>g, alice, data2_admin</pre>
+      </div>
+      <p class="note">Alice still holds the <code>data2_admin</code> role, and the role may write data2. One deny line for her, and the effect says a deny overrides every allow.</p>
+    </div>
+    <p class="ask"><code>e.Enforce("alice", "data2", "write")</code></p>
+  </div>
+  <p class="refused" aria-label="Result: false">false</p>
+</section>
+
+<!-- Beat 7: the same file everywhere -->
+<section class="beat langs container" aria-labelledby="h-langs">
+  <h2 id="h-langs">The same file, read in every language.</h2>
+  <p class="sub">Every implementation shares the same API and behaviour. One model, one policy, one call.</p>
+  <table>
+    <caption class="visually-hidden">Casbin implementations, their repositories, GitHub stars and the enforce call</caption>
+    <thead><tr><th scope="col">Language</th><th scope="col">Repository</th><th scope="col" class="num">Stars</th><th scope="col">The call</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Go</th><td><a href="https://github.com/apache/casbin"><code>apache/casbin</code></a></td><td class="num">20.5k</td><td><code>e.Enforce(sub, obj, act)</code></td></tr>
+      <tr><th scope="row">Java</th><td><a href="https://github.com/casbin/jcasbin"><code>casbin/jcasbin</code></a></td><td class="num">2.7k</td><td><code>enforcer.enforce(sub, obj, act)</code></td></tr>
+      <tr><th scope="row">Node.js</th><td><a href="https://github.com/casbin/node-casbin"><code>casbin/node-casbin</code></a></td><td class="num">2.9k</td><td><code>await enforcer.enforce(sub, obj, act)</code></td></tr>
+      <tr><th scope="row">Python</th><td><a href="https://github.com/casbin/pycasbin"><code>casbin/pycasbin</code></a></td><td class="num">1.8k</td><td><code>e.enforce(sub, obj, act)</code></td></tr>
+      <tr><th scope="row">PHP</th><td><a href="https://github.com/php-casbin/php-casbin"><code>php-casbin/php-casbin</code></a></td><td class="num">1.3k</td><td><code>$e-&gt;enforce($sub, $obj, $act)</code></td></tr>
+      <tr><th scope="row">.NET</th><td><a href="https://github.com/casbin-net/Casbin.NET"><code>casbin-net/Casbin.NET</code></a></td><td class="num">1.3k</td><td><code>e.Enforce(sub, obj, act)</code></td></tr>
+      <tr><th scope="row">Rust</th><td><a href="https://github.com/casbin/casbin-rs"><code>casbin/casbin-rs</code></a></td><td class="num">1.2k</td><td><code>e.enforce((sub, obj, act))?</code></td></tr>
+      <tr><th scope="row">C++</th><td><a href="https://github.com/casbin/casbin-cpp"><code>casbin/casbin-cpp</code></a></td><td class="num">258</td><td><code>e.Enforce({ sub, obj, act })</code></td></tr>
+    </tbody>
+  </table>
+  <p class="fine">Stars as shown on casbin.apache.org, read 10 December 2026. More languages are listed in the docs.</p>
+
+  <dl class="facts">
+    <div><dt>Where policy lives</dt><dd>In memory, in files, or in a database through an adapter: MySQL, Postgres, Oracle, MongoDB, Redis, Cassandra, AWS S3 and dozens more. Adapter code stays outside the core to keep the library lightweight. <a class="link" href="https://casbin.apache.org/docs/adapters/">Adapters</a></dd></div>
+    <div><dt>At scale</dt><dd>Filtered loading reads only the part of the policy a tenant needs, instead of all of it. <a class="link" href="https://casbin.apache.org/docs/policy-subset-loading/">Filtered loading</a></dd></div>
+    <div><dt>Where roles come from</dt><dd>From <code>g</code> lines in the policy, or from LDAP, Okta, Auth0 or Azure AD through a role manager. <a class="link" href="https://casbin.apache.org/docs/role-managers/">Role managers</a></dd></div>
+    <div><dt>What it does not do</dt><dd>Authentication, or keeping your user list. Casbin decides what a known user may do; it is not designed as a password container.</dd></div>
+  </dl>
+</section>
+
+<!-- Beat 8: names -->
+<section class="beat names container" aria-labelledby="h-names">
+  <h2 id="h-names">Hundreds of projects use Apache Casbin, from Fortune 500 companies to new startups.</h2>
+  <p class="wall">Alibaba, AWS, Bose, Bytebase, Cisco, Coinbase, Docker, Elastic, ETH Zürich, F5, Honeywell, HPE, IBM, Intel, Microsoft, NVIDIA, Orange, Apache Pulsar, Red Hat, Schneider Electric, Siemens, T&#8209;Mobile, Tencent, Verizon, VMware, Zilliz</p>
+  <p class="fine">Names as listed on the Apache Casbin home page. <a class="link" href="https://casbin.apache.org/docs/adopters/">All adopters</a></p>
+</section>
+
+<!-- Beat 9: the ending, the file handed over -->
+<section class="beat close container" aria-labelledby="h-close">
+  <h2 id="h-close">Write yours.</h2>
+  <div class="edit-grid">
+    <div class="file blank" aria-label="An empty model file">
+      <p class="fname">model.conf</p>
+<pre class="code"><span class="ln">1</span><span class="h">[request_definition]</span>
+<span class="ln">2</span>r = <span class="caret" aria-hidden="true"></span>
+<span class="ln">3</span><span class="h">[policy_definition]</span>
+<span class="ln">4</span>p =
+<span class="ln">5</span><span class="h">[policy_effect]</span>
+<span class="ln">6</span>e =
+<span class="ln">7</span><span class="h">[matchers]</span>
+<span class="ln">8</span>m =</pre>
+    </div>
+    <div class="start">
+      <p>Try a model and its policy in the browser, then add one call to your code.</p>
+      <p class="actions">
+        <a class="btn" href="https://casbin.apache.org/editor/">Open the online editor</a>
+        <a class="link" href="https://casbin.apache.org/docs/get-started/">Get started</a>
+      </p>
+      <p class="install"><code>go get github.com/casbin/casbin/v3</code></p>
+      <img class="owl" src="assets/casbin.svg" alt="The Casbin logo" width="60" height="65">
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot container">
+  <p class="eof"># end of model.conf</p>
+  <div class="cols">
+    <div>
+      <h2>Docs</h2>
+      <ul>
+        <li><a href="https://casbin.apache.org/docs/get-started/">Getting started</a></li>
+        <li><a href="https://casbin.apache.org/docs/management-api/">Management API</a></li>
+        <li><a href="https://casbin.apache.org/docs/rbac-api/">RBAC API</a></li>
+        <li><a href="https://casbin.apache.org/docs/middlewares/">Middlewares</a></li>
+        <li><a href="https://casbin.apache.org/docs/downloads/">Download</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Community</h2>
+      <ul>
+        <li><a href="https://discord.gg/S5UjpzGZjN">Discord</a></li>
+        <li><a href="https://stackoverflow.com/questions/tagged/casbin">Stack Overflow</a></li>
+        <li><a href="https://groups.google.com/g/casbin">Google Groups</a></li>
+        <li><a href="https://x.com/casbinHQ">Follow @casbinHQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>More</h2>
+      <ul>
+        <li><a href="https://casbin.apache.org/blog/">Blog</a></li>
+        <li><a href="https://github.com/apache/casbin">GitHub</a></li>
+        <li><a href="https://casbin.apache.org/help/">Help</a></li>
+        <li><a href="https://casbin.apache.org/docs/privacy-policy/">Privacy Policy</a></li>
+        <li><a href="https://casbin.apache.org/docs/terms-of-service/">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="legal">
+    <p>Apache Casbin (Incubating) is an effort undergoing incubation at The Apache Software Foundation (ASF), sponsored by the Apache Incubator. Incubation is required of all newly accepted projects until a further review indicates that the infrastructure, communications, and decision making process have stabilized in a manner consistent with other successful ASF projects. While incubation status is not necessarily a reflection of the completeness or stability of the code, it does indicate that the project has yet to be fully endorsed by the ASF.</p>
+    <p>Copyright © 2026 The Apache Software Foundation, Licensed under the Apache License, Version 2.0.</p>
+    <p>Apache, the names of Apache projects, and the feather logo are either registered trademarks or trademarks of the Apache Software Foundation in the United States and/or other countries. All other marks mentioned may be trademarks or registered trademarks of their respective owners.</p>
+    <p class="unofficial">Unofficial design concept. Not affiliated with Apache Casbin or The Apache Software Foundation.</p>
+  </div>
+</footer>
+</body>
+</html>

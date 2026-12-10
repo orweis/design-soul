@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keycloak · Open Source Identity and Access Management (unofficial concept)</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="https://www.keycloak.org/"><img src="assets/logo.svg" alt="Keycloak" width="165" height="34"></a>
+    <nav aria-label="Main">
+      <a href="https://www.keycloak.org/guides">Guides</a>
+      <a href="https://www.keycloak.org/documentation">Docs</a>
+      <a href="https://www.keycloak.org/downloads">Downloads</a>
+      <a href="https://www.keycloak.org/community">Community</a>
+      <a href="https://www.keycloak.org/blog">Blog</a>
+    </nav>
+    <a class="stars" href="https://github.com/keycloak/keycloak">GitHub <b>38.3k</b> stars <span class="mono">· 10 Dec 2026</span></a>
+  </div>
+</header>
+
+<main>
+
+<!-- 1. Once: the opening, on Keycloak's field -->
+<section class="field open" aria-labelledby="h-open">
+  <div class="wrap">
+    <div class="open-col">
+      <h1 id="h-open"><span class="light">Open Source</span> Identity and Access Management</h1>
+      <p class="lead">Add authentication to applications and secure services with minimum effort. No need to deal with storing users or authenticating users.</p>
+      <div class="actions">
+        <a class="btn btn--go" href="https://www.keycloak.org/guides">Get Started</a>
+        <a class="btn" href="https://www.keycloak.org/downloads">Download</a>
+      </div>
+      <div class="firstpath" aria-label="The path this page follows">
+        <span class="from">your application</span>
+        <span class="addr addr--live">→ localhost:8080/realms/myrealm/protocol/openid-connect/auth</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1b. News, carried in its old place -->
+<section class="news" aria-labelledby="h-news">
+  <div class="wrap">
+    <h2 id="h-news">News</h2>
+    <a href="https://www.keycloak.org/2026/12/node-js-connect-eol"><time datetime="2026-12-08">08 Dec</time><span>Keycloak Node.js Adapter End-of-Life</span></a>
+    <a href="https://www.keycloak.org/2026/11/workflows-part-1-automating-identity-lifecycle"><time datetime="2026-11-27">27 Nov</time><span>Keycloak Workflows in Practice, Part 1: Automating Identity Lifecycle</span></a>
+    <a href="https://www.keycloak.org/2026/11/preparing-fosdem-2027"><time datetime="2026-11-20">20 Nov</time><span>Meet Keycloak at FOSDEM on Jan 30/31!</span></a>
+  </div>
+</section>
+
+<!-- 2. Every day: what the application stops doing -->
+<section class="beat" aria-labelledby="h-app">
+  <div class="wrap nolonger">
+    <span class="addr">your application</span>
+    <h2 id="h-app">Your applications don't have to deal with</h2>
+    <ul class="struck">
+      <li>login forms,</li>
+      <li>authenticating users,</li>
+      <li>storing users.</li>
+    </ul>
+    <p class="struck-note">Each application used to keep its own. With Keycloak, none of them do.</p>
+  </div>
+</section>
+
+<!-- 3. Until: the silent beat, the redirect -->
+<section class="silent" aria-label="The redirect">
+  <div class="wrap">
+    <span class="addr addr--live">localhost:8080/realms/myrealm/protocol/openid-connect/auth?client_id=myclient</span>
+    <p>Users authenticate with Keycloak rather than individual applications.</p>
+  </div>
+</section>
+
+<!-- 4. The turn: inside Keycloak, the sign-in page itself -->
+<section class="turn" aria-labelledby="h-signin">
+  <div class="wrap">
+    <figure class="shot">
+      <img src="assets/screen-login.png" alt="Keycloak's sign-in page in a browser: 'Sign in to your account', fields for username or email and password, and a Sign In button. The address bar reads localhost:8080/realms/master/protocol/openid-connect/auth?client_id=myclient." width="811" height="496">
+      <figcaption>Fig. 1 · Keycloak's own capture of its sign-in page. State: <span class="mono">not signed in</span>. Address: <span class="mono">/realms/master/protocol/openid-connect/auth?client_id=myclient</span></figcaption>
+    </figure>
+    <div>
+      <span class="addr addr--live">/realms/myrealm · sign-in page</span>
+      <h2 id="h-signin">Sign in to your account</h2>
+      <p class="intro">One page, for every application in the realm. Every way in is added here, in the admin console. No code or changes to your application is required.</p>
+      <ul class="ways">
+        <li><span class="addr">Identity providers</span><b>Social login</b><span class="txt">Just a matter of selecting the social network you want to add.</span></li>
+        <li><span class="addr">Identity providers</span><b>Identity brokering</b><span class="txt">Authenticate users with existing OpenID Connect or SAML 2.0 Identity Providers.</span></li>
+        <li><span class="addr">User Federation</span><b>LDAP and Active Directory</b><span class="txt">Connect to existing user directories, or implement your own provider for other stores, such as a relational database.</span></li>
+        <li><span class="addr">Authentication › Policies</span><b>Password policies</b><span class="txt">Customize password policies.</span></li>
+        <li><span class="addr">Realm settings › Themes</span><b>Themes</b><span class="txt">Customize look and feel, this page included.</span></li>
+      </ul>
+      <p class="protocols">Based on standard protocols: <span class="mono">OpenID Connect</span>, <span class="mono">OAuth 2.0</span> and <span class="mono">SAML 2.0</span>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Until finally: the peak, single sign-on. The one full-bleed path. -->
+<section class="peak" aria-labelledby="h-sso">
+  <div class="wrap">
+    <span class="addr addr--live">one session · /realms/myrealm</span>
+    <h2 id="h-sso">Login once to multiple applications.</h2>
+    <p class="lead">Once logged-in to Keycloak, users don't have to login again to access a different application.</p>
+    <ol class="fan-list" aria-label="Applications reached by one sign-in">
+      <li>myclient<span>the guide's test application, www.keycloak.org/app/</span></li>
+      <li>account-console<span>the user's own account, /realms/myrealm/account</span></li>
+      <li>your next application<span>no login form of its own</span></li>
+      <li>a service it calls<span>secured by the same realm</span></li>
+    </ol>
+  </div>
+  <div class="fan" aria-hidden="true">
+    <svg viewBox="0 0 1440 560" preserveAspectRatio="none">
+      <path class="trunk" d="M0,280 L300,280"/>
+      <path d="M300,280 C640,280 700,16 1060,16"/>
+      <path d="M300,280 C640,280 700,192 1060,192"/>
+      <path d="M300,280 C640,280 700,368 1060,368"/>
+      <path d="M300,280 C640,280 700,544 1060,544"/>
+    </svg>
+    <span class="origin"><b>signed in</b>myuser · myrealm</span>
+    <ol>
+      <li>myclient <span class="state">· signed in</span><span>the guide's test application</span></li>
+      <li>account-console <span class="state">· signed in</span><span>the user's own account</span></li>
+      <li>your next application <span class="state">· signed in</span><span>no login form of its own</span></li>
+      <li>a service it calls <span class="state">· signed in</span><span>secured by the same realm</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5b. The consoles -->
+<section class="consoles" aria-labelledby="h-console">
+  <div class="wrap">
+    <div class="head">
+      <span class="addr">localhost:8080/admin</span>
+      <h2 id="h-console">Configured in a console, not in code.</h2>
+      <p>Through the admin console administrators can centrally manage all aspects of the Keycloak server: applications and services, identity brokering, user federation, fine-grained authorization policies, users, permissions and sessions.</p>
+      <p>Through the account management console users manage their own accounts: profile, passwords, two-factor authentication, sessions, history and linked providers.</p>
+    </div>
+    <div class="pair">
+      <figure class="shot">
+        <img src="assets/screen-admin.png" alt="Keycloak admin console showing Realm settings for the master realm, with the menu: Manage realms, Clients, Client scopes, Realm roles, Users, Groups." width="920" height="433" loading="lazy">
+        <figcaption>Fig. 2 · Admin console. State: <span class="mono">Current realm: master · Realm settings › General</span></figcaption>
+      </figure>
+      <figure class="shot shot--small">
+        <img src="assets/screen-account.png" alt="Keycloak account console, Device activity page, listing a signed in device marked Current session." width="896" height="413" loading="lazy">
+        <figcaption>Fig. 3 · Account console, at <span class="mono">/realms/{realm-name}/account</span>. State: <span class="mono">Signed in devices · Current session</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5c. Every feature, with its address -->
+<section class="beat index" aria-labelledby="h-index">
+  <div class="wrap">
+    <div class="head">
+      <span class="addr">where it lives</span>
+      <h2 id="h-index">Everything Keycloak does, and where you set it.</h2>
+      <p>Most of it is a page in the admin console. The rest is the server and your own code.</p>
+    </div>
+    <div class="rows">
+      <div class="group">
+        <h3>In the admin console</h3>
+        <div class="row"><b>Single-Sign On</b><span class="txt">Login once to multiple applications</span><span class="where">Sessions</span></div>
+        <div class="row"><b>Centralized Management</b><span class="txt">For admins and users</span><span class="where">/admin · /realms/{realm}/account</span></div>
+        <div class="row"><b>Social Login</b><span class="txt">Easily enable social login</span><span class="where">Identity providers</span></div>
+        <div class="row"><b>Identity Brokering</b><span class="txt">OpenID Connect or SAML 2.0 IdPs</span><span class="where">Identity providers</span></div>
+        <div class="row"><b>LDAP and Active Directory</b><span class="txt">Connect to existing user directories</span><span class="where">User Federation</span></div>
+        <div class="row"><b>Password Policies</b><span class="txt">Customize password policies</span><span class="where">Authentication › Policies</span></div>
+        <div class="row"><b>Themes</b><span class="txt">Customize look and feel</span><span class="where">Realm settings › Themes</span></div>
+        <div class="row"><b>Authorization Services</b><span class="txt">Fine-grained permissions for all your services</span><span class="where">Clients › Authorization</span></div>
+      </div>
+      <div class="group">
+        <h3>In the server and your code</h3>
+        <div class="row"><b>Standard Protocols</b><span class="txt">OpenID Connect, OAuth 2.0 and SAML 2.0</span><span class="where plain">/realms/{realm}/protocol/…</span></div>
+        <div class="row"><b>Adapters</b><span class="txt">Secure applications and services easily</span><span class="where plain"><a href="https://www.keycloak.org/downloads">Downloads › Client libraries</a></span></div>
+        <div class="row"><b>Clustering</b><span class="txt">For scalability and availability</span><span class="where plain"><a href="https://www.keycloak.org/guides">Guides › Server</a></span></div>
+        <div class="row"><b>High Performance</b><span class="txt">Lightweight, fast and scalable</span><span class="where plain"><a href="https://www.keycloak.org/guides">Guides › Server</a></span></div>
+        <div class="row"><b>Extensible</b><span class="txt">Customize through code</span><span class="where plain"><a href="https://www.keycloak.org/documentation">Server Developer guide</a></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Ever since: the ending, on the field again -->
+<section class="field end" aria-labelledby="h-end">
+  <div class="wrap">
+    <div class="open-col">
+      <h2 id="h-end" style="font-size:var(--t-display);line-height:1.04">Logout once.</h2>
+      <p class="lead" style="margin-top:24px;color:var(--color-ink)">Keycloak provides single-sign out: users only have to logout once to be logged-out of all applications that use Keycloak.</p>
+      <div class="lastpath" aria-label="Every application, signed out">
+        <span class="addr addr--live">/realms/myrealm/protocol/openid-connect/logout</span>
+        <span class="addr addr--off">myclient</span>
+        <span class="addr addr--off">account-console</span>
+        <span class="addr addr--off">your next application</span>
+      </div>
+      <div class="cmd">
+        <span class="addr">and it starts with one command</span>
+        <pre><code>docker run -p 127.0.0.1:8080:8080 -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin quay.io/keycloak/keycloak:26.8.2 start-dev</code></pre>
+        <p class="then">→ localhost:8080 · version 26.8.2, read 10 Dec 2026</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn--go" href="https://www.keycloak.org/getting-started/getting-started-docker">Get Started</a>
+        <a class="btn" href="https://www.keycloak.org/downloads">Download</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cncf"><img src="assets/cncf_logo.png" alt="Cloud Native Computing Foundation" width="175" height="28"></div>
+    <div>
+      <p>Keycloak is a Cloud Native Computing Foundation incubation project</p>
+      <nav aria-label="Footer" style="margin-top:16px">
+        <a href="https://www.keycloak.org/guides">Guides</a>
+        <a href="https://www.keycloak.org/documentation">Docs</a>
+        <a href="https://www.keycloak.org/downloads">Downloads</a>
+        <a href="https://www.keycloak.org/community">Community</a>
+        <a href="https://www.keycloak.org/blog">Blog</a>
+        <a href="https://github.com/keycloak/keycloak">GitHub</a>
+      </nav>
+    </div>
+    <p class="legal">© Keycloak Authors 2026. © 2026 The Linux Foundation. All rights reserved. The Linux Foundation has registered trademarks and uses trademarks. For a list of trademarks of The Linux Foundation, please see our <a href="https://www.linuxfoundation.org/trademark-usage">Trademark Usage</a> page.</p>
+    <p class="unofficial">Unofficial design concept. Not affiliated with Keycloak or the Cloud Native Computing Foundation.</p>
+  </div>
+</footer>
+
+</body>
+</html>

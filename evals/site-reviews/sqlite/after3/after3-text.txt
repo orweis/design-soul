@@ -1,0 +1,189 @@
+SQLite Home Page (unofficial design concept)
+file:///home/user/design-soul/evals/site-reviews/sqlite/after3/index.html
+
+Small. Fast. Reliable.
+Choose any three.
+
+Home
+About
+Documentation
+Download
+License
+Support
+Purchase
+Search
+offset 0
+16 bytes
+SQLite format 3\000
+
+53 51 4c 69 74 65 20 66 6f 72 6d 61 74 20 33 00
+
+SQLite is a C-language library that implements a small, fast, self-contained, high-reliability, full-featured, SQL database engine. SQLite is the most used database engine in the world. SQLite is built into all mobile phones and most computers and comes bundled inside countless other applications that people use every day. More Information...
+
+Every valid SQLite database file begins with these sixteen bytes. (Database File Format, section 1.3.1)
+
+offset 96
+4 bytes
+
+3055000
+
+Latest release: Version 3.55.0 (2026-12-07).
+Download
+Prior Releases
+
+Offset 96 of every database header holds the version number of the library that last wrote the file.
+
+Common Links
+Features
+When to use SQLite
+Getting Started
+Try it live!
+SQL Syntax
+Pragmas
+SQL functions
+Date & time functions
+Aggregate functions
+Window functions
+Math functions
+JSON functions
+C/C++ Interface Spec
+Introduction
+List of C-language APIs
+Other bindings:
+Tcl
+Android
+C#
+JavaScript/WASM
+The CLI (Command-Line Interface)
+Quirks and Gotchas
+Frequently Asked Questions
+Commit History
+Prior Releases
+Bugs
+News
+page 2
+offset 4096
+Think of SQLite not as a replacement for Oracle but as a replacement for fopen()
+server
+None. SQLite reads and writes directly to ordinary disk files.
+setup
+None. Nothing to install, configure or administer before it is used.
+one file
+A complete database, with multiple tables, indices, triggers and views, is contained in a single disk file.
+any machine
+Copy the file freely between 32-bit and 64-bit systems, big-endian and little-endian.
+< 900 KiB
+The whole library, with all features enabled, depending on platform and compiler settings.
+248 bytes
+The largest database: 281 terabytes. The largest row: 1 gigabyte.
+ACID
+Transactions hold even if interrupted by a system crash or power failure.
+
+From About SQLite and Zero-Configuration.
+
+Features
+When to use SQLite
+Getting Started
+Try it live!
+
+page 3
+offset 8192
+The project has 590 times as much test code as library code
+The library, about 155.8 KSLOC of C, is the short mark. The tests and test scripts, 92,053.1 KSLOC, are the long one. Drawn to scale. As of version 3.42.0 (2023-05-16), from How SQLite Is Tested.
+100%
+branch test coverage, in an as-deployed configuration, from four independently developed test harnesses.
+2004-06-18
+Every release of SQLite 3 can read and write database files created by the very first, version 3.0.0, from that day. The developers promise this for all future releases of SQLite 3.
+2050
+The developers intend to support SQLite through the year 2050, and make design decisions with that in mind.
+LoC
+SQLite database files are a recommended storage format of the US Library of Congress.
+
+How SQLite Is Tested
+Single-file Cross-platform Database
+Long Term Support
+
+page 4
+offset 12288
+Billions and billions of copies of SQLite exist in the wild
+Every Android device
+Every iPhone and iOS device
+Every Mac
+Every Windows 10/11 installation
+Every Firefox, Chrome, and Safari web browser
+Every instance of Skype
+Every instance of iTunes
+Every Dropbox client
+Every TurboTax and QuickBooks
+PHP and Python
+Most television sets and set-top cable boxes
+Most automotive multimedia systems
+
+From Most Widely Deployed and Used Database Engine, last updated 2026-04-21.
+
+53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    
+  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66
+00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 
+   53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.| 
+ 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20
+33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 
+.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3
+ 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65
+20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 
+t 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite forma
+ 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74
+Over one trillion SQLite databases are likely in active use.
+
+The project’s own estimate: more than 4.0 billion smartphones in active use, each holding hundreds of SQLite database files. Every one of those files begins with the same sixteen bytes.
+
+53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    
+  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66
+00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 
+   53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.| 
+ 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20
+33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 
+.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3
+ 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65
+20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 20 33 00  |SQLite format 3.|    53 51 4c 69 74 65 20 66  6f 72 6d 61 74 
+page 6
+offset 20480
+
+SQLite source code is in the public domain and is free to everyone to use for any purpose.
+
+page 7
+offset 24576
+Instead of a license, the SQLite source code offers a blessing:
+
+May you do good and not evil
+May you find forgiveness for yourself and forgive others
+May you share freely, never taking more than you give.
+
+Every author of SQLite code has signed an affidavit dedicating their work to the public domain; the originals are kept in a firesafe at the offices of Hwaci. Open-source, not open-contribution. Organizations that need a legal document can buy a Warranty of Title.
+
+sponsors
+
+SQLite is made possible in part by sponsors and SQLite Consortium members, including:
+
+offset 96
+4 bytes
+
+3055000
+
+Latest release: Version 3.55.0 (2026-12-07).
+Download
+Prior Releases
+end of file
+offset 28672
+About
+Documentation
+Download
+License
+Support
+Purchase
+News
+Source code
+
+Small. Fast. Reliable.
+Choose any three.
+
+Unofficial design concept. Not affiliated with SQLite or Hwaci.

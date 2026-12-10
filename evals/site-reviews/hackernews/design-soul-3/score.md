@@ -1,118 +1,149 @@
-# Score: <subject>
+# Score: Hacker News front page
 
-Kind of page: narrative / list or tool / restraint job
-Copy: may be rewritten / fixed as the owner wrote it
+Kind of page: list (with restraint: a board of plain links whose visitors chose it for what it is)
+Copy: fixed as the owner and submitters wrote it. Titles, domains, users, counts and footer links are carried verbatim from the capture. The only new sentences are the dated line at the end and the heading of the one exception.
 
 ## 1. Look
 
+Captures: `design-soul-3/before-*` (look.js on https://news.ycombinator.com, 10 Dec 2026, about 10:40 UTC). Row data re-read from the live HTML at 10:44 UTC; it matched the capture row for row.
+
+Readings of the current page: one mass, centre of mass x 0.27, one type family, three sizes (9, 11, 13), largest quiet rectangle 0.44 (the right half of the beige sheet), one box (the sheet), no ground changes, 1.3 screens. Squint: an orange bar and a grey comb of thirty rows hanging on the left. Phone: same rows, larger, no sideways scroll.
+
 ### Material (ten facts, no adjectives)
 
-1.
-2.
-3.
-4.
-5.
-6.
-7.
-8.
-9.
-10.
+1. The front page is thirty numbered rows. "More" opens rows 31 to 60.
+2. Each row is: rank, an up-arrow, title, (domain); then points, "by" user, age, and a comment count, or "discuss" when there are none.
+3. "The basic algorithm divides points by a power of the time since a story was submitted." Other factors: flags, anti-abuse software, demotion of overheated discussions, account or site weighting, moderator action. (FAQ)
+4. "You can't derive rank from votes and time alone." (FAQ) On the captured page, row 28 has 988 points and row 1 has 46.
+5. There are no down arrows on stories. (FAQ)
+6. A visited link turns grey. A green username is a new account. (FAQ)
+7. Titles may not be made to stand out: no uppercase, no exclamation points. Site names are removed from titles because the domain is shown after the link. (Guidelines)
+8. Ask HN and Show HN rows are text posts or launches; Ask HN rows have no domain. (FAQ, capture rows 22, 24, 27)
+9. YC job ads appear on the front page without arrow, points or comments; "they begin partway down and fall steadily", one at a time. (FAQ; none on the captured page)
+10. Threads close to new comments after two weeks. Y Combinator owns and funds HN. (FAQ)
 
-Native object:
-Its states:
-The sentence only they say:
+Native object: the row.
+Its states: minutes old with a handful of points; hours old with hundreds; a day old and sinking; "discuss" (no comments yet); visited (grey); [flagged], [dead]; the job row with no score.
+The sentence only they say: "The basic algorithm divides points by a power of the time since a story was submitted."
 
 ### Keep
 
 | What a visitor would miss | Amplify / carry / retire, replaced by … |
 |---|---|
-| | |
+| The orange #ff6600 bar with the white-bordered Y, "Hacker News" in bold, lower-case nav with pipes, login at right | carry, same place, same order, slightly more height for touch |
+| The beige #f6f6ef sheet, 85% wide, centred in white | carry (capped at 1224 px so it stops growing on wide screens) |
+| Thirty rows on the first screen and a half; no pictures, no thumbnails, no cards | carry; density kept within about 25% of the original row pitch |
+| Verdana, one family | carry (stack falls back to DejaVu Sans, Verdana's near relative, where Verdana is missing) |
+| The rank numbers hanging in a left gutter, the small grey up-arrow | carry |
+| The grey second line with the numbers | amplify: the two forces of rank (points and age) are set in aligned columns |
+| Visited titles turn grey | carry |
+| "discuss" in place of a count | carry |
+| "More" at the bottom, the thin orange rule above the footer, centred footer links, the search box | carry; "More" amplified into row 31 |
+| Plain, unbothered tone | carry; the one new note quotes the FAQ rather than explaining in my words |
+| The pipe separators in the second line | retire, replaced by fixed column positions (the alignment does the separating and lets the eye run down the numbers) |
 
 ### True
 
 | Fact, number, name or quotation | Source | Date read |
 |---|---|---|
-| | | |
+| All 30 rows: rank, title, URL, domain, points, user, age, comment count, item id | live front page HTML, same as look.js capture | 10 Dec 2026 10:44 UTC |
+| "You can't derive rank from votes and time alone." | https://news.ycombinator.com/newsfaq.html | 10 Dec 2026 |
+| "The basic algorithm divides points by a power of the time since a story was submitted." | FAQ, same page | 10 Dec 2026 |
+| "Other factors affecting rank include user flags, anti-abuse software, software which demotes overheated discussions, account or site weighting, and moderator action." | FAQ | 10 Dec 2026 |
+| Footer links: Guidelines, FAQ, Lists, API, Security, Legal, Apply to YC, Contact; Search | capture | 10 Dec 2026 |
+| Nav: new, past, comments, ask, show, jobs, submit, login | capture | 10 Dec 2026 |
+| Y logo | https://news.ycombinator.com/y18.svg, used as the file | 10 Dec 2026 |
+
+Not on the page and not claimed: why row 28 in particular sits at 28. The FAQ lists factors; the page does not say which applied.
 
 ## 2. The idea
 
-The one fact true here and of no rival:
+The one fact true here and of no rival: rank is points weighed against age, and the page shows both numbers on every row and nothing else (no thumbnails, no styling of titles). Rivals either hide the numbers, decorate titles, or add pictures.
 
-| Candidate (truth → what the page does) | Kind: layout / material / behaviour | Phone sentence | Fits a rival? | Questions answered, of ten |
+| Candidate (truth → what the page does) | Kind | Phone sentence | Fits a rival? | Questions answered, of ten |
 |---|---|---|---|---|
-| A | | | | |
-| B | | | | |
-| C | | | | |
+| A. The front page is a ranked ledger → rank, points, age, comments as ruled columns; titles last | layout | "It's a spreadsheet of stories: four number columns, then the title." | yes, any link aggregator could be a table; and it demotes the title, which HN's readers come for | 6 (table, number, empty state, button, footer, phone weak, last screen weak) |
+| B. Rank is points against age → every row sets its points and its age in the same columns, so the order explains itself | material + behaviour | "Same list, but under each title the points and the hours line up straight down the page, so you can see why things are where they are." | Reddit shows points but not as a ledger and buries age; Lobsters similar but no exception from the FAQ. Fits only weakly | 9 (table: the row; button: the arrow and More stay text; quotation: the FAQ sentence at the one exception; number: aligned tabular figures; empty state: "discuss" sits in the comments column; picture: none, the numbers are the picture; section break: a wider gap every ten ranks; footer: orange rule answered; phone: columns hold, user wraps; last screen: row 31) |
+| C. Titles may not stand out → every title set alike; only the reader's own visits mark them | behaviour | "Nothing is bold, the only thing that changes is what you've read." | fits Lobsters and many minimal boards | 4 |
 
-Two-frame sketches made for:
-Chosen, and what it did with the middle frame:
+Two-frame sketches made for: A and B (`sketches/a-open.png`, `a-middle.png`, `b-open.png`, `b-middle.png`; middle frame is rows 14 to 27, including "discuss", an Ask HN without a domain, and a day-old row).
+Chosen: B. In the middle frame A turns the titles into the last column of a spreadsheet and pushes their left edge 300 px from the rank, so the page stops being read as titles. B keeps the title where the regular visitor's eye already goes, and its middle frame still works: the black points figures form one straight column, so 555, 343, 609 and 374 can be found without reading, and the ages sit in a second column beside them. "discuss" sits in the comment column like any count.
 
 ## 3. The rules
 
-- Shape:
-- Behaviour:
-- Limit:
-- Signal (colour and its one meaning):
-- Voice, with one sentence in it:
-- The one place the rules break:
+- Shape: the row. Rank gutter, arrow, title on one line; under it a ledger line on fixed tab stops. No boxes, no rules between rows.
+- Behaviour: every row states its two forces, points and age, in the same columns, so they run straight down the page.
+- Limit: one family (Verdana stack), three sizes (15 title, 12 ledger line, 14 bar); ink, one grey, beige, white and orange. No pictures, icons other than the up-arrow, cards, shadows, bold titles, or motion.
+- Signal: orange #ff6600 means "the house speaking": the top bar, the rule above the footer, and the rule beside the FAQ note. Nothing a submitter wrote is ever orange.
+- Voice: the FAQ's plain voice, quoted rather than paraphrased. In it: "You can't derive rank from votes and time alone."
+- The one place the rules break: beside row 28, the only large type on the page ("988 points, ranked 28.") and the only orange inside the list, with the FAQ sentence under it.
+
+CSS: `--tab-points`, `--tab-age`, `--tab-comments` set the ledger stops; `--gap-unit` 3px / `--gap-row` 11px / `--gap-ten` 26px / `--gap-end` 64px are the tiers; `--color-house` is the signal. Classes: `.row`, `.ledger`, `.force`, `.house`.
 
 Where the idea reaches:
 
 | Slot | What the idea does there |
 |---|---|
-| First screen | |
-| Section headings | |
-| Break between sections | |
-| List or table row | |
-| Buttons and links | |
-| Numbers and data | |
-| Pictures | |
-| Quotations and proof | |
-| Footer | |
-| Phone layout | |
-| Last screen | |
+| First screen | rows 1 to about 18, the bar above, the right half of the sheet empty; the points column already visible as a line of figures |
+| Section headings | none; the rank numbers are the only headings, and every tenth rank is followed by a wider gap |
+| Break between sections | a 26 px gap after ranks 10 and 20 (more than twice a row gap); no label, no rule |
+| List or table row | rank, arrow, title, domain; ledger line on tab stops: points, age, comments, by user |
+| Buttons and links | text links as on HN; the arrow is a link with a 24 px target; focus is a black outline; hover underlines; visited titles grey |
+| Numbers and data | tabular figures, right-aligned points so the units line up; age in its own column; comment counts in a third |
+| Pictures | none: the column of numbers is the only picture. The Y logo is the real file |
+| Quotations and proof | one quotation, from the FAQ, at the exception |
+| Footer | the orange rule (the house again), centred links and search as found, then the unofficial line |
+| Phone layout | ledger columns narrow but hold for points, age and comments; "by user" drops to its own line; the note sits in the list after row 28 |
+| Last screen | row 31: the rank gutter reads "31." and its title is "More"; then the date line; then the orange rule |
 
 ## 4. The score
 
+(A list page: the row, the groups, the opening, the one exception, the ends.)
+
 ### The story
 
-1. Once …
-2. Every day …
-3. Until …
-4. Because of that …
-5. Until finally …
-6. Ever since …
+Not used: a list has no story. Kept for the record in one line each, as the visitor's day: Once you open the page to see what moved. Every day thirty rows. Until now you could not see at a glance why a row sits where it does. Because of that the two forces line up. Until finally one row's numbers do not explain it, and the house says why in its own words. Ever since, row 31.
 
-Source sections cut or merged, and why:
+Source sections cut or merged, and why: none cut. Pipes in the second line retired (see Keep). The "More" link merged into the list as row 31 so the end of the page is a row.
 
-### Beats
+### The row
 
-| # | Sentence | Job | The idea here (motif state) | Figure | Emptiness | Ground | Density | View | Height | Hand-over |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | | | | | | | | | | |
-| 2 | | | | | | | | | | |
-| 3 | | | | | | | | | | |
+```
+ 3.  ▲  The internet needs new locks. Don't let NSA pick them  soghoian.net
+         1099 points   16 hours ago    425 comments    by charlieok
+```
 
-Turn is beat:
-Peak is beat:
-Silent beat:
-First frame and last frame, as a pair:
+- Largest: the title, 15 px ink. Smallest: the domain and the ledger line, 12 px grey #6b6b6b.
+- Eye lands on the title, then drops to the points figure, which is ink (the only ink on the second line), then runs down the points column.
+- Inside the row: 3 px between title and ledger. Between rows: 11 px (3.7 times). After every tenth rank: 26 px (2.4 times the row gap). List to end: 64 px.
+- Tab stops (desktop): points right-aligned in 11ch, age from 13ch to 28ch, comments from 28ch to 42ch, user after.
 
-(For a list or tool page, replace the table with: the row, the groups, the opening, the one exception, the ends.)
+### The groups
+
+Three groups of ten by rank, gathered by space only (26 px after 10 and 20). Nothing else groups: no rules, no tint. One way of grouping across the page.
+
+### The opening
+
+The bar, then row 1 at 14 px below it. No headline, no promise. The first screen shows rows 1 to about 18.
+
+### The one exception (the peak)
+
+Beside row 28, in the empty right half of the sheet: "988 points, ranked 28." set at 40 px (the only large type), an orange 2 px rule at its left (the only orange inside the list), then the FAQ's two sentences at 13 px with a link to the FAQ, and "as read 10:44 UTC". Row 28 is the row whose numbers most plainly disagree with its rank: it has the second-highest points on the page and sits near the bottom. It is placed where the data put it, 90% down the list. On the phone it sits after row 28 as a block in the column.
+
+### The ends
+
+Top: the orange bar, then "1." Bottom: "31. More" in the row shape, the date line, then the thin orange rule, the footer links and search. The page opens on the house's bar and closes on the house's rule; it opens on rank 1 and closes on rank 31.
 
 ### Space
 
-Grid: columns, and the two or three vertical lines everything hangs from:
-Distance tiers (inside a unit / between units / between sections):
-Type stance (one size / two far apart / calm headline) and the sizes:
-First screen: figure, where the emptiness is, order of seeing (first, second, third):
+Grid: three vertical lines: the rank gutter's right edge (40 px), the title's left edge (62 px), and the exception's left edge (about 880 px, the start of the empty right half).
+Distance tiers: 3 / 11 / 26 / 64 px.
+Type stance: one size, with weight replaced by ink against grey; the single break is the 40 px figure at the peak.
+First screen: figure is the comb of titles hung on the left; emptiness is the right 40% of the sheet, full height; order of seeing: orange bar, the title column, the points column.
 
 ### Pictures
 
-Medium and line:
-Palette:
-Crop and frame:
-Never in them:
+None. Medium and line: not applicable. Never in them: n/a.
 
 ## 6. Look again
 
@@ -124,4 +155,4 @@ Never in them:
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| | | | | |
+| 1 | not run, packet ready | | | |

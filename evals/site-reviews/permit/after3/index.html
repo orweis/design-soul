@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permit.io: runtime access control for the AI era (unofficial design concept)</title>
+<meta name="description" content="Fine-grained authorization as a service, for applications, APIs and AI agents. Unofficial design concept.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+
+<div class="bar">
+  <div class="wrap">
+    <span>Software Factory Security, for fleets of AI coding agents, is live.</span>
+    <a href="https://www.permit.io/software-factory-security">Read about it</a>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="https://www.permit.io/"><img src="assets/permit-logo.svg" alt="" width="34" height="48">Permit.io</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="https://www.permit.io/">Products</a></li>
+        <li><a href="https://www.permit.io/">Solutions</a></li>
+        <li><a href="https://docs.permit.io/">Developers</a></li>
+        <li><a href="https://www.permit.io/blog">Resources</a></li>
+        <li><a href="https://www.permit.io/trust">Trust</a></li>
+        <li><a href="https://www.permit.io/pricing">Pricing</a></li>
+      </ul>
+    </nav>
+    <div class="actions">
+      <a class="act" href="https://www.permit.io/demo">Book a demo</a>
+      <a class="act act--allowed" href="https://app.permit.io/">Get started</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 1. the question, pending -->
+<section class="open" aria-labelledby="h-open">
+  <div class="open__words">
+    <h1 id="h-open">Runtime access control for the AI era.</h1>
+    <p class="lead">Fine-grained authorization as a service, for applications, APIs and AI agents.</p>
+    <dl class="slip" aria-label="A decision about you, not yet made">
+      <div class="slip__field"><dt>subject</dt><dd>you</dd></div>
+      <div class="slip__field"><dt>action</dt><dd>stop rebuilding</dd></div>
+      <div class="slip__field"><dt>resource</dt><dd>permissions, in your app, APIs and agents</dd></div>
+      <div class="slip__answer"><span class="stamp stamp--pending">PENDING</span><span class="slip__because">Answered at the bottom of this page.</span></div>
+    </dl>
+    <div class="actions-row">
+      <a class="act act--allowed" href="https://app.permit.io/">Start building</a>
+      <a class="act" href="https://www.permit.io/demo">Book a demo</a>
+    </div>
+  </div>
+  <figure class="open__picture">
+    <img src="assets/akita-dusk.jpg" alt="Permit's Akita mascot, wearing its violet collar with a check-mark tag, sits on a rock above the sea at dusk and looks straight at you." width="1920" height="1071">
+  </figure>
+</section>
+
+<!-- 2. shipped by -->
+<section class="shipped wrap" aria-label="Customers">
+  <div class="slip">
+    <p>Shipped by developers at</p>
+    <ul class="logos">
+      <li><img src="assets/customers/cisco.svg" alt="Cisco"></li>
+      <li><img src="assets/customers/intel.svg" alt="Intel"></li>
+      <li><img src="assets/customers/bp.svg" alt="BP"></li>
+      <li><img src="assets/customers/paloalto.svg" alt="Palo Alto Networks"></li>
+      <li><img src="assets/customers/honeycomb.svg" alt="Honeycomb"></li>
+      <li><img src="assets/customers/rhapsody.svg" alt="Rhapsody Health"></li>
+      <li><img src="assets/customers/salt.svg" alt="SALT Security"></li>
+      <li><img src="assets/customers/foxit.svg" alt="Foxit"></li>
+      <li><img src="assets/customers/stigg.svg" alt="Stigg"></li>
+      <li><img src="assets/customers/risksmart.svg" alt="RiskSmart"></li>
+      <li><img src="assets/customers/granulate.svg" alt="Granulate"></li>
+      <li><img src="assets/customers/oec.svg" alt="OEC"></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3. once: the pile -->
+<section class="beat wrap grid12" aria-labelledby="h-pile">
+  <div class="pile__head">
+    <h2 id="h-pile">Today the answer lives in a pile of if statements.</h2>
+    <p class="sub">Most products start with a roles table. Then tenants show up. Then attributes. Then relationship graphs. Then agents acting for users.</p>
+  </div>
+  <figure class="pile__code" style="margin-inline:0">
+<span class="c">// permissions.ts, a typical one</span>
+if (user.role === "admin") return true;
+<span class="c">// then tenants show up</span>
+if (user.tenants[doc.tenantId]?.role === "editor") return true;
+<span class="c">// then attributes</span>
+if (user.dept === "finance" &amp;&amp; invoice.amount &lt; user.limit) return true;
+<span class="c">// then relationship graphs</span>
+if (await sharesParentFolder(user, doc)) return true;
+<span class="c">// then agents, acting for users</span>
+<span class="q">if (req.agent &amp;&amp; /* which user? which intent? */ ) return ???;</span>
+    <figcaption class="figcap">A drawing, not a customer's code.</figcaption>
+  </figure>
+  <ul class="pile__notes">
+    <li><b>Role explosion</b>Static roles cannot express tenancy, ownership or context without multiplying forever.</li>
+    <li><b>Checks in code</b>If/else authorization cannot be reviewed by security, reused by agents, or proven in an audit.</li>
+    <li><b>Missing models</b>ABAC and ReBAC get bolted on after the roles table has calcified.</li>
+    <li><b>New subjects</b>Services and agents need the same policy as users, not a second permission system.</li>
+  </ul>
+</section>
+
+<!-- 4. until: one decision at full size -->
+<section class="beat wrap grid12" aria-labelledby="h-decide">
+  <div class="decide__head">
+    <h2 id="h-decide">Authentication says who. Permit decides what.</h2>
+    <p class="sub">Keep your identity provider for sign-in. Permit is the policy decision point behind it: it answers one question for every human, service and agent, and logs why.</p>
+  </div>
+  <dl class="slip decide__slip" aria-label="An example decision">
+    <div class="slip__field"><dt>identity</dt><dd>agent:invoice-assistant for user:dana@example.com</dd></div>
+    <div class="slip__field"><dt>request</dt><dd>approve invoice:8841 (tenant: example-co)</dd></div>
+    <div class="slip__field"><dt>decided by</dt><dd>the PDP in your VPC, with OPA or Cedar</dd></div>
+    <div class="slip__answer"><span class="stamp stamp--allow">ALLOW</span><span class="slip__because">Because dana is finance-approver on example-co, and 4,200 is under her 10,000 limit.</span></div>
+    <div class="slip__field" style="margin-top:14px"><dt>audit</dt><dd>logged, explained, forwarded to your SIEM</dd></div>
+  </dl>
+  <p class="decide__code">In your code it is one line: <code>await permit.check("john@permit.io", "create", "document")</code> returns true or false. <span class="figcap" style="display:block">Example decision as shown on permit.io; the call is from the Permit docs.</span></p>
+</section>
+
+<!-- 5. because of that: the team's decisions -->
+<section class="beat wrap" aria-labelledby="h-team">
+  <div class="grid12"><div class="team__head">
+    <h2 id="h-team">One policy. The whole team may work on it.</h2>
+    <p class="sub">RBAC, ABAC and ReBAC behind one check API. Developers keep the code; everyone else stops filing tickets.</p>
+  </div></div>
+  <div class="rows" role="table" aria-label="Who may do what with Permit">
+    <div class="rows__head" role="row"><span role="columnheader">subject</span><span role="columnheader">action</span><span role="columnheader">resource</span><span role="columnheader">decision</span><span role="columnheader">because</span></div>
+    <div class="row" role="row"><span class="subj" role="cell">developer</span><span class="verb" role="cell">review</span><span class="res" role="cell">policy as code, in a pull request</span><span role="cell"><span class="stamp stamp--allow">ALLOW</span></span><span class="because" role="cell">SDKs, CLI, Terraform and GitOps. Git stays the source of truth.</span></div>
+    <div class="row" role="row"><span class="subj" role="cell">product &amp; ops</span><span class="verb" role="cell">edit</span><span class="res" role="cell">roles and approvals, without a deploy</span><span role="cell"><span class="stamp stamp--allow">ALLOW</span></span><span class="because" role="cell">A no-code policy editor, embedded Elements and approval flows.</span></div>
+    <div class="row" role="row"><span class="subj" role="cell">architect</span><span class="verb" role="cell">combine</span><span class="res" role="cell">RBAC, ABAC and ReBAC</span><span role="cell"><span class="stamp stamp--allow">ALLOW</span></span><span class="because" role="cell">One engine and one check API, not three products to stitch together.</span></div>
+    <div class="row" role="row"><span class="subj" role="cell">security &amp; IAM</span><span class="verb" role="cell">read</span><span class="res" role="cell">why any decision was made</span><span role="cell"><span class="stamp stamp--allow">ALLOW</span></span><span class="because" role="cell">Decision traces and audit logs, forwardable to the logger you already use.</span></div>
+    <div class="row" role="row"><span class="subj" role="cell">AI agent</span><span class="verb" role="cell">call</span><span class="res" role="cell">a tool, for a person</span><span role="cell"><span class="stamp stamp--allow">ALLOW</span></span><span class="because" role="cell">The same check as a user, inside what that person delegated.</span></div>
+  </div>
+  <div class="team__foot">
+    <p>Permit is the control, data and enforcement plane: author policy in the editor or in Git, keep users, roles and relationships in the graph, enforce every check locally.</p>
+    <a class="textlink" href="https://docs.permit.io/">Read the docs</a>
+  </div>
+</section>
+
+<!-- 6. timed -->
+<section class="beat wrap grid12 timed" aria-labelledby="h-timed">
+  <h2 id="h-timed">Decided beside your service, not across the internet.</h2>
+  <p class="timed__num" aria-describedby="timed-cap">5.6<span>ms</span></p>
+  <ul class="timed__facts">
+    <li><b>Cloud, hybrid or on-prem</b>Decisions run in your network.</li>
+    <li><b>Built on open standards</b>OPA, Cedar and OPAL. OPAL has 5.5k stars on GitHub (read 10 December 2026).</li>
+    <li><b>SOC 2 Type II attested</b>HIPAA BAA available. GDPR. CCPA.</li>
+  </ul>
+  <div class="timed__cap" id="timed-cap">
+    <p>P99 for an RBAC check on Nexus PDP. A three-hop ReBAC check: 11.3 ms. 658 RBAC checks a second on one pod.</p>
+    <p class="figcap">One 2 CPU pod, measured server-side, October 2026. <a href="https://docs.permit.io/concepts/pdp/nexus-pdp-benchmarks">Method in the benchmark docs.</a></p>
+  </div>
+</section>
+
+<!-- 7. the turn, and 8. silence -->
+<section class="night" aria-labelledby="h-turn">
+  <div class="wrap">
+    <div class="grid12">
+      <div class="turn__head">
+        <h2 id="h-turn">Now the caller is an agent.</h2>
+      </div>
+      <div class="turn__aside">
+        <p>An agent gets a subset of one person's permissions, never a standing key. Revoke the person, and every agent acting for them stops.</p>
+        <p>One agent action meets four doors. Each asks the same policy its own question.</p>
+      </div>
+    </div>
+    <div class="track">
+      <p class="track__caller">caller <b>agent:invoice-assistant</b>, acting for <b>user:dana@example.com</b> (example)</p>
+      <ol class="doors">
+        <li class="door"><h3>MCP gateway</h3><p>May this agent call this tool, with these arguments?</p><span class="stamp stamp--allow">ALLOW</span></li>
+        <li class="door"><h3>API gateway</h3><p>May this delegated token reach this endpoint?</p><span class="stamp stamp--allow">ALLOW</span></li>
+        <li class="door"><h3>Application</h3><p>May this user approve this record in this tenant?</p><span class="stamp stamp--allow">ALLOW</span></li>
+        <li class="door"><h3>Database</h3><p>May this query read this column?</p><span class="stamp stamp--pending">ASKING</span></li>
+      </ol>
+    </div>
+    <div class="silence">
+      <p>A prompt injection that slips past one check still meets the next.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9. the peak: the one DENY -->
+<section class="deny" aria-labelledby="h-deny">
+  <div class="wrap">
+    <p class="deny__label">door 4, database (example)</p>
+    <h2 id="h-deny" class="deny__word">DENY</h2>
+    <dl class="slip">
+      <div class="slip__field"><dt>identity</dt><dd>agent:invoice-assistant for user:dana@example.com</dd></div>
+      <div class="slip__field"><dt>request</dt><dd>read column payroll.salary (tenant: example-co)</dd></div>
+      <div class="slip__field"><dt>because</dt><dd>dana delegated "approve invoices". Reading salaries is not that job.</dd></div>
+      <div class="slip__field"><dt>logged</dt><dd>with the human, the agent, the action and the reason</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 10. held for a human -->
+<section class="beat wrap grid12" aria-labelledby="h-held">
+  <div class="held__head">
+    <h2 id="h-held">Your coding agents became a factory. Secure the factory.</h2>
+    <p class="sub">Claude Code, Cursor, Codex and background agents pick up tickets and open pull requests. Most still run as the developer, with the developer's tokens.</p>
+  </div>
+  <p class="held__aside">Software Factory Security puts one chain of control around the fleet: the Coding Agents Gateway on the endpoint, the MCP Gateway at the tools, and Permit in your apps, APIs and data.</p>
+  <ul class="held__list" aria-label="Actions that stop for a person">
+    <li><span class="verb">merge</span><span class="stamp stamp--hold">HOLD</span><span class="because">until an approver says yes, in the dashboard or Slack</span></li>
+    <li><span class="verb">deploy</span><span class="stamp stamp--hold">HOLD</span><span class="because">until an approver says yes</span></li>
+    <li><span class="verb">touch secrets</span><span class="stamp stamp--hold">HOLD</span><span class="because">until an approver says yes</span></li>
+    <li><span class="verb">read production data</span><span class="stamp stamp--hold">HOLD</span><span class="because">until an approver says yes</span></li>
+    <li><span class="verb">publish</span><span class="stamp stamp--hold">HOLD</span><span class="because">until an approver says yes</span></li>
+    <li><span class="verb">everything else</span><span class="stamp stamp--allow">ALLOW</span><span class="because">on trust levels you tune from real blocks and approvals</span></li>
+  </ul>
+  <div class="held__foot actions-row">
+    <a class="textlink" href="https://www.permit.io/software-factory-security">Explore Software Factory Security</a>
+  </div>
+</section>
+
+<!-- 11. the answer -->
+<section class="answer" aria-labelledby="h-answer">
+  <figure class="answer__picture">
+    <img src="assets/akita-gate.jpg" alt="The Permit Akita, seen from behind, walks toward a lit gate that opens onto a city at sunrise." width="1376" height="768" loading="lazy">
+  </figure>
+  <div class="wrap grid12 answer__body">
+    <div class="answer__head">
+      <h2 id="h-answer">Never build permissions again.</h2>
+    </div>
+    <div class="answer__slip">
+      <dl class="slip" aria-label="The decision about you, made">
+        <div class="slip__field"><dt>subject</dt><dd>you</dd></div>
+        <div class="slip__field"><dt>action</dt><dd>stop rebuilding</dd></div>
+        <div class="slip__field"><dt>resource</dt><dd>permissions, in your app, APIs and agents</dd></div>
+        <div class="slip__answer"><span class="stamp stamp--allow">ALLOW</span><span class="slip__because">Because the Community plan is free forever: 1,000 MAU, 20 tenants, every authorization model. No feature is held back for a higher tier.</span></div>
+      </dl>
+      <div class="actions-row">
+        <a class="act act--allowed" href="https://app.permit.io/">Start building</a>
+        <a class="act" href="https://www.permit.io/demo">Book a demo</a>
+        <a class="textlink" href="https://docs.permit.io/">Or read the docs</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__cols">
+      <div class="foot__brand">Permit.io<p>Runtime access control for the AI era.</p></div>
+      <div><h3>Products</h3><ul>
+        <li><a href="https://www.permit.io/">App and API Permissions</a></li>
+        <li><a href="https://www.permit.io/nexus-pdp">Nexus PDP</a></li>
+        <li><a href="https://www.permit.io/">MCP Gateway</a></li>
+        <li><a href="https://www.permit.io/">Coding Agents Gateway</a></li>
+        <li><a href="https://www.permit.io/software-factory-security">Software Factory Security</a></li>
+        <li><a href="https://www.permit.io/">Elements</a></li>
+        <li><a href="https://www.permit.io/pricing">Pricing</a></li>
+      </ul></div>
+      <div><h3>Models</h3><ul>
+        <li><a href="https://www.permit.io/">RBAC</a></li>
+        <li><a href="https://www.permit.io/">ABAC</a></li>
+        <li><a href="https://www.permit.io/">ReBAC</a></li>
+        <li><a href="https://www.permit.io/">PBAC</a></li>
+      </ul></div>
+      <div><h3>Developers</h3><ul>
+        <li><a href="https://docs.permit.io/">Docs</a></li>
+        <li><a href="https://docs.permit.io/">CLI</a></li>
+        <li><a href="https://github.com/permitio/opal">OPAL, open source</a></li>
+        <li><a href="https://www.permit.io/">Service status</a></li>
+      </ul></div>
+      <div><h3>Resources</h3><ul>
+        <li><a href="https://www.permit.io/blog">Blog</a></li>
+        <li><a href="https://www.permit.io/">Customers</a></li>
+        <li><a href="https://www.permit.io/">Videos</a></li>
+      </ul></div>
+      <div><h3>Company</h3><ul>
+        <li><a href="https://www.permit.io/">About</a></li>
+        <li><a href="https://www.permit.io/trust">Trust Center</a></li>
+        <li><a href="https://www.permit.io/">Contact sales</a></li>
+        <li><a href="https://www.permit.io/">Community Slack</a></li>
+      </ul></div>
+    </div>
+    <div class="foot__log">
+      <span>SOC 2 Type II attested</span><span>HIPAA BAA available</span><span>GDPR</span><span>CCPA</span><span>CNCF Silver Member</span>
+      <span class="unofficial">Unofficial design concept. Not affiliated with Permit.io (Permit Inc.).</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

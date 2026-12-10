@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Policy Agent (unofficial design concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;700&family=Atkinson+Hyperlegible+Next:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · shape: one Rego rule run down a gutter · genre: modern-minimal · theme: custom · job: try · idea: "A policy starts closed and opens line by line: the page is one Rego rule, each section a line the gutter marks as it holds" · vibe: "a policy file you can read aloud"
+ * paper: oklch(97.6% 0.004 215) · accent: oklch(52% 0.12 155) for true, oklch(52% 0.16 32) for false · display: Atkinson Hyperlegible Mono · body: Atkinson Hyperlegible Next · hero: the line default allow := false at display size on a gutter hanging from the OPA mascot · nav: one row, wordmark in type · footer: the closing brace, then the legal lines · imagery: none but the OPA logo file; code set in type · signature: the payments rule from the old hero, evaluated live with a mark per line
+ * pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P and E; the page argues one thing (policy is a rule you can read) and the live evaluator is limited to the one rule it can honestly compute
+ * waive 58 (words per screen) on beat 5: real Rego and JSON from the source page shown as evidence
+ * answered: logo wall replaced by organisation names in type as one ruled mass; names only as the source page shows them
+ */
+:root{
+  --space-xs:8px; --space-sm:12px; --space-md:16px; --space-lg:24px; --space-xl:40px; --space-2xl:64px; --space-3xl:120px; --space-4xl:220px;
+  --color-paper: oklch(97.6% 0.004 215);
+  --color-paper-2: oklch(94.5% 0.007 215);
+  --color-paper-3: oklch(91% 0.01 215);
+  --color-ink: oklch(24% 0.015 215);
+  --color-ink-2: oklch(38% 0.02 215);
+  --color-muted: oklch(50% 0.02 215);
+  --color-rule: oklch(46% 0.02 210);
+  --color-hair: oklch(86% 0.01 215);
+  --color-night: oklch(25% 0.017 215);
+  --color-night-2: oklch(30% 0.018 215);
+  --color-night-ink: oklch(95% 0.006 215);
+  --color-night-muted: oklch(76% 0.015 215);
+  --color-true: oklch(50% 0.12 155);
+  --color-true-night: oklch(78% 0.13 155);
+  --color-false: oklch(50% 0.16 32);
+  --color-false-night: oklch(74% 0.14 35);
+  --color-accent: var(--color-true);
+  --color-accent-ink: oklch(99% 0 0);
+  --color-focus: oklch(50% 0.12 155);
+  --font-display: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  --font-body: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
+  --container: 1312px; --page-pad: 64px;
+  --state-w: 136px; --rule-w: 2px; --hang: 40px;
+  --t-display: clamp(2.5rem, 4.2vw + 0.5rem, 4.5rem);
+  --t-peak: clamp(1.875rem, 3.4vw + 0.4rem, 3.5rem);
+  --t-title: clamp(1.5rem, 1vw + 1.1rem, 1.875rem);
+  --t-lead: 1.25rem; --t-body: 1.0625rem; --t-code: 0.9375rem; --t-small: 0.875rem;
+  --gap-in: 12px; --gap-unit: 40px; --gap-section: 220px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scroll-padding-top:var(--space-3xl)}
+body{margin:0;background:var(--color-paper);color:var(--color-ink);font-family:var(--font-body);font-size:var(--t-body);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:0.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:500;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+p{text-wrap:pretty}
+img{display:block;max-width:100%;height:auto}
+code,pre,.mono{font-family:var(--font-display)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:var(--container);margin-inline:auto;padding-inline:var(--page-pad)}
+
+/* survey line and nav */
+.notice{background:var(--color-paper-3);font-size:var(--t-small);padding:8px 0}
+.notice .wrap{display:flex;gap:6px;flex-wrap:wrap}
+.nav{padding-block:20px}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--space-lg)}
+.brand{font-weight:700;text-decoration:none;font-size:1.0625rem}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:28px;flex-wrap:wrap}
+.nav ul a{text-decoration:none}
+.nav ul a:hover{text-decoration:underline}
+
+/* THE GUTTER: every line of the page hangs from one rule */
+.line{display:grid;grid-template-columns:var(--state-w) minmax(0,1fr);max-width:var(--container);margin-inline:auto;padding-inline:var(--page-pad)}
+.state{font-family:var(--font-display);font-size:var(--t-small);color:var(--color-muted);text-align:right;padding-right:20px;line-height:1.5}
+.state .n{display:block}
+.state .v{display:block;margin-top:4px}
+.body{border-left:var(--rule-w) solid var(--color-rule);padding-left:var(--hang);min-width:0;position:relative}
+.gs{position:absolute;left:calc(-1 * (var(--hang) + var(--state-w)));width:calc(var(--state-w) - 20px);text-align:right;font-family:var(--font-display);font-size:var(--t-small);color:var(--color-muted);line-height:1.4;font-weight:400;letter-spacing:0}
+.gs b{display:block;font-weight:400}
+.gs.mid{margin-top:0.55em}
+.gs.big{margin-top:calc(var(--t-display) * 0.32)}
+.gs.big.first{margin-top:calc(56px + var(--t-display) * 0.32)}
+.is-true{color:var(--color-true)}
+.is-false{color:var(--color-false)}
+.is-undef{color:var(--color-muted)}
+
+/* beat 1: the default */
+.head-mark{display:grid;grid-template-columns:var(--state-w) minmax(0,1fr);max-width:var(--container);margin-inline:auto;padding-inline:var(--page-pad);padding-top:28px}
+.head-mark img{width:136px;margin-left:calc(-68px + var(--rule-w) / 2)}
+.b1 .body{padding-top:56px;padding-bottom:var(--gap-section)}
+.b1 h1{font-family:var(--font-display);font-size:var(--t-small);color:var(--color-muted);font-weight:400}
+.b1 .default{font-family:var(--font-display);font-size:var(--t-display);line-height:1.05;letter-spacing:-0.02em;margin-top:56px;font-weight:500}
+.b1 .lede{font-size:var(--t-lead);margin-top:28px;max-width:30ch}
+.actions{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-top:40px}
+.btn{display:inline-block;background:var(--color-ink);color:var(--color-paper);text-decoration:none;padding:13px 22px;border-radius:2px;font-weight:500;transition:background-color var(--dur,160ms) ease}
+.btn:hover{background:var(--color-true)}
+.btn:active{transform:translateY(1px)}
+.link{font-weight:500}
+.b1 .state{padding-top:56px}
+.b1 .state .n + .n{margin-top:0}
+.gap-l{display:block;height:1.5em}
+.gap-big{display:block;height:calc(var(--t-display) * 1.05 + 56px - 1.5em * 2)}
+
+/* beat 2: the rule evaluated */
+.b2 .body{padding-bottom:var(--gap-section)}
+.b2 .open{font-family:var(--font-display);font-size:var(--t-title)}
+.b2 h2{font-size:var(--t-title);margin-top:var(--gap-in);max-width:28ch;font-weight:500}
+.eval{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr) minmax(0,190px);gap:40px;margin-top:56px;align-items:start}
+.cap{font-family:var(--font-display);font-size:var(--t-small);color:var(--color-muted);margin-bottom:var(--gap-in);display:block}
+.json{font-family:var(--font-display);font-size:var(--t-small);line-height:2.1}
+.json label{display:block;padding-left:1.2em;white-space:nowrap}
+.json select,.json input{font-family:var(--font-display);font-size:var(--t-code);color:var(--color-ink);background:var(--color-paper-2);border:0;border-bottom:2px solid var(--color-rule);padding:2px 6px;border-radius:0}
+.json input{width:6.5ch}
+.json select:hover,.json input:hover{background:var(--color-paper-3)}
+.rego{font-family:var(--font-display);font-size:var(--t-small);line-height:1.9;margin:0;white-space:pre;overflow-x:auto}
+.rego .k{font-weight:700}
+.rego .c{color:var(--color-muted)}
+.cond{display:grid;grid-template-columns:5.5ch minmax(0,1fr);white-space:pre}
+.cond .m{font-weight:700}
+.decision{font-family:var(--font-display)}
+.decision .q{font-size:var(--t-code);color:var(--color-muted)}
+.decision .val{font-size:var(--t-display);line-height:1;margin-top:8px;font-weight:500}
+.decision p{font-size:var(--t-small);color:var(--color-ink-2);margin-top:20px;font-family:var(--font-body)}
+
+/* beat 3: three conditions, a stair */
+.b3 .body{padding-bottom:var(--gap-section)}
+.cond-item{max-width:560px}
+.cond-item + .cond-item{margin-top:96px}
+.cond-item:nth-of-type(2){margin-left:120px}
+.cond-item:nth-of-type(3){margin-left:240px}
+.cond-item h3{font-family:var(--font-display);font-size:var(--t-title);font-weight:500}
+.cond-item p{margin-top:var(--gap-in);color:var(--color-ink-2)}
+.cond-item .more{margin-top:var(--gap-in);display:flex;flex-direction:column;gap:6px}
+.b3 .state .v{margin-bottom:0}
+.b3 .state{display:flex;flex-direction:column}
+.b3 .state .slot{height:calc(var(--t-title) * 1.5)}
+
+/* beat 4: silent */
+.b4 .body{padding-top:40px;padding-bottom:calc(var(--gap-section) + 40px)}
+.b4 p{font-size:clamp(1.75rem,2vw + 1rem,2.625rem);line-height:1.25;max-width:22ch;font-weight:500}
+
+/* beat 5: the turn and the peak. The gutter stops here; the only dark ground. */
+.peak{background:var(--color-night);color:var(--color-night-ink);padding-block:120px 140px}
+.peak .wrap{display:block}
+.peak .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:end}
+.peak h2{font-size:var(--t-title);font-weight:500;max-width:22ch}
+.peak .intro p{color:var(--color-night-muted);max-width:52ch}
+.tabs{display:flex;gap:0;margin-top:72px;border-bottom:1px solid var(--color-night-2);flex-wrap:wrap}
+.tabs button{background:none;border:0;color:var(--color-night-muted);font-family:var(--font-display);font-size:var(--t-small);padding:14px 20px 14px 0;margin-right:28px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button:hover{color:var(--color-night-ink)}
+.tabs button[aria-selected="true"]{color:var(--color-night-ink);border-bottom-color:var(--color-night-ink)}
+.tabs button:focus-visible{outline-color:var(--color-true-night)}
+.peak a:focus-visible{outline-color:var(--color-true-night)}
+.panel{padding-top:56px}
+.panel + .panel{border-top:1px solid var(--color-night-2);margin-top:56px}
+.js .panel + .panel{border-top:0;margin-top:0}
+.panel .q{font-family:var(--font-display);font-size:var(--t-code);color:var(--color-night-muted)}
+.panel .out{font-family:var(--font-display);font-size:var(--t-peak);line-height:1.15;margin:16px 0 0;padding:0;list-style:none;font-weight:500}
+.panel .out li + li{margin-top:6px}
+.panel .out.deny{color:var(--color-false-night)}
+.panel .out.allow{color:var(--color-true-night)}
+.panel .out.small{font-size:clamp(1.375rem,1.6vw + 0.8rem,2.25rem)}
+.files{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;margin-top:64px}
+.files pre{margin:0;font-family:var(--font-display);font-size:0.8125rem;line-height:1.7;color:var(--color-night-ink);white-space:pre;overflow-x:auto;padding:20px 0 0;border-top:1px solid var(--color-night-2)}
+.files .cap{color:var(--color-night-muted)}
+.panel .play{display:inline-block;margin-top:28px;color:var(--color-night-ink)}
+.panel .why{color:var(--color-night-muted);max-width:60ch;margin-top:20px}
+
+/* beat 6: data */
+.b6 .body{padding-top:var(--gap-section);padding-bottom:var(--gap-section)}
+.b6 .state{padding-top:var(--gap-section)}
+.b6 h2{font-size:var(--t-title);font-weight:500;max-width:34ch}
+.names{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:880px;border-top:1px solid var(--color-hair)}
+.names li{padding:14px 0;border-bottom:1px solid var(--color-hair);font-size:var(--t-lead);font-weight:500}
+.b6 .note{font-size:var(--t-small);color:var(--color-muted);margin-top:var(--gap-in)}
+.b6 .event{margin-top:56px}
+
+/* beat 7: the rule written */
+.b7 .body{padding-bottom:48px}
+.b7 .open,.b7 .close{font-family:var(--font-display);font-size:var(--t-display);line-height:1.05;letter-spacing:-0.02em;font-weight:500}
+.ways{list-style:none;padding:0;margin:40px 0 40px 2.2em}
+.ways li + li{margin-top:36px}
+.ways li{position:static}
+.ways .gs{left:calc(-1 * (var(--hang) + var(--state-w)))}
+.ways > li > a{font-family:var(--font-display);font-size:var(--t-title);font-weight:500}
+.ways p{color:var(--color-ink-2);margin-top:4px}
+.b7 .state .slot-open{height:calc(var(--t-display) * 1.05 + 40px)}
+.b7 .state .slot-way{height:calc(var(--t-title) * 1.5 + 1.5em + 4px + 36px)}
+
+footer{padding:40px 0 56px;font-size:var(--t-small);color:var(--color-ink-2)}
+footer .line .body{border-left-color:transparent}
+footer p + p{margin-top:6px}
+footer .unofficial{margin-top:20px;color:var(--color-muted)}
+
+/* phone: the gutter narrows to a rule at the edge; states sit above their lines */
+@media (max-width: 60rem){
+  :root{--page-pad:24px;--state-w:0px;--hang:20px;--gap-section:120px}
+  .line,.head-mark{grid-template-columns:minmax(0,1fr)}
+  .line > .state{display:none}
+  .gs,.ways .gs{position:static;display:block;width:auto;text-align:left;margin:0 0 4px}
+  .gs b{display:inline;margin-left:8px}
+  .gs.big,.gs.big.first{margin-top:16px}
+  .cond{margin-left:0}
+  .head-mark img{width:48px;margin-left:calc(-24px + var(--rule-w) / 2)}
+  .b1 .default{margin-top:4px}
+  .b1 .body{padding-top:32px}
+  .nav .wrap{flex-wrap:wrap}
+  .head-mark{padding-left:calc(var(--page-pad) + 0px)}
+  .eval{grid-template-columns:minmax(0,1fr);gap:36px}
+  .rego{white-space:pre;overflow-x:auto}
+  .cond-item:nth-of-type(2),.cond-item:nth-of-type(3){margin-left:0}
+  .cond-item + .cond-item{margin-top:56px}
+  .peak{padding-block:80px}
+  .peak .intro{grid-template-columns:minmax(0,1fr);gap:20px}
+  .files{grid-template-columns:minmax(0,1fr);gap:32px}
+  .names{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav ul{gap:16px;font-size:var(--t-small)}
+  .ways{margin-left:1em}
+}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition-duration:0.01ms!important;animation-duration:0.01ms!important}}
+</style>
+</head>
+<body>
+<div class="notice"><div class="wrap"><span>The 2026 OPA Community Survey is open.</span><a href="https://opa-survey.cncf.io/">We need your input</a></div></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="https://www.openpolicyagent.org/">Open Policy Agent</a>
+    <nav aria-label="Main"><ul>
+      <li><a href="https://www.openpolicyagent.org/docs">Docs</a></li>
+      <li><a href="https://www.openpolicyagent.org/ecosystem">Ecosystem</a></li>
+      <li><a href="https://play.openpolicyagent.org/">Playground</a></li>
+      <li><a href="https://github.com/open-policy-agent">GitHub</a></li>
+      <li><a href="https://slack.openpolicyagent.org/">Slack</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main>
+  <!-- the mascot heads the gutter: the rule runs from its chin to the closing brace -->
+  <div class="head-mark" aria-hidden="true"><span></span><img src="assets/opa-logo.png" alt="" width="292" height="320"></div>
+
+  <!-- beat 1: the default -->
+  <section class="line b1" aria-labelledby="t1">
+    <div class="state" aria-hidden="true"></div>
+    <div class="body">
+      <span class="gs" aria-hidden="true">1</span><h1 id="t1"># Open Policy Agent, pronounced “oh-pa”</h1>
+      <span class="gs big first" aria-hidden="true">3<b class="is-false">false</b></span><p class="default"><span>default allow := </span><span class="is-false">false</span></p>
+      <p class="lede">OPA decouples policy decision-making from policy enforcement.</p>
+      <div class="actions">
+        <a class="btn" href="https://play.openpolicyagent.org/">Write a policy in the Playground</a>
+        <a class="link" href="https://www.openpolicyagent.org/docs">Read the docs</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- beat 2: one real rule, evaluated as you change its input -->
+  <section class="line b2" aria-labelledby="t2" id="evaluate">
+    <div class="state" aria-hidden="true"></div>
+    <div class="body">
+      <span class="gs mid" aria-hidden="true">4</span><p class="open" aria-hidden="true">allow if {</p>
+      <h2 id="t2">Your software sends JSON. A Rego policy sends back the decision.</h2>
+      <div class="eval">
+        <form class="json" id="input" aria-label="input.json">
+          <span class="cap">input.json, edit me</span>
+          <div>{</div>
+          <label>"account": { "state": <select id="i-state"><option>open</option><option>closed</option><option>frozen</option></select> },</label>
+          <label>"user": { "risk_score": <select id="i-risk"><option>low</option><option>medium</option><option>high</option></select> },</label>
+          <label>"transaction": { "amount": <input id="i-amount" type="number" value="950" min="0" step="50" inputmode="numeric"> }</label>
+          <div>}</div>
+        </form>
+        <div>
+          <span class="cap">payments.rego</span>
+<pre class="rego" aria-label="payments.rego"><span class="k">package</span> payments
+
+<span class="k">default</span> allow := false
+
+allow <span class="k">if</span> {
+<span class="cond"><span class="m is-true" data-c="0">true</span><span>  input.account.state == "open"</span></span><span class="cond"><span class="m is-true" data-c="1">true</span><span>  input.user.risk_score in ["low", "medium"]</span></span><span class="cond"><span class="m is-true" data-c="2">true</span><span>  input.transaction.amount &lt;= 1000</span></span>}</pre>
+        </div>
+        <div class="decision" aria-live="polite">
+          <span class="cap">data.payments.allow</span>
+          <div class="val is-true" id="d-val">true</div>
+          <p>Every line must hold for allow to be true. Change the input and watch which line fails.</p>
+          <p><a href="https://play.openpolicyagent.org/">Open in the Rego Playground</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- beat 3: three conditions, the owner's three reasons -->
+  <section class="line b3" aria-labelledby="t3">
+    <div class="state" aria-hidden="true"></div>
+    <div class="body">
+      <h2 id="t3" class="visually-hidden">Why decouple policy</h2>
+      <div class="cond-item">
+        <span class="gs mid" aria-hidden="true">5<b class="is-true">true</b></span><h3>decoupled</h3>
+        <p>OPA helps teams focus on delivering business value by decoupling policy from application logic. Security and platform teams centrally manage shared policies, while developer teams extend them as needed within the policy system.</p>
+      </div>
+      <div class="cond-item">
+        <span class="gs mid" aria-hidden="true">6<b class="is-true">true</b></span><h3>in_memory</h3>
+        <p>Rego is built for speed. By operating on pre-loaded, in-memory data, OPA acts as a fast policy decision point for your applications.</p>
+      </div>
+      <div class="cond-item">
+        <span class="gs mid" aria-hidden="true">7<b class="is-true">true</b></span><h3>audited</h3>
+        <p>OPA generates audit trails for every policy decision, which supports auditing and compliance and lets decisions be replayed for analysis or debugging.</p>
+        <div class="more">
+          <a href="https://www.youtube.com/watch?v=NF0VXAqJH8E">Watch the OPA introduction</a>
+          <a href="https://www.youtube.com/watch?v=XtA-NKoJDaI">Watch the Maintainer Track Session from KubeCon</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- beat 4: silent -->
+  <section class="line b4" aria-label="Decisions beyond yes or no">
+    <div class="state" aria-hidden="true"></div>
+    <div class="body"><span class="gs mid" aria-hidden="true">8</span><p>Policy decisions are not limited to simple yes/no or allow/deny answers.</p></div>
+  </section>
+
+  <!-- beat 5: the turn and the peak -->
+  <section class="peak" aria-labelledby="t5" id="examples">
+    <div class="wrap">
+      <div class="intro">
+        <h2 id="t5">The same engine answers every point that enforces.</h2>
+        <p>You can use OPA to enforce policies in applications, proxies, Kubernetes, CI/CD pipelines, API gateways, and more. Each example below is from openpolicyagent.org, with the decision it prints.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Examples" hidden>
+        <button role="tab" id="tab-agent" aria-controls="p-agent" aria-selected="true">Agent tool calling</button>
+        <button role="tab" id="tab-k8s" aria-controls="p-k8s" aria-selected="false" tabindex="-1">Kubernetes</button>
+        <button role="tab" id="tab-envoy" aria-controls="p-envoy" aria-selected="false" tabindex="-1">Envoy</button>
+        <button role="tab" id="tab-api" aria-controls="p-api" aria-selected="false" tabindex="-1">API</button>
+      </div>
+
+      <div class="panel" id="p-agent" role="tabpanel" aria-labelledby="tab-agent">
+        <div class="q">data.coding.tools.deny</div>
+        <ul class="out deny"><li>"Tool Bash is not allowed"</li><li>"WebFetch can only load from HTTPS URLs"</li></ul>
+        <div class="files">
+          <div><span class="cap">policy.rego</span>
+<pre>package coding.tools
+
+deny contains $"Tool {tc.tool} is not allowed" if {
+	some tc in input.tool_calls
+	tc.tool in _disallowed_tools
+}
+
+deny contains $"WebFetch can only load from HTTPS URLs" if {
+	some tc in input.tool_calls
+	tc.tool == "WebFetch"
+	not startswith(tc.params.url, "https://")
+}
+
+deny contains $"Tool timeout cannot be more than 10s" if {
+	some tc in input.tool_calls
+	tc.params.timeout &gt; 10000
+}
+
+_disallowed_tools := {"Bash", "Write", "Edit"}</pre></div>
+          <div><span class="cap">input.json</span>
+<pre>{
+  "tool_calls": [
+    {
+      "tool": "Bash",
+      "params": {
+        "command": "ls -la",
+        "timeout": 5000
+      }
+    },
+    {
+      "tool": "WebFetch",
+      "params": {
+        "url": "http://example.com",
+        "timeout": 5000
+      }
+    }
+  ]
+}</pre></div>
+        </div>
+        <a class="play" href="https://play.openpolicyagent.org/?state=eyJpIjoie1xuICBcInRvb2xfY2FsbHNcIjogW1xuICAgIHtcbiAgICAgIFwidG9vbFwiOiBcIkJhc2hcIixcbiAgICAgIFwicGFyYW1zXCI6IHtcbiAgICAgICAgXCJjb21tYW5kXCI6IFwibHMgLWxhXCIsXG4gICAgICAgIFwidGltZW91dFwiOiA1MDAwXG4gICAgICB9XG4gICAgfSxcbiAgICB7XG4gICAgICBcInRvb2xcIjogXCJXZWJGZXRjaFwiLFxuICAgICAgXCJwYXJhbXNcIjoge1xuICAgICAgICBcInVybFwiOiBcImh0dHA6Ly9leGFtcGxlLmNvbVwiLFxuICAgICAgICBcInRpbWVvdXRcIjogNTAwMFxuICAgICAgfVxuICAgIH1cbiAgXVxufSIsImQiOiJ7fSIsInAiOiJwYWNrYWdlIGNvZGluZy50b29sc1xuXG5kZW55IGNvbnRhaW5zICRcIlRvb2wge3RjLnRvb2x9IGlzIG5vdCBhbGxvd2VkXCIgaWYge1xuXHRzb21lIHRjIGluIGlucHV0LnRvb2xfY2FsbHNcblx0dGMudG9vbCBpbiBfZGlzYWxsb3dlZF90b29sc1xufVxuXG5kZW55IGNvbnRhaW5zICRcIldlYkZldGNoIGNhbiBvbmx5IGxvYWQgZnJvbSBIVFRQUyBVUkxzXCIgaWYge1xuXHRzb21lIHRjIGluIGlucHV0LnRvb2xfY2FsbHNcblx0dGMudG9vbCA9PSBcIldlYkZldGNoXCJcblx0bm90IHN0YXJ0c3dpdGgodGMucGFyYW1zLnVybCwgXCJodHRwczovL1wiKVxufVxuXG5kZW55IGNvbnRhaW5zICRcIldlYlNlYXJjaCBjYW5ub3QgbG9hZCBtb3JlIHRoYW4ge19tYXhfcmVzdWx0c30gcmVzdWx0c1wiIGlmIHtcblx0c29tZSB0YyBpbiBpbnB1dC50b29sX2NhbGxzXG5cdHRjLnRvb2wgPT0gXCJXZWJTZWFyY2hcIlxuXHR0Yy5wYXJhbXMubnVtX3Jlc3VsdHMgPiBfbWF4X3Jlc3VsdHNcbn1cblxuZGVueSBjb250YWlucyAkXCJUb29sIHRpbWVvdXQgY2Fubm90IGJlIG1vcmUgdGhhbiAxMHNcIiBpZiB7XG5cdHNvbWUgdGMgaW4gaW5wdXQudG9vbF9jYWxsc1xuXHR0Yy5wYXJhbXMudGltZW91dCA+IDEwMDAwXG59XG5cbl9kaXNhbGxvd2VkX3Rvb2xzIDo9IHtcIkJhc2hcIiwgXCJXcml0ZVwiLCBcIkVkaXRcIn1cblxuX21heF9yZXN1bHRzIDo9IDEwXG4ifQ==">Open this example in the Playground</a>
+        <p class="why">Excerpt: the full policy on the source page also limits WebSearch results.</p>
+      </div>
+
+      <div class="panel" id="p-k8s" role="tabpanel" aria-labelledby="tab-k8s">
+        <div class="q">data.kubernetes.validating.existence.deny</div>
+        <ul class="out deny small"><li>"Costcenter must start `cccode-`; found `engineering`"</li></ul>
+        <div class="files">
+          <div><span class="cap">policy.rego</span>
+<pre>package kubernetes.validating.existence
+
+deny contains msg if {
+	value := input.request.object.metadata.labels.costcenter
+	not startswith(value, "cccode-")
+	msg := sprintf("Costcenter must start `cccode-`; found `%v`", [value])
+}
+
+deny contains msg if {
+	not input.request.object.metadata.labels.costcenter
+	msg := "Every resource must have a costcenter label"
+}</pre></div>
+          <div><span class="cap">input.json (AdmissionReview, excerpt)</span>
+<pre>{
+  "kind": "AdmissionReview",
+  "request": {
+    "kind": { "kind": "Pod", "version": "v1" },
+    "object": {
+      "metadata": {
+        "name": "myapp",
+        "labels": { "costcenter": "engineering" }
+      }
+    }
+  }
+}</pre></div>
+        </div>
+        <a class="play" href="https://play.openpolicyagent.org/?example-group=kubernetes">Kubernetes examples in the Playground</a>
+      </div>
+
+      <div class="panel" id="p-envoy" role="tabpanel" aria-labelledby="tab-envoy">
+        <div class="q">data.envoy.http.public.allow</div>
+        <ul class="out allow"><li>true</li></ul>
+        <div class="files">
+          <div><span class="cap">policy.rego</span>
+<pre>package envoy.http.public
+
+headers := input.attributes.request.http.headers
+
+default allow := false
+
+allow if {
+	input.attributes.request.http.method == "GET"
+	input.attributes.request.http.path == "/"
+}
+
+allow if headers.authorization == "Basic charlie"</pre></div>
+          <div><span class="cap">input.json</span>
+<pre>{
+  "attributes": {
+    "request": {
+      "http": {
+        "headers": { "authorization": "Basic bob" },
+        "method": "GET",
+        "path": "/",
+        "protocol": "HTTP/1.1"
+      }
+    }
+  }
+}</pre></div>
+        </div>
+        <a class="play" href="https://play.openpolicyagent.org/?example-group=envoy">Envoy examples in the Playground</a>
+      </div>
+
+      <div class="panel" id="p-api" role="tabpanel" aria-labelledby="tab-api">
+        <div class="q">data.application.authz.allow</div>
+        <ul class="out deny"><li>false</li></ul>
+        <div class="files">
+          <div><span class="cap">policy.rego</span>
+<pre>package application.authz
+
+# Only owner can update the pet's information. Ownership
+# information is provided as part of the request data from
+# the application.
+default allow := false
+
+allow if {
+	input.method == "PUT"
+	some petid
+	input.path = ["pets", petid]
+	input.user == input.owner
+}</pre></div>
+          <div><span class="cap">input.json</span>
+<pre>{
+  "role": "staff",
+  "owner": "bob@example.com",
+  "path": [
+    "pets",
+    "pet113-987"
+  ],
+  "user": "alice@example.com"
+}</pre></div>
+        </div>
+        <p class="why">Applications integrate with OPA through the <a href="https://www.openpolicyagent.org/ecosystem">SDKs</a> or the <a href="https://www.openpolicyagent.org/docs/rest-api">REST API</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- beat 6: data -->
+  <section class="line b6" aria-labelledby="t6">
+    <div class="state" aria-hidden="true"></div>
+    <div class="body">
+      <span class="gs" aria-hidden="true">9</span><h2 id="t6">Open Policy Agent is a Cloud Native Computing Foundation Graduated project.</h2>
+      <ul class="names" aria-label="Organisations shown on openpolicyagent.org">
+        <li>Allstate</li><li>Atlassian</li><li>Bankdata</li><li>Bloomberg</li>
+        <li>BNY</li><li>Capital One</li><li>Cisco</li><li>Goldman Sachs</li>
+        <li>Intuit</li><li>Marsh McLennan</li><li>Pinterest</li><li>SugarCRM</li>
+        <li>T-Mobile</li><li>Tripadvisor</li><li>Vodafone</li><li>Zalando</li>
+      </ul>
+      <p class="note">The organisations whose logos appear on the openpolicyagent.org home page, read December 2026.</p>
+      <p class="event">OPA at KubeCon + CloudNativeCon North America 2026. <a href="https://www.openpolicyagent.org/events/2026-kubecon-na">See the schedule</a></p>
+    </div>
+  </section>
+
+  <!-- beat 7: the rule written; answers the first screen -->
+  <section class="line b7" aria-labelledby="t7">
+    <div class="state" aria-hidden="true"></div>
+    <div class="body">
+      <span class="gs big" aria-hidden="true">10</span><h2 id="t7" class="open">allow if {</h2>
+      <ul class="ways">
+        <li><span class="gs mid" aria-hidden="true">11</span><a href="https://play.openpolicyagent.org/">play_with_rego</a><p>Write your first Rego policy in the Playground.</p></li>
+        <li><span class="gs mid" aria-hidden="true">12</span><a href="https://slack.openpolicyagent.org/">join_slack</a><p>Talk to other users and maintainers.</p></li>
+        <li><span class="gs mid" aria-hidden="true">13</span><a href="https://www.openpolicyagent.org/docs/contributing">contribute</a><p>Get involved with the project on <a href="https://github.com/open-policy-agent">GitHub</a>.</p></li>
+      </ul>
+      <span class="gs big" aria-hidden="true">14</span><p class="close" aria-hidden="true">}</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="line"><div class="state"></div><div class="body">
+    <p>Open Policy Agent is a <a href="https://www.cncf.io/">Cloud Native Computing Foundation</a> Graduated project.</p>
+    <p>© 2026 Open Policy Agent contributors. <a href="https://github.com/open-policy-agent/opa/blob/main/LICENSE">Licensed under the Apache License, Version 2.0</a>. See the <a href="https://www.openpolicyagent.org/docs/contributing">contributing documentation</a> for information about contributing.</p>
+    <p>Copyright Open Policy Agent a Series of LF Projects, LLC. For website terms of use, trademark policy and other project policies please see <a href="https://lfprojects.org/policies/">lfprojects.org/policies/</a>.</p>
+    <p class="unofficial">Unofficial design concept. Not affiliated with Open Policy Agent or the Cloud Native Computing Foundation.</p>
+  </div></div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+// The payments rule from the source page, evaluated exactly as written.
+(function(){
+  var s=document.getElementById('i-state'), r=document.getElementById('i-risk'), a=document.getElementById('i-amount');
+  var marks=document.querySelectorAll('[data-c]'), out=document.getElementById('d-val');
+  function set(el,ok){el.textContent=ok?'true':'false';el.className=el.className.replace(/is-(true|false|undef)/,'')+' is-'+(ok?'true':'false');}
+  function run(){
+    var amt=a.value===''?NaN:Number(a.value);
+    var c=[s.value==='open', r.value==='low'||r.value==='medium', !isNaN(amt)&&amt<=1000];
+    if(isNaN(amt)){marks[2].textContent='undef';marks[2].className='m is-undef';} else set(marks[2],c[2]);
+    set(marks[0],c[0]); set(marks[1],c[1]);
+    var all=c[0]&&c[1]&&c[2]; set(out,all); out.className='val is-'+(all?'true':'false');
+  }
+  [s,r,a].forEach(function(el){el.addEventListener('input',run);el.addEventListener('change',run);});
+  run();
+})();
+// Tabs: without scripting every example is shown in sequence.
+(function(){
+  var list=document.querySelector('.tabs'); if(!list) return; list.hidden=false;
+  var tabs=[].slice.call(list.querySelectorAll('[role=tab]'));
+  function pick(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;}); if(focus) t.focus();}
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){pick(t);});
+    t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(d){e.preventDefault();pick(tabs[(i+d+tabs.length)%tabs.length],true);}});
+  });
+  pick(tabs[0]);
+})();
+</script>
+</body>
+</html>

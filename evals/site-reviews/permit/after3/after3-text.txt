@@ -1,0 +1,245 @@
+Permit.io: runtime access control for the AI era (unofficial design concept)
+file:///home/user/design-soul/evals/site-reviews/permit/after3/index.html
+
+Software Factory Security, for fleets of AI coding agents, is live.
+Read about it
+Permit.io
+Products
+Solutions
+Developers
+Resources
+Trust
+Pricing
+Book a demo
+Get started
+Runtime access control for the AI era.
+
+Fine-grained authorization as a service, for applications, APIs and AI agents.
+
+subject
+you
+action
+stop rebuilding
+resource
+permissions, in your app, APIs and agents
+PENDING
+Answered at the bottom of this page.
+Start building
+Book a demo
+
+Shipped by developers at
+
+Today the answer lives in a pile of if statements.
+
+Most products start with a roles table. Then tenants show up. Then attributes. Then relationship graphs. Then agents acting for users.
+
+
+// permissions.ts, a typical one
+if (user.role === "admin") return true;
+// then tenants show up
+if (user.tenants[doc.tenantId]?.role === "editor") return true;
+// then attributes
+if (user.dept === "finance" && invoice.amount < user.limit) return true;
+// then relationship graphs
+if (await sharesParentFolder(user, doc)) return true;
+// then agents, acting for users
+if (req.agent && /* which user? which intent? */ ) return ???;
+    
+A drawing, not a customer's code.
+
+  
+Role explosion
+Static roles cannot express tenancy, ownership or context without multiplying forever.
+Checks in code
+If/else authorization cannot be reviewed by security, reused by agents, or proven in an audit.
+Missing models
+ABAC and ReBAC get bolted on after the roles table has calcified.
+New subjects
+Services and agents need the same policy as users, not a second permission system.
+Authentication says who. Permit decides what.
+
+Keep your identity provider for sign-in. Permit is the policy decision point behind it: it answers one question for every human, service and agent, and logs why.
+
+identity
+agent:invoice-assistant for user:dana@example.com
+request
+approve invoice:8841 (tenant: example-co)
+decided by
+the PDP in your VPC, with OPA or Cedar
+ALLOW
+Because dana is finance-approver on example-co, and 4,200 is under her 10,000 limit.
+audit
+logged, explained, forwarded to your SIEM
+
+In your code it is one line: await permit.check("john@permit.io", "create", "document") returns true or false.
+Example decision as shown on permit.io; the call is from the Permit docs.
+
+One policy. The whole team may work on it.
+
+RBAC, ABAC and ReBAC behind one check API. Developers keep the code; everyone else stops filing tickets.
+
+subject
+action
+resource
+decision
+because
+developer
+review
+policy as code, in a pull request
+ALLOW
+SDKs, CLI, Terraform and GitOps. Git stays the source of truth.
+product & ops
+edit
+roles and approvals, without a deploy
+ALLOW
+A no-code policy editor, embedded Elements and approval flows.
+architect
+combine
+RBAC, ABAC and ReBAC
+ALLOW
+One engine and one check API, not three products to stitch together.
+security & IAM
+read
+why any decision was made
+ALLOW
+Decision traces and audit logs, forwardable to the logger you already use.
+AI agent
+call
+a tool, for a person
+ALLOW
+The same check as a user, inside what that person delegated.
+
+Permit is the control, data and enforcement plane: author policy in the editor or in Git, keep users, roles and relationships in the graph, enforce every check locally.
+
+Read the docs
+Decided beside your service, not across the internet.
+
+5.6ms
+
+Cloud, hybrid or on-prem
+Decisions run in your network.
+Built on open standards
+OPA, Cedar and OPAL. OPAL has 5.5k stars on GitHub (read 10 December 2026).
+SOC 2 Type II attested
+HIPAA BAA available. GDPR. CCPA.
+
+P99 for an RBAC check on Nexus PDP. A three-hop ReBAC check: 11.3 ms. 658 RBAC checks a second on one pod.
+
+One 2 CPU pod, measured server-side, October 2026. Method in the benchmark docs.
+
+Now the caller is an agent.
+
+An agent gets a subset of one person's permissions, never a standing key. Revoke the person, and every agent acting for them stops.
+
+One agent action meets four doors. Each asks the same policy its own question.
+
+caller agent:invoice-assistant, acting for user:dana@example.com (example)
+
+MCP gateway
+
+May this agent call this tool, with these arguments?
+
+ALLOW
+API gateway
+
+May this delegated token reach this endpoint?
+
+ALLOW
+Application
+
+May this user approve this record in this tenant?
+
+ALLOW
+Database
+
+May this query read this column?
+
+ASKING
+
+A prompt injection that slips past one check still meets the next.
+
+door 4, database (example)
+
+DENY
+identity
+agent:invoice-assistant for user:dana@example.com
+request
+read column payroll.salary (tenant: example-co)
+because
+dana delegated "approve invoices". Reading salaries is not that job.
+logged
+with the human, the agent, the action and the reason
+Your coding agents became a factory. Secure the factory.
+
+Claude Code, Cursor, Codex and background agents pick up tickets and open pull requests. Most still run as the developer, with the developer's tokens.
+
+Software Factory Security puts one chain of control around the fleet: the Coding Agents Gateway on the endpoint, the MCP Gateway at the tools, and Permit in your apps, APIs and data.
+
+merge
+HOLD
+until an approver says yes, in the dashboard or Slack
+deploy
+HOLD
+until an approver says yes
+touch secrets
+HOLD
+until an approver says yes
+read production data
+HOLD
+until an approver says yes
+publish
+HOLD
+until an approver says yes
+everything else
+ALLOW
+on trust levels you tune from real blocks and approvals
+Explore Software Factory Security
+Never build permissions again.
+subject
+you
+action
+stop rebuilding
+resource
+permissions, in your app, APIs and agents
+ALLOW
+Because the Community plan is free forever: 1,000 MAU, 20 tenants, every authorization model. No feature is held back for a higher tier.
+Start building
+Book a demo
+Or read the docs
+Permit.io
+
+Runtime access control for the AI era.
+
+Products
+App and API Permissions
+Nexus PDP
+MCP Gateway
+Coding Agents Gateway
+Software Factory Security
+Elements
+Pricing
+Models
+RBAC
+ABAC
+ReBAC
+PBAC
+Developers
+Docs
+CLI
+OPAL, open source
+Service status
+Resources
+Blog
+Customers
+Videos
+Company
+About
+Trust Center
+Contact sales
+Community Slack
+SOC 2 Type II attested
+HIPAA BAA available
+GDPR
+CCPA
+CNCF Silver Member
+Unofficial design concept. Not affiliated with Permit.io (Permit Inc.).

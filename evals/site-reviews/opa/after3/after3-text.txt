@@ -1,0 +1,192 @@
+Open Policy Agent (unofficial design concept)
+file:///home/user/design-soul/evals/site-reviews/opa/after3/index.html
+
+The 2026 OPA Community Survey is open.
+We need your input
+Open Policy Agent
+Docs
+Ecosystem
+Playground
+GitHub
+Slack
+1
+# Open Policy Agent, pronounced “oh-pa”
+3
+false
+
+default allow := false
+
+OPA decouples policy decision-making from policy enforcement.
+
+Write a policy in the Playground
+Read the docs
+4
+
+allow if {
+
+Your software sends JSON. A Rego policy sends back the decision.
+input.json, edit me
+{
+"account": { "state": 
+open
+closed
+frozen
+ },
+"user": { "risk_score": 
+low
+medium
+high
+ },
+"transaction": { "amount":  }
+}
+payments.rego
+package payments
+
+default allow := false
+
+allow if {
+
+true
+  input.account.state == "open"
+true
+  input.user.risk_score in ["low", "medium"]
+true
+  input.transaction.amount <= 1000
+}
+data.payments.allow
+true
+
+Every line must hold for allow to be true. Change the input and watch which line fails.
+
+Open in the Rego Playground
+
+Why decouple policy
+5
+true
+decoupled
+
+OPA helps teams focus on delivering business value by decoupling policy from application logic. Security and platform teams centrally manage shared policies, while developer teams extend them as needed within the policy system.
+
+6
+true
+in_memory
+
+Rego is built for speed. By operating on pre-loaded, in-memory data, OPA acts as a fast policy decision point for your applications.
+
+7
+true
+audited
+
+OPA generates audit trails for every policy decision, which supports auditing and compliance and lets decisions be replayed for analysis or debugging.
+
+Watch the OPA introduction
+Watch the Maintainer Track Session from KubeCon
+8
+
+Policy decisions are not limited to simple yes/no or allow/deny answers.
+
+The same engine answers every point that enforces.
+
+You can use OPA to enforce policies in applications, proxies, Kubernetes, CI/CD pipelines, API gateways, and more. Each example below is from openpolicyagent.org, with the decision it prints.
+
+Agent tool calling
+Kubernetes
+Envoy
+API
+data.coding.tools.deny
+"Tool Bash is not allowed"
+"WebFetch can only load from HTTPS URLs"
+policy.rego
+package coding.tools
+
+deny contains $"Tool {tc.tool} is not allowed" if {
+	some tc in input.tool_calls
+	tc.tool in _disallowed_tools
+}
+
+deny contains $"WebFetch can only load from HTTPS URLs" if {
+	some tc in input.tool_calls
+	tc.tool == "WebFetch"
+	not startswith(tc.params.url, "https://")
+}
+
+deny contains $"Tool timeout cannot be more than 10s" if {
+	some tc in input.tool_calls
+	tc.params.timeout > 10000
+}
+
+_disallowed_tools := {"Bash", "Write", "Edit"}
+input.json
+{
+  "tool_calls": [
+    {
+      "tool": "Bash",
+      "params": {
+        "command": "ls -la",
+        "timeout": 5000
+      }
+    },
+    {
+      "tool": "WebFetch",
+      "params": {
+        "url": "http://example.com",
+        "timeout": 5000
+      }
+    }
+  ]
+}
+Open this example in the Playground
+
+Excerpt: the full policy on the source page also limits WebSearch results.
+
+9
+Open Policy Agent is a Cloud Native Computing Foundation Graduated project.
+Allstate
+Atlassian
+Bankdata
+Bloomberg
+BNY
+Capital One
+Cisco
+Goldman Sachs
+Intuit
+Marsh McLennan
+Pinterest
+SugarCRM
+T-Mobile
+Tripadvisor
+Vodafone
+Zalando
+
+The organisations whose logos appear on the openpolicyagent.org home page, read December 2026.
+
+OPA at KubeCon + CloudNativeCon North America 2026. See the schedule
+
+10
+allow if {
+11
+play_with_rego
+
+Write your first Rego policy in the Playground.
+
+12
+join_slack
+
+Talk to other users and maintainers.
+
+13
+contribute
+
+Get involved with the project on GitHub.
+
+14
+
+}
+
+Open Policy Agent is a Cloud Native Computing Foundation Graduated project.
+
+© 2026 Open Policy Agent contributors. Licensed under the Apache License, Version 2.0. See the contributing documentation for information about contributing.
+
+Copyright Open Policy Agent a Series of LF Projects, LLC. For website terms of use, trademark policy and other project policies please see lfprojects.org/policies/.
+
+Unofficial design concept. Not affiliated with Open Policy Agent or the Cloud Native Computing Foundation.

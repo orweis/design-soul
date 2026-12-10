@@ -1,0 +1,159 @@
+Keycloak · Open Source Identity and Access Management (unofficial concept)
+file:///home/user/design-soul/evals/site-reviews/keycloak/after3/index.html
+
+Guides
+Docs
+Downloads
+Community
+Blog
+GitHub 38.3k stars · 10 Dec 2026
+Open Source
+Identity and Access Management
+
+Add authentication to applications and secure services with minimum effort. No need to deal with storing users or authenticating users.
+
+Get Started
+Download
+your application
+→ localhost:8080/realms/myrealm/protocol/openid-connect/auth
+News
+08 Dec
+Keycloak Node.js Adapter End-of-Life
+27 Nov
+Keycloak Workflows in Practice, Part 1: Automating Identity Lifecycle
+20 Nov
+Meet Keycloak at FOSDEM on Jan 30/31!
+your application
+Your applications don't have to deal with
+login forms,
+authenticating users,
+storing users.
+
+Each application used to keep its own. With Keycloak, none of them do.
+
+localhost:8080/realms/myrealm/protocol/openid-connect/auth?client_id=myclient
+
+Users authenticate with Keycloak rather than individual applications.
+
+Fig. 1 · Keycloak's own capture of its sign-in page. State: not signed in. Address: /realms/master/protocol/openid-connect/auth?client_id=myclient
+/realms/myrealm · sign-in page
+Sign in to your account
+
+One page, for every application in the realm. Every way in is added here, in the admin console. No code or changes to your application is required.
+
+Identity providers
+Social login
+Just a matter of selecting the social network you want to add.
+Identity providers
+Identity brokering
+Authenticate users with existing OpenID Connect or SAML 2.0 Identity Providers.
+User Federation
+LDAP and Active Directory
+Connect to existing user directories, or implement your own provider for other stores, such as a relational database.
+Authentication › Policies
+Password policies
+Customize password policies.
+Realm settings › Themes
+Themes
+Customize look and feel, this page included.
+
+Based on standard protocols: OpenID Connect, OAuth 2.0 and SAML 2.0.
+
+one session · /realms/myrealm
+Login once to multiple applications.
+
+Once logged-in to Keycloak, users don't have to login again to access a different application.
+
+signed in
+myuser · myrealm
+myclient · signed in
+the guide's test application
+account-console · signed in
+the user's own account
+your next application · signed in
+no login form of its own
+a service it calls · signed in
+secured by the same realm
+localhost:8080/admin
+Configured in a console, not in code.
+
+Through the admin console administrators can centrally manage all aspects of the Keycloak server: applications and services, identity brokering, user federation, fine-grained authorization policies, users, permissions and sessions.
+
+Through the account management console users manage their own accounts: profile, passwords, two-factor authentication, sessions, history and linked providers.
+
+Fig. 2 · Admin console. State: Current realm: master · Realm settings › General
+Fig. 3 · Account console, at /realms/{realm-name}/account. State: Signed in devices · Current session
+where it lives
+Everything Keycloak does, and where you set it.
+
+Most of it is a page in the admin console. The rest is the server and your own code.
+
+In the admin console
+Single-Sign On
+Login once to multiple applications
+Sessions
+Centralized Management
+For admins and users
+/admin · /realms/{realm}/account
+Social Login
+Easily enable social login
+Identity providers
+Identity Brokering
+OpenID Connect or SAML 2.0 IdPs
+Identity providers
+LDAP and Active Directory
+Connect to existing user directories
+User Federation
+Password Policies
+Customize password policies
+Authentication › Policies
+Themes
+Customize look and feel
+Realm settings › Themes
+Authorization Services
+Fine-grained permissions for all your services
+Clients › Authorization
+In the server and your code
+Standard Protocols
+OpenID Connect, OAuth 2.0 and SAML 2.0
+/realms/{realm}/protocol/…
+Adapters
+Secure applications and services easily
+Downloads › Client libraries
+Clustering
+For scalability and availability
+Guides › Server
+High Performance
+Lightweight, fast and scalable
+Guides › Server
+Extensible
+Customize through code
+Server Developer guide
+Logout once.
+
+Keycloak provides single-sign out: users only have to logout once to be logged-out of all applications that use Keycloak.
+
+/realms/myrealm/protocol/openid-connect/logout
+myclient
+account-console
+your next application
+and it starts with one command
+docker run -p 127.0.0.1:8080:8080 -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin quay.io/keycloak/keycloak:26.8.2 start-dev
+
+→ localhost:8080 · version 26.8.2, read 10 Dec 2026
+
+Get Started
+Download
+
+Keycloak is a Cloud Native Computing Foundation incubation project
+
+Guides
+Docs
+Downloads
+Community
+Blog
+GitHub
+
+© Keycloak Authors 2026. © 2026 The Linux Foundation. All rights reserved. The Linux Foundation has registered trademarks and uses trademarks. For a list of trademarks of The Linux Foundation, please see our Trademark Usage page.
+
+Unofficial design concept. Not affiliated with Keycloak or the Cloud Native Computing Foundation.
