@@ -1,0 +1,88 @@
+{
+  "slug": "craigslist",
+  "opens": "content",
+  "body": "list",
+  "scope": "restraint",
+  "idea": "craigslist's home page is its own index, so every category stays a bare link in the same places, grouped by distance instead of rules and bands, with the search field as the one box on the page.",
+  "rules": {
+    "shape": "the bare link in a column on a 24 px pitch; groups made by a 36 px gap and a bold emoji heading, never a box or a row rule (the owner's grey rails, lighter, are the one enclosure)",
+    "behaviour": "every word is a door: underline on hover and focus, purple once visited; nothing else moves",
+    "limit": "Open Sans for all text, Times only for the wordmark and region name as before; no cards, bands, shadows or row rules; no icons but the owner's emoji; no pictures; no new words",
+    "signal": "green (#008a00, the owner's #090 darkened for contrast) means post; link blue, visited purple and today's yellow are the owner's conventions in their own territory",
+    "voice": "the owner's lower-case labels, verbatim; the one added line: 'Unofficial design concept. Not affiliated with craigslist.'"
+  },
+  "story": null,
+  "turn": null,
+  "peak": "the one exception: the search field, full rail width, 48 px tall, 2 px wordmark-purple border, the only box on the page; picked by the rule 'the control a visitor uses before any link'",
+  "habits_used": [
+    "no pictures at all: the craigslist home page has never shown a picture; the index is the view of the thing, and the only images are the owner's emoji, which are kept"
+  ],
+  "shown": {
+    "the_one_picture": "none, by decision: the directory itself is the view of the board",
+    "real_views": [
+      "the full category directory, every group and link as served on 10 Dec 2026, first screen onward"
+    ],
+    "proof_kept": [
+      "wordmark set in the owner's Times and #551A8B with the peace glyph from the owner's own icon font file (after4/assets/cl-icons.ttf)",
+      "the owner's emoji on group headings, header and charitable link"
+    ]
+  },
+  "ending": "as the old page ends: the forums wall and the tail of for sale, then one line of footer links, the © line and the disclaimer; a list's end, not a designed answer to the first frame",
+  "kept": [
+    "three-rail layout in the same places: tools left, board centre, places right",
+    "wordmark, post an ad in green above search",
+    "event calendar with past days grey and today on #ffc",
+    "all 8 groups plus resumes, every category label verbatim with its emoji",
+    "SF bay area and the six subarea codes",
+    "faves, post, acct",
+    "language select (15 languages)",
+    "nearby cl (18) and us cities, us states, ca cities, ca provs, cl worldwide",
+    "help, safety, about, charitable and philanthropies links",
+    "footer links and © 2026 craigslist",
+    "blue links, purple visited, white ground, grey rails (lighter)",
+    "phone tab picker with jobs open, rebuilt as radio tabs that work without script"
+  ],
+  "cut_or_merged": [
+    "grey band behind each group heading: replaced by a larger gap above a bold emoji heading",
+    "hairline under every row (211 rows): replaced by an even 24 px pitch",
+    "long empty grey stretches in the left rail: closed to 44 px between blocks"
+  ],
+  "pictures": [],
+  "builder": "hallmark",
+  "lint": "Hallmark sloplint --render run twice. Run 1: 17 FAIL, 46 REFLEX, 6 WARN, 2 NOTE. Run 2: 15 FAIL (all 30a, the owner's emoji, Floor 11, kept on record), 8 REFLEX (6x 7b pure white, waiver rejected for a missing stamp field which I added afterwards without a third run; 79 hero-to-fold gap and 49b a label wrap, both wrong readings for a list), 0 WARN, 1 REJECTED, 2 DISMISSED (77, F25), 2 NOTE (58 word counts; copy: verbatim). Fixed between runs: skip link offset (34), select border contrast (40), 4 px scale (24b x31), :active/:disabled (26b), text-wrap balance, one column gap, themed selection/scrollbar/caret, meta description, tablet layout.",
+  "fresh_eyes": "not run, packet ready",
+  "revision": "",
+  "not_checked": [
+    "fresh eyes (step 7) pending",
+    "targets for us cities / us states / ca cities / ca provs / cl worldwide (pointed at craigslist.org/about/sites anchors) and faves (craigslist.org/favorites) are my guesses; the live versions are script-driven",
+    "language select navigation and search parameters not tested against the live site",
+    "phone subarea codes are 20 px tap targets, under 44",
+    "Safari, Firefox and screen readers not tested",
+    "whether the search exception is strong enough: second thing in the squint, not first"
+  ],
+  "skill_notes": {
+    "helped": [
+      "material.md's 'When the right change is small' gave the job a name (restraint) and a test ('same place, easier to use') that stopped me from rebuilding a page whose character is the point",
+      "the Keep list with the first-screen control inventory: it made me carry the calendar, language select, subareas, nearby sites and the phone tab picker instead of quietly simplifying them",
+      "the two-frame sketch chosen by the middle frame: candidate B (newspaper index, whole board in one screen) had a striking first frame and no middle at all; the forums wall killed it",
+      "score.md section 6 (lists) with 'design the rule that picks the exception': it turned 'make search bigger' from a whim into a rule I could state",
+      "space.md's 'hairline under every row' and look.js's ruled-row count: the clearest, cheapest win on this page (211 ruled rows to 0)",
+      "the rough pass at true size caught three real faults (narrow middle column, broken tablet width, and that removing the grey rails erased the old tools/board/places reading)"
+    ],
+    "unclear_or_missing": [
+      "SKILL.md step 5 says read pictures.md, then says it again in the next line; and step 3 also sends you to its first section. Three pointers to one file",
+      "for a restraint job on a list page most of the template is empty or n/a (story, beats, turn, silent beat, one-hand style guide, first and last frame pair); the template has no restraint variant, so I filled n/a lines",
+      "the readings' composed ranges (consolidation 0.25 to 0.45, largest quiet rectangle 0.17+) penalise a dense index; the old page scored better than mine only because its rails had long empty grey panels. readings.md says 'read for your kind of page' but gives no list-page ranges",
+      "'one way of enclosing per page' vs keeping the owner's grey rails: I kept the rails as the one enclosure, but the skill does not say whether an owner's panel counts against 'no boxes'",
+      "builders.md routes 'a bounded change to an interface' to Impeccable and 'a public page rebuilt' to Hallmark; a restraint job on a public directory is both. I used Hallmark because the brief gave its lint",
+      "the first-screen studies step assumes a promise-style first screen (figure left / right / across); for a three-rail index, three arrangements of the search box was the only meaningful variation"
+    ],
+    "ignored": [
+      "three first-screen studies with distinct figure positions: I varied only where the search sits, because moving the directory would break the restraint test",
+      "the ending as a pair at equal weight: a list's end is its footer; I did not invent a closing frame",
+      "Hallmark Floor 11 (no emoji as icons): the owner's emoji are kept and the 15 FAILs stay on record, per builders.md",
+      "Hallmark's 7b (tint the white) and its section and word budgets: craigslist is white and its words are the content"
+    ],
+    "cost": "Most effort for least gain: extracting real link targets and the logo (the static HTML differs from the script-built DOM; I had to drive the live page in Playwright to get the true group order and hrefs), and the Hallmark lint's 24b spacing-scale findings (31 one-pixel edits with no visible change). The template's story and beat sections cost reading time for a page that needs neither. The two-frame sketches were cheap and decisive."
+  }
+}
