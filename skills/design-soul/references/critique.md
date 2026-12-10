@@ -10,7 +10,9 @@ Stage 7, and the reduced form used for a critique. The principle: a person who w
 | Task walker | The live page or file, a browser, the task in the person's words, the intent card | The rationale |
 | Builder's own reviewers | Whatever the builder gives them | Anything extra |
 
-Mask the name by capturing a copy with the wordmark and product name replaced by a neutral token. If masking is impractical, crop to regions without the name and say so.
+Mask the name by capturing a copy with the wordmark and product name replaced by a neutral token, in text and in the title. Names also hide in content: a product screenshot, a code sample with a namespaced variable, a cover, a link title. Replace those in the masked copy too, or blur the region. If the content itself is the name (a listing of the subject's own documents), the "whose is this?" question cannot be asked fairly: say so, and ask the reader what kind of organisation made it and what it cares about. The character check in `character.md` does not need masking and always runs.
+
+The cohort the reader chooses from must contain the subject's real competitors. If the network blocked them, name them in the list anyway and tell the reader they were not seen.
 
 ## Blind reader, first pass
 

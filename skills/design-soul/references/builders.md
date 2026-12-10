@@ -28,6 +28,23 @@ Write sketches and copy inside the builder's hard limits, so nothing has to be c
 - Hallmark: a first-screen headline of seven words or fewer, one sentence of twelve or fewer, one or two actions, all visible at 1280 by 800. About 80 words on any screen and about 450 on the page. Six to nine sections. Every colour and face through a token. No eyebrow, no tracked capitals, no middle-dot strings, no invented proof. Read its Floor before sketching.
 - Impeccable: read `craft-floor.md` immediately before any interface edit, as its entry point requires.
 
+## When the subject and the builder disagree
+
+The builder's limits are defaults for a marketing page. The subject outranks them. In round one the leads cut owners' copy, dropped whole sections and removed a brand gradient to satisfy a lint. Do not. In each case below, keep the subject's material, use the builder's own escape, and record the override in the report.
+
+| Conflict | Resolution |
+| --- | --- |
+| Word budgets against an index, archive, listing or documentation page | The content is the page. Stamp `copy: verbatim` (Hallmark `gates.md`) and build the index move. Budgets apply to the copy you write, not to the subject's list. |
+| Words-per-screen against real code, logs or data shown as a demonstration | Code and data are pictures, not prose. Dismiss the finding with that reason. Do not trim the example. |
+| Word or section budget against a long existing home page | Keep every section the owner has, in the owner's order unless the plan argues a new one. Tighten nothing the owner wrote without listing it. Prefer a long page that passes the pacing rules to a short one that lost content. |
+| Banned words against the owner's own copy | The owner's sentence stays. Banned lists apply to new copy. |
+| Legal, regulatory and licence text | Verbatim and visible, always. A failing gate is reported, not fixed. |
+| A brand colour, gradient, face or device the builder lists as spent | Kept equity wins. Waive with the equity audit as the reason. Stage it with more intent than the builder's spent version. |
+| The dealt type or ground against a kept typeface or colour | The deal yields. Say so in the sketch note. |
+| A product name the lint reads as a cliché | The name stays. Dismiss. |
+
+A clean lint that was bought by cutting the subject is a worse result than a noted override.
+
 ## Redesigns
 
 - **Source available, and the user agreed to Hallmark:** `redesign`, full depth unless the user asked to keep the layout or the look. Hallmark keeps every fact, link, field and handler, and forbids adding a claim, a section or a picture the page did not have. So on this route the position changes what is emphasised, ordered and shown. It adds nothing. The equity audit goes in as what must stay.
@@ -46,4 +63,4 @@ The lead's read-back is a separate judgment. It can disagree with `ship`.
 
 ## Pictures
 
-Hallmark places credited library photographs in slots and refuses drawn illustrations of the subject and fake product frames. Impeccable has an asset producer with its own provenance rules. Follow the builder. Generated images from `scripts/genimage.py` are allowed only as illustrative material under the policy in `composition.md`, and are listed in the delivery.
+Hallmark places credited library photographs in slots and refuses drawn illustrations of the subject and fake product frames. Impeccable has an asset producer with its own provenance rules. Follow the builder. Generated images from `scripts/genimage.py` are allowed as illustrative material under the policy in `composition.md` and `character.md`, and are listed in the delivery. When the subject's signature is an illustrated world, extending it is expected, and it outranks a builder's refusal of illustration.

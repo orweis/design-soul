@@ -4,7 +4,7 @@ Stage 4. Taste is exercised on things that can be looked at. No direction is cho
 
 ## Deal the round
 
-Run `python3 <skill-dir>/scripts/deal.py deal --seed "<subject>" --ledger <ledger>`. It gives each sketcher a different source family, first-screen move, ground, density and type approach, and steers away from what the ledger shows was used recently. Sketcher A always starts from the subject's own material. In a batch of commissions, use one shared ledger.
+Run `python3 <skill-dir>/scripts/deal.py deal --seed "<subject>" --ledger <ledger>`. It gives each sketcher a different source family, first-screen move, ground, density and type approach, and steers away from what the ledger shows was used recently. Sketcher A always starts from the subject's own material. In a batch of commissions, use one shared ledger, and before judging look at the first screens the batch has already produced: five authorization products that each open on an allow/deny answer are one design made five times.
 
 The deal is a place to start. A sketcher leaves it when the subject's material refuses it and says which part was left and why. The deal exists because three sketchers from the same model, given the same packet, produce three versions of one idea.
 
@@ -16,7 +16,7 @@ Each sketcher works alone from the soul statement with its position, the materia
 - screenshots at both sizes;
 - a half-page note: a name of two to four words, where the world comes from and why it belongs to this subject, the one idea, what the second screen would do, the ownable device, what it leaves out and where it is weakest.
 
-Sketches are rough on purpose. An hour of finish on a wrong idea is wasted, and polish hides the idea from the judge. They must still obey the builder's hard limits for a first screen where a builder will be used (see `builders.md`): for Hallmark, a headline of seven words or fewer, one sentence, one or two actions, all visible at 1280 by 800.
+Sketches are rough on purpose. An hour of finish on a wrong idea is wasted, and polish hides the idea from the judge. They must still obey the builder's hard limits for a first screen where a builder will be used (see `builders.md`): for Hallmark, a headline of seven words or fewer, one sentence, one or two actions, all visible at 1280 by 800. Those limits are for a landing page. For a listing, an archive or an app screen, the limit is the job: how many rows a visitor sees before scrolling, and whether the first action is in reach.
 
 ## The judgment
 

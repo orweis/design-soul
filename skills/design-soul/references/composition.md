@@ -59,6 +59,10 @@ The first frame has about five seconds to say what this is, show why this one, a
 | **State.** Type as the picture | The position is the difference and the words are strong enough to be looked at | A category claim set large |
 | **Index.** The content itself is the first frame | People come for the listing, the archive, the document | Looking unfinished. The system and the type must be exact. |
 
+A sixth move was missing from the first version of this table and its absence showed. **Stage the world**: the subject's own scene, cast, pattern or excess fills the frame and the words sit in it. Earned when the character ledger says amplify. Risk: decoration with no product in view, so the second screen must show the thing.
+
+The move says what the frame does. It does not make the frame worth looking at: see the spectacle rule in `character.md`.
+
 The three sketches at stage 4 are the hero candidates, each built on a different move. The chosen one is rebuilt properly by the builder as the first thing it makes.
 
 **The first-screen gate.** Before any other section is built, the builder's rendered first screen must pass:
@@ -67,7 +71,8 @@ The three sketches at stage 4 are the hero candidates, each built on a different
 - The swap test: with the name covered, it could not be a competitor's.
 - The idea is visible, and something in the frame leads to the next section.
 - The headline, its sentence and the main action are visible without scrolling at 1280 by 800 and in the first screen at 390 wide.
-- It does not match the generated baseline.
+- It does not match the generated baseline, and it is not the demonstration every peer in the category could open on.
+- Set beside the old first screen, it is the one a stranger would remember.
 
 A hero that fails goes back to its move, its material or its composition, in that order of suspicion.
 

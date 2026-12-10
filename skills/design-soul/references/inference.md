@@ -22,7 +22,7 @@ A metric, customer or logo, testimonial, award, certification, price, integratio
 
 ## Capture
 
-Render and save text for the subject's own pages at 1440 and 390 wide: home, the main product page, pricing, docs landing, about, careers, changelog or blog index, one founder or engineering post, and the repository readme if there is one. If a page cannot be reached, say so and go on. For each cohort or example site capture the home page and the page that serves the same task.
+Render and save text for the subject's own pages at 1440 and 390 wide: home, the main product page, pricing, docs landing, about, careers, changelog or blog index, one founder or engineering post, and the repository readme if there is one. That list is for a software product. For any other subject, capture the home page and the four or five pages that do its real work: for an archive, a listing and one item; for a shop, a category and one product; for an institution, its about page and its most-used document. If a page cannot be reached, say so and go on. For each cohort or example site capture the home page and the page that serves the same task.
 
 ## Read the site as a self-portrait
 
@@ -52,7 +52,7 @@ List every non-name element a returning visitor might use to recognise the subje
 - **Prominence.** How large and how early is it?
 - **Cohort uniqueness.** Does any peer use the same thing?
 
-Label the result "proxy for equity, not measured". An asset high on all three is kept. An asset the makers have clearly invested in, such as a named mascot, is kept unless the user says otherwise, even if it looks awkward: the job is to stage it better. A redesign drops an asset only with a written reason. Default to evolution. Teams, and models, overestimate how tired a familiar asset looks.
+Label the result "proxy for equity, not measured". An asset high on all three is kept. An asset the makers have clearly invested in, such as a named mascot, is kept unless the user says otherwise, even if it looks awkward: the job is to stage it better. A redesign drops an asset only with a written reason. An asset is not kept by moving it from the first screen to the last: prominence is part of equity. Default to evolution. Teams, and models, overestimate how tired a familiar asset looks.
 
 ## Read the cohort
 
