@@ -2,28 +2,31 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hacker News</title>
+<meta name="description" content="Hacker News front page: links and discussions ranked by votes against time. Unofficial design concept.">
 <link rel="icon" href="assets/y18.svg">
 <style>
 :root{
   --hn-orange:#ff6600; --ground:#f6f6ef; --outside:#fff; --ink:#000; --meta:#5f5f57; --rank:#6b6b62; --read:#828282;
+  --face:Verdana,Geneva,sans-serif; --white:#fff; --door:#3d3d37; --field-edge:#7e7e74; --select:#ffd2b3;
   --t:14px; --m:12px;
   --in:2px; --between:11px; --section:22px;
   --frame:85%; --gutter:2.4em; --arrow:24px;
 }
 *{box-sizing:border-box}
-html{background:var(--outside)}
-body{margin:0;padding:8px 0 0;font-family:Verdana,Geneva,sans-serif;color:var(--ink);font-size:var(--t);-webkit-text-size-adjust:100%}
-::selection{background:#ffd2b3;color:#000}
+html{background:var(--outside);overflow-x:clip}
+body{margin:0;overflow-x:clip;padding:8px 0 0;font-family:var(--face);color:var(--ink);font-size:var(--t);-webkit-text-size-adjust:100%}
+::selection{background:var(--select);color:var(--ink)}
 a{color:inherit;text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:2px}
+a:active{color:var(--hn-orange)}
 a:focus-visible{outline:2px solid var(--hn-orange);outline-offset:2px;border-radius:1px}
 .frame{width:var(--frame);margin:0 auto;background:var(--ground);padding-bottom:var(--section)}
-.bar{background:var(--hn-orange);display:flex;align-items:center;gap:6px;padding:2px 6px 2px 2px;min-height:24px;font-size:14px;color:#000}
-.bar .y{display:block;border:1px solid #fff;width:20px;height:20px;flex:none}
+.bar{background:var(--hn-orange);display:flex;align-items:center;gap:6px;padding:2px 6px 2px 2px;min-height:24px;font-size:14px;color:var(--ink)}
+.bar .y{display:block;border:1px solid var(--white);width:20px;height:20px;flex:none}
 .bar .y img{display:block}
 .bar .name{font-weight:bold;margin-right:6px}
 .bar nav{flex:1}
-.bar a:visited{color:#000}
+.bar a:visited{color:var(--ink)}
 .list{list-style:none;margin:0;padding:var(--section) 0 0;}
 .row{display:grid;grid-template-columns:var(--gutter) var(--arrow) minmax(0,1fr);align-items:start;margin:0 0 var(--between)}
 .rank{color:var(--rank);text-align:right;font-variant-numeric:tabular-nums;line-height:1.3}
@@ -35,17 +38,17 @@ a:focus-visible{outline:2px solid var(--hn-orange);outline-offset:2px;border-rad
 .site{font-size:var(--m);color:var(--meta)}
 .site a:hover{text-decoration:underline}
 .meta{font-size:var(--m);color:var(--meta);margin-top:var(--in);font-variant-numeric:tabular-nums;line-height:1.35}
-.meta .com{color:#3d3d37}.meta .nw{white-space:nowrap}
-.meta .newest{color:#000;text-decoration:underline;text-decoration-color:var(--hn-orange);text-decoration-thickness:2px;text-underline-offset:3px}
-.meta .flag{color:#000}
+.meta .com{color:var(--door)}.meta .nw{white-space:nowrap}
+.meta .newest{color:var(--ink);text-decoration:underline;text-decoration-color:var(--hn-orange);text-decoration-thickness:2px;text-underline-offset:3px}
+.meta .flag{color:var(--ink)}
 .more{display:inline-block;margin:calc(var(--section) - var(--between)) 0 0 calc(var(--gutter) + var(--arrow));font-size:var(--t);color:var(--ink);padding:4px 0}
 .end{border:0;border-top:2px solid var(--hn-orange);margin:var(--section) 0 0}
 footer{text-align:center;font-size:var(--m);color:var(--meta);padding:var(--section) 12px 0;line-height:1.6}
 footer .links a{color:var(--meta)}
 footer form{margin-top:18px;display:flex;gap:8px;justify-content:center;align-items:center;color:var(--meta)}
-footer input{font:14px Verdana,Geneva,sans-serif;width:22em;max-width:70vw;padding:4px 6px;border:1px solid #b8b8ae;background:#fff;color:#000;border-radius:0}
+footer input{font:14px var(--face);width:22em;max-width:70vw;height:34px;padding:4px 8px;border:1px solid var(--field-edge);background:var(--white);color:var(--ink);border-radius:0}
 footer input:focus-visible{outline:2px solid var(--hn-orange);outline-offset:1px}
-.note{margin-top:22px;font-size:11px;color:var(--rank)}
+.note{margin-top:24px;font-size:12px;color:var(--rank)}
 @media (max-width:750px){
   body{padding:0}
   .frame{width:100%}
