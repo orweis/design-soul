@@ -157,16 +157,16 @@ h4 { font-family: var(--font-body); font-weight: 800; font-size: var(--text-lg);
 .bar--months { background: var(--color-magenta); }
 .bar--up { background: var(--color-blue); }
 .bar--miles { background: var(--color-cyan); }
-.bars .tick { grid-row: 2; font-size: var(--text-xs); font-weight: 400; line-height: 1.25; padding-top: 10px; width: calc(var(--bar-w) + 20px); color: var(--color-ink-2); }
+.bars .tick { align-self: start; grid-row: 2; font-size: var(--text-xs); font-weight: 400; line-height: 1.25; padding-top: 10px; width: calc(var(--bar-w) + 20px); color: var(--color-ink-2); }
 .bars .tick b { display: block; font-weight: 800; color: var(--color-ink); font-size: var(--text-sm); }
 .bars { position: relative; }
 .bars::after { content: ""; position: absolute; left: -10px; right: -10px; top: var(--bar-h); border-top: var(--baseline); margin-top: -3px; }
 
 
 .dealist--c { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 72px; row-gap: 8px; }
-.deal--c { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name price" "car bars"; gap: 8px 24px; padding-top: 44px; align-items: end; }
+.deal--c { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name price" "car bars"; gap: 4px 24px; padding-top: 36px; align-items: end; }
 .deal + .deal--c, .deal--c + .deal--c { margin-top: 0; }
-.deal--c .deal__car { grid-area: car; width: 100%; max-width: 330px; margin-bottom: 40px; }
+.deal--c .deal__car { grid-area: car; width: 100%; max-width: 290px; margin-bottom: 40px; }
 .deal--c .deal__name { grid-area: name; }
 .deal--c .deal__price { grid-area: price; justify-items: end; }
 .deal--c .bars { grid-area: bars; }
@@ -177,7 +177,7 @@ h4 { font-family: var(--font-body); font-weight: 800; font-size: var(--text-lg);
 .deal--c .deal__name p { font-size: var(--text-xs); }
 .deal--c .deal__price { padding-bottom: 0; align-self: start; }
 .deal--c .price--row { font-size: 2.25rem; }
-.bars--c { --bar-h: 150px; --bar-w: 44px; column-gap: 26px; }
+.bars--c { --bar-h: 128px; --bar-w: 44px; column-gap: 26px; }
 .bars--c .tick { width: calc(var(--bar-w) + 26px); }
 
 /* beat 4: silent */
