@@ -48,6 +48,8 @@ The sentence only they say: "May you do good and not evil. May you find forgiven
 | Offset 96, size 4: SQLITE_VERSION_NUMBER; 3.55.0 → 3055000 (encoding X*1000000+Y*1000+Z, from the same spec) | fileformat2.html | 2026-12-10 |
 | Default page size 4096 bytes since 3.12.0 (used only for the section offsets 4096, 8192 …; the page does not state it as a claim) | sqlite.org/pragma.html | 2026-12-10 |
 | "Every valid SQLite database file begins with the following 16 bytes (in hex): 53 51 4c 69 74 65 20 66 6f 72 6d 61 74 20 33 00" | fileformat2.html §1.3.1 | 2026-12-10 |
+| `sqlite3 ex1.db` creates a new database named ex1.db; the shell is ended with the End-Of-File character, usually Control-D | sqlite.org/cli.html | 2026-12-10 |
+| Header is 100 bytes; page 1 holds the schema table root after it | fileformat2.html | 2026-12-10 |
 | "SQLite does not need to be installed before it is used" (paraphrased as "Nothing to install, configure or administer") | zeroconf.html | 2026-12-10 |
 | Opening paragraph, verbatim | sqlite.org home | 2026-12-10 |
 | "Think of SQLite not as a replacement for Oracle but as a replacement for fopen()" | about.html | 2026-12-10 |
@@ -125,22 +127,24 @@ Source sections cut or merged, and why:
 - Sponsors → beat 7, the ending.
 - New, from linked pages: fopen (about), testing (testing.html), most deployed (mostdeployed.html), blessing (different.html). All are pages the home already links to.
 
-### Beats
+### Beats (revised after fresh eyes, round 1)
+
+The draft's beats 6 and 7 are merged into one page and its silent band is cut. The trailing 3055000 repeat is cut. The page now has six pages and an end of file, at offsets 0 to 20480, with EOF at 24576. Every gutter now carries a third line naming what the page holds, so the address explains the frame as well as captioning it.
 
 | # | Sentence | Job | The idea here (motif state) | Figure | Emptiness | Ground | Density | View | Height | Hand-over |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 1 Once | orient | offset 0: the bytes introduced, labelled | `SQLite format 3\000` in mono, ~80px | below the release row, left two thirds, lower quarter | light | dense (link board right) | close | 1 | shared gutter line and hairline: "page 2, offset 4096" |
-| 2 | 2 Every day | show | page 2: the header anatomy applied to what it is (field / value) | the fopen sentence, large | right third beside the rows | light | open | medium | 1 | shared gutter |
-| 3 | 3 Because of that | prove | page 3: values under strain: 1 line against 590 | the 590-long bar, running off the right edge | above and below the bar | light | dense, compressed | close | 0.9 | hard cut |
-| 4 | 4 Until (TURN) | turn | page 4: the address now points outward: the list of where | wall of names ("Every Android device …") set large | left gutter column only | dark | dense | wide | 1.2 | the bytes start under the last name |
-| 5 | 5 Until finally (PEAK) | peak | the rule breaks: bytes full-bleed, no gutter, unaddressed | field of `53 51 4c 69 74 65 20 66 6f 72 6d 61 74 20 33 00` rows | a calm band in the middle holding one sentence | dark | dense to edges | wide | 1.3 | hard cut back to light |
-| 6 | 6 Ever since (SILENT) | return | one sentence, addressed again | "free to everyone to use for any purpose." | everything else: about 80% of the screen | light | silent | close | 0.8 | shared gutter |
-| 7 | 6 Ever since (ENDING) | return | the source's header: the blessing in mono, set as rows like offset 0; sponsors in one ruled row; release + Download again | the three lines of the blessing | right third | light | open | medium | 1.2 | into footer: "end of file" |
+| 1 | 1 Once | orient | offset 0 (the bytes), offset 96 (the release), offset 100 (the schema, i.e. the owner's paragraph) | `SQLite format 3\000` | right of the release and paragraph, inside the left column | white | dense (link board right) | close | 1 | shared gutter |
+| 2 | 2 Every day | show | page 2, "how you use it": a spec table with column heads, like the file format's own header table | the fopen sentence | right third | white | open | medium | 1 | shared gutter |
+| 3 | 3 Because of that | prove | page 3, "how it is tested": 1 square against 590, drawn to scale inside the column | the 590-square grid | below the grid, facts set by distance with no rules | white | dense | close | 1 | hard cut |
+| 4 | 4 Until (TURN) | turn | page 4, "where it is": three groups by kind (devices, software, "most") at three sizes, no rules | the four device lines at 40px | the gutter column | dark | dense, stepped | wide | 1.2 | bytes start under the list |
+| 5 | 5 Until finally (PEAK) | peak | page 5, offset 16384, "how many": the bytes run full-bleed, and only the band carries an address | the byte wall and the trillion sentence | the calm band | dark | densest | wide | 1.3 | hard cut back to white |
+| 6 | 6 Ever since | return | page 6, "who may use it": public domain sentence, the blessing in mono rows, sponsors at even optical size | the public-domain sentence, then the blessing | right third | white | open | medium | 1.1 | shared gutter |
+| 7 | 6 Ever since (ENDING) | return | end of file, offset 24576: `sqlite3 ex1.db` at the headline's size, the command that makes a new file beginning with the same 16 bytes; Ctrl-D, the end-of-file key that closes the shell; Download | `sqlite3 ex1.db` | around it, most of the screen | white | silent | close | 0.8 | footer |
 
-Turn is beat: 4 (third quarter starts; ground inverts, the gaze turns from your one file to the world).
-Peak is beat: 5 (between 0.55 and 0.75 of the page; the only full-bleed, the only unaddressed block).
-Silent beat: 6.
-First frame and last frame, as a pair: first, "offset 0 · 16 bytes · SQLite format 3\000 · what every database file begins with". Last, "the source's first lines · May you do good and not evil … · what the code begins with instead of a license". The file's header answered by the code's header.
+Turn is beat: 4.
+Peak is beat: 5.
+Silent beat: 7. The ending is now the quiet screen: one command and one button. The draft's separate silent band read as a hole and is cut.
+First frame and last frame, as a pair: first, `SQLite format 3\000` at offset 0, what every database file begins with. Last, `sqlite3 ex1.db` at end of file, the command that creates your own file with those bytes, closed by Ctrl-D. The page ends where the visitor's file begins.
 
 ### Space
 
