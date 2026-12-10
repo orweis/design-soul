@@ -84,6 +84,7 @@ b,strong{font-weight:600}
 .menu{display:none}
 
 /* ---------- the block: the page's one shape ---------- */
+.blk.bare{border-color:transparent;background:transparent !important;padding-left:0 !important;padding-right:0 !important}
 .blk{position:relative;border:var(--blk-border) solid var(--kc, var(--canvas-line));border-radius:var(--blk-r);background:var(--canvas-2)}
 .light .blk{background:var(--color-paper-2)}
 .blk-kind{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;color:var(--color-ink)}
@@ -122,9 +123,24 @@ h2{font-size:var(--size-head);line-height:1.08;letter-spacing:-0.02em;font-weigh
 .fig figcaption b{font-weight:600;color:var(--color-ink)}
 
 /* ---------- 1. Start ---------- */
-.start{padding-top:120px}
-.start h1{font-size:var(--size-display);line-height:1.02;letter-spacing:-0.03em;font-weight:600;max-width:11.5em}
-.start .lede{margin-top:var(--t2);font-size:20px;max-width:31em}
+
+.start{padding-top:96px;padding-bottom:40px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 620px;gap:48px;align-items:start}
+.flow{position:relative;width:620px;height:640px}
+.flow-wires{position:absolute;inset:0;width:620px;height:640px}
+.flow-wires path{fill:none;stroke:var(--wire-dark);stroke-width:2}
+.flow-wires path.lit{stroke:var(--live)}
+.flow ol{list-style:none;margin:0;padding:0}
+.fn,.leaf{position:absolute}
+.fn a{display:block;border:1.5px solid var(--kc,var(--canvas-line));border-radius:12px;background:var(--canvas-2);padding:10px 16px;text-decoration:none;color:var(--canvas-ink);height:64px}
+.fn a:hover{background:#17233A}
+.fn b{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600}
+.fn .sq{width:16px;height:16px;border-radius:5px;background:var(--kc)}
+.fn small{display:block;font-size:14px;color:var(--canvas-muted);margin-top:2px;padding-left:26px}
+.fn a.fn-start{height:44px;display:flex;align-items:center;justify-content:center;border-radius:999px;border-color:var(--live);font-weight:600;font-size:15px;padding:0}
+.leaf{width:140px;height:36px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--canvas-muted);border:1px dashed var(--canvas-line);border-radius:999px;white-space:nowrap}
+.start h1{font-size:var(--size-display);line-height:1.02;letter-spacing:-0.03em;font-weight:600;max-width:9.5em;margin-top:40px}
+.start .lede{margin-top:var(--t2);font-size:20px;max-width:26em}
 .start .acts{display:flex;gap:12px;margin-top:40px}
 .map{list-style:none;margin:0;padding:0;display:flex;align-items:center;flex-wrap:nowrap}
 .map li{display:flex;align-items:center}
@@ -161,41 +177,21 @@ h2{font-size:var(--size-head);line-height:1.08;letter-spacing:-0.02em;font-weigh
 .kinds .sq{width:14px;height:14px;border-radius:4px;background:var(--kc);transform:translateY(2px)}
 .kinds b{font-weight:600}
 .kinds span{color:var(--color-muted)}
-.why{margin-top:36px;padding-top:28px;border-top:1px solid var(--color-rule);display:grid;gap:10px;font-size:16px;color:var(--color-muted)}
+.why{margin-top:40px;display:grid;gap:10px;font-size:16px;color:var(--color-muted)}
 .why b{color:var(--color-ink);font-weight:600}
 .canvas .fig{margin-top:120px}
 .canvas .fig img{width:720px;max-width:100%}
 
 /* ---------- 4. Condition ---------- */
 .cond{padding:var(--t3) 0 150px}
-.cond .blk{padding:44px 48px 56px}
+.cond .blk{padding:44px 48px 48px}
 .cond h2{margin-top:24px;max-width:16em}
-.branches{position:relative;margin-top:28px}
-.branches svg.split{display:block;width:100%;height:110px}
-.branches svg path{fill:none;stroke:var(--wire);stroke-width:2;transition:stroke var(--dur-short)}
-.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-.opts input{position:absolute;opacity:0;pointer-events:none}
-.opts label{display:block;cursor:pointer;border:1.5px solid var(--color-rule);border-radius:12px;padding:16px 18px;font-weight:600;font-size:17px;background:var(--color-paper)}
-.opts label small{display:block;font-weight:400;color:var(--color-muted);font-size:14px;margin-top:4px}
-.opts label:hover{border-color:var(--color-muted)}
-.opts input:focus-visible + label{outline:2px solid var(--live-on-light);outline-offset:3px}
-.opts input:checked + label{border-color:var(--live-on-light);box-shadow:inset 0 0 0 1px var(--live-on-light)}
-.panels{margin-top:48px;min-height:220px}
-.panel{display:none;grid-template-columns:5fr 6fr;gap:64px}
-.panel p.say{font-size:24px;line-height:1.35;letter-spacing:-0.01em;max-width:22em}
-.panel .uc b{display:block;font-size:18px}
-.panel .uc p{color:var(--color-muted);margin-top:8px;max-width:30em}
-.panel .uc a{display:inline-block;margin-top:14px}
-.p-users{display:grid}
-.cond:has(.opts input:checked:not(#a-users)) .p-users{display:none}
-.cond:has(#a-users:checked) .p-users,
-.cond:has(#a-biz:checked) .p-biz,
-.cond:has(#a-partners:checked) .p-partners,
-.cond:has(#a-agents:checked) .p-agents{display:grid}
-.cond:has(#a-users:checked) .b-users,
-.cond:has(#a-biz:checked) .b-biz,
-.cond:has(#a-partners:checked) .b-partners,
-.cond:has(#a-agents:checked) .b-agents{stroke:var(--live-on-light);stroke-width:3}
+.cond svg.split{display:block;width:calc(100% - 300px);height:96px;margin-top:20px;overflow:visible}
+.cond svg.split path{fill:none;stroke:var(--wire);stroke-width:2}
+.ids{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
+.ids b{display:block;font-size:20px;padding-top:16px;border-top:3px solid var(--k-condition)}
+.ids p{color:var(--color-muted);font-size:16px;margin-top:10px}
+.ids a{display:inline-block;margin-top:14px;font-size:16px}
 
 /* ---------- 5. Action ---------- */
 .act{padding:var(--t3) 0 140px}
@@ -216,7 +212,7 @@ h2{font-size:var(--size-head);line-height:1.08;letter-spacing:-0.02em;font-weigh
 
 /* ---------- 6. Connector ---------- */
 .con{padding:var(--t3) 0 150px}
-.con .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px;align-items:start}
+.con .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:72px;align-items:start}
 .con .blk{padding:44px 48px 48px}
 .con h2{margin-top:24px;max-width:13em}
 .con .lede{margin-top:20px}
@@ -225,7 +221,7 @@ h2{font-size:var(--size-head);line-height:1.08;letter-spacing:-0.02em;font-weigh
 .con .uses b{display:block}
 .con .uses p{color:var(--color-muted);font-size:16px;margin-top:6px}
 .con .uses a{display:inline-block;margin-top:10px;font-size:16px}
-.con .side{padding-top:40px}
+.con .side{padding-top:44px}
 .con .num{font-variant-numeric:tabular-nums;font-size:var(--size-display);font-weight:600;letter-spacing:-0.03em;line-height:1;color:var(--color-ink)}
 .con .side p{color:var(--color-muted);margin-top:12px;max-width:18em}
 .con .fig{margin-top:56px}
@@ -244,15 +240,16 @@ h2{font-size:var(--size-head);line-height:1.08;letter-spacing:-0.02em;font-weigh
 .dev pre code{font:inherit}
 .dev pre{margin:0;padding:26px 28px 30px;font:15px/1.7 var(--font-mono);color:#DCE6F2;overflow-x:auto}
 .dev pre .c{color:#8193AA}.dev pre .s{color:#9FE6C0}.dev pre .t{color:#9CC2FF}.dev pre .a{color:#E9C46A}
-.fw{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+ .fw{margin-top:44px;display:grid;gap:14px}
+.fw div{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline}
 .fw h3{font-size:14px;font-weight:600;color:var(--color-muted)}
-.fw ul{list-style:none;margin:10px 0 0;padding:0;font-size:16px;line-height:1.9}
-.fw a{text-decoration:none}
-.fw a:hover{text-decoration:underline}
+.fw p{font-size:16px;line-height:1.6}
+.fw a{text-decoration:none;border-bottom:1px solid var(--color-rule)}
+.fw a:hover{border-bottom-color:currentColor}
 .fw-all{margin-top:28px;display:inline-block;font-size:16px}
 
 /* ---------- 8. silence ---------- */
-.hush{padding:200px 0 210px}
+.hush{padding:200px 0 180px}
 .hush blockquote{margin:0;max-width:18em;font-size:60px;line-height:1.08;letter-spacing:-0.025em;font-weight:500}
 .hush blockquote p::before{content:"“";}
 .hush blockquote p::after{content:"”";}
@@ -260,21 +257,21 @@ h2{font-size:var(--size-head);line-height:1.08;letter-spacing:-0.02em;font-weigh
 .hush .who img{height:26px;width:auto}
 
 /* ---------- 9. the voices (peak: no block, no wire) ---------- */
-.voices{padding:40px 0 120px;border-top:1px solid #18233A}
-.voices .top{display:flex;justify-content:space-between;align-items:end;gap:40px;padding-top:80px}
-.voices h2{font-size:var(--size-head)}
-.voices .field{margin-top:64px;columns:3;column-gap:56px}
-.q{break-inside:avoid;margin:0 0 64px}
-.q .mk{height:28px;display:flex;align-items:center}
-.q .mk img{max-height:26px;width:auto;max-width:140px}
-.q blockquote{margin:20px 0 0;font-size:18px;line-height:1.55;color:#DCE4EE}
-.q figcaption{margin-top:16px;font-size:15px;color:var(--canvas-muted)}
+.voices{padding:24px 0 120px}
+.voices h2{font-size:var(--size-head);margin-top:24px}
+.voices .field{margin-top:64px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px}
+.q{margin:0}
+.q .mk{height:30px;display:flex;align-items:center}
+.q .mk img{max-height:28px;width:auto;max-width:150px}
+.q blockquote{margin:24px 0 0;font-size:20px;line-height:1.5;color:var(--canvas-ink)}
+.q figcaption{margin-top:20px;font-size:15px;color:var(--canvas-muted)}
 .q figcaption b{color:var(--canvas-ink);font-weight:600;display:block}
-.q a{display:inline-block;margin-top:10px;font-size:15px;color:var(--live);text-decoration:none;border-bottom:1px solid currentColor}
-.q.big blockquote{font-size:24px;line-height:1.4;color:var(--canvas-ink)}
-.g2{display:flex;align-items:center;gap:20px;margin-top:24px;flex-wrap:wrap}
-.g2 img{height:96px;width:auto}
-.g2 a{margin-left:12px;font-size:16px;color:var(--live);text-decoration:none;border-bottom:1px solid currentColor}
+.q a{display:inline-block;margin-top:12px;font-size:15px;color:var(--live);text-decoration:none;border-bottom:1px solid currentColor}
+.voices .proof{margin-top:88px;display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
+.voices .proof > a{color:var(--live)}
+.g2{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.g2 img{height:72px;width:auto}
+.g2 a{margin-left:16px;font-size:16px;color:var(--live)}
 
 /* ---------- 10. End ---------- */
 .end{padding:var(--t3) 0 0}
@@ -304,6 +301,18 @@ footer .soc{display:flex;gap:18px;flex-wrap:wrap}
 
 /* ---------- phone ---------- */
 @media (max-width: 1100px){
+  .flow,.flow-wires{width:auto;height:auto}
+  .flow{margin-top:56px}
+  .flow-wires{display:none}
+  .flow ol{display:grid;gap:22px;justify-items:start}
+  .fn,.leaf{position:relative;left:auto !important;top:auto !important}
+  .fn{width:min(280px,100%) !important}
+  .fn + .fn::before,.leaf:first-of-type::before{content:"";position:absolute;left:28px;top:-23px;width:2px;height:22px;background:var(--wire-dark)}
+  .k-screen.fn::before{background:var(--live) !important}
+  .flow ol{grid-template-columns:repeat(2,max-content)}
+  .fn{grid-column:1 / -1}
+  .leaf{width:auto;padding:0 14px}
+
   :root{--gutter:32px;--size-display:56px;--size-head:36px;--t3:120px}
   .nav,.login,.hdr .hide-s{display:none}
   .menu{display:block;position:relative}
@@ -317,7 +326,10 @@ footer .soc{display:flex;gap:18px;flex-wrap:wrap}
   .canvas .fig{margin-top:0}
   .marks{grid-template-columns:1fr}
   .marks ul{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .voices .field{columns:2}
+  .voices .field{grid-template-columns:1fr;gap:56px}
+  .hero{grid-template-columns:1fr}
+  .ids{grid-template-columns:1fr 1fr}
+  .cond svg.split{display:none}
   footer .cols{grid-template-columns:1fr 1fr 1fr}
 }
 @media (max-width: 640px){
@@ -331,15 +343,13 @@ footer .soc{display:flex;gap:18px;flex-wrap:wrap}
   .start .lede,.end .lede{font-size:18px}
   .start .acts,.end .acts{flex-wrap:wrap}
   .map-wrap{overflow-x:auto;margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);scrollbar-width:none}
-  .map-1{margin-top:56px}
   .map a{padding:10px 12px;font-size:14px}
   .marks ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}
   .marks img{max-width:92px;max-height:24px}
   .canvas .blk,.cond .blk,.act .blk,.con .blk{padding:28px 22px 32px}
-  .branches svg.split{display:none}
-  .opts{grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-  .panel{grid-template-columns:1fr;gap:24px}
-  .panel p.say{font-size:20px}
+  .ids{grid-template-columns:1fr;gap:28px;margin-top:24px}
+  .end .map{flex-wrap:wrap;gap:8px}
+  .end .map li + li::before{display:none}
   .kinds li{grid-template-columns:22px 1fr}
   .kinds li span{grid-column:2}
   .methods{grid-template-columns:1fr}
@@ -348,8 +358,6 @@ footer .soc{display:flex;gap:18px;flex-wrap:wrap}
   .dev pre{font-size:13px;padding:20px}
   .hush{padding:110px 0}
   .hush blockquote{font-size:36px}
-  .voices .field{columns:1}
-  .voices .top{flex-direction:column;align-items:start}
   .end .blk{padding:36px 22px 0}
   .end .map{margin-top:56px}
   .g2 img{height:72px}
@@ -404,27 +412,34 @@ footer .soc{display:flex;gap:18px;flex-wrap:wrap}
 
 <!-- 1. Start -->
 <section class="dark start" id="start" aria-labelledby="h-start">
-  <div class="wrap">
-    <h1 id="h-start">Identity journeys for customers and AI agents</h1>
-    <p class="lede">Draw sign-up, login, MFA and SSO as one flow for your customers, partners and AI agents. Change it without touching your codebase.</p>
-    <div class="acts">
-      <a class="pill go" href="https://www.descope.com/sign-up">Sign up <span class="arr" aria-hidden="true">→</span></a>
-      <a class="pill ghost" href="https://www.youtube.com/@descope">Video overview <span class="arr" aria-hidden="true">→</span></a>
-    </div>
-    <nav class="map-1" aria-label="This page, as a flow">
-      <p class="map-cap">This page, as a flow</p>
-      <div class="map-wrap">
-      <ol class="map">
-        <li class="k-start"><a href="#start" data-port-out="start">Start</a></li>
-        <li class="k-screen"><a href="#canvas"><i class="sq"></i>Screen · Canvas</a></li>
-        <li class="k-condition"><a href="#who"><i class="sq"></i>Condition · Who</a></li>
-        <li class="k-action"><a href="#methods"><i class="sq"></i>Action · Method</a></li>
-        <li class="k-connector"><a href="#tools"><i class="sq"></i>Connector · Tools</a></li>
-        <li class="k-other"><a href="#code">In your app</a></li>
-        <li class="k-other"><a href="#voices">Customers</a></li>
-        <li class="k-end"><a href="#end">End</a></li>
-      </ol>
+  <div class="wrap hero">
+    <div class="hero-text">
+      <h1 id="h-start">Identity journeys for customers and AI agents</h1>
+      <p class="lede">Draw sign-up, login, MFA and SSO as one flow for your customers, partners and AI agents. Change it without touching your codebase.</p>
+      <div class="acts">
+        <a class="pill go" href="https://www.descope.com/sign-up">Sign up <span class="arr" aria-hidden="true">→</span></a>
+        <a class="pill ghost" href="https://www.youtube.com/@descope">Video overview <span class="arr" aria-hidden="true">→</span></a>
       </div>
+    </div>
+    <nav class="flow" aria-label="Sections of this page">
+      <svg class="flow-wires" viewBox="0 0 620 640" aria-hidden="true">
+        <path class="lit" d="M55 44 C55 76,180 64,180 96"/>
+        <path d="M180 160 C180 192,440 180,440 212"/>
+        <path d="M440 276 C440 306,70 306,70 336"/><path d="M440 276 C440 306,225 306,225 336"/><path d="M440 276 C440 306,380 306,380 336"/><path d="M440 276 C440 306,535 306,535 336"/>
+        <path d="M70 372 C70 406,240 406,240 440"/><path d="M225 372 C225 406,240 406,240 440"/><path d="M380 372 C380 406,240 406,240 440"/><path d="M535 372 C535 406,240 406,240 440"/>
+        <path d="M240 504 C240 536,460 524,460 556"/>
+      </svg>
+      <ol>
+        <li class="fn k-start" style="left:0;top:0;width:110px"><a href="#start" class="fn-start">Start</a></li>
+        <li class="fn k-screen" style="left:60px;top:96px;width:240px"><a href="#canvas"><b><i class="sq"></i>Screen</b><small>Draw the journey</small></a></li>
+        <li class="fn k-condition" style="left:300px;top:212px;width:280px"><a href="#who"><b><i class="sq"></i>Condition</b><small>Who is signing in?</small></a></li>
+        <li class="leaf" style="left:0;top:336px">Users</li>
+        <li class="leaf" style="left:155px;top:336px">Business customers</li>
+        <li class="leaf" style="left:310px;top:336px">Partners</li>
+        <li class="leaf" style="left:465px;top:336px">AI agents</li>
+        <li class="fn k-action" style="left:120px;top:440px;width:240px"><a href="#methods"><b><i class="sq"></i>Action</b><small>Sign-in method</small></a></li>
+        <li class="fn k-connector" style="left:330px;top:556px;width:260px"><a href="#tools" data-port-out="hero"><b><i class="sq"></i>Connector</b><small>Your tools</small></a></li>
+      </ol>
     </nav>
   </div>
 </section>
@@ -459,8 +474,8 @@ footer .soc{display:flex;gap:18px;flex-wrap:wrap}
 <!-- 3. Screen: the canvas -->
 <section class="light canvas" id="canvas" aria-labelledby="h-canvas">
   <div class="wrap">
-    <div class="blk k-screen" data-in="0.18" data-out="0.82">
-      <span class="port in" style="left:18%"></span>
+    <div class="blk bare k-screen">
+      <span class="port in" style="left:70%"></span>
       <div class="blk-kind"><span class="sq"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="2.5" width="11" height="9" rx="1.5" fill="none" stroke="#FBFCFD" stroke-width="1.6"/></svg></span>Screen <span class="no">01</span></div>
       <h2 id="h-canvas">Draw the journey. The flow is the orchestration.</h2>
       <p class="lede">Add signup, login, MFA, SSO, step-up and a whole lot more by joining blocks on one canvas. The same flow governs the screens your users see and the logic behind them.</p>
@@ -476,7 +491,7 @@ footer .soc{display:flex;gap:18px;flex-wrap:wrap}
         <div><b>Future-proof.</b> Change user journeys without redeploying your app.</div>
       </div>
       <p style="margin-top:28px"><a class="more" href="https://www.descope.com/flows">Explore Descope Flows</a></p>
-      <span class="port out" style="left:82%"></span>
+      <span class="port out" style="left:40%"></span>
     </div>
     <figure class="fig">
       <img src="assets/Bot_check_-_dark__-_720x540_PNG.png" width="720" height="540" alt="The Descope flow editor: an OAuth Service action wired to a Check for bot attacks condition, with the add-block menu open showing Screen, Action, Condition and Connector.">
@@ -492,38 +507,18 @@ footer .soc{display:flex;gap:18px;flex-wrap:wrap}
       <span class="port in" style="left:62%"></span>
       <div class="blk-kind"><span class="sq"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V7M7 7L2.5 2.5M7 7l4.5-4.5M1.8 5V1.8H5M12.2 5V1.8H9" fill="none" stroke="#FBFCFD" stroke-width="1.6"/></svg></span>Condition <span class="no">02</span></div>
       <h2 id="h-who">One platform for all your external identities. Who is signing in?</h2>
-      <div class="branches">
-        <svg class="split" viewBox="0 0 1240 110" preserveAspectRatio="none" aria-hidden="true">
-          <path class="b-users" vector-effect="non-scaling-stroke" d="M760 0 C 760 70, 140 40, 140 110"/>
-          <path class="b-biz" vector-effect="non-scaling-stroke" d="M760 0 C 760 70, 460 40, 460 110"/>
-          <path class="b-partners" vector-effect="non-scaling-stroke" d="M760 0 C 760 70, 780 40, 780 110"/>
-          <path class="b-agents" vector-effect="non-scaling-stroke" d="M760 0 C 760 70, 1100 40, 1100 110"/>
-        </svg>
-        <div class="opts" role="radiogroup" aria-label="Who is signing in?">
-          <div><input type="radio" name="aud" id="a-users" checked><label for="a-users">Users<small>B2C apps</small></label></div>
-          <div><input type="radio" name="aud" id="a-biz"><label for="a-biz">Business customers<small>B2B apps</small></label></div>
-          <div><input type="radio" name="aud" id="a-partners"><label for="a-partners">Partners<small>federation</small></label></div>
-          <div><input type="radio" name="aud" id="a-agents"><label for="a-agents">AI agents / MCP servers<small>agentic identity</small></label></div>
-        </div>
-      </div>
-      <div class="panels">
-        <div class="panel p-users">
-          <p class="say">Simplify onboarding, improve conversions, and experiment with auth flows to meet the evolving needs of your external users.</p>
-          <div class="uc"><b>B2C CIAM</b><p>Improve onboarding and boost conversions with passwordless auth, A/B testing, anonymous user tracking, and more.</p><a class="more" href="https://www.descope.com/use-cases/b2c-apps">Learn more</a></div>
-        </div>
-        <div class="panel p-biz">
-          <p class="say">Confidently meet B2B enterprise requirements across authentication, SSO, delegated admin, fine-grained access, and auditability.</p>
-          <div class="uc"><b>B2B CIAM</b><p>Get enterprise-ready with self-service SSO and SCIM setup, seamless SSO migration, multi-tenancy, delegated admin, and FGA.</p><a class="more" href="https://www.descope.com/use-cases/b2b-apps">Learn more</a></div>
-        </div>
-        <div class="panel p-partners">
-          <p class="say">Eliminate identity silos by providing unified, tenant-aware IAM across web, mobile, partner, and third-party apps while connecting with any number of identity providers.</p>
-          <div class="uc"><b>Identity federation</b><p>Achieve a 360 customer view by unifying identities across multiple apps and identity providers in real-time.</p><a class="more" href="https://www.descope.com/use-cases/identity-federation">Learn more</a></div>
-        </div>
-        <div class="panel p-agents">
-          <p class="say">Build and deploy AI agents and MCP servers on secure identity infrastructure that offloads authorization, scope-based access control, consent and token management, DCR security, and more.</p>
-          <div class="uc"><b>Agentic identity</b><p>Build secure MCP servers and AI agents with standards-based identity infrastructure: auth, consent, credential management, and more.</p><a class="more" href="https://www.descope.com/use-cases/ai">Learn more</a></div>
-        </div>
-      </div>
+      <svg class="split" viewBox="0 0 1240 96" preserveAspectRatio="none" aria-hidden="true">
+        <path vector-effect="non-scaling-stroke" d="M768 0 C 768 60, 0 36, 0 96"/>
+        <path vector-effect="non-scaling-stroke" d="M768 0 C 768 60, 328 36, 328 96"/>
+        <path vector-effect="non-scaling-stroke" d="M768 0 C 768 60, 656 36, 656 96"/>
+        <path vector-effect="non-scaling-stroke" d="M768 0 C 768 60, 984 36, 984 96"/>
+      </svg>
+      <ul class="ids">
+        <li><b>Users</b><p>Simplify onboarding, improve conversions, and experiment with auth flows to meet the evolving needs of your external users.</p><a class="more" href="https://www.descope.com/use-cases/b2c-apps">B2C CIAM</a></li>
+        <li><b>Business customers</b><p>Confidently meet B2B enterprise requirements across authentication, SSO, delegated admin, fine-grained access, and auditability.</p><a class="more" href="https://www.descope.com/use-cases/b2b-apps">B2B CIAM</a></li>
+        <li><b>Partners</b><p>Eliminate identity silos by providing unified, tenant-aware IAM across web, mobile, partner, and third-party apps while connecting with any number of identity providers.</p><a class="more" href="https://www.descope.com/use-cases/identity-federation">Identity federation</a></li>
+        <li><b>AI agents / MCP servers</b><p>Build and deploy AI agents and MCP servers on our secure identity infrastructure that offloads authorization, scope-based access control, consent and token management, DCR security, and more.</p><a class="more" href="https://www.descope.com/use-cases/ai">Agentic identity</a></li>
+      </ul>
       <span class="port out" style="left:62%"></span>
     </div>
   </div>
@@ -545,10 +540,10 @@ footer .soc{display:flex;gap:18px;flex-wrap:wrap}
       <div class="blk-kind"><span class="sq"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M8 1L3 8h4l-1 5 5-7H7l1-5z" fill="#FBFCFD"/></svg></span>Action <span class="no">03</span> · choose a method</div>
       <ul class="methods">
         <li><a href="https://www.descope.com/use-cases/magic-links"><b>Magic links</b><i>Take me there</i><span>One-click signup and login over email or SMS.</span></a></li>
-        <li class="on"><a href="https://www.descope.com/use-cases/passkeys"><b>Passkeys</b><i>Take me there</i><span>Let users log in the same way they unlock their device.</span></a></li>
+        <li><a href="https://www.descope.com/use-cases/passkeys"><b>Passkeys</b><i>Take me there</i><span>Let users log in the same way they unlock their device.</span></a></li>
         <li><a href="https://www.descope.com/use-cases/oauth-social-logins"><b>Social login</b><i>Take me there</i><span>Google, LinkedIn, GitHub, and others.</span></a></li>
         <li><a href="https://www.descope.com/use-cases/one-tap"><b>One Tap</b><i>Take me there</i><span>Frictionless auth to improve conversions.</span></a></li>
-        <li><a href="https://www.descope.com/use-cases/otp"><b>One-time passwords</b><i>Learn more</i><span>Quick login with codes over email and SMS.</span></a></li>
+        <li><a href="https://www.descope.com/use-cases/otp"><b>One-time passwords</b><i>Take me there</i><span>Quick login with codes over email and SMS.</span></a></li>
         <li><a href="https://www.descope.com/use-cases/sso"><b>Single sign-on</b><i>Take me there</i><span>SAML / OIDC SSO and tenant configuration for B2B.</span></a></li>
         <li><a href="https://www.descope.com/use-cases/oidc"><b>OpenID Connect</b><i>Take me there</i><span>Add Descope as a federated IdP to augment existing logins.</span></a></li>
         <li><a href="https://www.descope.com/use-cases/biometrics"><b>Biometrics</b><i>Take me there</i><span>FIDO-based biometrics native to your users’ devices.</span></a></li>
@@ -562,9 +557,13 @@ footer .soc{display:flex;gap:18px;flex-wrap:wrap}
 </section>
 
 <!-- 6. Connector: your tools -->
-<section class="light tint con" id="tools" aria-labelledby="h-tools">
+<section class="light con" id="tools" aria-labelledby="h-tools">
   <div class="wrap">
-    <div class="blk k-connector">
+    <div class="side">
+      <p class="num">50+</p>
+      <p>third-party tools to orchestrate across, with just-in-time provisioning and data syncs.</p>
+    </div>
+    <div class="blk bare k-connector">
       <span class="port in" style="left:22%"></span>
       <div class="blk-kind"><span class="sq"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2h4v3h3v4H9v3H5V9H2V5h3z" fill="none" stroke="#FBFCFD" stroke-width="1.5"/></svg></span>Connector <span class="no">04</span></div>
       <h2 id="h-tools">We play well with others</h2>
@@ -579,10 +578,6 @@ footer .soc{display:flex;gap:18px;flex-wrap:wrap}
       </div>
       <span class="port out" style="left:22%"></span>
     </div>
-    <div class="side">
-      <p class="num">50+</p>
-      <p>third-party tools to orchestrate across, with just-in-time provisioning and data syncs.</p>
-    </div>
   </div>
 </section>
 
@@ -590,7 +585,8 @@ footer .soc{display:flex;gap:18px;flex-wrap:wrap}
 <section class="light dev" id="code" aria-labelledby="h-code">
   <div class="wrap">
     <div>
-      <h2 id="h-code">Auth that meets devs where they are</h2>
+      <div class="blk-kind" style="--kc:var(--live-on-light)"><span class="sq" style="background:var(--color-ink)"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 4L2 7l3 3M9 4l3 3-3 3" fill="none" stroke="#FBFCFD" stroke-width="1.6"/></svg></span>In your app <span class="no">05</span></div>
+      <h2 id="h-code" style="margin-top:24px">Auth that meets devs where they are</h2>
       <p class="lede">Code as much (or little) as you want. Your choice: no-code workflows, SDKs / APIs, and everything in between.</p>
       <ul class="ways">
         <li><b>Descope Flows</b><q>I want to go live with Descope in the fastest and easiest way possible.</q><a class="more" href="https://docs.descope.com/build/guides/gettingstarted/">Quick start</a></li>
@@ -611,12 +607,7 @@ footer .soc{display:flex;gap:18px;flex-wrap:wrap}
   <span class="a">onError</span>={(e) =&gt; console.log(<span class="s">'Could not log in'</span>)}
 /&gt;</code></pre>
       </div>
-      <div class="fw">
-        <div><h3>Frontend</h3><ul><li><a href="https://www.descope.com/use-cases/react">React</a></li><li><a href="https://github.com/descope/descope-js/tree/main/packages/sdks/nextjs-sdk">Next.js</a></li><li><a href="https://github.com/descope/descope-js/tree/main/packages/sdks/vue-sdk">Vue.js</a></li><li><a href="https://www.npmjs.com/package/@descope/web-js-sdk">Javascript</a></li><li><a href="https://github.com/descope/descope-js/tree/main/packages/sdks/angular-sdk">Angular</a></li></ul></div>
-        <div><h3>Backend</h3><ul><li><a href="https://github.com/descope/python-sdk">Python</a></li><li><a href="https://github.com/descope/node-sdk">Node.js</a></li><li><a href="https://github.com/descope/descope-java">Java</a></li><li><a href="https://github.com/descope/descope-dotnet">.NET</a></li><li><a href="https://github.com/descope/go-sdk">Go</a></li><li><a href="https://github.com/descope/descope-php">PHP</a></li><li><a href="https://github.com/descope/descope-ruby-sdk">Ruby</a></li></ul></div>
-        <div><h3>Mobile</h3><ul><li><a href="https://github.com/descope/descope-kotlin">Kotlin</a></li><li><a href="https://github.com/descope/swift-sdk">Swift</a></li><li><a href="https://github.com/descope/descope-react-native">React Native</a></li><li><a href="https://github.com/descope/descope-flutter">Flutter</a></li></ul></div>
-        <div><h3>Other frameworks</h3><ul><li><a href="https://docs.descope.com/web-development-platforms/setup-guides/webflow">Webflow</a></li><li><a href="https://github.com/descope/passport-descope">Passport.js</a></li><li><a href="https://authjs.dev/reference/core/providers/descope">Auth.js</a></li><li><a href="https://github.com/descope/django-descope">Django</a></li></ul></div>
-      </div>
+      <div class="fw"><div><h3>Frontend</h3><p><a href="https://www.descope.com/use-cases/react">React</a>, <a href="https://github.com/descope/descope-js/tree/main/packages/sdks/nextjs-sdk">Next.js</a>, <a href="https://github.com/descope/descope-js/tree/main/packages/sdks/vue-sdk">Vue.js</a>, <a href="https://www.npmjs.com/package/@descope/web-js-sdk">Javascript</a>, <a href="https://github.com/descope/descope-js/tree/main/packages/sdks/angular-sdk">Angular</a></p></div><div><h3>Backend</h3><p><a href="https://github.com/descope/python-sdk">Python</a>, <a href="https://github.com/descope/node-sdk">Node.js</a>, <a href="https://github.com/descope/descope-java">Java</a>, <a href="https://github.com/descope/descope-dotnet">.NET</a>, <a href="https://github.com/descope/go-sdk">Go</a>, <a href="https://github.com/descope/descope-php">PHP</a>, <a href="https://github.com/descope/descope-ruby-sdk">Ruby</a></p></div><div><h3>Mobile</h3><p><a href="https://github.com/descope/descope-kotlin">Kotlin</a>, <a href="https://github.com/descope/swift-sdk">Swift</a>, <a href="https://github.com/descope/descope-react-native">React Native</a>, <a href="https://github.com/descope/descope-flutter">Flutter</a></p></div><div><h3>Other frameworks</h3><p><a href="https://docs.descope.com/web-development-platforms/setup-guides/webflow">Webflow</a>, <a href="https://github.com/descope/passport-descope">Passport.js</a>, <a href="https://authjs.dev/reference/core/providers/descope">Auth.js</a>, <a href="https://github.com/descope/django-descope">Django</a></p></div></div>
       <a class="more fw-all" href="https://github.com/descope">View all frameworks</a>
     </div>
   </div>
@@ -633,8 +624,15 @@ footer .soc{display:flex;gap:18px;flex-wrap:wrap}
 <!-- 9. the voices: the peak -->
 <section class="dark voices" id="voices" aria-labelledby="h-voices">
   <div class="wrap">
-    <div class="top">
-      <h2 id="h-voices">What our customers say</h2>
+    <div class="blk-kind" style="--kc:var(--live)"><span class="sq" style="background:var(--canvas-line)"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 3h10v6H6l-3 3V9H2z" fill="none" stroke="#FBFCFD" stroke-width="1.5"/></svg></span>Customers <span class="no">06</span></div>
+    <h2 id="h-voices">What our customers say</h2>
+    <div class="field">
+      <figure class="q"><div class="mk"><img src="assets/GoFundMe_Logo_White_Website_New.svg" alt="GoFundMe"></div><blockquote>“Moving to Descope has been a game-changer for our engineering and product teams. The building-block nature of their platform helps us go live and iterate quickly on identity journeys, helping us provide frictionless and omnichannel user experiences while saving developer time.”</blockquote><figcaption><b>Arnie Katz</b>Chief Product and Technology Officer</figcaption><a href="https://www.descope.com/customers/gofundme">Read case study</a></figure>
+      <figure class="q"><div class="mk"><img src="assets/Linktree_Logo_White_SVG_Website.svg" alt="Linktree"></div><blockquote>“We were skeptical about Descope Flows at first. Many dev-focused tools can limit velocity for more experienced teams. But when we saw how fast it can move, without any unnecessary hand-holding, we were fully bought in.”</blockquote><figcaption><b>Zachary Lin</b>Senior Software Developer</figcaption><a href="https://www.descope.com/customers/linktree">Read case study</a></figure>
+      <figure class="q"><div class="mk"><img src="assets/Branch_insurance_logo_website.svg" alt="Branch"></div><blockquote>“Visualizing the user journey as a workflow enables us to audit and modify the registration and authentication journey without making significant code changes.”</blockquote><figcaption><b>Arkadiy Goykhberg</b>CISO</figcaption><a href="https://www.descope.com/customers/branch">Read case study</a></figure>
+    </div>
+    <div class="proof">
+      <a class="more" href="https://www.descope.com/customers">All customer stories</a>
       <div class="g2">
         <img src="assets/G2_Spring_2026_Leader_Website.svg" alt="G2 Leader, Spring 2026">
         <img src="assets/G2_Spring_2026_Leader_Small_Business_Website.svg" alt="G2 Leader, Small Business, Spring 2026">
@@ -642,20 +640,9 @@ footer .soc{display:flex;gap:18px;flex-wrap:wrap}
         <img src="assets/G2_Spring_2026_High_Performer_Website.svg" alt="G2 High Performer, Spring 2026">
         <img src="assets/G2_Spring_2026_Best_Support_Website.svg" alt="G2 Best Support, Spring 2026">
         <img src="assets/G2_Users_Love_Us.svg" alt="G2 Users Love Us">
+        <a class="more" href="https://www.g2.com/products/descope/reviews">Read our reviews on G2</a>
       </div>
     </div>
-    <div class="field">
-      <figure class="q big"><div class="mk"><img src="assets/GoFundMe_Logo_White_Website_New.svg" alt="GoFundMe"></div><blockquote>“Moving to Descope has been a game-changer for our engineering and product teams. The building-block nature of their platform helps us go live and iterate quickly on identity journeys, helping us provide frictionless and omnichannel user experiences while saving developer time.”</blockquote><figcaption><b>Arnie Katz</b>Chief Product and Technology Officer</figcaption><a href="https://www.descope.com/customers/gofundme">Read case study</a></figure>
-      <figure class="q"><div class="mk"><img src="assets/Databricks_logo_white_SVG.svg" alt="Databricks"></div><blockquote>“Descope has been a great partner to our IAM team. We appreciate the simplicity of their product, the speed of innovation, and their active and responsive support. Whenever we launch a new application or user portal for external stakeholders, Descope is now the default auth provider in our minds.”</blockquote><figcaption><b>Naveen Zutshi</b>CIO</figcaption><a href="https://www.descope.com/customers/databricks">Read case study</a></figure>
-      <figure class="q"><div class="mk"><img src="assets/Linktree_Logo_White_SVG_Website.svg" alt="Linktree"></div><blockquote>“We were skeptical about Descope Flows at first. Many dev-focused tools can limit velocity for more experienced teams. But when we saw how fast it can move, without any unnecessary hand-holding, we were fully bought in.”</blockquote><figcaption><b>Zachary Lin</b>Senior Software Developer</figcaption><a href="https://www.descope.com/customers/linktree">Read case study</a></figure>
-      <figure class="q"><div class="mk"><img src="assets/GoodRx_Logo_White_SVG.svg" alt="GoodRx"></div><blockquote>“Whether it’s easily adopting passwordless methods like One Tap, adding risk-based MFA, or unifying identity flows across web and mobile apps, Descope provides workflow-based building blocks to help us achieve these goals much faster than before.”</blockquote><figcaption><b>Nitin Shingate</b>CTO</figcaption><a href="https://www.descope.com/customers/goodrx">Read case study</a></figure>
-      <figure class="q big"><div class="mk"><img src="assets/Navan_Logo_White_SVG.svg" alt="Navan"></div><blockquote>“Partnering with Descope has helped Navan enhance both our user onboarding experience and security posture. The flexible nature of Descope Flows enables us to adapt better to changing business or security needs without burdening our developers.”</blockquote><figcaption><b>Ofer Ben-David</b>EVP Engineering</figcaption><a href="https://www.descope.com/customers/navan">Read case study</a></figure>
-      <figure class="q"><div class="mk"><img src="assets/bwell_logo_white_SVG.svg" alt="b.well Connected Health"></div><blockquote>“I’d like to thank the Descope team for this winning partnership. They’ve completely changed how our engineering team thinks about and does auth in our applications today.”</blockquote><figcaption><b>Ross Hosman</b>Chief Information Security Officer</figcaption><a href="https://www.descope.com/customers/bwell-connected-health">Read case study</a></figure>
-      <figure class="q"><div class="mk"><img src="assets/6Sense_Logo_White_SVG.svg" alt="6sense"></div><blockquote>“Descope satisfied our requirement for sophisticated multi-tenancy with support for complex, per-tenant configurations. The ability to define roles and permissions for each tenant, while delegating role creation to tenant admins, proved invaluable.”</blockquote><figcaption><b>Bryan Wise</b>CIO</figcaption><a href="https://www.descope.com/customers/6sense">Read case study</a></figure>
-      <figure class="q"><div class="mk"><img src="assets/You.com_Logo_SVG_1.svg" alt="You.com"></div><blockquote>“We love Descope SSO flows from a CX standpoint. A customer we onboarded just told us it was the fastest implementation ever. It usually takes weeks but we were done in 15 minutes - small talk included!”</blockquote><figcaption><b>David Li</b>Senior Software Engineer</figcaption><a href="https://www.descope.com/customers/you-com">Read case study</a></figure>
-      <figure class="q big"><div class="mk"><img src="assets/Branch_insurance_logo_website.svg" alt="Branch"></div><blockquote>“Visualizing the user journey as a workflow enables us to audit and modify the registration and authentication journey without making significant code changes.”</blockquote><figcaption><b>Arkadiy Goykhberg</b>CISO</figcaption><a href="https://www.descope.com/customers/branch">Read case study</a></figure>
-    </div>
-    <p><a class="more" style="color:var(--live)" href="https://www.g2.com/products/descope/reviews">Read our reviews on G2</a></p>
     <span data-port-out aria-hidden="true" style="display:block;width:2px;height:1px;margin:40px 0 0 calc(12% + 2px)"></span>
   </div>
 </section>

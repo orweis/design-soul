@@ -230,7 +230,37 @@ Self-check, read cold (not evidence; fresh eyes not run):
 
 | Round | Their word | Three changes | Thing to protect | What I did |
 |---|---|---|---|---|
-| 1 | not run, packet ready (`design-soul-4/critique/`) | | | |
+| 1 | composed (overall 7; old vs new: much better) | 1. Make frames 6 and 7 one figure: revocation graph beside the silent sentence, the remove control on the member edge, the check answer under resource:readme; delete the "Try it" row and far-right button. 2. Fold the three-column feature row into the hub drawing (a datastore leg, the performance note by the API names, Apache-2.0 and Run locally) and redraw the authzed fan so it is not a second hub-and-spokes. 3. OpenAI quote full width as the one exception, Reddit/Matillion/Redpanda in one row of three, Turo beside AuthZed Cloud in the ways table, remove the duplicate ChatGPT link. Also: unify the use-case unit order, footer link wrapping, "$2/hr" orphan, four lines read as maker's notes, the hero's dangling line. | the user:emilia → team:eng → resource:readme path wherever it appears | See "Revision 1" below |
+
+### Revision 1 (after round 1)
+
+Draft captures copied to `design-soul-4/draft/` first.
+
+Score changes first: beats 5 and 6 merged into one beat (turn and peak in one screen, as score.md allows; the silent beat is now the 64px sentence that the figure stands beside, not a screen of its own). Beat 7's fan removed (it repeated beat 3's hub). Turo's quotation moved from beat 7 to beat 10 as evidence for AuthZed Cloud. The proof beat now has one exception (OpenAI) and three equals.
+
+Changed on the page:
+- First screen first: the line that ran down from resource:readme past the answer and stopped in nothing is gone; `view → HAS_PERMISSION` now sits directly under the node, as it does in the peak.
+- Peak: one figure on the lighter band. Left: "Take someone's access away, and the very next check knows." with the ZedToken paragraph. Right: the same vertical emilia → team:eng → readme drawing as the opening (protected thing: same ids, pills, gradient, coordinates), with a "cut member" control sitting on the member edge itself. Clicking it dashes that edge, greys the path, turns the answer under resource:readme to NO_PERMISSION and writes the DELETE / written_at / at_least_as_fresh / NO_PERMISSION log beneath. "Restore member" puts it back. Labelled "Example" above the drawing.
+- SpiceDB beat: the three-column feature row is deleted. The hub drawing grew a third leg down to "in-memory, Spanner, CockroachDB, PostgreSQL or MySQL" (the owner's spicedb page list). One caption under it carries the owner's "Define permissions once; enforce them everywhere", the three API names, "most optimized production deployments achieve sub-25ms permission checks at millions of queries per second" (the owner's wording, qualifier kept), "SpiceDB is Apache-2.0" and Run it locally.
+- Managed beat: the authzed fan is gone; the six duties are a plain two-column list.
+- Proof: OpenAI full width at 36px with its case-study link; Reddit, Matillion and Redpanda in one row of three. The duplicate ChatGPT link at the end of the use cases is removed.
+- Ways table: Turo's quotation sits as a row under AuthZed Cloud; "$2/hr" no longer orphaned (non-breaking space).
+- Use cases: every unit now reads path, then title, then line, in both columns.
+- Footer: link line-height 1.35 with 10px between items, so a wrapped link reads as one.
+- Maker's-note lines rewritten as visitor labels: "(10 Dec 2026)" → "on 10 Dec 2026" (the date stays: a changing number keeps its date); "Pricing as listed on…" → "Prices as of 10 December 2026."; "The ids are examples." → "Example names, real shapes."; "An example, played in your browser." → the plain label "Example" above the drawing.
+- Phone: the closed menu panel is now display:none (Hallmark had found a 7px overflow at 375 from it).
+
+Declined, in writing:
+- The old page's gradient headline ("for the AI Era" in the brand gradient), which the critic counted as lost: the skill's colour rule forbids gradient on type, and the gradient here has one meaning (a path that grants access). Kept as a loss, noted.
+- The old "FULLY MANAGED" video panel: I have no access to the video file as a usable asset and did not capture it; not restored.
+- The old "Collaborate / Govern / Query" three-way split of use cases: my two groups (For AI / For the product you already have) do that job; not restored.
+- The careers slab at full size: kept as one line in the ending, so the ending stays the answer to the opening rather than a second closing band.
+- Folding the topology's right-aligned service labels onto fewer left edges: the labels end at the edges they feed; frame 3's 7 edges are the tuple's anatomy labels. Left as they are.
+
+| Run | What the squint showed | What the strip showed | What changed |
+|---|---|---|---|
+| R1 | Unchanged figure: headline, then the path (quiet rectangle 0.18, consolidation 0.23) | 11.3 screens, 10 sections (was 12.4 / 11); no flagged gaps (was two); density range 0.15 (was 0.11); worst left edges still frame 3 (7); frames 6–7 now one figure on the lighter band | as listed above |
+
 
 ## 8. Finish and summary
 
@@ -243,6 +273,6 @@ The idea in one sentence: Access is a path through relationships, so the page dr
 Rules: shape, the edge between typed nodes; behaviour, things connect and a check lights its path; limit, Inter and JetBrains Mono, mono only for what SpiceDB prints, no cards, glow, icons, eyebrows or gradient text; signal, the brand gradient means "this path grants access", grey dashed means removed; voice, an engineer telling another engineer what happens, answer first.
 Story: the six sentences in section 4. Turn at beat 5 (the thing held back: taking access away), peak at beat 6 (the one thing the visitor can work).
 Kept, cut or merged: see the Keep table and the cut list in section 4. The AI section and the use-case grid were merged into one list of eight paths; the managed-cloud benefits compressed into one fan; five quotation bands into one proof block; pricing moved below the ending.
-What fresh eyes said, and what changed: not run, packet ready.
+What fresh eyes said, and what changed: round 1 said "composed", overall 7, much better than the old page; protect the emilia path. All three changes made (peak as one figure with the control on the edge; triplet folded into the hub and the fan removed; one exception among the quotations, Turo moved to Cloud, duplicate link removed), plus the smaller faults. Declined: gradient type, the video panel, the old three-way use-case split, a full careers slab. A second critic has not yet seen the revision.
 Made pictures and their prompts: none.
-Not checked, placeholders, and what I am unsure of: no fresh eyes yet; Hallmark lint not re-run after the last two small fixes; contrast measured by eye and from hex values, not with a tool; keyboard order not walked; the nav's dropdown menus on the old site were flattened to single links (Platform → AuthZed Cloud, Deploy → Pricing, Resources → Learn), which loses their sub-items except via the footer; the ids user:aiko, folder:handbook, org:acme, tenant:acme, legacy_acl are my examples; the Playground capture shows its default sample schema, not a customer's.
+Not checked, placeholders, and what I am unsure of: second critic not yet run; Hallmark lint run 3 was before the last two small fixes (closed-menu overflow, band spacing); contrast measured by eye and from hex values, not with a tool; keyboard order not walked; the nav's dropdown menus on the old site were flattened to single links (Platform → AuthZed Cloud, Deploy → Pricing, Resources → Learn), which loses their sub-items except via the footer; the ids user:aiko, folder:handbook, org:acme, tenant:acme, legacy_acl are my examples; the Playground capture shows its default sample schema, not a customer's.

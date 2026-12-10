@@ -13,7 +13,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<p class="notice"><span>New: A CISO’s benchmark for authorization maturity.</span> <a href="https://www.cerbos.dev/">Download the ebook</a></p>
+<p class="notice"><span class="long">New: A CISO’s benchmark for authorization maturity.</span><span class="short">New: CISO’s authorization benchmark.</span> <a href="https://www.cerbos.dev/">Download the ebook</a></p>
 
 <header class="nav">
   <a class="brand" href="https://www.cerbos.dev/"><img src="assets/wordmark.svg" alt="Cerbos" width="127" height="37"></a>
@@ -48,13 +48,15 @@
 <!-- 1 · ONCE: the gate introduced -->
 <section class="lane open" aria-labelledby="h-open">
   <div class="gate" aria-hidden="true"></div>
-  <img class="mark" src="assets/mascot-tile.svg" alt="The Cerbos mascot, standing in the gate between identities and actions" width="128" height="128">
+  <img class="mark" src="assets/mascot-tile.svg" alt="The Cerbos mascot, standing in the gate between identities and actions" width="152" height="152">
   <div class="head">
     <p class="kicker">Authorization management platform</p>
     <h1 id="h-open">Authorize every identity.<br>Govern every action.</h1>
     <p class="lede">Enforce fine-grained, contextual, and continuous authorization across applications, gateways, workloads, and AI agents.</p>
   </div>
-  <ol class="checks" aria-label="Three requests and their answers, as an example">
+  <p class="whoside">Your IdP says who.<br>Your IGA gives roles.<br>Cerbos decides<br>what they do.</p>
+  <p class="excap">Three example requests, three answers:</p>
+  <ol class="checks" aria-label="Three example requests and their answers">
     <li class="allow"><span class="who">Customer</span><span class="wire"></span><span class="what"><b>Account</b> view</span><span class="fx">allowed</span></li>
     <li class="allow"><span class="who">Auditor</span><span class="wire"></span><span class="what"><b>Report</b> publish</span><span class="fx">allowed</span></li>
     <li class="deny"><span class="who">AI agent</span><span class="wire"></span><span class="what"><b>Transfer</b> approve</span><span class="fx">denied</span></li>
@@ -63,8 +65,6 @@
     <a class="btn" href="https://www.cerbos.dev/">Book a demo</a>
     <a class="btn ghost" href="https://hub.cerbos.cloud/">Try Cerbos</a>
   </div>
-  <p class="excap">Three example requests, three answers.</p>
-  <p class="whoside">Your IdP says who.<br>Your IGA gives roles.<br>Cerbos decides<br>what they do.</p>
 </section>
 
 <section class="customers" aria-label="Teams that run Cerbos">
@@ -106,7 +106,7 @@ await cerbos.isAllowed({
       <figcaption>One call, after. Replace scattered if-statements with a single function call.</figcaption>
     </figure>
   </div>
-  <p class="ex">The code on this screen is an example.</p>
+  <p class="ex">Example code.</p>
   <div class="teams">
     <div>
       <h3><a href="https://www.cerbos.dev/">For security teams</a></h3>
@@ -124,7 +124,6 @@ await cerbos.isAllowed({
       <h3><a href="https://www.cerbos.dev/">For IAM teams</a></h3>
       <p><b>Close the gap in your IAM stack.</b> Cerbos controls what identities actually do at the resource level, at runtime.</p>
       <p><b>Govern every identity type.</b> Users, service accounts, NHIs, and AI agents, in one place.</p>
-      <p><b>Secure AI agents with guardrails.</b> Revoke an agent’s access in seconds through policy.</p>
     </div>
   </div>
 </section>
@@ -215,8 +214,23 @@ await cerbos.isAllowed({
       <li class="allow"><span class="who">Your product</span><span class="wire"></span><span class="what">Programmatic permission management</span></li>
       <li class="allow"><span class="who">Older systems</span><span class="wire"></span><span class="what">Legacy application authorization</span></li>
     </ol>
-    <p class="models"><span>RBAC, ABAC, ReBAC, PBAC</span><span>Runtime, event-time, admin-time, audit-time</span><span>Cloud, self-hosted, on-premise, air-gapped</span></p>
+    <div class="models"><p class="mh">Decided by any model, at any time, anywhere</p><p><b>Models</b>RBAC, ABAC, ReBAC, PBAC</p><p><b>When</b>Runtime, event-time, admin-time, audit-time</p><p><b>Where</b>Cloud, self-hosted, on-premise, air-gapped</p></div>
   </div>
+</section>
+
+<!-- 4b · the answer to "one decision point": purpose-built, not generic -->
+<section class="compare" aria-labelledby="h-compare">
+  <h2 id="h-compare">Purpose-built authorization, not a generic policy engine</h2>
+  <table>
+    <thead><tr><th scope="col"><span class="vh">Aspect</span></th><th scope="col">Generic policy engines</th><th scope="col">Cerbos</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Policy language</th><td>General-purpose policy languages designed for broader use cases.</td><td>YAML policies purpose-built for authorization, readable by security teams.</td></tr>
+      <tr><th scope="row">Authorization model</th><td>Authorization patterns must be assembled from generic primitives.</td><td>First-class RBAC, ABAC, PBAC, and ReBAC with principal/resource/action semantics.</td></tr>
+      <tr><th scope="row">Evaluation latency</th><td>Varies by policy complexity and engine architecture.</td><td>Sub-millisecond, optimized for per-request evaluation at machine speed.</td></tr>
+      <tr><th scope="row">Policy lifecycle</th><td>Custom sync, manual distribution, separate CI/CD tooling.</td><td>Managed policy lifecycle with CI/CD, testing, and real-time distribution.</td></tr>
+      <tr><th scope="row">Audit and compliance</th><td>Decision logs require additional infrastructure to capture and correlate.</td><td>Structured decision logs with policy version lineage, built in.</td></tr>
+    </tbody>
+  </table>
 </section>
 
 <!-- 5 · TURN: inside the gate -->
@@ -257,7 +271,7 @@ resourcePolicy:
   </div>
   <div class="logband">
     <table>
-      <caption>Decision log, example</caption>
+      <caption>An example log</caption>
       <thead><tr><th scope="col">Principal</th><th scope="col">Action</th><th scope="col">Resource</th><th scope="col">Effect</th><th scope="col">Matched policy</th></tr></thead>
       <tbody>
         <tr><td>customer</td><td>view</td><td>account</td><td class="a">ALLOW</td><td>resource.account.vdefault</td></tr>
@@ -288,40 +302,7 @@ resourcePolicy:
       <li><img src="assets/b-nis2.svg" alt="" width="56" height="56"><span>NIS2</span></li>
       <li><img src="assets/b-dora.svg" alt="" width="56" height="56"><span>DORA</span></li>
     </ul>
-  </div>
-</section>
-
-<!-- 8 · EVER SINCE: speakers on the who side -->
-<section class="voices" aria-labelledby="h-voices">
-  <h2 id="h-voices">“We don’t even think about it anymore. It just works.”</h2>
-  <ol class="quotes">
-    <li class="lead">
-      <div class="who"><img class="face" src="assets/p-rob-crowe.png" alt="" width="88" height="88"><p><b>Rob Crowe</b>Principal Engineer</p><img class="co" src="assets/t-utility-warehouse.svg" alt="Utility Warehouse" height="28" style="height:28px"></div>
-      <blockquote>We rely on Cerbos to make authorization decisions across the whole mesh, millions of times a day. And it’s fast. We don’t even think about it anymore. It just works.</blockquote>
-    </li>
-    <li>
-      <div class="who"><img class="face" src="assets/p-chuck-hardy.png" alt="" width="56" height="56"><p><b>Chuck Hardy</b>Head of Engineering</p><img class="co" src="assets/t-salesroom.svg" alt="Salesroom" height="20" style="height:20px"></div>
-      <blockquote>When I did an audit, I found that the cost of managing authorization and authentication in-house over the entire lifespan of the company was in the 7 figures. Cerbos saved that.</blockquote>
-    </li>
-    <li>
-      <div class="who"><img class="face" src="assets/p-karen-kim.png" alt="" width="56" height="56"><p><b>Karen Kim</b>CEO</p><img class="co" src="assets/t-human-managed.png" alt="Human Managed" height="20" style="height:20px"></div>
-      <blockquote>Having to modify authorization is a five-minute job now. Having to troubleshoot authorization is a five-minute job.</blockquote>
-    </li>
-    <li>
-      <div class="who"><img class="face" src="assets/p-steve-high.png" alt="" width="56" height="56"><p><b>Steve High</b>Staff Engineer</p><img class="co" src="assets/t-complex-logo-wall-of-love.svg" alt="Complex" height="20" style="height:20px"></div>
-      <blockquote>We have strict latency tolerances. When it comes to Cerbos, you can call it a hundred times during a request and it doesn’t matter.</blockquote>
-    </li>
-    <li>
-      <div class="who"><img class="face" src="assets/p-henry-arnold.png" alt="" width="56" height="56"><p><b>Henry Arnold</b>CTO &amp; Co-Founder</p><img class="co" src="assets/t-nook.png" alt="Nook" height="20" style="height:20px"></div>
-      <blockquote>Having the separation of the permissions from the code base just makes the code base more elegant. It means different business owners have the ability to actually make updates.</blockquote>
-    </li>
-    <li>
-      <div class="who"><img class="face" src="assets/p-edgar-rivera.png" alt="" width="56" height="56"><p><b>Edgar Rivera</b>CTO</p><img class="co" src="assets/t-4g-capital.png" alt="4G Capital" height="20" style="height:20px"></div>
-      <blockquote>We got the foundation set. Now we can scale and include more complex policies.</blockquote>
-    </li>
-  </ol>
-  <p class="more"><a href="https://www.cerbos.dev/">More success stories</a></p>
-  <div class="awards">
+    <div class="awards">
     <p>Open source since 2021, AuthZEN compliant. Our CPO Alex Olivier co-chairs the OpenID AuthZEN working group.</p>
     <ul>
       <li><img src="assets/aw-hackernoon.svg" alt="Hackernoon Startup Awards 2025" height="52" style="height:52px"></li>
@@ -330,6 +311,24 @@ resourcePolicy:
       <li><img src="assets/aw-intellyx.svg" alt="Intellyx Digital Innovator 2023" height="52" style="height:52px"></li>
     </ul>
   </div>
+  </div>
+</section>
+
+<!-- 8 · EVER SINCE: speakers on the who side -->
+<section class="voices" aria-labelledby="h-voices">
+  <h2 id="h-voices" class="vh">What teams say</h2>
+  <figure class="big">
+    <blockquote>When I did an audit, I found that the cost of managing authorization and authentication in-house over the entire lifespan of the company was in the 7 figures. Cerbos saved that.</blockquote>
+    <figcaption><img class="face" src="assets/p-chuck-hardy.png" alt="" width="72" height="72"><span><b>Chuck Hardy</b>Head of Engineering, Salesroom</span><img class="co" src="assets/t-salesroom.svg" alt="Salesroom" height="22" style="height:22px"></figcaption>
+  </figure>
+  <ol class="quotes2">
+    <li><blockquote>We rely on Cerbos to make authorization decisions across the whole mesh, millions of times a day. And it’s fast. We don’t even think about it anymore. It just works.</blockquote><p><img class="face" src="assets/p-rob-crowe.png" alt="" width="40" height="40"><span><b>Rob Crowe</b>Principal Engineer, Utility Warehouse</span></p></li>
+    <li><blockquote>Having to modify authorization is a five-minute job now. Having to troubleshoot authorization is a five-minute job.</blockquote><p><img class="face" src="assets/p-karen-kim.png" alt="" width="40" height="40"><span><b>Karen Kim</b>CEO, Human Managed</span></p></li>
+    <li><blockquote>We have strict latency tolerances. When it comes to Cerbos, you can call it a hundred times during a request and it doesn’t matter.</blockquote><p><img class="face" src="assets/p-steve-high.png" alt="" width="40" height="40"><span><b>Steve High</b>Staff Engineer, Complex</span></p></li>
+    <li><blockquote>Having the separation of the permissions from the code base just makes the code base more elegant. It means different business owners have the ability to actually make updates.</blockquote><p><img class="face" src="assets/p-henry-arnold.png" alt="" width="40" height="40"><span><b>Henry Arnold</b>CTO &amp; Co-Founder, Nook</span></p></li>
+    <li><blockquote>We got the foundation set. Now we can scale and include more complex policies.</blockquote><p><img class="face" src="assets/p-edgar-rivera.png" alt="" width="40" height="40"><span><b>Edgar Rivera</b>CTO, 4gcapital</span></p></li>
+    <li class="morecell"><a href="https://www.cerbos.dev/">More success stories</a></li>
+  </ol>
 </section>
 
 <!-- 9 · ENDING: the gate opened to the whole screen -->
@@ -341,31 +340,15 @@ resourcePolicy:
     <h2 id="h-end">Every identity authorized.<br>Every action governed.</h2>
     <p class="lede">Externalized, policy-based, runtime authorization for your apps, enterprise software, AI systems and workflows.</p>
   </div>
-  <ol class="checks" aria-label="Your next step">
-    <li class="allow"><span class="who">You</span><span class="wire"></span><span class="what"><a href="https://hub.cerbos.cloud/"><b>Cerbos</b> try</a></span><span class="fx">allowed</span></li>
-    <li class="allow"><span class="who">You</span><span class="wire"></span><span class="what"><a href="https://www.cerbos.dev/"><b>Demo</b> book</a></span><span class="fx">allowed</span></li>
-    <li class="allow"><span class="who">You</span><span class="wire"></span><span class="what"><a href="https://docs.cerbos.dev/"><b>Docs</b> read</a></span><span class="fx">allowed</span></li>
+  <ol class="checks" aria-label="The opening example request, and your next step">
+    <li class="deny"><span class="who">AI agent</span><span class="wire"></span><span class="what"><b>Transfer</b> approve</span><span class="fx">denied</span></li>
+    <li class="allow act"><span class="who">You</span><span class="wire"></span><span class="what"><a class="btn ghost" href="https://hub.cerbos.cloud/">Try Cerbos</a></span><span class="fx">allowed</span></li>
+    <li class="allow act"><span class="who">You</span><span class="wire"></span><span class="what"><a class="btn" href="https://www.cerbos.dev/">Book a demo</a> <a class="plain" href="https://www.cerbos.dev/pricing">See pricing</a></span><span class="fx">allowed</span></li>
   </ol>
-  <div class="cta">
-    <a class="btn" href="https://www.cerbos.dev/">Book a demo</a>
-    <a class="btn ghost" href="https://www.cerbos.dev/pricing">See pricing</a>
-  </div>
+  <p class="excap">The same example request, still denied by policy. Yours, allowed.</p>
 </section>
 
-<!-- 10 · reference: below the ending -->
-<section class="compare" aria-labelledby="h-compare">
-  <h2 id="h-compare">Purpose-built authorization, not a generic policy engine</h2>
-  <table>
-    <thead><tr><th scope="col"><span class="vh">Aspect</span></th><th scope="col">Generic policy engines</th><th scope="col">Cerbos</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Policy language</th><td>General-purpose policy languages designed for broader use cases.</td><td>YAML policies purpose-built for authorization, readable by security teams.</td></tr>
-      <tr><th scope="row">Authorization model</th><td>Authorization patterns must be assembled from generic primitives.</td><td>First-class RBAC, ABAC, PBAC, and ReBAC with principal/resource/action semantics.</td></tr>
-      <tr><th scope="row">Evaluation latency</th><td>Varies by policy complexity and engine architecture.</td><td>Sub-millisecond, optimized for per-request evaluation at machine speed.</td></tr>
-      <tr><th scope="row">Policy lifecycle</th><td>Custom sync, manual distribution, separate CI/CD tooling.</td><td>Managed policy lifecycle with CI/CD, testing, and real-time distribution.</td></tr>
-      <tr><th scope="row">Audit and compliance</th><td>Decision logs require additional infrastructure to capture and correlate.</td><td>Structured decision logs with policy version lineage, built in.</td></tr>
-    </tbody>
-  </table>
-</section>
+
 
 </main>
 
