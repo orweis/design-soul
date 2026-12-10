@@ -1,11 +1,10 @@
-/* Hallmark · shape: the code index · genre: editorial · theme: custom · job: visit · idea: "Readers know arXiv by its class codes, so the home page is the index filed by those codes, every row hung from its code" · vibe: "the whole archive, filed, one glance"
- * paper: oklch(100% 0 0) · accent: oklch(45% 0.17 18) · display: IBM Plex Sans · body: IBM Plex Sans · hero: one real paper, its class stamped up the margin, beside the owner's tagline and both search tools · nav: the site's dark bar, then the eight groups as a sticky row · footer: the acknowledgement and site links on white · imagery: the product (one real paper page) · signature: the class code, as filing key and as the stamp on a paper
+/* Hallmark · shape: the paper's margin, run down the index · genre: editorial · theme: custom · job: visit · idea: "Readers know arXiv by the class stamped up the margin of every paper, so the home page is that margin: every subject is filed beside its code, set as the stamp is set" · vibe: "the whole archive, filed in the margin"
+ * paper: oklch(99.6% 0.003 85) · accent: oklch(45% 0.17 18) · display: IBM Plex Sans · body: IBM Plex Sans · outlier: IBM Plex Serif (the stamp and the codes only) · hero: one real paper, its stamp legible up the margin, beside the owner's tagline and both search tools · nav: the site's dark bar, then the eight groups as a sticky row · footer: the acknowledgement and site links on white · imagery: the product (one real paper page) · signature: the margin stamp, as picture at the top and as the form of every code below
  * axes: light/grotesk/chromatic-red · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P3 H3 E3 S4 R4 V3 · weakest: E (no motion, plain index), kept on purpose: this is a restraint job on a directory its readers chose for plainness */
+/* Hallmark · pre-emit critique: P3 H3 E3 S4 R4 V4 · weakest: E (no motion, plain index), kept on purpose: this is a restraint job on a directory its readers chose for plainness */
 /* waive 58 (about 80 words a screen): copy: verbatim. The index of 146 subject classes is the content; budgets apply to copy we write. */
 /* waive 44b hero shape: the hero is a working tool and the owner's tagline, not a headline; the search and browse form are visible at 1280 x 800. */
-/* waive 59, 78, 77: a list page. Groups are 104px apart by the score's ratio (group : archive : row = 104 : 28 : 26); group heads are 30px because the codes, not the heads, carry the page; it has one index, not six to nine sections. */
-/* answered 64 (mono labels): mono is the material. The codes are identifiers; arXiv's own brand sets identifiers in IBM Plex Mono. */
+/* waive 59, 78, 77: a list page. Group gaps follow the score's ratio; group heads are 30px because the codes carry the page; one index, not six to nine sections. */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -16,7 +15,7 @@
   --color-paper-3: #eeece9;
   --color-ink: #1c1a17;          /* Repository Brown */
   --color-ink-2: #3a3631;
-  --color-muted: #6b6459;        /* Library Grey: codes at rest */
+  --color-muted: #6b6459;        /* Library Grey: the stamp's grey, every code */
   --color-rule: #d9d5cf;
   --color-link: #1f5e96;         /* Archival Blue: links, by convention */
   --color-accent: #aa142d;       /* the chi in the logo: "this class", and nothing else */
@@ -26,31 +25,31 @@
   --color-bar-ink: #faf9f7;
   --font-display: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-code: "IBM Plex Mono", ui-monospace, monospace;
+  --font-stamp: "IBM Plex Serif", ui-serif, Georgia, serif;   /* the stamp is set in a serif on every paper */
 
-  /* the shape: two vertical lines every entry hangs from */
+  /* the shape: a margin column and a body column; codes hang right in the margin */
   --gutter: 48px;
-  --code-col: 160px;             /* code line to name line */
-  --sub-code-col: 148px;
+  --margin-col: 380px;           /* 48 to 428: the margin */
+  --margin-gap: 24px;            /* the body starts at 452 */
   --container: 1440px;
 
-  /* three tiers of distance: inside a pair / between archives / between groups */
-  --pitch: 26px;
-  --gap-archive: 28px;
-  --gap-archive-solo: 10px;
-  --gap-group: 104px;
+  /* three tiers of distance: inside a row / between archives / between groups */
+  --pitch: 24px;
+  --gap-archive: var(--space-lg);
+  --gap-group: var(--space-3xl);
 
-  /* four sizes, far enough apart */
+  /* sizes */
   --size-group: 30px;
-  --size-entry: 20px;
+  --size-entry: 18px;
   --size-text: 16px;
+  --size-code: 15px;             /* every code, one size */
   --size-small: 14px;
 }
 
 body { font-size: var(--size-text); }
 
 .skip { position: absolute; left: var(--gutter); top: -48px; background: var(--color-paper); color: var(--color-ink); padding: var(--space-xs) var(--space-sm); z-index: var(--z-modal); }
-.skip:focus-visible { top: 8px; }
+.skip:focus-visible { top: var(--space-xs); }
 
 a { color: var(--color-link); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -65,22 +64,25 @@ a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; te
 .bar nav a { color: var(--color-bar-ink); font-size: var(--size-small); font-weight: 500; white-space: nowrap; }
 .bar .login { padding-left: 28px; border-left: 1px solid var(--color-muted); }
 
-/* the opening: one paper at the left edge, the tools on the third line */
+/* the codes: the stamp's face and grey, one size, everywhere */
+.code { font-family: var(--font-stamp); font-size: var(--size-code); color: var(--color-muted); font-weight: 400; }
+
+/* the opening: the paper's margin is the page's margin */
 .open {
   max-width: var(--container); margin-inline: auto;
-  display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); column-gap: 192px;
+  display: grid; grid-template-columns: calc(var(--gutter) + var(--margin-col)) minmax(0, 1fr); column-gap: var(--margin-gap);
   padding-right: var(--gutter);
 }
-.paper { margin: 0; padding-top: 0; }
+.paper { margin: 0; }
 .sheet { display: block; overflow: hidden; border-right: 1px solid var(--color-rule); border-bottom: 1px solid var(--color-rule); }
 .sheet img { width: 100%; height: auto; }
 .sheet:hover { text-decoration: none; }
-.paper figcaption { margin-top: var(--space-md); padding-left: var(--gutter); max-width: 400px; font-size: var(--size-small); line-height: 1.5; color: var(--color-muted); }
-.stamp { font-family: var(--font-code); color: var(--color-ink); white-space: nowrap; }
+.paper figcaption { margin-top: var(--space-md); padding-left: var(--gutter); font-size: var(--size-small); line-height: 1.5; color: var(--color-muted); }
+.stamp { font-family: var(--font-stamp); font-size: var(--size-code); color: var(--color-ink); }
 .stamp a { color: var(--color-accent); }
 
 .tools { padding-top: 44px; max-width: 760px; }
-.tagline { font-size: var(--size-entry); line-height: 1.5; color: var(--color-ink); max-width: 37em; }
+.tagline { font-size: 20px; line-height: 1.5; color: var(--color-ink); max-width: 37em; }
 .find { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr) auto; }
 .find input { height: 52px; border: 1.5px solid var(--color-ink); border-right: 0; padding: 0 var(--space-md); font-size: var(--size-text); color: var(--color-ink); background: var(--color-paper); border-radius: 0; min-width: 0; }
 .find input::placeholder { color: var(--color-muted); }
@@ -103,72 +105,89 @@ a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; te
 .browse input:focus-visible, .browse select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .sched { margin-top: var(--space-md); font-size: var(--size-small); color: var(--color-muted); }
 
-/* where you are: the eight groups, sticky */
+/* where you are: the eight groups, sticky, on the body line */
 .groups { position: sticky; top: 0; z-index: var(--z-sticky); background: var(--color-paper); margin-top: var(--space-lg); }
-.groups ul { list-style: none; margin: 0 auto; max-width: var(--container); padding: var(--space-md) var(--gutter) var(--space-md) calc(var(--gutter) + var(--code-col)); display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); font-size: var(--size-small); }
-.groups a { color: var(--color-muted); }
-.groups a:hover, .groups a.here { color: var(--color-ink); }
-.groups a.here { font-weight: 600; text-decoration: none; }
+.groups ul { list-style: none; margin: 0 auto; max-width: var(--container); padding: var(--space-sm) var(--gutter) var(--space-sm) calc(var(--gutter) + var(--margin-col) + var(--margin-gap)); display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); font-size: var(--size-small); }
+.groups a { color: var(--color-link); }
+.groups a.here { color: var(--color-ink); font-weight: 600; }
 
-/* the index */
-.index { max-width: var(--container); margin-inline: auto; padding: 0 var(--gutter) 0; }
-.group { padding-top: var(--gap-group); scroll-margin-top: 0; }
-.group:first-child { padding-top: 28px; }
-.group h2 { margin-left: var(--code-col); font-size: var(--size-group); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
-.archives, .subs { list-style: none; margin: 0; padding: 0; }
-.archive { margin-top: var(--gap-archive); scroll-margin-top: 72px; }
-.archive.solo + .archive.solo { margin-top: var(--gap-archive-solo); }
-.group h2 + .archives > .archive:first-child { margin-top: var(--space-lg); }
-
-.pair.head { display: grid; grid-template-columns: var(--code-col) minmax(0, 1fr); align-items: baseline; }
-.head .code { font-family: var(--font-code); font-size: var(--size-entry); color: var(--color-ink); overflow-wrap: anywhere; padding-right: var(--space-sm); }
-.head .line { font-size: var(--size-text); max-width: none; }
-.head .name { font-size: var(--size-entry); font-weight: 600; color: var(--color-ink); margin-right: var(--space-sm); }
+/* the index: margin and body */
+.index { max-width: var(--container); margin-inline: auto; padding: 0 var(--gutter); }
+.group { padding-top: var(--gap-group); }
+.group:first-child { padding-top: var(--space-xl); }
+.archives { list-style: none; margin: 0; padding: 0; }
+.ghead, .archive { display: grid; grid-template-columns: var(--margin-col) minmax(0, 1fr); column-gap: var(--margin-gap); align-items: baseline; }
+.ghead h2 { grid-column: 2; }
+.group h2 { font-size: var(--size-group); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+.group h2 a { color: var(--color-ink); }
+.archive { scroll-margin-top: 64px; }
+.archives > .archive { margin-top: var(--gap-archive); }
+.archives > .archive:first-child { margin-top: var(--space-md); }
+.archives > .solo + .solo { margin-top: var(--space-3xs); }
+.margin { justify-self: end; text-align: right; }
+.line { max-width: none; font-size: var(--size-text); }
+.name { font-size: var(--size-entry); font-weight: 600; color: var(--color-ink); margin-right: var(--space-sm); }
+.solo .name { font-size: var(--size-text); font-weight: 500; }
+.single .line { margin-top: var(--space-xs); }
+.alias { font-weight: 500; color: var(--color-ink); margin-right: var(--space-sm); }
 .verbs a { white-space: nowrap; }
 .detail { margin-left: var(--space-md); font-size: var(--size-small); color: var(--color-muted); }
 
-.subs {
-  margin: var(--space-sm) 0 0 var(--code-col);
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: column;
-  grid-template-rows: repeat(var(--rows), auto); column-gap: 32px;
-}
-.sub a { display: grid; grid-template-columns: var(--sub-code-col) minmax(0, 1fr); align-items: baseline; padding: var(--space-3xs) 0; min-height: var(--pitch); color: var(--color-link); }
-.sub .code { font-family: var(--font-code); font-size: 13px; color: var(--color-muted); }
-.sub .name { font-size: 15px; line-height: 1.45; }
+.subs { list-style: none; padding: 0; margin: var(--space-sm) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: column; grid-template-rows: repeat(var(--rows), auto); column-gap: var(--space-lg); }
+.sub a { display: block; padding: var(--space-3xs) 0; min-height: var(--pitch); color: var(--color-link); line-height: 1.4; padding-left: 1.5em; text-indent: -1.5em; }
+.sub .code { margin-right: var(--space-2xs); }
+.sub .name { font-size: 15px; }
 .sub a:hover { text-decoration: none; }
 .sub a:hover .name { text-decoration: underline; }
 
-/* behaviour: pointing at a pair lights its code; red means "this class" */
-.head:hover .code, .head:focus-within .code,
+/* behaviour: pointing at a row lights its code; red means "this class" */
+.archive:hover > .margin, .archive:focus-within > .margin,
 .sub a:hover .code, .sub a:focus-visible .code,
-.archive:target > .head .code, .sub:target .code { color: var(--color-accent); }
-.archive:target > .head .name, .sub:target .name { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
+.archive:target > .margin, .sub:target .code { color: var(--color-accent); }
+.archive:target .name, .archive:target h2 a, .sub:target .name { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
 
-/* the end: arXiv files itself */
-.group.last .head .code { font-size: var(--size-small); color: var(--color-muted); padding-top: var(--space-2xs); }
+/* the end: the stamp again, now as the form every paper gets */
+.group.last .archive { align-items: start; }
+.stampform { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--font-stamp); font-size: 30px; line-height: 1; color: var(--color-muted); margin: 0; white-space: nowrap; }
+.closing { margin-top: var(--space-md); font-size: 20px; line-height: 1.5; max-width: 34em; color: var(--color-ink); }
+.closing .code { font-size: 19px; color: var(--color-ink); }
+.closing .code a { color: var(--color-accent); }
+.about { list-style: none; margin: var(--space-lg) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: var(--space-sm) var(--space-2xl); font-size: 20px; }
 
-.foot { max-width: var(--container); margin: 0 auto; padding: 88px var(--gutter) 56px calc(var(--gutter) + var(--code-col)); font-size: var(--size-small); color: var(--color-ink-2); }
+.foot { max-width: var(--container); margin: 0 auto; padding: var(--space-3xl) var(--gutter) 56px calc(var(--gutter) + var(--margin-col) + var(--margin-gap)); font-size: var(--size-small); color: var(--color-ink-2); }
 .ack { max-width: 60ch; }
 .ack a { color: var(--color-link); }
 .foot ul { list-style: none; margin: var(--space-md) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
 .unofficial { margin-top: 28px; color: var(--color-muted); }
 
-/* the phone */
+/* tablet: the margin narrows */
+@media (max-width: 75rem) {
+  :root { --margin-col: 260px; }
+  .subs { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-flow: row; }
+}
+/* the phone: the margin folds above each entry */
 @media (max-width: 60rem) {
-  :root { --gutter: 24px; --code-col: 120px; }
+  :root { --gutter: 24px; }
   .open { grid-template-columns: minmax(0, 1fr); padding-right: 0; }
   .tools { display: contents; }
   .tagline { order: 1; padding: 28px var(--gutter) 0; }
   .find { order: 2; margin: var(--space-lg) var(--gutter) 0; }
   .adv { order: 3; padding: 0 var(--gutter); }
-  .paper { order: 4; margin-top: 28px; }
-  .browse { order: 5; margin: 32px var(--gutter) 0; }
-  .sched { order: 6; padding: 0 var(--gutter); }
-  .sheet { height: 300px; max-width: 520px; }
-  .subs { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(calc(var(--rows) * 3 / 2), auto); grid-auto-flow: row; }
+  .browse { order: 4; margin: 28px var(--gutter) 0; }
+  .sched { order: 5; padding: 0 var(--gutter); }
+  .paper { order: 6; margin-top: var(--space-xl); }
+  .sheet { max-width: 560px; }
+  .groups ul { padding-left: var(--gutter); }
+  .ghead, .archive { grid-template-columns: minmax(0, 1fr); }
+  .ghead h2 { grid-column: 1; }
+  .margin { justify-self: start; text-align: left; }
+  .subs { grid-template-columns: minmax(0, 1fr); }
+  .stampform { writing-mode: horizontal-tb; transform: none; font-size: var(--size-code); }
+  .foot { padding-left: var(--gutter); }
+  .paper figcaption { padding: 0 var(--gutter); }
 }
 @media (max-width: 40rem) {
-  :root { --gutter: 16px; --code-col: 0px; --sub-code-col: 112px; --size-group: 26px; --size-entry: 18px; --gap-group: 72px; }
+  :root { --gutter: 16px; --size-group: 26px; --gap-group: var(--space-2xl); }
   .bar-in { height: 52px; }
   .logo img { height: 30px; }
   .bar ul { gap: var(--space-md); }
@@ -178,19 +197,10 @@ a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; te
   .find input, .find button { height: 48px; }
   .find button { padding: 0 var(--space-md); }
   .browse select { min-width: 0; flex: 1 1 100%; }
-  .sheet { height: 266px; }
-  .sheet img { margin-top: -20%; }
-  .groups { margin-top: 32px; }
   .groups ul { flex-wrap: nowrap; overflow-x: auto; padding: var(--space-sm) var(--gutter); scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, var(--color-ink) 85%, transparent); mask-image: linear-gradient(90deg, var(--color-ink) 85%, transparent); }
   .groups li { flex: none; }
-  .pair.head { grid-template-columns: minmax(0, 1fr); }
-  .head .code { font-size: 15px; color: var(--color-muted); }
   .verbs { display: block; margin-top: var(--space-2xs); }
   .detail { margin-left: 0; }
-  .subs { margin-left: 0; grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--space-sm); grid-template-rows: none; grid-auto-flow: row; }
-  .sub, .sub a { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
-  .sub .code { font-size: 12px; }
-  .group h2 { margin-left: 0; }
-  .foot { padding-left: var(--gutter); }
-  .paper figcaption { padding-left: var(--gutter); }
+  .closing, .about { font-size: 17px; }
+  .about { grid-template-columns: minmax(0, 1fr); }
 }
