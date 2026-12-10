@@ -45,3 +45,10 @@ None authored. Colour steps on hover; instant focus.
 
 ## Ordinary places the idea must reach
 The empty-result line in the search; the favicon; each offer row.
+
+## As built (changes from this plan, with reasons)
+- Row 1 split: offers 1 to 4 form the hero; offers 5 to 12 became their own section, "Eight more, four of them in stock", as a two-column set of cards (Hallmark 44d: the hero ran past the 1920 screen; 58: word density).
+- Row 2: the Mazda 6E slide moved into the hero under the search (the face in the car was missing from the first screen); the band holds the other three slides, "Three more deals, two prices each". Captions are short links with the two prices; every other fact is in the alt text.
+- Rows 4 and 5 swapped (questions before people) and the questions set three across, to keep any 900 px screen near 80 words.
+- Row 7: the close sits on the light sheet with the number in the site's blue, not a yellow field (yellow is reserved for money).
+- Term labels shortened to "60 months / £4,087 initial / 5,000 miles a year" and the unit to "a month inc VAT" (the slides' own wording) for the screen budget.
