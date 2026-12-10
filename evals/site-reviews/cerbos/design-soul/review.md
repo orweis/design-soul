@@ -72,7 +72,7 @@ Carried: the idea runs through hero, route (Cerbos's stop is yellow), playground
 Must not be diluted: the real decision in the yellow gate.
 
 ## Lead's detail pass
-Headings alone, in order: Authorize every identity. Govern every action. / What happens after login / Policies anyone can read / Every decision, every action recorded / One platform, four parts / Why teams choose Cerbos / The dog at the gate. Tells the story. Curly quotes in prose; straight quotes only inside code. The verbatim Rob Crowe quote keeps its spaced hyphen ("mesh - millions"); a no-break space now binds the hyphen to "millions" so no line ends on it. Title and description from the live site; favicon and touch icon from the site. No share card, no 404, no print stylesheet (not built: static concept).
+Headings alone, in order: Authorize every identity. Govern every action. / What happens after login / Policies anyone can read / Every decision, every action recorded / One platform, four parts / Why teams choose Cerbos / The dog at the gate. Tells the story. Curly quotes in prose; straight quotes only inside code. The verbatim Rob Crowe quote keeps its spaced hyphen ("mesh - millions"); the three words are held on one line so no line ends on the hyphen. Title and description from the live site; favicon and touch icon from the site. No share card, no 404, no print stylesheet (not built: static concept).
 
 ## Sorting
 1. Broken or invented fact: none found. Two lead-written explanatory lines (playground result text; hero captions) are labelled and listed as changed copy.
