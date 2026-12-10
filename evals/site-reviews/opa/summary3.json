@@ -1,0 +1,56 @@
+{
+  "slug": "opa",
+  "kind": "narrative",
+  "idea": "A policy starts closed and opens line by line: the home page is one Rego rule, from default allow := false to allow if { … }, with a gutter hanging from the OPA mascot that numbers each section and marks whether it holds.",
+  "rules": {
+    "shape": "one vertical gutter rule from the mascot's chin to the closing brace; line numbers and states on its left, everything hangs from its right",
+    "behaviour": "every section evaluates: its gutter marker shows true, false, or nothing yet",
+    "limit": "Atkinson Hyperlegible Next + Mono only; no cards, icons, shadows, gradients, pictures other than OPA's logo; one dark ground only",
+    "signal": "green = true / holds; brick red only for its opposite, false / denied",
+    "voice": "plain present tense, the cadence of a policy comment: \"Your software sends JSON. A Rego policy sends back the decision.\""
+  },
+  "story": [
+    "Once, every service carried its own if-statements about who may do what.",
+    "Every day those rules were rewritten in each language and nobody could say what had been decided.",
+    "Until OPA took the decision out: your software asks with JSON, a Rego policy answers.",
+    "Because of that, platform and app teams share one policy system, decisions come from memory beside the app, and every decision is logged.",
+    "Until finally the same engine answers an API, a proxy, a Kubernetes admission and an AI agent's tool calls, and the answer can be more than yes or no.",
+    "Ever since, the default is false and the next line is yours."
+  ],
+  "turn": "beat 5 (of 7): hard cut to the only dark ground, the gutter stops, code runs full width",
+  "peak": "beat 5: the agent tool-call denials set at display size in red, with tabs for Kubernetes, Envoy, API",
+  "ending": "allow if { play_with_rego, join_slack, contribute } closed by }, same size and gutter as the opening default allow := false",
+  "kept": ["OPA mascot (amplified: heads the gutter)", "Run-your-first-Rego-policy snippet (amplified: live evaluator with per-line marks)", "four interactive examples (amplified: the peak)", "three feature paragraphs (as conditions decoupled / in_memory / audited)", "CNCF Graduated line", "community survey banner", "KubeCon NA 2026 link", "Playground / Slack / Contribute", "legal and licence lines", "light, code-forward plainness"],
+  "cut_or_merged": ["logo wall -> 16 organisation names in type as one ruled mass (lower prominence)", "YouTube embed -> two links (no real face reproduced)", "'Context-aware, Expressive, Fast, Portable' heading cut; its list sentence moved into the peak", "KubeCon box and logo wall moved off the first screen into the proof beat", "Resources/Projects menus, Search, Ask AI not rebuilt", "new silent beat added from the docs"],
+  "pictures": [{"file": "after3/assets/opa-logo.png", "how": "real", "prompt": ""}],
+  "builder": "hallmark",
+  "lint": "sloplint --render final: 0 FAIL, 0 WARN, 4 WAIVED (59, 78, 39b, 38iii), 1 ANSWERED (F1), 3 DISMISSED (58 page words, 58 peak-screen words: real Rego/JSON as evidence; 25 silent-beat measure). First run was 12 FAIL, 15 REFLEX, 7 WARN, mostly raw spacing values and the hero word count.",
+  "fresh_eyes": "not run, packet ready",
+  "revision": "",
+  "not_checked": ["screen reader pass", "offline font fallback", "only the payments rule is evaluated live; other example outputs are the source page's printed outputs, not re-run", "whether the KubeCon NA 2026 schedule link is still current", "what relationship the 16 named organisations have to OPA (caption says only that their logos appear on the home page)", "contrast computed from OKLCH values by script, not measured in a browser tool"],
+  "skill_notes": {
+    "helped": [
+      "Material step's 'native object' and 'states' questions led straight to the rule and its true/false/undefined states, which became the whole page",
+      "Two-frame sketch judged by the middle frame: the decision-log candidate visibly failed on the feature list, the rule candidate did not",
+      "'Where the idea has to reach' table forced decisions for the footer (closing brace) and last screen (allow if { … }) before building",
+      "First and last frame written as a pair gave the ending for free",
+      "Keep list with prominence: stopped me shrinking the mascot to a nav icon; it became the head of the gutter",
+      "idea.md warning about 'a split first screen with an allow/deny panel' pushed the allow/deny material out of a hero panel and into the whole-page structure",
+      "builders.md conflict table: gave a principled basis to dismiss word counts on real code"
+    ],
+    "unclear_or_missing": [
+      "Density reading never moved (0.05-0.09) on a type-only page even with a dark turn and a 30px names mass; readings.md does not say what a page with no pictures should do about it",
+      "No guidance on how the beat table maps onto a live/interactive section (is an evaluator a figure? a dense beat?)",
+      "Hallmark's 58 (words per screen) is a Floor gate and cannot be waived, while builders.md says to dismiss it for real code; the lint only accepted 'dismissed' for one of the two screens until I trimmed copy, so the two instructions conflict in practice",
+      "Hallmark 'answered' vs 'dismissed' vs 'waive' syntax is not in builders.md; cost three lint rounds to learn",
+      "theme.mjs scaffold writes into the Hallmark install directory, not the project; builders.md should warn or give the --out path",
+      "How to label other organisations' names when the source shows logos without saying what they are (users? adopters?) is not covered"
+    ],
+    "ignored": [
+      "Did not use Hallmark's scaffold tokens.css/base.css as imports (single-file page; copied the floor rules inline)",
+      "Did not run Hallmark's hero review or finish review in fresh context (no subagents)",
+      "Did not hit 'never two dense sections together' as measured: density reading is flat, so the rule could not be checked numerically"
+    ],
+    "cost": "Hallmark lint compliance (token-for-every-px, waiver syntax) took the most rounds for the least design gain; the beat table's per-column detail (view, height) also cost time that the strip later overrode. The material and idea steps were cheap and decisive."
+  }
+}

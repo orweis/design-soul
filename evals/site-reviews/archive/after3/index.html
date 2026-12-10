@@ -83,6 +83,7 @@ a:hover { text-decoration-thickness: 2px; }
 /* ---------- the black bar, carried ---------- */
 .bar { background: var(--bar); color: var(--bar-ink); }
 .bar .wrap { display: flex; align-items: center; gap: var(--space-xl); height: 60px; }
+@media (max-width: 1240px) { .bar .acct .opt { display: none; } }
 .brand { display: flex; align-items: center; gap: var(--space-sm); text-decoration: none; }
 .brand img { width: 28px; height: auto; filter: invert(1); }
 .brand span { font-family: var(--font-body); font-variation-settings: "wdth" 100; font-weight: 600; font-size: 1.0625rem; line-height: 1; }
@@ -91,6 +92,7 @@ a:hover { text-decoration-thickness: 2px; }
 .bar nav a:hover { text-decoration: underline; }
 .bar .acct { margin-left: auto; display: flex; white-space: nowrap; gap: 20px; font-size: 1.0625rem; }
 .bar .acct a { text-decoration: none; }
+.bar .acct .sep { width: 1px; background: var(--night-axis-quiet); }
 .bar .acct a:hover { text-decoration: underline; }
 
 /* ---------- 1. the first screen: the tool ---------- */
@@ -274,7 +276,7 @@ footer .small { grid-column: 1 / -1; display: flex; justify-content: space-betwe
         <li><a href="https://archive.org/details/image">Images</a></li>
       </ul>
     </nav>
-    <div class="acct"><a class="opt" href="https://archive.org/create">Sign up</a><a href="https://archive.org/account/login">Log in</a><a class="opt" href="https://archive.org/upload">Upload</a></div>
+    <div class="acct"><a class="opt" href="https://archive.org/about/">About</a><a class="opt" href="https://blog.archive.org/">Blog</a><a class="opt" href="https://help.archive.org/">Help</a><a class="opt" href="https://archive.org/donate">Donate</a><a href="#site-links">More</a><span class="opt sep" aria-hidden="true"></span><a class="opt" href="https://archive.org/create">Sign up</a><a href="https://archive.org/account/login">Log in</a><a class="opt" href="https://archive.org/upload">Upload</a></div>
   </div>
 </header>
 
@@ -468,7 +470,7 @@ footer .small { grid-column: 1 / -1; display: flex; justify-content: space-betwe
 <footer>
   <div class="wrap">
     <a class="brand" href="https://archive.org/"><img src="assets/ia-logo.svg" alt="" width="76" height="86"><span>Internet Archive</span></a>
-    <ul>
+    <ul id="site-links">
       <li><a href="https://archive.org/about/">About</a></li>
       <li><a href="https://blog.archive.org/">Blog</a></li>
       <li><a href="https://archive.org/events">Events</a></li>

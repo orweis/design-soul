@@ -1,0 +1,99 @@
+{
+  "slug": "permit",
+  "kind": "narrative",
+  "idea": "Every Permit decision is a record with its reason → every section of the page is one decision: who, doing what, to what, the answer, and because.",
+  "rules": {
+    "shape": "The decision slip: a heavy rule, fields in a fixed left column (subject, action, resource), then the answer and a 'because' line; no cards or boxes.",
+    "behaviour": "Every section asks before it tells, and closes on a stamped answer with its reason.",
+    "limit": "Manrope and IBM Plex Mono only (Permit's own), mono only for machine output; no cards, icons, glow, gradient text, logo pills or motion; only Permit's own Akita paintings, two.",
+    "signal": "Violet means allowed (ALLOW stamp, actions you can take now); vermilion is its opposite, DENY, used once.",
+    "voice": "Answer first, reason after: 'Allowed, because the policy lives in Git and the decision runs beside your code.'"
+  },
+  "story": [
+    "Once, your app answered 'who can do what' with a roles table and a pile of if statements.",
+    "Every day another tenant, attribute, relationship and now agent meant another rewrite of code no security team can review.",
+    "Until Permit took the question out of the code: authentication says who, Permit decides what, in one check with the reason attached.",
+    "Because of that, the whole team edits one policy, Git keeps it, a PDP beside your service decides in milliseconds, and the same check answers users, services and agents.",
+    "Until finally an agent asks for something its person never delegated, passes one door and is denied at the next.",
+    "Ever since, you never build permissions again, and your own request comes back allowed."
+  ],
+  "turn": "Beat 7, 'Now the caller is an agent': hard cut from paper to night; one agent request walks through four doors (MCP gateway, API gateway, application, database), three ALLOW and the last still asking.",
+  "peak": "Beat 9: full-bleed vermilion DENY at poster size with the denied agent request as a slip, after the silent beat 'A prompt injection that slips past one check still meets the next.'",
+  "ending": "The opening slip about the visitor (subject you, action stop rebuilding, resource permissions) goes from PENDING to ALLOW because the Community plan is free forever; the Akita that faced you at dusk walks through a lit gate at sunrise.",
+  "kept": [
+    "Akita mascot (amplified: figure of first and last screens)",
+    "real logo SVG",
+    "violet, narrowed to 'allowed'",
+    "example decision record (amplified into the page's shape)",
+    "'Authentication says who. Permit decides what.'",
+    "four enforcement points (the turn)",
+    "Nexus PDP numbers with date and pod",
+    "real customer logo SVGs, one quiet row",
+    "SOC 2 / HIPAA / GDPR / CCPA / CNCF line",
+    "OPA, Cedar, OPAL and the 5.5k badge number",
+    "Software Factory Security bar and section",
+    "first-screen actions: Get started, Book a demo, Talk with our engineers, GitHub",
+    "Manrope and IBM Plex Mono"
+  ],
+  "cut_or_merged": [
+    "merged six sections (RBAC/ABAC/ReBAC, Authorization as infrastructure, Keep your IdP, Developers first, Control/data/enforcement stack, Elements/GitOps/audit) into one decision table",
+    "merged MCP-gateway and delegation sections into the turn",
+    "merged trust strip and 'Trusted where…' pills into the timing beat",
+    "cut 'Watch the decisions' (Monitor/Detect/Recommend): completes no sentence, no fact behind it",
+    "retired orange demo button (ink outline instead; orange stays in the dog)",
+    "retired ~12 repeated Book-a-demo/Talk-with-engineers pairs",
+    "retired card grids and all-navy ground"
+  ],
+  "pictures": [
+    {
+      "file": "after3/assets/akita-dusk.jpg",
+      "how": "real",
+      "prompt": "Permit's own hero poster painting, permit.io /images/hero/nature.jpg"
+    },
+    {
+      "file": "after3/assets/akita-gate.jpg",
+      "how": "real",
+      "prompt": "Permit's own painting, permit.io /images/sections/cta-portal-sunrise.png"
+    }
+  ],
+  "builder": "hallmark",
+  "lint": "sloplint --render final: 2 FAIL, 5 REFLEX, 5 WARN. Overrides: FAIL 19 'Nexus' is a real product name; FAIL 58 (140 words on one screen) is the code-pile beat, code shown as evidence; REFLEX 49b footer product names wrap at 320px; REFLEX 77 logo row is a planned compressed beat; WARN 42/58/59/F1/F20 dismissed (score sets 11 sections and ~930 words; quotes are in code). Stamp waives 54/64 (mono fields are the decision record) and 58. First run was 31 FAIL (unfilled scaffold tokens, spacing off-token, vh, eyebrow) and all were fixed.",
+  "fresh_eyes": "not run, packet ready",
+  "revision": "",
+  "not_checked": [
+    "DENY example (read column payroll.salary) is my illustrative scenario, labelled example, not Permit's",
+    "OPAL 5.5k stars taken from the page badge, not checked on GitHub",
+    "several footer links are placeholders to permit.io home",
+    "customer logo reuse rights",
+    "numeric contrast measurement (estimated from OKLCH L)",
+    "manual keyboard pass and screen reader",
+    "Hallmark hero and finish reviews (need fresh-context subagents)",
+    "Hallmark log entry",
+    "ground changes read 8 against reference 0-5; consolidation 0.26 at the low edge"
+  ],
+  "skill_notes": {
+    "helped": [
+      "material.md's native object + states (asked, ALLOW, DENY, HOLD) gave the whole page: the motif moves through pending, allowed, under strain, denied, held, answered",
+      "Choosing by the middle frame decided it: the corridor-of-doors idea gave three bare columns for the feature list, the slip turned it into a decision table whose subjects were the old persona cards",
+      "Keep with amplify/carry/retire-with-replacement stopped me dropping the dog in favour of type, and forced a named replacement for the orange button and the button pairs",
+      "The six-sentence story made the merge of six source sections into one obvious and justified the one cut",
+      "First and last frame as a pair produced the PENDING to ALLOW slip and the dusk-to-gate picture pair",
+      "Break the rule once at the peak gave the vermilion DENY a reason to be the only red"
+    ],
+    "unclear_or_missing": [
+      "idea.md lists 'a split first screen with an allow/deny panel' as yesterday's move, while material.md says build from the native object; for an authorization product the native object IS a decision panel. No guidance on resolving that; I kept it as PENDING and flagged it",
+      "Hallmark's custom 'Spent' list (rows of label and value between hairlines, pale ground with one accent, mono labels) and Floor items 9 and 13 ('none waivable') collide head-on with an idea derived by Design Soul's own method; builders.md's override table does not cover 'builder's spent list vs. the native object', and calls the Floor waivable in practice where Hallmark says it is not",
+      "Ground-changes reading counts chrome (announcement bar, footer) and in-page pictures, so a page with one planned hard cut and one peak band still reads 8; unclear whether to count those",
+      "A site folder contained deal.json (sketcher deal of sources/grounds/type); nothing in the skill or brief says whether to use it. I ignored it",
+      "Pictures: 'one hand' is clear for made pictures, not for the client's own illustration library whose paintings vary in palette",
+      "Hallmark scaffold puts a fixed 4px token scale on the page, and its 24a/24b gates then fight Design Soul's three far-apart distance tiers (8/32/200) that are off its scale"
+    ],
+    "ignored": [
+      "Hallmark Floor 13 (about 80 words a screen) and its 6-9 sections / 450 words budget: the score sets 11 beats with a dense table and code as evidence",
+      "Hallmark Floor 9 on mono labels: the slip's fields are machine output",
+      "Hallmark hero review and finish review in fresh context, and the log: no subagents",
+      "Motion entirely: the score's peak shows a state change but a static DENY was enough"
+    ],
+    "cost": "Hallmark lint mechanics (filling scaffold tokens that the page already declared, converting 40 spacing literals to tokens, rounding to a 4px scale) took real effort for no visible change. The True table and ten facts were costly but paid for themselves. The two-frame sketches were cheap and decisive."
+  }
+}

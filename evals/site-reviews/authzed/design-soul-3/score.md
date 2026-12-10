@@ -140,15 +140,15 @@ Source sections cut or merged, and why:
 | 4a | 4 | show | guarantees as hops; one relationship struck through (revoked) and its check returns NO_PERMISSION | the struck relationship | right half beside three short paragraphs | dark | open | medium | 0.9 | line continues |
 | 4b | 4 | show | six use cases, each its own short path (repeated) | the six paths | narrow left gutter; even row gaps | dark | dense | medium | 1.0 | line continues into empty |
 | 5 | 4→5 | pause | silent: one sentence on the axis | "An agent should ask before it acts." | almost the whole screen | dark | silent | wide | 0.7 | hard cut |
-| 6 | 5 | turn + peak | rule broken: the path turns horizontal and fills full-bleed with the signal; `HAS_PERMISSION`; then the code and three AI paths; OpenAI 37B quote | the gradient band with the resolved check | below the band, wide margins around the code | colour band, then light | open → medium | close | 1.5 | the line drops back onto the axis, now in ink on paper |
-| 7 | 6 | prove / decide | managed: features as nodes; Turo quote hanging from "Stop carrying the pager" | "You own the product. We run the authorization." | right third | light | open | wide | 1.1 | line continues |
+| 6 | 5 | turn + peak | rule broken: the path turns horizontal and fills full-bleed in the mark's three colours; `HAS_PERMISSION`; OpenAI 37-billion case and quote. Then 6b: the code and three AI cases | the gradient band with the resolved check | below the band, wide margins around the code | colour band, then light | open → medium | close | 1.5 | the line drops back onto the axis, now in ink on paper |
+| 7 | 6 | prove / decide | managed: four features (built-to-scale and patches merged away as duplicates) as rows on the line; Turo quote hanging from "Stop carrying the pager" | "You own the product. We run the authorization." | right third | light | open | wide | 1.1 | line continues |
 | 8 | 6 | prove | voices: four quotes as nodes, names in type | the Reddit / Matillion / OpenAI quotes | gutters between quotes | light | dense | medium | 0.9 | line continues |
 | 9 | 6 | return | the opening question again, answered, filled; next hops: Book a demo / Run SpiceDB locally | the answered check, same size and place as beat 1 | right 40%, as in beat 1 | light | open | wide | 0.9 | line ends in a terminal node in the footer |
 
 Turn is beat: 6 (hard cut from dark to colour/light; the page shows what the first screen held back: the answer).
 Peak is beat: 6 (the only gradient field, the only horizontal path, the largest figure). At about 60–72% of the page.
 Silent beat: 5, just before the peak.
-First frame and last frame, as a pair: dark, `can agent:support-bot invoke tool:search_docs ?`, line hanging open from the `?` → light, the same line in the same place, `?` replaced by `→ HAS_PERMISSION` with the signal filled, and the line closing into a terminal node.
+First frame and last frame, as a pair: dark, `can agent:support-bot invoke tool:search_docs ?`, line hanging open from the `?` → light, the same line in the same place, `?` replaced by the three-colour hop bar and "yes", and the line closing into a terminal node.
 
 ### Space
 
@@ -168,7 +168,17 @@ Never in them: screenshots, faces, padlocks, shields, glowing nodes.
 
 | Run | What the squint showed | What the strip showed | What changed |
 |---|---|---|---|
-| | | | |
+| 1 | the question broke into five ragged lines ("support-" / "bot"); two masses | turn visible (dark to paper at frame 7) but HAS_PERMISSION small and split across frames; a stretched blob in frame 7 | fixed the question to two unbroken lines; found a class clash (`.found` node vs `.found` section) that broke a node; enlarged the answer and the path |
+| 2 | one figure: the question; quiet area right and below, one shape (consolidation 0.30) | peak not the tallest; AI and managed sections taller; one texture (density range 0.11) | moved the OpenAI 37-billion case study into the peak (it is the same sentence of the story); silent beat made a near-full screen; peak now the tallest section (1264px) |
+| 3 (after lint) | unchanged; 5 type sizes (13, 14, 19, 44, 66) | turn at frame 6/7, peak frame 7, silent beat frame 6, first and last frames a pair (question with `?` / same question with the three-colour bar and "yes") | hop names moved from eyebrows above headings onto the line itself, left of each node; managed features trimmed from six to four (two duplicated guarantees); "What's new" restored to nav |
+
+Readings still flagged and left: density range 0.13 (the dark half is one texture of list-like sections; beats 4a and 4b read alike in the strip) and section height variation 0.20 (heights 690 to 1264). The peak is the tallest; the rest are close in height. Named for the critic to judge.
+
+Self-check (not fresh eyes; read the strip and squint cold):
+- Reach (Q2): the line and its nodes are visible in every frame except the footer's lower half. Frames 9 and 10 (managed, voices) carry the line but their content could sit on another site.
+- Figure (Q3): first screen, the question. Frame 4 has two near-equal things (the struck relationship and the guarantee rows). Frame 8 splits between heading and code.
+- Tempo (Q6): moves once, hard, at 6/7. Frames 4 and 5 are interchangeable at a glance; 9 and 10 too.
+- Ending (Q7): yes, same composition, same words, answered.
 
 ## 7. Fresh eyes
 
