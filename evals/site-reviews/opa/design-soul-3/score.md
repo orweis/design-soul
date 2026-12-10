@@ -153,7 +153,13 @@ Never in them: faces, other organisations' logos, screenshots.
 
 | Run | What the squint showed | What the strip showed | What changed |
 |---|---|---|---|
-| | | | |
+| 1 | one figure: the `default allow := false` line; mascot heads a rule; emptiness right and below (consolidation 0.29) | turn at frame 4 visible without reading (value 1.0→0.1→1.0); density flat (0.2 every frame, range 0.06); gutter in every light frame | beat-2 Rego line clipped by the decision column; condition marks hidden by a negative margin; gutter numbers did not line up with their lines; GitHub link inherited the 30px link style |
+| 2 | unchanged figure; comment line removed so the hero is headline, sentence, actions (Hallmark 58) | same arc; gutter numbers now sit beside their lines (markers moved into the flow, positioned onto the gutter) | eval grid set to max-content columns; names list set at title size to make frame 6 the dense frame; phone: smaller mascot, JSON and query lines no longer overflow |
+| 3 (final) | consolidation 0.30, largest quiet rectangle 0.25, display:body 4 (calm-headline stance), 5 sizes | value range 0.84, 3 ground changes, pause ratio 4, height variation 0.48; density range still 0.08 | accepted: density travel is carried by scale (72px code lines vs 15px code) and the dark turn, not by ink coverage. Noted as a reading that stayed out of range |
+
+Self-check (not fresh eyes, answered cold from the strip): Q2 reach: the gutter and its states are in frames 1–3 and 5–7; frame 4/5 (the peak) is deliberately without it. Frame 6's names list could sit on another site except for its gutter. Q3 figure: frames 1 (code line), 2 (`true`), 4 (red denial), 6 (names mass), 7 (`allow if {`) each have one dominant; frame 3 has the three stair steps at near-equal weight. Q6 tempo: turn and peak both frame 4; frames 2 and 3 are the closest to interchangeable. Q7 ending: frame 7's `allow if { … }` answers frame 1's `default allow := false` at the same size on the same gutter.
+
+Finish check: True — every name and sentence is on the True list; the features paragraph for `decoupled` is shortened from the owner's sentence (same claims). No numbers beyond example inputs. Kept — all Keep items present or replaced as listed; legal lines whole; first-screen links of the old page (Docs, Playground, GitHub, Slack, survey, Ecosystem) reachable from the new first screen; Resources/Projects menus, Search and Ask AI are not rebuilt. Readable — computed contrasts: muted 5.6:1, ink-2 9.3:1, true 5.3:1, false 6.1:1 on paper; night-muted 7.5:1, true-night 8.4:1, false-night 6.5:1 on the dark ground. Focus outlines on every link, button, input and tab; tabs have arrow-key support; with scripting off all four examples show in sequence. Phone: 0px sideways scroll; code blocks scroll inside themselves. Whole — renders from its folder; fonts from Google Fonts with system fallbacks; Hallmark sloplint 0 FAIL, 0 WARN.
 
 ## 7. Fresh eyes
 

@@ -1,0 +1,95 @@
+{
+  "slug": "cerbos",
+  "kind": "narrative",
+  "idea": "Nothing is allowed until a policy says so: the page opens with every request denied and grants itself, rule by rule.",
+  "rules": {
+    "shape": "The decision row (principal, action, resource, effect) on one hairline; every section opens on one.",
+    "behaviour": "Denied is struck through in grey; granted is set in ink with a yellow effect.",
+    "limit": "Poppins and JetBrains Mono; ink, paper and one yellow; no cards, icons, badges, logo walls, gradients or shadows.",
+    "signal": "Yellow #FFC11E (the mascot's tile) means 'a policy allowed this'; one red, used once, means 'revoked'.",
+    "voice": "Plain, in the request's own terms: 'With no policy loaded, every request is denied.'"
+  },
+  "story": [
+    "Once, authorization lived in if-statements scattered across every service.",
+    "Every day more kinds of identity ask for something: people, services, workloads, and now AI agents acting for people.",
+    "Until Cerbos takes the question out of the code: one call to a decision point that answers from policy and denies whatever no policy allows.",
+    "Because of that, each team gets what it needs, the rules are YAML a security team can read, and one rule changes the answer everywhere.",
+    "Until finally, when an agent goes beyond its scope, its access is revoked in seconds through policy, and the log shows who, what, when and which policy.",
+    "Ever since, every identity is authorized and every action governed: the requests that opened the page now have answers."
+  ],
+  "turn": "Beat 6 (about 55% down): a hard cut to a dark ground showing the real quickstart policy YAML and its response at full size, with three steps to try (none, + owner rule, + public rule) that flip effects from deny to allow.",
+  "peak": "Beat 8 (about 70% down), after a one-sentence silent beat: full-bleed yellow ground, the mascot huge and cropped by the right edge, and the agent's allowed row struck through in the page's only red ('deny, revoked').",
+  "ending": "The first screen's three struck requests (customer/view/account, auditor/publish/report, ai_agent/approve/transfer) return answered (allow, allow, deny), under 'Every identity authorized. Every action governed.' in place of the opening headline.",
+  "kept": [
+    "mascot (amplified: marks the decision point, fills the peak)",
+    "yellow #FFC11E (given one meaning)",
+    "wordmark as currently live (Christmas hat)",
+    "Poppins",
+    "headline 'Authorize every identity. Govern every action.'",
+    "Book a demo / Try Cerbos in the first screen",
+    "GitHub 4.7k count (read 2026-12-10)",
+    "CISO ebook announcement bar",
+    "nine team benefits (as three principals and their allowed rows)",
+    "four gaps",
+    "PEP / PDP / Hub / Synapse architecture",
+    "purpose-built vs generic comparison table",
+    "four quotations with names and companies",
+    "compliance names, awards, AuthZEN"
+  ],
+  "cut_or_merged": [
+    "customer logo belt: cut; company names live in the quotations",
+    "compliance badge images: replaced by names in type",
+    "integration and SDK logo grids: replaced by a typeset list under the PEP",
+    "'100x faster launch' and 'Skip the 12 months build time': cut, no source on the page for the numbers",
+    "quotation carousel (12 quotes repeated three times): reduced to four",
+    "use-case and deployment matrices: folded into one line each in the architecture beat",
+    "hero tabs and 'See how Cerbos works for your team': merged into the three principals beat",
+    "compliance block and decision log: merged into the proof beat"
+  ],
+  "pictures": [
+    {
+      "file": "after3/assets/cerbos-xmas.svg",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after3/assets/cerbos-logo.svg",
+      "how": "real",
+      "prompt": ""
+    }
+  ],
+  "builder": "hallmark",
+  "lint": "sloplint --render final: 0 FAIL, 3 WARN, 4 WAIVED, 1 ANSWERED, 4 NOTE. WARN 23 (yellow full bleed at peak, the planned break), 25 (silent beat 24ch), 42 (four-column footer carried from cerbos.dev) confirmed. Waived 1 (Poppins is the subject's face), 59 (11 sections set by the score), 71 (mono decision line above heads by design), 77 (silent beat). NOTE 58: 1198 words vs 450 budget, not cut: YAML, response, rows and quotations are evidence. First run was 34 FAIL / 23 REFLEX (mostly unfilled scaffold tokens, spacing off the token scale, focus-ring contrast, eyebrows before component names, CTA under the 1280x800 fold): all fixed.",
+  "fresh_eyes": "not run, packet ready",
+  "revision": "",
+  "not_checked": [
+    "contrast checked only by Hallmark's render tier, not by hand (struck grey on paper and red on yellow are closest calls)",
+    "no screen-reader pass; rows use ARIA table roles untested in a real reader",
+    "turn's step control depends on CSS :has(); without it no state shows",
+    "nav and footer deep links mostly point at cerbos.dev root; not verified",
+    "summary.md could not be written: the harness blocked subagents from writing .md report files; its content is in the hand-back report"
+  ],
+  "skill_notes": {
+    "helped": [
+      "material.md's 'native object and its states' sent me to the docs quickstart, which gave the whole page: deny by default, one rule flips the answer. Without it I would have redrawn the homepage's allow/deny diagram.",
+      "Choosing by the middle frame decided it: the audit-log candidate's comparison table was a dump, the grant candidate's table had a behaviour (struck vs marked).",
+      "The beat table's turn/peak/silent/ending rows forced the first-and-last pair (struck requests answered), which is the strongest thing on the page.",
+      "'Logo belts: refuse or make them one mass' and the True list removed two unsourced numbers and the logo carousel without agonising.",
+      "readings were useful as a before/after contrast: quiet rectangle 0.14 to 0.39, value range 0.06 to 0.89."
+    ],
+    "unclear_or_missing": [
+      "idea.md lists 'a split first screen with an allow/deny panel' as yesterday's move, but for an authorization product allow/deny IS the native object; I had to guess how far from that to stay (I used struck rows over the headline, not a split panel).",
+      "builders.md says take Hallmark's custom route, but Hallmark's direction.md says custom is taken back when a real brand exists ('inherit it', i.e. --brand). The two instructions conflict for every redesign of a live site.",
+      "Hallmark waiver syntax (three dot-separated fields, minimum reason length, which gates can be 'answered' vs 'waived', guard on mono needing --font-outlier) is not in builders.md; cost three lint rounds to learn.",
+      "The skill says write summary.md, but this harness blocks subagents from writing .md report files; no fallback is described.",
+      "No guidance on interactive states vs static screenshots: which state of an in-page control should the capture and critic see?"
+    ],
+    "ignored": [
+      "Hallmark word budget (450) and section budget (6-9): the score and evidence outrank them, as builders.md allows.",
+      "Hallmark's spent-faces list for Poppins: Keep list wins.",
+      "Did not run Hallmark's hero-stage lint or its fresh-context finish review: no subagents here, and Design Soul's step 7 covers the same ground.",
+      "Did not write the Hallmark log (.hallmark/log.json): it would land outside the site folder's purpose and adds nothing for a one-off concept."
+    ],
+    "cost": "Hallmark lint compliance (token placeholders, the 4px scale, waiver formatting) took the most effort for the least design gain. Reading the source page and its docs for material took effort and paid back the most."
+  }
+}

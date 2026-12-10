@@ -1,0 +1,107 @@
+{
+  "slug": "keycloak",
+  "kind": "narrative",
+  "idea": "Applications send people to one Keycloak address to sign in, so the page follows that redirect from your application to the sign-in page and back, and labels every part with the real address where it happens.",
+  "rules": {
+    "shape": "the path line: a hairline starting at a mono address and running right; every section opens on one; no boxes",
+    "behaviour": "everything is addressed: headings, rows, screenshots and the ending carry the Keycloak URL or console path where they live",
+    "limit": "Red Hat Text + Red Hat Mono (mono only for addresses, commands, states); no icon cards, shadows, rounded cards; no gradient but Keycloak's own polygon field; real screenshots only",
+    "signal": "Keycloak blue means 'this goes through Keycloak': a live path, a signed-in session, the primary action; signed out is grey and struck through",
+    "voice": "Keycloak's own plain sentences, stated as facts and addresses: 'Your application sends the user here. Keycloak does the rest.'"
+  },
+  "story": [
+    "Once every application kept its own login form, its own password checks and its own table of users.",
+    "Every day developers built those again, for every app.",
+    "Until they let the user be sent to one Keycloak address to sign in.",
+    "Because of that the sign-in page offers every way in (passwords, social networks, OpenID Connect and SAML providers, LDAP and Active Directory) with no change to the application.",
+    "Until finally a user who signs in once is signed in to every application of the realm, and an admin configures all of it from one console instead of code.",
+    "Ever since, signing out once signs out of everything, and the whole thing starts with one command on localhost:8080."
+  ],
+  "turn": "beat 4: hard cut to the only dark section; the address followed in the silent beat arrives at Keycloak's real sign-in screen, shown large, with every way in listed beside it by console path",
+  "peak": "beat 5: 'Login once to multiple applications.' The path runs full-bleed and fans to every client of the realm, lit blue (the one rule break)",
+  "ending": "the polygon field returns (cropped to its blue end) with the same left column: 'Logout once.', the first screen's path now struck through for every client, then the docker run command and Get Started again",
+  "kept": [
+    "real logo.svg, top left",
+    "polygon banner field as first-screen ground (amplified: also the ending)",
+    "headline and subline verbatim",
+    "Get Started and Download in the first screen",
+    "dark News strip with the three dated posts, same place",
+    "GitHub stars 38.3k as dated text",
+    "sign-in screenshot (amplified to the turn)",
+    "admin and account console screenshots",
+    "all twelve feature lines",
+    "CNCF line and logo",
+    "nav order",
+    "legal footer verbatim"
+  ],
+  "cut_or_merged": [
+    "three line diagrams cut; path lines in type do their job",
+    "12-cell icon grid replaced by a ruled list giving each feature's console location, in two groups",
+    "Single-Sign On section split across beat 2, the peak and the ending",
+    "Identity Brokering, Social Login, User Federation, Standard Protocols merged into the turn",
+    "Admin Console and Account Console merged",
+    "Authorization Services folded into the list"
+  ],
+  "pictures": [
+    {
+      "file": "after3/assets/screen-login.png",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after3/assets/screen-admin.png",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after3/assets/screen-account.png",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after3/assets/banner.svg",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "peak fan (inline SVG)",
+      "how": "drawn in code",
+      "prompt": ""
+    }
+  ],
+  "builder": "hallmark",
+  "lint": "first run 27 FAIL, 12 REFLEX, 7 WARN; final 0 FAIL, 0 WARN, 4 WAIVED (38iii, 77, 78, 80; 64 waived in stamp), 2 DISMISSED (59, F15), 5 NOTE under copy: verbatim (58 x3, 19, waive count). Overrides: ground changes 11 against look.js reference 0-5 (news band and field are Keep items)",
+  "fresh_eyes": "not run, packet ready",
+  "revision": "",
+  "not_checked": [
+    "fresh-eyes critique",
+    "text contrast over the polygon field measured by eye only",
+    "screen reader pass",
+    "console path 'Clients › Authorization' is a shortening of 'a client's Authorization tab'; 'Guides › Server' points at the guides index",
+    "fan labels 'your next application' and 'a service it calls' are illustrative",
+    "stars and version dated 10 Dec 2026"
+  ],
+  "skill_notes": {
+    "helped": [
+      "material.md's 'native object' and 'sentence only they say' pushed me to the real realm URL in Keycloak's own screenshot, which became the motif",
+      "choosing by the middle frame decided it: the redirect idea turned the 12-icon grid into a list of console paths; the 'first hour' idea turned it into a plain numbered list",
+      "Keep with prominence stopped me from retiring the polygon field; tying it to the idea made it the first and last frame, which gave the ending its pair",
+      "'one rule break at the peak' gave a concrete place for the full-bleed fan",
+      "True list with dates caught that stars and version needed a date on the page"
+    ],
+    "unclear_or_missing": [
+      "'One hand' vs real screenshots plus a code-drawn diagram: pictures.md allows real captures and drawings from the material, but SKILL.md says every picture is made the same way; I treated captures as evidence, not pictures",
+      "the turn must be in the third quarter but the peak must follow it; on a story where the turn is the sign-in, both land earlier than the ranges; no guidance on which to give up",
+      "ground-change reading (0-5) collides with Keep (carried dark news band plus carried hero field); the readings count the textured field as several jumps",
+      "Hallmark's custom route says mono labels, middle-dot strings and an eyebrow-like label are spent; Design Soul's idea made mono addresses the material. builders.md covers term-of-art but not 'the motif itself is a banned device'",
+      "how much new copy is allowed when the owner's copy is not fixed: I wrote a few connective lines; no rule says whether connective lines need True-list entries"
+    ],
+    "ignored": [
+      "three distance tiers at 2-3x each: between-section gaps are ~30x inner, as advised, but 'between units' varies by section",
+      "'no two neighbours match on ground, density, view': consoles and index are both light/medium-to-dense; I merged nothing because both carry distinct story jobs",
+      "Hallmark's hero-first review in fresh context and finish review: no subagents available",
+      "Hallmark log entry (theme.mjs log) not written: outside the site folder"
+    ],
+    "cost": "Hallmark lint's first pass (27 FAIL, mostly raw px vs spacing tokens and 1fr vs minmax) took a full fix round for no visible change to the page. The two-frame sketches were cheap and decisive. Verifying console paths in a 2 MB admin guide took more effort than any design step, but it is what keeps the motif honest."
+  }
+}
