@@ -1,0 +1,91 @@
+{
+  "slug": "hackernews",
+  "one_action": "Open a story's discussion (the 'N comments' link on each row). Signup is deliberately not pushed: HN's guidelines say not to create accounts routinely.",
+  "positioning": "For technical people who read to learn, Hacker News is the one shared front page of links and discussion that gratify intellectual curiosity, ranked by readers' votes against time and moderated by humans rather than personalised for engagement.",
+  "brandscript": {
+    "hero": "A curious technical reader with twenty minutes who wants to learn something real today",
+    "problem": "External: too much to read. Internal: the fear of spending the evening on 'intensely but shallowly interesting' stuff. Philosophical: community sites decline as they grow, and HN's stated hypothesis is that this is not inevitable (welcome page)",
+    "guide": "HN: empathy in its own stated worry about decline; authority in public guidelines and a ranking rule anyone can read",
+    "plan": "1 Scan the front page. 2 Open the discussion. 3 Add something: vote for what teaches you about the world, comment when you can teach something back",
+    "call_to_action": "Direct: 'N comments' on every row. Transitional: 'Read the guidelines'",
+    "failure": "Gossip, flamewars and shallow links push out the quiet, deep ones",
+    "success": "You close the tab knowing something you didn't"
+  },
+  "sticky_idea": "'Points ÷ time.' The FAQ's ranking rule set as the one big line, with the 30 real stories plotted under it. SUCCESs: Simple yes, Unexpected yes (people assume a black box), Concrete yes, Credible yes (you can check it against the chart and the FAQ), Emotional no, Story no. Roughly 4 of 6.",
+  "signature_moment": "A sticky rail headed 'Points ÷ time.' in 68px type over a scatter of the snapshot's 29 ranked stories (x = hours since posted, y = points, dot size = comments). Hover a row and its dot lights up; hover a dot and its row is tinted. Every dot opens that discussion. Dots settle in once in rank order, and that is turned off under reduced motion.",
+  "top_issues_fixed": [
+    "Meta text #828282 on #f6f6ef is 3.5:1 at about 7pt, which fails AA (sev 3). Fixed with #4d4b43 (8:1) at 12.5-13px",
+    "The vote arrow (~10px) and the comments link are tiny tap targets on phones, a recurring complaint in Ask HN 37192945 (sev 3). Fixed with a 44px vote cell and a 52px comments block on phones, and the comments link as the one filled control per row",
+    "Search is a form in the footer under 30 stories, so the page fails the Trunk Test (sev 3). Fixed with a header search to hn.algolia.com",
+    "Nothing tells a newcomer what HN is for or how ranking works (missing link, sev 2). Fixed with a one-line lede in the guidelines' own words and the ranking rail",
+    "No 'you are here' marker and no dark mode (sev 2). Fixed with a current 'top' tab and prefers-color-scheme tokens",
+    "My own first build showed 12 stories in the desktop fold against about 25 today (Jobs review, sev 3). Rows tightened to 15. Still a density loss, kept as a guardrail in EXP-001"
+  ],
+  "experiments": [
+    "EXP-001: comments link as a filled primary target plus AA-contrast meta. Primary metric: discussion opens per front-page visit on phones. Guardrails: stories seen per visit, outbound clicks, unvotes within 10s",
+    "EXP-002: search in the header instead of the footer. Primary metric: searches per 1,000 visits. Guardrail: discussion opens per visit",
+    "EXP-003: a one-line purpose and the 'Points ÷ time' rail for logged-out first visits. Primary metric: share of new accounts whose first comment is not flagged or dead within 30 days. Secondary: guideline views"
+  ],
+  "kept": [
+    "The 30 ranked stories, with real titles, domains, points, users and ages from the live page at 07:06 UTC, 11 Dec 2026",
+    "HN orange #ff6600 bar and beige #f6f6ef ground",
+    "The real y18.svg logo",
+    "Nav: new, past, comments, ask, show, jobs, submit, login",
+    "The YC job row shown the way HN shows it: no votes or comments, and marked as a job post",
+    "The footer links",
+    "Visited links shown grey",
+    "Unvote"
+  ],
+  "cut_or_merged": [
+    "Verdana, replaced by IBM Plex Sans and Plex Mono (Verdana kept as the fallback)",
+    "The footer search form, moved to the header",
+    "The redundant small 'More' text link, now a 48px 'More stories' button",
+    "Pipe separators, replaced by middots",
+    "Hide/flag links omitted, as in HN's logged-out view"
+  ],
+  "pictures": [
+    {"file": "after5/assets/y18.svg", "how": "real", "prompt": ""},
+    {"file": "inline SVG ranking chart in index.html", "how": "drawn in code", "prompt": "plotted from the live front-page data"}
+  ],
+  "self_review": "Self-review used top-design's weighted rubric and the steve-jobs-design-review diagnostic. Before the fix the page scored 6.1/10 (type 6.5, composition 6.5, motion 4, colour 7, details 6.5) and passed 5 of 7 Jobs rows (7/10). The Jobs rows it failed were 'was anything removed' and 'proud to sign it': the redesign had cost the density regulars defend (12 stories in the desktop fold against about 25 today). The fix tightened the rows (padding, a 30px pill, meta line height, the lede cut to one line, the timestamp moved to the list foot), giving 15 stories in the fold. It also fixed the comments pills, which had uneven widths, to one width. After the fix it scored about 6.3/10 (composition 7, details 7). Motion stays low on purpose.",
+  "not_checked": [
+    "No real visitors, analytics or A/B data: every finding is public and qualitative",
+    "Lighthouse and Core Web Vitals were not measured, live or for the concept",
+    "The Google Fonts payload size was not measured",
+    "No screen-reader pass beyond aria labels and the reading order",
+    "No full keyboard walk-through (focus styles exist; only the vote, unvote and row-to-dot hover were scripted-tested, with no console errors)",
+    "Dark mode checked in screenshots only",
+    "The tablet layout (761-1060px) was not captured",
+    "The item (comments) page, where the ONE action lands, was out of scope"
+  ],
+  "skill_notes": {
+    "helped": [
+      "cro-methodology's 'name the ONE action' forced the choice of discussion over signup, and the comments pill as the only filled control in each row follows from it",
+      "ux-heuristics' Trunk Test found the footer search, the clearest real defect on the page",
+      "The refactoring-ui and ux-heuristics contrast numbers (4.5:1) turned the vague 'grey text is hard to read' complaint into a measured fix",
+      "top-design's 'design the signature moment first' produced the Points ÷ time rail, the one part of the page that is more than a tidy-up",
+      "obviously-awesome's 'unique AND true' test stopped me claiming 'no ads' or 'the same for everyone', which HN does not publish",
+      "steve-jobs-design-review's 'was anything removed?' caught the density loss that every other skill had pushed me into"
+    ],
+    "unclear_or_missing": [
+      "None of the skills has a model for a free community product. CRO's Big 5 (Price, Trust...) and StoryBrand's 'agreement plan' and 'stakes' assume a sale, so I had to guess what the 'conversion' is",
+      "improve-website rule 8 says no change ships without a Phase 1 finding, but with no analytics Phase 1 is my own heuristic reading, so the gate partly checks itself",
+      "Nothing says how to weigh what regulars want (density, no change) against newcomer conversion. Regulars are most of the evidence and nearly all of the value",
+      "No skill says what to do when the brand's identity is to have no design"
+    ],
+    "ignored": [
+      "top-design: smooth-scroll library (Lenis), staggered page-load choreography of the list, viewport-filling hero type and 10:1 scale contrast. These conflict with density, speed and the brief's no-scroll-hijack rule",
+      "cro-methodology: logo bars, testimonials and specific-number social proof. HN publishes none, so the page has none",
+      "storybrand: a hero headline, a 'Get started' direct CTA and a stakes section. HN has nothing to sell, and a banner would push stories below the fold",
+      "EXPERIMENTS sample sizes: there is no baseline, so they stay as formulas",
+      "The 'ask the user, sign off, then write' ritual in every phase: there was no user, so I answered as the owner and wrote it all down in Key Decisions"
+    ],
+    "conflicts": [
+      "top-design (white space as a weapon, monumental type) against ux-heuristics, refactoring-ui and user evidence (density). Density won in the list; the monumental type is confined to the rail",
+      "refactoring-ui says vary items in feeds and feature some. The CRO evidence says the ranking IS the product. All rows are kept equal",
+      "storybrand wants the internal problem named above the fold, while HN's voice and Krug's 'cut half the words' say one quiet line. One quiet line won, and the internal problem is only implied in the rail",
+      "top-design wants motion as storytelling, while design-everyday-things and the brief want nothing to block or distract. Motion is a one-off dot settle only"
+    ],
+    "cost": "Phase 5 (storybrand) and Phase 7 (made-to-stick) cost the most for the least. They produced a full BrandScript and a SUCCESs table, and only one lede line and the rail headline reached the page. The phase-by-phase ritual (announce, offer skip, sign-off, write 6 docs) is heavy for a one-page concept. Phase 1 without data is mostly a restatement of Phase 2."
+  }
+}
