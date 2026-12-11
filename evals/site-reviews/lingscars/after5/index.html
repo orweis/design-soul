@@ -145,6 +145,9 @@ section{scroll-margin-top:24px}
 .pm{font:800 40px/.9 var(--disp);letter-spacing:-.04em;color:var(--mag);font-feature-settings:"tnum" 1}
 .pm-u{font-size:13px;line-height:1.2;color:var(--ink2);font-weight:600}
 .deal-terms{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line2);margin:14px 0 0;padding-top:10px;font-feature-settings:"tnum" 1}
+.note{display:flex;gap:16px;align-items:center;background:var(--mag-t);border:1px solid #f6c6e2;border-radius:var(--r2);padding:18px 22px;margin:0 0 var(--s4);font-size:16px}
+.note[hidden]{display:none}
+.note a{font-weight:700;color:var(--ink);text-decoration-color:var(--mag);text-decoration-thickness:2px;text-underline-offset:3px;white-space:nowrap}
 .empty{display:none;padding:var(--s5);background:#fff;border:1px dashed var(--line2);border-radius:var(--r2);margin-top:var(--s4)}
 .empty.on{display:block}
 .fine{font-size:14px;color:var(--ink3);margin:var(--s4) 0 0}
@@ -245,6 +248,8 @@ footer a:hover{color:#fff;text-decoration:underline}
   .lede{font-size:18px;margin:var(--s3) 0 var(--s4)}
   .finder{padding:var(--s3)}
   .seg span{font-size:14px;padding:9px 4px}
+  .alt span{display:none}
+  .alt{gap:6px 16px}
   .sel-row{gap:var(--s2)}
   .stage{min-height:auto;padding-bottom:470px}
   .st-in{padding:28px 24px 0}
@@ -385,12 +390,13 @@ footer a:hover{color:#fff;text-decoration:underline}
       <button class="shelf" type="button" data-f="stock" aria-pressed="false"><img src="assets/tile-instock.webp" width="520" height="293" alt="Ling’s in-stock deals" loading="lazy"></button>
       <p class="count" aria-live="polite" id="count">Showing all 12 deals</p>
     </div>
+    <div class="note" id="note" role="status" hidden></div>
     <ul class="deals" id="grid">
 <li class="deal" data-stock="true" data-fuel="petrol" data-make="Volkswagen" data-band="u350">
   <a class="deal-link" href="https://www.lingscars.com/" aria-label="Volkswagen T-Roc, £285 a month">
     <div class="deal-img"><img src="assets/car-109587-600.webp" width="600" height="400" alt="" loading="lazy" decoding="async"><div class="tags"><span class="tag tag-stock">In stock</span></div></div>
     <div class="deal-body">
-      <h3 class="deal-name"><span class="mk">Volkswagen</span> T-Roc</h3>
+      <h3 class="deal-name">Volkswagen T-Roc</h3>
       <p class="deal-spec">SUV 1.5 eTSI 150 R-Line 5dr DSG</p>
       <p class="deal-price"><span class="pm">£285</span><span class="pm-u">a month<br>inc VAT</span></p>
       <p class="deal-terms">£3,416 upfront · 36 months · 5,000 miles a year</p>
@@ -401,7 +407,7 @@ footer a:hover{color:#fff;text-decoration:underline}
   <a class="deal-link" href="https://www.lingscars.com/" aria-label="Volkswagen T-Cross, £227 a month">
     <div class="deal-img"><img src="assets/car-104656-600.webp" width="600" height="400" alt="" loading="lazy" decoding="async"></div>
     <div class="deal-body">
-      <h3 class="deal-name"><span class="mk">Volkswagen</span> T-Cross</h3>
+      <h3 class="deal-name">Volkswagen T-Cross</h3>
       <p class="deal-spec">SUV 1.0 TSI Match 5dr</p>
       <p class="deal-price"><span class="pm">£227</span><span class="pm-u">a month<br>inc VAT</span></p>
       <p class="deal-terms">£2,721 upfront · 48 months · 5,000 miles a year</p>
@@ -412,7 +418,7 @@ footer a:hover{color:#fff;text-decoration:underline}
   <a class="deal-link" href="https://www.lingscars.com/" aria-label="Audi A3, £278 a month">
     <div class="deal-img"><img src="assets/car-111150-600.webp" width="600" height="400" alt="" loading="lazy" decoding="async"><div class="tags"><span class="tag tag-stock">In stock</span></div></div>
     <div class="deal-body">
-      <h3 class="deal-name"><span class="mk">Audi</span> A3</h3>
+      <h3 class="deal-name">Audi A3</h3>
       <p class="deal-spec">Hatchback 1.5 TFSI 116 S Line 5dr</p>
       <p class="deal-price"><span class="pm">£278</span><span class="pm-u">a month<br>inc VAT</span></p>
       <p class="deal-terms">£3,332 upfront · 24 months · 5,000 miles a year</p>
@@ -423,7 +429,7 @@ footer a:hover{color:#fff;text-decoration:underline}
   <a class="deal-link" href="https://www.lingscars.com/" aria-label="Lepas L8, £274 a month">
     <div class="deal-img"><img src="assets/car-110944-600.webp" width="600" height="400" alt="" loading="lazy" decoding="async"><div class="tags"><span class="tag tag-stock">In stock</span></div></div>
     <div class="deal-body">
-      <h3 class="deal-name"><span class="mk">Lepas</span> L8</h3>
+      <h3 class="deal-name">Lepas L8</h3>
       <p class="deal-spec">SUV 1.5T PHEV Elevate 5dr 1DHT</p>
       <p class="deal-price"><span class="pm">£274</span><span class="pm-u">a month<br>inc VAT</span></p>
       <p class="deal-terms">£3,292 upfront · 36 months · 5,000 miles a year</p>
@@ -434,7 +440,7 @@ footer a:hover{color:#fff;text-decoration:underline}
   <a class="deal-link" href="https://www.lingscars.com/" aria-label="Volkswagen Polo, £253 a month">
     <div class="deal-img"><img src="assets/car-98775-600.webp" width="600" height="400" alt="" loading="lazy" decoding="async"></div>
     <div class="deal-body">
-      <h3 class="deal-name"><span class="mk">Volkswagen</span> Polo</h3>
+      <h3 class="deal-name">Volkswagen Polo</h3>
       <p class="deal-spec">Hatchback 1.0 TSI R-Line 5dr DSG</p>
       <p class="deal-price"><span class="pm">£253</span><span class="pm-u">a month<br>inc VAT</span></p>
       <p class="deal-terms">£3,033 upfront · 60 months · 5,000 miles a year</p>
@@ -445,7 +451,7 @@ footer a:hover{color:#fff;text-decoration:underline}
   <a class="deal-link" href="https://www.lingscars.com/" aria-label="Aion V, £323 a month">
     <div class="deal-img"><img src="assets/car-109185-600.webp" width="600" height="400" alt="" loading="lazy" decoding="async"><div class="tags"><span class="tag tag-ev">Electric</span></div></div>
     <div class="deal-body">
-      <h3 class="deal-name"><span class="mk">Aion</span> V</h3>
+      <h3 class="deal-name">Aion V</h3>
       <p class="deal-spec">SUV 150kW 75kWh 5dr Auto</p>
       <p class="deal-price"><span class="pm">£323</span><span class="pm-u">a month<br>inc VAT</span></p>
       <p class="deal-terms">£3,876 upfront · 60 months · 5,000 miles a year</p>
@@ -456,7 +462,7 @@ footer a:hover{color:#fff;text-decoration:underline}
   <a class="deal-link" href="https://www.lingscars.com/" aria-label="Mazda CX-6E, £337 a month">
     <div class="deal-img"><img src="assets/car-111495-600.webp" width="600" height="400" alt="" loading="lazy" decoding="async"><div class="tags"><span class="tag tag-ev">Electric</span></div></div>
     <div class="deal-body">
-      <h3 class="deal-name"><span class="mk">Mazda</span> CX-6E</h3>
+      <h3 class="deal-name">Mazda CX-6E</h3>
       <p class="deal-spec">SUV 190kW Takumi 78kWh 5dr Auto</p>
       <p class="deal-price"><span class="pm">£337</span><span class="pm-u">a month<br>inc VAT</span></p>
       <p class="deal-terms">£3,031 upfront · 36 months · 6,000 miles a year</p>
@@ -467,7 +473,7 @@ footer a:hover{color:#fff;text-decoration:underline}
   <a class="deal-link" href="https://www.lingscars.com/" aria-label="Omoda 7, £341 a month">
     <div class="deal-img"><img src="assets/car-110502-600.webp" width="600" height="400" alt="" loading="lazy" decoding="async"></div>
     <div class="deal-body">
-      <h3 class="deal-name"><span class="mk">Omoda</span> 7</h3>
+      <h3 class="deal-name">Omoda 7</h3>
       <p class="deal-spec">SUV 1.5T SHS-P Noble Tech 5dr 1DHT</p>
       <p class="deal-price"><span class="pm">£341</span><span class="pm-u">a month<br>inc VAT</span></p>
       <p class="deal-terms">£4,087 upfront · 60 months · 5,000 miles a year</p>
@@ -478,7 +484,7 @@ footer a:hover{color:#fff;text-decoration:underline}
   <a class="deal-link" href="https://www.lingscars.com/" aria-label="Mazda CX-6E, £395 a month">
     <div class="deal-img"><img src="assets/car-111497-600.webp" width="600" height="400" alt="" loading="lazy" decoding="async"><div class="tags"><span class="tag tag-ev">Electric</span></div></div>
     <div class="deal-body">
-      <h3 class="deal-name"><span class="mk">Mazda</span> CX-6E</h3>
+      <h3 class="deal-name">Mazda CX-6E</h3>
       <p class="deal-spec">SUV 190kW Takumi Plus 78kWh 5dr Auto</p>
       <p class="deal-price"><span class="pm">£395</span><span class="pm-u">a month<br>inc VAT</span></p>
       <p class="deal-terms">£3,556 upfront · 48 months · 6,000 miles a year</p>
@@ -489,7 +495,7 @@ footer a:hover{color:#fff;text-decoration:underline}
   <a class="deal-link" href="https://www.lingscars.com/" aria-label="DS N°7, £478 a month">
     <div class="deal-img"><img src="assets/car-110451-600.webp" width="600" height="400" alt="" loading="lazy" decoding="async"></div>
     <div class="deal-body">
-      <h3 class="deal-name"><span class="mk">DS</span> N°7</h3>
+      <h3 class="deal-name">DS N°7</h3>
       <p class="deal-spec">SUV 1.2 Hybrid 145 La Première 5dr e-DSC</p>
       <p class="deal-price"><span class="pm">£478</span><span class="pm-u">a month<br>inc VAT</span></p>
       <p class="deal-terms">£5,730 upfront · 60 months · 5,000 miles a year</p>
@@ -500,7 +506,7 @@ footer a:hover{color:#fff;text-decoration:underline}
   <a class="deal-link" href="https://www.lingscars.com/" aria-label="Kia Sportage, £538 a month">
     <div class="deal-img"><img src="assets/car-110177-600.webp" width="600" height="400" alt="" loading="lazy" decoding="async"></div>
     <div class="deal-body">
-      <h3 class="deal-name"><span class="mk">Kia</span> Sportage</h3>
+      <h3 class="deal-name">Kia Sportage</h3>
       <p class="deal-spec">SUV 1.6T GDi PHEV GT-Line 5dr Auto AWD</p>
       <p class="deal-price"><span class="pm">£538</span><span class="pm-u">a month<br>inc VAT</span></p>
       <p class="deal-terms">£6,461 upfront · 60 months · 5,000 miles a year</p>
@@ -511,7 +517,7 @@ footer a:hover{color:#fff;text-decoration:underline}
   <a class="deal-link" href="https://www.lingscars.com/" aria-label="Volvo XC60, £595 a month">
     <div class="deal-img"><img src="assets/car-107435-600.webp" width="600" height="400" alt="" loading="lazy" decoding="async"></div>
     <div class="deal-body">
-      <h3 class="deal-name"><span class="mk">Volvo</span> XC60</h3>
+      <h3 class="deal-name">Volvo XC60</h3>
       <p class="deal-spec">SUV 2.0 B5P Ultra Black Edition 5dr AWD Geartronic</p>
       <p class="deal-price"><span class="pm">£595</span><span class="pm-u">a month<br>inc VAT</span></p>
       <p class="deal-terms">£7,143 upfront · 60 months · 5,000 miles a year</p>
@@ -617,8 +623,21 @@ footer a:hover{color:#fff;text-decoration:underline}
     shelves.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
     apply(b.dataset.f,'','');
   })});
+  var note=document.getElementById('note');
   document.getElementById('finder').addEventListener('submit',function(e){
     e.preventDefault();
+    var f=new FormData(this),v=f.get('v'),t=f.get('t');
+    note.hidden=true;
+    if(v==='van'||t==='business'){
+      note.innerHTML=v==='van'
+        ?'<span>This list is personal <b>car</b> deals. Vans have their own page.</span> <a href="https://www.lingscars.com/">See van lease deals</a>'
+        :'<span>These prices are for personal leases, including VAT. Business contract hire is priced excluding VAT.</span> <a href="https://www.lingscars.com/">See business car leasing</a>';
+      note.hidden=false;
+      shelves.forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.f==='all'))});
+      apply('all','','');
+      document.getElementById('deals').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+      return;
+    }
     shelves.forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.f==='all'))});
     apply('all',document.getElementById('make').value,document.getElementById('budget').value);
     document.getElementById('deals').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});

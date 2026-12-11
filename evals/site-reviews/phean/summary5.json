@@ -1,0 +1,105 @@
+{
+  "slug": "phean",
+  "one_action": "Connect your first agent: one ember button 'Connect your first agent' to /sign-up (sign up, name a workspace, approve the agent in the browser). Claude Code users get a second way to the same action: copy the one-line `claude mcp add` command. Transitional CTA: 'See a decision' (in-page anchor). The live page had seven competing exits.",
+  "positioning": "For people running more than one AI agent, Phean is the task tracker the agents keep themselves, with one page where every question they have for you waits. Unlike each agent's own chat window, it gets your answer back to the agent that asked.",
+  "brandscript": {
+    "hero": "Someone running several AI agents (coding agents and assistants) who wants the work to keep moving without babysitting it.",
+    "problem": "External: every agent asks in its own window and questions wait unseen. Internal: you have become the clerk between your own agents, checking tabs and typing tasks for software to read back to you. Philosophical: agents should carry the work, and people should only be asked for judgment. Villain: the question sitting in tab seven.",
+    "guide": "Empathy: 'We upgraded the workers and kept the factory floor.' Authority (published facts only): MIT open source and self-hostable; built by Or Weis, co-founder and CEO of Permit.io and previously Rookout.",
+    "plan": "1 Connect your agents: one command or one prompt, then approve in your browser. 2 They push: capture, claim and finish. 3 You make the call: one question, its options and a recommendation, answered in a tap. Agreement: no key to copy, revoke any agent, host it yourself.",
+    "call_to_action": "Direct: Connect your first agent. Transitional: See a decision.",
+    "failure": "The next question waits in tab seven while the agent sits idle.",
+    "success": "One page and a few calls a day, and the boulder keeps moving without you pushing it."
+  },
+  "sticky_idea": "Commander's Intent: 'Your agents push the boulder; you only make the call at the top.' This is Phean's own Sisyphus metaphor, moved from section 4 of the live page to the spine of the new one: the hero art, the tether caption, the three steps and the closing Camus line. SUCCESs: Simple 8, Unexpected 8, Concrete 9, Credible 5, Emotional 7, Story 9 = 46/60 (strong). Credible is weakest because Phean publishes no usage proof. The problem line 'Ten agents in ten chat windows means ten places a question can wait unseen' (42/60) stands in for a human-scale statistic, because none is published and none was invented.",
+  "signature_moment": "'The call at the top.' Phean's real boulder artwork fills the first screen. An ember tether runs from the summit to a live decision card labelled 'At the top, they stop and ask you.' The card asks 'The launch is ready. Ship it on Monday?' and the visitor can answer it by clicking or pressing 1 or 2. The boulder's glow brightens, the card confirms 'Sent to 3 agents', and it offers Undo and shows the next question waiting. The visitor does the product's core act in the first five seconds. The card is labelled Illustrative and honours reduced motion.",
+  "top_issues_fixed": [
+    "Seven competing exits near the fold (severity 3, Phase 1/2). Fix: one Direct CTA and one Transitional CTA everywhere, with the CLI command kept as a second way to the same action.",
+    "Invented category 'decision center' (severity 3, Phase 1/5). Fix: anchor on a known category with 'the task tracker your AI agents keep', in Phean's own 'task management, flipped' frame.",
+    "The same flight, dinner and gift example shown three or four times, plus five use-case tabs, the handoff theatre and the timetable (severity 3, Phase 2). Fix: merged into one Decisions section. The rest is cut, and the page is about 7.4k px at 1440 wide (the live capture was capped at 9k).",
+    "No proof at the CTA (severity 3, Phase 1). Fix: a line under the button ('Approve each agent in your browser. No key to copy. Open source, MIT.') and a trust section (browser approval with levels and lifetimes, revocation on the next request, goals only people approve, isolated workspaces) placed before the final CTA.",
+    "Sisyphus story buried after the logo strip (severity 2, Phase 7). Fix: made it the spine of the page.",
+    "Mobile hero art fell below the fold and the command was cut off at 'htt…' (severity 2). Fix: art band above the headline and a wrapping command line.",
+    "Visual system: eight accent themes became one owned system (dusk scale, warm tinted greys, ember used only for the CTA, 'waiting on you' and the chosen option), with Bricolage Grotesque and Instrument Sans in place of Inter."
+  ],
+  "experiments": [
+    "EXP-001: focused page (this build) against the live page. Primary metric: share of home visitors with an agent approved within 24 h, shipped at +20% relative or better at 95% confidence. Guardrails: sign-up to workspace completion, and docs click-through.",
+    "EXP-002: command-first hero for developers against the button-first hero. Primary metric: agent approved within 24 h. Guardrail: non-Claude-Code sign-ups.",
+    "EXP-003: interactive hero decision against a static hero image. Primary metric: hero to Direct CTA click-through. Guardrail: LCP p75 under 2.5 s."
+  ],
+  "kept": [
+    "Headline 'AI agents do the tasks. You make the calls.' (already passes the one-hearing test)",
+    "The Sisyphus and Camus story (promoted)",
+    "Phean's own illustrations (four of eight)",
+    "The before/after 'Task management, flipped' panel, with Phean's own sample tasks",
+    "The Decisions example (copywriter subject line, builder pagination, finance PO, recruiting) as an HTML mock labelled Illustrative",
+    "Agent roster linking to the docs pages, and the trademark note",
+    "The `claude mcp add` one-liner",
+    "Trust facts from the docs and the founder's launch post"
+  ],
+  "cut_or_merged": [
+    "'Get started' and 'Create a workspace': two labels for the same door, merged into 'Connect your first agent'",
+    "'See how decisions work', 'Star on GitHub' and 'Connect in one prompt' as separate CTAs (the prompt now sits inside plan step 1)",
+    "'Built for personal assistants' section, merged into Decisions (shared-memory line) and the roster",
+    "'A fleet of agents needs one place to ask', merged into Decisions",
+    "Five use-case tabs: cut",
+    "Agent-handoff theatre (the Grok and Claude chat and routine animation): cut",
+    "Timetable section: cut",
+    "Six-item features grid, cut down to four trust items plus one memory line",
+    "Logo-icon strip, replaced by the agent names set in type",
+    "Blog links, the four-theme switcher and the deep footer"
+  ],
+  "pictures": [
+    {"file": "after5/assets/hero-dark-2400.webp", "how": "real", "prompt": ""},
+    {"file": "after5/assets/capture-1536.webp", "how": "real", "prompt": ""},
+    {"file": "after5/assets/decisions-1536.webp", "how": "real", "prompt": ""},
+    {"file": "after5/assets/cta-band-2400.webp", "how": "real", "prompt": ""},
+    {"file": "after5/assets/phean-icon.svg", "how": "real", "prompt": ""},
+    {"file": "Decisions page mock, hero decision card, before/after task panels, trust icons, tether", "how": "drawn in code", "prompt": ""}
+  ],
+  "self_review": "top-design rubric before 6.2 (Type 6, Composition 6, Motion 6, Color 8, Details 5); steve-jobs 5/7 (= 7/10). Largest problem: the signature moment did not read as Phean's act, just a generic floating card next to a picture, and the hero was crowded (a four-line H1 jammed under the nav, the command cut off). Fix: a two-line H1; an ember tether plus the caption 'At the top, they stop and ask you.' joining the boulder to the card; a result state with Undo and 'Next up'. The same pass also fixed back-of-fence bugs: invisible recommendation text in the mock, a clipped option, near-invisible roster separators, white card text on mobile, and a sideways shift when focus scrolled the hero. After: top-design 7.0 (Type 7, Composition 7, Motion 6, Color 8, Details 7); steve-jobs 6/7 (= 9/10). It still fails 'would we sign it': the middle sections are competent, not memorable.",
+  "not_checked": [
+    "Any real visitor data: no analytics, surveys or recordings. All Phase 1 evidence is public and qualitative.",
+    "GitHub issues, stars and discussions: the GitHub API was not reachable from this session.",
+    "Whether a hosted price exists or the hosted version is free. Nothing visible says so, so the page makes no price claim.",
+    "Real Core Web Vitals. Only budgets were set (static HTML, about 184 KB of images, two font families). The Google Fonts payload was not weighed.",
+    "That /sign-up and the browser-approval flow behave as the feed-forward line describes beyond the sign-up page text.",
+    "Screen-reader pass and 200% zoom. Keyboard 1/2, focus rings and reduced motion are implemented but were only checked by reading the code.",
+    "The 'in seconds' wake-up claim and the docs/codex link, both taken from Phean's own llms.txt and copy without testing."
+  ],
+  "skill_notes": {
+    "helped": [
+      "cro-methodology's ONE action plus O/CO table. Counting seven exits and pinning one action changed the page more than anything else did. The Big 5 forced a trust line at the CTA and exposed the missing Price counter.",
+      "obviously-awesome's category step. Moving from the invented 'decision center' to 'the task tracker your agents keep' is the most useful copy change, and it came from the education-tax rule.",
+      "storybrand's internal problem. It made me name 'you became the clerk between your own agents'; the founder had already written it in the blog, but the home page never said it.",
+      "made-to-stick's SUCCESs scoring. It showed that the Sisyphus line beats every other message, which justified promoting it from section 4 to the spine.",
+      "top-design's 'design the signature moment first' and 'accent only on CTAs' gave the interactive decision card and the single-ember discipline.",
+      "design-everyday-things: Undo instead of confirm, 'Copied' feedback and a feed-forward line under the CTA. All small and cheap, and all right."
+    ],
+    "unclear_or_missing": [
+      "The whole journey assumes a live owner, analytics and traffic. Phase 1 is a GATE that 'never skips', but with no data it becomes theatre: I had to call public copy 'voice of customer'.",
+      "improve-website says 'no visual or copy change ships before Phase 1 produces evidence', then hands Phases 3-4 and top-design, which are taste-driven. It never says how strong evidence must be for a typeface change.",
+      "No guidance on a page that is already good. Every skill grades toward 'fix', and nothing tells you which strengths to protect (here, the headline and the artwork).",
+      "top-design's scale rule (10:1 display to body) has no exception for utility products. I guessed and landed at about 5.5:1.",
+      "Where obviously-awesome belongs in the sequence is not stated in improve-website (it is not even an optional phase); the brief had to place it.",
+      "Phase 6 cannot be run without a Lighthouse trace, and the skill has no 'budget only' mode."
+    ],
+    "ignored": [
+      "top-design's smooth-scroll library (Lenis or Locomotive) and 'scroll feels custom and weighted': it re-times native scroll, which counts as scroll hijacking under the brief.",
+      "top-design's custom cursor and magnetic buttons: forbidden or gimmicky here.",
+      "storybrand's and cro's social proof ('Join 5,000+ teams', logo bars, testimonials): Phean publishes none, so none appears.",
+      "storybrand's Agreement Plan guarantees ('money-back', 'cancel anytime'): not published.",
+      "made-to-stick's 'specific numbers' and human-scale statistics: no real numbers exist, so a concrete scenario stands in.",
+      "cro's sample-size and 95% rigour: written into the experiment cards but cannot be honoured without a baseline.",
+      "refactoring-ui's 'combine levers, don't multiply': the hero H1 uses size, weight and colour at once, which the skill allows only for the single most important element, and that is what it is."
+    ],
+    "conflicts": [
+      "top-design bans the 'purple-to-blue AI gradient hero'; Phean's own brand is a dusk-purple illustrated world. I kept the purple because it is the owner's real artwork and logo, not a trend gradient, and made ember the only accent.",
+      "top-design says never use Inter; refactoring-ui and web-typography list Inter as a safe UI choice. I followed top-design for display and used Instrument Sans for body.",
+      "top-design wants 10:1 type contrast and viewport-filling display; web-typography and refactoring-ui want a ~1.2-1.5 modular scale. I used the modular steps for the body and one dramatic jump for the H1.",
+      "storybrand wants the Direct CTA repeated in the header and after each section; ux-heuristics and steve-jobs say one primary CTA per view and remove things. I used three placements (nav outline pill, hero, final) and kept the nav version visually secondary.",
+      "cro says test bold whole-page changes; improve-website rule 8 says every change lands as its own experiment with its own metric. I shipped one bundled variant (EXP-001) and logged the parts as backlog rows."
+    ],
+    "cost": "Phase 6 (high-perf-browser) and the full EXPERIMENTS discipline gave the least: with no trace and no traffic they produced budgets and unrunnable cards. Running Phases 2 to 4 as separate passes also cost more than it returned; for one page their findings overlap heavily (one-primary-CTA, contrast and measure appear in three skills). Phase 1, positioning and the signature moment did nearly all the useful work."
+  }
+}
