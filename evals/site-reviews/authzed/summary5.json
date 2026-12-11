@@ -1,0 +1,78 @@
+{
+  "slug": "authzed",
+  "one_action": "Book a demo (direct). Transitional: run SpiceDB locally (open source). 'Learn more', podcast bar, newsletter and chat bubble demoted or cut.",
+  "positioning": "For engineering teams whose apps and AI agents need fine-grained permissions, AuthZed is managed SpiceDB — the open-source, Zanzibar-inspired permissions database, run by the team that built it — so every check reads current permissions and nobody on your team carries the authorization pager.",
+  "brandscript": {
+    "hero": "An engineering/platform team shipping a product, and now AI agents, that must show each user only what they're allowed to see",
+    "problem": "External: authorization grows into if-statements copied across services. Internal: the fear that a revoked user or over-scoped agent still gets through, and owning the pager for it. Philosophical: nobody should re-implement Google-grade authorization to ship a share button. Villain: the if-statement tower / the stale permission cache.",
+    "guide": "AuthZed, creators of SpiceDB. Empathy: 'Authorization starts as a few if-statements.' Authority: OpenAI (37 billion documents), Turo, Reddit quotes; OpenAI, Zoom, Workday, Modal, Anyscale, Redpanda, National Bank logos.",
+    "plan": "1 writeSchema() · 2 writeRelationships() · 3 checkPermission(). Agreement: Apache-2.0 open source, run it yourself any time.",
+    "call_to_action": "Book a demo / Or run SpiceDB locally",
+    "failure": "Another quarter maintaining authorization code; a revoked user or agent who still sees the document.",
+    "success": "One schema reviewed like code; revoked means revoked everywhere; your team ships product while AuthZed runs the authorization."
+  },
+  "sticky_idea": "'Revoked means revoked.' SUCCESs ~45/60: Simple 9 (three words, one idea), Unexpected 7 (caches usually do let revoked users through), Concrete 9 (a real check flips true -> false on screen), Credible 7 (ZedTokens, their own consistency claim; testable in the OSS), Emotional 7 (names the leak fear), Stories 6 (support-bot loses its team, loses the tool).",
+  "signature_moment": "The hero permission check set as architecture: subject / can / resource in large mono, a giant orange `true`, and a 'Revoke support-bot' button that strikes the relationship and flips it to a giant coral `false` (Restore = undo). The scroll repeats the beat statically under 'Revoked means revoked.' so the true -> false story reads without a click. Labelled 'Illustration — not a live system'.",
+  "top_issues_fixed": [
+    "Sev 3: H1 'AuthZ Infrastructure for the AI Era' was a category slogan -> H1 states the job ('One permissions system for every app and every AI agent') and the sub says AuthZed runs SpiceDB for you.",
+    "Sev 3: no single primary action (two equal outline pills in hero) -> one filled accent 'Book a demo', transitional as a text link.",
+    "Sev 3: the same story told four times (AI, Managed cloud, SpiceDB, use cases), each with its own case-study card -> one spine: problem, consistency, proof band, plan, run options, CTA.",
+    "Sev 3 (missing link): home never told visitors OSS vs Cloud vs Dedicated vs Self-hosted -> four-option 'Run it your way' row taken from /pricing.",
+    "Sev 2: podcast announcement bar on top, six near-equal feature cards, orange-pink-purple 'AI gradient' headline -> cut; one accent used only on CTA and the answer.",
+    "Effort objection (HN: 'another stateful service', dual writes) -> 3-call plan that says plainly you write relationships, AuthZed runs the database."
+  ],
+  "experiments": [
+    "EXP-001 message-led hero + revocable check vs current hero — primary: demo-form submits per unique home visitor (ship at +15% relative, 95%); guardrail: run-locally/docs clicks no drop >10%.",
+    "EXP-002 run-options row on home vs none — primary: demo submits; secondary: /pricing visits; guardrail: OSS clicks.",
+    "EXP-003 single consolidated proof band vs four scattered case-study cards — primary: demo submits; secondary: scroll depth to final CTA."
+  ],
+  "kept": ["Dark ink base and the logo's colours", "Book a demo as the one action", "Customer logos and the OpenAI / Turo / Reddit quotes, verbatim", "Their before/after if-statement code from the Cloud page", "'You own the product. We run the authorization.' as the closing line", "GitHub star count in nav (7,270 as shown on the site)", "Use cases: agents, RAG, multi-tenant, sharing & search"],
+  "cut_or_merged": ["Podcast announcement bar", "'Learn more' hero button", "Architecture diagram + SHOW CODE tab (merged into the check panel and before/after)", "Six-card managed-cloud grid (merged into plan + run options)", "Services/IdPs diagram", "Four separate case-study cards (merged into one proof band)", "Matillion and Redpanda quotes (Redpanda kept as logo)", "'Join us' hiring band", "Newsletter form and mega-footer", "Chat bubble", "Gradient headline"],
+  "pictures": [
+    {"file": "after5/assets/authzed-wordmark-color-dark.svg", "how": "real", "prompt": ""},
+    {"file": "after5/assets/authzed-logo-multi.svg", "how": "real", "prompt": ""},
+    {"file": "after5/assets/logo-OpenAI.svg, logo-Zoom.svg, logo-Workday-tight.svg, logo-Modal.svg, logo-Anyscale.svg, logo-redpanda.svg, logo-NationalBank.svg, logo-Turo.svg, reddit.svg", "how": "real", "prompt": ""},
+    {"file": "check panel, before/after code, revoke beat", "how": "drawn in code", "prompt": ""}
+  ],
+  "self_review": "top-design 6.6 before (Type 7, Composition 7, Motion 5, Colour 7, Details 7). Steve Jobs review's biggest problem: the signature only paid off on click, so a scanner or screenshot saw `true` and never the revocation; plus a decorative outlined 'false' that meant nothing. Fix: added a static second beat under 'Revoked means revoked.' showing the same check after the DELETE, giant coral `false`, ZedToken note; cut the ghost word; rebalanced logos; fixed mobile overflow. After: 7.0.",
+  "not_checked": [
+    "Any real analytics, funnel numbers, demo-form flow or sales objections — evidence is public and qualitative only (page, product/pricing/about pages, HN comments).",
+    "Core Web Vitals of the live site or the concept on a real network; Google Fonts payload not measured.",
+    "Whether the '$2/hr' Cloud price applies (asterisked on /pricing; omitted).",
+    "Exact zed CLI output format and the SpiceDB schema snippet against a running SpiceDB (written from their docs' syntax, not executed).",
+    "Screen-reader pass beyond aria-live/aria-pressed on the toggle; contrast measured by eye, not a tool.",
+    "That every linked authzed.com path resolves (taken from their own nav/footer links)."
+  ],
+  "skill_notes": {
+    "helped": [
+      "cro-methodology 'ONE action' + 'cut competing CTAs' — directly produced the single filled button and the demotion of 'Learn more'.",
+      "O/CO table forced me to go find real objections (HN: extra stateful service, dual writes, staleness, lock-in); each landed as a section.",
+      "obviously-awesome's competitive-alternatives step surfaced the homegrown if-statements as the real competitor, which became the villain section.",
+      "made-to-stick's Concrete + Commander's Intent gave 'Revoked means revoked.' and pushed the abstract consistency claim into a visible true->false flip.",
+      "top-design 'design the signature moment first' and 'Purple-to-blue gradient hero' warning — killed the existing AI-gradient headline.",
+      "steve-jobs review's cold read caught that the signature depended on a click."
+    ],
+    "unclear_or_missing": [
+      "improve-website is built around a live owner, analytics and A/B tests; with none, Phase 1 'GATE' becomes a judgement call about what counts as evidence. I guessed qualitative public evidence suffices.",
+      "No skill says how to handle a two-audience page (developer OSS funnel vs buyer demo funnel); I invented the 'transitional = run locally' split from StoryBrand.",
+      "top-design's score is a weighted self-rating with no anchors for B2B infra; 6.6 vs 7.0 is mostly vibes.",
+      "high-perf-browser has nothing to say about a static concept with no field data beyond 'set a budget'."
+    ],
+    "ignored": [
+      "top-design: smooth-scroll library (Lenis) and 'scroll feels invented' — the brief forbids scroll hijacking and it adds JS for no message gain.",
+      "top-design: 10:1 display:body ratio — hit ~6:1; 10:1 would push the CTA below the fold.",
+      "cro-methodology 'specific numbers' / 'Trusted by 10,000+' and urgency patterns — no published figures to use, so none invented.",
+      "StoryBrand agreement-plan guarantees ('cancel anytime', satisfaction guarantee) — AuthZed publishes none.",
+      "ux-heuristics 'visible search box in header' — a marketing home page with Docs search elsewhere; logged, not added.",
+      "improve-website 'present draft for sign-off' at every phase exit — no user; I signed off myself and logged it."
+    ],
+    "conflicts": [
+      "top-design (never Inter/system, premium display face, extreme scale) vs refactoring-ui/web-typography (workhorse faces, hero ~36px, two families max): chose Geist + Geist Mono (one superfamily, two families) at 80px display.",
+      "top-design 'Lenis smooth scroll' vs brief/ux-heuristics 'never hijack': brief wins, native scroll.",
+      "top-design 'motion tells stories' vs high-perf/refactoring-ui 'leave details for later': kept to a CSS load stagger plus one meaningful interaction.",
+      "cro-methodology 'proof above the fold' vs top-design 'white space as a weapon': logos sit at the fold line, quotes consolidated mid-page.",
+      "improve-website rule 8 'no visual change without a Phase 1 finding' vs top-design 'design the signature first': tied the signature to the Phase 1 trust/staleness objection so both were satisfied."
+    ],
+    "cost": "Phases 6 (high-perf) and 8 (design-everyday-things) cost a read each and changed almost nothing on a static home page with the demo form off-page. The improve-website ceremony (tracker, sign-offs, six docs, ICE tables for tests nobody will run) was the most effort for the least gain; Phase 1 objection mining and obviously-awesome were the opposite — cheap and decisive."
+  }
+}

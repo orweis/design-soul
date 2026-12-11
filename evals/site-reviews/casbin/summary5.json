@@ -1,0 +1,121 @@
+{
+  "slug": "casbin",
+  "one_action": "Start the Get Started guide (install + first Enforcer). One filled 'Get started' button; the online editor is demoted to a transitional text link.",
+  "positioning": "For application developers who need roles and permissions inside their own app, Apache Casbin is the open-source authorization library that keeps the rule in one line of a model file and the permissions as rows in your own database, with the same API in a dozen languages.",
+  "brandscript": {
+    "hero": "An application developer adding roles and permissions to their own app.",
+    "problem": "External: permission checks scattered through handlers. Internal: dread of touching them, unsure who can do what. Philosophical: changing who can edit something should not need a deploy.",
+    "guide": "Apache Casbin \u2014 empathy ('every app grows an admin screen'), authority (ASF incubating, OpenSSF Best Practices passing, 12 language implementations, adopters list the project publishes).",
+    "plan": "1 Install for your language. 2 Write the rule once in model.conf. 3 Call e.Enforce(sub, obj, act).",
+    "call_to_action": "Direct: Get started. Transitional: try it in the online editor (and the live ledger in the hero).",
+    "failure": "Each permission change is a code change, a review and a release.",
+    "success": "An admin adds a row; the app enforces it on the next request."
+  },
+  "sticky_idea": "'Permissions are rows, not code.' SUCCESs: Simple 9, Unexpected 7, Concrete 8, Credible 7 (proved live by the ledger), Emotional 4, Stories 3 = 38/60 (strong band). The ledger demo carries Concrete/Credible; Emotional and Stories stay weak because there is no published customer story to use.",
+  "signature_moment": "The hero 'live ledger': the README's real RBAC model line and five policy rows as switches, with e.Enforce(alice, data2, read) below. Switch off 'g, alice, data2_admin' and the verdict flips from a green serif 'true' to a vermilion 'false' with the reason; the granting rows light up when true. Evaluated in ~40 lines of in-page JS, Reset restores.",
+  "top_issues_fixed": [
+    "Hero never showed the product; value prop was 'powerful and efficient ... supports multiple models' (sev 3) -> headline 'Permissions are rows, not code.' plus a working model+policy+enforce ledger above the fold",
+    "Two equal-weight hero CTAs (sev 3) -> one filled primary, editor as text link",
+    "Language choice was ~17 unlabeled icons (sev 3, mystery meat) -> labelled language tabs on a copyable install line",
+    "Rotating word in H1 ('for clouds / web apps') (sev 2) -> static headline",
+    "Decorative illustrations (scales, servers, network) carrying no information; editor shown as a non-interactive screenshot (false affordance) (sev 2) -> cut; real code in a 3-step plan; real interactive demo",
+    "No answer to 'is this authentication?' or 'why not OPA?' on home (Fit objections, sev 2) -> 'does / does not' lists and a 5-row Casbin-vs-OPA table, both from the project's own docs",
+    "Purple-blue gradient hero, everything centred, no grayscale hierarchy (refactoring-ui/top-design) -> paper/ink palette with one violet accent, left-aligned asymmetric layout"
+  ],
+  "experiments": [
+    "EXP-001 live-ledger hero + single CTA vs current hero \u2014 primary: home -> docs/get-started CTR (+20% rel., 95%, >=2 weeks); guardrail: home -> editor CTR",
+    "EXP-002 'What Casbin does not do' block \u2014 primary: share of get-started visitors staying >30s; guardrail: CTR",
+    "EXP-003 language-aware install line with copy \u2014 primary: copy clicks per visit; guardrail: CTR"
+  ],
+  "kept": [
+    "Real Casbin gopher logo (assets/casbin.svg from the site)",
+    "'Get started' as the main path",
+    "Online editor link",
+    "OpenSSF Best Practices 'Passing'",
+    "Adopter marks (11 of ~40, from the site's own list, labelled as such)",
+    "GitHub star count as shown on the site footer (Go: 20.5k)",
+    "ASF incubation disclaimer (shortened) and Incubator logo",
+    "Storage backends list (MySQL, Postgres, Oracle, MongoDB, Redis, Cassandra, AWS S3)",
+    "Community links (Discord, Stack Overflow, Google Groups)"
+  ],
+  "cut_or_merged": [
+    "Rotating H1 word",
+    "v3.11.0 news pill (belongs in the blog/changelog)",
+    "Purple gradient hero and faded logo strip",
+    "17-icon language grid -> labelled tabs + one sentence",
+    "Three illustrated feature cards (hybrid models / storage / cross-language) -> merged into the 3-step plan and the models line",
+    "Large editor screenshot -> live ledger + link",
+    "Policy Persistence / Enforcement at Scale / Role Manager illustrated rows -> merged into 'Change who can do what without a deploy' + adapters list",
+    "~30 of 40 adopter logos",
+    "Per-language star counts in footer -> one figure",
+    "Nav cut from 9 items + language + search + theme to 4 + CTA (home only)"
+  ],
+  "pictures": [
+    {
+      "file": "assets/casbin.svg",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "assets/incubator_feather_egg_logo_sm.png",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "assets/nvidia.svg, cisco.png, intel.png, redhat.png, ibm.png, docker.png, microsoft.png, alibaba.png, tencent.png, siemens.png, honeywell.png",
+      "how": "real (from casbin.apache.org/img/users, trimmed and resized to 64px tall)",
+      "prompt": ""
+    },
+    {
+      "file": "live ledger, code blocks, toggles",
+      "how": "drawn in code",
+      "prompt": ""
+    }
+  ],
+  "self_review": "top-design rubric before fix: Typography 8, Composition 7, Motion 6, Color 7.5, Details 7.5 = 7.2/10 (its 12-row Quick Diagnostic gave 11/12, which maps to 9-10 \u2014 I don't trust that). Steve Jobs review before: NOT DONE, 5/7 rows -> 7/10: the plan's code was clipped on desktop (the 'one call' proof cut off) and on phones the signature ledger sat two screens down behind the install tabs. Fixed both (wrapped/split code; hid the hero install line on phones, tightened hero so the ledger starts in the first screen). After: top-design 7.4/10 (Details +, Composition +), Steve Jobs 6/7 -> 9/10; remaining gap: no scroll-driven moment, emotional/story content is thin, and no search on home.",
+  "not_checked": [
+    "Real Core Web Vitals (no Lighthouse/field run); font payload estimated, not measured",
+    "Any analytics, visitor research or real objections \u2014 all evidence public and qualitative",
+    "Whether every adopter on the site's list still uses Casbin (used as the project publishes it)",
+    "Star counts are as shown on the site footer on 2026-12-11, not checked against GitHub (GitHub API blocked in this session)",
+    "Screen-reader pass and 200% zoom (keyboard focus styled but not walked end to end)",
+    "Dark mode (the current site has one; this concept does not)",
+    "Whether model.conf permits a line-broken matcher \u2014 I avoided the question by wrapping visually only",
+    "Translations (the live site has 17 languages)"
+  ],
+  "skill_notes": {
+    "helped": [
+      "cro-methodology's 'ONE action' question killed the twin hero buttons immediately",
+      "The O/CO table (Fit objections) pulled two things onto the home page that were buried in docs: 'what Casbin does not do' and the OPA comparison",
+      "obviously-awesome's 'competitive alternatives' step found the category line (in-app library vs policy engine) in the project's own comparison page",
+      "made-to-stick's Concrete + Credible pushed the hero from describing to demonstrating; the ledger is the 'Sinatra test' you can click",
+      "top-design's 'design the signature moment first' and its ban on the purple-blue AI gradient changed the whole look",
+      "design-everyday-things gave the ledger its switch signifiers, instant feedback, toggle-as-undo and Reset",
+      "steve-jobs-design-review's 'show me the slowest moment / the phone' found the two real defects (clipped code, buried demo)"
+    ],
+    "unclear_or_missing": [
+      "Every skill assumes a commercial funnel with traffic and customers; for an OSS library the conversion is 'start the docs', and there is no guidance for that",
+      "Phase 1 is a GATE that 'requires research', but the fallback for no research at all is a one-liner; I had to decide that docs/comparison pages count as voice of customer",
+      "StoryBrand's 'Agreement Plan' (guarantees) and 'Failure stakes' have nothing honest to fill for a free library; I used Apache-2.0 and a one-line hard-coded-vs-rows contrast",
+      "Scoring formulas disagree in kind: top-design has a weighted rubric AND a 12-row diagnostic that map to different bands for the same page",
+      "No skill says how to evidence an internal problem without research; I named a feeling and made no claim"
+    ],
+    "ignored": [
+      "top-design: smooth-scroll library (Lenis/Locomotive) and scroll-pinned sections \u2014 brief bans scroll hijacking and high-perf wants light",
+      "top-design: custom cursor and magnetic buttons \u2014 banned/unasked",
+      "top-design: 10:1 display-to-body ratio \u2014 held at ~6:1 so body stays 18px and the hero fits 900px",
+      "cro/influence: urgency, scarcity, 'Trusted by N companies' counts \u2014 nothing true to say; brief bans invention",
+      "storybrand: repeat the Direct CTA after every section \u2014 kept to header, hero, step 3 link, closing",
+      "improve-website: 'ask the user at every decision' and 'present for sign-off before writing' \u2014 no user; answered as owner and logged",
+      "A/B methodology (sample sizing) \u2014 experiments written, not run"
+    ],
+    "conflicts": [
+      "refactoring-ui 'two fonts max' vs top-design's display+body pairing plus a code face: used Instrument Serif + IBM Plex Sans/Mono and treated Plex as one superfamily",
+      "top-design 'never Inter/system-ui, premium fonts' vs web-typography/high-perf '<200KB, fewest fonts': three Google families with display=swap, est. <150KB",
+      "refactoring-ui 'left-align by default' vs top-design 'asymmetric tension' \u2014 agreed in practice; both beat the centred original",
+      "cro 'proof at every friction point, logos strongest' vs top-design restraint and the brief's honesty: 11 grayscale marks with a source line, low in the page",
+      "storybrand 'name the failure stakes' vs made-to-stick 'don't scare' vs brief honesty: one quiet two-cell contrast"
+    ],
+    "cost": "Phase 1 (cro-methodology) and Phase 6 (high-perf-browser) cost the most for the least: Phase 1 demands funnels, ICE scores and sample sizes with zero data, producing tables of guesses; high-perf-browser is a networking textbook (TCP slow start, HTTP/3) for a static page whose whole fix is 'few fonts, small images'. The eight-phase doc ritual (extend 6 files, tracker, sign-offs) is heavy for one home page; most design value came from cro's ONE action, made-to-stick's Concrete, top-design's signature-moment-first, and the Jobs review."
+  }
+}

@@ -36,4 +36,6 @@ Home → Get started (docs/get-started) · Online editor (editor.casbin.org) · 
 | No "what it doesn't do" on the home page (auth vs authz confusion) | 2 | Added | fixed |
 | Logo wall of ~40 marks, mixed sizes and colours | 1 | 12 marks, monochrome, labelled with source | fixed |
 | (CWV) no field data available | — | Measure on live; page built static and light | logged |
-| (Self-review) see summary5.json self_review | — | — | — |
+| (Self-review, steve-jobs) Code in plan steps 2-3 clipped horizontally on desktop — the proof of "one call" was cut off | 3 | wrap code, split Enforce call over two lines | fixed |
+| (Self-review, steve-jobs) On phones the live ledger (the signature and the proof) sat ~2 screens down, behind the install tabs | 3 | hide hero install on phones (it repeats in step 1 and the closing CTA), tighten hero; ledger now starts in the first screen | fixed |
+| (Self-review) No search on home; docs have it | 1 | backlog | open |
