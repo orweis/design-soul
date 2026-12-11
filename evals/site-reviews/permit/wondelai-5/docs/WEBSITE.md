@@ -36,4 +36,5 @@ Home only in scope. Nav reduced to: Product, Docs, Pricing, Customers, Trust Cen
 | Proof (testimonials) lives on /customers only | 3 | Two real quotes placed after the benchmarks | done |
 | Empty video/image placeholders render as dark boxes in capture (policy editor, video) | 2 | Removed; replaced with real code and a drawn decision trace | done |
 | Hero media heavy (photo/video) | 2 | Text LCP | done |
-| Steve Jobs review: closing band said the same thing as the hero twice | 2 | Cut the repeated paragraph, kept stakes line | done (see summary) |
+| Self-review (top-design + Jobs): signature check was below the phone fold behind a long lede; cycling slot read all three subjects to screen readers | 3 | Tighter mobile type so the check line shows in the first 844px; inactive subjects aria-hidden, reason line is the live region | done |
+| Self-review: mobile horizontal overflow (484px) from no-wrap code snippets | 3 | minmax(0,1fr) columns + ellipsis | done |

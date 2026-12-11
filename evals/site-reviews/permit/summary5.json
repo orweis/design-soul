@@ -1,0 +1,81 @@
+{
+  "slug": "permit",
+  "one_action": "Start building free: create a free Community workspace at app.permit.io. Book a demo kept only as a text link in the nav and in the closing band.",
+  "positioning": "For engineering teams that have outgrown a roles table, Permit is the authorization service that answers every permission check, for users, services and AI agents, from a policy engine running in your own network.",
+  "brandscript": {
+    "hero": "An engineering team that wants to ship permissions once and get back to its product.",
+    "problem": "External: authorization logic scattered through app code. Internal: dread every time a customer asks for a new role, tenant rule or agent. Philosophical: access control is infrastructure and shouldn't be rewritten every quarter. Villain: the roles table and its pile of if statements.",
+    "guide": "Permit. Empathy: built after its founders wrote IAM again and again. Authority: SOC 2 Type II, real customer logos and quotes, the Nexus PDP benchmark, OPAL open source.",
+    "plan": "1 Model the policy (editor or Git). 2 Run the PDP beside your service. 3 Call permit.check(). Agreement: Community plan free forever, every feature on every plan.",
+    "call_to_action": "Direct: Start building free. Transitional: Read the quickstart.",
+    "failure": "Open the roles table one more time next quarter, with agents running on the developer's tokens.",
+    "success": "Permissions become one line of code plus a policy in Git. Security can review it and agents inherit it."
+  },
+  "sticky_idea": "Commander's intent: 'One check. Every caller.' Made concrete as the literal permit.check() call, where only the caller changes (person, service, agent). SUCCESs score 38/60 (Simple 8, Unexpected 6, Concrete 9, Credible 6, Emotional 4, Stories 5), up from 17 for 'Runtime Access Control for the AI Era'. Emotional is the weak trait.",
+  "signature_moment": "The hero check. A dark code slab cuts into the last line of the headline and bleeds off the right edge. It shows await permit.check(<caller>, \"approve\", \"invoice:8841\"). The caller slot cycles dana@example-co -> billing-sync -> agent:invoice-assistant, and a large ALLOW/DENY verdict and its reason update with each one. Person/service/agent toggles let the visitor drive it. Under reduced motion it stays static on the first case.",
+  "top_issues_fixed": [
+    "Sev 4: the hero was a trend slogan, and what the product is sat in small grey text over a busy photo -> the headline names the job, the category is the eyebrow, and the check line shows the product",
+    "Sev 4: three CTAs repeated in 11 places, with different primary colours in the nav (orange demo) and the hero (purple build) -> one orange Direct CTA everywhere, Read the quickstart as the transitional link, demo as a text link",
+    "Sev 3: 15 sections with three products each pitched as the main event -> 8 sections telling one story; Software Factory Security and Nexus PDP become supporting proof",
+    "Sev 3: proof (testimonials) only lived on /customers -> two real published quotes placed right after the latency numbers",
+    "Sev 3: on the phone the dog photo filled two screens and pushed the CTAs down -> text hero with the CTA and the check line in the first 844px",
+    "Sev 3: jargon (PDP, OPAL, PBAC) in the first screen with no gloss -> plain hero; jargon introduced in the plan with an explanation"
+  ],
+  "experiments": [
+    "EXP-001: check-line hero + single Direct CTA vs current page. Primary: home -> Start building free click-through (+20% relative, 95%, 2-week cycle). Guardrail: demo requests down no more than 10%",
+    "EXP-003: H1 'One permission check for every user, service and AI agent' vs 'Runtime Access Control for the AI Era'. Primary: sign-up CTR. Secondary: clicks to Software Factory Security",
+    "EXP-002: latency numbers + Rivulis quote placed directly after the 3-step plan vs buried lower down. Primary: CTR on the CTA after the proof block. Guardrail: scroll depth"
+  ],
+  "kept": ["Permit's real mascot mark with the name set in type", "the 'roles table -> tenants -> attributes -> graphs -> agents' escalation copy", "the example-decision idea (Dana, invoice 8841)", "the four enforcement points for agents", "Nexus PDP benchmark numbers with their date and conditions", "'Never build permissions again' close", "real customer logos", "SOC 2 / HIPAA BAA / CNCF badges", "Permit's own Akita/old-city artwork"],
+  "cut_or_merged": ["announcement bar", "full-bleed Akita/castle hero photo", "'Talk with our engineers' as a third CTA everywhere", "Software Factory Security as a full section (now one link in the agents band)", "duplicate 'Keep your IdP' / 'Authorization as infrastructure' / 'Control, data, and enforcement' sections merged into the plan and Q&A", "'Developers first' persona grid", "'Watch the decisions' monitor/detect/recommend block", "empty policy-UI and video placeholders", "the long compliance tag cloud", "14 logos cut to 8", "the mega footer"],
+  "pictures": [
+    {"file": "after5/assets/permit-logo.svg", "how": "real", "prompt": ""},
+    {"file": "after5/assets/logos/*.svg (cisco, intel, paloalto, bp, honeycomb, granulate, salt, stigg)", "how": "real", "prompt": ""},
+    {"file": "after5/assets/miniature.webp", "how": "real", "prompt": "Permit's own isometric artwork of the Akita at a gate between old and new city, resized to 960px webp"},
+    {"file": "check slab, staircase, enforcement chain", "how": "drawn in code", "prompt": ""}
+  ],
+  "self_review": "top-design weighted score before the fix 6.7 (Typography 7, Composition 7, Motion 6, Color 7, Details 6). Steve Jobs diagnostic 5/7: it failed on 'back of the fence' (edge states) and on cold-phone experience. Largest problem: on the phone the signature check sat entirely below the fold behind a long lede, and the cycling slot read all three subjects to screen readers. Fix: tighter mobile type so the check line shows in the first screen; inactive subjects aria-hidden; the reason line made the live region. The same pass also fixed a 94px horizontal overflow on mobile caused by no-wrap snippets. After: about 6.9 (Composition 7.5, Details 7). It is still not a 9: there's no smooth-scroll or scroll storytelling (deliberately), and the display-to-body ratio is about 5:1, not 10:1.",
+  "not_checked": [
+    "real Core Web Vitals (no field or Lighthouse run); the font payload from Google Fonts was not measured",
+    "the signup flow at app.permit.io (Phase 8 was applied to the home page only)",
+    "the exact page/repo behind the '5.5k' GitHub star count, so it was left out",
+    "whether the illustrative decisions (billing-sync DENY, agent ALLOW) match how a real Permit policy would be modeled",
+    "that all eight customer logos are still current customers; they were taken as published on the home page",
+    "screen-reader behaviour, tested by reading the code only, not with a real reader",
+    "the hover and pause states of the cycling check; only still captures were checked"
+  ],
+  "skill_notes": {
+    "helped": [
+      "cro-methodology's 'a page with three CTAs has no goal' plus the ONE-action intake question drove the biggest change: 11 CTA clusters down to one Direct CTA",
+      "obviously-awesome's trend-abuse warning gave a principled reason to demote 'AI Era' from the headline to a value theme",
+      "O/CO table -> the 'What teams ask before they start' grid; every answer is a published fact placed at the friction point",
+      "storybrand's 'name the internal problem' produced the only new copy line the page needed ('Every enterprise deal reopens the auth code')",
+      "made-to-stick 'Concrete' pushed the hero to show the literal permit.check() line, which became the signature moment",
+      "top-design 'design the signature moment first' and the asymmetry/bleed rules shaped the hero composition",
+      "steve-jobs 'review the phone cold' found the real largest defect"
+    ],
+    "unclear_or_missing": [
+      "improve-website is built around a live owner and real analytics. With neither, Phase 1 as a GATE is ceremony: I had to invent the owner's answers, and the 'evidence' is HN comments",
+      "there is no rule for B2B dev tools where the visitor is a developer who distrusts marketing; storybrand's 'internal problem' and 'failure stakes' read as manipulative there, so I guessed at a restrained tone",
+      "top-design says 10:1 display:body but gives no guidance for when the hero must also carry a code sample, so I guessed",
+      "none of the skills says how to handle a site that already has a strong mascot or illustration style (keep it, cut it, or demote it)",
+      "high-perf-browser assumes a server to audit; for a static concept most of its rows (HTTP/2, Brotli, cache headers) are not applicable"
+    ],
+    "ignored": [
+      "top-design: smooth-scroll library (Lenis/Locomotive), because the brief bans scroll hijacking and high-perf wants light JS",
+      "top-design: custom cursor (opt-in, and forbidden by the brief)",
+      "top-design: 'never Inter'. Not ignored exactly, but the font swap to Bricolage was taste, with no test behind it, against improve-website rule 8",
+      "cro/storybrand urgency, scarcity, guarantees and 'Join N teams' counters: Permit publishes no such numbers, so none were used",
+      "improve-website rule 6 sign-off loops and 'npx skills add' fallback prompts: no user exists",
+      "cro A/B sample-size maths: no traffic data, so the tests are only written"
+    ],
+    "conflicts": [
+      "improve-website rule 8 says no visual change ships without a Phase 1 finding; top-design says design a screenshot-worthy signature moment. I tied the signature to the Phase 1 'what is this?' finding to satisfy both, which is a rationalisation",
+      "refactoring-ui says centered hero with a single CTA; top-design says asymmetry and bleed. I went asymmetric",
+      "storybrand says repeat the Direct CTA after every section; ux-heuristics says cut half the words and top-design says restraint. I repeated it 3 times (hero, plan, close) plus the nav",
+      "storybrand says make the customer the hero; obviously-awesome positioning statements start with the product. The page leads with the customer problem and keeps the product statement in the docs",
+      "top-design wants orchestrated motion everywhere; high-perf wants minimal JS. I used CSS transitions and about 40 lines of JS"
+    ],
+    "cost": "Phase 1 plus the doc scaffolding (six docs, ICE tables, experiment cards) took the most effort for the least gain on the page itself. Phases 6 and 8 produced almost nothing for a static home page. The real changes came from four rules: one action, trend-abuse, concrete, and signature moment first."
+  }
+}
