@@ -1,0 +1,136 @@
+Fine-Grained Authorization | OpenFGA
+file:///home/user/design-soul/evals/site-reviews/openfga/after2/index.html
+
+Skip to main content
+Home
+Docs
+API
+Project
+Blog
+GitHub | 6267
+Twitter
+CNCF Slack
+Ask AI
+user:anne
+folder:planning
+document:new-roadmap
+team:contoso
+team:product
+user:*
+user:bob
+document:meeting_notes.doc
+viewer
+parent_folder
+member
+member
+member
+editor
+OpenFGA:
+Fine-Grained Authorization
+
+OpenFGA is an open-source authorization solution that allows developers to build granular access control using an easy-to-read modeling language and friendly APIs.
+
+Quick start
+Join us on GitHub
+check user:anne viewer document:new-roadmap
+{"allowed": true}
+Tuples from the docs
+Field is still
+Quick Start
+
+Trying OpenFGA is as easy as…
+
+Run the following snippet in a terminal in an environment with Docker installed:
+
+docker pull openfga/openfga && \
+docker run -p 8080:8080 -p 8081:8081 \
+-p 3000:3000 openfga/openfga run
+
+OpenFGA will be running at localhost:8080 on your machine. Learn about other options and next steps in the project README.md or Getting Started guides.
+
+Learn how to use sample authorization models and create your own with the project’s extensive documentation.
+
+The field, written down
+
+OpenFGA’s Configuration Language builds a representation of a system’s authorization model, which informs OpenFGA’s API on the object types in the system and how they relate to each other.
+
+model
+  schema 1.1
+
+type user
+
+type folder
+  relations
+    define viewer: [user, folder#viewer]
+
+type document
+  relations
+    define parent_folder: [folder]
+    define viewer: [user] or viewer from parent_folder
+From Configuration Language: Referencing Relations On Related Objects
+type team
+  relations
+    define member: [user, user:*, team#member]
+From Configuration Language: Direct Relationship Type Restrictions
+user:anne
+viewer
+folder:planning
+folder:planning
+parent_folder
+document:new-roadmap
+user:anne
+member
+team:contoso
+team:contoso#member
+member
+team:product
+user:*
+member
+team:product
+user:bob
+editor
+document:meeting_notes.doc
+From the Direct Access guide
+
+In the authorization model above, user:anne is a viewer of document:new-roadmap if any one of the following relationship tuples sets exists: anne is a viewer of the planning folder, and the planning folder is the parent folder of the new-roadmap document. Referencing relations on related objects defines transitive implied relationship.
+
+Adopted by teams at
+Features
+Model any authorization system
+
+OpenFGA takes the best ideas from Google’s Zanzibar paper for Relationship-Based Access Control, and also solves problems for Role-based Access Control and Attribute-Based Access Control use cases. The modeling language is powerful enough for engineers, but friendly enough for other stakeholders on your team as well.
+
+Works with your code
+
+SDKs for the most popular languages have already been written, making it easy to integrate and grow alongside your applications. OpenFGA also makes it trivial to contribute new SDKs to support your project’s language.
+
+Blazing fast
+
+OpenFGA is designed to answer authorization check calls in milliseconds, which lets it scale with projects of any size. It works just as well for small startups and hobby programmers building single applications as it does for enterprise companies building platforms on a global scale.
+
+Built in the open
+
+Transparency and peer review are important for building secure, stable, and sustainable software. OpenFGA’s RFC process and governance model invite anyone to become a contributor, and collaboratively develop the public roadmap. Come create the next standard for authorization with us!
+
+CNCF Incubation Project
+
+We are a Cloud Native Computing Foundation incubating project.
+
+Get Involved
+
+Join OpenFGA’s active Slack and GitHub community, check out existing RFCs to understand where the project is headed, and learn more about how to take part by reading our CONTRIBUTING.md.
+
+Learn how to get involved
+
+Since you’re here, you might be interested in some ReBAC resources:
+Zanzibar Academy
+Auth0 FGA Playground
+Podcast - Authorization in Software
+Illustration generated for this concept from the openfga.dev pattern.
+
+© 2026 The Linux Foundation®. All rights reserved. For a list of trademarks of The Linux Foundation, see our Trademark Usage page.
+
+Twitter
+CNCF Slack
+GitHub
+Mastodon
