@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Design Soul trial rounds</title>
-<meta name="claude:search" content="Review page for the Design Soul skill trials. Eighteen home pages are shown as screenshots in up to five versions each: the live site and four rounds of redesign concepts, with critic scores for rounds 3 and 4. Switch between first screen, phone and full page, and enlarge any capture. A contact sheet of unofficial concept studies.">
+<meta name="claude:search" content="Review page for the Design Soul skill trials. Eighteen home pages are shown as screenshots in up to six versions each: the live site, four rounds of Design Soul redesign concepts and one made with the Wondel.ai skills, with critic scores for rounds 3, 4 and the Wondel.ai set. Switch between first screen, phone and full page, and enlarge any capture. A contact sheet of unofficial concept studies.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -50,11 +50,12 @@ img{max-width:100%}
 .scores .track{position:relative;height:14px;background:var(--flat-bg);border-radius:2px}
 .scores .track i{position:absolute;left:0;top:0;bottom:0;border-radius:2px}
 .scores .track i.a{background:var(--mute);opacity:.55;height:6px}
-.scores .track i.b{background:var(--mark);top:8px;height:6px}
+.scores .track i.a{height:4px}.scores .track i.b{background:var(--mark);top:5px;height:4px}
+.scores .track i.c{background:var(--ink);top:10px;height:4px}
 .scores tr.all td{font-weight:600;border-top:2px solid var(--ink)}
 .key{font:400 .78rem var(--mono);color:var(--mute);margin-top:.6rem;display:flex;gap:1.2rem;flex-wrap:wrap}
 .key i{display:inline-block;width:18px;height:6px;border-radius:2px;margin-right:.4rem;vertical-align:middle}
-.key .a{background:var(--mute);opacity:.55}.key .b{background:var(--mark)}
+.key .a{background:var(--mute);opacity:.55}.key .b{background:var(--mark)}.key .c{background:var(--ink)}
 .find ul{margin:0;padding-left:1.1rem}.find li{margin-bottom:.5rem;max-width:62ch}
 .find h3{font-weight:700;font-size:1.02rem;margin:1.1rem 0 .45rem}.find h3:first-of-type{margin-top:0}
 
@@ -136,9 +137,9 @@ dialog button:focus-visible{outline:2px solid var(--mark);outline-offset:2px}
   </div>
   <div class="sum">
     <div>
-      <h2>Critic scores, round 3 against round 4</h2>
+      <h2>Critic scores: rounds 3 and 4 against the Wondel.ai skills</h2>
       {{SCORES}}
-      <p class="key"><span><i class="a"></i>Round 3 final</span><span><i class="b"></i>Round 4 final</span><span>Mean of 18 pages, out of 10</span></p>
+      <p class="key"><span><i class="a"></i>Round 3 final</span><span><i class="b"></i>Round 4 final</span><span><i class="c"></i>Wondel.ai final</span><span>Mean of 18 pages, out of 10</span></p>
     </div>
     <div class="find">{{FINDINGS}}</div>
   </div>
@@ -151,7 +152,7 @@ dialog button:focus-visible{outline:2px solid var(--mark);outline-offset:2px}
   </div>
   <div class="seg" role="radiogroup" aria-label="Which versions to show">
     <label><input type="radio" name="show" value="all" id="show-all" checked>All versions</label>
-    <label><input type="radio" name="show" value="two" id="show-two">Before and round 4</label>
+    <label><input type="radio" name="show" value="two" id="show-two">Before and Wondel.ai</label>
   </div>
   <nav class="jump" aria-label="Sites">{{NAV}}</nav>
 </div></div>
