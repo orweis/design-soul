@@ -34,10 +34,13 @@
 | No hosted price or "free" statement anywhere visible | 2 | Owner to publish; not invented here | logged |
 | Theme switcher (4 themes × 3 modes) in footer | 1 | Removed from concept | fixed in build |
 | Phase 6: no CWV field data available; live page ships 640 KB HTML | 2 | Concept budget: static HTML, 4 sized WebP images, 2 font families, inline JS < 6 KB | fixed in build |
-| Self-review (steve-jobs + top-design), first capture: see bottom | — | — | see below |
+| Self-review: signature card floated loose, read as a generic SaaS widget; hero crowded (4-line H1 jammed under nav, command truncated) | 3 | Two-line H1; ember tether + "At the top, they stop and ask you." joins boulder to card; result state with Undo + "Next up" | fixed |
+| Self-review: back-of-fence bugs — mock's recommendation text invisible (dark-section colour leak), option 3 clipped, roster separators near-invisible, card text white on mobile, focus-scroll shifted hero sideways | 3 | Scoped colours, wrapping options, real separators, overflow:clip | fixed |
 
 ### Self-review log
-- Pass 1 score and fix recorded after first capture (see summary5.json `self_review`).
+- Pass 1 (first capture): top-design 6.2 (Type 6, Composition 6, Motion 6, Color 8, Details 5). steve-jobs diagnostic 5/7 → 7/10 (failed: edge states at hero quality; "would we sign it").
+- Largest problem: the signature moment did not read as Phean's act — a floating card beside a picture.
+- After fix: top-design 7.0 (Type 7, Composition 7, Motion 6, Color 8, Details 7). steve-jobs 6/7 → 9/10 (still failing "would we sign it": the middle sections — trust grid, roster — are competent, not memorable).
 
 ## Lead Capture
 Not used. A quiz or scorecard would compete with the ONE action.
