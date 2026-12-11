@@ -37,3 +37,9 @@ Home (this concept) · Product (PDP, Hub, Synapse) · Use cases (AI agents, mult
 
 ## Lead Capture
 Not in scope. Transitional CTA is the free Hub tier, not a gated ebook.
+
+## Self-review (top-design rubric + steve-jobs-design-review)
+- **Before fix:** Typography 8, Composition 6, Motion 6, Color 7, Details 7 = 6.85 (~7, "Professional"). Quick Diagnostic yes on 9/12 (no: scroll feels custom - deliberately excluded; composition tension only in hero; identity section screenshot-unworthy).
+- **Jobs review:** Promise = "Login decides who, Cerbos decides what." The hero keeps it. The weakest surface was the three identical "people / services / AI agents" cards: a template row that repeated the hero's idea with less force. Verdict: not done. Cut list: the card grid. Fix list: say the three identities as type.
+- **Fix:** replaced the card grid with three monumental words (People, Services in muted ink; AI agents in ink with the yellow mark), one line of meaning each. Also: headline was wrapping to 3 lines at 1440 (fixed to 2), verdict panel no longer overlaps the headline, logo strip normalised to one tone, mobile verdict meta stacked.
+- **After fix:** Typography 8.5, Composition 7, Motion 6, Color 7, Details 7.5 = 7.3 (~7). Steve Jobs: 5/7 rows pass -> 7.

@@ -1,0 +1,84 @@
+{
+  "slug": "cerbos",
+  "one_action": "Book a demo with a Cerbos engineer (Direct CTA, repeated in nav, hero and close). Single transitional CTA: 'Try it free' (Cerbos Hub, $0 up to 100 monthly active principals). Cut from 9 distinct CTAs on the live page.",
+  "positioning": "Cerbos is the open-source authorization layer that decides what every user, service and AI agent can do, from policies you can read, with a record of every decision.",
+  "brandscript": {
+    "hero": "An engineering and security team that wants every action in its product allowed only when it should be.",
+    "problem": "External: authorization scattered through services as if-statements, agents over-permissioned. Internal: 'I can't say with confidence who can do what.' Philosophical: knowing who someone is shouldn't mean guessing what they may do.",
+    "guide": "Empathy: 'Authorization was always the gap.' Authority: open source Apache-2.0, 4.7k GitHub stars, named customers (Utility Warehouse, Volkswagen, Culture Amp...), CPO co-chairs OpenID AuthZEN, published < 1 ms decisions.",
+    "plan": "1. Write the rule as policy. 2. Ask Cerbos from your code. 3. Read every decision. Agreement plan: PDP free forever; Hub free to start; cancel any time or point PDPs back at your own policy files.",
+    "call_to_action": "Direct: Book a demo. Transitional: Try it free.",
+    "failure": "An agent does something nobody approved, and nobody can say which rule allowed it.",
+    "success": "Permission changes are 'a five-minute job'; checks run 'millions of times a day' unnoticed; every allow and deny can be traced to the policy version behind it."
+  },
+  "sticky_idea": "Commander's Intent: 'Login decides who. Cerbos decides what.' (every action after login gets a decision you can read and replay). SUCCESs: Simple 9, Unexpected 7, Concrete 6 alone / 8 with the live verdict panel beside it, Credible 6 (lifted by the Utility Warehouse 'millions of times a day' quote and < 1 ms, both published), Emotional 5, Stories 2 (the 4G Capital story and quotes carry it lower down). Total ~35/60 for the headline alone.",
+  "signature_moment": "'The verdict': a dark decision record in the hero (principal, action, resource, the rule that matched) ending in ALLOW or DENY set as ~150px display type. It cycles Person -> Service -> AI agent with a stamp motion, has clickable tabs, pauses on hover, and is static (the agent DENY) under reduced motion. Labelled as an illustration. Echoed in the matched lines of the policy snippet and in the dark audit log.",
+  "top_issues_fixed": [
+    "P1 sev 3: 9 competing CTAs with 'Book a call' and 'Book a demo' naming one action two ways -> one Direct + one Transitional CTA",
+    "P1 sev 3: hero is two abstract imperatives over a category label -> concrete one-liner plus a visible decision",
+    "P1 missing link: no plan and no price/lock-in reassurance on home -> 3-step plan with a real-format YAML policy, and a Free / $0 / Exit agreement strip from /pricing facts",
+    "P2 sev 3: Security/Engineering/IAM tabs hide 6 of 9 benefit blocks -> visible, cut to three identities",
+    "P2 sev 2: acronym wall (PAP/PDP/PEP/NHI/event-time/admin-time) -> plain verbs first",
+    "P2 sev 2: testimonial carousel repeats 6 quotes 3x -> one dominant quote, two short ones, one customer story",
+    "P3: no tinted grays, brand yellow unused for meaning -> warm neutral scale; yellow only on the primary CTA and the verdict/agent highlights",
+    "P4: Poppins 15px grey body -> IBM Plex Sans 18px / 1.6, 62ch, Bricolage Grotesque display, Plex Mono for policy data"
+  ],
+  "experiments": [
+    "EXP-001 verdict hero + single CTA (this build) vs control - primary: demo bookings / home sessions, ship at +20% relative, 95% confidence, >= 2 full weeks; guardrail: Hub sign-ups / home sessions not down > 10%",
+    "EXP-002 agreement plan strip (Free / $0 / Exit) on vs off - primary: demo bookings / home sessions; guardrail: pricing-page visits",
+    "EXP-003 named Utility Warehouse quote directly under the hero CTA vs lower - primary: hero CTA click-through; guardrail: scroll depth"
+  ],
+  "kept": ["Real Cerbos logo (plain version from docs.cerbos.dev, not the seasonal Santa-hat header file)", "Cerbos yellow #FFC11E from their mark", "Customer logos and named quotes exactly as published", "'Your IdP authenticates...' idea, reworded as the one-liner", "AI-agent / MCP problem copy", "Compliance list worded as audit readiness, as the site words it", "GitHub 4.7k count", "Cerbie mascot (real docs artwork) in the closing band"],
+  "cut_or_merged": ["Announcement bar (ebook)", "'Book a call', 'Get a demo', 'Speak to an engineer', 'Try playground', 'Explore all integrations' CTAs", "Security/Engineering/IAM tabs", "'Authorization software that scales' tag grid (merged into deploy/IdP/standards row)", "Managers/engineers tab and four metric tiles (100x faster launch, skip 12 months: unsupported on the page, dropped)", "Four component cards PAP/PDP/PEP/Synapse (merged into the 3-step plan)", "Awards row", "Duplicated testimonial carousel", "Team cards (Identity/Security/Product/Developers)"],
+  "pictures": [
+    {"file": "after5/assets/cerbos-logo.svg", "how": "real", "prompt": ""},
+    {"file": "after5/assets/cerbie.svg", "how": "real", "prompt": ""},
+    {"file": "after5/assets/gh.svg", "how": "real", "prompt": ""},
+    {"file": "after5/assets/logo-*.svg (8 customer logos)", "how": "real", "prompt": ""},
+    {"file": "verdict panel, policy snippet, decision log (inline HTML/CSS)", "how": "drawn in code", "prompt": ""}
+  ],
+  "self_review": "top-design 6.85 (~7) before, 7.3 (~7) after. Steve Jobs review: the three identical identity cards were a template row repeating the hero with less force; replaced with three monumental words (People, Services muted; AI agents in ink with the yellow mark). Same pass fixed a 3-line headline wrap at 1440, verdict panel overlapping the headline, uneven logo tones, and the phone verdict meta wrapping.",
+  "not_checked": [
+    "Real conversion data, traffic, funnel stages: none available; all Phase 1 evidence is public and qualitative",
+    "The demo booking flow (/workshop) and Hub sign-up: Phase 8 covered only home-page signifiers",
+    "Live-site Core Web Vitals (no trace run); concept page is ~200KB of HTML+assets before Google Fonts, fonts weight not measured",
+    "GitHub star count via API (blocked here); 4.7k is the number Cerbos publishes on its own page",
+    "Whether the illustrative policy YAML validates in the Cerbos compiler (written to the documented resourcePolicy schema, not run)",
+    "Screen-reader pass and keyboard walk of the verdict tabs beyond focus styling",
+    "Browsers other than Chromium"
+  ],
+  "skill_notes": {
+    "helped": [
+      "cro-methodology 'ONE action' + counting CTAs was the single most useful move: it cut 9 CTAs to 2 and drove the layout",
+      "O/CO Big-5 table exposed the missing price/lock-in counter; the 'Free / $0 / Exit' strip came straight from it using /pricing facts",
+      "storybrand Direct + Transitional CTA rule fixed the 'Try Cerbos' vs 'Book a demo' tie",
+      "obviously-awesome competitive alternatives (in-house if-statements, OPA) reframed the category from 'authorization management platform' to 'authorization layer'",
+      "top-design 'design the signature moment first' produced the verdict panel, which is the page",
+      "web-typography's three measurements (18px / 62ch / 1.6) were concrete and checkable",
+      "steve-jobs-design-review 'what can we remove' found the card grid"
+    ],
+    "unclear_or_missing": [
+      "Every skill assumes a live user and real research; with none, the 'GATE' on Phase 1 becomes theatre - I filled it with public evidence and said so",
+      "ICE scores without data are invented confidence; the skill gives no rule for that case",
+      "improve-website says obviously-awesome isn't a phase at all; I had to slot positioning before Phase 5 on the brief's word",
+      "top-design scoring has two systems (weighted categories and a 12-row diagnostic mapped to bands) that give different numbers; no rule for which wins",
+      "made-to-stick wants 'Stories' but forbids nothing; the only honest stories are the customer's own published ones, and the skill doesn't say to prefer quoting over writing",
+      "No guidance on how to mark an illustration so it cannot pass as a product screenshot"
+    ],
+    "ignored": [
+      "top-design: smooth-scroll library (Lenis/Locomotive) and pinned sections - brief forbids scroll hijacking, and it would cost the page-weight budget",
+      "top-design custom cursor - opt-in and brief forbids",
+      "top-design 10:1 display:body ratio - got ~8:1; going larger broke the two-line headline",
+      "cro-methodology proof suggestions like 'Trusted by 10,000+ companies' - no published number, so logos only",
+      "storybrand 'We've helped [number] customers' - no published number",
+      "high-perf-browser beyond the brief: no trace, no HTTP/2 or caching checks (static concept)"
+    ],
+    "conflicts": [
+      "top-design says never use system-ish fonts and pick a premium display face; web-typography says purpose over aesthetics and two families max. Took Bricolage for display and IBM Plex Sans+Mono as one superfamily, and called it two",
+      "top-design wants motion and choreography; high-perf-browser and ux-heuristics want nothing to block or distract. Kept motion to CSS transforms/opacity, one tiny timer, nothing above the fold that hides content, all off under reduced motion",
+      "refactoring-ui says design in grayscale first and add color last; top-design says pick the signature color concept up front. Did the hierarchy in neutrals, but the yellow was decided at concept time because it is the brand's own",
+      "cro-methodology says proof above the fold; refactoring-ui/top-design want white space and one focal point. Put the logo strip right under the hero, not inside it"
+    ],
+    "cost": "Phase 1's full CRO apparatus (funnel map, ICE backlog, experiment cards) took the most writing for the least change to the page beyond the CTA cut; Phases 6 and 8 were near-zero gain for a static concept. The docs/ ceremony (8 phases x tracker updates x 'ask the user' gates) is heavy when there is no user: most of it became role-played decisions written down after the fact."
+  }
+}

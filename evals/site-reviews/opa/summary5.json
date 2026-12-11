@@ -1,0 +1,77 @@
+{
+  "slug": "opa",
+  "one_action": "Run a policy in the Rego Playground (direct CTA). Transitional: read the docs introduction. Slack, GitHub, survey and KubeCon demoted to a quiet closing list.",
+  "positioning": "For platform and security teams who enforce rules in many places, OPA is the open-source, general-purpose policy engine that lets you write each rule once in Rego and enforce it everywhere, from APIs and Kubernetes to CI pipelines and AI agent tool calls.",
+  "brandscript": {
+    "hero": "A platform or security engineer who wants every service to follow the same rules",
+    "problem": "External: rules scattered across services, gateways, clusters and pipelines. Internal: every rule change is a code change and nobody can say for sure what the rules are. Philosophical: a rule should be written once, read by anyone, enforced everywhere.",
+    "guide": "OPA: CNCF Graduated, named adopters from ADOPTERS.md; 'your software already asks the question, let it ask OPA'",
+    "plan": "1 Write the rule once in Rego. 2 Your software sends OPA JSON and asks. 3 Enforce the decision and keep the log.",
+    "call_to_action": "Run a policy in the Playground / Read the introduction",
+    "failure": "Rules drift between services, each change waits on a redeploy, audits rebuild decisions by reading source code",
+    "success": "One place to read, test and change the rules; every decision has a record of what was asked and answered"
+  },
+  "sticky_idea": "Commander's Intent: 'Take the rules out of your code.' Unexpected hook: 'Everything is denied until a rule says yes' (default allow := false). Hero H1 SUCCESs 8/5/6/6/4/3 = 32; console + hook 8/8/8/9/5/4 = 42 (strong). Weakest: Emotional and Stories - no customer stories are published on the home page, so none were invented.",
+  "signature_moment": "The hero Decision Console: OPA's own payments policy with three constrained inputs (account.state, risk_score, amount). Change any of them and the failing condition lines light up and a full-width band turns green ALLOW or vermilion DENY with a one-line reason. All 18 outcomes were evaluated by the real Playground API; 'Run this request' opens the exact state in the Playground.",
+  "top_issues_fixed": [
+    "Sev 4: no headline or value statement (only H1 was a code comment) -> 'Take the rules out of your code.' + one-sentence lede",
+    "Sev 4: no primary CTA above the fold -> one ink button to the Playground + text link to docs, repeated at the close",
+    "Sev 3: two orange banners (survey, KubeCon) compete for first attention -> moved to a one-line news note near the footer",
+    "Sev 3: 'Loading...' placeholders in hero and examples -> real Playground outputs shown immediately",
+    "Sev 3: mobile fold ~300px blank, code overflowing -> stacked layout, code scrolls inside its own box",
+    "Sev 2: empty blue video box, unlabeled logo wall, adjective heading 'Context-aware, Expressive, Fast, Portable', icon-only nav -> removed / labelled from ADOPTERS.md / concrete heading / text nav"
+  ],
+  "experiments": [
+    "EXP-001 new home vs current home - primary: home->Playground CTR (+20% relative), guardrail: docs CTR and Slack clicks",
+    "EXP-002 live console vs static code block in the hero - primary: Playground CTR, secondary: % sessions with >=1 console interaction, guardrail: mobile LCP",
+    "EXP-003 headline 'Take the rules out of your code.' vs category line 'The general-purpose policy engine.' - primary: Playground CTR, secondary: docs CTR"
+  ],
+  "kept": ["The payments policy as the hero example", "The four use-case tabs (API, Envoy, Kubernetes, Agent tool calling) with their exact policies and inputs", "Adopter logos (11 of 16, those also in ADOPTERS.md)", "CNCF Graduated statement", "Productivity / performance / audit themes, folded into the 3-step plan", "Slack, GitHub, Contribute links", "Survey and KubeCon news", "Footer legal text"],
+  "cut_or_merged": ["Survey banner and KubeCon banner (merged into one closing news line)", "Embedded KubeCon video (empty box)", "Clip-art feature icons", "Three equal bottom cards (Playground promoted to the CTA, rest became a list)", "Theme toggle, Ask AI, search in nav (concept only; search logged as backlog)", "Logos of Allstate, Bankdata, Bloomberg, SugarCRM, Zalando - shown on the site but not found in ADOPTERS.md, so not claimed"],
+  "pictures": [
+    {"file": "after5/assets/opa-logo-160.png", "how": "real", "prompt": ""},
+    {"file": "after5/assets/cncf.svg", "how": "real", "prompt": ""},
+    {"file": "after5/assets/logo-*.svg (11 adopter logos)", "how": "real", "prompt": ""},
+    {"file": "Decision Console, code panes", "how": "drawn in code", "prompt": ""}
+  ],
+  "self_review": "top-design 6.4/10 before (Typography 7, Composition 6, Motion 5, Color 7, Details 7); steve-jobs 5/7 rows. Largest problem: the verdict - the point of the signature moment - was a small outlined box that vanished in the squint test. Fixed by making it a full-width filled ALLOW/DENY band with a 64px word and the reason beside it. After: 7.0/10 (Composition 7, Color 8). Also fixed in the same pass: container padding bug that pushed the hero to the screen edge, mono ligatures turning == and <= into glyphs, logo grid overflow on phone.",
+  "not_checked": [
+    "Real Core Web Vitals (no field data, no Lighthouse run); only page weight is known (~37KB HTML + ~96KB assets + Google Fonts)",
+    "Whether play.openpolicyagent.org accepts the generated ?state= links in a browser (format copied from the site's own links and decoded; not opened in a browser)",
+    "Dark mode (current site has one; concept does not)",
+    "Screen-reader pass beyond ARIA roles and aria-live; 200% zoom",
+    "Whether the five unlisted logo owners agreed to appear (excluded instead)",
+    "Any visitor objection beyond public GitHub issues; the Effort objection ('Rego is hard') is inferred, not measured"
+  ],
+  "skill_notes": {
+    "helped": [
+      "cro-methodology 'ONE action' + O/CO table: forced the hero to carry a button and the console to answer the Effort objection without stating it (CO-only)",
+      "ux-heuristics severity scale: made the 'Loading...' placeholders and missing headline rank above cosmetic issues",
+      "refactoring-ui squint/grayscale test: it is what exposed the invisible verdict in self-review",
+      "top-design 'design the signature moment first': produced the console, which is the best thing on the page",
+      "made-to-stick 'Unexpected': surfaced default allow := false as the hook - a real Rego idiom, not an invented stat",
+      "design-everyday-things constraints: segmented controls instead of an editable JSON box on the home page"
+    ],
+    "unclear_or_missing": [
+      "improve-website assumes a commercial funnel; for an open-source project 'conversion' had to be redefined as Playground CTR - the skill never says how",
+      "cro and storybrand both demand proof/testimonials/numbers; OPA publishes almost none on the home page, and the skills give no guidance for 'no proof available, do not invent'",
+      "Phase 8 targets signup/checkout flows; a home page has none, so it was applied to the console by analogy",
+      "No rule for whether third-party logos shown on the org's own site are safe to reuse; I had to invent the ADOPTERS.md cross-check"
+    ],
+    "ignored": [
+      "top-design smooth-scroll library (Lenis) and scroll pinning: brief forbids scroll hijacking, and it would slow a docs audience",
+      "top-design 10:1 display:body ratio: would make the H1 ~180px and push the console off the fold; kept ~5:1",
+      "top-design custom cursor: forbidden by brief",
+      "improve-website 'ask the user and wait for sign-off' at every phase: no user; answered as owner and logged",
+      "storybrand 'repeat the Direct CTA after each section': used twice only; more would be noise on a dev site",
+      "high-perf-browser full audit: brief-only, no trace available"
+    ],
+    "conflicts": [
+      "top-design bans Inter/system fonts and wants dramatic type; web-typography wants invisible 'clear goblet' type and <200KB - chose Space Grotesk + JetBrains Mono, 2 families, swap",
+      "top-design wants choreographed motion and scroll reveals; ux-heuristics/brief want no hijacking and reduced-motion - kept a short load stagger and one purposeful verdict animation only",
+      "cro wants persuasion assets above the fold; refactoring-ui wants one focal point - logos sit just under the fold edge, unlabelled proof replaced by the ADOPTERS.md line",
+      "improve-website rule 8 ('no change without a Phase 1 finding, every change an A/B test') vs top-design's 'make it extraordinary' - the signature moment was justified by the Effort objection and wrapped in EXP-002"
+    ],
+    "cost": "Phases 6 (high-perf-browser) and 8 (design-everyday-things) produced almost nothing for a static marketing page; the tracker/artifact bookkeeping (six docs, ICE tables, decision logs) cost more than any single design decision. Highest gain per effort: cro ONE-action, top-design signature moment, refactoring-ui squint test."
+  }
+}

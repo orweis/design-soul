@@ -33,7 +33,7 @@ Home · Docs · Playground (external) · Ecosystem · Projects (Regal, Gatekeepe
 | Logo wall unlabeled | 2 | Labelled with ADOPTERS.md wording, linked | fixed |
 | Abstract heading "Context-aware, Expressive, Fast, Portable" | 2 | Replaced with "One engine. Every place a decision happens." | fixed |
 | Bottom cards: Playground, Slack, Contribute at equal weight | 2 | Playground promoted to the closing CTA; Slack/GitHub become secondary | fixed |
-| Self-review (steve-jobs): hero console and heading fought for weight; see Experiments | 2 | see summary5.json self_review | fixed |
+| Self-review (top-design + steve-jobs): the verdict, the point of the console, disappeared in the squint test | 3 | Verdict made a full-width filled ALLOW/DENY band, 64px word | fixed |
 
 ## Lead Capture
 Not applicable (open-source project; no email capture invented).
