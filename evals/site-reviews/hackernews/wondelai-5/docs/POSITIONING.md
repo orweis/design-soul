@@ -4,7 +4,7 @@
 | Component | Answer |
 |---|---|
 | Competitive alternatives | Personalised feeds (X, LinkedIn), subreddits, Lobsters, newsletters/RSS, Techmeme |
-| Unique attributes (true, from HN's own pages) | One front page, the same for everyone; ranking = points ÷ power of time, plus flags, anti-abuse, overheated-thread demotion and human moderators; written rules for comments ("teach us something"); "HN is for conversation between humans" (no generated text); job ads limited to YC companies, one at a time, marked |
+| Unique attributes (true, from HN's own pages) | One shared front page (observed: no per-person feed; logged-in users can only hide items); ranking = points ÷ power of time, plus flags, anti-abuse, overheated-thread demotion and human moderators; written rules for comments ("teach us something"); "HN is for conversation between humans" (no generated text); job ads limited to YC companies, one at a time, marked |
 | Value themes | 1. Attention well spent: what curious technical people found deeply interesting today. 2. The discussion: comments held to a written standard. |
 | Best-fit customers | Programmers, founders and technical people who read to learn, not to keep up with outrage |
 | Market category | Link aggregator → subcategory: "one shared front page for intellectual curiosity" |

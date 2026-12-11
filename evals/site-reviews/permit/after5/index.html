@@ -255,6 +255,12 @@ footer .disc{flex-basis:100%;font-size:13px;color:#8e8474;padding-top:var(--s4);
   .nav .right .textlink{display:none}
   .hero{padding-top:var(--s5)}
   .hero .wrap{row-gap:var(--s4)}
+  h1{font-size:40px;letter-spacing:-.04em}
+  .lede{font-size:18px}
+  .terms{font-size:14px;margin-top:var(--s2)}
+  .eyebrow{margin-bottom:var(--s3)}
+  .check .top .label{display:none}
+  .code{font-size:17px}
   .hero .copy-col{padding-top:0}
   .lede{margin-top:var(--s4)}
   .cta-row{gap:var(--s3) var(--s4);margin-top:var(--s4)}
@@ -320,12 +326,12 @@ footer .disc{flex-basis:100%;font-size:13px;color:#8e8474;padding-top:var(--s4);
           <button type="button" data-i="2" aria-pressed="false">agent</button>
         </div>
       </div>
-      <div class="code" aria-live="polite">
+      <div class="code">
         <span class="k">await</span> <span class="fn">permit.check(</span>
         <span class="slot" id="slot">
           <span class="on">"dana@example-co",</span>
-          <span>"billing-sync",</span>
-          <span>"agent:invoice-assistant",</span>
+          <span aria-hidden="true">"billing-sync",</span>
+          <span aria-hidden="true">"agent:invoice-assistant",</span>
         </span>
         <span class="indent str">"approve",</span>
         <span class="indent str">"invoice:8841"</span>
@@ -333,7 +339,7 @@ footer .disc{flex-basis:100%;font-size:13px;color:#8e8474;padding-top:var(--s4);
       </div>
       <div class="decision">
         <div class="verdict allow" id="verdict">ALLOW</div>
-        <p class="why" id="why"><b>Dana is finance-approver on example-co.</b>4,200 is under her 10,000 approval limit.<span class="meta">RBAC + ABAC &middot; logged</span></p>
+        <p class="why" id="why" aria-live="polite"><b>Dana is finance-approver on example-co.</b>4,200 is under her 10,000 approval limit.<span class="meta">RBAC + ABAC &middot; logged</span></p>
       </div>
     </figure>
   </div>
@@ -522,6 +528,7 @@ footer .disc{flex-basis:100%;font-size:13px;color:#8e8474;padding-top:var(--s4);
     if(i===cur) return;
     slot[cur].classList.remove('on'); slot[cur].classList.add('out');
     var prev=slot[cur]; setTimeout(function(){prev.classList.remove('out')},reduce?0:700);
+    prev.setAttribute('aria-hidden','true'); slot[i].removeAttribute('aria-hidden');
     slot[i].classList.add('on'); cur=i;
     btns.forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});
     var k=cases[i]; ver.textContent=k.v; ver.className='verdict '+k.c;
