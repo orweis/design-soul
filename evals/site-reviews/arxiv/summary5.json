@@ -1,0 +1,88 @@
+{
+  "slug": "arxiv",
+  "one_action": "Find and open a paper: the hero search box is the Direct CTA; 'browse new papers by field' is the Transitional path. Submit, Donate and Log in are demoted to the header.",
+  "positioning": "For researchers in physics, mathematics, computer science and five nearby fields, arXiv is the open preprint archive where new research appears first, free to read and free to post, moderated by researchers since 1991.",
+  "brandscript": {
+    "hero": "A researcher or student who wants to keep up with their field.",
+    "problem": "External: new results are scattered, slow and often paywalled. Internal: the fear of falling behind your own field. Philosophical: research should be open to anyone, wherever they work.",
+    "guide": "arXiv: volunteer researcher-moderators (empathy); since 1991, 3.2M+ articles, 5M+ monthly active users (authority, arXiv's own figures).",
+    "plan": "1. Find: search, or open your field's new listings. 2. Read: free, every version kept under one ID. 3. Post: free to submit, moderated, typically public within days.",
+    "call_to_action": "Direct: Search. Transitional: Browse new papers by field.",
+    "failure": "Reading the important result months after everyone else.",
+    "success": "You read new work the evening it is announced; your own paper is public within days with a permanent ID."
+  },
+  "sticky_idea": "Commander's Intent: 'New research is here first, and it's free.' Headline 'Read the research before it's published.' plus the human-scale stat 'Nearly one new paper a minute' (41,912 submissions in Nov 2026 / 43,200 minutes, from arXiv's public CSV). SUCCESs for the stat + chart: Simple 8, Unexpected 8, Concrete 10, Credible 10, Emotional 6, Story 7 = 49/60 (strong). The current page's opening paragraph scored 17/60.",
+  "signature_moment": "'Nearly one new paper a minute.' A full-width chart in the fold: one ink bar for each of the 425 complete months from July 1991 (2 papers) to November 2026. The record month, October 2026 (42,152), is marked in arXiv's logo red. It's drawn as inline SVG from arXiv's own monthly-submissions CSV and wipes in left to right once on load (no motion under prefers-reduced-motion). The headline sits in the empty space above the flat early years, so the composition is the data.",
+  "top_issues_fixed": [
+    "Sev 4, no focal point (about 300 equal blue links; fails the blur test): one serif headline, one large search box, links grouped below.",
+    "Sev 3, search hidden (small header link plus a category-only form with three equal buttons, one called 'Form Interface'): a full-width search with a field selector (All fields/Title/Author/Abstract/arXiv ID), 'Advanced search' and 'Catchup' as text links.",
+    "Sev 3, the page never says what arXiv is or who it is for (2016 survey: only 32% found the home page easy; complaints were 'number of links, layout... lack of hierarchy'): headline, a one-line sub and the 'Find / Read / Post' plan.",
+    "Sev 3, phone layout was a wall of wrapped links: sub-categories behind <details>; each archive is a two-line row with 40px+ new/recent/search targets.",
+    "Sev 2, submission info hard to find (named in the survey): 'Post: submitting is free' step with a 'How to submit' link.",
+    "Sev 2, prose lines ran to about 200 characters: 46-62ch measure, 18px body, 1.6 line height."
+  ],
+  "experiments": [
+    "EXP-001: new home page vs current (A/B). Primary: share of home sessions reaching an abstract page within 2 minutes (+5% relative). Guardrails: Submit, Donate and listing clicks within -2%; LCP within +200ms.",
+    "EXP-002: sub-categories collapsed vs open. Primary: sub-category listing clicks per session. Guardrail: time to first listing click.",
+    "EXP-003: signature stat band present vs absent. Primary: correct answers on a 5-second test ('what is this site?', n=50 per arm). Secondary: Submit clicks from first-time sessions."
+  ],
+  "kept": [
+    "Every archive and every one of the 146 sub-category links, with the original URLs",
+    "new / recent / search per archive, and the archive codes (astro-ph, math, CoRR...) set in mono",
+    "The 'not peer-reviewed by arXiv' disclaimer, moved next to the search",
+    "Catchup and advanced search",
+    "Header: Search, Submit, Donate, Log in",
+    "Footer links (About, Help, Contact, Subscribe, Copyright, Privacy, Accessibility, Operational status)",
+    "The real logo SVG from static.arxiv.org and its red #aa142d"
+  ],
+  "cut_or_merged": [
+    "'Subject search and browse' category dropdown + Search/Form Interface/Catchup buttons, merged into one search form",
+    "The opening paragraph, split into headline and sub",
+    "Sub-category walls, folded into <details> per archive",
+    "The 'About arXiv' link list, merged into the 'Who runs arXiv' section and the footer",
+    "The funder acknowledgement line, rewritten as a sentence naming Simons Foundation International, members and donors"
+  ],
+  "pictures": [
+    {"file": "after5/assets/arxiv-logo.svg", "how": "real", "prompt": ""},
+    {"file": "inline SVG chart in index.html (425 monthly bars)", "how": "drawn in code", "prompt": "from https://arxiv.org/stats/get_monthly_submissions"}
+  ],
+  "self_review": "top-design rubric, before fix: Typography 7, Composition 6.5, Motion 5, Color 7, Details 6 = 6.3/10. Steve Jobs quick diagnostic: 5/7 = 7 (one thing yes; <=3 steps to value yes; working demo yes; cuts made yes; reviewed cold partly; edge states (mobile browse) no; proud to sign no). The largest problem: on a phone, the Physics index alone was about 2,600px of three-row entries, which rebuilt the original link wall in the most-used browse path. Fix: archive code and new/recent/search now share one row on phones, so the Physics block is about 1,330px with tap targets kept. I also fixed a motion bug I found while checking: the record flag's rise animation overwrote its positioning transform and pushed the label off-screen on phones; it now only fades. After the fix: top-design about 6.5/10 (Details 6 to 7); Jobs 6/7 = 9 on its own scale. Below the fold the field grid is still conventional, so composition stays at 6.5.",
+  "not_checked": [
+    "Real visitor behaviour: no analytics, no live test. Evidence is public and qualitative (2016 user survey, 2025 annual report, live pages).",
+    "Whether arxiv.org/search accepts searchtype=paper_id exactly as wired (the other values match arXiv's search form)",
+    "Font payload under 200KB, LCP and CLS: not measured with Lighthouse; Google Fonts subsetting assumed",
+    "Screen-reader pass and keyboard order beyond visible focus styles",
+    "Windows font rendering, Safari, dark mode (not designed)",
+    "The independent-nonprofit-since-2026 status comes from arXiv's About page as fetched; it is not independently verified"
+  ],
+  "skill_notes": {
+    "helped": [
+      "cro-methodology 'name the ONE action': forced the choice of search over Submit/Donate, and the funnel step sent me to arXiv's own 2016 survey (79% use the home page, 63% search, 63% browse new). That was the best evidence in the whole job.",
+      "made-to-stick's Sinatra test / human-scale stat produced the page's best idea: '3.2 million articles' became 'nearly one new paper a minute', which then became the signature chart.",
+      "top-design 'design the signature moment first' + 'typography IS the design': the big serif headline and the data-as-composition fold come straight from it.",
+      "refactoring-ui grayscale/blur test and 'spacing between groups > within groups': the field index structure.",
+      "ux-heuristics progressive disclosure: <details> for 146 sub-categories instead of deleting them.",
+      "steve-jobs review 'back of the fence': found the mobile browse wall I had rebuilt."
+    ],
+    "unclear_or_missing": [
+      "No skill has a model for a non-commercial utility or reference site. Every 'conversion' frame assumes a sale; I had to invent 'reach an abstract page' as the conversion.",
+      "improve-website's artifact template only has skeletons for the tracker, WEBSITE, DESIGN and EXPERIMENTS. There are none for POSITIONING.md or METRICS.md, so I guessed their sections from the phase text.",
+      "The 'Decide with the user' gates assume a live user. Answering as the owner is guesswork wearing a process.",
+      "The skills overlap heavily on scoring rubrics (each has its own 10/10), but nothing says how to reconcile them into one verdict."
+    ],
+    "ignored": [
+      "top-design: smooth-scroll library (Lenis/Locomotive), pinned sections, magnetic buttons, custom cursor. The brief bans scroll hijacking, and arXiv users explicitly value the plain fast page.",
+      "top-design: 10:1 display/body ratio and 'never system-like fonts': ratio held at about 5:1 so the page stays a tool, not a poster.",
+      "storybrand: repeat the Direct CTA after every section, plus testimonials, logos and an 'Agreement Plan' guarantee. arXiv publishes no testimonials, and repeated search boxes would be noise.",
+      "cro-methodology: social proof bars and urgency. I used only arXiv's own published numbers, each with its year.",
+      "storybrand failure stakes: kept to one line in the docs, left off the page; fear copy is wrong for a public archive."
+    ],
+    "conflicts": [
+      "top-design (motion, smooth scroll, 'technical ambition') vs high-perf-browser and ux-heuristics (light, don't make me think) and the round brief. Speed and plainness won; motion is two load reveals, off under reduced-motion.",
+      "cro and storybrand ('one primary CTA, cut competing CTAs') vs the survey evidence that search and browse-by-field are used equally (63%/63%). Search is the single primary CTA; browse is kept as a full section, linked as the Transitional CTA.",
+      "ux-heuristics 'get rid of half the words' vs keeping every one of the 146 sub-category links. I resolved it with progressive disclosure, not deletion.",
+      "top-design 'never Inter/system' and premium foundry vs web-typography 'workhorse faces, under 200KB'. I chose Newsreader + IBM Plex Mono from Google Fonts, two families."
+    ],
+    "cost": "Phase 1's intake and O/CO ceremony took the most writing for the least gain: arXiv has no price objection and no sales funnel, so half the Big-5 rows were filler. Phase 6 (high-perf-browser) is a networking textbook (TCP slow start, QUIC, WebSockets) and had almost nothing to say about one static page. The storybrand BrandScript mostly restated the positioning canvas. The cheap, high-value moves were the survey, the human-scale stat, and the blur test."
+  }
+}

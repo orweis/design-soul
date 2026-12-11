@@ -39,4 +39,4 @@ Home -> (search results | category listing new/recent | abstract page -> PDF/HTM
 | Line length ~200 characters on desktop | 2 | 65ch measure for prose | in concept |
 | Submit info hard to find (survey) | 2 | "Post your paper" step with link to submission help | in concept |
 | Speed: page is already light (37KB HTML) | 0 | Keep it light | n/a |
-| steve-jobs review: fold chart competed with search on first draft | 2 | See self-review in summary5.json | fixed |
+| steve-jobs review: mobile Physics index was ~2,600px of stacked button rows (the old link wall, rebuilt) | 3 | Code and new/recent/search share one row on phones; Physics block now ~1,330px | fixed |

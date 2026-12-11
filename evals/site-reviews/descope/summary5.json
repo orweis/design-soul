@@ -1,0 +1,80 @@
+{
+  "slug": "descope",
+  "one_action": "Start free: sign up on the Free Forever plan. Book a demo demoted to a 'Talk to sales' text link; the video CTA was cut.",
+  "positioning": "For product teams whose login keeps changing, Descope is the customer identity platform where every journey (users, business customers, AI agents) is a visual flow you change without redeploying your app.",
+  "brandscript": {
+    "hero": "A product engineer or eng lead who wants login to stop being a project.",
+    "problem": "External: every new auth need (passkeys, an enterprise customer's SSO, agent access) means code and a release. Internal: auth eats the sprint, and there is the fear of breaking login. Philosophical: sign-in should be something you configure, not something you rebuild.",
+    "guide": "Descope. Empathy: 'Stop letting auth eat your sprints.' Authority: GoFundMe, Databricks, Navan and other customer marks, named quotes, G2 Spring 2026 badges.",
+    "plan": "1 Start free and drop in an SDK or hosted flow. 2 Draw the journey in Flows. 3 Change it any time, with no code change and no redeploy.",
+    "call_to_action": "Direct: Start free. Transitional: Read the quick start.",
+    "failure": "Every login change waits for a sprint, and enterprise deals wait on SSO.",
+    "success": "An enterprise customer's SSO set up in the time of a call ('weeks' becomes '15 minutes', per You.com)."
+  },
+  "sticky_idea": "Commander's Intent: 'Your login can change without a release.' H1 'Redraw your login. Skip the release.' scores S8 U7 C7 Cr5 E5 St3 = 35/60. The proof story ('It usually takes weeks but we were done in 15 minutes, small talk included!', David Li, You.com) scores 48/60, so it is the centre of the page. The live hero scored 14/60.",
+  "signature_moment": "A hero flow editor drawn in code: press '+ Passkeys', '+ Enterprise SSO' or '+ AI agent consent' and a node is spliced into the sign-up-or-in flow, the wire draws in, and the flow version goes up. Beside it, 'Your app code' shows the one <Descope flowId=...> line, with '0 lines changed / 0 redeploys' that never move. It is labelled as an illustration, works with reduced motion, and announces changes through aria-live.",
+  "top_issues_fixed": [
+    "Severity 4: the hero sub ran to 47 words at about 95ch, with IAM / agentic / MCP / 360° jargon, so the value was not graspable in 5s. Fix: a two-line H1 plus one plain sentence naming the internal problem.",
+    "Severity 3: five competing CTAs at the fold (two filled buttons in the nav). Fix: one filled 'Start free' everywhere; sales becomes a text link.",
+    "Severity 3: the unique attribute (Flows) appeared only as a blurred decorative diagram. Fix: it became the interactive signature moment.",
+    "Severity 3: the strongest proof (SSO in 15 minutes) sat 8th of 9 in a carousel. Fix: it is the page's big pull quote, with two supporting quotes shown statically.",
+    "Severity 3: price was invisible on the home page. Fix: Free Forever microcopy (7,500 MAUs, every auth method, no overages) under both CTAs.",
+    "Severity 2: three overlapping groupings (identity cards, 6 use-case cards, Build/Manage/Secure tabs) plus an 11-card auth-method carousel. Fix: merged into one four-row identities list."
+  ],
+  "experiments": [
+    "EXP-001: the new hero (H1 + flow editor + single CTA) against the live hero. Primary metric is the home-to-Start-free click rate, pre-committed at +15% relative. Guardrails: demo requests/week must not fall more than 10%, and sign-up completion.",
+    "EXP-002: the 15-minute SSO story as the lead proof against a logo wall only. Primary metric is the Start-free rate; the guardrail is bounce.",
+    "EXP-003: price microcopy under the CTA against none. Primary metric is the Start-free rate; the guardrail is pricing-to-sales contacts."
+  ],
+  "kept": ["Real Descope wordmark file (ink on light, untouched)", "Customer marks (10 of 18, white files on an ink band)", "Published quotes from You.com, Databricks and Navan, verified on their case-study pages", "The site's three first-person developer lines (Flows / SDKs / API)", "Four identity types", "Framework list", "G2 Spring 2026 badges", "Brand gradient colours from the logo"],
+  "cut_or_merged": ["Post-quantum announcement bar (cut)", "Book a demo button (became a 'Talk to sales' link)", "Video overview CTA (cut)", "6 of 7 mega-menus (4 plain links now)", "Build/Manage/Secure tabs, 6 use-case cards and identity cards (merged into one list)", "Six of nine testimonials and the carousel (cut, with a link to customer stories)", "11-card auth-method carousel (cut; 'every auth method' kept in the price line)", "Integrations band (cut)", "Fast/Flexible/Future-proof trio (absorbed into the 3-step plan)", "Dark theme (now a light paper page with two ink bands)"],
+  "pictures": [
+    {"file": "after5/assets/descope-logo.svg", "how": "real", "prompt": ""},
+    {"file": "after5/assets/{gofundme,databricks,navan,goodrx,linktree,youcom,6sense,bwell,branch,formstack}.svg", "how": "real", "prompt": ""},
+    {"file": "after5/assets/{g2-leader,g2-momentum,g2-support}.svg", "how": "real", "prompt": ""},
+    {"file": "hero flow editor (inline HTML/CSS)", "how": "drawn in code", "prompt": ""}
+  ],
+  "self_review": "top-design weighted score was 6.5 before the fix (T7 C7 M5 Col6 D7) and 6.7 after (T7.5 C7.5 M5 Col6 D7). The steve-jobs review found the One Thing clear and steps-to-value at 1. Its largest problem was the 'plywood back of the fence': below the proof, the Flows/SDKs/API section fell back to generic boxed cards. Fix: I removed the boxes, set the three first-person lines in display type inside the same ruled column system as the 3 steps, normalised the small customer marks, and recaptured. Still weak: motion (no scroll reveals) and a display-to-body ratio of about 6:1, not 10:1.",
+  "not_checked": [
+    "No analytics, funnel numbers or visitor research. All Phase 1 evidence is public and qualitative: G2 / AWS Marketplace snippets via web search, and Descope's own pages.",
+    "GitHub issues: the API refused access to descope repos from this session.",
+    "Core Web Vitals of the live site or the concept (no Lighthouse run); only page weight was eyeballed.",
+    "The sign-up flow itself (Phase 8 ran on the home page only).",
+    "Exact link targets docs.descope.com/getting-started, /api and app.descope.com were not fetched.",
+    "That the React snippet `<Descope flowId=... onSuccess=...>` matches the current SDK API exactly (it is from memory of Descope's documented pattern).",
+    "Contrast of the #6B7584 small mono captions on paper (estimated around 4.6:1, not measured).",
+    "Keyboard pass in a real browser; Windows font rendering."
+  ],
+  "skill_notes": {
+    "helped": [
+      "cro-methodology's 'ONE action' and O/CO table forced the cut from five CTAs to one, and put price microcopy at the friction point. This changed the page most.",
+      "made-to-stick's SUCCESs scoring made it obvious the You.com '15 minutes, small talk included' quote (48/60) beat everything else and should be the centre of the page, not slide 8 of a carousel.",
+      "obviously-awesome's 'only we' test pointed at Flows ('change without redeploying') as the single differentiator. That became the H1 and the signature moment.",
+      "top-design's 'design the signature moment first' produced the flow editor, the one thing on the page that is not a reshuffle of the old one.",
+      "steve-jobs-design-review's 'back of the fence' check caught the generic lower half.",
+      "ux-heuristics' severity scale kept fixes ordered by harm, not ease."
+    ],
+    "unclear_or_missing": [
+      "improve-website Rule 8 says no change ships without Phase 1 evidence. With only public review snippets, 'evidence' for the hero rewrite is thin; I had to treat heuristic findings as Phase 1 findings.",
+      "Phases 2, 3 and 8 overlap heavily (ux-heuristics, refactoring-ui and design-everyday-things all flag CTA hierarchy and signifiers). The journey gives no guidance on deduping.",
+      "Phase 8 assumes you can reach signup/checkout flows; it has nothing on a home page whose conversion step is an external app.",
+      "storybrand wants 'one Direct + one Transitional CTA' while cro wants 'remove competing CTAs'. Where Book a demo belongs (direct for enterprise, competing for self-serve) is not covered; I guessed.",
+      "High-perf-browser has no method without a trace; the 'brief only' mode left targets but no baselines."
+    ],
+    "ignored": [
+      "top-design: smooth-scroll library (Lenis/Locomotive). The brief forbids scroll hijacking, and native scroll is better UX.",
+      "top-design: 10:1 display-to-body ratio. I used about 6:1 so a two-line H1 stays legible on a 390px phone.",
+      "top-design: custom cursor and magnetic buttons (opt-in; not wanted).",
+      "cro/influence: urgency, scarcity and 'X customers' counts, because Descope publishes only '1000s of organizations'. Nothing invented.",
+      "Scroll-entry reveals (top-design pillar 3/5). Left out so screenshots and no-JS readers never see blank sections.",
+      "improve-website's 'present draft for sign-off before writing' and the user questions. No user exists, so I self-answered and logged in Key Decisions as the brief directs."
+    ],
+    "conflicts": [
+      "refactoring-ui says two font families max; top-design wants a distinctive display face plus mono details. I used Bricolage Grotesque plus IBM Plex Sans/Mono, counting Plex as one superfamily.",
+      "refactoring-ui says 'design in grayscale first, colour last' and 'left-align by default'; top-design pushes owned colour and drama. I kept the page nearly monochrome (ink and paper) with the logo gradient only as an accent. Both were satisfied, but colour scored only 6 on top-design.",
+      "web-typography and refactoring-ui want 16-18px body with a modest scale; top-design wants 10:1 contrast and 'never Inter-like' faces. I compromised at 18px body and a 112px H1.",
+      "cro wants proof at every friction point and a logo bar 'in the header'; ux-heuristics and Jobs want fewer elements. I put one logo band directly under the hero, kept only 3 quotes, and repeated the price line twice."
+    ],
+    "cost": "Phase 6 (high-perf-browser) and Phase 8 (design-everyday-things) cost real reading time for almost no change to a static home-page concept. Phase 2 and Phase 3 audits mostly restated Phase 1. The tracker/artifact bookkeeping (six docs, ICE tables, cards) took about as long as building the hero. The value was concentrated in cro (ONE action), obviously-awesome + made-to-stick (what to say), and top-design (the signature moment)."
+  }
+}

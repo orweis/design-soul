@@ -71,13 +71,14 @@ Model the policy
 
 Roles, attributes and relationships in the policy editor, or as code in your own Git. Product and support can edit; Git stays the source of truth.
 
-roles: finance-approver
+permit.api.roles.create({ key: "approver" })
 02
 Run the PDP beside your service
 
 The policy decision point is a container in your network. OPAL keeps its policy and data current, so decisions are made next to the code that asks.
 
-pdp: http://localhost:7766
+$ docker pull permitio/pdp-v2
+Copy
 03
 Call permit.check()
 
@@ -194,5 +195,5 @@ About
 OPAL on GitHub
 Service status
 
-© 2026 Permit Inc. Product names and logos belong to their owners.
+Product names, logos and artwork belong to their owners.
 Unofficial design concept. Not affiliated with Permit.io.

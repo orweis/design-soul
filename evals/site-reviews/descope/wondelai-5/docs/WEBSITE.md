@@ -36,3 +36,12 @@ Home only in scope. Links out to: /sign-up (direct CTA), docs quick start (trans
 | Floating Slack chat bubble and cookie icon overlap content on mobile | 2 | Out of scope for concept (third-party widgets); note for owner | backlog |
 | Large empty bands in full-page capture (lazy sections) | 1 | Static content, reserved heights | done |
 | steve-jobs-design-review: "One Thing" not stateable from the live page | 4 | Headline is the One Thing | done |
+
+### Self-review (top-design rubric + steve-jobs-design-review), 2026-12-11
+| Pass | Typography | Composition | Motion | Color | Details | Weighted |
+|---|---|---|---|---|---|---|
+| Before fix | 7 | 7 | 5 | 6 | 7 | 6.5 |
+| After fix | 7.5 | 7.5 | 5 | 6 | 7 | 6.7 |
+- Jobs verdict, One Thing: stateable ("your login can change without a release"). Steps to value: 1 (Start free). Removed this cycle: announcement bar, video CTA, demo button, 3 carousels, 6 use-case cards, 11 auth-method cards.
+- Largest problem found: "back of the fence is plywood": below the proof the page fell back to generic boxed cards (Flows/SDKs/API) that read as a template. Fix: dropped the boxes, set the three first-person developer lines in display type inside the same ruled column system as the 3 steps; also normalised small customer marks. Recaptured.
+- Not fixed, known: no scroll-entry reveals (kept off so full-page captures never show blank sections; motion score stays 5); display:body ratio ~6:1, short of top-design's 10:1; no smooth-scroll library (brief forbids hijacking).
