@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internet Archive — The internet forgets. The Archive keeps a copy.</title>
+<meta name="description" content="A free, non-profit library of web pages, books, films, music and software, saved since 1996. Unofficial design concept.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c1915; --ink-2:#2a2621; --paper:#f3eee4; --paper-2:#e9e2d4;
+  --t1:#1c1915; --t2:rgba(28,25,21,.68); --t3:rgba(28,25,21,.5);
+  --p1:#f3eee4; --p2:rgba(243,238,228,.72); --p3:rgba(243,238,228,.5);
+  --rule:rgba(28,25,21,.14); --rule-d:rgba(243,238,228,.16);
+  --red:#b8322a; --red-hi:#d2463c;
+  --serif:"Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --sans:"Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --wrap:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--t1);background:var(--paper);-webkit-font-smoothing:antialiased}
+::selection{background:var(--red);color:var(--paper)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red-hi);outline-offset:3px;border-radius:2px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--paper);color:var(--ink);padding:8px 16px;z-index:10}
+.skip:focus{left:16px}
+
+/* ---------- header ---------- */
+.hall{background:var(--ink);color:var(--p1);position:relative;overflow:hidden}
+header.top{display:flex;align-items:center;gap:32px;height:72px;border-bottom:1px solid var(--rule-d)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img.icon{height:30px;width:27px}
+.brand img.word{height:30px;width:95px}
+nav.media{display:flex;gap:24px;margin-left:16px}
+nav.media a,.top .util a{text-decoration:none;font-size:15px;color:var(--p2);transition:color .3s var(--ease)}
+nav.media a:hover,.top .util a:hover{color:var(--p1)}
+.top .util{margin-left:auto;display:flex;align-items:center;gap:24px}
+.top .util a.donate{color:var(--p1);border:1px solid var(--rule-d);padding:6px 14px;border-radius:999px}
+.top .util a.donate:hover{border-color:var(--p2)}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 0}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--p3);margin-bottom:16px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(56px,7.4vw,108px);line-height:.98;letter-spacing:-.025em}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+h1 .ln span{display:inline-block}
+h1 em{font-style:italic;color:var(--p2)}
+.sub{margin-top:24px;font-size:20px;line-height:1.5;color:var(--p2);max-width:44ch}
+
+form.find{margin-top:32px;max-width:860px}
+.field{display:flex;align-items:stretch;background:var(--paper);border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.28)}
+.field label{position:absolute;left:-999px}
+.field input{flex:1;min-width:0;border:0;background:transparent;font:500 20px/1 var(--sans);color:var(--ink);padding:0 24px;height:68px;border-radius:6px 0 0 6px}
+.field input::placeholder{color:rgba(28,25,21,.5);font-weight:400}
+.field input:focus{outline:none}
+.field:focus-within{box-shadow:0 0 0 3px var(--red-hi),0 12px 32px rgba(0,0,0,.28)}
+.field button{border:0;background:var(--red);color:#fbf7f0;font:600 17px/1 var(--sans);padding:0 32px;border-radius:0 6px 6px 0;cursor:pointer;transition:background .3s var(--ease)}
+.field button:hover{background:var(--red-hi)}
+.hint{margin-top:16px;font-size:15px;color:var(--p3);min-height:24px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.hint .route{color:var(--p1)}
+.hint button.chip{font:inherit;color:var(--p2);background:transparent;border:1px solid var(--rule-d);border-radius:999px;padding:2px 12px;cursor:pointer}
+.hint button.chip:hover{color:var(--p1);border-color:var(--p2)}
+
+/* signature: the ruler */
+.ruler{margin-top:40px;position:relative;padding-bottom:40px}
+.ruler .cap{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.ruler .cap p{font-size:15px;color:var(--p2)}
+.ruler .cap p strong{color:var(--p1);font-weight:500}
+.ruler .cap a{font-size:15px;color:var(--p1);text-decoration-color:var(--red-hi);text-underline-offset:4px}
+.ticks{position:relative;height:84px;display:grid;grid-template-columns:repeat(31,1fr);align-items:end;border-bottom:1px solid var(--p3)}
+.tick{position:relative;height:100%;display:flex;justify-content:center}
+.tick i{display:block;width:1px;background:var(--p2);height:26%;align-self:flex-end;transform-origin:bottom;transform:scaleY(1)}
+.tick.dec i{height:62%;background:var(--p1);width:2px}
+.tick.now i{height:100%;background:var(--red-hi);width:3px}
+.tick b{position:absolute;bottom:-34px;font:400 30px/1 var(--serif);color:var(--p1);letter-spacing:-.01em;white-space:nowrap}
+.tick.now b{color:var(--red-hi)}
+.tick.now b{right:50%;margin-right:-1px}
+.tick.first b{left:50%;margin-left:-1px}
+.tick.now::after{content:"today";position:absolute;top:-2px;right:calc(50% + 10px);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red-hi)}
+.tick.first::after{content:"Wayback begins";position:absolute;top:28px;left:calc(50% + 10px);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--p3);white-space:nowrap}
+.hall .base{height:48px}
+
+/* ---------- shelves ---------- */
+section{padding:128px 0}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);margin-bottom:16px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.6vw,64px);line-height:1.02;letter-spacing:-.02em;max-width:18ch}
+.lede{margin-top:24px;color:var(--t2);max-width:56ch;font-size:19px}
+.shelf{margin-top:64px;display:grid;grid-template-columns:2.2fr 1.4fr 1fr 1fr 1fr 1fr;border-top:2px solid var(--ink)}
+.spine{display:flex;flex-direction:column;justify-content:space-between;min-height:280px;padding:24px 24px 24px 0;border-right:1px solid var(--rule);text-decoration:none;transition:background .4s var(--ease)}
+.spine + .spine{padding-left:24px}
+.spine:last-child{border-right:0}
+.spine .n{font-family:var(--serif);font-size:clamp(40px,4.2vw,64px);line-height:1;letter-spacing:-.02em}
+.spine:first-child .n{font-size:clamp(64px,8vw,120px);color:var(--red)}
+.spine .what{font-weight:600;font-size:17px;margin-top:8px}
+.spine .note{font-size:15px;color:var(--t2);line-height:1.45;margin-top:4px}
+.spine .go{font-size:15px;color:var(--t3);margin-top:24px;transition:color .3s var(--ease),transform .4s var(--ease)}
+.spine:hover{background:var(--paper-2)}
+.spine:hover .go{color:var(--t1);transform:translateX(4px)}
+.src{margin-top:24px;font-size:13px;color:var(--t3)}
+.src a{color:var(--t2)}
+
+/* ---------- plan ---------- */
+.plan{background:var(--paper-2)}
+.steps{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:48px;counter-reset:s}
+.step{border-top:1px solid var(--rule);padding-top:24px}
+.step .num{font-family:var(--serif);font-size:64px;line-height:1;color:var(--red)}
+.step h3{font-size:20px;font-weight:600;margin-top:16px;line-height:1.3}
+.step p{color:var(--t2);margin-top:8px;max-width:34ch}
+.step a{display:inline-block;margin-top:16px;font-weight:500;text-decoration-color:var(--red);text-underline-offset:4px}
+
+/* ---------- scanning ---------- */
+.scan .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:96px;align-items:center}
+.clock{position:relative;width:min(420px,100%);aspect-ratio:1;margin-left:auto}
+.clock svg{width:100%;height:100%;display:block}
+.clock .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.clock .center b{font-family:var(--serif);font-weight:400;font-size:112px;line-height:.9;letter-spacing:-.03em}
+.clock .center span{font-size:15px;color:var(--t2);margin-top:8px}
+.sweep{transform-origin:210px 210px;animation:sweep 23s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+
+/* ---------- library ---------- */
+.lib{background:var(--ink);color:var(--p1)}
+.lib .kicker{color:var(--p3)}
+.lib .lede{color:var(--p2)}
+.facts{margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule-d)}
+.fact{padding:24px 24px 0 0}
+.fact + .fact{padding-left:24px;border-left:1px solid var(--rule-d)}
+.fact b{display:block;font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.1}
+.fact p{margin-top:8px;font-size:15px;color:var(--p2);line-height:1.5}
+
+/* ---------- donate ---------- */
+.give .grid{display:grid;grid-template-columns:1.3fr 1fr;gap:96px;align-items:end}
+.give .act{border-left:2px solid var(--red);padding-left:32px}
+.give .act p{color:var(--t2);max-width:40ch}
+.btn{display:inline-block;margin-top:24px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;padding:16px 32px;border-radius:6px;transition:background .3s var(--ease)}
+.btn:hover{background:var(--red)}
+.give .also{margin-top:16px;font-size:15px;color:var(--t3)}
+.give .also a{color:var(--t2)}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--rule);padding:48px 0 64px;font-size:15px;color:var(--t2)}
+footer .row{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+footer nav{display:flex;gap:24px;flex-wrap:wrap}
+footer nav a{text-decoration:none}
+footer nav a:hover{color:var(--t1)}
+footer .brand img.icon{height:24px;width:22px}
+footer .brand img.word{height:24px;width:76px}
+footer .disc{margin-top:32px;font-size:13px;color:var(--t3)}
+
+/* ---------- load choreography ---------- */
+.js h1 .ln span{transform:translateY(105%);transition:transform 1s var(--ease)}
+.js h1 .ln:nth-child(2) span{transition-delay:.12s}
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .tick i{transform:scaleY(0);transition:transform .9s var(--ease)}
+.loaded h1 .ln span,.loaded .tick i{transform:none}
+.loaded .reveal{opacity:1;transform:none}
+.loaded .reveal.d1{transition-delay:.3s}.loaded .reveal.d2{transition-delay:.45s}.loaded .reveal.d3{transition-delay:.6s}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .js h1 .ln span,.js .tick i,.js .reveal{transform:none;opacity:1}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  nav.media{display:none}
+  .shelf{grid-template-columns:repeat(3,1fr)}
+  .spine:nth-child(3){border-right:0}
+  .spine:nth-child(4){padding-left:0}
+  .spine:nth-child(n+4){border-top:1px solid var(--rule)}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .fact:nth-child(3){padding-left:0;border-left:0}
+  .fact:nth-child(n+3){margin-top:24px}
+}
+@media (max-width:760px){
+  body{font-size:17px}
+  .wrap{padding:0 20px}
+  header.top{height:60px;gap:16px}
+  .brand img.icon{height:26px;width:24px}.brand img.word{height:26px;width:82px}
+  .top .util{gap:16px}.top .util a.login{display:none}
+  .hero{padding-top:48px}
+  h1{font-size:56px}
+  .sub{font-size:18px;margin-top:24px}
+  form.find{margin-top:32px}
+  .field input{height:56px;font-size:17px;padding:0 16px}
+  .field button{padding:0 18px;font-size:16px}
+  .ruler{margin-top:56px}
+  .ruler .cap{flex-direction:column;gap:8px}
+  .ticks{height:72px}
+  .tick b{font-size:20px;bottom:-28px}
+  .tick.first::after{display:none}
+  .tick:not(.dec):not(.now) i{height:20%}
+  section{padding:80px 0}
+  .shelf{grid-template-columns:1fr 1fr}
+  .spine{min-height:200px;padding:20px 16px 20px 0!important;border-right:0}
+  .spine:nth-child(odd){border-right:1px solid var(--rule)}
+  .spine:nth-child(even){padding-left:16px!important}
+  .spine:nth-child(n+3){border-top:1px solid var(--rule)}
+  .spine:first-child{grid-column:1/-1;border-right:0}
+  .spine:first-child .n{font-size:72px}
+  .spine:nth-child(2){padding-left:0!important;border-right:1px solid var(--rule)}
+  .spine:nth-child(3){padding-left:16px!important;border-right:0}
+  .spine:nth-child(4){padding-left:0!important;border-right:1px solid var(--rule)}
+  .spine:nth-child(5){padding-left:16px!important;border-right:0}
+  .spine:nth-child(6){padding-left:0!important}
+  .steps{grid-template-columns:1fr;gap:32px}
+  .scan .grid,.give .grid{grid-template-columns:1fr;gap:48px}
+  .clock{margin:0 auto;width:300px}
+  .clock .center b{font-size:80px}
+  .facts{grid-template-columns:1fr}
+  .fact,.fact+.fact{padding:24px 0 0;border-left:0}
+  .fact + .fact{margin-top:24px;border-top:1px solid var(--rule-d)}
+  .give .act{padding-left:20px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#q">Skip to search</a>
+
+<div class="hall">
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="https://archive.org/" aria-label="Internet Archive home">
+        <img class="icon" src="assets/ia-logo-icon.svg" alt="" width="27" height="30">
+        <img class="word" src="assets/ia-logo-wordmark.svg" alt="Internet Archive" width="95" height="30">
+      </a>
+      <nav class="media" aria-label="Media">
+        <a href="https://web.archive.org/">Wayback Machine</a>
+        <a href="https://archive.org/details/texts">Texts</a>
+        <a href="https://archive.org/details/movies">Video</a>
+        <a href="https://archive.org/details/audio">Audio</a>
+        <a href="https://archive.org/details/software">Software</a>
+        <a href="https://archive.org/details/image">Images</a>
+      </nav>
+      <div class="util">
+        <a class="login" href="https://archive.org/account/login">Log in</a>
+        <a class="donate" href="https://archive.org/donate">Donate</a>
+      </div>
+    </header>
+
+    <main id="main">
+    <div class="hero">
+      <p class="eyebrow reveal">A free, non-profit library · since 1996</p>
+      <h1><span class="ln"><span>The internet forgets.</span></span><span class="ln"><span><em>The Archive keeps a copy.</em></span></span></h1>
+      <p class="sub reveal d1">Old web pages, 56 million books and texts, films, music and software. No charge to use it, no ads, nothing sold about you.</p>
+
+      <form class="find reveal d2" action="https://archive.org/search" method="get" role="search" novalidate>
+        <div class="field">
+          <label for="q">Search the Archive, or paste a web address</label>
+          <input id="q" name="query" type="search" autocomplete="off" spellcheck="false" placeholder="Search, or paste a link">
+          <button type="submit">Search</button>
+        </div>
+        <p class="hint" id="hint" aria-live="polite"><span>Try</span>
+          <button type="button" class="chip" data-q="geocities.com">geocities.com</button>
+          <button type="button" class="chip" data-q="Frankenstein">Frankenstein</button>
+          <button type="button" class="chip" data-q="Grateful Dead live">Grateful Dead live</button>
+          <button type="button" class="chip" data-q="MS-DOS games">MS-DOS games</button>
+        </p>
+      </form>
+
+      <div class="ruler reveal d3" aria-label="Timeline from 1996 to today: 30 years of web history">
+        <div class="cap">
+          <p><strong>30 years of the web</strong>, one mark a year. Paste any address above to travel back through it.</p>
+          <a href="https://web.archive.org/">Open the Wayback Machine</a>
+        </div>
+        <div class="ticks" id="ticks" aria-hidden="true"></div>
+      </div>
+    </div>
+    </main>
+    <div class="base"></div>
+  </div>
+</div>
+
+<section class="shelves" aria-labelledby="shelves-h">
+  <div class="wrap">
+    <p class="kicker">On the shelves</p>
+    <h2 id="shelves-h">More than you could read, watch or hear in many lifetimes.</h2>
+    <div class="shelf">
+      <a class="spine" href="https://web.archive.org/"><div><div class="n">1 trillion</div><div class="what">web pages</div><div class="note">Saved since 1996, searchable by address in the Wayback Machine.</div></div><div class="go">Go back in time →</div></a>
+      <a class="spine" href="https://archive.org/details/texts"><div><div class="n">56M</div><div class="what">books &amp; texts</div><div class="note">Download the public domain; borrow modern books free.</div></div><div class="go">Texts →</div></a>
+      <a class="spine" href="https://archive.org/details/movies"><div><div class="n">15M</div><div class="what">videos</div><div class="note">Including 3.3M TV news programs.</div></div><div class="go">Video →</div></a>
+      <a class="spine" href="https://archive.org/details/audio"><div><div class="n">13M</div><div class="what">recordings</div><div class="note">Including 280,000 live concerts.</div></div><div class="go">Audio →</div></a>
+      <a class="spine" href="https://archive.org/details/image"><div><div class="n">5.3M</div><div class="what">images</div><div class="note">Museum, NASA and public collections.</div></div><div class="go">Images →</div></a>
+      <a class="spine" href="https://archive.org/details/software"><div><div class="n">1.3M</div><div class="what">software programs</div><div class="note">Many run in your browser.</div></div><div class="go">Software →</div></a>
+    </div>
+    <p class="src">Figures as published on <a href="https://archive.org/about/">archive.org/about</a> (“more than”). <a href="https://archive.org/search?query=mediatype%3Acollection&amp;sort=-downloads">Browse all collections</a></p>
+  </div>
+</section>
+
+<section class="plan" aria-labelledby="plan-h">
+  <div class="wrap">
+    <p class="kicker">How it works</p>
+    <h2 id="plan-h">Find it, use it, keep it.</h2>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Search, or paste a dead link</h3><p>Words search the collections. A web address opens its saved copies in the Wayback Machine.</p><a href="#q">Start a search</a></div>
+      <div class="step"><div class="num">2</div><h3>Read, watch, listen. Free.</h3><p>No charge for access and no ads. Borrowing modern books takes a free account.</p><a href="https://archive.org/account/signup">Make a free account</a></div>
+      <div class="step"><div class="num">3</div><h3>Save a page so it lasts</h3><p>Capture a web page as it looks now, to cite with confidence later.</p><a href="https://web.archive.org/save">Save a page now</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="scan" aria-labelledby="scan-h">
+  <div class="wrap grid">
+    <div>
+      <p class="kicker">Meanwhile, in 22 scanning centres</p>
+      <h2 id="scan-h">A book every 23 seconds.</h2>
+      <p class="lede">The Archive scans about 3,700 books a day, around the world. That works out to roughly one every 23 seconds, day and night. Books published in or before 1930 can be downloaded; most digitised books are available to people with print disabilities.</p>
+    </div>
+    <div class="clock" role="img" aria-label="A dial that completes one turn every 23 seconds">
+      <svg viewBox="0 0 420 420" aria-hidden="true">
+        <circle cx="210" cy="210" r="200" fill="none" stroke="rgba(28,25,21,.14)" stroke-width="1"/>
+        <g id="dial"></g>
+        <g class="sweep"><circle cx="210" cy="10" r="9" fill="#b8322a"/></g>
+      </svg>
+      <div class="center"><b>23s</b><span>average, per book</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="lib" aria-labelledby="lib-h">
+  <div class="wrap">
+    <p class="kicker">Why trust it</p>
+    <h2 id="lib-h">A library, by law and by design.</h2>
+    <p class="lede">Our mission is to provide Universal Access to All Knowledge, for researchers, historians, students, people with print disabilities and anyone curious.</p>
+    <div class="facts">
+      <div class="fact"><b>501(c)(3)</b><p>A non-profit since 1996, funded by donations, grants and library services.</p></div>
+      <div class="fact"><b>Depository library</b><p>Congressionally designated for U.S. Government documents.</p></div>
+      <div class="fact"><b>Two copies</b><p>At least two copies of everything, across 200+ petabytes.</p></div>
+      <div class="fact"><b>Your privacy</b><p>Like most libraries, we avoid keeping readers’ IP addresses.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="give" aria-labelledby="give-h">
+  <div class="wrap grid">
+    <div>
+      <p class="kicker">Funded by readers, not ads</p>
+      <h2 id="give-h">If it helped you find something, help keep it.</h2>
+    </div>
+    <div class="act">
+      <p>We build and run our own systems and never charge for access. Donations average about $14.</p>
+      <a class="btn" href="https://archive.org/donate">Donate to the Archive</a>
+      <p class="also">Or <a href="https://archive.org/create">upload</a> to the collections, or <a href="https://archive.org/about/volunteerpositions.php">volunteer</a>.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <a class="brand" href="https://archive.org/" aria-label="Internet Archive home"><img class="icon" src="assets/ia-logo-icon-ink.svg" alt="" width="22" height="24"><img class="word" src="assets/ia-logo-wordmark-ink.svg" alt="Internet Archive" width="76" height="24"></a>
+      <nav aria-label="Footer">
+        <a href="https://archive.org/about/">About</a><a href="https://blog.archive.org/">Blog</a><a href="https://archive.org/events">Events</a><a href="https://archive.org/projects/">Projects</a><a href="https://help.archive.org/">Help</a><a href="https://archive.org/about/contact">Contact</a><a href="https://archive.org/about/jobs">Jobs</a><a href="https://archive.org/about/terms">Terms</a>
+      </nav>
+    </div>
+    <p class="disc">Unofficial design concept. Not affiliated with the Internet Archive.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var d=document.documentElement; d.classList.add('js');
+  // ruler ticks 1996..2026
+  var t=document.getElementById('ticks'), now=2026;
+  for(var y=1996;y<=now;y++){
+    var c=document.createElement('div');
+    c.className='tick'+(y%10===0||y===1996?' dec':'')+(y===now?' now':'')+(y===1996?' first':'');
+    var i=document.createElement('i'); i.style.transitionDelay=(0.5+(y-1996)*0.025)+'s'; c.appendChild(i);
+    if(y===1996||y===2006||y===2016||y===now){var b=document.createElement('b');b.textContent=y;c.appendChild(b);}
+    t.appendChild(c);
+  }
+  // dial marks
+  var g=document.getElementById('dial'), ns='http://www.w3.org/2000/svg';
+  for(var k=0;k<23;k++){var a=k/23*2*Math.PI,l=document.createElementNS(ns,'line');
+    l.setAttribute('x1',210+188*Math.sin(a));l.setAttribute('y1',210-188*Math.cos(a));
+    l.setAttribute('x2',210+(k===0?160:174)*Math.sin(a));l.setAttribute('y2',210-(k===0?160:174)*Math.cos(a));
+    l.setAttribute('stroke','rgba(28,25,21,'+(k===0?'.9':'.35')+')');l.setAttribute('stroke-width',k===0?2:1);g.appendChild(l);}
+  requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('loaded')})});
+
+  // one box: URL -> Wayback, words -> search
+  var f=document.querySelector('form.find'), q=document.getElementById('q'), hint=document.getElementById('hint'), chips=hint.innerHTML;
+  var isUrl=function(s){return /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/\S*)?$/i.test(s.trim())};
+  q.addEventListener('input',function(){
+    var v=q.value.trim();
+    if(!v){hint.innerHTML=chips;bind();return;}
+    hint.innerHTML=isUrl(v)?'<span class="route">Looks like a web address: opens its saved copies in the Wayback Machine.</span>':'<span class="route">Searches books, video, audio, software and images.</span>';
+  });
+  f.addEventListener('submit',function(e){
+    var v=q.value.trim(); e.preventDefault();
+    if(!v){q.focus();hint.innerHTML='<span class="route">Type a title, a topic or a web address.</span>';return;}
+    location.href=isUrl(v)?'https://web.archive.org/web/*/'+v:'https://archive.org/search?query='+encodeURIComponent(v);
+  });
+  function bind(){[].forEach.call(hint.querySelectorAll('.chip'),function(b){b.onclick=function(){q.value=b.dataset.q;q.dispatchEvent(new Event('input'));q.focus();}});}
+  bind();
+})();
+</script>
+</body>
+</html>

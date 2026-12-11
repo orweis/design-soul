@@ -1,0 +1,79 @@
+{
+  "slug": "sqlite",
+  "one_action": "Download the current release (SQLite 3.55.0) via download.html; transitional action: 'Is SQLite right for my project?' (whentouse.html)",
+  "positioning": "For developers who need to keep data inside their application or device, SQLite is a complete SQL database in one ordinary file: no server, nothing to configure, tested with 590 times more test code than library code, and supported through 2050.",
+  "brandscript": {
+    "hero": "A developer who wants their app's or device's data stored safely without running anything",
+    "problem": "External: needs structured, queryable local storage. Internal: worry that a hand-rolled file format corrupts on a crash or power cut. Philosophical: storing data shouldn't require running a server. Villain: the ad hoc fopen() file format.",
+    "guide": "SQLite: empathy via 'a replacement for fopen(), not for Oracle'; authority via presence in every Android, iPhone, Mac, Windows 10/11 and major browser, 100% branch coverage, 590x test code",
+    "plan": "1. Get the library (or use the one your platform ships). 2. Open a file. 3. Write SQL. Agreement: public domain; support planned to 2050; backward-compatible API and file format.",
+    "call_to_action": "Direct: Download SQLite 3.55.0. Transitional: Is SQLite right for my project?",
+    "failure": "A corrupted save file after a crash, or a database server to babysit for data that never needed one",
+    "success": "One file you can copy, back up and still open decades from now"
+  },
+  "sticky_idea": "Commander's Intent: 'Your database is just a file, and the code that writes it carries 590 times its own size in tests.' SUCCESs for the 590x message: Simple 8, Unexpected 9, Concrete 9, Credible 9 (owner's published figure, dated), Emotional 5, Stories 3 = 43/60 (strong band). Hero keeps the owner's 'Small. Fast. Reliable. Choose any three.' (32/60) with the concrete one-liner 'A complete SQL database in one ordinary file' underneath.",
+  "signature_moment": "A 591-square grid drawn to true ratio: one blue square labelled 'The entire SQLite library' and 590 ink squares labelled 'Everything else: the tests', beside a huge Fraunces '590x'. Second moment: the tagline set at 160px with 'Choose any three.' in italic logo blue.",
+  "top_issues_fixed": [
+    "Sev 3 (no focal point; intro paragraph plus a 28-link box of equal weight at the fold) -> one display headline, one filled CTA, facts table; link index moved below the proof and grouped into Start / SQL / Interfaces / Project",
+    "Sev 3 missing link (trust and fit proof lived on interior pages only) -> sections ordered by objection: reach strip (Trust), 3-step plan (Effort), 590x testing (Trust), the owner's honest when-to-use checklist (Fit), 2050 / public domain (Timing, Price)",
+    "Sev 3 competing CTAs (equal grey Download and Prior Releases buttons) -> one primary button with the version in it; Prior releases demoted to a text link",
+    "Sev 2 search hidden behind a toggle -> visible labelled search input posting to sqlite.org/search",
+    "Sev 2 every adjective in the intro was a link -> plain sentence; links moved to 'read more' points",
+    "Sev 2 gulf of evaluation after the download -> 'Then follow the quick start, or try SQLite in your browser first' under the CTA"
+  ],
+  "experiments": [
+    "EXP-001 proof-led home vs current home: primary = home->download.html click-through (+10% relative, 95% confidence); guardrail = clicks into documentation links not down more than 5%",
+    "EXP-002 put the when-to-use fit block beside the hero CTA: primary = download CTR; secondary = whentouse.html CTR",
+    "EXP-003 H1 = tagline vs H1 = 'A complete SQL database in one ordinary file': primary = 5-second-test recall (n=50), then download CTR"
+  ],
+  "kept": ["The real logo SVG", "'Small. Fast. Reliable. Choose any three.' as H1", "Navy #044a64 and the logo blues", "All six nav sections and the full Common Links set (regrouped)", "Latest release with version and date", "Real sponsor logos with a Consortium link", "Site search", "The fopen() line from About"],
+  "cut_or_merged": ["The 8 inline links in the intro paragraph", "The equal-weight Prior Releases button (now a text link)", "The right-hand Common Links sidebar (merged into a grouped docs index lower down)", "The Home nav item (logo is home)", "The random-order sponsor script (static order)", "A separate grid legend (replaced by callouts on the grid)"],
+  "pictures": [
+    {"file": "after5/assets/sqlite370_banner.svg", "how": "real", "prompt": ""},
+    {"file": "after5/assets/bloomberg.png", "how": "real", "prompt": ""},
+    {"file": "after5/assets/bentley.gif", "how": "real", "prompt": ""},
+    {"file": "after5/assets/nds.png", "how": "real", "prompt": ""},
+    {"file": "after5/assets/expensify.png", "how": "real", "prompt": ""},
+    {"file": "590x grid and CLI code card in index.html", "how": "drawn in code", "prompt": ""}
+  ],
+  "self_review": "top-design weighted score 6.5 before the fix and 6.7 after (Typography 7.5, Composition 6.5->7, Motion 5, Color 6.5, Details 6.5->7). steve-jobs-design-review 6/7 rows both times: it fails 'experienced cold by a real customer', which can't be done here. Largest problem fixed: the signature grid didn't read on its own. An earlier capture also showed it at zero width, a real bug. The fix gave it a width, labelled the one library cell and the test cells on the grid itself, replaced the hairline italic x with a solid one, and deleted the redundant legend.",
+  "not_checked": [
+    "Real Core Web Vitals (no Lighthouse or field data); the font payload under 200 KB is planned, not measured",
+    "Any visitor behaviour: no analytics, surveys or recordings. Objections come from public threads and sqlite.org's own pages",
+    "Whether sqlite.org/search accepts a GET from an external origin exactly as wired (the form copies the live page's form)",
+    "Screen-reader pass and keyboard walk-through beyond visible focus styles",
+    "Whether the 590x figure (as of 3.42.0, 2023) still holds for 3.55.0; the page cites its date",
+    "The phone grid is caught mid-reveal in my own full-page phone shot; with reduced motion it shows filled at once"
+  ],
+  "skill_notes": {
+    "helped": [
+      "cro-methodology's ONE action plus the O/CO table set the order of the whole page: each section answers one of the Big 5 objections. That was the most useful thing in the set",
+      "cro's 'missing link' idea named the real problem: the proof existed on sqlite.org but not on the home page",
+      "made-to-stick's human-scale stat and Sinatra test turned '100% branch coverage' into the 590x grid and the 'every Android, every iPhone' strip",
+      "obviously-awesome's competitive alternatives step led straight to the owner's own 'competes with fopen()' framing and kept the page out of a fight with Postgres",
+      "top-design's 'design the signature moment first' and the steve-jobs 'what can we remove' prompt together drove the one real fix (labelled grid, legend cut)",
+      "ux-heuristics' Krug search rule and the trunk test kept the docs index and a visible search box for returning developers"
+    ],
+    "unclear_or_missing": [
+      "improve-website assumes a commercial funnel with revenue. For a public-domain library the 'money' metric doesn't exist, so I had to guess that download click-through stands in for conversion",
+      "The journey is written for a live user at every gate ('present for sign-off', 'ask which phase'). With no user, half the operating rules are ceremony",
+      "No guidance on serving a mostly returning, expert audience: CRO says cut competing links, while the site's own value is its link index",
+      "top-design's rubric has no anchor for a reference or documentation brand, where restraint is the right call. Motion caps the score at about 7 however good the rest is"
+    ],
+    "ignored": [
+      "top-design's smooth-scroll library (Lenis/Locomotive): it breaks the brief's no-scroll-hijack limit and contradicts 'Small'",
+      "top-design's 'never system-ui, prefer premium foundries': I used Google Fonts within budget, which is fine, but the rule is taste rather than evidence",
+      "StoryBrand's testimonials, 'join N customers', and guarantees in the agreement plan: the owner publishes none, so I used its real commitments (public domain, 2050, backward-compatible format)",
+      "cro's urgency/timing counter (limited offers): nothing true exists to say",
+      "refactoring-ui's 'two fonts max': I used three (serif display, sans body, mono for code only)",
+      "improve-website's per-phase sign-off and Rule 8's 'no change ships before a Phase 1 test': I built the variant you'd test instead"
+    ],
+    "conflicts": [
+      "CRO (one action, remove competing links) vs ux-heuristics (expert efficiency, recognition over recall). I kept the full link set, demoted below the proof and grouped",
+      "top-design (10:1 display/body scale, expressive motion, invented color) vs web-typography's clear-goblet invisibility and refactoring-ui's restraint. I went big on one hero line and one stat and plain everywhere else",
+      "StoryBrand (brand as guide, not hero) vs keeping the owner's brand-centric tagline as H1. I kept the tagline for its equity, put the customer outcome in the subhead, and carded the swap as EXP-003",
+      "made-to-stick's 'prefer specific over round' vs the owner's own 'billions and billions'. I used the owner's list of named platforms rather than inventing a number"
+    ],
+    "cost": "Phase 6 (high-perf-browser) and Phase 8 (design-everyday-things) cost the most reading for the least gain on a static page with one search box: almost all of their content is about protocols, forms and checkout. Writing six tracker docs to the templates also took real time that did not change the page. Phase 1 and the top-design signature step earned their cost."
+  }
+}

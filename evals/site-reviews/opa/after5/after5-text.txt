@@ -1,0 +1,153 @@
+Open Policy Agent: take the rules out of your code
+file:///home/user/design-soul/evals/site-reviews/opa/after5/index.html
+
+Skip to content
+Open Policy Agent
+Docs
+Ecosystem
+Projects
+Community
+GitHub
+Playground
+
+Open source policy engine · CNCF Graduated
+
+Take the rules out of your code.
+
+Your software sends OPA a question as JSON. OPA answers with a decision, from rules you write once in Rego and enforce everywhere: APIs, gateways, Kubernetes, CI pipelines, AI agents.
+
+Run a policy in the Playground
+→
+Read the introduction
+
+Runs in your browser. Nothing to install.
+
+payments.rego · a real OPA policy
+Run this request ↗
+
+CHANGE THE REQUEST input
+
+account.state
+"open"
+"closed"
+user.risk_score
+"low"
+"medium"
+"high"
+transaction.amount
+250
+1000
+1500
+
+THE RULE policy
+
+package payments
+ 
+# everything is denied until a rule says yes
+default allow := false
+ 
+allow if {
+  input.account.state == "open"
+  input.user.risk_score in ["low", "medium"]
+  input.transaction.amount <= 1000
+}
+decision  {"allow": true}
+Every condition holds, so the rule says yes.
+ALLOW
+
+All 18 combinations were evaluated by OPA in the Rego Playground; the results are stored here so they appear instantly.
+
+Among the organizations that have spoken publicly about using OPA. See ADOPTERS.md
+
+ONE ENGINE, ONE LANGUAGE
+
+Every place a decision happens, the same question: allowed?
+
+OPA is general-purpose. The input is any JSON your system already has; the output is any JSON you want back. Here are four places teams put it, each policy taken from the OPA site and evaluated in the Playground.
+
+Your API
+Envoy gateway
+Kubernetes
+AI agent tool calls
+Only the owner may update a pet.
+
+Applications call OPA through the REST API or an SDK when they need a domain-specific decision at runtime. Alice asks to update Bob's pet. OPA says no.
+
+Open this in the Playground ↗
+policy.rego
+package application.authz
+
+default allow := false
+
+allow if {
+    input.method == "PUT"
+    some petid
+    input.path = ["pets", petid]
+    input.user == input.owner
+}
+input.json
+{
+  "role": "staff",
+  "owner": "bob@example.com",
+  "path": ["pets", "pet113-987"],
+  "user": "alice@example.com"
+}
+decision
+from the Playground
+{ "allow": false }
+
+HOW IT WORKS
+
+Write the rule. Ask the question. Keep the record.
+
+OPA decouples the decision from the enforcement. Your service still enforces; it just stops deciding on its own.
+
+01
+Write the rule once, in Rego.
+
+A declarative language built for policy. Security and platform teams own the shared rules; product teams extend them. Test them with opa test like any other code.
+
+02
+Your software asks OPA.
+
+Send JSON over the REST API, through an SDK, or from Envoy, Kubernetes or your CI pipeline. OPA answers from policy and data held in memory, so decisions are fast.
+
+03
+Enforce it, and keep the log.
+
+Every decision can be logged with its input and result, then replayed for audit or debugging. Open source under Apache 2.0.
+
+RULES INSIDE THE CODE
+Each service, gateway and cluster keeps its own copy, in its own form.
+Changing a rule means changing and redeploying the code that holds it.
+An auditor asks why a request was allowed, and someone reads source code.
+RULES IN OPA
+One language for APIs, gateways, Kubernetes, pipelines and agents.
+Update the policy; the services keep asking the same question.
+Every decision has a record of what was asked and what was answered.
+
+default allow := false
+
+Everything is denied until a rule says yes. Write your first one.
+
+Open the Playground, change the input, and watch the decision change. When you are ready, the introduction takes you from one rule to a running OPA.
+
+Run a policy in the Playground
+→
+Read the introduction
+OPA Slack
+Talk to users and maintainers
+GitHub
+Source, issues, releases
+Contribute
+Get involved with the project
+Ecosystem
+SDKs, integrations, tools
+
+News: the 2026 OPA Community Survey is open. OPA at KubeCon + CloudNativeCon North America 2026.
+
+Open Policy Agent is a Cloud Native Computing Foundation Graduated project. © 2026 Open Policy Agent contributors. Licensed under the Apache License, Version 2.0.
+
+Copyright Open Policy Agent a Series of LF Projects, LLC. For website terms of use, trademark policy and other project policies please see lfprojects.org/policies/.
+
+Unofficial design concept. Not affiliated with the Open Policy Agent project.

@@ -1,0 +1,76 @@
+{
+  "slug": "craigslist",
+  "one_action": "Start a search of SF bay area listings (type what you want, optionally pick a part of the bay, press search). 'post an ad' is the single transitional CTA.",
+  "positioning": "For people in the SF bay area who need something local, craigslist is the classifieds board that puts every listing, from rooms to jobs to free stuff, on one plain page you can search without signing in.",
+  "brandscript": {
+    "hero": "Someone in the bay area who needs a specific local thing: a room, a couch, a job, a hand with a move.",
+    "problem": "External: it's scattered across apps. Internal: not knowing whom to trust. Philosophical: finding a neighbor's couch shouldn't need a social profile.",
+    "guide": "craigslist: posted by people near you, here since 1995, with its own plain safety advice.",
+    "plan": "1 Find it (search or browse). 2 Reply to the poster. 3 Meet somewhere public.",
+    "call_to_action": "Direct: search. Transitional: post an ad.",
+    "failure": "Meeting a stranger somewhere secluded, or never finding the thing that was a few streets away.",
+    "success": "The thing you needed, from someone nearby, handed over in person."
+  },
+  "sticky_idea": "Commander's Intent: 'It's all here, it's local, and you meet in person.' Carried by the hero sentence 'I'm looking for ___ in ___'. SUCCESs: Simple 9, Unexpected 6 (the search is the headline), Concrete 9 (a couch, free firewood), Credible 7 (no stats, only since-1995 and craigslist's own tips), Emotional 5, Stories 4 = 40/60, 'strong' band.",
+  "signature_moment": "The search is the headline: 'I'm looking for [a couch] in [the whole bay]' set in Instrument Serif at ~108px. The blank is a real input whose italic violet placeholder types and erases real things people look for (a room to rent, free firewood, a weekend gig); the area is a real select styled as a word in the sentence. Static under prefers-reduced-motion.",
+  "top_issues_fixed": [
+    "No focal point: ~300 equal-weight blue links (sev 3) -> one sentence-shaped search as the hero, purple button as the only filled control",
+    "Search box small, grey, in a side rail (sev 3) -> search is the display type, full column width",
+    "Safety advice buried as two small links (sev 3, the main public objection) -> 'Deal like a neighbor' three-step plan using craigslist's own published tips",
+    "Mobile tab rail hides all but one category group (sev 3) -> search first, then every group stacked",
+    "Sub-area codes sfc/sby/eby/pen/nby/scz unexplained (sev 2) -> code plus full name, one click each",
+    "Emoji section icons render differently per platform (sev 2) -> type-only section heads with item counts",
+    "35-cell month calendar (sev 2) -> one-week strip built from today's date",
+    "60 forum links at the same weight as commerce (sev 2) -> one compact wrapped line"
+  ],
+  "experiments": [
+    "EXP-001 sentence-search hero vs current home: primary = share of visits that start a search or open a category within 10s; guardrail = category clicks by returning visitors",
+    "EXP-002 safety plan block on the home page: primary = scam/abuse flags per 1,000 replies; guardrail = replies per visit",
+    "EXP-003 sub-areas named in full: primary = share of searches scoped to a sub-area; guardrail = total search starts"
+  ],
+  "kept": ["every category in the SF bay area directory, with real URLs", "all 51 discussion forums", "post an ad, favorites, account", "six sub-areas", "event calendar (as a week)", "nearby craigslist, help, safety, about, hiring, what's new, system status, charitable, Craig Newmark Philanthropies, privacy, terms, app, sitemap", "the real peace-sign favicon as the logo mark, wordmark set in type", "blue = link convention"],
+  "cut_or_merged": ["emoji section icons", "month-grid calendar -> one-week strip", "language selector (out of scope for the concept)", "abbreviations 'faves', 'acct' -> words", "forums collapsed into one wrapped line", "us states/us cities/ca cities/ca provs blocks -> one 'us cities · us states · cl worldwide' line", "autos split out of for sale as on the live desktop page"],
+  "pictures": [
+    {"file": "after5/assets/cl-peace-favicon-32.png", "how": "real", "prompt": "craigslist's own favicon.ico from sfbay.craigslist.org, converted to PNG (no redraw)"}
+  ],
+  "self_review": "top-design rubric before the fix: Typography 7, Composition 7, Motion 6, Color 7, Details 7 = 6.8 ('professional'). steve-jobs quick diagnostic 5/7 (failed: back-of-fence craft, and no real cold user test). Largest problem found: the lower half of the page was sloppy where nobody demos it: the masonry board left a 33-item 'for sale' column next to ragged short ones, and the quick-picks row wrapped two orphan links under a label. Fix: explicit 4-column board (for sale | jobs | housing+services | community+autos+gigs) and the quick-picks label on its own line so the 8 links sit in one row. After: Composition 7.5, Details 7.5 -> about 7.0. Not reached: top-design's 10:1 display-to-body ratio (I stopped at ~6.4:1 so the sentence still fits as an input) and any designed scroll.",
+  "not_checked": [
+    "Real search behaviour: the form posts to sfbay.craigslist.org/search/[sub]/sss?query= as the live site's paths suggest, but I did not submit it",
+    "Core Web Vitals on real devices; only local captures",
+    "Screen reader pass and 200% zoom",
+    "Whether any of the public critique still reflects today's visitors; no analytics, surveys or user tests (evidence is public and qualitative)",
+    "Posting fees per category: deliberately not stated on the page",
+    "Live link validity for every one of ~200 hrefs (copied from the live HTML, not clicked)",
+    "The 'since 1995' date comes from press coverage (Fast Company, KPBS 25-year pieces), not a craigslist page I fetched"
+  ],
+  "skill_notes": {
+    "helped": [
+      "cro-methodology 'ONE action' forced the single decision that shaped the page: search is the hero, posting is transitional",
+      "O/CO table: Trust was the only objection with real public evidence, and it produced the safety plan section built from craigslist's own tips",
+      "ux-heuristics 'match the real world' caught the unexplained sfc/sby/eby codes; that became the right-hand column",
+      "top-design 'design the signature moment first' produced the sentence search, the best idea on the page",
+      "refactoring-ui grayscale-first plus 'labels are secondary' kept the dense index calm: one colour for links, violet only for action"
+    ],
+    "unclear_or_missing": [
+      "improve-website assumes a business with a conversion and revenue; for a free directory I had to invent what 'converting' means (search start within 10s)",
+      "Every phase says 'decide with the user' and 'present draft for sign-off'; with no user, half of each phase is ceremony I answered for myself",
+      "No guidance on when keeping density is the right answer; every skill pushes toward fewer elements, but craigslist's 200 links are the product",
+      "storybrand wants a 'guide with authority' (testimonials, logos, statistics); craigslist publishes none, and the skill offers no honest fallback beyond 'use what you have'"
+    ],
+    "ignored": [
+      "top-design smooth-scroll library (Lenis) and pinned sections: brief bans scroll hijacking, and a directory should scroll natively",
+      "top-design 10:1 display:body ratio: the display line must hold a usable input on a phone",
+      "cro/storybrand social proof, urgency, 'repeat the direct CTA down the page': nothing true to show, and a second search box would compete with the first",
+      "storybrand failure stakes as a scare section: reduced to one quiet line ('meet somewhere public')",
+      "high-perf-browser beyond the brief: no server, CDN or HTTP/2 work possible on a static concept",
+      "experiments were written, not run, as the brief says"
+    ],
+    "conflicts": [
+      "top-design bans emoji; craigslist's live page uses emoji as section icons. I cut them (consistency across platforms) and noted it as a brand loss",
+      "top-design wants premium display type and asymmetry; refactoring-ui/web-typography want two families and modest scale. Resolved with one superfamily (Instrument Serif + Sans) and asymmetry only in the hero",
+      "cro 'remove competing CTAs' vs the owner's stance that the full directory is the product. Kept the directory but moved it below the fold and dropped it to link-blue text",
+      "storybrand 'customer is the hero' vs made-to-stick 'tell a story': the page has no stories to tell honestly; the sentence search makes the visitor the subject instead"
+    ],
+    "cost": "Phase 1 (cro-methodology) and the doc-writing rules cost the most for the least: funnel maps, ICE scores and a METRICS.md with no numbers are paperwork when there is no data. Phase 6 added nothing beyond 'keep fonts few'. Phase 8 mostly restated Phase 2. The value came from ONE action, the O/CO trust row, the sub-area naming fix and top-design's signature-moment step."
+  }
+}

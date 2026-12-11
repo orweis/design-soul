@@ -1,0 +1,167 @@
+OpenFGA: permissions you can read
+file:///home/user/design-soul/evals/site-reviews/openfga/after5/index.html
+
+Docs
+Modeling
+API
+Blog
+GitHub
+Get started
+
+Open source · Apache-2.0 · CNCF incubating
+
+Permissions you can read.
+
+Write who can do what as one model. Every service asks OpenFGA one question: can this user do this to that? Everyone gets the same answer.
+
+Get started
+or run it with one Docker command
+check(user:anne, viewer, document:new-roadmap)
+viewer
+parent_folder
+viewer (direct)
+user
+anne
+folder
+planning
+document
+new-roadmap
+anne is viewer of folder:planning
+planning is parent_folder of new-roadmap
+anne is viewer of new-roadmap
+allowed: true
+
+Yes. Anne can view the planning folder, and new-roadmap lives in it.
+
+Toggle a relationship and the answer changes. Illustration computed in this page from the model below, not a live server.
+
+Adopted by teams at
+
+How it works
+
+Three steps. No if statements.
+
+Relationship-based access can feel odd at first. It is three small ideas, and they are the same three the docs walk you through.
+
+Read the modeling guide
+
+01
+Model the rules
+
+Describe your types and how they relate, in a language your product manager can read. Roles are relations too.
+
+model
+  schema 1.1
+type user
+type folder
+  relations
+    define viewer: [user]
+type document
+  relations
+    define parent_folder: [folder]
+    define viewer: [user] or viewer from parent_folder
+02
+Write the facts
+
+When something happens in your app, store it as a relationship tuple: who, which relation, what object.
+
+// anne can view the planning folder
+{ user: "user:anne", relation: "viewer", object: "folder:planning" }
+// the roadmap lives in that folder
+{ user: "folder:planning", relation: "parent_folder",
+  object: "document:new-roadmap" }
+03
+Ask one question
+
+From any service, in any of the SDKs. Need a list instead of a yes or no? Ask which objects a user can see, or which users can see an object.
+
+await fga.check({
+  user: "user:anne", relation: "viewer", object: "document:new-roadmap"
+})
+// { allowed: true }
+
+Try it now
+
+Run it on your machine in one command.
+$ docker pull openfga/openfga && \
+  docker run -p 8080:8080 -p 8081:8081 -p 3000:3000 openfga/openfga run
+Copy
+:8080
+HTTP API
+:8081
+gRPC API
+:3000
+Playground, to model and test locally
+memory
+Default store. Use Postgres, MySQL or SQLite for real data.
+
+Next: create a store and run your first check
+
+Before you commit
+
+The four questions teams ask first.
+
+"We already have roles."
+
+Keep them. Add what roles can't say.
+
+OpenFGA takes its ideas from Google's Zanzibar paper. Model role-based access, relationships like folders, teams and organisations, and attribute rules with conditions and contextual tuples, all in one model.
+
+Roles, relationships and attributes, compared
+
+"Will it fit our stack?"
+
+SDKs for five languages.
+Go
+JavaScript
+Python
+Java
+.NET
+
+Plus HTTP and gRPC APIs, a CLI, and editor support for VS Code and IntelliJ. Run it as a server, or as a library inside a Go service.
+
+"Is it fast enough?"
+
+Built to answer in milliseconds.
+
+That is the project's design goal for check calls, at any size, from a hobby app to a global platform.
+
+Running OpenFGA in production
+
+"Who owns this?"
+
+No single vendor. A CNCF incubating project.
+
+Apache-2.0 licensed. Changes go through a public RFC process and governance model, and the roadmap is public. Anyone can propose the next change.
+
+Read the RFCs
+
+Without a model, every new sharing feature is one more if in every service.
+
+With one, it's a line in the model, and every service gets the new answer.
+
+Run your first check today.
+
+The Getting Started guide takes you from an empty server to a store, a model, a tuple and a check.
+
+Get started
+GitHub
+code, issues, releases
+CNCF Slack
+ask the maintainers
+Contribute
+CONTRIBUTING.md
+BUILD
+Getting started
+Modeling
+API
+LEARN
+Zanzibar Academy
+Auth0 FGA Playground
+Podcast: Authorization in Software
+COMMUNITY
+GitHub
+Slack
+Blog
+OpenFGA is a Cloud Native Computing Foundation incubating project. Trademarks belong to The Linux Foundation.
+Unofficial design concept. Not affiliated with OpenFGA.

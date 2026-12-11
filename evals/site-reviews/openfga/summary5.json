@@ -1,0 +1,77 @@
+{
+  "slug": "openfga",
+  "one_action": "Get started: open the Getting Started path to run OpenFGA locally and make a first Check. Copying the one-line Docker command is the in-page, lower-commitment form of the same action.",
+  "positioning": "For engineers whose permissions have outgrown a role column, OpenFGA is the open-source, Zanzibar-style authorization engine that turns who-can-do-what into one readable model that every service can ask in one call.",
+  "brandscript": {
+    "hero": "An engineer who wants permissions that are correct and easy to change.",
+    "problem": "External: access rules scattered across services and SQL joins. Internal: dread of touching permission code and fear of leaking a document. Philosophical: who can see what should be written down, not buried in if statements.",
+    "guide": "OpenFGA. Empathy: relationship-based access can feel odd at first (the docs say so). Authority: a CNCF incubating project built on Google's Zanzibar ideas, with real adopters.",
+    "plan": "1 Model the rules (DSL). 2 Write the facts (relationship tuples). 3 Ask one question (Check) from any SDK.",
+    "call_to_action": "Direct: Get started. Transitional: run it with one Docker command / read the modeling guide.",
+    "failure": "Without a model, every new sharing feature is one more if statement in every service.",
+    "success": "With a model, a new rule is a line in the model and every service gets the new answer."
+  },
+  "sticky_idea": "Commander's Intent: write your permissions down once; every service asks one question. Carried by OpenFGA's own docs example: can anne view new-roadmap? Yes, because she can view the planning folder it lives in. SUCCESs on the hero example: Simple 8, Unexpected 7 (switching off one fact flips the answer with no code change), Concrete 9, Credible 8 (same model, tuples and call shown in the steps), Emotional 5, Stories 7 = 44/60. Old hero 'Fine-Grained Authorization' scored 14/60.",
+  "signature_moment": "A live Check in the hero: the request check(user:anne, viewer, document:new-roadmap), a three-node relationship graph, and three tuple switches. The path lights up in the brand green-to-cyan and resolves to 'allowed: true' with a plain-English reason. Turn off 'anne is viewer of folder:planning' and it resolves to 'allowed: false': 'Anne lost access to the planning folder, so she loses the roadmap too. No code changed.' It is computed in the page and labelled as an illustration.",
+  "top_issues_fixed": [
+    "Sev 3 (CRO/Nielsen match): the hero named a category ('Fine-Grained Authorization') and a jargon paragraph. Fix: 'Permissions you can read.' plus a plain one-liner about one model and one question.",
+    "Sev 3 (CRO missing link): the page never showed what the product does. Fix: the live Check signature, plus a 3-step plan with the real DSL, tuples and check call.",
+    "Sev 3 (Nielsen system status): the terminal widget was an empty black box. Fix: the real Docker command with a Copy button that shows 'Copied', and the ports explained (8080 HTTP, 8081 gRPC, 3000 Playground, in-memory by default).",
+    "Sev 3 (CRO one action / minimalist design): about six competing calls in the first screen (2 buttons, GitHub, Twitter and Slack pills, Ask AI). Fix: one filled 'Get started' in the header and one in the hero, plus one text link. Community links moved to the end.",
+    "Sev 2 (refactoring-ui): the accent colour was on every icon, link and dot, so it meant nothing. Fix: a tinted slate monochrome, with the brand gradient reserved for the primary button, the resolved path and 'allowed'.",
+    "Sev 2 (CRO O/CO): objections were never answered. Fix: a 'four questions teams ask first' block covering Fit (roles), Fit (stack), Trust/perf (milliseconds, quoted as the project's design goal), and Trust/price (CNCF, Apache-2.0, RFCs)."
+  ],
+  "experiments": [
+    "EXP-001: live-Check hero vs the current hero. Primary metric: Get started clicks plus Docker-command copies per session (+20% relative, 95% confidence, 2 full weeks). Guardrail: GitHub and Slack click-through does not fall more than 20%.",
+    "EXP-002: headline 'Permissions you can read.' vs 'Write your permissions down once.' on the winning layout. Metric: the same primary metric.",
+    "EXP-003: stakes band present vs removed. Metric: reach of the Run section and lower-page Get started clicks."
+  ],
+  "kept": ["OpenFGA logo file and icon (real SVGs)", "brand green-to-cyan and dark theme", "the Docker quick-start command", "adopter logos (real files from openfga.dev)", "CNCF incubating claim", "the four feature claims (modeling, SDKs, milliseconds, built in the open), rewritten as answers to objections", "learning links (Zanzibar Academy, FGA Playground, podcast) moved to the footer"],
+  "cut_or_merged": ["Twitter, CNCF Slack and Ask AI header pills (Slack moved to the community list)", "'Join us on GitHub' as an equal hero button", "the empty animated terminal", "the decorative dot-grid hero art (replaced by the Check graph)", "decorative feature icons", "the 'Since you're here... ReBAC resources' box (merged into the footer Learn column)", "'Get Involved' card (merged into the final community list)", "GitHub star count (it changes; not needed)"],
+  "pictures": [
+    {"file": "assets/openfga_logo.svg", "how": "real", "prompt": ""},
+    {"file": "assets/openfga-icon.svg", "how": "real", "prompt": ""},
+    {"file": "assets/cncf-icon-white.svg", "how": "real", "prompt": ""},
+    {"file": "assets/adopter-*.svg (Canonical, Docker, Grafana, Okta, Sourcegraph, Supabase, Headspace, Zuplo shown; 4 more downloaded but unused)", "how": "real", "prompt": ""},
+    {"file": "Check relationship graph (inline SVG)", "how": "drawn in code", "prompt": ""}
+  ],
+  "self_review": "top-design weighted score of my first build: 6.3 (Type 7, Composition 6, Motion 5, Color 7, Details 6). Steve Jobs review: 5/7 (=7), failing 'working demo on the real device' and 'edge states at hero quality'. The largest problem was that the signature broke on the phone: the Check card overflowed 293px sideways (grid 1fr min-content and a nowrap query), and the graph text rendered at about 8px. Fix: minmax(0,1fr) grids, wrapping query, larger SVG type on small screens, stacked result; also unclipped the parent_folder label and put the logos on one row. After: 6.6 (Details 7, Composition 6.5); Jobs 6/7 (=9). Note: top-design's own 12-row Quick Diagnostic gives 10/12 = band 7-8 for the same page, higher than its weighted rubric.",
+  "not_checked": [
+    "Real Core Web Vitals. Nothing was measured on a network; Google Fonts loads 3 families and 6 weights, which I estimated as under 200KB but did not weigh.",
+    "Whether the JS SDK call is literally fga.check({...}) for the current SDK version (the shape matches the docs; the client variable name is mine).",
+    "GitHub links (RFCs, CONTRIBUTING.md): copied from the live page but blocked by the proxy here, so not reachable from this machine.",
+    "Whether 'anne / planning / new-roadmap' reads well to someone who has never seen the docs. No five-second test was run.",
+    "200% zoom and screen-reader pass on the toggles (keyboard focus styles exist; not tested with assistive tech).",
+    "Whether every adopter logo is still approved for display (taken from the live site's own adopters strip)."
+  ],
+  "skill_notes": {
+    "helped": [
+      "cro-methodology's 'ONE action' and 'missing link' changed the page most: it showed that the old page never demonstrates a check, which produced the signature.",
+      "The O/CO table turned four generic feature cards into four answered objections, with no invented proof.",
+      "made-to-stick's Concrete rule got me to reuse the docs' anne/planning/new-roadmap example instead of abstract 'granular access control'. This was the best single input.",
+      "design-everyday-things' feedback and constraints rules gave the toggle demo an explained result every time, and the Copy button its 'Copied' state.",
+      "refactoring-ui's 'one accent with a meaning' rule, which took the colour off everything.",
+      "steve-jobs-design-review's 'demo on the real device' caught the mobile overflow. The top-design rubric would not have caught it."
+    ],
+    "unclear_or_missing": [
+      "The journey assumes a user with analytics. With public evidence only, the GATE in Phase 1 is a formality: I wrote a 'funnel' with no numbers.",
+      "No skill says what proof is acceptable for an open-source project with no testimonials. I had to decide myself that adopter logos plus governance are the trust counter.",
+      "'Phase exit: present draft for sign-off' and 'ask every question' have no meaning without a user; I recorded answers as owner in Key Decisions.",
+      "top-design gives two scoring instruments (weighted rubric vs 12-row quick count) that disagree by a band, with no rule for which wins."
+    ],
+    "ignored": [
+      "top-design's smooth-scroll library (Lenis) requirement: the brief forbids scroll hijacking, and it adds JS weight.",
+      "top-design's 10:1 display-to-body ratio: I used about 6:1 (108px vs 18px). Going further would have pushed the live Check below the fold, and the Check is the point.",
+      "cro's social-proof copy patterns ('Trusted by 10,000+') and urgency: nothing like that is published, so none was used.",
+      "high-perf-browser beyond the brief (HTTP/2, caching, compression): these belong to the server and cannot be expressed in a static concept.",
+      "web-typography's 'one or two typefaces': I used Space Grotesk, IBM Plex Sans and Plex Mono (three, counting the mono). Code is the product here."
+    ],
+    "conflicts": [
+      "top-design (scroll-driven reveals, smooth scroll, choreography) vs high-perf-browser and the brief (light, no hijack). I kept a load stagger and one meaningful animation (the path resolving), and nothing scroll-driven.",
+      "storybrand (name the internal emotional problem, fear) vs ux-heuristics (cut half the words) and a developer audience allergic to marketing. I put the emotion in one stakes band and kept the hero factual.",
+      "top-design bans Inter/system and wants premium type; web-typography says size, measure and line height matter more than the face. I chose a Google grotesk close to the brand and spent the effort on measure.",
+      "improve-website rule 8 (no change without Phase 1 evidence) vs top-design (design the signature first). I resolved it by making the signature answer the Phase 1 finding."
+    ],
+    "cost": "The doc ceremony (tracker statuses, ICE tables, sign-off steps across six files) cost the most for the least gain. Phase 6 (high-perf-browser) gave almost nothing for a static concept. Phases 5 and 7 overlap heavily: StoryBrand's one-liner and Made to Stick's Commander's Intent ended up as the same sentence."
+  }
+}

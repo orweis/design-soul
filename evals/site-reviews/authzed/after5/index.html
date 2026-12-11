@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AuthZed — One permissions system for every app and AI agent (unofficial concept)</title>
+<meta name="description" content="AuthZed runs SpiceDB for you, so every app and AI agent checks one permission system that's always current.">
+<link rel="icon" href="assets/authzed-logo-multi.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink-950:#0F0B14; --ink-900:#151019; --ink-800:#1D1723; --ink-700:#2A2231;
+  --line:rgba(241,240,242,.10); --line-2:rgba(241,240,242,.18);
+  --t1:#F1F0F2; --t2:#BDB6C4; --t3:#948C9D;
+  --accent:#FFB471; --accent-ink:#2A1606; --no:#F0546C;
+  --paper:#F3EFE8; --paper-t1:#1A1420; --paper-t2:#5E5566; --paper-line:rgba(26,20,32,.12);
+  --ease:cubic-bezier(0.16,1,0.3,1);
+  --sans:"Geist",ui-sans-serif,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Geist Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --wrap:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--ink-950);color:var(--t1);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--accent);color:var(--accent-ink)}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+.mono{font-family:var(--mono)}
+.label{font:500 12.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:var(--accent);color:var(--accent-ink);padding:8px 12px;z-index:10}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:rgba(15,11,20,.86);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;height:68px;gap:32px}
+.nav .logo img{height:26px;width:auto}
+.nav ul{display:flex;gap:28px;list-style:none;font-size:15px;color:var(--t2)}
+.nav ul a{text-decoration:none}.nav ul a:hover{color:var(--t1)}
+.nav .right{margin-left:auto;display:flex;align-items:center;gap:24px;font-size:15px;color:var(--t2)}
+.nav .right a{text-decoration:none}
+.gh{font:400 13px/1 var(--mono);color:var(--t2);display:flex;gap:8px;align-items:center}
+.gh b{font-weight:500;color:var(--t1)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:6px;background:var(--accent);color:var(--accent-ink);font:600 16px/1 var(--sans);text-decoration:none;transition:transform .4s var(--ease),background-color .3s var(--ease)}
+.btn:hover{background:#FFC48E;transform:translateY(-1px)}
+.btn.sm{height:40px;padding:0 18px;font-size:14.5px}
+.tlink{font:500 15px/1.4 var(--mono);color:var(--t1);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:3px;transition:border-color .3s var(--ease)}
+.tlink:hover{border-color:var(--accent)}
+.tlink span{color:var(--accent)}
+
+/* hero */
+.hero{padding:72px 0 72px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:end}
+.eyebrow{margin-bottom:28px;display:flex;gap:12px;align-items:center}
+.eyebrow i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+h1{font-weight:500;font-size:clamp(44px,5.5vw,80px);line-height:.98;letter-spacing:-.045em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--t3)}
+.hero .sub{margin-top:32px;max-width:46ch;font-size:19px;line-height:1.55;color:var(--t2)}
+.hero .sub strong{color:var(--t1);font-weight:500}
+.ctas{margin-top:40px;display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+
+/* signature check panel */
+.check{background:var(--ink-900);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 30px 60px -30px rgba(0,0,0,.7);overflow:hidden}
+.check .bar{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+.check .cmd{overflow-wrap:anywhere;padding:22px 20px 6px;font:400 13px/1.5 var(--mono);color:var(--t3)}
+.check .cmd b{color:var(--t2);font-weight:400}
+.tokens{padding:6px 20px 0}
+.tok{display:grid;grid-template-columns:86px 1fr;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.tok .k{font:500 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
+.tok .v{font:500 clamp(20px,1.9vw,26px)/1.2 var(--mono);letter-spacing:-.02em;color:var(--t1);overflow-wrap:anywhere}
+.answer{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:22px 20px 6px}
+.answer .val{font:500 clamp(84px,9vw,132px)/.85 var(--mono);letter-spacing:-.06em;color:var(--accent);transition:color .35s var(--ease)}
+.answer .why{font:400 13px/1.5 var(--mono);color:var(--t3)}
+.check[data-state="revoked"] .answer .val{color:var(--no)}
+.rels{overflow-wrap:anywhere;margin:14px 20px 0;padding:14px 0 0;border-top:1px solid var(--line);font:400 13px/1.9 var(--mono);color:var(--t2)}
+.rels .r{display:flex;gap:10px;align-items:center;transition:opacity .35s var(--ease)}
+.rels .r s{text-decoration:none;background:linear-gradient(var(--no),var(--no)) left 55%/0 1.5px no-repeat;transition:background-size .45s var(--ease)}
+.check[data-state="revoked"] .rels .r.m{opacity:.55}
+.check[data-state="revoked"] .rels .r.m s{background-size:100% 1.5px}
+.check .act{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px 20px}
+.toggle{white-space:nowrap;flex:0 0 auto;height:40px;padding:0 16px;border-radius:6px;border:1px solid var(--line-2);background:var(--ink-800);color:var(--t1);font:500 14px/1 var(--mono);cursor:pointer;transition:border-color .3s var(--ease),background-color .3s var(--ease)}
+.toggle:hover{border-color:var(--no)}
+.toggle[aria-pressed="true"]{border-color:var(--accent)}
+.toggle[aria-pressed="true"]:hover{border-color:var(--accent)}
+.note{font:400 11.5px/1.4 var(--mono);color:var(--t3)}
+
+/* logos */
+.logos{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.logos .wrap{display:flex;align-items:center;gap:40px;height:104px}
+.logos .label{flex:0 0 auto}
+.logos ul{flex:1;display:flex;justify-content:space-between;align-items:center;list-style:none;gap:28px}
+.logos img{height:24px;width:auto;filter:brightness(0) invert(1);opacity:.62}
+.logos img.t{height:30px}.logos img.s{height:21px}.logos img.w{height:30px}
+
+/* sections */
+section.s{padding:128px 0}
+h2{font-weight:500;font-size:clamp(34px,4.2vw,58px);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+h3{font-weight:500;font-size:21px;line-height:1.3;letter-spacing:-.01em}
+.lede{margin-top:24px;max-width:52ch;color:var(--t2);font-size:18px}
+
+/* villain */
+.vill .grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:start}
+.code2{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
+.pane{background:var(--ink-900);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.pane .hd{display:flex;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--line)}
+.pane pre{padding:18px;font:400 13px/1.7 var(--mono);color:var(--t2);overflow-x:auto;flex:1}
+.pane pre .c{color:var(--t3)}.pane pre .x{color:var(--no)}.pane pre .k{color:var(--t1)}.pane pre .a{color:var(--accent)}
+.pane .ft{padding:14px 18px;border-top:1px solid var(--line);font:500 13px/1.4 var(--mono);color:var(--t2)}
+.pane .ft b{font-size:28px;letter-spacing:-.03em;color:var(--t1);font-weight:500;margin-right:8px}
+.pane.after .ft b{color:var(--accent)}
+
+/* revoked */
+.rev{border-top:1px solid var(--line)}
+.rev .big{font-weight:500;font-size:clamp(56px,10vw,152px);line-height:.9;letter-spacing:-.055em}
+.rev .big span{color:var(--no)}
+.rev .row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;margin-top:64px}
+.rev .row p{color:var(--t2);max-width:46ch}
+.uses{list-style:none;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.uses li{padding:28px 28px 28px 0;border-bottom:1px solid var(--line)}
+.uses li:nth-child(odd){border-right:1px solid var(--line)}
+.uses li:nth-child(even){padding-left:28px;padding-right:0}
+.uses .label{display:block;margin-bottom:10px}
+.uses p{margin-top:8px;font-size:15.5px;color:var(--t2)}
+.uses a{display:inline-block;margin-top:12px;font:500 13px/1 var(--mono);color:var(--t1);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:3px}
+.uses a:hover{border-color:var(--accent)}
+.facts{margin-top:28px;display:flex;flex-direction:column;gap:18px}
+.facts div{padding-left:16px;border-left:2px solid var(--accent)}
+.facts b{display:block;font-weight:500;color:var(--t1)}
+.facts span{font-size:15.5px;color:var(--t2)}
+
+.beat{margin-top:56px;display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1fr) auto;gap:32px;align-items:center;padding:28px 32px;background:var(--ink-900);border:1px solid var(--line);border-radius:14px}
+.beat p{margin:10px 0 8px;font-size:14px;line-height:1.5;color:var(--t1);overflow-wrap:anywhere}
+.beat p b{font-weight:500;color:var(--t1)}
+.beat .del{color:var(--no);font-weight:500}
+.beat s{text-decoration-color:var(--no);text-decoration-thickness:1.5px;color:var(--t2)}
+.beat .b2{font:400 28px/1 var(--mono);color:var(--t3)}
+.beat .val{font:500 clamp(64px,7vw,104px)/.85 var(--mono);letter-spacing:-.06em;color:var(--no)}
+/* proof (paper chapter) */
+.proof{background:var(--paper);color:var(--paper-t1)}
+.proof .label{color:var(--paper-t2)}
+.proof .lead{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:64px;align-items:end}
+.proof blockquote.main{font-weight:500;font-size:clamp(28px,3.3vw,46px);line-height:1.12;letter-spacing:-.03em;text-wrap:pretty}
+.proof blockquote.main::before{content:"\201C";display:block;font-size:1.6em;line-height:.6;color:#B06A2A;margin-bottom:10px}
+.proof .who{margin-top:24px;font:400 14px/1.5 var(--mono);color:var(--paper-t2)}
+.proof .case{border-top:1px solid var(--paper-line);padding-top:20px}
+.proof .case img{height:26px;width:auto;filter:brightness(0);opacity:.85;margin-bottom:16px}
+.proof .case h3{font-size:22px}
+.proof .case a,.proof .q a{display:inline-block;margin-top:16px;font:500 14px/1 var(--mono);color:var(--paper-t1);text-decoration:none;border-bottom:1px solid var(--paper-t1);padding-bottom:3px}
+.proof .qs{margin-top:96px;display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--paper-line)}
+.proof .q{padding:32px 48px 0 0}
+.proof .q+.q{padding:32px 0 0 48px;border-left:1px solid var(--paper-line)}
+.proof .q img{height:22px;width:auto;filter:brightness(0);opacity:.8;margin-bottom:20px}
+.proof .q p{font-size:19px;line-height:1.5;max-width:44ch}
+.proof .q p.who{font-size:14px;margin-top:16px}
+.proof .logostrip{margin-top:72px;display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+
+/* plan */
+.plan .top{display:flex;justify-content:space-between;align-items:end;gap:48px}
+.steps{margin-top:64px;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.steps li{min-width:0;background:var(--ink-900);border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;flex-direction:column}
+.steps .n{font:500 13px/1 var(--mono);color:var(--accent)}
+.steps h3{margin-top:28px;font-family:var(--mono);font-size:22px;letter-spacing:-.02em}
+.steps p{margin-top:8px;color:var(--t2);font-size:15.5px}
+.steps pre{overflow-wrap:anywhere;margin-top:24px;padding-top:18px;border-top:1px dashed var(--line);font:400 12.5px/1.7 var(--mono);color:var(--t3);white-space:pre-wrap}
+.steps pre b{color:var(--t1);font-weight:400}
+
+/* run options */
+.run{border-top:1px solid var(--line)}
+.opts{margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.opt{padding:32px 28px 8px 0;display:flex;flex-direction:column}
+.opt+.opt{padding-left:28px;border-left:1px solid var(--line)}
+.opt .label{color:var(--t3)}
+.opt h3{margin-top:18px;font-size:24px;letter-spacing:-.02em}
+.opt p{margin-top:10px;color:var(--t2);font-size:15.5px;flex:1}
+.opt .meta{margin-top:20px;font:400 13px/1.6 var(--mono);color:var(--t3)}
+.opt a{margin-top:24px;align-self:flex-start}
+.opt.pick h3::after{content:"most popular";margin-left:10px;vertical-align:middle;font:500 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(255,180,113,.45);padding:4px 6px;border-radius:4px}
+
+/* final */
+.final{padding:144px 0 128px;border-top:1px solid var(--line);position:relative;overflow:hidden}
+.final h2{font-size:clamp(44px,7vw,108px);line-height:.95;letter-spacing:-.05em;max-width:13ch}
+.final .ctas{margin-top:48px}
+.final .ghost{position:absolute;right:-1vw;bottom:-3vw;font:500 clamp(120px,22vw,340px)/.8 var(--mono);letter-spacing:-.08em;color:transparent;-webkit-text-stroke:1px rgba(240,84,108,.28);pointer-events:none;user-select:none}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:14px;color:var(--t3)}
+footer .top{display:flex;justify-content:space-between;gap:48px;flex-wrap:wrap}
+footer img{height:22px;width:auto}
+footer ul{list-style:none;display:flex;gap:28px;flex-wrap:wrap}
+footer a{text-decoration:none}footer a:hover{color:var(--t1)}
+footer .disc{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font:400 12.5px/1.5 var(--mono);color:var(--t3)}
+
+/* load choreography */
+@media (prefers-reduced-motion:no-preference){
+  .rise{opacity:0;transform:translateY(14px);animation:rise .9s var(--ease) forwards}
+  .d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.3s}.d4{animation-delay:.42s}.d5{animation-delay:.56s}
+  @keyframes rise{to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* responsive */
+@media (max-width:1080px){
+  .nav ul{display:none}
+  .hero .grid,.vill .grid,.rev .row,.proof .lead{grid-template-columns:1fr;gap:48px}
+  .code2{grid-template-columns:1fr}
+  .opts{grid-template-columns:1fr 1fr}
+  .opt:nth-child(3){padding-left:0;border-left:0}
+  .steps{grid-template-columns:1fr}
+  .beat{grid-template-columns:1fr;gap:20px}.beat .b2{transform:rotate(90deg);justify-self:start}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .wrap{padding:0 20px}
+  .nav .wrap{height:60px;gap:16px}
+  .nav .gh,.nav .si{display:none}
+  .hero{padding:48px 0 56px}
+  h1{font-size:44px;letter-spacing:-.04em}
+  .hero .sub{font-size:17.5px;margin-top:24px}
+  .ctas{flex-direction:column;align-items:stretch;gap:22px;margin-top:32px}
+  .ctas .tlink{align-self:flex-start}
+  .tok{grid-template-columns:72px 1fr}
+  .answer .why{display:none}
+  .check .act{flex-direction:column;align-items:flex-start}
+  .logos .wrap{flex-direction:column;align-items:flex-start;height:auto;padding:28px 20px;gap:20px}
+  .logos ul{flex-wrap:wrap;justify-content:flex-start;gap:24px 32px}
+  section.s{padding:80px 0}
+  .uses{grid-template-columns:1fr}
+  .uses li,.uses li:nth-child(even){padding:24px 0;border-right:0}
+  .proof .qs{grid-template-columns:1fr;margin-top:64px}
+  .proof .q,.proof .q+.q{padding:28px 0;border-left:0}
+  .proof .q+.q{border-top:1px solid var(--paper-line)}
+  .plan .top{flex-direction:column;align-items:flex-start}
+  .opts{grid-template-columns:1fr}
+  .opt,.opt+.opt{padding:28px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .final{padding:96px 0 88px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="https://authzed.com/" aria-label="AuthZed home"><img src="assets/authzed-wordmark-color-dark.svg" alt="AuthZed" width="119" height="26"></a>
+    <nav aria-label="Primary"><ul>
+      <li><a href="https://authzed.com/spicedb">Product</a></li>
+      <li><a href="https://authzed.com/use-cases/ai-retrieval-augmented-generation">Use cases</a></li>
+      <li><a href="https://authzed.com/customers">Customers</a></li>
+      <li><a href="https://authzed.com/docs">Docs</a></li>
+      <li><a href="https://authzed.com/pricing">Pricing</a></li>
+    </ul></nav>
+    <div class="right">
+      <a class="gh" href="https://github.com/authzed/spicedb" aria-label="SpiceDB on GitHub, 7,270 stars">github ★ <b>7,270</b></a>
+      <a class="si" href="https://app.authzed.cloud/auth/signin">Sign in</a>
+      <a class="btn sm" href="https://authzed.com/schedule-demo">Book a demo</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow label rise"><i aria-hidden="true"></i>Managed SpiceDB</p>
+      <h1 class="rise d1">One permissions system for every app <em>and every AI&nbsp;agent.</em></h1>
+      <p class="sub rise d2"><strong>AuthZed runs SpiceDB for you</strong> — the open-source, Google Zanzibar-inspired permissions database. Every check reads current permissions, so when access is revoked, it's revoked everywhere.</p>
+      <div class="ctas rise d3">
+        <a class="btn" href="https://authzed.com/schedule-demo">Book a demo</a>
+        <a class="tlink" href="https://authzed.com/docs/spicedb/getting-started/first-steps">Or run SpiceDB locally <span>→</span></a>
+      </div>
+    </div>
+
+    <div class="check rise d4" id="check" data-state="granted" aria-label="Illustration of a SpiceDB permission check">
+      <div class="bar"><span class="label">Permission check</span><span class="note">Illustration — not a live system</span></div>
+      <p class="cmd"><b>$</b> zed permission check tool:search_docs invoke agent:support-bot</p>
+      <div class="tokens">
+        <div class="tok"><span class="k">Subject</span><span class="v">agent:support-bot</span></div>
+        <div class="tok"><span class="k">Can</span><span class="v">invoke</span></div>
+        <div class="tok"><span class="k">Resource</span><span class="v">tool:search_docs</span></div>
+      </div>
+      <div class="answer">
+        <span class="val" id="ans" aria-live="polite">true</span>
+        <span class="why" id="why">via team:support#member</span>
+      </div>
+      <div class="rels" aria-label="Relationships">
+        <div class="r"><span>tool:search_docs#invoker@team:support#member</span></div>
+        <div class="r m"><s>team:support#member@agent:support-bot</s></div>
+      </div>
+      <div class="act">
+        <button class="toggle" id="tg" type="button" aria-pressed="false">Revoke support-bot</button>
+        <span class="note" id="hint">Remove one relationship. Check again.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="logos" aria-label="Customers">
+  <div class="wrap">
+    <span class="label">Trusted by</span>
+    <ul>
+      <li><img src="assets/logo-OpenAI.svg" alt="OpenAI" width="88" height="24"></li>
+      <li><img class="s" src="assets/logo-Zoom.svg" alt="Zoom" width="90" height="28"></li>
+      <li><img class="w" src="assets/logo-Workday-tight.svg" alt="Workday" width="90" height="24"></li>
+      <li><img src="assets/logo-Modal.svg" alt="Modal" width="96" height="24"></li>
+      <li><img src="assets/logo-Anyscale.svg" alt="Anyscale" width="104" height="24"></li>
+      <li><img src="assets/logo-redpanda.svg" alt="Redpanda" width="110" height="24"></li>
+      <li><img class="t" src="assets/logo-NationalBank.svg" alt="National Bank" width="96" height="20"></li>
+    </ul>
+  </div>
+</div>
+
+<section class="s vill">
+  <div class="wrap grid">
+    <div>
+      <p class="label">The problem</p>
+      <h2 style="margin-top:20px">Authorization starts as a few if&#8209;statements.</h2>
+      <p class="lede">Then it grows into a tower of edge cases copied across services — each one a place for access to drift. AuthZed replaces the tower with one question, asked the same way everywhere.</p>
+    </div>
+    <div class="code2">
+      <div class="pane">
+        <div class="hd"><span class="label">Before · homegrown</span></div>
+<pre><span class="k">function</span> canEditDocument(user, doc) {
+  <span class="x">if</span> (!user.isActive) return false;
+  <span class="x">if</span> (doc.orgId !== user.orgId) return false;
+  <span class="x">if</span> (doc.ownerId === user.id) return true;
+  <span class="x">if</span> (doc.classification === 'confidential'
+      &amp;&amp; !user.hasMFA) return false;
+  <span class="x">if</span> (doc.legalHold) return false;
+  return false;
+}
+<span class="k">function</span> canShareDocument(user, doc) {
+  <span class="x">if</span> (doc.teams.some(t =&gt; user.teams.includes(t)))
+    return true;
+  <span class="x">if</span> (doc.sharedWith.length &gt; 100
+      &amp;&amp; !user.isEnterprise) return false;
+  return false;
+}</pre>
+        <div class="ft"><b>7</b>if-statements, 2 functions, every service</div>
+      </div>
+      <div class="pane after">
+        <div class="hd"><span class="label">After · AuthZed</span></div>
+<pre><span class="c">// one question, every service</span>
+<span class="k">const</span> allowed = <span class="k">await</span> spicedb
+  .<span class="a">checkPermission</span>({
+    resource: {
+      objectType: 'document',
+      objectId: doc.id },
+    permission: 'edit',
+    subject: {
+      objectType: 'user',
+      objectId: user.id },
+  });</pre>
+        <div class="ft"><b>1</b>checkPermission call</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s rev">
+  <div class="wrap">
+    <p class="label">Consistency</p>
+    <p class="big" style="margin-top:24px">Revoked means <span>revoked.</span></p>
+    <div class="beat" aria-label="Illustration: the same check after the relationship is deleted">
+      <div class="b1"><span class="label">1 · write</span><p class="mono"><span class="del">DELETE</span> <s>team:support#member@agent:support-bot</s></p><span class="note">A ZedToken comes back with the write</span></div>
+      <div class="b2" aria-hidden="true">→</div>
+      <div class="b1"><span class="label">2 · check again</span><p class="mono">tool:search_docs <b>invoke</b> agent:support-bot</p><span class="note">at_least_as_fresh: that ZedToken · illustration</span></div>
+      <div class="b3"><span class="val">false</span></div>
+    </div>
+    <div class="row">
+      <div>
+        <p>Permission caches go stale. SpiceDB's ZedTokens guarantee consistent permission reads, so a user — or an agent — who just lost access cannot slip through on a cached result.</p>
+        <div class="facts">
+          <div><b>Never the bottleneck</b><span>Most optimized production deployments achieve sub-25ms permission checks at millions of queries per second.</span></div>
+          <div><b>Authorization as code</b><span>A schema you version, test and review — not tribal knowledge in application layers.</span></div>
+        </div>
+      </div>
+      <ul class="uses">
+        <li><span class="label">AI agents</span><h3>Decide what an agent may do before it acts.</h3><p>Model agents as first-class subjects with scoped, time-bound, audited access.</p></li>
+        <li><span class="label">RAG</span><h3>Check every document a retriever returns.</h3><p>Real-time permission sync. Revocations reflected immediately, not minutes or hours later.</p><a href="https://authzed.com/use-cases/ai-retrieval-augmented-generation">RAG use case →</a></li>
+        <li><span class="label">Multi-tenant</span><h3>Never mix one customer's data into another's answer.</h3><p>One schema handles ten tenants or ten thousand.</p></li>
+        <li><span class="label">Sharing &amp; search</span><h3>Show people only what they're allowed to see.</h3><p>Sharing, teams and links, plus permission-aware lists and search.</p><a href="https://authzed.com/use-cases/permission-aware-lists-search">Lists &amp; search →</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="s proof" aria-label="Customer proof">
+  <div class="wrap">
+    <p class="label">In production</p>
+    <div class="lead" style="margin-top:32px">
+      <div>
+        <blockquote class="main">We're ingesting billions of documents from our customers, and every single document needs its own very fine-grained permission.</blockquote>
+        <p class="who">— Member of Technical Staff, OpenAI</p>
+      </div>
+      <div class="case">
+        <img src="assets/logo-OpenAI.svg" alt="OpenAI" width="96" height="26">
+        <h3>How ChatGPT enforces permissions across 37&nbsp;billion documents</h3>
+        <a href="https://authzed.com/customers/openai">Read the case study →</a>
+      </div>
+    </div>
+    <div class="qs">
+      <div class="q">
+        <img src="assets/logo-Turo.svg" alt="Turo" width="70" height="22">
+        <p>“One of the beautiful things about SpiceDB is that we're using the SaaS option so that we're not carrying the pagers for the authorization itself.”</p>
+        <p class="who">— Adam Safran, API Services Team Lead, Turo</p>
+        <a href="https://authzed.com/customers/turo">Turo's story →</a>
+      </div>
+      <div class="q">
+        <img src="assets/reddit.svg" alt="Reddit" width="80" height="22">
+        <p>“SpiceDB inspired the most confidence. There was so much documentation. We were impressed by the faithfulness to the Zanzibar paper and by the team behind SpiceDB.”</p>
+        <p class="who">— Braden Groom, Staff Engineer, Reddit</p>
+        <a href="https://authzed.com/spicedb/showcase/reddit">Reddit's story →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s plan">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <p class="label">How it works</p>
+        <h2 style="margin-top:20px">Three API calls. That's&nbsp;it.</h2>
+      </div>
+      <p class="lede" style="margin-top:0;max-width:40ch">You describe the model and write relationships as your data changes. We run the database, the upgrades and the pager.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="n">01</span><h3>writeSchema()</h3><p>Define your model once: who relates to what, and which permissions follow.</p>
+<pre><b>definition</b> tool {
+  relation invoker: team#member
+  permission invoke = invoker
+}</pre></li>
+      <li><span class="n">02</span><h3>writeRelationships()</h3><p>Connect the graph as your app changes: users, teams, agents, documents.</p>
+<pre><b>team:support</b>#member@agent:support-bot
+<b>tool:search_docs</b>#invoker@team:support#member</pre></li>
+      <li><span class="n">03</span><h3>checkPermission()</h3><p>Ask one question from any service, before any action.</p>
+<pre>check tool:search_docs <b>invoke</b>
+      agent:support-bot
+→ <b>true</b></pre></li>
+    </ol>
+  </div>
+</section>
+
+<section class="s run">
+  <div class="wrap">
+    <p class="label">Run it your way</p>
+    <h2 style="margin-top:20px;max-width:18ch">Same engine. You choose who runs&nbsp;it.</h2>
+    <div class="opts">
+      <div class="opt"><span class="label">Open source</span><h3>SpiceDB</h3><p>Self-service, free and deployable anywhere. Best for evaluation and test environments.</p><p class="meta">Apache-2.0 · Discord + GitHub support</p><a class="tlink" href="https://authzed.com/docs/spicedb/getting-started/first-steps">Run locally <span>→</span></a></div>
+      <div class="opt pick"><span class="label">Managed</span><h3>Cloud</h3><p>Managed SpiceDB with observability and APIs. Pay only for what you use.</p><p class="meta">Usage-based · standard support</p><a class="tlink" href="https://authzed.com/schedule-demo">Book a demo <span>→</span></a></div>
+      <div class="opt"><span class="label">Private managed</span><h3>Dedicated</h3><p>Dedicated infrastructure, multi-region deployments and a dedicated account team.</p><p class="meta">Reserved-vCPU pricing · premium support</p><a class="tlink" href="https://authzed.com/pricing">Compare plans <span>→</span></a></div>
+      <div class="opt"><span class="label">Your infrastructure</span><h3>Self-hosted</h3><p>Enterprise SpiceDB in any environment, with professional support. For strict regulatory governance.</p><p class="meta">Annual license · per region, per vCPU</p><a class="tlink" href="https://authzed.com/pricing">Request a quote <span>→</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <p class="label">You own the product</p>
+    <h2 style="margin-top:24px">We run the authorization.</h2>
+    <div class="ctas">
+      <a class="btn" href="https://authzed.com/schedule-demo">Book a demo</a>
+      <a class="tlink" href="https://authzed.com/docs/spicedb/getting-started/first-steps">Or run SpiceDB locally <span>→</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <img src="assets/authzed-wordmark-color-dark.svg" alt="AuthZed" width="101" height="22">
+      <ul>
+        <li><a href="https://authzed.com/docs">Docs</a></li>
+        <li><a href="https://authzed.com/pricing">Pricing</a></li>
+        <li><a href="https://authzed.com/customers">Customers</a></li>
+        <li><a href="https://authzed.com/blog">Blog</a></li>
+        <li><a href="https://github.com/authzed/spicedb">GitHub</a></li>
+        <li><a href="https://authzed.com/about-us">About</a></li>
+      </ul>
+    </div>
+    <p class="disc">Unofficial design concept. Not affiliated with AuthZed.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var c=document.getElementById('check'),b=document.getElementById('tg'),a=document.getElementById('ans'),w=document.getElementById('why'),h=document.getElementById('hint');
+  b.addEventListener('click',function(){
+    var revoked=b.getAttribute('aria-pressed')!=='true';
+    b.setAttribute('aria-pressed',revoked);
+    c.setAttribute('data-state',revoked?'revoked':'granted');
+    a.textContent=revoked?'false':'true';
+    w.textContent=revoked?'relationship deleted':'via team:support#member';
+    b.textContent=revoked?'Restore support-bot':'Revoke support-bot';
+    h.textContent=revoked?'With a ZedToken, the next check sees the change.':'Remove one relationship. Check again.';
+  });
+})();
+</script>
+</body>
+</html>

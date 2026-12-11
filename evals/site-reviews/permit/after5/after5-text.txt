@@ -1,0 +1,198 @@
+Permit.io: one permission check for every user, service and AI agent
+file:///home/user/design-soul/evals/site-reviews/permit/after5/index.html
+
+Skip to content
+Permit.io
+Product
+Docs
+Pricing
+Customers
+Trust Center
+Book a demo
+Start building free
+
+FINE-GRAINED AUTHORIZATION AS A SERVICE
+
+One permission check
+for every user, service
+and AI agent.
+
+Stop rebuilding permissions in application code. Permit runs RBAC, ABAC and ReBAC policy inside your own network, on OPA, Cedar and OPAL, and logs why every decision was made.
+
+Start building free
+→
+Read the quickstart
+
+Community plan, free forever: 1,000 monthly active users, 20 tenants, every feature.
+
+EXAMPLE DECISION · PDP IN YOUR VPC
+person
+service
+agent
+await permit.check(
+"dana@example-co",
+"billing-sync",
+"agent:invoice-assistant",
+"approve",
+"invoice:8841"
+)
+ALLOW
+
+Dana is finance-approver on example-co.
+4,200 is under her 10,000 approval limit.
+RBAC + ABAC · LOGGED
+
+SHIPPED BY DEVELOPERS AT
+
+SOC 2 Type II attested
+HIPAA BAA available · CNCF Silver Member
+It starts with a roles table and a pile of if statements.
+Then tenants show up.
+MULTI-TENANT RBAC
+Then attributes.
+ABAC
+Then relationship graphs.
+REBAC
+Then agents acting on behalf of users.
+DELEGATION
+
+Every enterprise deal reopens the auth code.
+A new role, a new tenant rule, a new caller. Each one is another branch in code that security can’t review and agents can’t reuse.
+
+Access control is infrastructure.
+It should be written once, reviewed like code and enforced the same way everywhere, not rewritten every quarter.
+
+Three steps. Then permissions are one line of code.
+
+Keep your identity provider for sign-in. Permit is the layer behind it that decides what each signed-in caller can do.
+
+01
+Model the policy
+
+Roles, attributes and relationships in the policy editor, or as code in your own Git. Product and support can edit; Git stays the source of truth.
+
+roles: finance-approver
+02
+Run the PDP beside your service
+
+The policy decision point is a container in your network. OPAL keeps its policy and data current, so decisions are made next to the code that asks.
+
+pdp: http://localhost:7766
+03
+Call permit.check()
+
+One call returns allow or deny. Every decision is logged with its reason and can be forwarded to your SIEM.
+
+$ npm install permitio
+Copy
+Start building free
+→
+Read the quickstart
+
+WHEN THE CALLER IS AN AGENT
+
+The same policy follows an agent to every tool it calls.
+
+An agent gets a subset of the permissions of the person who delegated the task, never a standing key. Each layer asks its own question of the same policy and the same identity.
+
+AI agent
+Acting for Dana
+
+Delegated, scoped, revocable.
+
+MCP
+MCP gateway
+
+May this agent call this tool, with these arguments?
+
+permit.check
+API
+API gateway
+
+May this delegated token reach this endpoint?
+
+permit.check
+APP
+Application
+
+May this user approve this record in this tenant?
+
+permit.check
+DB
+Database
+
+May this query read this column?
+
+permit.check
+
+A prompt injection that slips past one check still meets the next.
+
+Running fleets of coding agents? See Software Factory Security →
+Fast enough to sit in every request path.
+5.6ms
+
+P99 for an RBAC check
+
+11.3ms
+
+P99 for a three-hop ReBAC check
+
+658/s
+
+RBAC checks on a single 2 CPU pod
+
+Nexus PDP, measured server-side by Permit on one 2 CPU pod, October 2026. Methodology in the benchmark docs.
+
+“Without externalizing our authorization to Permit, we would waste 30% of our valuable development time on managing permissions.”
+
+Benny Bloch, Software Development Manager, Rivulis
+
+“Building authorization for Buzzer’s call-rep on-demand service was a challenging task, but with Permit.io we were able to get it up and running end-to-end in just a few days.”
+
+Matan Bakshi, Founder & CTO, Buzzer.ai
+What teams ask before they start.
+Will we be locked in?
+
+Policy runs on OPA or Cedar, synced by OPAL, the open-source project Permit maintains. Your policy lives in your Git.
+
+What if a request can’t reach your cloud?
+
+It doesn’t need to. The PDP runs beside your service and answers from its local copy of policy and data.
+
+Will security sign off?
+
+SOC 2 Type II attested, HIPAA BAA available, and every decision is logged with who, what and why. Trust Center
+
+What does it cost to start?
+
+Nothing. The Community plan is free forever. Paid plans buy quota and enterprise terms, not features. Pricing
+
+Do we replace our identity provider?
+
+No. Your IdP says who someone is. Permit decides what they can do, using the token you already have.
+
+Can non-engineers change access?
+
+Yes, in the policy editor and in Elements you embed in your product, with changes landing in Git for review.
+
+Never build permissions again.
+
+Or open the roles table one more time next quarter. Start with one check today; add attributes, relationships and agents without changing it.
+
+Start building free
+→
+Book a demo
+
+Enterprise, on-prem or air-gapped? Talk to an engineer from the demo page.
+
+Artwork from permit.io
+Permit.io
+Docs
+Pricing
+Customers
+About
+OPAL on GitHub
+Service status
+
+© 2026 Permit Inc. Product names and logos belong to their owners.
+Unofficial design concept. Not affiliated with Permit.io.

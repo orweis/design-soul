@@ -1,0 +1,206 @@
+Apache Casbin — Permissions are rows, not code
+file:///home/user/design-soul/evals/site-reviews/casbin/after5/index.html
+
+Skip to content
+Apache Casbin
+Incubating
+Docs
+Models
+Editor
+GitHub
+Get started
+
+OPEN-SOURCE AUTHORIZATION LIBRARY
+
+Permissions
+are rows,
+not code.
+
+Write the access rule once. Keep the grants as rows in your own database. Check them with one call — the same way in Go, Java, Node.js, Python, .NET, Rust and more.
+
+Get started
+→
+or try it in the online editor
+Go
+Node.js
+Python
+.NET
+Rust
+PHP
+Lua
+go get github.com/casbin/casbin/v3
+Copy
+MODEL.CONF · MATCHERS
+RBAC
+m = g(r.sub, p.sub) && r.obj == p.obj && r.act == p.act
+POLICY.CSV · ROWS
+CLICK TO SWITCH OFF
+p, alice, data1, read
+GRANTS
+p, bob, data2, write
+GRANTS
+p, data2_admin, data2, read
+GRANTS
+p, data2_admin, data2, write
+GRANTS
+g, alice, data2_admin
+ROLE
+The example from the Casbin README. Switch off g, alice… and watch.
+Reset
+e.Enforce(
+alice
+bob
+,
+data1
+data2
+,
+read
+write
+)
+true
+
+alice has role data2_admin, which may read data2.
+
+HOW IT WORKS
+
+Three steps. One call.
+
+A model file says how a request is matched. A policy says who may do what. An enforcer reads both and answers yes or no. Change the model to move from ACL to RBAC to ABAC; your application code stays the same.
+
+1
+Install for your language
+
+Production-ready in Go, Java, Node.js, PHP, Python, .NET, C++ and Rust; also Delphi, Lua, Dart and Elixir. One API across all of them.
+
+# pick one
+go get github.com/casbin/casbin/v3
+npm install casbin --save
+pip install casbin
+2
+Write the rule once
+
+The model is a short text file. This one is role-based access control.
+
+[request_definition]
+r = sub, obj, act
+[policy_definition]
+p = sub, obj, act
+[role_definition]
+g = _, _
+[policy_effect]
+e = some(where (p.eft == allow))
+[matchers]
+m = g(r.sub, p.sub) && r.obj == p.obj && r.act == p.act
+3
+Ask before you act
+
+Load the model and the policy, then check each request where it happens.
+
+e, _ := casbin.NewEnforcer(
+  "model.conf", "policy.csv")
+
+ok, _ := e.Enforce(
+  "alice", "data1", "read")
+// ok == true
+
+Read the full guide →
+
+AT RUNTIME
+
+Change who can do what without a deploy.
+
+Every app grows an admin screen. With Casbin, granting a role is an API call that writes a row, and the next check sees it. No new release, no hunt through handlers for the right if.
+
+HARD-CODED
+
+Each permission change is a code change, a review and a release.
+
+WITH CASBIN
+
+An admin adds a row. The app enforces it on the next request.
+
+// give bob the editor role
+e.AddRoleForUser("bob", "editor")
+
+// let editors write comments
+e.AddPolicy("editor", "comment", "write")
+
+e.Enforce("bob", "comment", "write")
+// true
+
+Rows live where your data already lives, through adapters:
+
+MySQL
+Postgres
+Oracle
+MongoDB
+Redis
+Cassandra
+AWS S3
+files
+all adapters →
+
+IS IT THE RIGHT TOOL?
+
+Authorization, only.
+
+Casbin decides what a known user may do. It leaves login, passwords and your user list to the systems you already have.
+
+CASBIN DOES
+Enforce allow and deny on {subject, object, action}
+Store models and policies
+Handle user–role and role–role hierarchies
+Match patterns such as /foo/*
+CASBIN DOES NOT
+Authenticate users or check passwords
+Manage your list of users or roles
+CASBIN AND OPA, SIDE BY SIDE
+	Casbin	OPA
+Scope	Access control inside applications	General-purpose policy for any JSON input
+Rules are	A short model file plus policy rows	Programs in the Rego language
+Runs as	A library in your process	Usually a sidecar or daemon over HTTP
+Changing permissions	Add or remove a row via the API	Change data or publish a new bundle
+Usually edited by	App administrators, through a UI or API	Engineers, through code review
+
+Summarised from Casbin vs. OPA. Also compared: OpenFGA, Cedar, CASL.
+
+One engine, many models: ACL · RBAC · RBAC with domains · ABAC · ReBAC · PBAC · BLP · Biba · OrBAC · UCON — choose a model
+
+OPEN AND GOVERNED IN THE OPEN
+
+Built at the Apache Software Foundation.
+Apache-2.0
+Licensed, free to use and modify
+Passing
+OpenSSF Best Practices badge
+20.5k
+GitHub stars on the Go library
+12
+language implementations
+
+Marks from the “Who’s using Apache Casbin?” list on casbin.apache.org. Star count as shown on that site. See all adopters →
+
+Add your first row.
+Get started
+→
+Go
+Node.js
+Python
+.NET
+Rust
+go get github.com/casbin/casbin/v3
+Copy
+Docs
+Get started
+Management API
+RBAC API
+Discord
+Stack Overflow
+Google Groups
+GitHub
+Blog
+Privacy Policy
+
+Apache Casbin is an effort undergoing incubation at The Apache Software Foundation (ASF), sponsored by the Apache Incubator. Incubation status is not necessarily a reflection of the completeness or stability of the code. Apache, the names of Apache projects, and the feather logo are trademarks of the Apache Software Foundation.
+
+Unofficial design concept. Not affiliated with the Apache Software Foundation or the Apache Casbin project.

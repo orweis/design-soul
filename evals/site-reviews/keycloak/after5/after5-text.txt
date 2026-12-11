@@ -1,0 +1,155 @@
+Keycloak — Stop writing login code (unofficial concept)
+file:///home/user/design-soul/evals/site-reviews/keycloak/after5/index.html
+
+Skip to content
+Guides
+Docs
+Downloads
+Case studies
+Community
+Blog
+GitHub
+
+Open source identity and access management
+Apache 2.0 · CNCF incubating
+
+Stop writing
+login code.
+
+Run Keycloak once and every app you own signs in through it: single sign-on, two-factor, social login and user directories, over OpenID Connect, OAuth 2.0 and SAML 2.0, on your own servers.
+
+Start it locally · needs Docker
+Copy command
+$ docker run -p 127.0.0.1:8080:8080 \
+    -e KC_BOOTSTRAP_ADMIN_USERNAME=admin \
+    -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin \
+    quay.io/keycloak/keycloak:26.8.2 start-dev
+Open the Docker guide
+→
+Or start on Kubernetes, OpenShift, Podman or a plain JVM
+SIGN IN ONCE
+Replay
+Wiki
+signed in
+Build server
+signed in
+Dashboards
+signed in
+Customer portal
+signed in
+Mobile app
+signed in
+Internal API
+signed in
+
+One sign-in at Keycloak, and every connected app knows who you are. Sign out once and you are signed out of all of them.
+
+ALREADY RUNNING AT SCALE
+
+300,000 users.
+13,000 applications.
+One sign-in.
+
+Single sign-on at CERN, the world’s largest particle physics laboratory, runs on Keycloak. Most of the lab’s staff and users reach their applications through it every day. Read CERN’s write-up
+
+2 million+ users
+
+across 130+ public services on Austria’s Business Service Portal, migrated to Keycloak by BRZ. Case study
+
+Financial-grade API
+
+Hitachi uses Keycloak for FAPI-grade authorization in an API service for Japanese banks. Case study
+
+All case studies: GSMA, Breuninger, IFTM, OpenTalk and more
+
+Cloud Native Computing Foundation incubating project
+Apache License 2.0
+Runs on your servers
+Login is the code you’re most afraid of getting wrong. So stop writing it.
+
+You didn’t start your project to write password-reset emails. Yet every new app asks for its own login, its own user table and its own idea of a session.
+
+EVERY APP ON ITS OWN
+A login form, a password table and a reset email in every app
+Two-factor, lockouts and session expiry, rebuilt each time
+Offboarding means hunting accounts app by app
+Each new app is one more login to secure, patch and audit
+EVERY APP THROUGH KEYCLOAK
+Apps send users to Keycloak to sign in, over OpenID Connect or SAML
+Two-factor, password policies and sessions set once, for all of them
+Disable a user in one place; single sign-out ends every session
+A new app is one more client in the Admin Console
+
+Your users’ identities belong on your own servers, not copied into every app and not rented from someone else’s database.
+
+From nothing to a working login in three steps.
+Run the server
+
+One container with start-dev, or the ZIP on any JVM. The Operator handles Kubernetes and OpenShift.
+
+Create a realm and a user
+
+In the Admin Console. A realm is a tenant: its own users, apps and settings.
+
+Point your app at it
+
+Register your app as a client. It hands sign-in to Keycloak over OpenID Connect or SAML 2.0, and gets back who the user is.
+
+Open the Docker guide
+→
+Step 2 happens here: the Admin Console, where realms, clients, users and sessions live.
+Everything sign-in needs, already built.
+
+Configure it in the Admin Console. Write code only when you want to extend it.
+
+Sign-in
+Single sign-on and single sign-out
+Social login, picked in the console
+Two-factor authentication
+Password policies
+Login pages themed to your brand
+Connect what you have
+LDAP and Active Directory
+Broker to any OpenID Connect or SAML 2.0 identity provider
+Your own user store, through a custom provider
+Control
+Admin Console for realms, apps, users and sessions
+Account Console: users manage their profile, password, two-factor and sessions
+Fine-grained authorization policies
+Run it your way
+Container image, ZIP, or Kubernetes Operator
+Clustering for scale and availability
+Extensions and themes in your own code
+
+Speaks OpenID Connect · OAuth 2.0 · SAML 2.0
+
+Run it now.
+Write your app instead.
+
+The Docker guide takes you from this command to a signed-in test user in the Account Console.
+
+Start it locally · needs Docker
+Copy command
+$ docker run -p 127.0.0.1:8080:8080 \
+    -e KC_BOOTSTRAP_ADMIN_USERNAME=admin \
+    -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin \
+    quay.io/keycloak/keycloak:26.8.2 start-dev
+Open the Docker guide
+→
+Questions? Ask the community
+FROM THE BLOG
+08 Dec
+Keycloak Node.js Adapter End-of-Life
+27 Nov
+Keycloak Workflows in Practice, Part 1: Automating Identity Lifecycle
+20 Nov
+Meet Keycloak at FOSDEM on Jan 30/31!
+Guides
+Docs
+Downloads
+Community
+GitHub
+
+Keycloak is a Cloud Native Computing Foundation incubation project.
+
+Unofficial design concept. Not affiliated with Keycloak or the Cloud Native Computing Foundation.

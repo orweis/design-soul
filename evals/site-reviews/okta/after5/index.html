@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Okta: a name, an owner and an off switch for every AI agent</title>
+<meta name="description" content="Okta puts every person and every AI agent on one register, with a named owner, least-privilege access and an off switch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#101218; --ink-2:#1b1e27; --ink-3:#2a2e3a;
+  --paper:#f5f3ee; --paper-2:#ebe8e0;
+  --text:#101218; --text-2:#4a4d57; --text-inv:#f5f3ee; --text-inv-2:#a9acb6;
+  --line:rgba(16,18,24,.12); --line-inv:rgba(245,243,238,.14);
+  --blue:#1f3bff; --blue-2:#4d63ff; --signal:#e2482b;
+  --serif:"Instrument Serif", Georgia, "Times New Roman", serif;
+  --sans:"IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --wrap:1280px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-size:18px;line-height:1.6;color:var(--text);background:var(--paper);-webkit-font-smoothing:antialiased}
+::selection{background:var(--blue);color:#fff}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--blue-2);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 48px}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 16px;z-index:10}
+.skip:focus{left:8px}
+
+/* header */
+.top{background:var(--ink);color:var(--text-inv)}
+.nav{display:flex;align-items:center;gap:32px;height:80px}
+.nav .logo img{height:30px;width:auto}
+.nav ul{display:flex;gap:28px;list-style:none;font-size:15px}
+.nav ul a{text-decoration:none;color:var(--text-inv-2)}
+.nav ul a:hover{color:var(--text-inv)}
+.nav .right{margin-left:auto;display:flex;align-items:center;gap:24px;font-size:15px}
+.nav .right a.txt{text-decoration:none;color:var(--text-inv-2)}
+.nav .right a.txt:hover{color:var(--text-inv)}
+
+.btn{display:inline-flex;align-items:center;gap:10px;font:500 16px/1 var(--sans);text-decoration:none;border-radius:6px;padding:18px 24px;transition:background .3s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease)}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:#2f4bff;transform:translateY(-1px);box-shadow:0 1px 2px rgba(31,59,255,.4),0 10px 24px rgba(31,59,255,.28)}
+.btn-sm{padding:12px 18px;font-size:15px}
+.arrow{transition:transform .3s var(--ease)}
+.btn:hover .arrow,.link:hover .arrow{transform:translateX(3px)}
+.link{display:inline-flex;gap:8px;align-items:center;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+
+/* hero */
+.hero{background:var(--ink);color:var(--text-inv);padding:56px 0 96px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:64px;align-items:center}
+.hero .label{color:var(--text-inv-2);display:block;margin-bottom:24px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px,6.6vw,104px);line-height:.96;letter-spacing:-.02em;text-wrap:balance}
+.hero h1 em{font-style:italic;color:#c9cdfa}
+.hero .lede{margin-top:32px;max-width:34em;font-size:19px;color:#d3d5dc}
+.hero .ctas{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px}
+.hero .ctas .link{color:var(--text-inv)}
+
+/* register (signature) */
+.register{background:var(--ink-2);border:1px solid var(--line-inv);border-radius:14px;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 30px 60px rgba(0,0,0,.35);overflow:hidden}
+.reg-head{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--line-inv);color:var(--text-inv-2)}
+.reg-head .label{margin:0}
+.row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 24px;border-bottom:1px solid var(--line-inv);transition:opacity .4s var(--ease),background .4s var(--ease)}
+.row:last-of-type{border-bottom:0}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:500 14px/1 var(--sans);background:var(--ink-3);color:var(--text-inv)}
+.av.agent{border-radius:8px;background:transparent;border:1px solid rgba(201,205,250,.5);color:#c9cdfa;font-family:var(--mono);font-size:12px}
+.who b{display:block;font-weight:500;font-size:16px;line-height:1.3;color:var(--text-inv)}
+.who span{display:block;font-family:var(--mono);font-size:12px;color:var(--text-inv-2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{font-family:var(--mono);font-size:12px;color:var(--text-inv-2);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:#58c48b}
+.row.rogue{background:rgba(226,72,43,.08)}
+.row.rogue .who span em{font-style:normal;color:#ff8a70}
+.row.rogue .dot{background:var(--signal)}
+.row.rogue.off{background:transparent}
+.row.rogue.off .who b{text-decoration:line-through;text-decoration-color:var(--signal);color:var(--text-inv-2)}
+.row.rogue.off .dot{background:#6b6f7a}
+.switch{appearance:none;border:0;cursor:pointer;width:52px;height:30px;border-radius:999px;background:var(--signal);position:relative;transition:background .3s var(--ease)}
+.switch::after{content:"";position:absolute;top:4px;left:26px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .35s var(--ease)}
+.switch[aria-checked="false"]{background:#4a4e5a}
+.switch[aria-checked="false"]::after{left:4px}
+.rogue-ctl{display:flex;align-items:center;gap:12px}
+.reg-foot{padding:16px 24px;border-top:1px solid var(--line-inv);font-size:14px;color:var(--text-inv-2);min-height:56px;display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.18)}
+.reg-foot strong{color:var(--text-inv);font-weight:500}
+.show-s{display:none}
+.reg-note{margin-top:12px;font-size:13px;color:var(--text-inv-2)}
+
+/* proof strip */
+.proof{padding:64px 0;border-bottom:1px solid var(--line)}
+.proof-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:48px;align-items:center}
+.proof p{font-family:var(--serif);font-size:32px;line-height:1.1;letter-spacing:-.01em}
+.logos{display:grid;grid-template-columns:repeat(6,1fr);gap:24px;align-items:center}
+.logos img{height:44px;width:auto;margin:0 auto;object-fit:contain;filter:grayscale(1) contrast(1.1);opacity:.72}
+
+/* sections */
+section.s{padding:128px 0}
+.kicker{color:var(--text-2);display:block;margin-bottom:24px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,72px);line-height:1;letter-spacing:-.02em;text-wrap:balance}
+.prose{max-width:60ch;color:var(--text-2)}
+.prose p+p{margin-top:16px}
+
+.problem-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:96px;align-items:end}
+.problem-grid .prose{font-size:19px}
+.problem-grid .prose strong{color:var(--text);font-weight:500}
+
+/* four questions */
+.qs{margin-top:80px;border-top:1px solid var(--line)}
+.q{display:grid;grid-template-columns:96px minmax(0,1.1fr) minmax(0,1fr);gap:48px;padding:40px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.q .n{font-family:var(--serif);font-size:56px;line-height:1;color:var(--blue)}
+.q h3{font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.4vw,48px);line-height:1.05;letter-spacing:-.015em}
+.q p{color:var(--text-2);max-width:46ch}
+.q p b{display:block;color:var(--text);font-weight:500;margin-bottom:6px}
+
+/* platform band */
+.band{background:var(--ink);color:var(--text-inv)}
+.band .kicker{color:var(--text-inv-2)}
+.band h2{max-width:14ch}
+.band-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:96px;align-items:start}
+.band .prose{color:#c7cad2;font-size:19px}
+.routes{list-style:none;border-top:1px solid var(--line-inv)}
+.routes li{border-bottom:1px solid var(--line-inv)}
+.routes a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:24px 0;text-decoration:none;align-items:center}
+.routes a b{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.1}
+.routes a span{display:block;color:var(--text-inv-2);font-size:16px;margin-top:4px}
+.routes a .arrow{font-size:22px;color:var(--text-inv-2)}
+.routes a:hover b{color:#c9cdfa}
+.big-num{margin-top:48px;display:flex;gap:24px;align-items:baseline}
+.big-num strong{font-family:var(--serif);font-weight:400;font-size:clamp(72px,9vw,140px);line-height:.9;letter-spacing:-.03em}
+.big-num span{color:var(--text-inv-2);max-width:16ch;font-size:16px}
+
+/* quotes */
+.quotes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;margin-top:64px}
+blockquote p{font-family:var(--serif);font-size:30px;line-height:1.2;letter-spacing:-.01em;text-indent:-.4em}
+blockquote footer{margin-top:24px;font-size:15px;color:var(--text-2)}
+blockquote footer b{color:var(--text);font-weight:500}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:96px;border-top:1px solid var(--line);padding-top:40px}
+.facts div{font-size:16px;color:var(--text-2)}
+.facts b{display:block;font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.05;color:var(--text);margin-bottom:12px}
+.facts a{font-size:15px;display:inline-block;margin-top:12px}
+
+/* close */
+.close{background:var(--paper-2);padding:128px 0}
+.close-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:96px}
+.close h2 em{font-style:italic}
+.stakes{margin-top:32px;font-size:19px;color:var(--text-2);max-width:40ch}
+.plan{list-style:none;counter-reset:p;border-top:1px solid var(--line)}
+.plan li{counter-increment:p;display:grid;grid-template-columns:48px 1fr;padding:20px 0;border-bottom:1px solid var(--line);font-size:17px}
+.plan li::before{content:counter(p);font-family:var(--serif);font-size:32px;line-height:1;color:var(--blue)}
+.plan li b{font-weight:500}
+.close .ctas{margin-top:40px;display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.price{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:15px;color:var(--text-2)}
+.price b{color:var(--text);font-weight:500}
+
+footer.site{background:var(--ink);color:var(--text-inv-2);padding:48px 0;font-size:14px}
+.foot{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
+.foot img{height:22px;width:auto}
+.foot ul{display:flex;flex-wrap:wrap;gap:8px 24px;list-style:none}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--text-inv)}
+.foot .disc{margin-left:auto}
+
+/* load choreography */
+.rise{opacity:0;transform:translateY(14px);animation:rise .9s var(--ease) forwards}
+.d1{animation-delay:.08s}.d2{animation-delay:.2s}.d3{animation-delay:.32s}.d4{animation-delay:.44s}.d5{animation-delay:.6s}
+@keyframes rise{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .rise{opacity:1;transform:none;animation:none}
+  *,*::before,*::after{transition-duration:0s!important}
+}
+
+/* responsive */
+@media (max-width:1100px){
+  .nav ul{display:none}
+  .hero-grid,.problem-grid,.band-grid,.close-grid,.proof-grid{grid-template-columns:1fr;gap:48px}
+  .logos{grid-template-columns:repeat(3,1fr)}
+  .quotes{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .wrap{padding:0 20px}
+  .nav{height:64px;gap:16px}
+  .nav .logo img{height:24px}
+  .nav .right{gap:16px}
+  .nav .right a.txt.hide-s{display:none}
+  .hero{padding:24px 0 64px}
+  .hero .label{margin-bottom:16px}
+  .hero .ctas{gap:12px 24px}
+  .hero h1{font-size:46px;line-height:1}
+  .hero .lede{font-size:17px;margin-top:20px}
+  .hero .ctas{margin-top:28px}
+  .hero .btn{width:100%;justify-content:center}
+  .row{padding:14px 16px;gap:12px}
+  .reg-head,.reg-foot{padding-left:16px;padding-right:16px}
+  .st .txt{display:none}
+  .row.hide-s,.hide-s{display:none}
+  .show-s{display:inline}
+  .who span{white-space:normal}
+  .hero .lede{font-size:16px}
+  section.s,.close{padding:80px 0}
+  .proof{padding:48px 0}
+  .proof p{font-size:26px}
+  .logos img{height:36px}
+  .q{grid-template-columns:1fr;gap:12px;padding:32px 0}
+  .q .n{font-size:40px}
+  .facts{grid-template-columns:1fr}
+  blockquote p{font-size:25px}
+  .routes a b{font-size:26px}
+  .foot .disc{margin-left:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="logo" href="https://www.okta.com/" aria-label="Okta home"><img src="assets/okta-logo.svg" alt="Okta" width="100" height="33"></a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="https://www.okta.com/products/govern-ai-agent-identity/">AI agents</a></li>
+        <li><a href="https://www.okta.com/workforce-identity/">Workforce</a></li>
+        <li><a href="https://www.okta.com/customer-identity/">Customers</a></li>
+        <li><a href="https://www.okta.com/pricing/">Pricing</a></li>
+      </ul>
+    </nav>
+    <div class="right">
+      <a class="txt hide-s" href="https://www.okta.com/start-a-free-trial/">Free trial</a>
+      <a class="txt" href="https://login.okta.com/">Log in</a>
+      <a class="btn btn-primary btn-sm" href="https://www.okta.com/contact-sales/">Talk to an expert</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="label rise d1">Okta for AI agents</span>
+      <h1 class="rise d2">Give every AI agent a name, an owner and <em>an off&nbsp;switch.</em></h1>
+      <p class="lede rise d3">Okta puts your agents on the same register as your people: each one found, owned by a person, limited to what it needs, and stoppable in real time.</p>
+      <div class="ctas rise d4">
+        <a class="btn btn-primary" href="https://www.okta.com/contact-sales/">Talk to an expert <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="link" href="https://www.okta.com/assessments/ai-readiness/">Take the 8-question readiness check <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+
+    <div class="rise d5">
+      <div class="register" role="group" aria-labelledby="reg-title">
+        <div class="reg-head"><span class="label" id="reg-title">Identity register</span><span class="label"><span class="hide-s">5 of 5 shown</span><span class="show-s">3 of 5 shown</span></span></div>
+        <div class="row">
+          <div class="av" aria-hidden="true">AR</div>
+          <div class="who"><b>Finance analyst</b><span>person &middot; SSO + MFA &middot; 14 apps</span></div>
+          <div class="st"><i class="dot" aria-hidden="true"></i><span class="txt">active</span></div>
+        </div>
+        <div class="row">
+          <div class="av agent" aria-hidden="true">AI</div>
+          <div class="who"><b>invoice-matching agent</b><span>agent &middot; owner: Finance analyst &middot; read: ERP</span></div>
+          <div class="st"><i class="dot" aria-hidden="true"></i><span class="txt">active</span></div>
+        </div>
+        <div class="row hide-s">
+          <div class="av" aria-hidden="true">JL</div>
+          <div class="who"><b>Contractor, design</b><span>partner &middot; expires in 30 days</span></div>
+          <div class="st"><i class="dot" aria-hidden="true"></i><span class="txt">active</span></div>
+        </div>
+        <div class="row hide-s">
+          <div class="av agent" aria-hidden="true">AI</div>
+          <div class="who"><b>support-triage agent</b><span>agent &middot; owner: Support lead &middot; tickets</span></div>
+          <div class="st"><i class="dot" aria-hidden="true"></i><span class="txt">active</span></div>
+        </div>
+        <div class="row rogue" id="rogue">
+          <div class="av agent" aria-hidden="true">AI</div>
+          <div class="who"><b>data-export agent</b><span>agent &middot; <em>owner: none</em> &middot; read: CRM, billing</span></div>
+          <div class="rogue-ctl">
+            <span class="st"><i class="dot" aria-hidden="true"></i></span>
+            <button class="switch" role="switch" aria-checked="true" id="kill" aria-label="Access for data-export agent"></button>
+          </div>
+        </div>
+        <div class="reg-foot" aria-live="polite" id="status"><span>This agent has keys and no owner. <strong>Flip the switch.</strong></span></div>
+      </div>
+      <p class="reg-note">Illustration of the idea, not a product screen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="proof" aria-label="Customers">
+  <div class="wrap proof-grid">
+    <p>Two thirds of the Fortune&nbsp;100 count on Okta.</p>
+    <div class="logos">
+      <img src="assets/mclaren.png" alt="McLaren Racing" width="160" height="80" loading="lazy">
+      <img src="assets/pga-logo-color-resized.png" alt="PGA of America" width="145" height="80" loading="lazy">
+      <img src="assets/hitachi.png" alt="Hitachi" width="160" height="80" loading="lazy">
+      <img src="assets/logo-booking.png" alt="Booking.com" width="169" height="64" loading="lazy">
+      <img src="assets/mars-logo.png" alt="Mars" width="160" height="80" loading="lazy">
+      <img src="assets/fedex.png" alt="FedEx" width="160" height="80" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="s" aria-labelledby="problem">
+  <div class="wrap">
+    <div class="problem-grid">
+      <div>
+        <span class="label kicker">The problem</span>
+        <h2 id="problem">Your agents already have keys. Do they have owners?</h2>
+      </div>
+      <div class="prose">
+        <p>Agents arrived faster than the rules did. They sign in to real systems with borrowed tokens and shared service accounts, and when someone asks <strong>&ldquo;which agent did that, and who let it in?&rdquo;</strong> nobody can answer in one place.</p>
+        <p>You solved this once already, for people. Nothing should touch your data without a name on it.</p>
+      </div>
+    </div>
+
+    <div class="qs">
+      <div class="q">
+        <span class="n">1</span>
+        <h3>Where are my agents?</h3>
+        <p><b>Find them and register them.</b>Detect unmanaged agents from browsers to endpoints, bring them into one directory with your people, and give each a human owner.</p>
+      </div>
+      <div class="q">
+        <span class="n">2</span>
+        <h3>What can they do?</h3>
+        <p><b>Least privilege, by default.</b>Enforce policies on every agent connection and re-check permissions with automated certification campaigns.</p>
+      </div>
+      <div class="q">
+        <span class="n">3</span>
+        <h3>What are they doing?</h3>
+        <p><b>Policy at every tool call.</b>Agent Gateway verifies the agent, brokers credentials at runtime and logs each tool call, without code changes to your agents or tools.</p>
+      </div>
+      <div class="q">
+        <span class="n">4</span>
+        <h3>How do I respond?</h3>
+        <p><b>A kill switch, with a record.</b>Revoke an agent&rsquo;s access in real time and keep a full audit trail for compliance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s band" aria-labelledby="platform">
+  <div class="wrap band-grid">
+    <div>
+      <span class="label kicker">One platform</span>
+      <h2 id="platform">Agents join the people you already secure.</h2>
+      <div class="big-num"><strong>8,000+</strong><span>pre-built integrations in the Okta Integration Network</span></div>
+    </div>
+    <div>
+      <p class="prose">Okta is independent of any one cloud or suite. Employees keep their logins, agents get identities of their own, and customers sign in through the same platform. It also governs agents across identity providers that support Cross App Access.</p>
+      <ul class="routes" style="margin-top:40px">
+        <li><a href="https://www.okta.com/products/govern-ai-agent-identity/"><div><b>AI agents</b><span>Find, own, limit and switch off every agent</span></div><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="https://www.okta.com/workforce-identity/"><div><b>Workforce</b><span>Sign-in, MFA and lifecycle for employees and partners</span></div><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="https://www.okta.com/customer-identity/"><div><b>Customers</b><span>Secure sign-in for the people who use your products</span></div><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="s" aria-labelledby="proof-h">
+  <div class="wrap">
+    <span class="label kicker">In their words</span>
+    <h2 id="proof-h">Moving fast, without losing the keys.</h2>
+    <div class="quotes">
+      <blockquote>
+        <p>&ldquo;Moving fast with AI agents should not mean sacrificing control. Okta for AI Agents gives us the governance to deploy across the enterprise, accelerating innovation while eliminating security blind spots.&rdquo;</p>
+        <footer><b>Ryan Barnes</b>, Director of IT, MJS Packaging</footer>
+      </blockquote>
+      <blockquote>
+        <p>&ldquo;&hellip;Okta adds a critical identity layer for AI agents to help us innovate with speed and confidence.&rdquo;</p>
+        <footer><b>Bryan Meister</b>, Sr. Principal Architect, Yahoo</footer>
+      </blockquote>
+    </div>
+    <div class="facts">
+      <div><b>A Leader</b>in the 2026 Gartner&reg; Magic Quadrant&trade; for Customer Identity and Access Management.<br><a class="link" href="https://www.okta.com/newsroom/press-releases/okta-named-a-leader-in-2026-gartner-magic-quadrant/">Read the announcement</a></div>
+      <div><b>211% ROI</b>is what a Forrester study found Okta Identity Governance can deliver.<br><a class="link" href="https://www.okta.com/resources/analyst-research-discover-the-roi-of-modern-identity-governance/">Read the study</a></div>
+      <div><b>100% growth</b>in partner users onboarded at McLaren Racing, on Auth0.<br><a class="link" href="https://www.okta.com/customers/mclaren/">Read the story</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="close" aria-labelledby="close-h">
+  <div class="wrap close-grid">
+    <div>
+      <span class="label kicker">Start here</span>
+      <h2 id="close-h">No agent without an <em>owner.</em></h2>
+      <p class="stakes">Left alone, an agent keeps keys nobody remembers handing out, until the day someone asks what it did. Put it on the register now, and the answer is one search away.</p>
+    </div>
+    <div>
+      <ol class="plan">
+        <li><span><b>Talk to an expert</b> about the agents you run and the ones you ship.</span></li>
+        <li><span><b>Register every agent</b> next to your people, each with a named owner.</span></li>
+        <li><span><b>Govern and switch off</b> from one place, with a full audit trail.</span></li>
+      </ol>
+      <div class="ctas">
+        <a class="btn btn-primary" href="https://www.okta.com/contact-sales/">Talk to an expert <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="link" href="https://www.okta.com/assessments/ai-readiness/">Or take the 8-question readiness check <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </div>
+      <p class="price">Starting with your workforce? <b>Starter is $6 per user/month</b> ($1,500 annual minimum), with a <a href="https://www.okta.com/start-a-free-trial/">30-day free trial</a>. <a href="https://www.okta.com/pricing/">See all plans</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <img src="assets/okta-logo.svg" alt="Okta" width="100" height="33">
+    <ul>
+      <li><a href="https://www.okta.com/pricing/">Pricing</a></li>
+      <li><a href="https://www.okta.com/contact/">Contact</a></li>
+      <li><a href="https://www.okta.com/resources/">Resources</a></li>
+      <li><a href="https://status.okta.com/">Status</a></li>
+      <li><a href="https://www.okta.com/privacy-policy/">Privacy</a></li>
+    </ul>
+    <span class="disc">Unofficial design concept. Not affiliated with Okta.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var b=document.getElementById('kill'),row=document.getElementById('rogue'),s=document.getElementById('status');
+  var on='<span>This agent has keys and no owner. <strong>Flip the switch.</strong></span>';
+  var off='<span><strong>Access revoked.</strong> Logged to the audit trail. Flip again to restore.</span>';
+  b.addEventListener('click',function(){
+    var active=b.getAttribute('aria-checked')==='true';
+    b.setAttribute('aria-checked',active?'false':'true');
+    row.classList.toggle('off',active);
+    s.innerHTML=active?off:on;
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+AuthZed — One permissions system for every app and AI agent (unofficial concept)
+file:///home/user/design-soul/evals/site-reviews/authzed/after5/index.html
+
+Skip to content
+Product
+Use cases
+Customers
+Docs
+Pricing
+github ★
+7,270
+Sign in
+Book a demo
+
+MANAGED SPICEDB
+
+One permissions system for every app and every AI agent.
+
+AuthZed runs SpiceDB for you — the open-source, Google Zanzibar-inspired permissions database. Every check reads current permissions, so when access is revoked, it's revoked everywhere.
+
+Book a demo
+Or run SpiceDB locally →
+PERMISSION CHECK
+Illustration — not a live system
+
+$ zed permission check tool:search_docs invoke agent:support-bot
+
+SUBJECT
+agent:support-bot
+CAN
+invoke
+RESOURCE
+tool:search_docs
+true
+via team:support#member
+tool:search_docs#invoker@team:support#member
+team:support#member@agent:support-bot
+Revoke support-bot
+Remove one relationship. Check again.
+TRUSTED BY
+
+THE PROBLEM
+
+Authorization starts as a few if‑statements.
+
+Then it grows into a tower of edge cases copied across services — each one a place for access to drift. AuthZed replaces the tower with one question, asked the same way everywhere.
+
+BEFORE · HOMEGROWN
+function canEditDocument(user, doc) {
+  if (!user.isActive) return false;
+  if (doc.orgId !== user.orgId) return false;
+  if (doc.ownerId === user.id) return true;
+  if (doc.classification === 'confidential'
+      && !user.hasMFA) return false;
+  if (doc.legalHold) return false;
+  return false;
+}
+function canShareDocument(user, doc) {
+  if (doc.teams.some(t => user.teams.includes(t)))
+    return true;
+  if (doc.sharedWith.length > 100
+      && !user.isEnterprise) return false;
+  return false;
+}
+7if-statements, 2 functions, every service
+AFTER · AUTHZED
+// one question, every service
+const allowed = await spicedb
+  .checkPermission({
+    resource: {
+      objectType: 'document',
+      objectId: doc.id },
+    permission: 'edit',
+    subject: {
+      objectType: 'user',
+      objectId: user.id },
+  });
+1checkPermission call
+
+CONSISTENCY
+
+Revoked means revoked.
+
+1 · WRITE
+
+DELETE team:support#member@agent:support-bot
+
+A ZedToken comes back with the write
+→
+2 · CHECK AGAIN
+
+tool:search_docs invoke agent:support-bot
+
+at_least_as_fresh: that ZedToken · illustration
+false
+
+Permission caches go stale. SpiceDB's ZedTokens guarantee consistent permission reads, so a user — or an agent — who just lost access cannot slip through on a cached result.
+
+Never the bottleneck
+Most optimized production deployments achieve sub-25ms permission checks at millions of queries per second.
+Authorization as code
+A schema you version, test and review — not tribal knowledge in application layers.
+AI AGENTS
+Decide what an agent may do before it acts.
+
+Model agents as first-class subjects with scoped, time-bound, audited access.
+
+RAG
+Check every document a retriever returns.
+
+Real-time permission sync. Revocations reflected immediately, not minutes or hours later.
+
+RAG use case →
+MULTI-TENANT
+Never mix one customer's data into another's answer.
+
+One schema handles ten tenants or ten thousand.
+
+SHARING & SEARCH
+Show people only what they're allowed to see.
+
+Sharing, teams and links, plus permission-aware lists and search.
+
+Lists & search →
+
+IN PRODUCTION
+
+We're ingesting billions of documents from our customers, and every single document needs its own very fine-grained permission.
+
+— Member of Technical Staff, OpenAI
+
+How ChatGPT enforces permissions across 37 billion documents
+Read the case study →
+
+“One of the beautiful things about SpiceDB is that we're using the SaaS option so that we're not carrying the pagers for the authorization itself.”
+
+— Adam Safran, API Services Team Lead, Turo
+
+Turo's story →
+
+“SpiceDB inspired the most confidence. There was so much documentation. We were impressed by the faithfulness to the Zanzibar paper and by the team behind SpiceDB.”
+
+— Braden Groom, Staff Engineer, Reddit
+
+Reddit's story →
+
+HOW IT WORKS
+
+Three API calls. That's it.
+
+You describe the model and write relationships as your data changes. We run the database, the upgrades and the pager.
+
+01
+writeSchema()
+
+Define your model once: who relates to what, and which permissions follow.
+
+definition tool {
+  relation invoker: team#member
+  permission invoke = invoker
+}
+02
+writeRelationships()
+
+Connect the graph as your app changes: users, teams, agents, documents.
+
+team:support#member@agent:support-bot
+tool:search_docs#invoker@team:support#member
+03
+checkPermission()
+
+Ask one question from any service, before any action.
+
+check tool:search_docs invoke
+      agent:support-bot
+→ true
+
+RUN IT YOUR WAY
+
+Same engine. You choose who runs it.
+OPEN SOURCE
+SpiceDB
+
+Self-service, free and deployable anywhere. Best for evaluation and test environments.
+
+Apache-2.0 · Discord + GitHub support
+
+Run locally →
+MANAGED
+Cloud
+
+Managed SpiceDB with observability and APIs. Pay only for what you use.
+
+Usage-based · standard support
+
+Book a demo →
+PRIVATE MANAGED
+Dedicated
+
+Dedicated infrastructure, multi-region deployments and a dedicated account team.
+
+Reserved-vCPU pricing · premium support
+
+Compare plans →
+YOUR INFRASTRUCTURE
+Self-hosted
+
+Enterprise SpiceDB in any environment, with professional support. For strict regulatory governance.
+
+Annual license · per region, per vCPU
+
+Request a quote →
+
+YOU OWN THE PRODUCT
+
+We run the authorization.
+Book a demo
+Or run SpiceDB locally →
+Docs
+Pricing
+Customers
+Blog
+GitHub
+About
+
+Unofficial design concept. Not affiliated with AuthZed.

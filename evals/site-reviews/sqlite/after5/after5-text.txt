@@ -1,0 +1,187 @@
+SQLite — a complete SQL database in one ordinary file
+file:///home/user/design-soul/evals/site-reviews/sqlite/after5/index.html
+
+Skip to content
+About
+Documentation
+Download
+License
+Support
+Purchase
+Search the SQLite docs
+Search
+
+SQLITE — THE EMBEDDED SQL DATABASE ENGINE
+
+Small. Fast. Reliable.
+Choose any three.
+
+A complete SQL database in one ordinary file. No server to run, nothing to configure — a C library under 1 MB that reads and writes the file directly.
+
+Download SQLite 3.55.0
+source & binaries
+Is SQLite right for my project? →
+
+Then follow the quick start, or try SQLite in your browser first.
+
+Latest release
+3.55.0 · 2026-12-07
+License
+Public domain, free for any use
+Library size
+Under 1 MB, all features on
+Long-term support
+Planned through 2050
+Older versions
+Prior releases
+
+ALREADY INSIDE
+every Android device
+every iPhone
+every Mac
+every Windows 10/11 install
+Firefox, Chrome & Safari
+PHP & Python
+and countless more
+
+HOW IT WORKS
+
+Your database is just a file.
+
+Tables, indexes, triggers and views all live in one cross-platform disk file. Copy it between 32-bit and 64-bit, big-endian and little-endian machines and it simply opens. Transactions stay ACID even through a crash or a power cut.
+
+“Think of SQLite not as a replacement for Oracle but as a replacement for fopen().”
+
+— About SQLite
+
+Get the library
+
+Download it, or use the copy your platform already ships. The whole engine compiles from one C file, sqlite3.c.
+
+Open a file
+
+There is no server and no setup. Opening a file that doesn’t exist yet creates it.
+
+Write SQL
+
+Full-featured SQL: joins, window functions, JSON functions, full-text search and more.
+
+$ sqlite3 app.db
+sqlite> CREATE TABLE notes(id INTEGER PRIMARY KEY, body TEXT);
+sqlite> INSERT INTO notes(body) VALUES('hello, file');
+sqlite> SELECT * FROM notes;
+1|hello, file
+
+Example session with the command-line tool. Bindings exist for C/C++, JavaScript/WASM, Android, C# and Tcl.
+
+AVIATION-GRADE TESTING
+
+590×
+
+more test code than library code.
+
+SQLite is about 155.8 thousand lines of C. The code that tests it is 92 million lines — 590 times as much. Every machine-code branch is tested in both directions.
+
+The entire SQLite library
+Everything else: the tests
+100% branch coverage
+
+Measured in the as-deployed configuration, across four independently developed test harnesses.
+
+Crash & power-loss tests
+
+Special harnesses simulate system crashes and power failures mid-transaction.
+
+Out-of-memory & I/O errors
+
+SQLite is tested to respond gracefully when memory or the disk fails.
+
+Open about its bugs
+
+Public bug lists and a minute-by-minute history of every change.
+
+Figures from How SQLite Is Tested, as of version 3.42.0 (2023-05-16).
+
+CHOOSING A DATABASE
+
+SQLite doesn’t compete with client/server databases.
+
+It solves a different problem: local data storage for one application or device. Here is the project’s own, honest checklist.
+
+SQLite works well for
+data that lives next to the code
+Embedded devices & IoT
+Application file formats
+Low- to medium-traffic websites
+Data analysis
+Cache for enterprise data
+Data transfer & archives
+Replacing ad hoc disk files
+Demos, testing & teaching
+A client/server database may work better for
+data shared across a network
+Many concurrent writers
+Very large datasets
+High-volume websites
+Client/server applications
+
+Many concurrent writers? Big data? Choose client/server. Otherwise, choose SQLite.
+
+Read “Appropriate Uses for SQLite” →
+
+BUILT TO LAST
+
+The file you write today should still open decades from now.
+
+2050
+
+The developers plan to support SQLite through the year 2050, keeping the C API and on-disk format fully backwards compatible. Long-term support
+
+1 file
+
+Bit-for-bit identical on every platform. SQLite files are a recommended storage format of the US Library of Congress.
+
+$0
+
+The source code is in the public domain: free to use for any purpose, commercial or private. License
+
+DOCUMENTATION
+
+Common links
+START
+Features
+When to use SQLite
+Getting started
+Try it live
+FAQ
+Quirks and gotchas
+SQL
+SQL syntax
+Pragmas
+SQL functions
+Date & time functions
+Aggregate functions
+Window functions
+Math functions
+JSON functions
+INTERFACES
+C/C++ introduction
+List of C-language APIs
+The command-line tool
+JavaScript/WASM
+Android
+C# · Tcl
+PROJECT
+News
+Prior releases
+Commit history
+Bugs
+Source code
+Made possible by sponsors
+
+SQLite is made possible in part by sponsors and SQLite Consortium members. Professional support and licenses are available from the developers.
+
+Professional support →
+Join the Consortium →
+Unofficial design concept. Not affiliated with SQLite.
+All facts and figures from sqlite.org.

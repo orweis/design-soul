@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descope: redraw your login, skip the release (unofficial concept)</title>
+<meta name="description" content="Descope turns sign-up, SSO and AI-agent access into visual flows you change without a code change or a redeploy. Unofficial design concept.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500&display=swap&subset=latin" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A101A; --ink-800:#1C2430; --ink-600:#46505E; --ink-400:#6B7584; --ink-200:#D9DDD6; --ink-100:#ECEEE8;
+  --paper:#F6F7F4; --card:#FCFCFA;
+  --deep:#0081B3; --cyan:#00D9E8; --lime:#6FEF2D; --teal-ink:#006A93;
+  --grad:linear-gradient(90deg,#0081B3 0%,#00D9E8 55%,#6FEF2D 100%);
+  --display:"Bricolage Grotesque", "IBM Plex Sans", system-ui, sans-serif;
+  --text:"IBM Plex Sans", -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --out:cubic-bezier(0.16,1,0.3,1); --quart:cubic-bezier(0.25,1,0.5,1);
+  --shadow-sm:0 1px 2px rgba(10,16,26,.06);
+  --shadow-md:0 1px 2px rgba(10,16,26,.06),0 14px 36px -14px rgba(10,16,26,.22);
+  --wrap:1312px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.6 var(--text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--lime);color:var(--ink)}
+a{color:inherit}
+img{display:block}
+:focus-visible{outline:2px solid var(--deep);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 48px}
+.mono{font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 12px;z-index:10}
+.skip:focus{left:8px}
+
+/* NAV */
+.nav{display:flex;align-items:center;gap:40px;height:80px}
+.nav .logo img{width:122px;height:29px}
+.nav ul{display:flex;gap:32px;list-style:none;font-size:15px;font-weight:500}
+.nav ul a{text-decoration:none;color:var(--ink-800)}
+.nav ul a:hover{color:var(--teal-ink)}
+.nav .right{margin-left:auto;display:flex;align-items:center;gap:28px;font-size:15px;font-weight:500}
+.nav .right a.txt{text-decoration:none;color:var(--ink-800)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);text-decoration:none;font:500 16px/1 var(--text);padding:16px 22px;border-radius:999px;position:relative;overflow:hidden;transition:transform .5s var(--out),box-shadow .5s var(--out)}
+.btn.sm{font-size:15px;padding:12px 18px}
+.btn::after{content:"";position:absolute;left:18px;right:18px;bottom:8px;height:2px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--out)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px -10px rgba(10,16,26,.5)}
+.btn:hover::after{transform:scaleX(1)}
+.btn .arr{transition:transform .5s var(--out)}
+.btn:hover .arr{transform:translateX(3px)}
+.link{font-weight:500;text-decoration:none;border-bottom:1.5px solid var(--ink-200);padding-bottom:2px;transition:border-color .4s var(--out)}
+.link:hover{border-color:var(--deep)}
+
+/* HERO */
+.hero{padding-top:32px;padding-bottom:72px;position:relative}
+.eyebrow{color:var(--ink-600);display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.eyebrow i{display:block;width:28px;height:2px;background:var(--grad)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(50px,7.4vw,112px);line-height:.94;letter-spacing:-.04em;font-variation-settings:"opsz" 96}
+h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+h1 .l span{display:inline-block}
+h1 .l2{color:var(--ink-400)}
+.hero-grid>*{min-width:0}
+.hero-grid{display:grid;grid-template-columns:5fr 7fr;gap:56px;margin-top:36px;align-items:start}
+.lede{font-size:20px;line-height:1.55;color:var(--ink-800);max-width:30em}
+.lede b{font-weight:500;color:var(--ink)}
+.cta-row{display:flex;align-items:center;gap:28px;margin-top:32px;flex-wrap:wrap}
+.price{margin-top:20px;font-size:15px;color:var(--ink-600);display:flex;gap:10px;align-items:baseline;max-width:30em}
+.price .dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(111,239,45,.25);flex:none;transform:translateY(-1px)}
+
+/* FLOW EDITOR (signature) */
+.canvas{position:relative;margin-right:calc(-1 * max(48px, (100vw - var(--wrap)) / 2 + 48px));border-radius:20px 0 0 20px;background:var(--card);border:1px solid var(--ink-200);border-right:0;box-shadow:var(--shadow-md);overflow:hidden}
+.canvas-bar{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--ink-100);color:var(--ink-600)}
+.canvas-bar .dots{display:flex;gap:6px}.canvas-bar .dots i{width:9px;height:9px;border-radius:50%;background:var(--ink-200)}
+.canvas-bar .ver{margin-left:auto;color:var(--ink)}
+.canvas-bar .ver b{display:inline-block;min-width:2ch;color:var(--teal-ink)}
+.canvas-body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:440px;
+  background-image:radial-gradient(circle at 1px 1px,rgba(10,16,26,.10) 1px,transparent 0);background-size:20px 20px}
+.flow{padding:22px 28px 18px;display:flex;flex-direction:column;align-items:flex-start}
+.pill{font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-radius:999px;background:var(--ink);color:var(--paper)}
+.wire{width:2px;height:16px;margin-left:24px;background:var(--ink-200);transform-origin:top}
+.node{display:flex;align-items:center;gap:12px;width:100%;max-width:330px;height:46px;padding:0 14px 0 10px;background:#fff;border:1px solid var(--ink-200);border-radius:10px;box-shadow:var(--shadow-sm)}
+.node .ic{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;flex:none;font:500 11px/1 var(--mono);color:#fff}
+.node .t{font-size:15px;font-weight:500;line-height:1.2;color:var(--ink)}
+.node .k{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-400);margin-left:auto;white-space:nowrap}
+.ic.screen{background:#2B6BE5}.ic.auth{background:#7A4FD6}.ic.sess{background:var(--ink-800)}.ic.new{background:var(--teal-ink)}
+.slot{display:grid;grid-template-rows:0fr;width:100%;transition:grid-template-rows .55s var(--out)}
+.slot>div{overflow:hidden;min-height:0}
+.slot.on{grid-template-rows:1fr}
+.slot .node{border-color:transparent;background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box;border:1.5px solid transparent}
+.slot .wire{background:var(--deep)}
+.slot.on .wire{animation:draw .5s var(--out) both}
+.slot.on .node{animation:pop .6s var(--out) .08s both}
+@keyframes draw{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes pop{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+
+.code{border-left:1px solid var(--ink-100);background:rgba(246,247,244,.82);padding:22px 24px;display:flex;flex-direction:column;gap:14px;backdrop-filter:blur(2px)}
+.code h3{font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-600)}
+.code pre{font:500 13px/1.7 var(--mono);color:var(--ink-800);background:#fff;border:1px solid var(--ink-100);border-radius:10px;padding:14px 16px;white-space:pre;overflow:hidden}
+.code pre .tg{color:var(--teal-ink)}.code pre .at{color:#7A4FD6}.code pre .st{color:#2F7D16}
+.meter{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.meter div{background:#fff;border:1px solid var(--ink-100);border-radius:10px;padding:12px 14px}
+.meter b{display:block;font:700 40px/1 var(--display);letter-spacing:-.03em;color:var(--ink)}
+.meter span{display:block;margin-top:6px;font-size:13px;line-height:1.3;color:var(--ink-600)}
+.meter b.ping{animation:ping .7s var(--out)}
+@keyframes ping{0%{color:var(--teal-ink);transform:scale(1.08)}100%{color:var(--ink);transform:none}}
+.code .note{font-size:14px;line-height:1.5;color:var(--ink-600);margin-top:auto}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--ink-100);background:var(--card)}
+.chips .lbl{color:var(--ink-600);margin-right:4px}
+.chip{font:500 14px/1 var(--text);color:var(--ink);background:#fff;border:1px solid var(--ink-200);border-radius:999px;padding:11px 16px;cursor:pointer;transition:background .35s var(--out),border-color .35s var(--out),color .35s var(--out)}
+.chip:hover{border-color:var(--ink-600)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip[aria-pressed="true"] .pl{display:inline-block;transform:rotate(45deg)}
+.chip .pl{display:inline-block;transition:transform .4s var(--out);margin-right:4px}
+.reset{margin-left:auto;font:500 14px/1 var(--text);background:none;border:0;color:var(--ink-600);cursor:pointer;padding:10px 4px;border-bottom:1px solid transparent}
+.reset:hover{color:var(--ink);border-color:var(--ink-200)}
+.caption{margin-top:12px;color:var(--ink-400);font-size:12px}
+
+/* LOGO BAND */
+.band{background:var(--ink);color:#C9D0D6;padding:56px 0 60px}
+.band p{font-size:15px;color:#AEB7BF;margin-bottom:32px}
+.logos{display:grid;grid-template-columns:repeat(5,1fr);gap:36px 40px;align-items:center}
+.logos img{height:30px;width:auto;max-width:150px;opacity:.88}
+.logos img.tall{height:38px}
+
+/* SECTIONS */
+section.s{padding-top:128px;padding-bottom:128px}
+.s-head{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:end;margin-bottom:64px}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(36px,4.4vw,64px);line-height:1;letter-spacing:-.035em;font-variation-settings:"opsz" 96}
+.s-head p{color:var(--ink-600);max-width:32em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--ink)}
+.step{padding:28px 32px 0 0}
+.step+.step{padding-left:32px;border-left:1px solid var(--ink-200)}
+.step .n{color:var(--ink-400)}
+.step h3{font-family:var(--display);font-weight:600;font-size:30px;line-height:1.1;letter-spacing:-.02em;margin:40px 0 12px}
+.step p{color:var(--ink-600);font-size:17px;max-width:26em}
+.step.loop h3::after{content:"";display:block;width:56px;height:3px;background:var(--grad);margin-top:14px;border-radius:2px}
+
+/* PROOF */
+.proof{background:var(--ink-100);padding:128px 0}
+.proof .ctx{color:var(--ink-600);font-size:18px;max-width:36em;margin-bottom:24px}
+.big-q{font-family:var(--display);font-weight:600;font-size:clamp(40px,5.6vw,84px);line-height:1.02;letter-spacing:-.035em;max-width:15em;text-wrap:balance;font-variation-settings:"opsz" 96}
+.big-q em{font-style:normal;background:linear-gradient(transparent 72%,rgba(111,239,45,.55) 72%)}
+.who{display:flex;align-items:center;gap:16px;margin-top:36px;font-size:16px}
+.who img{height:26px;width:auto;filter:none}
+.who .logo-chip{background:var(--ink);padding:10px 14px;border-radius:8px}
+.who span{color:var(--ink-600)}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:96px;padding-top:40px;border-top:1px solid var(--ink-200)}
+.quotes blockquote p{font-size:20px;line-height:1.5;color:var(--ink-800);max-width:30em}
+.quotes cite{display:block;margin-top:16px;font-style:normal;font-size:15px;color:var(--ink-600)}
+.quotes cite b{color:var(--ink);font-weight:500}
+.proof .more{margin-top:48px}
+
+/* IDENTITIES */
+.ids{border-top:1.5px solid var(--ink)}
+.id{display:grid;grid-template-columns:80px 5fr 7fr;gap:24px;padding:30px 0;border-bottom:1px solid var(--ink-200);align-items:baseline}
+.id .n{color:var(--ink-400)}
+.id h3{font-family:var(--display);font-weight:600;font-size:30px;letter-spacing:-.02em;line-height:1.1}
+.id p{color:var(--ink-600);font-size:17px;max-width:34em}
+.id.agent h3 .tag{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--lime);padding:5px 8px;border-radius:5px;vertical-align:middle;margin-left:10px;position:relative;top:-4px}
+
+/* BUILD */
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.way{background:var(--card);border:1px solid var(--ink-200);border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:16px;transition:transform .5s var(--out),box-shadow .5s var(--out)}
+.way:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.way .mono{color:var(--ink-400)}
+.way h3{font-family:var(--display);font-weight:600;font-size:28px;letter-spacing:-.02em;line-height:1.1}
+.way q{font-size:17px;color:var(--ink-800);quotes:"\201C" "\201D"}
+.way a{margin-top:auto;align-self:flex-start}
+.fw{margin-top:40px;color:var(--ink-600);font:500 14px/1.9 var(--mono)}
+.fw b{color:var(--ink);font-weight:500}
+
+/* CLOSE */
+.close{background:var(--ink);color:var(--paper);padding:128px 0 112px;position:relative;overflow:hidden}
+.close h2{font-size:clamp(44px,6vw,92px);max-width:12em}
+.close h2 .dim{color:#7E8894}
+.close .row{display:flex;align-items:flex-end;justify-content:space-between;gap:48px;margin-top:56px;flex-wrap:wrap}
+.close .btn{background:var(--paper);color:var(--ink)}
+.close .price{color:#AEB7BF}
+.close .cta-row a.link{color:var(--paper);border-color:#46505E}
+.close .cta-row a.link:hover{border-color:var(--cyan)}
+.badges{display:flex;gap:16px;align-items:flex-end}
+.badges img{height:104px;width:auto}
+.close .wireline{position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad)}
+
+footer{padding-top:56px;padding-bottom:48px;font-size:14px;color:var(--ink-600)}
+footer .top{display:flex;align-items:center;gap:40px;flex-wrap:wrap}
+footer .top img{width:104px;height:25px}
+footer nav{display:flex;gap:28px;flex-wrap:wrap}
+footer nav a{text-decoration:none}
+footer nav a:hover{color:var(--ink)}
+footer .legal{margin-top:32px;padding-top:20px;border-top:1px solid var(--ink-200);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--ink-400);font-size:13px}
+
+/* LOAD CHOREOGRAPHY */
+.js .rise{opacity:0;transform:translateY(105%)}
+.js .fade{opacity:0;transform:translateY(14px)}
+.js.ready .rise{animation:rise .9s var(--out) both}
+.js.ready .fade{animation:fade .9s var(--out) both}
+@keyframes rise{from{opacity:0;transform:translateY(105%)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+@media (max-width:1080px){
+  .nav ul{display:none}
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .canvas{margin-right:-48px}
+  .s-head{grid-template-columns:1fr;gap:20px}
+  .ways{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  body{font-size:17px}
+  .wrap{padding:0 20px}
+  .nav{height:68px;gap:16px}
+  .nav .logo img{width:104px;height:25px}
+  .nav .right{gap:16px}
+  .nav .right .txt.sales{display:none}
+  .hero{padding-top:20px;padding-bottom:56px}
+  .eyebrow{font-size:11px;margin-bottom:16px}
+  h1{font-size:clamp(44px,13vw,60px)}
+  .hero-grid{margin-top:24px}
+  .lede{font-size:18px}
+  .cta-row{gap:20px;margin-top:24px}
+  .canvas{margin-right:-20px}
+  .canvas-body{grid-template-columns:1fr;min-height:0}
+  .code{border-left:0;border-top:1px solid var(--ink-100)}
+  .code pre{font-size:12px}
+  .flow{padding:18px 16px 16px}
+  .logos{grid-template-columns:repeat(2,1fr);gap:28px 24px}
+  .logos img{height:24px}.logos img.tall{height:30px}
+  section.s,.proof{padding-top:88px;padding-bottom:88px}
+  .s-head{margin-bottom:40px}
+  .steps{grid-template-columns:1fr}
+  .step,.step+.step{padding:24px 0 28px;border-left:0}
+  .step+.step{border-top:1px solid var(--ink-200)}
+  .step h3{margin-top:16px;font-size:26px}
+  .quotes{grid-template-columns:1fr;gap:40px;margin-top:64px}
+  .id{grid-template-columns:44px 1fr;gap:8px 12px}
+  .id p{grid-column:2}
+  .id h3{font-size:25px}
+  .close{padding:88px 0}
+  .badges img{height:84px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rise,.js .fade{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap nav">
+  <a class="logo" href="https://www.descope.com/" aria-label="Descope home"><img src="assets/descope-logo.svg" alt="Descope" width="122" height="29"></a>
+  <nav aria-label="Main"><ul>
+    <li><a href="https://www.descope.com/flows">Product</a></li>
+    <li><a href="https://docs.descope.com/">Docs</a></li>
+    <li><a href="https://www.descope.com/customers">Customers</a></li>
+    <li><a href="https://www.descope.com/pricing">Pricing</a></li>
+  </ul></nav>
+  <div class="right">
+    <a class="txt sales" href="https://www.descope.com/contact">Talk to sales</a>
+    <a class="txt" href="https://app.descope.com/">Log in</a>
+    <a class="btn sm" href="https://www.descope.com/sign-up">Start free <span class="arr" aria-hidden="true">&rarr;</span></a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero wrap" aria-labelledby="h1">
+  <p class="eyebrow mono fade" style="animation-delay:.05s"><i></i>Customer and agentic identity</p>
+  <h1 id="h1">
+    <span class="l"><span class="rise" style="animation-delay:.15s">Redraw your login.</span></span>
+    <span class="l l2"><span class="rise" style="animation-delay:.27s">Skip the release.</span></span>
+  </h1>
+
+  <div class="hero-grid">
+    <div>
+      <p class="lede fade" style="animation-delay:.45s"><b>Stop letting auth eat your sprints.</b> Descope turns sign-up, SSO and AI-agent access into visual flows. Add passkeys or a new customer&rsquo;s SSO in the flow, and your app follows: no code change, no redeploy.</p>
+      <div class="cta-row fade" style="animation-delay:.6s">
+        <a class="btn" href="https://www.descope.com/sign-up">Start free <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a class="link" href="https://docs.descope.com/getting-started">Read the quick start</a>
+      </div>
+      <p class="price fade" style="animation-delay:.7s"><span class="dot" aria-hidden="true"></span><span>Free Forever plan: 7,500 monthly active users, every auth method, no overages.</span></p>
+    </div>
+
+    <div class="fade" style="animation-delay:.55s">
+      <div class="canvas" role="group" aria-label="Interactive illustration: edit a sign-in flow">
+        <div class="canvas-bar mono"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>sign-up-or-in<span class="ver">Flow version <b id="ver">2</b></span></div>
+        <div class="chips">
+          <span class="lbl mono">Add a step</span>
+          <button class="chip" type="button" aria-pressed="true" data-k="passkey"><span class="pl" aria-hidden="true">+</span>Passkeys</button>
+          <button class="chip" type="button" aria-pressed="false" data-k="sso"><span class="pl" aria-hidden="true">+</span>Enterprise SSO</button>
+          <button class="chip" type="button" aria-pressed="false" data-k="agent"><span class="pl" aria-hidden="true">+</span>AI agent consent</button>
+          <button class="reset" type="button" id="reset">Reset</button>
+        </div>
+        <div class="canvas-body">
+          <div class="flow" aria-hidden="true">
+            <span class="pill">Start</span>
+            <div class="wire"></div>
+            <div class="node"><span class="ic screen">▢</span><span class="t">Welcome screen</span><span class="k">Screen</span></div>
+            <div class="slot" data-k="sso"><div><div class="wire"></div><div class="node"><span class="ic new">⇄</span><span class="t">Enterprise SSO</span><span class="k">SAML / OIDC</span></div></div></div>
+            <div class="slot on" data-k="passkey"><div><div class="wire"></div><div class="node"><span class="ic new">◉</span><span class="t">Passkey</span><span class="k">WebAuthn</span></div></div></div>
+            <div class="wire"></div>
+            <div class="node"><span class="ic auth">✦</span><span class="t">Magic link</span><span class="k">Email</span></div>
+            <div class="slot" data-k="agent"><div><div class="wire"></div><div class="node"><span class="ic new">⌘</span><span class="t">AI agent consent</span><span class="k">Scopes</span></div></div></div>
+            <div class="wire"></div>
+            <div class="node"><span class="ic sess">◆</span><span class="t">Session issued</span><span class="k">JWT</span></div>
+            <div class="wire"></div>
+            <span class="pill">End</span>
+          </div>
+          <div class="code">
+            <h3>Your app code</h3>
+<pre><span class="tg">&lt;Descope</span>
+  <span class="at">flowId</span>=<span class="st">"sign-up-or-in"</span>
+  <span class="at">onSuccess</span>={onLogin}
+<span class="tg">/&gt;</span></pre>
+            <div class="meter">
+              <div><b id="lines">0</b><span>lines changed</span></div>
+              <div><b id="deploys">0</b><span>redeploys</span></div>
+            </div>
+            <p class="note" id="note">Press a step below. The flow changes. This box doesn&rsquo;t.</p>
+          </div>
+        </div>
+      </div>
+      <p class="caption mono">Illustration of a Descope Flow, not a product screenshot</p>
+      <p class="visually-hidden" aria-live="polite" id="live" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-label="Customers">
+  <div class="wrap">
+    <p>Powering auth for 1000s of organizations, from startups to the Fortune&nbsp;500.</p>
+    <div class="logos">
+      <img src="assets/gofundme.svg" alt="GoFundMe" width="150" height="30">
+      <img src="assets/databricks.svg" alt="Databricks" width="150" height="30">
+      <img src="assets/navan.svg" alt="Navan" width="100" height="30" class="tall">
+      <img src="assets/goodrx.svg" alt="GoodRx" width="150" height="30">
+      <img src="assets/linktree.svg" alt="Linktree" width="150" height="30">
+      <img src="assets/youcom.svg" alt="You.com" width="150" height="30">
+      <img src="assets/6sense.svg" alt="6sense" width="150" height="30">
+      <img src="assets/bwell.svg" alt="b.well Connected Health" width="150" height="30" class="tall">
+      <img src="assets/branch.svg" alt="Branch" width="150" height="30">
+      <img src="assets/formstack.svg" alt="Formstack" width="150" height="30">
+    </div>
+  </div>
+</section>
+
+<section class="s wrap" aria-labelledby="how">
+  <div class="s-head">
+    <h2 id="how">Three steps. The third one repeats.</h2>
+    <p>Auth stops being a project you plan and becomes a setting you change. Pick no-code flows, SDKs, or the API, screen by screen.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><span class="n mono">01</span><h3>Start free</h3><p>Create a project on the Free Forever plan, then drop in an SDK or point your app at a hosted flow.</p></div>
+    <div class="step"><span class="n mono">02</span><h3>Draw the journey</h3><p>Drag sign-up, login, MFA, SSO and step-up into one flow. It governs the screens your users see and the logic behind them.</p></div>
+    <div class="step loop"><span class="n mono">03 &nbsp;&#8635;</span><h3>Change it any time</h3><p>Edit the flow and publish. Your app picks up the new journey without touching the codebase or redeploying.</p></div>
+  </div>
+</section>
+
+<section class="proof" aria-labelledby="proofh">
+  <div class="wrap">
+    <h2 id="proofh" class="mono" style="font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:var(--ink-600);margin-bottom:28px;font-weight:500">Enterprise SSO, at You.com</h2>
+    <p class="ctx">&ldquo;We love Descope SSO flows from a CX standpoint. A customer we onboarded just told us it was the fastest implementation ever.</p>
+    <blockquote class="big-q"><p>It usually takes weeks but we were done in <em>15&nbsp;minutes</em>, small talk included!&rdquo;</p></blockquote>
+    <div class="who"><span class="logo-chip"><img src="assets/youcom.svg" alt="You.com" width="110" height="26"></span><div><b style="font-weight:500">David Li</b><br><span>Senior Software Engineer, You.com</span></div></div>
+
+    <div class="quotes">
+      <blockquote>
+        <p>&ldquo;Whenever we launch a new application or user portal for external stakeholders, Descope is now the default auth provider in our minds.&rdquo;</p>
+        <cite><b>Naveen Zutshi</b>, CIO, Databricks</cite>
+      </blockquote>
+      <blockquote>
+        <p>&ldquo;The flexible nature of Descope Flows enables us to adapt better to changing business or security needs without burdening our developers.&rdquo;</p>
+        <cite><b>Ofer Ben-David</b>, EVP Engineering, Navan</cite>
+      </blockquote>
+    </div>
+    <p class="more"><a class="link" href="https://www.descope.com/customers">Read the customer stories</a></p>
+  </div>
+</section>
+
+<section class="s wrap" aria-labelledby="ids">
+  <div class="s-head">
+    <h2 id="ids">One flow engine. Four kinds of identity.</h2>
+    <p>The same flows run sign-in for the people who use your app, the companies that buy it, the partners around it, and the agents that now act inside it.</p>
+  </div>
+  <div class="ids">
+    <div class="id"><span class="n mono">01</span><h3>Users</h3><p>Passwordless sign-up, passkeys, Google One Tap and social login, with A/B tests on the journey itself.</p></div>
+    <div class="id"><span class="n mono">02</span><h3>Business customers</h3><p>Self-service SSO and SCIM setup, multi-tenancy, delegated admin and fine-grained authorization for enterprise deals.</p></div>
+    <div class="id"><span class="n mono">03</span><h3>Partners</h3><p>Tenant-aware access across web, mobile, partner and third-party apps, connected to any number of identity providers.</p></div>
+    <div class="id agent"><span class="n mono">04</span><h3>AI agents &amp; MCP servers <span class="tag">New</span></h3><p>Authorization, scope-based access, consent and token management for the agents and MCP servers you build.</p></div>
+  </div>
+</section>
+
+<section class="s wrap" aria-labelledby="ways" style="padding-top:0">
+  <div class="s-head">
+    <h2 id="ways">Code as much, or as little, as you like.</h2>
+    <p>Three ways in. Mix them in the same app.</p>
+  </div>
+  <div class="ways">
+    <div class="way"><span class="mono">No-code</span><h3>Descope Flows</h3><q>I want to go live with Descope in the fastest and easiest way possible.</q><a class="link" href="https://docs.descope.com/getting-started">Quick start</a></div>
+    <div class="way"><span class="mono">Your screens</span><h3>SDKs</h3><q>I&rsquo;ll build the authentication screens and flows, but may need help with session management.</q><a class="link" href="https://docs.descope.com/">Explore SDKs</a></div>
+    <div class="way"><span class="mono">All yours</span><h3>REST API</h3><q>I&rsquo;ll handle all frontend flows and logic on my own.</q><a class="link" href="https://docs.descope.com/api">Explore the API</a></div>
+  </div>
+  <p class="fw"><b>Frontend</b> React · Next.js · Vue.js · Angular · JavaScript &nbsp; <b>Backend</b> Python · Node.js · Java · .NET · Go · PHP · Ruby &nbsp; <b>Mobile</b> Kotlin · Swift · React Native · Flutter</p>
+</section>
+
+<section class="close" aria-labelledby="closeh">
+  <span class="wireline" aria-hidden="true"></span>
+  <div class="wrap">
+    <h2 id="closeh">Your next login change <span class="dim">shouldn&rsquo;t wait for a sprint.</span></h2>
+    <div class="row">
+      <div>
+        <div class="cta-row" style="margin-top:0">
+          <a class="btn" href="https://www.descope.com/sign-up">Start free <span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="link" href="https://www.descope.com/contact">Talk to sales</a>
+        </div>
+        <p class="price"><span class="dot" aria-hidden="true"></span><span>Free Forever plan: 7,500 monthly active users, every auth method, no overages.</span></p>
+      </div>
+      <div class="badges" aria-label="G2 Spring 2026 badges">
+        <img src="assets/g2-leader.svg" alt="G2 Leader, Spring 2026" width="90" height="104">
+        <img src="assets/g2-momentum.svg" alt="G2 Momentum Leader, Spring 2026" width="90" height="104">
+        <img src="assets/g2-support.svg" alt="G2 Best Support, Spring 2026" width="90" height="104">
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <div class="top">
+    <img src="assets/descope-logo.svg" alt="Descope" width="104" height="25">
+    <nav aria-label="Footer">
+      <a href="https://www.descope.com/flows">Descope Flows</a>
+      <a href="https://docs.descope.com/">Docs</a>
+      <a href="https://www.descope.com/pricing">Pricing</a>
+      <a href="https://www.descope.com/customers">Customers</a>
+      <a href="https://www.descope.com/security">Security &amp; compliance</a>
+      <a href="https://www.descope.com/contact">Contact</a>
+    </nav>
+  </div>
+  <div class="legal"><span>Unofficial design concept. Not affiliated with Descope Inc.</span><span>Logos and quotes as published on descope.com.</span></div>
+</footer>
+
+<script>
+(function(){
+  var d=document.documentElement; d.classList.add('js');
+  requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('ready')})});
+  var ver=2, verEl=document.getElementById('ver'), live=document.getElementById('live');
+  var names={passkey:'Passkey',sso:'Enterprise SSO',agent:'AI agent consent'};
+  function bump(){ver++;verEl.textContent=ver;['lines','deploys'].forEach(function(id){var e=document.getElementById(id);e.classList.remove('ping');void e.offsetWidth;e.classList.add('ping')});}
+  document.querySelectorAll('.chip').forEach(function(c){
+    c.addEventListener('click',function(){
+      var k=c.dataset.k, on=c.getAttribute('aria-pressed')!=='true';
+      c.setAttribute('aria-pressed',on);
+      document.querySelector('.slot[data-k="'+k+'"]').classList.toggle('on',on);
+      bump();
+      live.textContent=names[k]+(on?' step added':' step removed')+'. Flow version '+ver+'. App code: 0 lines changed, 0 redeploys.';
+    });
+  });
+  document.getElementById('reset').addEventListener('click',function(){
+    var any=false;
+    document.querySelectorAll('.chip[aria-pressed="true"]').forEach(function(c){c.setAttribute('aria-pressed','false');any=true});
+    document.querySelectorAll('.slot.on').forEach(function(s){s.classList.remove('on')});
+    if(any){bump();live.textContent='Flow reset. App code: 0 lines changed.';}
+  });
+})();
+</script>
+</body>
+</html>

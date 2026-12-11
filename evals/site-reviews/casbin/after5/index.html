@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apache Casbin — Permissions are rows, not code</title>
+<meta name="description" content="Apache Casbin is an open-source authorization library. Write the access rule once, keep the grants as rows, check them with one call — in Go, Java, Node.js, Python, .NET, Rust and more.">
+<link rel="icon" href="assets/casbin.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16141f;--ink-2:#4a4658;--ink-3:#6d6880;--rule:#dcd6c8;--paper:#f5f2ea;--paper-2:#ebe6da;--card:#fbf9f4;
+  --v50:#efedfb;--v300:#a59cf0;--v500:#4b3fb0;--v700:#362c8a;--v900:#1f1856;
+  --allow:#1f7a4d;--allow-bg:#e3f1e8;--deny:#b4401f;--deny-bg:#f8e4dc;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --sh-lg:0 1px 2px rgba(22,20,31,.08),0 28px 56px -20px rgba(22,20,31,.22);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:var(--v500);color:#fbf9f4}
+a{color:var(--v500);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--v700)}
+:focus-visible{outline:2px solid var(--v500);outline-offset:3px;border-radius:4px}
+code,pre,.mono{font-family:var(--mono)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 48px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:var(--card);padding:8px 16px;z-index:9}
+
+/* header */
+header.top{border-bottom:1px solid var(--rule)}
+header.top .wrap{display:flex;align-items:center;height:72px;gap:32px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600;font-size:17px;letter-spacing:-.01em}
+.brand img{width:30px;height:32px}
+.brand small{font-weight:400;color:var(--ink-3);font-size:13px;margin-left:2px}
+nav.main{display:flex;gap:28px;margin-left:auto;align-items:center}
+nav.main a{color:var(--ink-2);text-decoration:none;font-size:15px;font-weight:500}
+nav.main a:hover{color:var(--ink)}
+nav.main a.btn,nav.main a.btn:hover{color:#fbf9f4}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--v500);color:#fbf9f4;text-decoration:none;font-weight:600;border-radius:999px;padding:14px 26px;font-size:17px;box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 8px 20px -8px rgba(75,63,176,.6);transition:transform .35s var(--ease),background-color .2s var(--ease),box-shadow .35s var(--ease)}
+.btn:hover{background:var(--v700);color:#fbf9f4;transform:translateY(-1px);box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 14px 28px -10px rgba(75,63,176,.7)}
+.btn .arr{transition:transform .35s var(--ease)}.btn:hover .arr{transform:translateX(3px)}
+.btn.sm{padding:9px 18px;font-size:15px;box-shadow:none}
+.tlink{font-weight:500;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:2px}
+.tlink:hover{color:var(--v500);border-color:var(--v500)}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:64px;align-items:center;padding-top:56px;padding-bottom:72px}
+.eyebrow{font:500 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin:0 0 28px;display:flex;gap:10px;align-items:center}
+.eyebrow i{width:28px;height:1px;background:var(--ink-3);display:inline-block}
+h1{font:400 clamp(3.4rem,7.4vw,7rem)/.92 var(--serif);letter-spacing:-.025em;margin:0 0 32px;text-wrap:balance}
+h1 em{font-style:italic;color:var(--v500)}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+h1 .ln>span{display:inline-block}
+.lede{font-size:20px;line-height:1.55;color:var(--ink-2);max-width:31em;margin:0 0 36px}
+.lede strong{color:var(--ink);font-weight:500}
+.cta-row{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-bottom:40px}
+
+.install{max-width:540px}
+.tabs{display:flex;gap:2px;flex-wrap:wrap;margin-bottom:8px}
+.tabs button{font:500 13px/1 var(--mono);background:none;border:0;color:var(--ink-3);padding:8px 10px;border-radius:6px;cursor:pointer}
+.tabs button[aria-pressed="true"]{color:var(--ink);background:var(--paper-2)}
+.tabs button:hover{color:var(--ink)}
+.cmd{display:flex;align-items:center;border:1px solid var(--rule);background:var(--card);border-radius:10px;padding:4px 4px 4px 16px;font:400 15px/1.4 var(--mono)}
+.cmd code{flex:1;white-space:nowrap;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.cmd code::before{content:"$ ";color:var(--ink-3)}
+.copy{font:500 13px/1 var(--sans);border:1px solid var(--rule);background:var(--paper);color:var(--ink-2);border-radius:7px;padding:9px 12px;cursor:pointer;min-width:72px}
+.copy:hover{color:var(--ink);border-color:var(--ink-3)}
+
+/* ledger — signature */
+.ledger{background:var(--card);border:1px solid var(--rule);border-radius:18px;box-shadow:var(--sh-lg);overflow:hidden;font-family:var(--mono);font-size:14.5px;line-height:1.5}
+.lg-file{padding:18px 22px 6px;color:var(--ink-3);font-size:12px;letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between}
+.lg-file b{font-weight:500;color:var(--ink-2)}
+.matcher{margin:0 22px 14px;padding:12px 14px;background:var(--v50);border-radius:10px;color:var(--v900);font-size:14px;line-height:1.55}
+.matcher .k{color:var(--ink-3)}
+.rows{list-style:none;margin:0;padding:0 12px 10px}
+.rows li{margin:0}
+.row{width:100%;display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:10px;background:none;border:0;border-radius:9px;padding:8px 10px;font:inherit;color:var(--ink);text-align:left;cursor:pointer;transition:background-color .25s var(--ease),opacity .25s var(--ease)}
+.row:hover{background:var(--paper)}
+.row .sw{width:26px;height:16px;border-radius:99px;background:var(--ink);position:relative;transition:background-color .3s var(--ease)}
+.row .sw::after{content:"";position:absolute;top:2px;left:12px;width:12px;height:12px;border-radius:50%;background:var(--card);transition:transform .3s var(--ease)}
+.row[aria-pressed="false"] .sw{background:var(--rule)}
+.row[aria-pressed="false"] .sw::after{transform:translateX(-10px)}
+.row[aria-pressed="false"] .txt{color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--ink-3)}
+.row .tag{font:500 11px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--allow);opacity:0;transform:translateX(6px);transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.row.hit{background:var(--allow-bg)}
+.row.hit .tag{opacity:1;transform:none}
+.row .txt .p{color:var(--ink-3)}
+.lg-hint{padding:0 22px 14px;font:400 13px/1.4 var(--sans);color:var(--ink-3);display:flex;justify-content:space-between;gap:12px}
+.lg-hint button{font:inherit;background:none;border:0;padding:0;color:var(--v500);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.query{border-top:1px dashed var(--rule);padding:18px 22px 20px;background:linear-gradient(var(--card),var(--paper))}
+.q-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:16px}
+.q-line .fn{color:var(--ink-2)}
+.sel{position:relative;display:inline-block}
+.sel select{appearance:none;-webkit-appearance:none;font:500 16px/1 var(--mono);color:var(--v700);background:var(--v50);border:1px solid transparent;border-radius:7px;padding:7px 24px 7px 9px;cursor:pointer}
+.sel select:hover{border-color:var(--v300)}
+.sel::after{content:"";position:absolute;right:9px;top:50%;width:6px;height:6px;border-right:1.5px solid var(--v500);border-bottom:1.5px solid var(--v500);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.verdict{display:flex;align-items:baseline;gap:16px;margin-top:14px}
+.pill{font:400 44px/1 var(--serif);letter-spacing:-.01em;padding:6px 18px 8px;border-radius:12px;transition:background-color .3s var(--ease),color .3s var(--ease)}
+.pill.allow{background:var(--allow-bg);color:var(--allow)}
+.pill.deny{background:var(--deny-bg);color:var(--deny)}
+.pill.flip{animation:flip .5s var(--ease)}
+@keyframes flip{from{transform:translateY(8px) scale(.96);opacity:.2}to{transform:none;opacity:1}}
+.why{font:400 14px/1.45 var(--sans);color:var(--ink-2);margin:0}
+.why code{font-size:13px;color:var(--ink)}
+
+/* sections */
+section{padding:120px 0}
+.kicker{font:500 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin:0 0 20px}
+h2{font:400 clamp(2.5rem,5vw,4.5rem)/1 var(--serif);letter-spacing:-.02em;margin:0 0 24px;text-wrap:balance}
+h2 em{font-style:italic;color:var(--v500)}
+h3{font:600 20px/1.3 var(--sans);margin:0 0 8px;letter-spacing:-.01em}
+.prose{max-width:62ch;color:var(--ink-2)}
+.prose p{margin:0 0 16px}
+
+.plan{border-top:1px solid var(--rule)}
+.plan-head{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:end;margin-bottom:64px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
+.step{padding:28px 32px 0 0}
+.step+.step{padding-left:32px;border-left:1px solid var(--rule)}
+.num{font:400 88px/.8 var(--serif);color:var(--v500);display:block;margin-bottom:24px}
+.step p{color:var(--ink-2);margin:0 0 20px;font-size:17px}
+pre.code{margin:0;background:var(--ink);color:#e9e6f5;border-radius:12px;padding:18px 20px;font-size:13.5px;line-height:1.65;overflow-x:auto}
+pre.code .c{color:#8f8aa6}
+pre.code .s{color:#c9c2ff}
+pre.code .h{color:#9fe0bd}
+.step pre.code{white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;font-size:13px;padding-left:20px;text-indent:0}
+.langs{font:400 14px/1.9 var(--mono);color:var(--ink-2)}
+
+.runtime{background:var(--ink);color:#ece9f4}
+.runtime h2{color:#fbf9f4}
+.runtime h2 em{color:var(--v300)}
+.runtime .kicker{color:#9a95b0}
+.runtime .prose{color:#c4c0d4}
+.rt-grid{display:grid;grid-template-columns:6fr 6fr;gap:80px;align-items:start}
+.stakes{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#2e2b3d;border-radius:14px;overflow:hidden;margin-top:40px}
+.stakes div{background:#1c1a27;padding:22px 24px}
+.stakes b{display:block;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.stakes .bad b{color:#f0a184}.stakes .good b{color:#93d9b2}
+.stakes p{margin:0;font-size:16px;color:#d6d2e3}
+.runtime pre.code{background:#0f0e16;border:1px solid #2e2b3d;font-size:15px;padding:24px 26px}
+.stores{margin-top:48px;border-top:1px solid #2e2b3d;padding-top:28px}
+.stores p{margin:0 0 14px;color:#c4c0d4;font-size:16px}
+.stores ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.stores li{font:400 14px/1 var(--mono);border:1px solid #3a3650;border-radius:99px;padding:9px 14px;color:#ece9f4}
+
+.fit-grid{display:grid;grid-template-columns:5fr 7fr;gap:80px}
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:40px}
+.dd ul{list-style:none;margin:0;padding:0}
+.dd li{padding:12px 0;border-top:1px solid var(--rule);font-size:16px;color:var(--ink-2);display:flex;gap:10px}
+.dd li::before{font:500 14px/1.6 var(--mono);flex:none}
+.dd .yes li::before{content:"+";color:var(--allow)}
+.dd .no li::before{content:"–";color:var(--deny)}
+.dd h3{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:500;margin-bottom:12px}
+table.cmp{width:100%;border-collapse:collapse;font-size:16px}
+table.cmp caption{text-align:left;font:500 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding-bottom:16px}
+table.cmp th,table.cmp td{text-align:left;padding:16px 16px 16px 0;border-top:1px solid var(--rule);vertical-align:top}
+table.cmp thead th{border-top:1px solid var(--ink);font:600 15px/1.3 var(--sans)}
+table.cmp tbody th{font-weight:400;color:var(--ink-3);font-size:14px;width:28%}
+table.cmp td:nth-child(2){color:var(--ink)}
+table.cmp td:nth-child(3){color:var(--ink-2)}
+.models{margin-top:56px;font:400 clamp(1.6rem,2.6vw,2.25rem)/1.35 var(--serif);color:var(--ink-3)}
+.models span{color:var(--ink)}
+.models a{color:var(--v500)}
+
+.proof{border-top:1px solid var(--rule);padding:96px 0}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);margin-top:48px}
+.facts div{padding:24px 24px 0 0}
+.facts div+div{padding-left:24px;border-left:1px solid var(--rule)}
+.facts b{display:block;font:400 44px/1 var(--serif);letter-spacing:-.01em;margin-bottom:10px}
+.facts span{font-size:15px;color:var(--ink-2)}
+.marks{display:flex;flex-wrap:wrap;align-items:center;gap:28px 48px;margin-top:64px}
+.marks img{height:30px;width:auto;filter:grayscale(1) contrast(1.1);opacity:.62;mix-blend-mode:multiply;transition:opacity .3s var(--ease),filter .3s var(--ease)}
+.marks img:hover{opacity:1;filter:none}
+.marks img.t{height:40px}
+.src{font-size:14px;color:var(--ink-3);margin-top:28px}
+
+.final{background:var(--paper-2);text-align:left}
+.final .wrap{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:end}
+.final h2{font-size:clamp(3rem,7vw,6.5rem);margin:0}
+.final .install{margin-top:28px}
+
+footer{padding:56px 0 48px;font-size:14px;color:var(--ink-3)}
+footer .cols{display:flex;gap:48px;flex-wrap:wrap;align-items:flex-start;padding-bottom:32px;border-bottom:1px solid var(--rule)}
+footer .cols a{color:var(--ink-2);text-decoration:none;display:block;margin:4px 0}
+footer .cols a:hover{color:var(--v500)}
+footer .inc{display:flex;gap:20px;align-items:center;padding-top:28px}
+footer .inc img{height:30px;width:auto;opacity:.8}
+footer p{margin:0;max-width:90ch;line-height:1.55}
+.unofficial{margin-top:20px;font-size:13px}
+
+/* load choreography */
+@media (prefers-reduced-motion:no-preference){
+  .js h1 .ln>span{transform:translateY(105%);animation:rise .9s var(--ease) forwards}
+  .js h1 .ln:nth-child(2)>span{animation-delay:.08s}
+  .js h1 .ln:nth-child(3)>span{animation-delay:.16s}
+  .js .fade{opacity:0;transform:translateY(12px);animation:rise .8s var(--ease) forwards}
+  .js .d1{animation-delay:.3s}.js .d2{animation-delay:.42s}.js .d3{animation-delay:.54s}
+  .js .ledger{opacity:0;transform:translateY(20px);animation:rise 1s var(--ease) .25s forwards}
+  .js .rows li{opacity:0;animation:rise .6s var(--ease) forwards}
+  .js .rows li:nth-child(1){animation-delay:.55s}.js .rows li:nth-child(2){animation-delay:.6s}.js .rows li:nth-child(3){animation-delay:.65s}.js .rows li:nth-child(4){animation-delay:.7s}.js .rows li:nth-child(5){animation-delay:.8s}
+  @keyframes rise{to{transform:none;opacity:1}}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* responsive */
+@media (max-width:1080px){
+  .hero .wrap,.plan-head,.rt-grid,.fit-grid,.final .wrap{grid-template-columns:minmax(0,1fr);gap:48px}
+  .hero .wrap>*,.rt-grid>*,.fit-grid>*{min-width:0}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .step,.step+.step{padding:28px 0;border-left:0;border-top:1px solid var(--rule)}
+  .step:first-child{border-top:0}
+  .facts{grid-template-columns:1fr 1fr}
+  .facts div:nth-child(3){padding-left:0;border-left:0}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .wrap{padding:0 20px}
+  header.top .wrap{height:60px;gap:12px}
+  nav.main a:not(.btn){display:none}
+  .brand small{display:none}
+  .hero .wrap{padding-top:28px;padding-bottom:56px;gap:32px}
+  h1{font-size:3.25rem;margin-bottom:18px}
+  .eyebrow{font-size:11px;margin-bottom:18px}
+  .hero .install{display:none}
+  .hero .cta-row{margin-bottom:0}
+  .hero .tlink{font-size:16px}
+  .lede{font-size:17px;margin-bottom:24px}
+  .cta-row{gap:18px;margin-bottom:32px}
+  section{padding:80px 0}
+  .ledger{font-size:13px}
+  .matcher{font-size:12.5px;margin:0 14px 12px}
+  .rows{padding:0 4px 8px}
+  .lg-file,.lg-hint{padding-left:16px;padding-right:16px}
+  .query{padding:16px}
+  .q-line{font-size:14px}
+  .sel select{font-size:14px}
+  .pill{font-size:34px}
+  .dd{grid-template-columns:1fr}
+  .stakes{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr 1fr}
+  .facts b{font-size:36px}
+  .marks{gap:22px 32px}
+  .marks img{height:24px}.marks img.t{height:32px}
+  table.cmp{font-size:14px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://casbin.apache.org/"><img src="assets/casbin.svg" alt="" width="30" height="32">Apache Casbin <small>Incubating</small></a>
+    <nav class="main" aria-label="Main">
+      <a href="https://casbin.apache.org/docs/overview">Docs</a>
+      <a href="https://casbin.apache.org/docs/supported-models">Models</a>
+      <a href="https://editor.casbin.org/">Editor</a>
+      <a href="https://github.com/apache/casbin">GitHub</a>
+      <a class="btn sm" href="https://casbin.apache.org/docs/get-started">Get started</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow fade"><i></i>Open-source authorization library</p>
+      <h1><span class="ln"><span>Permissions</span></span><span class="ln"><span>are <em>rows</em>,</span></span><span class="ln"><span>not code.</span></span></h1>
+      <p class="lede fade d1">Write the access rule once. Keep the grants as rows in your own database. <strong>Check them with one call</strong> — the same way in Go, Java, Node.js, Python, .NET, Rust and more.</p>
+      <div class="cta-row fade d2">
+        <a class="btn" href="https://casbin.apache.org/docs/get-started">Get started <span class="arr" aria-hidden="true">→</span></a>
+        <a class="tlink" href="https://editor.casbin.org/">or try it in the online editor</a>
+      </div>
+      <div class="install fade d3" data-install>
+        <div class="tabs" role="group" aria-label="Language">
+          <button type="button" aria-pressed="true" data-cmd="go get github.com/casbin/casbin/v3">Go</button>
+          <button type="button" aria-pressed="false" data-cmd="npm install casbin --save">Node.js</button>
+          <button type="button" aria-pressed="false" data-cmd="pip install casbin">Python</button>
+          <button type="button" aria-pressed="false" data-cmd="dotnet add package Casbin.NET">.NET</button>
+          <button type="button" aria-pressed="false" data-cmd="cargo add casbin">Rust</button>
+          <button type="button" aria-pressed="false" data-cmd="composer require casbin/casbin">PHP</button>
+          <button type="button" aria-pressed="false" data-cmd="luarocks install casbin">Lua</button>
+        </div>
+        <div class="cmd"><code>go get github.com/casbin/casbin/v3</code><button class="copy" type="button">Copy</button></div>
+      </div>
+    </div>
+
+    <div class="ledger" id="ledger" aria-label="Live example: Casbin RBAC model and policy">
+      <div class="lg-file"><span><b>model.conf</b> · matchers</span><span>RBAC</span></div>
+      <div class="matcher"><span class="k">m =</span> g(r.sub, p.sub) &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</div>
+      <div class="lg-file"><span><b>policy.csv</b> · rows</span><span>click to switch off</span></div>
+      <ul class="rows">
+        <li><button class="row" type="button" aria-pressed="true" data-r="p,alice,data1,read"><span class="sw" aria-hidden="true"></span><span class="txt"><span class="p">p,</span> alice, data1, read</span><span class="tag">grants</span></button></li>
+        <li><button class="row" type="button" aria-pressed="true" data-r="p,bob,data2,write"><span class="sw" aria-hidden="true"></span><span class="txt"><span class="p">p,</span> bob, data2, write</span><span class="tag">grants</span></button></li>
+        <li><button class="row" type="button" aria-pressed="true" data-r="p,data2_admin,data2,read"><span class="sw" aria-hidden="true"></span><span class="txt"><span class="p">p,</span> data2_admin, data2, read</span><span class="tag">grants</span></button></li>
+        <li><button class="row" type="button" aria-pressed="true" data-r="p,data2_admin,data2,write"><span class="sw" aria-hidden="true"></span><span class="txt"><span class="p">p,</span> data2_admin, data2, write</span><span class="tag">grants</span></button></li>
+        <li><button class="row" type="button" aria-pressed="true" data-r="g,alice,data2_admin"><span class="sw" aria-hidden="true"></span><span class="txt"><span class="p">g,</span> alice, data2_admin</span><span class="tag">role</span></button></li>
+      </ul>
+      <div class="lg-hint"><span>The example from the Casbin README. Switch off <code>g, alice…</code> and watch.</span><button type="button" id="reset">Reset</button></div>
+      <div class="query">
+        <div class="q-line"><span class="fn">e.Enforce(</span>
+          <span class="sel"><select id="q-sub" aria-label="Subject"><option>alice</option><option>bob</option></select></span>,
+          <span class="sel"><select id="q-obj" aria-label="Object"><option>data1</option><option selected>data2</option></select></span>,
+          <span class="sel"><select id="q-act" aria-label="Action"><option selected>read</option><option>write</option></select></span><span class="fn">)</span>
+        </div>
+        <div class="verdict" aria-live="polite">
+          <span class="pill allow" id="pill">true</span>
+          <p class="why" id="why">alice has role <code>data2_admin</code>, which may read <code>data2</code>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="plan" id="plan">
+  <div class="wrap">
+    <div class="plan-head">
+      <div>
+        <p class="kicker">How it works</p>
+        <h2>Three steps. <em>One</em> call.</h2>
+      </div>
+      <p class="prose" style="margin:0">A model file says how a request is matched. A policy says who may do what. An enforcer reads both and answers yes or no. Change the model to move from ACL to RBAC to ABAC; your application code stays the same.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="num">1</span>
+        <h3>Install for your language</h3>
+        <p>Production-ready in Go, Java, Node.js, PHP, Python, .NET, C++ and Rust; also Delphi, Lua, Dart and Elixir. One API across all of them.</p>
+        <pre class="code"><span class="c"># pick one</span>
+go get github.com/casbin/casbin/v3
+npm install casbin --save
+pip install casbin</pre>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <h3>Write the rule once</h3>
+        <p>The model is a short text file. This one is role-based access control.</p>
+        <pre class="code"><span class="h">[request_definition]</span>
+r = sub, obj, act
+<span class="h">[policy_definition]</span>
+p = sub, obj, act
+<span class="h">[role_definition]</span>
+g = _, _
+<span class="h">[policy_effect]</span>
+e = some(where (p.eft == allow))
+<span class="h">[matchers]</span>
+m = g(r.sub, p.sub) &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</pre>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <h3>Ask before you act</h3>
+        <p>Load the model and the policy, then check each request where it happens.</p>
+        <pre class="code">e, _ := casbin.NewEnforcer(
+  <span class="s">"model.conf"</span>, <span class="s">"policy.csv"</span>)
+
+ok, _ := e.Enforce(
+  <span class="s">"alice"</span>, <span class="s">"data1"</span>, <span class="s">"read"</span>)
+<span class="c">// ok == true</span></pre>
+        <p style="margin-top:20px"><a href="https://casbin.apache.org/docs/get-started">Read the full guide →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="runtime">
+  <div class="wrap rt-grid">
+    <div>
+      <p class="kicker">At runtime</p>
+      <h2>Change who can do what <em>without a deploy.</em></h2>
+      <p class="prose">Every app grows an admin screen. With Casbin, granting a role is an API call that writes a row, and the next check sees it. No new release, no hunt through handlers for the right <code>if</code>.</p>
+      <div class="stakes">
+        <div class="bad"><b>Hard-coded</b><p>Each permission change is a code change, a review and a release.</p></div>
+        <div class="good"><b>With Casbin</b><p>An admin adds a row. The app enforces it on the next request.</p></div>
+      </div>
+    </div>
+    <div>
+      <pre class="code"><span class="c">// give bob the editor role</span>
+e.AddRoleForUser(<span class="s">"bob"</span>, <span class="s">"editor"</span>)
+
+<span class="c">// let editors write comments</span>
+e.AddPolicy(<span class="s">"editor"</span>, <span class="s">"comment"</span>, <span class="s">"write"</span>)
+
+e.Enforce(<span class="s">"bob"</span>, <span class="s">"comment"</span>, <span class="s">"write"</span>)
+<span class="c">// true</span></pre>
+      <div class="stores">
+        <p>Rows live where your data already lives, through adapters:</p>
+        <ul>
+          <li>MySQL</li><li>Postgres</li><li>Oracle</li><li>MongoDB</li><li>Redis</li><li>Cassandra</li><li>AWS S3</li><li>files</li><li><a href="https://casbin.apache.org/docs/adapters" style="color:var(--v300)">all adapters →</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fit">
+  <div class="wrap fit-grid">
+    <div>
+      <p class="kicker">Is it the right tool?</p>
+      <h2>Authorization, <em>only.</em></h2>
+      <p class="prose">Casbin decides what a known user may do. It leaves login, passwords and your user list to the systems you already have.</p>
+      <div class="dd">
+        <div class="yes"><h3>Casbin does</h3><ul>
+          <li><span>Enforce allow and deny on {subject, object, action}</span></li>
+          <li>Store models and policies</li>
+          <li>Handle user–role and role–role hierarchies</li>
+          <li><span>Match patterns such as <code>/foo/*</code></span></li>
+        </ul></div>
+        <div class="no"><h3>Casbin does not</h3><ul>
+          <li>Authenticate users or check passwords</li>
+          <li>Manage your list of users or roles</li>
+        </ul></div>
+      </div>
+    </div>
+    <div>
+      <table class="cmp">
+        <caption>Casbin and OPA, side by side</caption>
+        <thead><tr><th scope="col"></th><th scope="col">Casbin</th><th scope="col">OPA</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Scope</th><td>Access control inside applications</td><td>General-purpose policy for any JSON input</td></tr>
+          <tr><th scope="row">Rules are</th><td>A short model file plus policy rows</td><td>Programs in the Rego language</td></tr>
+          <tr><th scope="row">Runs as</th><td>A library in your process</td><td>Usually a sidecar or daemon over HTTP</td></tr>
+          <tr><th scope="row">Changing permissions</th><td>Add or remove a row via the API</td><td>Change data or publish a new bundle</td></tr>
+          <tr><th scope="row">Usually edited by</th><td>App administrators, through a UI or API</td><td>Engineers, through code review</td></tr>
+        </tbody>
+      </table>
+      <p class="src">Summarised from <a href="https://casbin.apache.org/docs/casbin-vs-opa">Casbin vs. OPA</a>. Also compared: <a href="https://casbin.apache.org/docs/casbin-vs-openfga">OpenFGA</a>, <a href="https://casbin.apache.org/docs/casbin-vs-cedar">Cedar</a>, <a href="https://casbin.apache.org/docs/casbin-vs-casl">CASL</a>.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="models">One engine, many models: <span>ACL</span> · <span>RBAC</span> · <span>RBAC with domains</span> · <span>ABAC</span> · <span>ReBAC</span> · <span>PBAC</span> · <span>BLP</span> · <span>Biba</span> · <span>OrBAC</span> · <span>UCON</span> — <a href="https://casbin.apache.org/docs/supported-models">choose a model</a></p>
+  </div>
+</section>
+
+<section class="proof">
+  <div class="wrap">
+    <p class="kicker">Open and governed in the open</p>
+    <h2>Built at the <em>Apache</em> Software Foundation.</h2>
+    <div class="facts">
+      <div><b>Apache-2.0</b><span>Licensed, free to use and modify</span></div>
+      <div><b>Passing</b><span>OpenSSF Best Practices badge</span></div>
+      <div><b>20.5k</b><span>GitHub stars on the Go library</span></div>
+      <div><b>12</b><span>language implementations</span></div>
+    </div>
+    <div class="marks" aria-label="Some organisations on Casbin's adopters list">
+      <img src="assets/nvidia.svg" alt="NVIDIA" class="t" width="54" height="40">
+      <img src="assets/cisco.png" alt="Cisco" width="57" height="30">
+      <img src="assets/intel.png" alt="Intel" width="45" height="30">
+      <img src="assets/redhat.png" alt="Red Hat" class="t" width="34" height="40">
+      <img src="assets/ibm.png" alt="IBM" width="79" height="30">
+      <img src="assets/docker.png" alt="Docker" class="t" width="48" height="40">
+      <img src="assets/microsoft.png" alt="Microsoft" style="height:42px" width="30" height="40">
+      <img src="assets/alibaba.png" alt="Alibaba Group" style="height:30px" width="67" height="30">
+      <img src="assets/tencent.png" alt="Tencent" style="height:22px" width="170" height="30">
+      <img src="assets/siemens.png" alt="Siemens" style="height:17px" width="188" height="30">
+      <img src="assets/honeywell.png" alt="Honeywell" style="height:20px" width="157" height="30">
+    </div>
+    <p class="src">Marks from the “Who’s using Apache Casbin?” list on casbin.apache.org. Star count as shown on that site. <a href="https://casbin.apache.org/docs/adopters">See all adopters →</a></p>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Add your <em>first row.</em></h2>
+    <div>
+      <a class="btn" href="https://casbin.apache.org/docs/get-started">Get started <span class="arr" aria-hidden="true">→</span></a>
+      <div class="install" data-install>
+        <div class="tabs" role="group" aria-label="Language">
+          <button type="button" aria-pressed="true" data-cmd="go get github.com/casbin/casbin/v3">Go</button>
+          <button type="button" aria-pressed="false" data-cmd="npm install casbin --save">Node.js</button>
+          <button type="button" aria-pressed="false" data-cmd="pip install casbin">Python</button>
+          <button type="button" aria-pressed="false" data-cmd="dotnet add package Casbin.NET">.NET</button>
+          <button type="button" aria-pressed="false" data-cmd="cargo add casbin">Rust</button>
+        </div>
+        <div class="cmd"><code>go get github.com/casbin/casbin/v3</code><button class="copy" type="button">Copy</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><a href="https://casbin.apache.org/docs/overview">Docs</a><a href="https://casbin.apache.org/docs/get-started">Get started</a><a href="https://casbin.apache.org/docs/management-api">Management API</a><a href="https://casbin.apache.org/docs/rbac-api">RBAC API</a></div>
+      <div><a href="https://discord.gg/S5UjpzGZjN">Discord</a><a href="https://stackoverflow.com/search?q=casbin">Stack Overflow</a><a href="https://groups.google.com/g/casbin">Google Groups</a></div>
+      <div><a href="https://github.com/apache/casbin">GitHub</a><a href="https://casbin.apache.org/blog">Blog</a><a href="https://casbin.apache.org/docs/privacy-policy">Privacy Policy</a></div>
+    </div>
+    <div class="inc">
+      <img src="assets/incubator_feather_egg_logo_sm.png" alt="Apache Incubator" width="119" height="30">
+      <p>Apache Casbin is an effort undergoing incubation at The Apache Software Foundation (ASF), sponsored by the Apache Incubator. Incubation status is not necessarily a reflection of the completeness or stability of the code. Apache, the names of Apache projects, and the feather logo are trademarks of the Apache Software Foundation.</p>
+    </div>
+    <p class="unofficial">Unofficial design concept. Not affiliated with the Apache Software Foundation or the Apache Casbin project.</p>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  // install tabs + copy
+  document.querySelectorAll('[data-install]').forEach(function(box){
+    var code=box.querySelector('code'),copy=box.querySelector('.copy');
+    box.querySelectorAll('.tabs button').forEach(function(b){
+      b.addEventListener('click',function(){
+        box.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+        b.setAttribute('aria-pressed','true');code.textContent=b.dataset.cmd;copy.textContent='Copy';
+      });
+    });
+    copy.setAttribute('aria-live','polite');
+    copy.addEventListener('click',function(){
+      var t=code.textContent;
+      (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){copy.textContent='Copied'},function(){copy.textContent='Select ↑'});
+      setTimeout(function(){copy.textContent='Copy'},1600);
+    });
+  });
+
+  // live ledger: the README RBAC example, evaluated in the page
+  var rows=[].slice.call(document.querySelectorAll('.row'));
+  var sub=document.getElementById('q-sub'),obj=document.getElementById('q-obj'),act=document.getElementById('q-act');
+  var pill=document.getElementById('pill'),why=document.getElementById('why');
+  function active(){return rows.filter(function(r){return r.getAttribute('aria-pressed')==='true'}).map(function(r){return {el:r,f:r.dataset.r.split(',')}})}
+  function evaluate(){
+    var A=active(),s=sub.value,o=obj.value,a=act.value,hit=null,via=null;
+    rows.forEach(function(r){r.classList.remove('hit')});
+    A.filter(function(x){return x.f[0]==='p'}).some(function(p){
+      if(p.f[2]!==o||p.f[3]!==a)return false;
+      if(p.f[1]===s){hit=p;return true}
+      var g=A.filter(function(x){return x.f[0]==='g'&&x.f[1]===s&&x.f[2]===p.f[1]})[0];
+      if(g){hit=p;via=g;return true}
+      return false;
+    });
+    var ok=!!hit,c=function(t){return '<code>'+t+'</code>'};
+    if(ok){hit.el.classList.add('hit');if(via)via.el.classList.add('hit')}
+    var prev=pill.textContent;
+    pill.textContent=ok?'true':'false';pill.className='pill '+(ok?'allow':'deny');
+    if(prev!==pill.textContent){void pill.offsetWidth;pill.classList.add('flip')}
+    why.innerHTML=ok?(via?s+' has role '+c(hit.f[1])+', which may '+a+' '+c(o)+'.':'A row grants '+s+' '+c(a)+' on '+c(o)+'.')
+                    :'No active row lets '+s+' '+a+' '+c(o)+'. Default is deny.';
+  }
+  rows.forEach(function(r){r.addEventListener('click',function(){r.setAttribute('aria-pressed',r.getAttribute('aria-pressed')==='true'?'false':'true');evaluate()})});
+  [sub,obj,act].forEach(function(x){x.addEventListener('change',evaluate)});
+  document.getElementById('reset').addEventListener('click',function(){rows.forEach(function(r){r.setAttribute('aria-pressed','true')});sub.value='alice';obj.value='data2';act.value='read';evaluate()});
+  evaluate();
+})();
+</script>
+</body>
+</html>

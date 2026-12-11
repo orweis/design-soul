@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQLite — a complete SQL database in one ordinary file</title>
+<meta name="description" content="SQLite is a small, fast, self-contained, high-reliability SQL database engine in a single file. Public domain. Latest release 3.55.0.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f3ec; --paper-2:#ece6da; --ink:#14212b; --ink-2:#4a5862; --ink-3:#6b7880;
+  --rule:rgba(20,33,43,.14); --navy:#044a64; --navy-2:#03384c; --blue:#0f80cc; --sky:#97d9f6;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:64px;--s8:96px;--s9:128px;
+  --display:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 var(--sans);text-rendering:optimizeLegibility}
+::selection{background:var(--sky);color:var(--ink)}
+a{color:var(--navy);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--s6)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+header.top{border-bottom:1px solid var(--rule)}
+.bar{display:flex;align-items:center;gap:var(--s5);height:84px}
+.logo img{display:block;height:52px;width:auto;mix-blend-mode:multiply}
+nav.main ul{display:flex;gap:var(--s4);list-style:none;margin:0;padding:0}
+nav.main a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:500}
+nav.main a:hover{color:var(--navy);text-decoration:underline}
+form.search{margin-left:auto;display:flex;align-items:center;border:1px solid var(--rule);border-radius:8px;background:#fbf9f4;height:40px}
+form.search input{border:0;background:transparent;font:400 15px var(--sans);color:var(--ink);padding:0 var(--s3);width:220px;height:100%}
+form.search input::placeholder{color:var(--ink-3)}
+form.search button{border:0;background:transparent;font:500 14px var(--sans);color:var(--navy);padding:0 var(--s3);height:100%;border-left:1px solid var(--rule);cursor:pointer}
+
+/* hero */
+.hero{padding:var(--s8) 0 var(--s7)}
+.kicker{font:500 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin:0 0 var(--s4)}
+h1.tag{font-family:var(--display);font-weight:600;font-optical-sizing:auto;font-size:clamp(60px,10.6vw,160px);line-height:.92;letter-spacing:-.035em;margin:0;color:var(--ink)}
+h1.tag .w{display:inline-block}
+h1.tag em{display:block;font-style:italic;font-weight:400;color:var(--blue);letter-spacing:-.03em;margin-top:.06em}
+.hero-low{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s7);margin-top:var(--s7);align-items:end}
+.lede{font-size:24px;line-height:1.45;max-width:30ch;margin:0 0 var(--s5);color:var(--ink)}
+.lede strong{font-weight:600}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4) var(--s5)}
+.btn{display:inline-flex;align-items:baseline;gap:10px;background:var(--navy);color:#fbf9f4;text-decoration:none;font:600 18px/1 var(--sans);padding:20px 28px;border-radius:10px;box-shadow:0 1px 2px rgba(20,33,43,.12),0 6px 18px rgba(4,74,100,.18);transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .18s var(--ease)}
+.btn small{font-weight:400;font-size:14px;opacity:.8}
+.btn:hover{background:var(--navy-2);color:#fff;transform:translateY(-1px);box-shadow:0 1px 2px rgba(20,33,43,.12),0 12px 28px rgba(4,74,100,.24)}
+.tlink{font-weight:500;font-size:17px;color:var(--navy)}
+.after{margin:var(--s3) 0 0;font-size:15px;color:var(--ink-2)}
+.facts{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.facts li{display:flex;justify-content:space-between;gap:var(--s4);padding:14px 0;border-bottom:1px solid var(--rule);font-size:16px}
+.facts b{font-weight:500;color:var(--ink-2)}
+.facts span{text-align:right}
+
+/* reach strip */
+.reach{background:var(--ink);color:#e9eef1;padding:var(--s5) 0}
+.reach p{margin:0;font-size:17px;line-height:1.5;display:flex;flex-wrap:wrap;gap:6px 0;align-items:baseline}
+.reach .lab{font:500 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--sky);margin-right:var(--s4)}
+.reach .i{white-space:nowrap}
+.reach .i:not(:last-child)::after{content:"·";color:#6f8796;margin:0 12px}
+.reach a{color:var(--sky)}
+
+/* sections */
+section.s{padding:var(--s9) 0}
+.eyebrow{font:500 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin:0 0 var(--s3)}
+h2{font-family:var(--display);font-weight:600;font-size:clamp(36px,4.4vw,60px);line-height:1.04;letter-spacing:-.025em;margin:0 0 var(--s4);max-width:18ch}
+h3{font:600 20px/1.3 var(--sans);margin:0 0 var(--s2)}
+p.body{max-width:58ch;color:var(--ink-2);margin:0 0 var(--s4)}
+.more{font-weight:500;font-size:16px}
+
+/* plan */
+.plan{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s8);align-items:start}
+.quote{font-family:var(--display);font-style:italic;font-weight:400;font-size:28px;line-height:1.3;margin:var(--s5) 0 var(--s3);max-width:24ch;color:var(--ink)}
+.quote code{font-family:var(--mono);font-style:normal;font-size:.8em;background:var(--paper-2);padding:2px 6px;border-radius:4px}
+.cite{font-size:14px;color:var(--ink-3)}
+ol.steps{list-style:none;counter-reset:st;margin:0 0 var(--s5);padding:0}
+ol.steps li{counter-increment:st;display:grid;grid-template-columns:56px 1fr;gap:var(--s3);padding:var(--s4) 0;border-top:1px solid var(--rule)}
+ol.steps li::before{content:"0" counter(st);font:400 15px/1.7 var(--mono);color:var(--blue)}
+ol.steps p{margin:0;color:var(--ink-2);font-size:17px}
+.code{background:var(--ink);color:#dce6ec;border-radius:14px;padding:var(--s4) var(--s5);font:400 15px/1.75 var(--mono);box-shadow:0 1px 2px rgba(20,33,43,.1),0 18px 40px rgba(20,33,43,.16);overflow-x:auto}
+.code .p{color:#6f8796;user-select:none}
+.code .k{color:var(--sky)}
+.code .c{color:#7d93a1}
+.code .o{color:#b9c8d1}
+.code-cap{font-size:14px;color:var(--ink-3);margin:var(--s2) 0 0}
+
+/* tested */
+.tested{background:var(--paper-2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.tested-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:var(--s8);align-items:center}
+.big{font-family:var(--display);font-weight:600;font-size:clamp(96px,13vw,190px);line-height:.85;letter-spacing:-.05em;margin:0 0 var(--s4);color:var(--ink)}
+.big span{font-family:var(--sans);font-weight:400;color:var(--blue);font-size:.42em;letter-spacing:0;margin-left:.06em;vertical-align:.35em}
+.legend{display:flex;flex-direction:column;gap:var(--s2);margin:var(--s4) 0 0;padding:0;list-style:none;font-size:15px;color:var(--ink-2)}
+.legend li{display:flex;align-items:center;gap:12px}
+.sw{width:14px;height:14px;border-radius:3px;flex:none}
+.sw.lib{background:var(--blue);box-shadow:0 0 0 3px rgba(15,128,204,.25)}
+.sw.tst{background:var(--ink)}
+.gridfig{position:relative;margin:0;width:100%;max-width:620px;margin-left:auto;padding:56px 0 40px}
+.call{position:absolute;font:500 14px/1.2 var(--sans);color:var(--ink)}
+.lib-call{top:0;left:0;padding-left:12px;border-left:2px solid var(--blue);height:48px;padding-top:2px;color:var(--blue)}
+.tst-call{right:0;bottom:0;color:var(--ink-2)}
+.cells{display:grid;grid-template-columns:repeat(30,1fr);gap:5px;width:100%}
+.cells i{display:block;aspect-ratio:1;border-radius:2px;background:var(--ink)}
+.cells i.lib{background:var(--blue);box-shadow:0 0 0 3px rgba(15,128,204,.3)}
+.js .cells i{background:transparent;box-shadow:inset 0 0 0 1px rgba(20,33,43,.35);transition:background-color .45s var(--ease),box-shadow .45s var(--ease)}
+.js .cells.on i{background:var(--ink);box-shadow:none}
+.js .cells i.lib,.js .cells.on i.lib{background:var(--blue);box-shadow:0 0 0 3px rgba(15,128,204,.3)}
+.proofs{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s5);margin-top:var(--s7);padding-top:var(--s5);border-top:1px solid var(--ink)}
+.proofs p{margin:0;font-size:16px;color:var(--ink-2)}
+.proofs h3{font-size:17px}
+.src{font-size:13px;color:var(--ink-3);margin-top:var(--s4)}
+
+/* fit */
+.fit{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:var(--s6);border-top:1px solid var(--ink)}
+.fit > div{padding:var(--s5) var(--s5) var(--s5) 0}
+.fit > div + div{padding-left:var(--s5);border-left:1px solid var(--rule)}
+.fit ul{list-style:none;margin:var(--s3) 0 0;padding:0;columns:2;column-gap:var(--s5)}
+.fit li{padding:6px 0;font-size:16px;break-inside:avoid;color:var(--ink)}
+.fit .no li{color:var(--ink-2)}
+.fit h3 small{display:block;font-weight:400;font-size:15px;color:var(--ink-3);margin-top:4px}
+.rule-of-thumb{margin-top:var(--s5);font-family:var(--display);font-size:26px;line-height:1.35;max-width:40ch}
+.rule-of-thumb b{font-weight:600}
+
+/* lasting */
+.last{background:var(--navy);color:#e6f1f6}
+.last h2{color:#fff}
+.last .eyebrow{color:var(--sky)}
+.last-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s6);margin-top:var(--s6)}
+.last-grid .n{font-family:var(--display);font-weight:600;font-size:64px;line-height:1;letter-spacing:-.03em;color:#fff;margin:0 0 var(--s3)}
+.last-grid .n em{font-weight:400;color:var(--sky)}
+.last-grid p{margin:0;color:#bcd3de;font-size:16px;max-width:34ch}
+.last a{color:var(--sky)}
+
+/* docs */
+.docs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s5);margin-top:var(--s6);border-top:1px solid var(--ink);padding-top:var(--s5)}
+.docs-grid h3{font:500 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0 0 var(--s3)}
+.docs-grid ul{list-style:none;margin:0;padding:0}
+.docs-grid li{padding:5px 0;font-size:16px}
+.docs-grid a{text-decoration:none}
+.docs-grid a:hover{text-decoration:underline}
+
+/* support */
+.support{border-top:1px solid var(--rule);padding:var(--s7) 0}
+.support-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s7);align-items:center}
+.sponsors{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s5);align-items:center}
+.sponsors img{display:block;max-width:100%;height:auto;max-height:44px;margin:0 auto;filter:grayscale(1) contrast(1.1);opacity:.85;mix-blend-mode:multiply;transition:filter .2s var(--ease),opacity .2s var(--ease)}
+.sponsors a:hover img{filter:none;opacity:1}
+.support p{margin:0 0 var(--s3);color:var(--ink-2);font-size:16px;max-width:46ch}
+.support .links{display:flex;gap:var(--s4);flex-wrap:wrap;font-weight:500;font-size:16px}
+
+footer{border-top:1px solid var(--rule);padding:var(--s5) 0 var(--s6);font-size:14px;color:var(--ink-3)}
+footer .wrap{display:flex;justify-content:space-between;gap:var(--s4);flex-wrap:wrap}
+footer a{color:var(--ink-2)}
+
+/* load choreography */
+@keyframes rise{from{opacity:0;transform:translateY(.35em)}to{opacity:1;transform:none}}
+.js h1.tag .w,.js h1.tag em{animation:rise .9s var(--ease) both}
+.js h1.tag .w:nth-child(2){animation-delay:.08s}
+.js h1.tag .w:nth-child(3){animation-delay:.16s}
+.js h1.tag em{animation-delay:.32s}
+.js .hero-low{animation:rise .9s var(--ease) .45s both}
+@media (prefers-reduced-motion:reduce){
+  .js h1.tag .w,.js h1.tag em,.js .hero-low{animation:none}
+  .js .cells i{transition:none}
+  .btn,.sponsors img{transition:none}
+}
+
+/* responsive */
+@media (max-width:1100px){
+  nav.main ul{gap:var(--s3)}
+  form.search input{width:150px}
+  .proofs{grid-template-columns:repeat(2,1fr)}
+  .docs-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .wrap{padding:0 var(--s4)}
+  .bar{height:auto;flex-wrap:wrap;gap:12px var(--s3);padding:12px var(--s4) 8px}
+  .logo img{height:40px}
+  form.search{order:2;margin-left:auto}
+  form.search input{width:120px}
+  nav.main{order:3;width:100%;overflow-x:auto}
+  nav.main ul{gap:var(--s4);padding-bottom:4px}
+  .hero{padding:var(--s6) 0 var(--s6)}
+  h1.tag{font-size:clamp(52px,15.5vw,120px)}
+  .hero-low,.plan,.tested-grid,.support-grid{grid-template-columns:1fr;gap:var(--s6)}
+  .lede{font-size:21px}
+  section.s{padding:var(--s8) 0}
+  .cells{grid-template-columns:repeat(20,1fr);gap:4px}
+  .gridfig{margin:0}
+  .fit{grid-template-columns:1fr}
+  .fit > div + div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
+  .last-grid{grid-template-columns:1fr;gap:var(--s5)}
+  .sponsors{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:480px){
+  .proofs,.docs-grid{grid-template-columns:1fr}
+  .fit ul{columns:1}
+  .btn{width:100%;justify-content:center}
+  .btn small{display:none}
+  .kicker{letter-spacing:.08em}
+  .logo img{height:36px}
+  form.search{height:36px}
+  .reach .i:not(:last-child)::after{margin:0 8px}
+}
+</style>
+<script>document.documentElement.className+=' js'</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="https://sqlite.org/index.html" aria-label="SQLite home"><img src="assets/sqlite370_banner.svg" alt="SQLite" width="116" height="52"></a>
+    <nav class="main" aria-label="Main">
+      <ul>
+        <li><a href="https://sqlite.org/about.html">About</a></li>
+        <li><a href="https://sqlite.org/docs.html">Documentation</a></li>
+        <li><a href="https://sqlite.org/download.html">Download</a></li>
+        <li><a href="https://sqlite.org/copyright.html">License</a></li>
+        <li><a href="https://sqlite.org/support.html">Support</a></li>
+        <li><a href="https://sqlite.org/prosupport.html">Purchase</a></li>
+      </ul>
+    </nav>
+    <form class="search" method="GET" action="https://sqlite.org/search" role="search">
+      <label class="sr" for="q">Search the SQLite docs</label>
+      <input id="q" type="search" name="q" placeholder="Search">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">SQLite — the embedded SQL database engine</p>
+    <h1 class="tag"><span class="w">Small.</span> <span class="w">Fast.</span> <span class="w">Reliable.</span> <em>Choose any three.</em></h1>
+    <div class="hero-low">
+      <div>
+        <p class="lede"><strong>A complete SQL database in one ordinary file.</strong> No server to run, nothing to configure — a C library under 1&nbsp;MB that reads and writes the file directly.</p>
+        <div class="cta-row">
+          <a class="btn" href="https://sqlite.org/download.html">Download SQLite 3.55.0 <small>source &amp; binaries</small></a>
+          <a class="tlink" href="https://sqlite.org/whentouse.html">Is SQLite right for my project? →</a>
+        </div>
+        <p class="after">Then follow the <a href="https://sqlite.org/quickstart.html">quick start</a>, or <a href="https://sqlite.org/fiddle">try SQLite in your browser</a> first.</p>
+      </div>
+      <ul class="facts" aria-label="At a glance">
+        <li><b>Latest release</b><span><a href="https://sqlite.org/releaselog/3_55_0.html">3.55.0</a> · 2026-12-07</span></li>
+        <li><b>License</b><span>Public domain, free for any use</span></li>
+        <li><b>Library size</b><span>Under 1&nbsp;MB, all features on</span></li>
+        <li><b>Long-term support</b><span>Planned through 2050</span></li>
+        <li><b>Older versions</b><span><a href="https://sqlite.org/chronology.html">Prior releases</a></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="reach">
+  <div class="wrap">
+    <p><span class="lab">Already inside</span><span class="i">every Android device</span><span class="i">every iPhone</span><span class="i">every Mac</span><span class="i">every Windows 10/11 install</span><span class="i">Firefox, Chrome &amp; Safari</span><span class="i">PHP &amp; Python</span><span class="i"><a href="https://sqlite.org/mostdeployed.html">and countless more</a></span></p>
+  </div>
+</div>
+
+<section class="s" aria-labelledby="h-plan">
+  <div class="wrap plan">
+    <div>
+      <p class="eyebrow">How it works</p>
+      <h2 id="h-plan">Your database is just a file.</h2>
+      <p class="body">Tables, indexes, triggers and views all live in one cross-platform disk file. Copy it between 32-bit and 64-bit, big-endian and little-endian machines and it simply opens. Transactions stay ACID even through a crash or a power cut.</p>
+      <p class="quote">“Think of SQLite not as a replacement for Oracle but as a replacement for <code>fopen()</code>.”</p>
+      <p class="cite">— <a href="https://sqlite.org/about.html">About SQLite</a></p>
+    </div>
+    <div>
+      <ol class="steps">
+        <li><div><h3>Get the library</h3><p>Download it, or use the copy your platform already ships. The whole engine compiles from one C file, <code>sqlite3.c</code>.</p></div></li>
+        <li><div><h3>Open a file</h3><p>There is no server and no setup. Opening a file that doesn’t exist yet creates it.</p></div></li>
+        <li><div><h3>Write SQL</h3><p>Full-featured SQL: joins, window functions, JSON functions, full-text search and more.</p></div></li>
+      </ol>
+      <div class="code" role="img" aria-label="Example: open app.db with the sqlite3 command-line tool, create a table, insert a row and select it.">
+<div><span class="p">$ </span>sqlite3 app.db</div>
+<div><span class="p">sqlite&gt; </span><span class="k">CREATE TABLE</span> notes(id <span class="k">INTEGER PRIMARY KEY</span>, body <span class="k">TEXT</span>);</div>
+<div><span class="p">sqlite&gt; </span><span class="k">INSERT INTO</span> notes(body) <span class="k">VALUES</span>(<span class="o">'hello, file'</span>);</div>
+<div><span class="p">sqlite&gt; </span><span class="k">SELECT</span> * <span class="k">FROM</span> notes;</div>
+<div><span class="o">1|hello, file</span></div>
+      </div>
+      <p class="code-cap">Example session with the <a href="https://sqlite.org/cli.html">command-line tool</a>. Bindings exist for <a href="https://sqlite.org/cintro.html">C/C++</a>, <a href="https://sqlite.org/wasm">JavaScript/WASM</a>, <a href="https://sqlite.org/android">Android</a>, <a href="https://system.data.sqlite.org">C#</a> and <a href="https://sqlite.org/tclsqlite.html">Tcl</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s tested" aria-labelledby="h-test">
+  <div class="wrap">
+    <div class="tested-grid">
+      <div>
+        <p class="eyebrow">Aviation-grade testing</p>
+        <p class="big" aria-hidden="true">590<span>×</span></p>
+        <h2 id="h-test">more test code than library code.</h2>
+        <p class="body">SQLite is about 155.8 thousand lines of C. The code that tests it is 92 million lines — 590 times as much. Every machine-code branch is tested in both directions.</p>
+      </div>
+      <figure class="gridfig" aria-hidden="true"><span class="call lib-call">The entire SQLite library</span><div class="cells" id="cells"></div><span class="call tst-call">Everything else: the tests</span></figure>
+    </div>
+    <div class="proofs">
+      <div><h3>100% branch coverage</h3><p>Measured in the as-deployed configuration, across four independently developed test harnesses.</p></div>
+      <div><h3>Crash &amp; power-loss tests</h3><p>Special harnesses simulate system crashes and power failures mid-transaction.</p></div>
+      <div><h3>Out-of-memory &amp; I/O errors</h3><p>SQLite is tested to respond gracefully when memory or the disk fails.</p></div>
+      <div><h3>Open about its bugs</h3><p>Public bug lists and a minute-by-minute <a href="https://www.sqlite.org/src/timeline">history of every change</a>.</p></div>
+    </div>
+    <p class="src">Figures from <a href="https://sqlite.org/testing.html">How SQLite Is Tested</a>, as of version 3.42.0 (2023-05-16).</p>
+  </div>
+</section>
+
+<section class="s" aria-labelledby="h-fit">
+  <div class="wrap">
+    <p class="eyebrow">Choosing a database</p>
+    <h2 id="h-fit">SQLite doesn’t compete with client/server databases.</h2>
+    <p class="body">It solves a different problem: local data storage for one application or device. Here is the project’s own, honest checklist.</p>
+    <div class="fit">
+      <div>
+        <h3>SQLite works well for <small>data that lives next to the code</small></h3>
+        <ul>
+          <li>Embedded devices &amp; IoT</li>
+          <li>Application file formats</li>
+          <li>Low- to medium-traffic websites</li>
+          <li>Data analysis</li>
+          <li>Cache for enterprise data</li>
+          <li>Data transfer &amp; archives</li>
+          <li>Replacing ad hoc disk files</li>
+          <li>Demos, testing &amp; teaching</li>
+        </ul>
+      </div>
+      <div class="no">
+        <h3>A client/server database may work better for <small>data shared across a network</small></h3>
+        <ul>
+          <li>Many concurrent writers</li>
+          <li>Very large datasets</li>
+          <li>High-volume websites</li>
+          <li>Client/server applications</li>
+        </ul>
+      </div>
+    </div>
+    <p class="rule-of-thumb">Many concurrent writers? Big data? Choose client/server. <b>Otherwise, choose SQLite.</b></p>
+    <a class="more" href="https://sqlite.org/whentouse.html">Read “Appropriate Uses for SQLite” →</a>
+  </div>
+</section>
+
+<section class="s last" aria-labelledby="h-last">
+  <div class="wrap">
+    <p class="eyebrow">Built to last</p>
+    <h2 id="h-last">The file you write today should still open decades from now.</h2>
+    <div class="last-grid">
+      <div><p class="n">2050</p><p>The developers plan to support SQLite through the year 2050, keeping the C API and on-disk format fully backwards compatible. <a href="https://sqlite.org/lts.html">Long-term support</a></p></div>
+      <div><p class="n">1 <em>file</em></p><p>Bit-for-bit identical on every platform. SQLite files are a recommended storage format of the US Library of Congress.</p></div>
+      <div><p class="n">$0</p><p>The source code is in the public domain: free to use for any purpose, commercial or private. <a href="https://sqlite.org/copyright.html">License</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" aria-labelledby="h-docs">
+  <div class="wrap">
+    <p class="eyebrow">Documentation</p>
+    <h2 id="h-docs">Common links</h2>
+    <div class="docs-grid">
+      <div><h3>Start</h3><ul>
+        <li><a href="https://sqlite.org/features.html">Features</a></li>
+        <li><a href="https://sqlite.org/whentouse.html">When to use SQLite</a></li>
+        <li><a href="https://sqlite.org/quickstart.html">Getting started</a></li>
+        <li><a href="https://sqlite.org/fiddle">Try it live</a></li>
+        <li><a href="https://sqlite.org/faq.html">FAQ</a></li>
+        <li><a href="https://sqlite.org/quirks.html">Quirks and gotchas</a></li>
+      </ul></div>
+      <div><h3>SQL</h3><ul>
+        <li><a href="https://sqlite.org/lang.html">SQL syntax</a></li>
+        <li><a href="https://sqlite.org/pragma.html#toc">Pragmas</a></li>
+        <li><a href="https://sqlite.org/lang_corefunc.html">SQL functions</a></li>
+        <li><a href="https://sqlite.org/lang_datefunc.html">Date &amp; time functions</a></li>
+        <li><a href="https://sqlite.org/lang_aggfunc.html#aggfunclist">Aggregate functions</a></li>
+        <li><a href="https://sqlite.org/windowfunctions.html#biwinfunc">Window functions</a></li>
+        <li><a href="https://sqlite.org/lang_mathfunc.html">Math functions</a></li>
+        <li><a href="https://sqlite.org/json1.html">JSON functions</a></li>
+      </ul></div>
+      <div><h3>Interfaces</h3><ul>
+        <li><a href="https://sqlite.org/cintro.html">C/C++ introduction</a></li>
+        <li><a href="https://sqlite.org/c3ref/funclist.html">List of C-language APIs</a></li>
+        <li><a href="https://sqlite.org/cli.html">The command-line tool</a></li>
+        <li><a href="https://sqlite.org/wasm">JavaScript/WASM</a></li>
+        <li><a href="https://sqlite.org/android">Android</a></li>
+        <li><a href="https://system.data.sqlite.org">C#</a> · <a href="https://sqlite.org/tclsqlite.html">Tcl</a></li>
+      </ul></div>
+      <div><h3>Project</h3><ul>
+        <li><a href="https://sqlite.org/news.html">News</a></li>
+        <li><a href="https://sqlite.org/chronology.html">Prior releases</a></li>
+        <li><a href="https://www.sqlite.org/src/timeline">Commit history</a></li>
+        <li><a href="https://www.sqlite.org/src/wiki?name=Bug+Reports">Bugs</a></li>
+        <li><a href="https://sqlite.org/src">Source code</a></li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="support" aria-labelledby="h-sup">
+  <div class="wrap support-grid">
+    <div>
+      <h3 id="h-sup">Made possible by sponsors</h3>
+      <p>SQLite is made possible in part by sponsors and <a href="https://sqlite.org/consortium.html">SQLite Consortium</a> members. Professional support and licenses are available from the developers.</p>
+      <div class="links"><a href="https://sqlite.org/prosupport.html">Professional support →</a><a href="https://sqlite.org/consortium.html">Join the Consortium →</a></div>
+    </div>
+    <div class="sponsors">
+      <a href="https://www.techatbloomberg.com/"><img src="assets/bloomberg.png" alt="Bloomberg" width="1261" height="510"></a>
+      <a href="https://www.bentley.com/"><img src="assets/bentley.gif" alt="Bentley" width="250" height="61"></a>
+      <a href="http://www.nds-association.org/"><img src="assets/nds.png" alt="Navigation Data Standard" width="255" height="52"></a>
+      <a href="https://www.expensify.com/"><img src="assets/expensify.png" alt="Expensify" width="500" height="111"></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Unofficial design concept. Not affiliated with SQLite.</span>
+    <span>All facts and figures from <a href="https://sqlite.org/">sqlite.org</a>.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var box=document.getElementById('cells'); if(!box) return;
+  var h=''; for(var i=0;i<591;i++){h+= i===0?'<i class="lib"></i>':'<i></i>';}
+  box.innerHTML=h;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cells=box.children;
+  if(!reduce){for(var j=1;j<cells.length;j++){cells[j].style.transitionDelay=(Math.floor(j/30)*45+(j%30)*6)+'ms';}}
+  function on(){box.classList.add('on');}
+  setTimeout(on,2500);
+  if(reduce||!('IntersectionObserver' in window)){on();return;}
+  var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){on();io.disconnect();}},{threshold:.25});
+  io.observe(box);
+})();
+</script>
+</body>
+</html>

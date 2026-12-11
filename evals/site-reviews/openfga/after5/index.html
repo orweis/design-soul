@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenFGA: permissions you can read</title>
+<meta name="description" content="OpenFGA is an open-source, Zanzibar-style authorization engine. Write who can do what as one readable model; every service asks one question.">
+<link rel="icon" href="assets/openfga-icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink-950:#0c1016; --ink-900:#121821; --ink-850:#161d27; --ink-800:#1b2430; --ink-700:#283240;
+  --ink-500:#5d6a7a; --ink-400:#7d8a99; --ink-300:#a2adba; --ink-100:#e7ecf1; --paper:#f4f6f3;
+  --green:#79ed83; --cyan:#2be4e0; --deny:#f28b82;
+  --grad:linear-gradient(100deg,var(--green),var(--cyan));
+  --line:rgba(231,236,241,.09);
+  --display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --body:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --out:cubic-bezier(0.16,1,0.3,1);
+  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:64px;--s8:96px;--s9:128px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink-950);color:var(--ink-100);-webkit-text-size-adjust:100%}
+body{font:400 clamp(1.0625rem,1rem + .2vw,1.125rem)/1.6 var(--body);overflow-x:hidden}
+::selection{background:var(--green);color:var(--ink-950)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1240px,100% - 2*var(--s5));margin-inline:auto}
+code,.mono{font-family:var(--mono)}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
+.eyebrow{font:500 .8125rem/1 var(--mono);letter-spacing:.04em;color:var(--ink-400)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font:500 1.0625rem/1 var(--body);text-decoration:none;transition:transform .4s var(--out),box-shadow .4s var(--out)}
+.btn-primary{background:var(--grad);color:var(--ink-950);box-shadow:0 0 0 0 rgba(43,228,224,0)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px rgba(43,228,224,.55)}
+.btn svg{width:18px;height:18px}
+.tlink{color:var(--ink-300);text-decoration:underline;text-decoration-color:var(--ink-500);text-underline-offset:4px;transition:color .3s var(--out)}
+.tlink:hover{color:var(--ink-100);text-decoration-color:var(--cyan)}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:rgba(12,16,22,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;height:72px;gap:var(--s5)}
+.nav .logo img{height:28px;width:auto;display:block}
+.nav ul{display:flex;gap:var(--s4);list-style:none;margin-left:var(--s3)}
+.nav ul a{text-decoration:none;color:var(--ink-300);font-size:.9375rem;transition:color .3s var(--out)}
+.nav ul a:hover{color:var(--ink-100)}
+.nav .btn{margin-left:auto;height:40px;padding:0 18px;font-size:.9375rem}
+
+/* hero */
+.hero{position:relative;padding:var(--s7) 0 var(--s6)}
+.hero::before{content:"";position:absolute;inset:-72px 0 auto 0;height:720px;pointer-events:none;
+  background:radial-gradient(600px 360px at 78% 38%,rgba(43,228,224,.10),transparent 70%),radial-gradient(500px 300px at 60% 70%,rgba(121,237,131,.06),transparent 70%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:var(--s7);align-items:center}
+.hero h1{font-size:clamp(3.25rem,1.6rem + 5.2vw,6.75rem);margin:var(--s4) 0 var(--s5)}
+.hero h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:34ch;font-size:clamp(1.125rem,1rem + .45vw,1.3125rem);color:var(--ink-300);line-height:1.55}
+.lede strong{color:var(--ink-100);font-weight:500}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4);margin-top:var(--s5)}
+
+/* signature: live check */
+.check{background:var(--ink-900);border:1px solid var(--line);border-radius:20px;padding:var(--s4);box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+.check-q{font:500 .9375rem/1.5 var(--mono);color:var(--ink-300);padding:14px 16px;background:var(--ink-950);border-radius:12px;border:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+.check-q .k{color:var(--cyan)} .check-q .s{color:var(--green)}
+.graph{display:block;width:100%;height:auto;margin:var(--s3) 0 var(--s2)}
+.graph .edge{fill:none;stroke:var(--ink-700);stroke-width:2;transition:stroke .5s var(--out),opacity .5s var(--out)}
+.graph .edge.off{stroke-dasharray:3 7;opacity:.55}
+.graph .flow{fill:none;stroke:url(#g);stroke-width:3;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset .7s var(--out)}
+.graph .flow.on{stroke-dashoffset:0}
+.graph .elabel{font:500 13px var(--mono);fill:var(--ink-400)}
+.graph .elabel.on{fill:var(--ink-100)}
+.graph .node rect{fill:var(--ink-850);stroke:var(--ink-700);stroke-width:1.5;transition:stroke .5s var(--out)}
+.graph .node text{font:500 14px var(--mono);fill:var(--ink-100)}
+.graph .node .t{fill:var(--ink-400)}
+.graph .node.lit rect{stroke:var(--cyan)}
+.graph .node.deny rect{stroke:var(--deny)}
+.tuples{list-style:none;display:grid;gap:6px;margin-top:var(--s2)}
+.tuples label{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:10px;cursor:pointer;font:400 .875rem/1.35 var(--mono);color:var(--ink-300);transition:background .3s var(--out)}
+.tuples label:hover{background:var(--ink-850)}
+.tuples input{appearance:none;flex:none;width:34px;height:20px;border-radius:999px;background:var(--ink-700);position:relative;cursor:pointer;transition:background .35s var(--out)}
+.tuples input::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--ink-300);transition:transform .35s var(--out),background .35s var(--out)}
+.tuples input:checked{background:rgba(43,228,224,.28)}
+.tuples input:checked::after{transform:translateX(14px);background:var(--cyan)}
+.tuples input:checked + span{color:var(--ink-100)}
+.tuples .hint{color:var(--ink-500);font-size:.8125rem;display:block}
+.result{display:flex;gap:14px;align-items:flex-start;margin-top:var(--s3);padding:14px 16px;border-radius:12px;background:rgba(121,237,131,.08);border:1px solid rgba(121,237,131,.25);transition:background .4s var(--out),border-color .4s var(--out)}
+.result.deny{background:rgba(242,139,130,.08);border-color:rgba(242,139,130,.3)}
+.result b{font:500 .9375rem/1.5 var(--mono);color:var(--green);white-space:nowrap}
+.result.deny b{color:var(--deny)}
+.result p{font-size:.9375rem;line-height:1.5;color:var(--ink-100)}
+.caption{margin-top:var(--s3);font-size:.8125rem;color:var(--ink-500)}
+
+/* adopters */
+.adopters{padding:var(--s6) 0 var(--s7);border-bottom:1px solid var(--line)}
+.adopters .row{display:grid;gap:var(--s4)}
+.logos{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s5) var(--s6)}
+.logos img{height:24px;width:auto;opacity:.6;filter:grayscale(1);transition:opacity .3s var(--out)}
+.logos img:hover{opacity:1}
+
+/* plan */
+section{padding:var(--s9) 0}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s7)}
+.split .side{position:sticky;top:120px;align-self:start}
+h2{font-size:clamp(2.25rem,1.4rem + 3vw,3.75rem)}
+.side p{margin-top:var(--s4);color:var(--ink-300);max-width:36ch}
+.steps{list-style:none;display:grid;gap:var(--s6);counter-reset:s}
+.step{display:grid;grid-template-columns:64px minmax(0,1fr);gap:var(--s4)}
+.step .n{font:700 3rem/1 var(--display);color:transparent;-webkit-text-stroke:1.2px var(--ink-500)}
+.step h3{font-size:1.5rem;letter-spacing:-.02em;margin-bottom:var(--s2)}
+.step p{color:var(--ink-300);max-width:52ch;margin-bottom:var(--s3)}
+pre{font:400 .9rem/1.65 var(--mono);background:var(--ink-900);border:1px solid var(--line);border-radius:14px;padding:var(--s4);overflow-x:auto;color:var(--ink-300)}
+pre .k{color:var(--cyan)} pre .r{color:var(--green)} pre .c{color:var(--ink-500)} pre .w{color:var(--ink-100)}
+
+/* run */
+.run{background:var(--ink-900);border-block:1px solid var(--line)}
+.run h2{max-width:16ch}
+.cmd{margin-top:var(--s6);display:flex;align-items:stretch;gap:0;border:1px solid var(--ink-700);border-radius:16px;background:var(--ink-950);overflow:hidden}
+.cmd pre{flex:1;min-width:0;border:0;border-radius:0;background:none;font-size:clamp(.875rem,.7rem + .55vw,1.1875rem);padding:var(--s5);color:var(--ink-100)}
+.cmd pre .p{color:var(--green);user-select:none}
+.copy{flex:none;width:136px;border:0;border-left:1px solid var(--ink-700);background:var(--ink-850);color:var(--ink-100);font:500 .9375rem var(--body);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .3s var(--out)}
+.copy:hover{background:var(--ink-800)}
+.copy.done{color:var(--green)}
+.ports{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s5);margin-top:var(--s6)}
+.ports div{border-top:1px solid var(--ink-700);padding-top:var(--s3)}
+.ports b{display:block;font:500 1.5rem/1.2 var(--mono);color:var(--ink-100);margin-bottom:var(--s1)}
+.ports span{color:var(--ink-300);font-size:.9375rem}
+
+/* answers */
+.answers{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--s4);margin-top:var(--s7)}
+.ans{grid-column:span 6;border:1px solid var(--line);border-radius:18px;padding:var(--s5);background:var(--ink-900)}
+.ans.wide{grid-column:span 7} .ans.narrow{grid-column:span 5}
+.ans .q{font:500 .875rem/1.4 var(--mono);color:var(--ink-400);margin-bottom:var(--s3)}
+.ans h3{font-size:1.625rem;letter-spacing:-.02em;margin-bottom:var(--s3)}
+.ans p{color:var(--ink-300);max-width:52ch}
+.ans .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s4)}
+.ans .chips span{font:500 .8125rem/1 var(--mono);padding:8px 12px;border-radius:999px;border:1px solid var(--ink-700);color:var(--ink-100)}
+.ans a.tlink{display:inline-block;margin-top:var(--s4);font-size:.9375rem}
+.ans.cncf{display:flex;flex-direction:column}
+.ans.cncf img{width:40px;height:40px;margin-bottom:var(--s3);opacity:.9}
+
+/* stakes */
+.stakes{padding:var(--s9) 0;background:var(--paper);color:var(--ink-950)}
+.stakes .big{font:700 clamp(2.25rem,1.2rem + 3.6vw,4.5rem)/1.04 var(--display);letter-spacing:-.035em;max-width:20ch;text-wrap:balance}
+.stakes .big code{font:500 .85em var(--mono);background:#e2e6df;padding:0 .2em;border-radius:8px;letter-spacing:-.02em}
+.stakes .after{margin-top:var(--s5);font:500 clamp(1.25rem,1rem + 1vw,1.875rem)/1.3 var(--display);color:#3d4a42;max-width:30ch}
+.stakes .after em{font-style:normal;background:linear-gradient(transparent 62%,rgba(121,237,131,.7) 62%)}
+
+/* final */
+.final{text-align:left}
+.final .row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s7);align-items:end}
+.final h2{font-size:clamp(2.5rem,1.4rem + 4vw,5rem)}
+.final p{color:var(--ink-300);margin-top:var(--s4);max-width:44ch}
+.community{list-style:none;display:grid;gap:0;border-top:1px solid var(--line)}
+.community a{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink-100);transition:padding .4s var(--out),color .3s var(--out)}
+.community a:hover{padding-left:8px;color:var(--cyan)}
+.community a span{color:var(--ink-500);font-size:.875rem}
+
+footer{border-top:1px solid var(--line);padding:var(--s6) 0 var(--s5);font-size:.875rem;color:var(--ink-400)}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:var(--s5)}
+footer h4{font:500 .75rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-500);margin-bottom:var(--s3)}
+footer ul{list-style:none;display:grid;gap:10px}
+footer a{text-decoration:none;color:var(--ink-300)} footer a:hover{color:var(--ink-100)}
+.legal{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:var(--s4);flex-wrap:wrap;color:var(--ink-500);font-size:.8125rem}
+
+/* load choreography */
+@media (prefers-reduced-motion:no-preference){
+  .rise{opacity:0;transform:translateY(18px);animation:rise .9s var(--out) forwards}
+  .d1{animation-delay:.08s}.d2{animation-delay:.2s}.d3{animation-delay:.34s}.d4{animation-delay:.5s}.d5{animation-delay:.62s}
+  @keyframes rise{to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+@media (max-width:980px){
+  .hero-grid,.split,.final .row{grid-template-columns:minmax(0,1fr)}
+  .split .side{position:static}
+  .ans,.ans.wide,.ans.narrow{grid-column:span 12}
+  .ports{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .nav ul{display:none}
+}
+@media (max-width:560px){
+  .wrap{width:calc(100% - 2*20px)}
+  .hero{padding-top:var(--s5)}
+  section,.stakes{padding:var(--s8) 0}
+  .check{padding:var(--s3);border-radius:16px}
+  .check-q{font-size:.8125rem;padding:12px;white-space:normal}
+  .graph .node text{font-size:19px}.graph .node .t{font-size:15px}.graph .elabel{font-size:17px}
+  .graph .node text:not(.t){transform:translateY(3px)}
+  .result{flex-direction:column;gap:4px}
+  .tuples label{font-size:.8125rem;padding:8px 6px}
+  .cmd{flex-direction:column}
+  .copy{width:100%;height:52px;border-left:0;border-top:1px solid var(--ink-700)}
+  .step{grid-template-columns:minmax(0,1fr);gap:var(--s2)}
+  .step .n{font-size:2rem}
+  .adopters .row{gap:var(--s4)}
+  .logos{justify-content:flex-start;gap:var(--s4) var(--s5)}
+  .logos img{height:20px}
+}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap nav" aria-label="Main">
+    <a class="logo" href="https://openfga.dev/" aria-label="OpenFGA home"><img src="assets/openfga_logo.svg" alt="OpenFGA" width="117" height="28"></a>
+    <ul>
+      <li><a href="https://openfga.dev/docs/fga">Docs</a></li>
+      <li><a href="https://openfga.dev/docs/modeling/getting-started">Modeling</a></li>
+      <li><a href="https://openfga.dev/api/service">API</a></li>
+      <li><a href="https://openfga.dev/blog">Blog</a></li>
+      <li><a href="https://github.com/openfga/openfga">GitHub</a></li>
+    </ul>
+    <a class="btn btn-primary" href="https://openfga.dev/docs/getting-started">Get started</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" style="padding-bottom:var(--s6)">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow rise d1">Open source · Apache-2.0 · CNCF incubating</p>
+      <h1 class="rise d2">Permissions you <span class="g">can read.</span></h1>
+      <p class="lede rise d3">Write who can do what as <strong>one model</strong>. Every service asks OpenFGA <strong>one question</strong>: can this user do this to that? Everyone gets the same answer.</p>
+      <div class="cta-row rise d4">
+        <a class="btn btn-primary" href="https://openfga.dev/docs/getting-started">Get started
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="tlink" href="#run">or run it with one Docker command</a>
+      </div>
+    </div>
+
+    <figure class="check rise d5" aria-labelledby="check-cap">
+      <div class="check-q" aria-label="Check request"><span class="k">check</span>(<span class="s">user:anne</span>, viewer, <span class="s">document:new-roadmap</span>)</div>
+      <svg class="graph" viewBox="0 0 560 250" role="img" aria-label="Relationship graph: anne, the planning folder, and the new-roadmap document">
+        <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#79ed83"/><stop offset="1" stop-color="#2be4e0"/></linearGradient></defs>
+        <!-- edges -->
+        <path id="e1" class="edge" d="M110 196 C 130 110, 180 70, 232 62"/>
+        <path id="e2" class="edge" d="M376 62 C 430 70, 470 110, 470 170"/>
+        <path id="e3" class="edge off" d="M170 212 C 260 236, 330 236, 380 212"/>
+        <path id="f1" class="flow" d="M110 196 C 130 110, 180 70, 232 62"/>
+        <path id="f2" class="flow" d="M376 62 C 430 70, 470 110, 470 170"/>
+        <path id="f3" class="flow" d="M170 212 C 260 236, 330 236, 380 212"/>
+        <text id="l1" class="elabel" x="96" y="108">viewer</text>
+        <text id="l2" class="elabel" x="448" y="132" text-anchor="end">parent_folder</text>
+        <text id="l3" class="elabel" x="248" y="246">viewer (direct)</text>
+        <!-- nodes -->
+        <g class="node" id="n-anne"><rect x="20" y="186" width="150" height="50" rx="12"/><text class="t" x="36" y="208">user</text><text x="36" y="226">anne</text></g>
+        <g class="node" id="n-folder"><rect x="232" y="34" width="144" height="50" rx="12"/><text class="t" x="248" y="56">folder</text><text x="248" y="74">planning</text></g>
+        <g class="node" id="n-doc"><rect x="380" y="186" width="164" height="50" rx="12"/><text class="t" x="396" y="208">document</text><text x="396" y="226">new-roadmap</text></g>
+      </svg>
+      <ul class="tuples" aria-label="Relationship tuples">
+        <li><label><input type="checkbox" id="t1" checked><span>anne is viewer of folder:planning</span></label></li>
+        <li><label><input type="checkbox" id="t2" checked><span>planning is parent_folder of new-roadmap</span></label></li>
+        <li><label><input type="checkbox" id="t3"><span>anne is viewer of new-roadmap</span></label></li>
+      </ul>
+      <div class="result" id="result" aria-live="polite"><b id="rb">allowed: true</b><p id="rt">Yes. Anne can view the planning folder, and new-roadmap lives in it.</p></div>
+      <figcaption class="caption" id="check-cap">Toggle a relationship and the answer changes. Illustration computed in this page from the model below, not a live server.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="adopters">
+  <div class="wrap row">
+    <p class="eyebrow">Adopted by teams at</p>
+    <div class="logos">
+      <img src="assets/adopter-canonical.svg" alt="Canonical" height="24">
+      <img src="assets/adopter-docker.svg" alt="Docker" height="24">
+      <img src="assets/adopter-grafana.svg" alt="Grafana" height="24">
+      <img src="assets/adopter-okta.svg" alt="Okta" height="24">
+      <img src="assets/adopter-sourcegraph.svg" alt="Sourcegraph" height="24">
+      <img src="assets/adopter-supabase.svg" alt="Supabase" height="24">
+      <img src="assets/adopter-headspace.svg" alt="Headspace" height="24">
+      <img src="assets/adopter-zuplo.svg" alt="Zuplo" height="24">
+    </div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap split">
+    <div class="side">
+      <p class="eyebrow">How it works</p>
+      <h2 style="margin-top:var(--s3)">Three steps. No <code style="font:inherit;font-family:var(--mono);font-size:.8em;letter-spacing:-.04em">if</code> statements.</h2>
+      <p>Relationship-based access can feel odd at first. It is three small ideas, and they are the same three the docs walk you through.</p>
+      <p><a class="tlink" href="https://openfga.dev/docs/modeling/getting-started">Read the modeling guide</a></p>
+    </div>
+    <ol class="steps">
+      <li class="step"><span class="n" aria-hidden="true">01</span><div>
+        <h3>Model the rules</h3>
+        <p>Describe your types and how they relate, in a language your product manager can read. Roles are relations too.</p>
+<pre><span class="k">model</span>
+  <span class="k">schema</span> 1.1
+<span class="k">type</span> <span class="w">user</span>
+<span class="k">type</span> <span class="w">folder</span>
+  <span class="k">relations</span>
+    <span class="k">define</span> <span class="r">viewer</span>: [user]
+<span class="k">type</span> <span class="w">document</span>
+  <span class="k">relations</span>
+    <span class="k">define</span> <span class="r">parent_folder</span>: [folder]
+    <span class="k">define</span> <span class="r">viewer</span>: [user] or viewer from parent_folder</pre>
+      </div></li>
+      <li class="step"><span class="n" aria-hidden="true">02</span><div>
+        <h3>Write the facts</h3>
+        <p>When something happens in your app, store it as a relationship tuple: who, which relation, what object.</p>
+<pre><span class="c">// anne can view the planning folder</span>
+{ user: <span class="r">"user:anne"</span>, relation: <span class="r">"viewer"</span>, object: <span class="r">"folder:planning"</span> }
+<span class="c">// the roadmap lives in that folder</span>
+{ user: <span class="r">"folder:planning"</span>, relation: <span class="r">"parent_folder"</span>,
+  object: <span class="r">"document:new-roadmap"</span> }</pre>
+      </div></li>
+      <li class="step"><span class="n" aria-hidden="true">03</span><div>
+        <h3>Ask one question</h3>
+        <p>From any service, in any of the SDKs. Need a list instead of a yes or no? Ask which objects a user can see, or which users can see an object.</p>
+<pre><span class="k">await</span> fga.<span class="w">check</span>({
+  user: <span class="r">"user:anne"</span>, relation: <span class="r">"viewer"</span>, object: <span class="r">"document:new-roadmap"</span>
+})
+<span class="c">// { allowed: true }</span></pre>
+      </div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="run" id="run">
+  <div class="wrap">
+    <p class="eyebrow">Try it now</p>
+    <h2 style="margin-top:var(--s3)">Run it on your machine in one command.</h2>
+    <div class="cmd">
+<pre id="cmd"><span class="p">$ </span>docker pull openfga/openfga &amp;&amp; \
+  docker run -p 8080:8080 -p 8081:8081 -p 3000:3000 openfga/openfga run</pre>
+      <button class="copy" id="copy" type="button" aria-label="Copy the Docker command">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M11 3.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h.5" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span id="copy-t">Copy</span></button>
+    </div>
+    <div class="ports">
+      <div><b>:8080</b><span>HTTP API</span></div>
+      <div><b>:8081</b><span>gRPC API</span></div>
+      <div><b>:3000</b><span>Playground, to model and test locally</span></div>
+      <div><b>memory</b><span>Default store. Use Postgres, MySQL or SQLite for real data.</span></div>
+    </div>
+    <p style="margin-top:var(--s6)"><a class="btn btn-primary" href="https://openfga.dev/docs/getting-started">Next: create a store and run your first check
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+  </div>
+</section>
+
+<section id="fit">
+  <div class="wrap">
+    <p class="eyebrow">Before you commit</p>
+    <h2 style="margin-top:var(--s3);max-width:18ch">The four questions teams ask first.</h2>
+    <div class="answers">
+      <article class="ans wide">
+        <p class="q">"We already have roles."</p>
+        <h3>Keep them. Add what roles can't say.</h3>
+        <p>OpenFGA takes its ideas from Google's Zanzibar paper. Model role-based access, relationships like folders, teams and organisations, and attribute rules with conditions and contextual tuples, all in one model.</p>
+        <a class="tlink" href="https://openfga.dev/docs/authorization-concepts">Roles, relationships and attributes, compared</a>
+      </article>
+      <article class="ans narrow">
+        <p class="q">"Will it fit our stack?"</p>
+        <h3>SDKs for five languages.</h3>
+        <div class="chips"><span>Go</span><span>JavaScript</span><span>Python</span><span>Java</span><span>.NET</span></div>
+        <p style="margin-top:var(--s4)">Plus HTTP and gRPC APIs, a CLI, and editor support for VS Code and IntelliJ. Run it as a server, or as a library inside a Go service.</p>
+      </article>
+      <article class="ans narrow">
+        <p class="q">"Is it fast enough?"</p>
+        <h3>Built to answer in milliseconds.</h3>
+        <p>That is the project's design goal for check calls, at any size, from a hobby app to a global platform.</p>
+        <a class="tlink" href="https://openfga.dev/docs/best-practices/running-in-production">Running OpenFGA in production</a>
+      </article>
+      <article class="ans wide cncf">
+        <img src="assets/cncf-icon-white.svg" alt="" width="40" height="40">
+        <p class="q">"Who owns this?"</p>
+        <h3>No single vendor. A CNCF incubating project.</h3>
+        <p>Apache-2.0 licensed. Changes go through a public RFC process and governance model, and the roadmap is public. Anyone can propose the next change.</p>
+        <a class="tlink" href="https://github.com/openfga/rfcs">Read the RFCs</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="stakes">
+  <div class="wrap">
+    <p class="big">Without a model, every new sharing feature is one more <code>if</code> in every service.</p>
+    <p class="after">With one, it's <em>a line in the model</em>, and every service gets the new answer.</p>
+  </div>
+</div>
+
+<section class="final">
+  <div class="wrap row">
+    <div>
+      <h2>Run your first check today.</h2>
+      <p>The Getting Started guide takes you from an empty server to a store, a model, a tuple and a check.</p>
+      <div class="cta-row"><a class="btn btn-primary" href="https://openfga.dev/docs/getting-started">Get started
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    </div>
+    <ul class="community" aria-label="Community">
+      <li><a href="https://github.com/openfga/openfga">GitHub <span>code, issues, releases</span></a></li>
+      <li><a href="https://openfga.dev/community">CNCF Slack <span>ask the maintainers</span></a></li>
+      <li><a href="https://github.com/openfga/.github/blob/main/CONTRIBUTING.md">Contribute <span>CONTRIBUTING.md</span></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><img src="assets/openfga_logo.svg" alt="OpenFGA" width="100" height="24" style="height:24px;width:auto;opacity:.85"></div>
+      <div><h4>Build</h4><ul><li><a href="https://openfga.dev/docs/getting-started">Getting started</a></li><li><a href="https://openfga.dev/docs/modeling/getting-started">Modeling</a></li><li><a href="https://openfga.dev/api/service">API</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="https://zanzibar.academy/">Zanzibar Academy</a></li><li><a href="https://play.fga.dev/">Auth0 FGA Playground</a></li><li><a href="https://podcastindex.org/podcast/4368675">Podcast: Authorization in Software</a></li></ul></div>
+      <div><h4>Community</h4><ul><li><a href="https://github.com/openfga/openfga">GitHub</a></li><li><a href="https://openfga.dev/community">Slack</a></li><li><a href="https://openfga.dev/blog">Blog</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <span>OpenFGA is a Cloud Native Computing Foundation incubating project. Trademarks belong to The Linux Foundation.</span>
+      <span>Unofficial design concept. Not affiliated with OpenFGA.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var t1=document.getElementById('t1'),t2=document.getElementById('t2'),t3=document.getElementById('t3');
+  var res=document.getElementById('result'),rb=document.getElementById('rb'),rt=document.getElementById('rt');
+  ['f1','f2','f3'].forEach(function(id){var p=document.getElementById(id);p.style.setProperty('--len',Math.ceil(p.getTotalLength()))});
+  function set(id,on){document.getElementById(id).classList.toggle('on',on)}
+  function render(){
+    var viaFolder=t1.checked&&t2.checked, direct=t3.checked, ok=viaFolder||direct;
+    document.getElementById('e1').classList.toggle('off',!t1.checked);
+    document.getElementById('e2').classList.toggle('off',!t2.checked);
+    document.getElementById('e3').classList.toggle('off',!t3.checked);
+    set('f1',viaFolder);set('f2',viaFolder);set('f3',direct);
+    set('l1',viaFolder);set('l2',viaFolder);set('l3',direct);
+    document.getElementById('n-anne').classList.toggle('lit',ok);
+    document.getElementById('n-folder').classList.toggle('lit',viaFolder);
+    document.getElementById('n-doc').classList.toggle('lit',ok);
+    document.getElementById('n-doc').classList.toggle('deny',!ok);
+    res.classList.toggle('deny',!ok);
+    rb.textContent='allowed: '+ok;
+    rt.textContent = direct&&viaFolder ? 'Yes, two ways: anne was shared the document directly, and she can view its folder.'
+      : direct ? 'Yes. Anne was shared new-roadmap directly.'
+      : viaFolder ? 'Yes. Anne can view the planning folder, and new-roadmap lives in it.'
+      : !t1.checked ? 'No. Anne lost access to the planning folder, so she loses the roadmap too. No code changed.'
+      : 'No. The roadmap was moved out of planning, so folder access no longer reaches it.';
+  }
+  [t1,t2,t3].forEach(function(i){i.addEventListener('change',render)});
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){render()}else{setTimeout(render,900)}
+  var btn=document.getElementById('copy'),ct=document.getElementById('copy-t');
+  btn.addEventListener('click',function(){
+    var txt='docker pull openfga/openfga && \\\n  docker run -p 8080:8080 -p 8081:8081 -p 3000:3000 openfga/openfga run';
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){ct.textContent='Copied';btn.classList.add('done')},function(){ct.textContent='Select and copy'}).finally(function(){setTimeout(function(){ct.textContent='Copy';btn.classList.remove('done')},2200)});
+  });
+})();
+</script>
+</body>
+</html>

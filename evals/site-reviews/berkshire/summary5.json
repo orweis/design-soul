@@ -1,0 +1,69 @@
+{
+  "slug": "berkshire",
+  "one_action": "Open the latest shareholder letter (Greg Abel's 2025 letter, PDF), with the 1977-2025 archive as the transitional path.",
+  "positioning": "For long-term owners who want the facts straight, Berkshire's home page is the owner's record: a plain-English letter from the CEO every year since 1977, plus the reports and filings behind it.",
+  "brandscript": {
+    "hero": "A Berkshire owner (or would-be owner) who wants to understand what they own",
+    "problem": "External: 22 equal links, no starting point. Internal: feeling spun or talked down to by financial communication. Philosophical: owners deserve the facts managers would want 'if our positions were reversed' (Owner's Manual).",
+    "guide": "Berkshire, through its CEO's letters: empathy = 'our attitude is partnership'; authority = an unbroken run of letters since 1977",
+    "plan": "1. Read the letter. 2. Check the numbers (annual & interim reports). 3. Come to Omaha (2027 meeting, May 1, 2027).",
+    "call_to_action": "Direct: Read the 2025 letter. Transitional: See all 49 letters.",
+    "failure": "Owning on rumour and second-hand 'Buffett says' claims (the site's own fraud notice)",
+    "success": "Owning like a partner: knowing the business facts first-hand"
+  },
+  "sticky_idea": "Commander's Intent: 'Written to owners, as partners: one letter a year, all 49 here.' SUCCESs ~ Simple 9, Unexpected 5, Concrete 8 (the 49 spines make the count visible), Credible 9 (verbatim, attributed Owner's Manual and 2025-letter quotes), Emotional 6, Stories 4. Weakest on Story: no customer story exists to use without inventing one.",
+  "signature_moment": "The shelf: 49 letter spines, 1977-2025, edge to edge on a navy shelf rule. Buffett's 48 in navy shades, Abel's 2025 in paper with a navy outline. Every spine links to its real letter, lifts on hover or focus, and rises in a 12ms stagger on load (off under reduced motion). The signature moment is also the ONE action's archive, not decoration.",
+  "top_issues_fixed": [
+    "Sev 4, no ONE action (22 equal bullets): fixed with one primary button (2025 letter), one transitional link and a grouped index",
+    "Sev 3, missing link, no statement of what the page is or where to start: fixed with the hero headline 'Written to owners, as partners.' and a lede pointing to the newest letter",
+    "Sev 3, the letters (the unique asset) were split across 4 mid-list bullets: fixed with the 49-spine shelf linking each year",
+    "Sev 3, no grouping (Trunk Test fails 'major sections'): fixed with a 5-item nav and a 4-group index carrying the original update dates",
+    "Sev 3, mobile was two narrow columns with 8-line link wraps: fixed with a single column; the shelf wraps 10 per row with 120px-tall targets",
+    "Sev 2, PDF targets unlabelled and external links indistinguishable: fixed with PDF tags and an 'opens sec.gov' note",
+    "Sev 2, ~180-character lines, 16px Times, visited-purple underlines everywhere: fixed with a 19px Newsreader body, measures of 34-62ch and link styles by role",
+    "Sev 2, memorial, fraud notice and GEICO ad all at equal weight: fixed by giving each its own tier (quiet top band, a notice box, a footer line)"
+  ],
+  "experiments": [
+    "EXP-001: letter-first home vs the current link list. Primary metric: sessions that open any letter (+20% relative, 95%, across the Feb letter release). Guardrail: clicks to reports and SEC filings fall no more than 5%.",
+    "EXP-002: candour quote band present vs absent. Primary metric: letter opens by new visitors. Guardrail: scroll depth to the index.",
+    "EXP-003: visual shelf vs plain year list. Primary metric: opens of letters before 2025. Guardrail: mobile adjacent-year mis-taps (bounce within 5s)."
+  ],
+  "kept": ["Every original link and its update date", "Announcement of Warren Buffett's passing and Greg Abel's tribute (as the top band)", "Fraud notice", "GEICO quote line with phone number (moved to footer)", "Comments-by-mail note (shortened)", "Address, legal disclaimer, copyright 1977-2026", "Company name set in type (no logo file exists on the site)", "Serif voice and navy ink of the original"],
+  "cut_or_merged": ["'Official Home Page' line (cut)", "Two-column bullet list (merged into the hero, shelf, plan and grouped index)", "GEICO gif logo (cut, text kept)", "'Link to' / 'Links to' label prefixes (cut)", "Archived Buffett message and 50th anniversary / Wesco letters merged into the Letters group", "Two separate letter links merged into the shelf, which also keeps both archive pages linked"],
+  "pictures": [],
+  "self_review": "top-design rubric, before fix: Typography 7, Composition 7, Motion 5, Color 7, Details 6 = 6.45 (Competent/Professional border). The Steve Jobs review (7-row diagnostic, 5/7 = 7) found the biggest problem in the signature moment itself: the load animation's fill-mode overrode the hover transform, so spines gave no feedback on hover (a Gulf of Evaluation failure on the ONE action's archive). Fixed by animating the individual `translate` property with backwards fill, so hover and focus now lift the spine. Earlier capture-driven fixes: the shelf brought fully into the desktop fold, the Abel label misplacement, and the mobile header and nav overflow. After: Motion 6.5, Details 7 = about 6.9. A 9+ was refused on purpose: the brand's plainness rules out smooth-scroll, magnetic buttons and accent colour.",
+  "not_checked": ["Real Core Web Vitals or field data (no Lighthouse run; font payload estimated, not measured)", "Screen-reader pass with a real AT; only semantic structure and aria-labels were checked", "Every one of the 49 letter URLs: the pattern is taken from letters.html (1977-2003 .html, 2004-2024 ltr.pdf, 2025 from gealetters), not each one fetched", "Keyboard tab order on the live page", "Whether the owner would accept a navy memorial band (tone judgement)", "Mobile shelf mis-tap rate", "Visitor behaviour of any kind: all evidence is public and qualitative"],
+  "skill_notes": {
+    "helped": [
+      "cro-methodology 'ONE action / a page with three CTAs has no goal' forced the single biggest change, from 22 equal links to one letter",
+      "obviously-awesome's competitive-alternatives step reframed the category from 'investor relations' to 'the owner's record', which produced the headline",
+      "top-design 'design the signature moment first' produced the shelf, the best thing on the page",
+      "made-to-stick 'human-scale statistic' turned '49 letters' from a number into a drawn object",
+      "ux-heuristics Trunk Test justified the nav and grouped index",
+      "design-everyday-things signifier rule became the PDF tags, and its feedback rule caught nothing until the self-review found the dead hover"
+    ],
+    "unclear_or_missing": [
+      "None of the skills deals with a page that sells nothing. Berkshire's home page is a notice board for owners, so 'conversion' had to be redefined as 'opens a letter'",
+      "No guidance on handling a death or memorial notice on a 'converting' page; tone was guessed",
+      "improve-website demands sign-off and per-phase questions, but nothing says how to run it without a user; the brief's role-play rule filled the gap",
+      "Phase 1 GATE assumes analytics or exit surveys. With only public evidence the funnel is speculation in a table",
+      "top-design scoring has no way to reward deliberate restraint; a plain brand caps out around 7"
+    ],
+    "ignored": [
+      "top-design smooth-scroll (Lenis/Locomotive): it is scroll hijacking under the brief and off-brand",
+      "top-design 10:1 display-to-body ratio: kept about 6:1 so the CTA and shelf stay in the fold",
+      "top-design 'never system/Times-like fonts' was taken only loosely: Newsreader keeps the original serif voice on purpose",
+      "storybrand 'repeat the Direct CTA down the page' and 'name the internal problem above the fold': stating 'you feel spun' to Berkshire owners is condescending, so it is implied through the candour quote",
+      "cro-methodology persuasion assets (testimonials, logos, guarantees, urgency): Berkshire publishes none, and inventing them is forbidden",
+      "storybrand failure stakes: kept to the site's own fraud notice; no scare copy",
+      "improve-website 'every change ships as an A/B test': small fixes (PDF tags, measure) shipped untested, per cro's own 'not 10x' rule"
+    ],
+    "conflicts": [
+      "top-design (asymmetry, drama, smooth scroll, accent colour) vs refactoring-ui and ux-heuristics (minimalism, conventions) vs the brand's plainness: drama went into one place only (headline plus shelf) and everything else stayed quiet",
+      "storybrand (customer is hero, brand is guide) vs the reality that the letters ARE the brand speaking: the owner is framed as partner-reader and the quotes do the guiding",
+      "cro (place proof at friction) vs top-design (white space as weapon): proof was limited to two quotes after the shelf",
+      "web-typography (16-18px body) vs top-design (14px body for 10:1 contrast): 19px body kept"
+    ],
+    "cost": "Phase 1 (funnel/O-CO/ICE) and the tracker/doc ceremony took the most effort for the least gain: with no data the funnel and ICE numbers are guesses dressed as method. Phase 6 added nothing on a type-only page. The highest yield per minute came from the ONE-action rule, obviously-awesome's category step and top-design's signature-moment prompt."
+  }
+}

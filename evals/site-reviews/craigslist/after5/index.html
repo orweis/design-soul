@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>craigslist: SF bay area classifieds (unofficial design concept)</title>
+<meta name="description" content="Jobs, rooms, cars, free stuff and gigs in the SF bay area, posted by people near you. Unofficial design concept.">
+<link rel="icon" href="assets/cl-peace-favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f3ea; --paper-2:#ece7d8; --ink:#1c1a26; --ink-2:#47435a; --ink-3:#6c6878;
+  --rule:#d8d1bf; --rule-2:#bfb7a2;
+  --violet:#8203ce; --violet-6:#6a0aa8; --violet-8:#4b0778; --violet-1:#efe3f8;
+  --link:#2525b5; --visited:#5d1a8a;
+  --serif:"Instrument Serif", Georgia, "Times New Roman", serif;
+  --sans:"Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --ease:cubic-bezier(0.16,1,0.3,1);
+  --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:32px; --s6:48px; --s7:64px; --s8:96px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:var(--violet-1);color:var(--violet-8)}
+a{color:var(--link);text-decoration:none}
+a:visited{color:var(--visited)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1328px;margin:0 auto;padding:0 56px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+.top{border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:var(--s4);height:72px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink)!important}
+.brand img{width:28px;height:28px;image-rendering:auto}
+.brand b{font:400 32px/1 var(--serif);letter-spacing:-0.01em;color:var(--violet-8)}
+.where{font-size:15px;color:var(--ink-2)!important;padding-left:var(--s4);border-left:1px solid var(--rule);line-height:1.2}
+.where span{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.top nav{margin-left:auto;display:flex;align-items:center;gap:var(--s5);font-size:15px}
+.top nav a{color:var(--ink-2)}
+.btn-line{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border:1.5px solid var(--ink);border-radius:2px;color:var(--ink)!important;font-weight:600;transition:background .35s var(--ease),color .35s var(--ease)}
+.btn-line:hover{background:var(--ink);color:var(--paper)!important}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:var(--s7);padding-top:var(--s7);padding-bottom:var(--s6)}
+.kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0 0 var(--s4)}
+.sentence{margin:0}
+.line{display:block;font:400 clamp(46px,7.4vw,108px)/1.02 var(--serif);letter-spacing:-0.025em;color:var(--ink)}
+.line label{cursor:text}
+.field{display:block;position:relative;margin:.04em 0 .08em}
+.field input{display:block;width:100%;border:0;border-bottom:3px solid var(--ink);border-radius:0;background:transparent;padding:0 0 .06em;margin:0;
+  font:italic 400 clamp(46px,7.4vw,108px)/1.1 var(--serif);letter-spacing:-0.02em;color:var(--violet-8);caret-color:var(--violet)}
+.field input::placeholder{color:var(--violet);opacity:1}
+.field input:focus{outline:none;border-bottom-color:var(--violet)}
+.field input:focus-visible{outline:none}
+.l3{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .25em}
+.pick{position:relative;display:inline-block}
+.pick select{appearance:none;-webkit-appearance:none;border:0;border-bottom:3px solid var(--rule-2);background:transparent;border-radius:0;
+  font:inherit;letter-spacing:inherit;color:var(--ink);padding:0 .55em 0 0;margin:0;cursor:pointer}
+.pick select:focus{border-bottom-color:var(--violet)}
+.pick::after{content:"";position:absolute;right:.12em;top:55%;width:.2em;height:.2em;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:translateY(-75%) rotate(45deg);pointer-events:none}
+.go{display:flex;align-items:center;gap:var(--s4);margin-top:var(--s5);flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:12px;height:64px;padding:0 34px;border:0;border-radius:2px;background:var(--violet-6);color:#fdfbff;
+  font:600 20px/1 var(--sans);cursor:pointer;transition:background .35s var(--ease),transform .35s var(--ease)}
+.btn:hover{background:var(--violet-8)}
+.btn:active{transform:translateY(1px)}
+.btn svg{transition:transform .45s var(--ease)}
+.btn:hover svg{transform:translateX(5px)}
+.promise{max-width:34ch;margin:0;color:var(--ink-2);font-size:17px;line-height:1.5}
+.straight{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);align-items:baseline;font-size:17px}
+.straight span{flex-basis:100%;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+
+.areas{align-self:start;margin-top:calc(var(--s7) + 4px)}
+.areas h2{font:600 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0 0 var(--s3)}
+.areas ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.areas li{border-bottom:1px solid var(--rule)}
+.areas a{display:grid;grid-template-columns:56px 1fr auto;align-items:baseline;padding:13px 0;color:var(--ink)}
+.areas code{font:600 13px/1 var(--sans);letter-spacing:.06em;color:var(--violet-6)}
+.areas em{font:400 30px/1.1 var(--serif);font-style:normal;letter-spacing:-0.01em}
+.areas i{font-style:normal;color:var(--ink-3);transition:transform .45s var(--ease),color .3s}
+.areas a:hover em{font-style:italic;color:var(--violet-8)}
+.areas a:hover i{transform:translateX(4px);color:var(--violet-6)}
+.areas p{font-size:14px;color:var(--ink-3);margin:var(--s3) 0 0;line-height:1.5}
+
+/* board */
+.board-sec{border-top:1px solid var(--ink);background:var(--paper)}
+.board-head{display:flex;align-items:end;justify-content:space-between;gap:var(--s5);padding:var(--s6) 0 var(--s5)}
+.board-head h2{font:400 clamp(40px,4.6vw,68px)/1 var(--serif);letter-spacing:-0.02em;margin:0}
+.board-head h2 em{color:var(--violet-6)}
+.board-head p{margin:0;max-width:40ch;color:var(--ink-2);font-size:16px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 var(--s6);padding-bottom:var(--s5)}
+.grp{break-inside:avoid;margin:0 0 var(--s5);padding-top:var(--s3);border-top:1px solid var(--rule-2)}
+.grp h3{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 var(--s2);font:400 30px/1.1 var(--serif);letter-spacing:-0.01em}
+.grp h3 a{color:var(--ink)!important}
+.grp h3 a:hover{color:var(--violet-8)!important;font-style:italic}
+.grp .n{font:600 12px/1 var(--sans);color:var(--ink-3);letter-spacing:.06em}
+.grp ul{list-style:none;margin:0;padding:0}
+.grp li a{display:block;font-size:15.5px;line-height:1.5;padding:1px 0}
+.grp li a, .more a, .straight a, .foot a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s var(--ease)}
+.grp li a{display:inline}
+.grp li{padding:1.5px 0}
+.grp li a:hover, .more a:hover, .straight a:hover, .foot a:hover{background-size:100% 1px}
+.more{border-top:1px solid var(--rule-2);padding:var(--s4) 0 var(--s6);display:grid;grid-template-columns:200px 1fr;gap:var(--s4)}
+.more h3{margin:0;font:400 26px/1.1 var(--serif)}
+.more h3 small{display:block;font:600 12px/1.6 var(--sans);letter-spacing:.06em;color:var(--ink-3);margin-top:6px}
+.more .flow{font-size:14.5px;line-height:1.9;word-spacing:6px;color:var(--ink-3)}
+.more .also{grid-column:2;margin:0;font-size:15px;color:var(--ink-3)}
+.more .also a{margin-right:var(--s4)}
+
+/* safety plan */
+.plan{background:var(--ink);color:#efeaf6}
+.plan .wrap{padding-top:var(--s8);padding-bottom:var(--s8)}
+.plan h2{font:400 clamp(44px,6vw,92px)/0.98 var(--serif);letter-spacing:-0.025em;margin:0 0 var(--s6);max-width:12ch}
+.plan h2 em{color:#d6a8ff}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s6);margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{border-top:1px solid #4a4560;padding-top:var(--s4)}
+.steps b{display:block;font:400 26px/1.15 var(--serif);margin:0 0 var(--s2);color:#fff}
+.steps b::before{counter-increment:s;content:counter(s);display:block;font:italic 400 64px/1 var(--serif);color:#d6a8ff;margin-bottom:var(--s3)}
+.steps p{margin:0;color:#c9c3d6;font-size:16px;line-height:1.6;max-width:36ch}
+.steps a{color:#fff;text-decoration:underline;text-decoration-color:#8a7fa6;text-underline-offset:3px}
+.steps a:hover{text-decoration-color:#d6a8ff}
+.sell{margin-top:var(--s7);padding-top:var(--s5);border-top:1px solid #4a4560;display:flex;align-items:center;justify-content:space-between;gap:var(--s4);flex-wrap:wrap}
+.sell p{margin:0;font:400 30px/1.2 var(--serif);color:#fff}
+.sell p span{color:#c9c3d6}
+.btn-light{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 26px;border:1.5px solid #efeaf6;border-radius:2px;color:#fff!important;font-weight:600;font-size:17px;transition:background .35s var(--ease),color .35s var(--ease)}
+.btn-light:hover{background:#efeaf6;color:var(--ink)!important}
+
+/* week */
+.week .wrap{padding-top:var(--s7);padding-bottom:var(--s7);display:grid;grid-template-columns:260px 1fr;gap:var(--s6);align-items:start}
+.week h2{font:400 36px/1.05 var(--serif);margin:0;letter-spacing:-0.01em}
+.week h2 + p{margin:var(--s2) 0 0;color:var(--ink-3);font-size:15px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--ink);margin:0;padding:0;list-style:none}
+.days a{display:block;padding:var(--s3) var(--s2) var(--s3) 0;border-bottom:1px solid var(--rule);color:var(--ink)!important;transition:color .3s}
+.days small{display:block;font:600 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.days strong{display:block;font:400 54px/1.05 var(--serif);font-weight:400;margin-top:6px}
+.days a:hover strong{color:var(--violet-6);font-style:italic}
+.days .today strong{color:var(--violet-6)}
+
+/* footer */
+.foot{border-top:1px solid var(--ink);font-size:14.5px;color:var(--ink-3)}
+.foot .wrap{padding-top:var(--s6);padding-bottom:var(--s5)}
+.foot .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:var(--s6)}
+.foot h4{margin:0 0 var(--s2);font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.foot ul{list-style:none;margin:0;padding:0;line-height:1.95}
+.foot .near{line-height:1.9;word-spacing:4px}
+.foot .near a{margin-right:6px}
+.legal{margin-top:var(--s6);padding-top:var(--s3);border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:var(--s4);flex-wrap:wrap;font-size:13px}
+
+/* load choreography */
+@media (prefers-reduced-motion:no-preference){
+  .rise{opacity:0;transform:translateY(.35em);animation:rise 1s var(--ease) forwards}
+  .r1{animation-delay:.08s}.r2{animation-delay:.2s}.r3{animation-delay:.32s}.r4{animation-delay:.5s}.r5{animation-delay:.62s}.r6{animation-delay:.74s}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .areas li{opacity:0;transform:translateX(12px);animation:rise .9s var(--ease) forwards}
+  .areas li:nth-child(1){animation-delay:.55s}.areas li:nth-child(2){animation-delay:.61s}.areas li:nth-child(3){animation-delay:.67s}
+  .areas li:nth-child(4){animation-delay:.73s}.areas li:nth-child(5){animation-delay:.79s}.areas li:nth-child(6){animation-delay:.85s}
+}
+
+/* responsive */
+@media (max-width:1100px){
+  .hero .wrap{grid-template-columns:1fr;gap:var(--s5)}
+  .areas{margin-top:0}
+  .areas ol{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s5)}
+  .week .wrap{grid-template-columns:1fr}
+  .board{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:1fr;gap:var(--s5)}
+  .foot .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  body{font-size:17px}
+  .top .wrap{height:60px;gap:var(--s3)}
+  .brand b{font-size:27px}
+  .where{display:none}
+  .top nav{gap:var(--s3)}
+  .top nav .hide-s{display:none}
+  .btn-line{height:40px;padding:0 14px;font-size:15px}
+  .hero .wrap{padding-top:var(--s5)}
+  .kicker{font-size:12px;margin-bottom:var(--s3)}
+  .line,.field input{font-size:46px}
+  .field input{border-bottom-width:2px}
+  .go{margin-top:var(--s4);gap:var(--s3)}
+  .btn{width:100%;justify-content:center;height:58px}
+  .straight{font-size:16px;gap:10px 18px}
+  .straight span{flex-basis:100%}
+  .straight a{display:inline-block;padding:4px 0}
+  .areas ol{grid-template-columns:1fr}
+  .areas em{font-size:26px}
+  .areas a{padding:11px 0}
+  .board-head{flex-direction:column;align-items:start;gap:var(--s3)}
+  .grp li a{font-size:16.5px;line-height:2.1}
+  .more{grid-template-columns:1fr}
+  .board{grid-template-columns:1fr}
+  .more .also{grid-column:1}
+  .plan .wrap{padding-top:var(--s7);padding-bottom:var(--s7)}
+  .sell p{font-size:26px}
+  .days{grid-template-columns:repeat(4,1fr)}
+  .days strong{font-size:40px}
+  .foot .cols{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://sfbay.craigslist.org/" aria-label="craigslist home"><img src="assets/cl-peace-favicon-32.png" width="28" height="28" alt=""><b>craigslist</b></a>
+    <a class="where" href="https://www.craigslist.org/about/sites"><span>location</span>SF bay area</a>
+    <nav aria-label="account">
+      <a class="hide-s" href="https://sfbay.craigslist.org/">favorites</a>
+      <a class="hide-s" href="https://accounts.craigslist.org/login/home">account</a>
+      <a class="btn-line" href="https://post.craigslist.org/c/sfo">post an ad</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="hero-l1">
+  <div class="wrap">
+    <div>
+      <p class="kicker rise r1">SF bay area classifieds &middot; since 1995</p>
+      <form class="sentence" id="search" action="https://sfbay.craigslist.org/search/sss" method="get" role="search">
+        <span class="line rise r2" id="hero-l1"><label for="q">I&rsquo;m looking for</label></span>
+        <span class="field rise r3"><input id="q" name="query" type="search" placeholder="a couch" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="hint"></span>
+        <span class="line l3 rise r4"><span>in</span>
+          <span class="pick"><label class="sr" for="area">part of the bay</label>
+          <select id="area" aria-label="part of the bay">
+            <option value="">the whole bay</option>
+            <option value="sfc">san francisco</option>
+            <option value="sby">the south bay</option>
+            <option value="eby">the east bay</option>
+            <option value="pen">the peninsula</option>
+            <option value="nby">the north bay</option>
+            <option value="scz">santa cruz</option>
+          </select></span></span>
+        <div class="go rise r5">
+          <button class="btn" type="submit">search <svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          <p class="promise" id="hint">Jobs, rooms, cars, free stuff and gigs, posted by people near you. Free to browse, no account needed.</p>
+        </div>
+      </form>
+      <div class="straight rise r6"><span>or go straight to</span>
+        <a href="https://sfbay.craigslist.org/search/area/sfbay?cat=apa">apts / housing</a>
+        <a href="https://sfbay.craigslist.org/search/area/sfbay?cat=roo">rooms / shared</a>
+        <a href="https://sfbay.craigslist.org/search/area/sfbay?cat=cta">cars + trucks</a>
+        <a href="https://sfbay.craigslist.org/search/area/sfbay?cat=fua">furniture</a>
+        <a href="https://sfbay.craigslist.org/search/area/sfbay?cat=zip">free stuff</a>
+        <a href="https://sfbay.craigslist.org/search/area/sfbay?cat=jjj">jobs</a>
+        <a href="https://sfbay.craigslist.org/search/area/sfbay?cat=ggg">gigs</a>
+        <a href="https://sfbay.craigslist.org/search/area/sfbay?cat=eee">events</a>
+      </div>
+    </div>
+    <aside class="areas" aria-labelledby="areas-h">
+      <h2 id="areas-h">The bay, by part</h2>
+      <ol>
+        <li><a href="https://sfbay.craigslist.org/subarea/sfc"><code>sfc</code><em>san francisco</em><i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="https://sfbay.craigslist.org/subarea/sby"><code>sby</code><em>south bay</em><i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="https://sfbay.craigslist.org/subarea/eby"><code>eby</code><em>east bay</em><i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="https://sfbay.craigslist.org/subarea/pen"><code>pen</code><em>peninsula</em><i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="https://sfbay.craigslist.org/subarea/nby"><code>nby</code><em>north bay</em><i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="https://sfbay.craigslist.org/subarea/scz"><code>scz</code><em>santa cruz</em><i aria-hidden="true">&rarr;</i></a></li>
+      </ol>
+    </aside>
+  </div>
+</section>
+
+<section class="board-sec" aria-labelledby="board-h">
+  <div class="wrap">
+    <div class="board-head">
+      <h2 id="board-h">The whole board, <em>on one page.</em></h2>
+      <p>Every SF bay area category, the way regulars like it: plain lists, no feed, one click to the listings.</p>
+    </div>
+    <div class="board"><div class="col"><section class="grp "><h3><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=sss">for sale</a><span class="n">33</span></h3><ul><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=ata">antiques</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=ppa">appliances</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=ara">arts + crafts</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=baa">baby + kid</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=bar">barter</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=haa">beauty + hlth</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=bip">bike parts</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=bia">bikes</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=bka">books</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=bfa">business</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=ema">cds / dvd / vhs</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=moa">cell phones</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=cla">clothes + acc</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=cba">collectibles</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=syp">computer parts</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=sya">computers</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=ela">electronics</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=gra">farm + garden</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=zip">free</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=fua">furniture</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=gms">garage sale</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=foa">general</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=hsa">household</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=jwa">jewelry</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=maa">materials</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=msa">music instr</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=pha">photo + video</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=sga">sporting</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=tia">tickets</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=tla">tools</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=taa">toys + games</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=vga">video gaming</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=waa">wanted</a></li></ul></section></div><div class="col"><section class="grp "><h3><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=jjj">jobs</a><span class="n">31</span></h3><ul><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=acc">accounting + finance</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=ofc">admin / office</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=egr">arch / engineering</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=med">art / media / design</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=sci">biotech / science</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=bus">business / mgmt</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=csr">customer service</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=edu">education</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=etc">etc / misc</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=fbh">food / bev / hosp</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=lab">general labor</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=gov">government</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=hum">human resources</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=lgl">legal / paralegal</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=mnu">manufacturing</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=mar">marketing / pr / ad</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=hea">medical / health</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=npo">nonprofit sector</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=rej">real estate</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=ret">retail / wholesale</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=sls">sales / biz dev</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=spa">salon / spa / fitness</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=sec">security</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=trd">skilled trade / craft</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=sof">software / qa / dba</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=sad">systems / network</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=tch">technical support</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=trp">transport</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=tfr">tv / film / video</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=web">web / info design</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=wri">writing / editing</a></li></ul></section></div><div class="col"><section class="grp "><h3><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=hhh">housing</a><span class="n">10</span></h3><ul><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=apa">apts / housing</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=swp">housing swap</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=hsw">housing wanted</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=off">office / commercial</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=prk">parking / storage</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=rea">real estate for sale</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=roo">rooms / shared</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=sha">rooms wanted</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=sub">sublets / temporary</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=vac">vacation rentals</a></li></ul></section><section class="grp "><h3><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=bbb">services</a><span class="n">21</span></h3><ul><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=aos">automotive</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=bts">beauty</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=cms">cell / mobile</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=cps">computer</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=crs">creative</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=cys">cycle</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=evs">event</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=fgs">farm + garden</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=fns">financial</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=hws">health / well</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=hss">household</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=lbs">labor / move</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=lgs">legal</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=lss">lessons</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=mas">marine</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=pas">pet</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=rts">real estate</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=sks">skilled trade</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=biz">sm biz ads</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=trv">travel / vac</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=wet">write / ed / tran</a></li></ul></section></div><div class="col"><section class="grp "><h3><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=ccc">community</a><span class="n">16</span></h3><ul><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=act">activities</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=ats">artists</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=kid">childcare</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=cls">classes</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=eve">events</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=com">general</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=grp">groups</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=vnn">local news</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=laf">lost + found</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=mis">missed connections</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=muc">musicians</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=pet">pets</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=pol">politics</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=rnr">rants &amp; raves</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=rid">rideshare</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=vol">volunteers</a></li></ul></section><section class="grp "><h3><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=cta">autos</a><span class="n">12</span></h3><ul><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=sna">atv / utv / sno</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=pta">auto parts</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=ava">aviation</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=bpa">boat parts</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=boo">boats</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=cta">cars + trucks</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=hva">heavy equip</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=mpa">motorcycle parts</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=mca">motorcycles</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=rva">rvs + camp</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=tra">trailers</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=wta">wheels + tires</a></li></ul></section><section class="grp "><h3><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=ggg">gigs</a><span class="n">8</span></h3><ul><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=cpg">computer</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=crg">creative</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=cwg">crew</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=dmg">domestic</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=evg">event</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=lbg">labor</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=tlg">talent</a></li><li><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=wrg">writing</a></li></ul></section></div></div>
+    <div class="more">
+      <h3><a href="https://forums.craigslist.org/?areaID=1" style="color:var(--ink)">discussion forums</a><small>51 forums</small></h3>
+      <div class="flow"><a href="https://forums.craigslist.org/?areaID=1&amp;forumID=3232">apple</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=49">arts</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=78">atheist</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=5">autos</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=88">beauty</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=95">bikes</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=47">celebs</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=34">comp</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=1564">cosmos</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=122">diet</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=76">divorce</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=130">dying</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=99">eco</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=8">feedbk</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=41">film</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=64">fixit</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=22">food</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=2007">frugal</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=85">gaming</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=54">garden</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=575">haiku</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=9">help</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=81">history</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=6">housing</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=7">jobs</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=1257">jokes</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=73">legal</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=79">manners</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=1926">marriage</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=53">money</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=24">music</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=4">open</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=39">parent</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=26">pets</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=71">philos</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=5500">photo</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=20">politics</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=29">psych</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=12">recover</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=59">religion</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=28">rofo</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=96">science</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=93">spirit</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=32">sports</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=2012">super</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=1040">tax</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=42">travel</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=98">tv</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=2400">vegan</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=7000">words</a> <a href="https://forums.craigslist.org/?areaID=1&amp;forumID=27">writing</a></div>
+      <p class="also"><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=rrr">resumes</a><a href="https://sfbay.craigslist.org/search/area/sfbay?cat=eee">event calendar</a><a href="https://www.craigslist.org/about/best/all/">best-of-craigslist</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="plan" aria-labelledby="plan-h">
+  <div class="wrap">
+    <h2 id="plan-h">Deal like a <em>neighbor.</em></h2>
+    <ol class="steps">
+      <li><b>Find it.</b><p>Search, or browse the board. Every listing is free to read, and you don&rsquo;t need an account.</p></li>
+      <li><b>Reply to the poster.</b><p>Use the reply button on the listing. Keep the conversation there until you&rsquo;re ready to meet. <a href="https://www.craigslist.org/about/help/safety/scams">How to spot a scam</a></p></li>
+      <li><b>Meet somewhere public.</b><p>craigslist suggests a bank or police department, telling a friend where you&rsquo;re going, and trusting your instincts. <a href="https://www.craigslist.org/about/help/safety">Personal safety tips</a></p></li>
+    </ol>
+    <div class="sell">
+      <p>Selling, renting or hiring? <span>Your neighbors are looking.</span></p>
+      <a class="btn-light" href="https://post.craigslist.org/c/sfo">post an ad <svg width="20" height="14" viewBox="0 0 22 14" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="week" aria-labelledby="week-h">
+  <div class="wrap">
+    <div><h2 id="week-h">This week in the bay</h2><p>Events, classes and garage sales by date.</p></div>
+    <ol class="days" id="days">
+      <li><a class="today" href="https://www.craigslist.org/search/area/sfbay?cat=eee&amp;sale_date=2026-12-11"><small>fri &middot; today</small><strong>11</strong></a></li>
+      <li><a href="https://www.craigslist.org/search/area/sfbay?cat=eee&amp;sale_date=2026-12-12"><small>sat</small><strong>12</strong></a></li>
+      <li><a href="https://www.craigslist.org/search/area/sfbay?cat=eee&amp;sale_date=2026-12-13"><small>sun</small><strong>13</strong></a></li>
+      <li><a href="https://www.craigslist.org/search/area/sfbay?cat=eee&amp;sale_date=2026-12-14"><small>mon</small><strong>14</strong></a></li>
+      <li><a href="https://www.craigslist.org/search/area/sfbay?cat=eee&amp;sale_date=2026-12-15"><small>tue</small><strong>15</strong></a></li>
+      <li><a href="https://www.craigslist.org/search/area/sfbay?cat=eee&amp;sale_date=2026-12-16"><small>wed</small><strong>16</strong></a></li>
+      <li><a href="https://www.craigslist.org/search/area/sfbay?cat=eee&amp;sale_date=2026-12-17"><small>thu</small><strong>17</strong></a></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>nearby craigslist</h4><p class="near" style="margin:0"><a href="https://www.craigslist.org/area/bakersfield">bakersfield</a> <a href="https://www.craigslist.org/area/chico">chico</a> <a href="https://www.craigslist.org/area/fresno">fresno</a> <a href="https://www.craigslist.org/area/goldcountry">gold country</a> <a href="https://www.craigslist.org/area/hanford">hanford</a> <a href="https://www.craigslist.org/area/mendocino">mendocino co</a> <a href="https://www.craigslist.org/area/merced">merced</a> <a href="https://www.craigslist.org/area/modesto">modesto</a> <a href="https://www.craigslist.org/area/monterey">monterey</a> <a href="https://www.craigslist.org/area/redding">redding</a> <a href="https://www.craigslist.org/area/reno">reno</a> <a href="https://www.craigslist.org/area/sacramento">sacramento</a> <a href="https://www.craigslist.org/area/slo">san luis obispo</a> <a href="https://www.craigslist.org/area/santamaria">santa maria</a> <a href="https://www.craigslist.org/area/stockton">stockton</a> <a href="https://www.craigslist.org/area/susanville">susanville</a> <a href="https://www.craigslist.org/area/visalia">visalia-tulare</a> <a href="https://www.craigslist.org/area/yubasutter">yuba-sutter</a></p>
+        <p style="margin:12px 0 0"><a href="https://www.craigslist.org/about/sites#US">us cities</a> &middot; <a href="https://www.craigslist.org/about/sites#US">us states</a> &middot; <a href="https://www.craigslist.org/about/sites">cl worldwide</a></p></div>
+      <div><h4>help</h4><ul>
+        <li><a href="https://www.craigslist.org/about/help/">help, faq, abuse, legal</a></li>
+        <li><a href="https://www.craigslist.org/about/help/safety/scams">avoid scams &amp; fraud</a></li>
+        <li><a href="https://www.craigslist.org/about/help/safety">personal safety tips</a></li>
+        <li><a href="https://www.craigslist.org/about/help/system-status">system status</a></li></ul></div>
+      <div><h4>about</h4><ul>
+        <li><a href="https://www.craigslist.org/about/">about craigslist</a></li>
+        <li><a href="https://www.craigslist.org/about/whats-new">what&rsquo;s new</a></li>
+        <li><a href="https://www.craigslist.org/about/craigslist_is_hiring">craigslist is hiring</a></li>
+        <li><a href="https://www.craigslist.org/about/craigslist_app">app</a></li></ul></div>
+      <div><h4>giving</h4><ul>
+        <li><a href="https://www.craigslistfund.org/">craigslist charitable</a></li>
+        <li><a href="https://craignewmarkphilanthropies.org/">craig newmark philanthropies</a></li>
+        <li><a href="https://www.craigslist.org/about/privacy.policy">privacy</a> &middot; <a href="https://www.craigslist.org/about/terms.of.use">terms</a></li>
+        <li><a href="https://www.craigslist.org/sitemap/area/sfbay">sitemap</a></li></ul></div>
+    </div>
+    <div class="legal"><span>Unofficial design concept. Not affiliated with craigslist.</span><span>&copy; craigslist</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var f=document.getElementById('search'), a=document.getElementById('area'), q=document.getElementById('q');
+  f.addEventListener('submit',function(){
+    f.action='https://sfbay.craigslist.org/search/'+(a.value? a.value+'/':'')+'sss';
+  });
+  // week strip from today's date
+  try{
+    var d=new Date(), ol=document.getElementById('days'), n=['sun','mon','tue','wed','thu','fri','sat'], h='';
+    for(var i=0;i<7;i++){
+      var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);
+      var iso=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+      h+='<li><a'+(i===0?' class="today"':'')+' href="https://www.craigslist.org/search/area/sfbay?cat=eee&amp;sale_date='+iso+'"><small>'+n[x.getDay()]+(i===0?' &middot; today':'')+'</small><strong>'+x.getDate()+'</strong></a></li>';
+    }
+    ol.innerHTML=h;
+  }catch(e){}
+  // signature: the blank fills itself with real things people look for
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ex=['a couch','a room to rent','a used bike','free firewood','a weekend gig','a dining table','a moving van','a guitar teacher'];
+  var i=0,c=ex[0].length,del=false,wait=0;
+  function tick(){
+    if(document.activeElement===q||q.value){q.placeholder=ex[i];c=ex[i].length;del=false;wait=10;return setTimeout(tick,500);}
+    var w=ex[i];
+    if(wait>0){wait--;}
+    else if(!del){ if(c<w.length){c++;} else {del=true;wait=22;} }
+    else { if(c>0){c--;} else {del=false;i=(i+1)%ex.length;wait=3;} }
+    q.placeholder=ex[i].slice(0,c)||'​';
+    setTimeout(tick,del?38:78);
+  }
+  setTimeout(tick,2400);
+})();
+</script>
+</body>
+</html>

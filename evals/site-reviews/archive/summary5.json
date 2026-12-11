@@ -1,0 +1,92 @@
+{
+  "slug": "archive",
+  "one_action": "Search the Archive from one box: a web address opens its saved copies in the Wayback Machine, words search the collections. (Direct CTA 'Search'; transitional 'Save a page now'; Donate kept as a header link and a section after the value is shown.)",
+  "positioning": "For anyone looking for something the internet has lost or locked away, the Internet Archive is the free, non-profit public library that has kept copies of the web, books, films, music and software since 1996.",
+  "brandscript": {
+    "hero": "Someone who wants to find a thing again: a page, a book, a broadcast, an old program.",
+    "problem": "External: the link is dead or the book is out of print. Internal: the sinking feeling that it is gone for good. Philosophical: knowledge should not vanish because a server was switched off.",
+    "guide": "Empathy: 'The internet forgets.' Authority: 501(c)(3) library since 1996, 1 trillion web pages, congressionally designated depository, at least two copies of everything.",
+    "plan": "1 Search, or paste a dead link. 2 Read, watch, listen: no charge, no ads. 3 Save a page so it lasts.",
+    "call_to_action": "Direct: Search. Transitional: Save a page now.",
+    "failure": "The page, book or recording is simply gone.",
+    "success": "You find it, cite it, and it is still there next time."
+  },
+  "sticky_idea": "'The internet forgets. The Archive keeps a copy.' Commander's Intent: if it was on the web, look here first. SUCCESs ~ S9 U7 C6 C8 E7 S3 = 40/60 (strong). Human-scale stat: 3,700 books scanned a day = about one every 23 seconds (C9, credible because derived from the about page).",
+  "signature_moment": "The hero search sits on a 30-year ruler: one tick per year from 1996 to today, decade ticks taller, a red 'today' marker, ticks drawn in on load with expo-out easing (static under reduced motion). The search field reads as a time machine, and the moment IS the ONE action. A second, quieter moment: a dot that orbits a 23-tick dial once every 23 seconds beside 'A book every 23 seconds.'",
+  "top_issues_fixed": [
+    "Sev 4: two search boxes in the fold (Wayback vs site search) made the visitor pick a system -> one box with URL detection that routes to Wayback or collection search, plus a live hint saying which will happen",
+    "Sev 3: full-width donation banner above everything ('Please don't scroll past this'), filling the mobile fold -> Donate in the header and a 'Funded by readers, not ads' section after the collections",
+    "Sev 3: media counts shown as bare numbers under coloured icons (1T, 53M, 298K) -> a labelled shelf: number + noun + note + link, figures from /about/",
+    "Sev 3: no answer to 'how do I find an old page?' (the Archive's own home carousel and help centre carry this question) -> placeholder, example chips (geocities.com, Frankenstein...), and plan step 1 'paste a dead link'",
+    "Sev 2: 14 nav items in two bars and 24 equal-weight collection tiles -> one nav bar (6 media + Log in + Donate), 6 shelves with 'Browse all collections'",
+    "Sev 2: hero sentence was a category list with no reason to care -> one-liner plus a concrete sub (no charge, no ads, nothing sold about you)"
+  ],
+  "experiments": [
+    "EXP-001 One box + 30-year ruler hero vs current fold. Primary: home search-start rate (+5% relative, 95% confidence, 2 weekly cycles). Guardrails: donate clicks from home, Wayback lookups",
+    "EXP-002 Donation ask after value (section + header link) vs top banner. Primary: completed donations per 1,000 home sessions. Guardrail: search-start rate",
+    "EXP-003 'The internet forgets. The Archive keeps a copy.' vs current category-list sentence. Primary: 5-second-test recall of what the site does (n>=50 per arm). Secondary: search-start rate"
+  ],
+  "kept": [
+    "Search as the lead action",
+    "Wayback Machine prominence and the '1 trillion web pages' fact",
+    "Media nav (Wayback, Texts, Video, Audio, Software, Images)",
+    "The real logo (column icon + wordmark SVGs extracted from the live header, recoloured only)",
+    "Donate, Log in, About/Blog/Help/Contact/Jobs links",
+    "The library framing and the mission line"
+  ],
+  "cut_or_merged": [
+    "Two search boxes merged into one",
+    "Donation banner with pre-set amounts cut (Donate link + section instead)",
+    "Second nav bar merged into the footer",
+    "24 'Top Collections' tiles cut to 6 shelves + a 'Browse all collections' link",
+    "Unlabelled media-count icon row replaced by the shelf",
+    "'Archive News' sidebar and 'New to the Archive?' carousel cut (help reached via the plan and footer)",
+    "Fixed 'Terms of Service (last updated 12/31/2014)' bar moved into the footer as 'Terms'"
+  ],
+  "pictures": [
+    {"file": "after5/assets/ia-logo-icon.svg, ia-logo-wordmark.svg (+ -ink variants)", "how": "real", "prompt": "Extracted from the live archive.org header SVG; -ink variants only change fill colour"},
+    {"file": "ruler (1996-2026) and 23-tick dial", "how": "drawn in code", "prompt": ""}
+  ],
+  "self_review": "top-design rubric on build 1: Typography 7, Composition 5, Motion 6, Colour 7, Details 6 = ~6.2. Largest problem (also the Jobs 'does it serve the One Thing' check): the signature ruler and most of the search box were below the 1440x900 fold and the H1 broke into four lines, leaving half the hero empty. Fixed by setting the H1 in two lines and tightening the hero spacing so the eyebrow, H1, sub, search, example chips and the whole ruler sit in the fold. Also fixed: clock hand crossing '23s' (now a dot orbits the ring), 'today'/2026 clipped at the edge, mobile placeholder truncated. After: Typography 8, Composition 7, Motion 6.5, Colour 7.5, Details 7 = ~7.2. Jobs review: 5/7 rows pass (no cold user test, no real-device demo) = 7, 'not done' by its own binary standard.",
+  "not_checked": [
+    "No analytics, recordings or surveys: Phase 1 evidence is public and qualitative only",
+    "Figures are taken from archive.org/about as of 2026-12; the live home page shows slightly different counts (53M texts vs 56M) and I did not reconcile them",
+    "Wayback deep-link format (web.archive.org/web/*/<url>) and search URL (/search?query=) were not clicked through",
+    "Links to /account/signup, /create, /about/volunteerpositions.php, /about/jobs, /about/terms, /events, /projects/ were not checked for 404s",
+    "Field Core Web Vitals not measured; only local captures",
+    "Screen reader pass and keyboard pass not done beyond visible focus styles and a skip link",
+    "Google Fonts payload not measured (2 families, 4 styles; expected < 200 KB)",
+    "'Many run in your browser' (software) and 'Museum, NASA and public collections' (images) rest on the live mega-menu, not on a stated policy"
+  ],
+  "skill_notes": {
+    "helped": [
+      "cro-methodology 'ONE action, cut competing CTAs' forced the single biggest change: merging the two search boxes and demoting the banner",
+      "design-everyday-things 'constraint over error message' turned the merge into URL auto-routing with a live hint, instead of a 'which box?' choice",
+      "made-to-stick human-scale statistic produced 'a book every 23 seconds', the best line on the page after the H1",
+      "top-design 'design the signature moment first' produced the ruler, and its fold-visibility check exposed that build 1 had hidden it",
+      "ux-heuristics severity scale stopped me spending effort on the collections wall (sev 2) before the fold (sev 4)",
+      "obviously-awesome 'market category' settled the frame as 'free public library' rather than 'search engine'"
+    ],
+    "unclear_or_missing": [
+      "improve-website assumes a conversion with money; for a library home page I had to guess whether the ONE action is search or donate. Nothing in the skills helps rank a value action against a revenue action",
+      "Phase 1 is a GATE that requires visitor research; the skill offers no method for public-evidence-only diagnosis beyond 'accept qualitative'",
+      "storybrand's 'internal problem' for a library is a stretch; I guessed 'the sinking feeling it's gone for good'",
+      "top-design gives no guidance for a non-profit whose brand values (plainness, access) cut against Awwwards ambition"
+    ],
+    "ignored": [
+      "top-design: smooth-scroll library (Lenis), pinned sections, custom cursor: brief forbids scroll hijack and cursors; perf brief",
+      "top-design: 10:1 display-to-body ratio: reached ~6:1 (108/17) so search fits in the fold; the action beat the gasp",
+      "cro/storybrand social-proof patterns (testimonials, logos, 'trusted by'): the Archive publishes none I could verify; used facts (depository, 501(c)(3)) instead",
+      "storybrand Agreement Plan / guarantees: nothing to guarantee honestly",
+      "improve-website 'present draft for sign-off before writing': no user; decisions recorded instead",
+      "Experiments ran zero times; 'require 95% confidence' is written only"
+    ],
+    "conflicts": [
+      "top-design (viewport-filling type, white space as a weapon) vs cro/ux (primary action above the fold): chose the action; shrank H1 from 128 to 108px and tightened spacing",
+      "storybrand (repeat the Direct CTA down the page) vs ux-heuristics/Jobs (one primary CTA, subtract): kept one Search button; later sections link back to the field rather than adding buttons",
+      "refactoring-ui (left-align, constrain, restrain colour) vs top-design (owned colour, drama): resolved with an ink/paper palette and one red used only for today, Search, numbers and focus",
+      "cro (place counter-objections at friction, above the fold) vs minimalism: put only the price/privacy counter in the hero sub; trust facts went to a later section"
+    ],
+    "cost": "Phase 1 and the docs cost the most for the least design change: the O/CO table, funnel and ICE math on zero data are ritual. Phases 4 (web-typography) and 6 (high-perf-browser) mostly restated rules refactoring-ui and top-design already gave. The real design moves came from four lines: ONE action, constraint over error, human-scale stat, signature moment first."
+  }
+}
