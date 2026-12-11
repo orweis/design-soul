@@ -1,0 +1,140 @@
+{
+ "slug": "lingscars",
+ "one_action": "Find my deal: submit the home-page finder (car/van, personal/business, make, budget) to reach a published deal and its quote. Transitional: WhatsApp or call a real person.",
+ "positioning": "For UK drivers who'd rather not be sold to, LINGsCARS is the no-nonsense car leasing broker from Newcastle that shows every deal's full price up front and puts a real person on the phone, as it has since 2005.",
+ "brandscript": {
+  "hero": "A UK driver who wants a new car for a fixed monthly price.",
+  "problem": "External: lease prices are hard to compare and full of terms. Internal: worried about being sold to or getting a first lease wrong. Philosophical: getting a car shouldn't mean pushy salespeople (the owner's own words). Villain: the script, call centres and sales robots.",
+  "guide": "LINGsCARS: real people, no scripts (empathy); FCA 721481, BVRLA leasing broker, Newcastle since 2005, founder Ling Valentine (authority).",
+  "plan": "1 Pick a deal (whole price shown). 2 Get your quote, sign online in LINGO. 3 Car delivered to your door (free on most deals to mainland UK). Agreement: credit broker not a lender; commission disclosed.",
+  "call_to_action": "Direct: Find my deal. Transitional: WhatsApp a real person / call 0191 460 9444.",
+  "failure": "Evenings spent decoding small print and talking to scripts.",
+  "success": "A new car on the drive, one fixed monthly payment, and a person you can ring by name."
+ },
+ "sticky_idea": "Commander's Intent: 'Every price shows the whole deal, and a real person answers.' Carried by the Price Tag (£285 a month, stub listing £3,416 upfront, 36 months, 5,000 miles, VAT included). SUCCESs on the Price Tag message: Simple 8, Unexpected 7, Concrete 10, Credible 8, Emotional 5, Story 3 = 41/60 (current page's 'we're OBSESSED with the BEST deals' scored ~24/60). The museum aside ('Miss the old site? It's in the museum') adds the Unexpected/Story the deals lack.",
+ "signature_moment": "The Price Tag: one real published deal set on a framed paisley stage (the owner's own paisley, used as a stage instead of wallpaper). The monthly price in ~200px yellow Bricolage numerals, the owner's yellow T-Roc cut-out breaking out of the frame, and a tilted perforated paper stub titled 'All of it, up front' listing every term. Short load choreography (price rises, car drives in, stub drops), off under prefers-reduced-motion. Loud brand, quiet numbers.",
+ "top_issues_fixed": [
+  "No headline said what the site is (sev 3) -> H1 'No-nonsense car leasing. Real people. Real prices.' with 'Newcastle upon Tyne since 2005' eyebrow.",
+  "Deal terms only existed inside rotating carousel banner images (sev 3) -> carousel cut; one featured deal set in live text with every term.",
+  "Trust credentials buried in the footer while public reviews call the site 'fake and sketchy' (sev 3, the #1 Phase 1 objection) -> proof strip under the hero: FCA 721481, BVRLA leasing broker badge, Newcastle address since 2005, delivery, Feefo badge.",
+  "Fold had ~7 saturated hues at equal weight, blue body text, no focal point (refactoring-ui) -> ink/paper base, magenta reserved for action and price, yellow only on the dark stage; squint test now reads price > H1 > button.",
+  "Finder: four unlabelled 'All ...' selects, two different control styles for car/van and personal/business (sev 2) -> labelled Make + Monthly budget, one segmented control style, one magenta button; zero-result and van/business states explained inline.",
+  "Every card labelled 'Special offer' (sev 2) -> label removed; 'In stock' and 'Electric' shown only where true.",
+  "Broken Feefo image at the fold (sev 2) -> owner's Feefo badge file at fixed size.",
+  "53 brand logos at full weight (sev 1) -> small text list of makes."
+ ],
+ "experiments": [
+  "EXP-001 Trust-first hero + Price Tag + proof strip (this build) vs live page. Primary: home -> finder submit or deal-page click, pre-committed +10%. Guardrails: phone/WhatsApp contacts per session, quote requests per deal-page view.",
+  "Proof strip alone added under the current carousel. Primary: same click-through metric; isolates whether trust proof or layout drives any lift.",
+  "Transitional CTA wording 'WhatsApp a real person' vs 'Chat to us on WhatsApp'. Primary: WhatsApp click-through; guardrail: finder submit rate."
+ ],
+ "kept": [
+  "Owner's logo file with the cartoon Ling",
+  "The paisley (as a framed stage and a thin ribbon)",
+  "Magenta and yellow brand colours",
+  "Car/Van and Personal/Business choice in the finder",
+  "Owner's 'Ling's Electric / In stock / Special offers' tile art, now as working filters",
+  "All published deal data and photos",
+  "'Real People. No Scripts. No Nonsense.' copy",
+  "FAQ (5 of 9)",
+  "Full FCA regulatory text",
+  "Phone, WhatsApp, email, address, hours",
+  "Link to the classic-site museum"
+ ],
+ "cut_or_merged": [
+  "4-slide banner carousel (deal terms baked into images)",
+  "Three category tiles as separate navigation (merged into filters)",
+  "'Special offer' badge on every card",
+  "Two-step 'I want a car/van' tabs styled differently from the Personal/Business toggle (merged into one control style)",
+  "'All models' and 'All body styles' selects",
+  "Long 'Why choose' four-paragraph block (cut to two paragraphs)",
+  "53 brand logos (to a text list)",
+  "4 of 9 FAQs",
+  "Second 'Why lease with LINGsCARS' paragraph",
+  "Header WhatsApp line (moved to finder and contact block)"
+ ],
+ "pictures": [
+  {
+   "file": "after5/assets/lings-logo.webp",
+   "how": "real",
+   "prompt": ""
+  },
+  {
+   "file": "after5/assets/paisley.webp",
+   "how": "real",
+   "prompt": "owner's paisley-bg.png, resized/recompressed"
+  },
+  {
+   "file": "after5/assets/car-109587.webp (VW T-Roc) and car-*-600.webp (11 other deal photos)",
+   "how": "real",
+   "prompt": "owner's deal images from images.motorleaseplatform.com, resized"
+  },
+  {
+   "file": "after5/assets/tile-electric.webp, tile-instock.webp, tile-offers.webp",
+   "how": "real",
+   "prompt": "owner's tile artwork, resized"
+  },
+  {
+   "file": "after5/assets/bvrla.png",
+   "how": "real",
+   "prompt": ""
+  },
+  {
+   "file": "after5/assets/feefo.png",
+   "how": "real",
+   "prompt": "owner's Feefo badge embed"
+  },
+  {
+   "file": "icons in proof strip",
+   "how": "drawn in code",
+   "prompt": "inline SVG line icons"
+  }
+ ],
+ "self_review": "top-design weighted score 6.4 before, 6.6 after (Typography 7, Composition 6.5, Motion 5, Colour 7, Details 6 -> 7). steve-jobs Quick Diagnostic 5/7 (7) before, 6/7 (9) after. Largest problem found: the Van and Business switches did nothing, so 'Van + Find my deal' showed personal car prices inc VAT, which broke the page's own honesty promise. Fixed with an inline status that says what the list is and links to vans / business leasing. Not fixed: below the fold is a competent, standard card grid with no second memorable moment.",
+ "not_checked": [
+  "Real visitor behaviour: no analytics, exit surveys or recordings; all evidence is public and qualitative (live page, FAQ, museum page, Trustpilot)",
+  "Feefo reviews page (blocked by a bot check)",
+  "About and Meet the team pages (bot check)",
+  "Deal pages, quote form and LINGO onboarding (the real conversion flow)",
+  "Whether van deals and business prices behave as the inline notes describe beyond the owner's banner 'BUSINESS PRICE ... + VAT'",
+  "Real-device rendering, 200% zoom, screen reader pass",
+  "Core Web Vitals on a throttled mobile connection; only an unthrottled lab load of the live page",
+  "Font licence/payload weighed in a browser (estimated ~120-150 KB)",
+  "Whether Ling Valentine is still active in the business today (founder named only, per the owner's museum page)"
+ ],
+ "skill_notes": {
+  "helped": [
+   "cro-methodology's O/CO table forced the decision that mattered most: the loudest objection (Trust) is caused by the site itself, so the proof strip went directly under the hero instead of the footer.",
+   "cro 'ONE action' killed the carousel and the competing tiles at the fold.",
+   "refactoring-ui grayscale/squint discipline: magenta restricted to action + price, yellow only on dark; the squint capture reads price > H1 > button.",
+   "top-design 'design the signature moment first' produced the Price Tag, which turned the brand's loudness into an honesty device; without it the page would have been a clean, forgettable broker template.",
+   "storybrand made me name the internal problem (being sold to) and use the owner's own villain ('sales robots').",
+   "made-to-stick Concrete: the stub with every term replaced 'BEST deals'; Unexpected came from the museum aside.",
+   "design-everyday-things/steve-jobs 'show me the failure state' caught the van/business switches that silently did nothing."
+  ],
+  "unclear_or_missing": [
+   "improve-website assumes a user answering at every gate; with none, 'present for sign-off' became theatre. No guidance for public-evidence-only runs beyond 'accept qualitative'.",
+   "Phase 1 wants the funnel mapped with traffic per stage; without analytics the funnel table is guesswork wearing a table.",
+   "No skill says how to handle a brand whose 'unprofessional' look IS its fame. I had to guess (keep paisley as a stage); obviously-awesome and top-design both skip brand heritage.",
+   "high-perf-browser is about networking and servers; for a static concept it offers nothing actionable beyond the improve-website brief.",
+   "Phase 8 targets signup/checkout flows that a home-page concept cannot reach; I applied it to the finder only.",
+   "top-design's scoring rubric has no row for honesty or conversion, so a dishonest page could score higher."
+  ],
+  "ignored": [
+   "top-design: smooth-scroll library (Lenis), scroll-driven reveals and pinned sections — brief forbids scroll hijacking and they fight high-perf.",
+   "top-design: custom cursor (brief forbids).",
+   "top-design: display:body 10:1 on the H1 — applied only to the price; a 10:1 H1 would push the finder below the fold.",
+   "cro/storybrand: social-proof numbers, guarantees, testimonials, urgency — the owner publishes no figures I could verify; Trustpilot quotes and score left off because the owner doesn't show them.",
+   "storybrand: 'repeat the Direct CTA after each section' — kept one finder plus deal links to avoid button noise.",
+   "improve-website rule 8 'every change ships as a test': built a whole-page variant as EXP-001 instead of isolated tests."
+  ],
+  "conflicts": [
+   "top-design (motion, smooth scroll, 'technical ambition') vs high-perf-browser and the brief (light page): chose load-only choreography, ~2 KB script, no libraries.",
+   "top-design 'never Inter/Roboto, premium fonts' vs web-typography 'workhorse faces, <200KB': chose Bricolage Grotesque + Figtree, 5 weights.",
+   "refactoring-ui 'add colour last, mute it' vs top-design 'colours feel owned' and the brand's loud palette: kept loud colour only on the stage and CTA, calm paper/ink everywhere else.",
+   "ux-heuristics 'cut half the words' vs storybrand's seven sections (problem, guide, plan, stakes, success): kept plan and guide, folded failure/success into one line each.",
+   "cro 'proof at every friction point' vs refactoring-ui white space: proof strip once, repeated only in the contact block."
+  ],
+  "cost": "Phase 6 (high-perf-browser) and the doc ritual (tracker, METRICS funnel table, ICE scores for tests that will never run) took real time for little change to the page. Phase 1 evidence gathering and the top-design concept step were the highest-value effort."
+ }
+}

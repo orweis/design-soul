@@ -27,7 +27,7 @@
 | Price Tag | Paisley stage, yellow price, car breaks frame, perforated stub | built |
 | Proof strip | 5 items, badges at real aspect ratio | built |
 | Deal card | Photo, make/model, spec, big monthly, terms row, "In stock" only when true | built |
-| Filter chips | All / In stock / Electric / Under £300, client-side, live count | built |
+| Filters | Owner's three tile artworks (Special offers = all, Electric, In stock) as toggle buttons, live count, empty state | built |
 | Plan | 3 numbered steps | built |
 | Real people block | Owner's cartoon art, owner's words, contact list | built |
 | FAQ | 5 native details/summary | built |

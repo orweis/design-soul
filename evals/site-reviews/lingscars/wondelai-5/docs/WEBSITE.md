@@ -32,3 +32,10 @@ Home · Car leasing (personal, business, short-term, poor credit) · Van leasing
 | 53 brand logos at full weight | 1 | Text list of makes, small | built |
 | Page weight ~6.2 MB, 39 scripts | 2 | See METRICS.md | concept is ~1 MB |
 | Self-review (top-design + steve-jobs-design-review) | — | See summary5.json self_review | done |
+
+## Self-review (top-design rubric + steve-jobs-design-review)
+| Pass | top-design (T/C/M/Col/D → total) | Jobs Quick Diagnostic | Largest problem |
+|---|---|---|---|
+| First build | 7 / 6.5 / 5 / 7 / 6 → 6.4 | 5/7 → 7: the Van and Business switches did nothing; pressing Van + Find showed personal car prices inc VAT (back of the fence is plywood, and it breaks the honesty promise) | Finder lies on Van/Business |
+| After fix | 7 / 6.5 / 5 / 7 / 7 → 6.6 | 6/7 → 9 (not reviewed cold by a customer) | Below the fold is competent, not memorable (standard card grid) — logged, not fixed |
+Fix made: Van or Business now shows an inline status explaining the list is personal car prices inc VAT, with a link to vans / business leasing, instead of silently filtering. Deal names now read as one line ("Aion V", not "V").
