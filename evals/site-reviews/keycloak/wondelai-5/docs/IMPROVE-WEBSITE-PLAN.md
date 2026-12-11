@@ -26,7 +26,7 @@ Mode: skills loaded from /home/user/wondelai/skills (rev 436074a). No live user;
 | 6 | Speed | high-perf-browser | done (brief mode: budget only, no field data) |
 | 7 | Stickiness | made-to-stick | done |
 | 8 | Errors | design-everyday-things | done |
-| — | Review | steve-jobs-design-review + top-design rubric | done |
+| — | Review | steve-jobs-design-review + top-design rubric | done (see WEBSITE.md Final review) |
 
 ## Key Decisions
 | # | Phase | Question | Decision | Reason |

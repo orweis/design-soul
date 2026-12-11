@@ -48,3 +48,9 @@
 - [ ] Owner: web team — run EXP-001 (hero search + reading promise) vs current home. P1.
 - [ ] Owner: web team — retire outage banner once newsletter explains it. P1.
 - [ ] Owner: volunteers — add a real reader quote only if one is published with permission. P3.
+
+## Self-review (top-design rubric + steve-jobs-design-review)
+- Before fix: top-design 6.9/10 (Type 8, Composition 7, Motion 5, Color 7, Details 7; diagnostic 10/12). Steve Jobs 6/10 (4/7: not experienced cold by a real reader, no real-device demo, search-results/empty states not designed).
+- Largest problem: the signature 1971 band was undersized (mono line 48px, held to 20ch, in a 9/3 split with the cover) so the one screenshot moment read as a caption, not a moment.
+- Fix: mono line full-width up to 76px in two set lines, serif re-set at 84px directly under it, typed reveal on entry (IntersectionObserver, off under reduced motion, visible by default), story and cover moved below. Also removed lazy-loading (blank covers in full-page captures) and cut the phone shelf to 6 books.
+- After fix: top-design 7.4/10 (Type 9, Composition 7, Motion 6, Color 7, Details 7). Steve Jobs unchanged at 6/10: the failing rows need real users and the real search page.

@@ -29,7 +29,7 @@ body{background:var(--paper);color:var(--ink);font:400 18px/1.6 var(--text);-web
 a{color:inherit}
 img{display:block}
 :focus-visible{outline:2px solid var(--deep);outline-offset:3px;border-radius:6px}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 48px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:48px;padding-right:48px}
 .mono{font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 12px;z-index:10}
 .skip:focus{left:8px}
@@ -56,7 +56,7 @@ img{display:block}
 .hero{padding-top:32px;padding-bottom:72px;position:relative}
 .eyebrow{color:var(--ink-600);display:flex;align-items:center;gap:12px;margin-bottom:20px}
 .eyebrow i{display:block;width:28px;height:2px;background:var(--grad)}
-h1{font-family:var(--display);font-weight:700;font-size:clamp(50px,7.4vw,112px);line-height:.94;letter-spacing:-.04em;font-variation-settings:"opsz" 96}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(50px,7.4vw,112px);line-height:.94;letter-spacing:-.036em;font-variation-settings:"opsz" 96}
 h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
 h1 .l span{display:inline-block}
 h1 .l2{color:var(--ink-400)}
@@ -161,12 +161,12 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(36px,4.4vw,64px);l
 .id.agent h3 .tag{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--lime);padding:5px 8px;border-radius:5px;vertical-align:middle;margin-left:10px;position:relative;top:-4px}
 
 /* BUILD */
-.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.way{background:var(--card);border:1px solid var(--ink-200);border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:16px;transition:transform .5s var(--out),box-shadow .5s var(--out)}
-.way:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--ink)}
+.way{padding:28px 32px 8px 0;display:flex;flex-direction:column;gap:14px}
+.way+.way{padding-left:32px;border-left:1px solid var(--ink-200)}
 .way .mono{color:var(--ink-400)}
-.way h3{font-family:var(--display);font-weight:600;font-size:28px;letter-spacing:-.02em;line-height:1.1}
-.way q{font-size:17px;color:var(--ink-800);quotes:"\201C" "\201D"}
+.way h3{font:500 15px/1.3 var(--text);color:var(--ink-600)}
+.way q{font-family:var(--display);font-weight:600;font-size:clamp(24px,2.2vw,32px);line-height:1.12;letter-spacing:-.025em;color:var(--ink);quotes:"\201C" "\201D";margin:8px 0 20px;text-wrap:balance}
 .way a{margin-top:auto;align-self:flex-start}
 .fw{margin-top:40px;color:var(--ink-600);font:500 14px/1.9 var(--mono)}
 .fw b{color:var(--ink);font-weight:500}
@@ -206,10 +206,12 @@ footer .legal{margin-top:32px;padding-top:20px;border-top:1px solid var(--ink-20
   .canvas{margin-right:-48px}
   .s-head{grid-template-columns:1fr;gap:20px}
   .ways{grid-template-columns:1fr}
+  .way,.way+.way{padding:24px 0 28px;border-left:0}
+  .way+.way{border-top:1px solid var(--ink-200)}
 }
 @media (max-width:720px){
   body{font-size:17px}
-  .wrap{padding:0 20px}
+  .wrap{padding-left:20px;padding-right:20px}
   .nav{height:68px;gap:16px}
   .nav .logo img{width:104px;height:25px}
   .nav .right{gap:16px}
@@ -333,12 +335,12 @@ footer .legal{margin-top:32px;padding-top:20px;border-top:1px solid var(--ink-20
       <img src="assets/gofundme.svg" alt="GoFundMe" width="150" height="30">
       <img src="assets/databricks.svg" alt="Databricks" width="150" height="30">
       <img src="assets/navan.svg" alt="Navan" width="100" height="30" class="tall">
-      <img src="assets/goodrx.svg" alt="GoodRx" width="150" height="30">
+      <img src="assets/goodrx.svg" alt="GoodRx" width="150" height="30" class="tall">
       <img src="assets/linktree.svg" alt="Linktree" width="150" height="30">
       <img src="assets/youcom.svg" alt="You.com" width="150" height="30">
       <img src="assets/6sense.svg" alt="6sense" width="150" height="30">
       <img src="assets/bwell.svg" alt="b.well Connected Health" width="150" height="30" class="tall">
-      <img src="assets/branch.svg" alt="Branch" width="150" height="30">
+      <img src="assets/branch.svg" alt="Branch" width="150" height="30" class="tall">
       <img src="assets/formstack.svg" alt="Formstack" width="150" height="30">
     </div>
   </div>
@@ -396,9 +398,9 @@ footer .legal{margin-top:32px;padding-top:20px;border-top:1px solid var(--ink-20
     <p>Three ways in. Mix them in the same app.</p>
   </div>
   <div class="ways">
-    <div class="way"><span class="mono">No-code</span><h3>Descope Flows</h3><q>I want to go live with Descope in the fastest and easiest way possible.</q><a class="link" href="https://docs.descope.com/getting-started">Quick start</a></div>
-    <div class="way"><span class="mono">Your screens</span><h3>SDKs</h3><q>I&rsquo;ll build the authentication screens and flows, but may need help with session management.</q><a class="link" href="https://docs.descope.com/">Explore SDKs</a></div>
-    <div class="way"><span class="mono">All yours</span><h3>REST API</h3><q>I&rsquo;ll handle all frontend flows and logic on my own.</q><a class="link" href="https://docs.descope.com/api">Explore the API</a></div>
+    <div class="way"><span class="mono">01 · No-code</span><q>I want to go live with Descope in the fastest and easiest way possible.</q><h3>Descope Flows</h3><a class="link" href="https://docs.descope.com/getting-started">Quick start</a></div>
+    <div class="way"><span class="mono">02 · Your screens</span><q>I&rsquo;ll build the authentication screens and flows, but may need help with session management.</q><h3>Descope SDKs</h3><a class="link" href="https://docs.descope.com/">Explore SDKs</a></div>
+    <div class="way"><span class="mono">03 · All yours</span><q>I&rsquo;ll handle all frontend flows and logic on my own.</q><h3>Descope REST API</h3><a class="link" href="https://docs.descope.com/api">Explore the API</a></div>
   </div>
   <p class="fw"><b>Frontend</b> React · Next.js · Vue.js · Angular · JavaScript &nbsp; <b>Backend</b> Python · Node.js · Java · .NET · Go · PHP · Ruby &nbsp; <b>Mobile</b> Kotlin · Swift · React Native · Flutter</p>
 </section>

@@ -1,0 +1,78 @@
+{
+  "slug": "gutenberg",
+  "one_action": "Find a book and open it: one hero search field ('Find a book') with four real suggestion chips. Donate kept as a quiet outlined secondary in the header and one footer panel.",
+  "positioning": "For readers who want a classic right now, Project Gutenberg is the free ebook library that has asked for nothing (no account, no app, no fee) since 1971.",
+  "brandscript": {
+    "hero": "A reader who wants a particular classic, now, on whatever device they own.",
+    "problem": "External: books sit behind prices, accounts, apps or hold queues. Internal: 'will this file even work on my Kindle/phone?'. Philosophical: the world's public-domain literature should belong to everyone.",
+    "guide": "Project Gutenberg: empathy ('read in your browser, nothing to install'), authority (since 1971, 79,824 books, over 10,000 volunteers, eBook #1 still online).",
+    "plan": "1 Find it. 2 Read it in the browser, or download EPUB3 / send to Kindle. 3 Keep it: no account, no fee, no DRM.",
+    "call_to_action": "Direct: Find a book (search). Transitional: browse the most-downloaded shelf / monthly newsletter.",
+    "failure": "Paying for, or signing up for, a book that is already free.",
+    "success": "The book open on your screen, on what you already own, kept for good."
+  },
+  "sticky_idea": "Commander's Intent: 'Every book here is free to read, now, and always will be.' Carried by the 1971 story: Michael Hart typed the Declaration of Independence in capitals because there was no lower case, so everyone with a computer could have a copy; it is still there as eBook #1. SUCCESs ~11/12 (Simple, Unexpected, Concrete, Credible from the FAQ, Emotional, a Story); the hero line '79,824 books. Free, and always will be.' scores ~8/12 (no story, mild emotion).",
+  "signature_moment": "The 1971 band: on a near-black ground, 'WHEN IN THE COURSE / OF HUMAN EVENTS' set huge in IBM Plex Mono capitals (types itself in on entry, with a caret), then the same words re-set beneath in gold Newsreader italic lower case: 1971 teletype becoming a book, linked to eBook #1.",
+  "top_issues_fixed": [
+    "Sev 3 (cro/ux): first message after the H1 was an outage apology ('WE'RE BAAAACK!!!!') -> one quiet status line above the header.",
+    "Sev 3 (cro): no ONE action; ~60 links in 10 equal boxes, 3 Donate buttons + PayPal badge, two identical social panels -> one hero search, everything else in reading order or the footer.",
+    "Sev 3 (cro O/CO Effort): home never said 'no account, no app' or how Kindle works -> lede + 3-step 'How reading works' with Send-to-Kindle named.",
+    "Sev 3 (ux Trunk Test 'where's search'): search was an icon only on the phone -> full labelled field in the mobile hero.",
+    "Sev 2 (refactoring-ui): truncated 13px bold titles ('Frankenstei n; or, The modern …') -> full title + author under real covers on a shelf ledge.",
+    "Sev 2 (refactoring-ui/web-typography): Arial throughout, flat scale, no measure -> Newsreader, 132px:18px scale, 18px body, 1.6 leading, measure ≤ 56ch.",
+    "Sev 1: category tiles with stock icons -> typographic index."
+  ],
+  "experiments": [
+    "EXP-001 Full redesign around hero search vs current home; primary metric home->book-page rate per session; guardrail donations per 1,000 sessions.",
+    "EXP-005 Mobile full search field vs icon-only search; metric searches per mobile session.",
+    "EXP-002 'How reading works' 3 steps vs none; metric Read-online + download clicks on the next book page."
+  ],
+  "kept": ["Real PG logo (in its own pale-blue plate)", "79,824 count as the headline", "Real most-popular list and covers", "Newest releases (as a text list)", "Nine categories", "Outage notice (shrunk to a line)", "Distributed Proofreaders, errata, LibriVox, newsletter, feeds, social links", "Teal from the current header as the accent"],
+  "cut_or_merged": ["PayPal badge and two extra Donate buttons -> one header button + one panel", "Two social/feeds boxes -> one footer column", "'Useful Links', 'Get Help', 'Audio Books' boxes -> footer columns", "Checklist box ('100% Free', 'No Apps Required', '55+ Years') -> hero lede and eyebrow", "Stickers line", "Late-CEO link (moved to About; not on home)", "New-release cover carousel -> 5-title text list", "Icon category tiles -> typographic index"],
+  "pictures": [
+    {"file": "after5/assets/pg-logo.jpg", "how": "real", "prompt": ""},
+    {"file": "after5/assets/pg1.jpg, pg11.jpg, pg84.jpg, pg98.jpg, pg100.jpg, pg345.jpg, pg1342.jpg, pg1513.jpg, pg1661.jpg, pg2701.jpg, pg64317.jpg", "how": "real (cover.medium.jpg from gutenberg.org/cache/epub)", "prompt": ""}
+  ],
+  "self_review": "top-design: 6.9 before -> 7.4 after. Steve Jobs review: 6/10 before and after (failing rows need real readers, a real device, and the search-results/empty states, which this concept does not design). Largest problem found: the signature 1971 band was undersized and boxed beside the cover, reading as a caption. Fixed by setting the mono capitals full-width up to 76px with the serif re-set at 84px under them, a typed reveal on entry (visible by default, off under reduced motion), story and cover below. Also removed lazy-loading (blank covers in captures) and trimmed the phone shelf to 6.",
+  "not_checked": [
+    "Any analytics, traffic, search logs or visitor research: none available; Phase 1 is public and qualitative only.",
+    "Core Web Vitals of the live site or of this build on a real network (no Lighthouse/RUM run).",
+    "Search results, book page, empty/zero-result and error states: out of the home-page scope.",
+    "Screen-reader pass and keyboard walk-through beyond visible focus styles; contrast computed by hand, not by tool.",
+    "That every linked URL (newsletter list, Mastodon/Bluesky/Facebook handles, category anchors) resolves; taken from the live page's own links, not clicked.",
+    "Whether 79,824 is still current; the live home page showed it on the day of capture.",
+    "Mobile at widths other than 390, and 200% zoom."
+  ],
+  "skill_notes": {
+    "helped": [
+      "cro-methodology 'ONE action' + O/CO Effort row: decided the whole page (search first, 'no account, no app, no fee', the Send-to-Kindle step). The single most useful rule.",
+      "ux-heuristics Trunk Test 'where's search?': caught the icon-only mobile search.",
+      "storybrand Plan (3 steps) and naming the internal problem ('will it work on my device?') gave the second section its job.",
+      "top-design 'design the signature moment first' and 'concept before code' produced the 1971 band, the best thing on the page; the self-review rubric then caught that it was undersized.",
+      "made-to-stick: pushed the story from About/FAQ (capital letters, no lower case) onto the home page instead of a generic 'pioneering since 1971'.",
+      "web-typography numbers (18px, 1.6, <75ch) were cheap and decisive."
+    ],
+    "unclear_or_missing": [
+      "improve-website assumes a commercial funnel (money, ICE on revenue, sample sizes); for a nonprofit library whose 'conversion' is reading, I had to invent the OMTM (home->book page) myself.",
+      "Phase 1 is a GATE that demands customer-language research; with none, the skill gives no rule for how much public/qualitative evidence is enough. I guessed.",
+      "Nothing says how to treat an organisation's own outage notice or how to reconcile 'cut competing CTAs' with a nonprofit that needs donations.",
+      "top-design's score bands are subjective; my 6.9 vs 7.4 is my own call, and the 12-row diagnostic and the weighted formula give different numbers.",
+      "web-typography sets a <200KB font budget but nothing on how to measure Google Fonts payload without tooling."
+    ],
+    "ignored": [
+      "top-design 'smooth scroll is the foundation, use Lenis': ignored; the brief forbids scroll hijacking and a library adds weight.",
+      "top-design 'never system/Inter' etc. followed, but its push for viewport-filling type and agency motion was tempered: a library home must stay a search page first.",
+      "cro/storybrand calls for social proof, testimonials, urgency and agreement-plan guarantees: ignored beyond what PG publishes (count, since 1971, over 10,000 volunteers, 'always will be free').",
+      "storybrand 'repeat the Direct CTA down the page': not repeated; the search is in the hero and the header nav covers return paths.",
+      "improve-website 'present draft for sign-off' and 'install the skill via npx': no user; skills read directly.",
+      "cro 'proof at every friction point' with download counts (43,410 for P&P): dropped because it changes daily and would go stale."
+    ],
+    "conflicts": [
+      "top-design (massive scale, asymmetry, motion, bleed) vs refactoring-ui/ux-heuristics (one clear CTA, minimalism): kept the drama in the H1 number and the 1971 band, kept the search field plain and above the fold.",
+      "refactoring-ui 'two fonts max' vs top-design signature: used Newsreader for everything plus IBM Plex Mono for the one passage only.",
+      "storybrand 'brand is guide, not hero; no origin story centrepiece' vs made-to-stick 'tell a story': kept the 1971 origin story but placed it fourth, after search, plan and shelf, framed as proof that the promise holds.",
+      "cro 'one action' vs the owner's need to fund the project: Donate kept as an outlined secondary, never filled."
+    ],
+    "cost": "Phase 6 (high-perf-browser) and Phase 8 (design-everyday-things) cost the most reading for the least change on a static home page: networking protocol detail and checkout-flow error design have little to act on here. The tracker/docs ceremony (eight artifact files, ICE tables with no data behind the numbers) also cost more than it returned; the decisions that mattered came from three rules (ONE action, Effort objection, signature moment)."
+  }
+}
