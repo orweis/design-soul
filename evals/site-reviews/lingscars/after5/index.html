@@ -144,6 +144,7 @@ section{scroll-margin-top:24px}
 .deal-price{display:flex;align-items:flex-end;gap:8px;margin:auto 0 0}
 .pm{font:800 40px/.9 var(--disp);letter-spacing:-.04em;color:var(--mag);font-feature-settings:"tnum" 1}
 .pm-u{font-size:13px;line-height:1.2;color:var(--ink2);font-weight:600}
+.deal-terms span{white-space:nowrap}
 .deal-terms{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line2);margin:14px 0 0;padding-top:10px;font-feature-settings:"tnum" 1}
 .note{display:flex;gap:16px;align-items:center;background:var(--mag-t);border:1px solid #f6c6e2;border-radius:var(--r2);padding:18px 22px;margin:0 0 var(--s4);font-size:16px}
 .note[hidden]{display:none}
@@ -251,7 +252,7 @@ footer a:hover{color:#fff;text-decoration:underline}
   .alt span{display:none}
   .alt{gap:6px 16px}
   .sel-row{gap:var(--s2)}
-  .stage{min-height:auto;padding-bottom:470px}
+  .stage{min-height:auto;padding-bottom:440px}
   .st-in{padding:28px 24px 0}
   .st-name{font-size:24px}
   .price{flex-wrap:wrap;gap:4px 10px}
@@ -262,8 +263,9 @@ footer a:hover{color:#fff;text-decoration:underline}
   .stub{left:16px;right:16px;bottom:-26px;width:auto;transform:rotate(-1deg)}
   @media (prefers-reduced-motion:no-preference){@keyframes stub{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:rotate(-1deg)}}}
   .proof{margin-top:var(--s6)}
-  .proof ul{grid-template-columns:1fr 1fr;justify-content:stretch}
-  .proof li:last-child{grid-column:1/-1}
+  .proof ul{grid-template-columns:1fr;gap:14px;justify-content:stretch}
+  .proof b{display:inline;margin-right:6px}
+  .proof .bv{width:40px}
   .sec{padding:var(--s7) 0}
   .sec-h{display:block}
   .shelves{flex-wrap:nowrap;overflow-x:auto;gap:10px;padding-bottom:6px;margin-bottom:var(--s4)}
@@ -399,7 +401,7 @@ footer a:hover{color:#fff;text-decoration:underline}
       <h3 class="deal-name">Volkswagen T-Roc</h3>
       <p class="deal-spec">SUV 1.5 eTSI 150 R-Line 5dr DSG</p>
       <p class="deal-price"><span class="pm">£285</span><span class="pm-u">a month<br>inc VAT</span></p>
-      <p class="deal-terms">£3,416 upfront · 36 months · 5,000 miles a year</p>
+      <p class="deal-terms"><span>£3,416 upfront</span> · <span>36 months</span> · <span>5,000 miles a year</span></p>
     </div>
   </a>
 </li>
@@ -410,7 +412,7 @@ footer a:hover{color:#fff;text-decoration:underline}
       <h3 class="deal-name">Volkswagen T-Cross</h3>
       <p class="deal-spec">SUV 1.0 TSI Match 5dr</p>
       <p class="deal-price"><span class="pm">£227</span><span class="pm-u">a month<br>inc VAT</span></p>
-      <p class="deal-terms">£2,721 upfront · 48 months · 5,000 miles a year</p>
+      <p class="deal-terms"><span>£2,721 upfront</span> · <span>48 months</span> · <span>5,000 miles a year</span></p>
     </div>
   </a>
 </li>
@@ -421,7 +423,7 @@ footer a:hover{color:#fff;text-decoration:underline}
       <h3 class="deal-name">Audi A3</h3>
       <p class="deal-spec">Hatchback 1.5 TFSI 116 S Line 5dr</p>
       <p class="deal-price"><span class="pm">£278</span><span class="pm-u">a month<br>inc VAT</span></p>
-      <p class="deal-terms">£3,332 upfront · 24 months · 5,000 miles a year</p>
+      <p class="deal-terms"><span>£3,332 upfront</span> · <span>24 months</span> · <span>5,000 miles a year</span></p>
     </div>
   </a>
 </li>
@@ -432,7 +434,7 @@ footer a:hover{color:#fff;text-decoration:underline}
       <h3 class="deal-name">Lepas L8</h3>
       <p class="deal-spec">SUV 1.5T PHEV Elevate 5dr 1DHT</p>
       <p class="deal-price"><span class="pm">£274</span><span class="pm-u">a month<br>inc VAT</span></p>
-      <p class="deal-terms">£3,292 upfront · 36 months · 5,000 miles a year</p>
+      <p class="deal-terms"><span>£3,292 upfront</span> · <span>36 months</span> · <span>5,000 miles a year</span></p>
     </div>
   </a>
 </li>
@@ -443,7 +445,7 @@ footer a:hover{color:#fff;text-decoration:underline}
       <h3 class="deal-name">Volkswagen Polo</h3>
       <p class="deal-spec">Hatchback 1.0 TSI R-Line 5dr DSG</p>
       <p class="deal-price"><span class="pm">£253</span><span class="pm-u">a month<br>inc VAT</span></p>
-      <p class="deal-terms">£3,033 upfront · 60 months · 5,000 miles a year</p>
+      <p class="deal-terms"><span>£3,033 upfront</span> · <span>60 months</span> · <span>5,000 miles a year</span></p>
     </div>
   </a>
 </li>
@@ -454,7 +456,7 @@ footer a:hover{color:#fff;text-decoration:underline}
       <h3 class="deal-name">Aion V</h3>
       <p class="deal-spec">SUV 150kW 75kWh 5dr Auto</p>
       <p class="deal-price"><span class="pm">£323</span><span class="pm-u">a month<br>inc VAT</span></p>
-      <p class="deal-terms">£3,876 upfront · 60 months · 5,000 miles a year</p>
+      <p class="deal-terms"><span>£3,876 upfront</span> · <span>60 months</span> · <span>5,000 miles a year</span></p>
     </div>
   </a>
 </li>
@@ -465,7 +467,7 @@ footer a:hover{color:#fff;text-decoration:underline}
       <h3 class="deal-name">Mazda CX-6E</h3>
       <p class="deal-spec">SUV 190kW Takumi 78kWh 5dr Auto</p>
       <p class="deal-price"><span class="pm">£337</span><span class="pm-u">a month<br>inc VAT</span></p>
-      <p class="deal-terms">£3,031 upfront · 36 months · 6,000 miles a year</p>
+      <p class="deal-terms"><span>£3,031 upfront</span> · <span>36 months</span> · <span>6,000 miles a year</span></p>
     </div>
   </a>
 </li>
@@ -476,7 +478,7 @@ footer a:hover{color:#fff;text-decoration:underline}
       <h3 class="deal-name">Omoda 7</h3>
       <p class="deal-spec">SUV 1.5T SHS-P Noble Tech 5dr 1DHT</p>
       <p class="deal-price"><span class="pm">£341</span><span class="pm-u">a month<br>inc VAT</span></p>
-      <p class="deal-terms">£4,087 upfront · 60 months · 5,000 miles a year</p>
+      <p class="deal-terms"><span>£4,087 upfront</span> · <span>60 months</span> · <span>5,000 miles a year</span></p>
     </div>
   </a>
 </li>
@@ -487,7 +489,7 @@ footer a:hover{color:#fff;text-decoration:underline}
       <h3 class="deal-name">Mazda CX-6E</h3>
       <p class="deal-spec">SUV 190kW Takumi Plus 78kWh 5dr Auto</p>
       <p class="deal-price"><span class="pm">£395</span><span class="pm-u">a month<br>inc VAT</span></p>
-      <p class="deal-terms">£3,556 upfront · 48 months · 6,000 miles a year</p>
+      <p class="deal-terms"><span>£3,556 upfront</span> · <span>48 months</span> · <span>6,000 miles a year</span></p>
     </div>
   </a>
 </li>
@@ -498,7 +500,7 @@ footer a:hover{color:#fff;text-decoration:underline}
       <h3 class="deal-name">DS N°7</h3>
       <p class="deal-spec">SUV 1.2 Hybrid 145 La Première 5dr e-DSC</p>
       <p class="deal-price"><span class="pm">£478</span><span class="pm-u">a month<br>inc VAT</span></p>
-      <p class="deal-terms">£5,730 upfront · 60 months · 5,000 miles a year</p>
+      <p class="deal-terms"><span>£5,730 upfront</span> · <span>60 months</span> · <span>5,000 miles a year</span></p>
     </div>
   </a>
 </li>
@@ -509,7 +511,7 @@ footer a:hover{color:#fff;text-decoration:underline}
       <h3 class="deal-name">Kia Sportage</h3>
       <p class="deal-spec">SUV 1.6T GDi PHEV GT-Line 5dr Auto AWD</p>
       <p class="deal-price"><span class="pm">£538</span><span class="pm-u">a month<br>inc VAT</span></p>
-      <p class="deal-terms">£6,461 upfront · 60 months · 5,000 miles a year</p>
+      <p class="deal-terms"><span>£6,461 upfront</span> · <span>60 months</span> · <span>5,000 miles a year</span></p>
     </div>
   </a>
 </li>
@@ -520,7 +522,7 @@ footer a:hover{color:#fff;text-decoration:underline}
       <h3 class="deal-name">Volvo XC60</h3>
       <p class="deal-spec">SUV 2.0 B5P Ultra Black Edition 5dr AWD Geartronic</p>
       <p class="deal-price"><span class="pm">£595</span><span class="pm-u">a month<br>inc VAT</span></p>
-      <p class="deal-terms">£7,143 upfront · 60 months · 5,000 miles a year</p>
+      <p class="deal-terms"><span>£7,143 upfront</span> · <span>60 months</span> · <span>5,000 miles a year</span></p>
     </div>
   </a>
 </li>
