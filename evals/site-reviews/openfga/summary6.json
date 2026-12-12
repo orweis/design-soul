@@ -1,13 +1,13 @@
 {
   "slug": "openfga",
   "kind": "story",
-  "status": "draft, critique packet ready",
+  "status": "final",
   "idea": "OpenFGA's own dot lattice is already a graph of relationships -> the page lets the lattice answer one access check, bond by bond",
   "native_object": "the check (user, relation, object) answered by a path of relationship tuples",
   "signature": {
     "object": "the brand's dot lattice read as a relationship graph",
-    "opening": "first screen: lattice with user:anne and document:roadmap ringed, no path; H1 'Can anne view the roadmap?'",
-    "decisive": "peak: full-width lattice on deep ground, three-tuple path lit (member, viewer, parent) to allowed: true; beside it the membership cut -> allowed: false",
+    "opening": "first screen: lattice dimmed to ~32%, only user:anne and document:roadmap bright and ringed; H1 'Can anne view the roadmap?'",
+    "decisive": "peak: full-width lattice on deep ground, three-tuple path lit to allowed: true; then the same lattice at full size with the membership tuple removed -> allowed: false",
     "answered": "ending: same composition as first screen, path lit, 'Anne can. Now ask yours.', docker command and Getting Started action"
   },
   "one_action": "Quick start (run OpenFGA)",
@@ -60,7 +60,9 @@
     "quick-start band moved into the ending",
     "logo strip regridded on the lattice pitch",
     "live star count shown as 6,000+",
-    "Ask AI points to docs (assistant widget not reproduced)"
+    "Ask AI points to docs (assistant widget not reproduced)",
+    "logo wall cut from 18 to 6 plus a link to ADOPTERS.md (critic)",
+    "repeated wordmark removed from the ending (critic)"
   ],
   "brand_art": {
     "opening": "lattice, question pending",
@@ -86,16 +88,16 @@
   ],
   "derived_figures": [],
   "critic": {
-    "word": "",
+    "word": "composed",
     "changes": [
-      "",
-      "",
-      ""
+      "Redraw the broken-bond state at full size as the peak's second state",
+      "Make the two endpoints the first screen's figure: dim the grid, unclip labels, shorter grid on phone",
+      "Draw the SDK fan in the motif attached to its rows; cut the logo wall to one row"
     ],
     "what_i_did": [
-      "",
-      "",
-      ""
+      "Replaced the small bar with a second full-width 22x8 lattice in the same dark band: removed tuple grey and dotted, surviving tuples dim green, 'allowed: false' at the size of 'allowed: true', with the strongest sentence as its heading",
+      "Dimmed the hero field as one group to 32% so only the two endpoints are bright; the generator now clears grid dots under every label (fixes the hero, peak and ending); 7-row phone grid brings the CTA onto the first phone screen; removed the repeated wordmark from the ending",
+      "Rows now end in their cyan dot and fat rounded bonds run 1:1 on the row pitch into the server node; ports label moved clear; storage tree in the same hand; row rules removed; logos cut to one even row of six plus a link to all adopters; Grafana quote enlarged as that frame's figure"
     ]
   },
   "skills_invoked": [
@@ -163,19 +165,23 @@
     "DSL not validated with the CLI",
     "screen reader",
     "clipboard copy in a real browser",
-    "refactoring-ui, web-typography, steve-jobs-design-review, ux-heuristics sections not opened (time); step 6 checks done by eye"
+    "refactoring-ui, web-typography, steve-jobs-design-review, ux-heuristics sections not opened (time); step 6 checks done by eye",
+    "Hallmark lint not re-run after the revision (brief allows one find and one confirm run); render checks done with my own Playwright script",
+    "Playground view (critic noted it lost) not shown: no real capture available, and drawing one would pass for a screenshot"
   ],
   "skill_notes": {
     "helped": [
       "'If it works, it must work without a click' plus look.js capturing with reducedMotion made me ship the finished peak state statically",
       "Keep rule on prominence: lattice was amplified rather than replaced",
       "Choose by the middle frame: killed the 'sentence with blanks' idea in minutes",
-      "honesty.md 'Example' label rule solved the illustrative if-statements cleanly"
+      "honesty.md 'Example' label rule solved the illustrative if-statements cleanly",
+      "process.md 'take the changes in order, first screen first' and 'do not damage the thing to protect' kept the revision structural, not cosmetic; the strip visibly changed"
     ],
     "unclear_or_missing": [
       "core.md's own example idea ('every answer is a path through relationships') is almost exactly the natural idea for any ReBAC subject; the rule 'do not take it' left me guessing whether brand-art provenance was enough of a difference",
       "No guidance when the 'run it' proof (rung 5) is impossible in the sandbox",
-      "Step 1 says capture with look.js but before/ lacked squint and strip; process.md packet wants all five for the old page"
+      "Step 1 says capture with look.js but before/ lacked squint and strip; process.md packet wants all five for the old page",
+      "The skill does not say whether to re-run the builder lint after the revision; the brief's 'once to find, once to confirm' reads as draft-only"
     ],
     "ignored": [
       "refactoring-ui and web-typography sections (budget); steve-jobs and ux-heuristics only applied as their checks, not opened",
@@ -184,7 +190,8 @@
     "conflicts": [
       "material.md 'a changing number carries its date on the page' vs Always 5 'no read on ...'; honesty.md resolves it but only if you read it",
       "Sameness habit 1 (text left, panel right) vs Keep (brand's own first screen is exactly that)",
-      "Hallmark eyebrow ban vs a brand tagline"
+      "Hallmark eyebrow ban vs a brand tagline",
+      "Critic's 'cut the logo wall to one row' vs Keep/material.md 'proof kept as the real files': resolved by keeping six real marks plus a link to the full list; the process rule 'critic wins on sequence' decided it"
     ],
     "cost": "The Hallmark lint's first run produced ~100 findings, mostly 4px-scale and colour-literal bookkeeping; the useful items were overflow, skip link and grid tracks. Trying to build OpenFGA to run the check cost time for nothing."
   }

@@ -118,5 +118,10 @@ Reference blocks: adopter strip: carried in the lattice grid (beat 6). Six featu
 7. Brand art: the lattice at opening (pending), peak (full width, lit), ending (resolved); the wordmark at opening and ending.
 8. Unlike a rival's page from this skill: a rival (Permify, SpiceDB, Cerbos) would get its own file or schema; this one is built from OpenFGA's existing dot-lattice art and its user/relation/object tuple syntax, and its colours encode its DSL's own type/relation highlighting.
 
+## Revision (after critic: composed)
+1. Peak: second full-size state, membership removed, allowed: false.
+2. Hero: grid dimmed so the endpoints are the figure; labels in cleared gaps; 7-row phone grid; ending drops the repeated wordmark.
+3. SDK fan drawn as motif bonds from each row's dot; storage in the same hand; logo wall cut to one row of six.
+
 ## Status
-draft, critique packet ready
+final
