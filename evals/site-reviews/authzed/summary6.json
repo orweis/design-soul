@@ -1,13 +1,13 @@
 {
   "slug": "authzed",
   "kind": "story",
-  "status": "draft, critique packet ready",
+  "status": "final",
   "idea": "Removed access must be removed everywhere at once -> the page follows one revocation until every service refuses together",
   "native_object": "the relationship tuple (resource#relation@subject), e.g. folder:finance#viewer@user:bob",
   "signature": {
     "object": "the revocation board: one relationship set large over six columns, one per service from AuthZed's own hub diagram (Web app, API, Search, AI agents, MCP servers, Admin UI)",
     "opening": "relationship struck through, six answers '?', Book a demo beside it",
-    "decisive": "the New Enemy in three zed commands; a full-bleed red lane of six caches (five stale 'yes') against SpiceDB at Alice's ZedToken (six 'no'); Replay control",
+    "decisive": "the New Enemy in three zed commands; a full-bleed red lane of six caches (five stale 'yes') against SpiceDB at Alice's ZedToken (six 'no'); Replay control. About 30% down after revision.",
     "answered": "same composition and size: struck line 'read at Alice's ZedToken', six 'no', a seventh column 'Your next relationship' holding BOOK A DEMO"
   },
   "one_action": "Book a demo (secondary: Run SpiceDB locally)",
@@ -15,38 +15,172 @@
   "villain": "authorization rebuilt inside every service, each with its own cache: the stale cache that still says yes",
   "internal_problem_line": "The bug you lose sleep over is the one where someone you removed still gets in.",
   "objections": [
-    {"objection": "We can build this ourselves", "counter": "OpenAI MTS: 'We decided to buy instead of build early on...', beside six out-of-step homegrown copies (labelled Example)", "proof_rung": 2},
-    {"objection": "How hard is it to wire in?", "counter": "a valid example schema plus the real CheckPermission TS sample; three API calls; IdP stays (Okta, Auth0, Entra ID, Cognito)", "proof_rung": 5},
-    {"objection": "Does it fit AI agents and RAG?", "counter": "How ChatGPT enforces permissions across 37 billion documents + OpenAI quotation", "proof_rung": 1},
-    {"objection": "Is it correct under load?", "counter": "New Enemy problem / ZedTokens (Zanzibar paper, docs); 'sub-25ms permission checks at millions of queries per second'", "proof_rung": 5},
-    {"objection": "Who runs it?", "counter": "Turo, Adam Safran: 'not carrying the pagers'; SOC 2 badge; six managed-cloud features", "proof_rung": 2},
-    {"objection": "Lock-in / cost", "counter": "Redpanda quotation on openness; Apache-2.0; free self-hosted; Pricing link", "proof_rung": 2}
+    {
+      "objection": "We can build this ourselves",
+      "counter": "OpenAI MTS: 'We decided to buy instead of build early on...', beside six out-of-step homegrown copies (labelled Example)",
+      "proof_rung": 2
+    },
+    {
+      "objection": "How hard is it to wire in?",
+      "counter": "a valid example schema plus the real CheckPermission TS sample; three API calls; IdP stays (Okta, Auth0, Entra ID, Cognito)",
+      "proof_rung": 5
+    },
+    {
+      "objection": "Does it fit AI agents and RAG?",
+      "counter": "How ChatGPT enforces permissions across 37 billion documents + OpenAI quotation",
+      "proof_rung": 1
+    },
+    {
+      "objection": "Is it correct under load?",
+      "counter": "New Enemy problem / ZedTokens (Zanzibar paper, docs); 'sub-25ms permission checks at millions of queries per second'",
+      "proof_rung": 5
+    },
+    {
+      "objection": "Who runs it?",
+      "counter": "Turo, Adam Safran: 'not carrying the pagers'; SOC 2 badge; six managed-cloud features",
+      "proof_rung": 2
+    },
+    {
+      "objection": "Lock-in / cost",
+      "counter": "Redpanda quotation on openness; Apache-2.0; free self-hosted; Pricing link",
+      "proof_rung": 2
+    }
   ],
   "sameness_check": "Rejected text-left/dark-panel-right ending in DENY: the board runs full width under the headline and its verdict is six services agreeing at one ZedToken, which is AuthZed's own consistency claim. Rejected monospace-file page: prose is Inter, mono only for relationships, commands, service names and the brand's buttons (as on authzed.com). The dark ground is the brand's own; no hard cut to dark. The turn is viewpoint and time (homegrown caches vs SpiceDB over three moments), not ground. No numbered steps, stat band, sliding logos or closing CTA band; the ending is the first screen answered. Kept habits: the brand's gradient second headline line (the brand's), and the 37 billion number alone (the case study's own headline figure).",
-  "kept": ["authzed logo", "gradient headline line (orange-pink-purple)", "plum dark ground", "Inter + JetBrains Mono", "gradient-outlined uppercase mono pill buttons", "announcement bar (Base Layer EP 06, GitHub star count)", "full nav + What's New + Sign In + Book a demo", "theme toggle (light theme built from brand light tokens)", "customer marks as real files (first screen and section 8)", "OpenAI, Turo, Redpanda case studies and quotations", "Matillion and Reddit quotations", "hub diagram (amplified into the board)", "CheckPermission code sample", "six use cases", "six managed-cloud features", "SOC 2, KuppingerCole, CNCF badges", "mission line, newsletter link, full footer directory"],
-  "cut_or_merged": ["chat widget -> 'Talk to the team' link", "gradient 'Join us' card -> line below the ending", "HubSpot newsletter form -> link to newsletter page", "hub diagram + SpiceDB section -> board and 'Define once' section", "managed-cloud grid -> stops on the revocation's path", "use-case cards -> relationships written or removed", "'Learn more' hero button -> 'See how every service gets the same answer' anchor + Run SpiceDB locally", "nav dropdowns -> direct links to hub pages"],
-  "brand_art": {"opening": "logo, gradient headline, gradient strike through the relationship", "peak": "the gradient broken by the only red lane; gradient on the quoted ZedToken sentence", "ending": "gradient headline and gradient button inside the answered board; logo in the footer line"},
+  "kept": [
+    "authzed logo",
+    "gradient headline line (orange-pink-purple)",
+    "plum dark ground",
+    "Inter + JetBrains Mono",
+    "gradient-outlined uppercase mono pill buttons",
+    "announcement bar (Base Layer EP 06, GitHub star count)",
+    "full nav + What's New + Sign In + Book a demo",
+    "theme toggle (light theme built from brand light tokens)",
+    "customer marks as real files (first screen and section 8)",
+    "OpenAI, Turo, Redpanda case studies and quotations",
+    "Matillion and Reddit quotations",
+    "hub diagram (amplified into the board)",
+    "CheckPermission code sample",
+    "six use cases",
+    "six managed-cloud features",
+    "SOC 2, KuppingerCole, CNCF badges",
+    "mission line, newsletter link, full footer directory",
+    "old AI request diagram (User, AI agent, MCP server, RAG retriever, App backend), restored in revision as a board row",
+    "per-use-case Learn how links (restored in revision)"
+  ],
+  "cut_or_merged": [
+    "chat widget -> 'Talk to the team' link",
+    "gradient 'Join us' card -> line below the ending",
+    "HubSpot newsletter form -> link to newsletter page",
+    "hub diagram + SpiceDB section -> board and 'Define once' section",
+    "use-case cards -> relationships written or removed",
+    "'Learn more' hero button -> 'See how every service gets the same answer' anchor + Run SpiceDB locally",
+    "nav dropdowns -> direct links to hub pages",
+    "managed-cloud grid -> three stops of Bob's relationship + one sentence (revision)",
+    "customer logo wall in section 8 -> marks beside their quotations (revision)"
+  ],
+  "brand_art": {
+    "opening": "logo, gradient headline, gradient strike through the relationship",
+    "peak": "the gradient broken by the only red lane; gradient on the quoted ZedToken sentence",
+    "ending": "gradient headline and gradient button inside the answered board; logo in the footer line"
+  },
   "pictures": [
-    {"file": "after6/assets/authzed-logo-multi.svg", "how": "real", "prompt": ""},
-    {"file": "after6/assets/spicedb-logo.svg", "how": "real", "prompt": ""},
-    {"file": "after6/assets/logo-*.svg, reddit.svg (customer marks)", "how": "real", "prompt": ""},
-    {"file": "after6/assets/SOC_NonCPA.svg, kuppingercole-rising-star-2025.png (resized), logo-cncf-white.svg", "how": "real", "prompt": ""},
-    {"file": "the board, path and lanes", "how": "drawn in code", "prompt": ""}
+    {
+      "file": "after6/assets/authzed-logo-multi.svg",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after6/assets/spicedb-logo.svg",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after6/assets/logo-*.svg, reddit.svg (customer marks)",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after6/assets/SOC_NonCPA.svg, kuppingercole-rising-star-2025.png (resized), logo-cncf-white.svg",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "the board, path and lanes",
+      "how": "drawn in code",
+      "prompt": ""
+    }
   ],
   "derived_figures": [],
-  "critic": {"word": "", "changes": ["", "", ""], "what_i_did": ["", "", ""]},
+  "critic": {
+    "word": "composed",
+    "changes": [
+      "Run the argument unbroken from problem to proof: reorder to problem, store, peak, 37 billion, agents; cut the repeated logo wall; fold Turo into the managed section",
+      "Make the managed-service timeline follow Bob's one relationship in three true steps (written, checked, logged); the rest in one sentence",
+      "Put the use-case list on one grid with Learn how links; give the SpiceDB box's labels clearance; gradient type only at hero and close"
+    ],
+    "what_i_did": [
+      "Reordered the sections as asked; the agents section now opens with 37 billion and then 'And Bob's assistant? It asks before it acts', with the old agent/MCP/RAG diagram restored as a five-column board with SpiceDB call edges; logo wall cut (marks moved beside the quotations, Anyscale into the first-screen row); Turo is in the managed section. The peak moved to about 30% down, accepted because the critic wins on placement.",
+      "Three stops: the struck tuple (written), CheckPermission with the published sub-25ms line (checked), the same tuple (logged) with no invented log fields; migrations, patches and pager in one sentence.",
+      "One six-column grid per use-case row with full-width rules and Learn how links restored; connector clearance above the SpiceDB box; .live gradient removed from three mid-page headlines. Declined: removing the 'Unofficial design concept' footer line, which the trial brief requires."
+    ]
+  },
   "skills_invoked": [
-    {"skill": "design-soul", "section": "material.md Finding the material / Keep / True", "used_for": "ten facts, native object, keep list"},
-    {"skill": "design-soul", "section": "idea.md Finding it, Tests on paper, The rules, own habits", "used_for": "three candidates, swap/ten-questions tests, five rules"},
-    {"skill": "design-soul", "section": "score.md 1-2", "used_for": "six sentences, turn and peak kinds"},
-    {"skill": "design-soul", "section": "space.md 1-4, 8; pictures.md settle/what to show", "used_for": "one figure per screen, grid of six, phone header, real marks"},
-    {"skill": "design-soul", "section": "scripts/look.js", "used_for": "all captures"},
-    {"skill": "cro-methodology", "section": "Quick Diagnostic ONE-action row; 4. O/CO", "used_for": "one action, objection table"},
-    {"skill": "obviously-awesome", "section": "Step 1 Competitive Alternatives", "used_for": "villain: homegrown authz in every service"},
-    {"skill": "storybrand-messaging", "section": "2. Has a Problem", "used_for": "internal-problem line"},
-    {"skill": "made-to-stick", "section": "3. Concrete, 4. Credible", "used_for": "Bob and six concrete services instead of 'consistency'; Sinatra-style 37 billion"},
-    {"skill": "top-design", "section": "Design Process 1-2", "used_for": "design the peak first; screenshot test"},
-    {"skill": "hallmark", "section": "The Floor; sloplint x2", "used_for": "tokens, focus-visible, reduced motion, overflow-x clip; found phone menu overflow, 1024 nav wrap, minmax tracks"}
+    {
+      "skill": "design-soul",
+      "section": "material.md Finding the material / Keep / True",
+      "used_for": "ten facts, native object, keep list"
+    },
+    {
+      "skill": "design-soul",
+      "section": "idea.md Finding it, Tests on paper, The rules, own habits",
+      "used_for": "three candidates, swap/ten-questions tests, five rules"
+    },
+    {
+      "skill": "design-soul",
+      "section": "score.md 1-2",
+      "used_for": "six sentences, turn and peak kinds"
+    },
+    {
+      "skill": "design-soul",
+      "section": "space.md 1-4, 8; pictures.md settle/what to show",
+      "used_for": "one figure per screen, grid of six, phone header, real marks"
+    },
+    {
+      "skill": "design-soul",
+      "section": "scripts/look.js",
+      "used_for": "all captures"
+    },
+    {
+      "skill": "cro-methodology",
+      "section": "Quick Diagnostic ONE-action row; 4. O/CO",
+      "used_for": "one action, objection table"
+    },
+    {
+      "skill": "obviously-awesome",
+      "section": "Step 1 Competitive Alternatives",
+      "used_for": "villain: homegrown authz in every service"
+    },
+    {
+      "skill": "storybrand-messaging",
+      "section": "2. Has a Problem",
+      "used_for": "internal-problem line"
+    },
+    {
+      "skill": "made-to-stick",
+      "section": "3. Concrete, 4. Credible",
+      "used_for": "Bob and six concrete services instead of 'consistency'; Sinatra-style 37 billion"
+    },
+    {
+      "skill": "top-design",
+      "section": "Design Process 1-2",
+      "used_for": "design the peak first; screenshot test"
+    },
+    {
+      "skill": "hallmark",
+      "section": "The Floor; sloplint x2",
+      "used_for": "tokens, focus-visible, reduced motion, overflow-x clip; found phone menu overflow, 1024 nav wrap, minmax tracks"
+    }
   ],
   "overrides": [
     "Hallmark 2a (purple-to-pink gradient) and 38iii (accent word in heading): kept, the gradient headline is AuthZed's own",
@@ -55,14 +189,22 @@
     "Hallmark 58/59 word and section budgets: ignored for the owner's feature sentences and footer directory (skills-map says so)",
     "Design Soul material.md 'a changing number carries the date on the page' overridden by Always rule 5 and honesty.md: star count kept as the bar's live-style number, and 'more than 7,000' elsewhere"
   ],
-  "not_checked": ["zed CLI commands and --consistency-at-least flag not run", "example schema not run through the validator", "light theme only seen on first screen", "contrast not measured", "screen-reader order", "the critic's review (pending)"],
+  "not_checked": [
+    "zed CLI commands and --consistency-at-least flag not run",
+    "example schema not run through the validator",
+    "light theme only seen on first screen",
+    "contrast not measured",
+    "screen-reader order",
+    "phone layout of revised middle sections seen only through look.js first-screen capture and overflow script, not by eye section by section"
+  ],
   "skill_notes": {
     "helped": [
       "The sameness check stopped the obvious authz first screen (text left, verdict panel right) and pushed the verdict to the peak as six columns, which is the most AuthZed-specific screen.",
       "'Choose by the middle frame' decided it: the tuple-graph idea died on the use-case list; the revocation idea turned the dull managed-cloud grid into a path.",
       "Keep's 'prominence is part of what you keep' made me put customer marks back on the first screen after self-review.",
       "The rule that the ending repeats the first screen at the same size gave the page its strongest structural move (seventh column = Book a demo).",
-      "honesty.md's 'stakes shown as an event' licensed Bob and the New Enemy without inventing customers."
+      "honesty.md's 'stakes shown as an event' licensed Bob and the New Enemy without inventing customers.",
+      "The critique packet worked: it caught six-equals-that-weren't (managed features), a grid bug in the use-case list, and the lost AI diagram, none of which my own step-6 review caught."
     ],
     "unclear_or_missing": [
       "The working file is named ultimate-design/brief.md in SKILL.md but the trial brief names ultimate-6/brief.md; fine, but the skill should say the path is the caller's.",
@@ -78,7 +220,9 @@
     "conflicts": [
       "material.md says a changing number carries its read date on the page; SKILL.md Always 5 and honesty.md say not to. The skill should delete the material.md line.",
       "Hallmark Floor 9/rule 67 (no tracked capitals) against Always 2 (brand assets win): every authzed button trips the lint.",
-      "The internal-problem line wants feeling; the honesty rules forbid scare copy; 'someone you removed still gets in' sits close to the line and I judged it the organisation's own fear (it is their home-page sentence restated)."
+      "The internal-problem line wants feeling; the honesty rules forbid scare copy; 'someone you removed still gets in' sits close to the line and I judged it the organisation's own fear (it is their home-page sentence restated).",
+      "The critic's reorder put the peak at about 30%, outside the skill's 50-75% rule; process.md says the critic wins, which makes the 50-75% rule soft. The skill should say whether the peak's position or the argument's order matters more.",
+      "The critic called the required 'Unofficial design concept' footer line a maker's note; the trial brief requires it. The packet should tell the critic that line is mandated."
     ],
     "cost": "Reading the reference chain (SKILL -> skills-map -> material/idea/score/space/pictures -> five Wondel sections -> Hallmark Floor) cost more than the sketches and changed little beyond what core.md already says; the lint run was cheap and found three real faults (closed details panel overflowing at 375, nav wrapping at 1024, bare 1fr tracks)."
   }

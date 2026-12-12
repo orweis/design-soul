@@ -121,5 +121,13 @@ Common Links: compressed, kept in the right column of the first screen (old plac
 7. Brand art: logo top-left at the opening, logo's quill-page colours light the peak's tint and today's tick, logo again in the footer under the ending; no other art exists.
 8. Unlike a rival's page from this skill: a PostgreSQL page would be about a server and its community; it has no 2050 horizon and no single-file format readable since 2004, so it would get no ruler.
 
+## Revision (after the critic, word "composed")
+Plan changes, made here first:
+- Opening state is now the tall barcode (all 379 releases at full height, today lit, dashed to a large 2050). The ending stays the small ruler plus the visitor's line, so first and last now differ by more than a hairline: the project's promise, then yours.
+- Peak cut down to the file line: short ticks (pre-3.0 greyed), the unbroken 3.0.0 line with its caption (protected), the Library of Congress mark, a huge 2050, the long-term-support quote. Still the only full-bleed, tinted screen.
+- s2: the "today" strip kept, with the real count ("35 releases since January 2024") and month-named ends. The 3.42.0 strip and the 2000-to-today public-domain strip are cut.
+- s3 and s4 merged into one proof screen: left, tests (headline "Every branch instruction tested in both directions. 100% branch coverage.", one square for the library beside 590 for the tests, the rest in one line); right, the public-domain sentence and grant, affidavits, Warranty of Title, sponsors.
+- Duplicate Search in the nav removed (the header form replaces it). The Download button hangs left. Sub-link separators removed.
+
 ## Status
-draft, critique packet ready
+final
