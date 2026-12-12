@@ -165,11 +165,13 @@ h2{font-size:44px;max-width:20ch}
 .check{font:700 22px var(--sans);color:var(--ok);margin-left:14px;display:inline-block;width:1em}
 .check.no{color:var(--fail)}
 .was{font:700 19px var(--mono);color:var(--orange-ink);margin-left:14px}
-#amt{font:inherit;color:inherit;width:5.5ch;border:0;border-bottom:2px solid var(--orange);background:transparent;padding:0}
+#amt{-moz-appearance:textfield;appearance:textfield;font:inherit;color:inherit;width:5ch;border:0;border-bottom:2px solid var(--orange);background:transparent;padding:0}
 .verdict em.no{color:var(--fail)}
+#amt::-webkit-inner-spin-button,#amt::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.now .check,.now em{transition:none!important}
 .peak-side{border-left:2px solid var(--rule);padding-left:28px}
 .peak-side .pane{background:var(--ground)}
-.peak-side .code{font-size:12px}
+.peak-side .code{font-size:11px}
 .verdict{margin-top:56px;display:flex;align-items:baseline;gap:32px;flex-wrap:wrap}
 .verdict pre{margin:0;font:800 64px/1 var(--mono);letter-spacing:-.02em}
 .verdict pre em{font-style:normal;color:var(--ok)}
@@ -537,7 +539,7 @@ deny: WebFetch can only load from HTTPS URLs</pre><p>Two of four rules fire, and
   });});
   var s=document.querySelector('[data-close]'); if(s) s.addEventListener('click',function(){document.getElementById('strip').remove();});
   var amt=document.getElementById('amt'),c8=document.getElementById('c8'),ans=document.getElementById('ans'),why=document.getElementById('why'),orig=why.innerHTML;
-  if(amt) amt.addEventListener('input',function(){var v=parseFloat(amt.value),ok=!isNaN(v)&&v<=1000;
+  if(amt) amt.addEventListener('input',function(){document.querySelector('.peak').classList.add('now');lit();var v=parseFloat(amt.value),ok=!isNaN(v)&&v<=1000;
     c8.textContent=ok?'✓':'✗';c8.classList.toggle('no',!ok);ans.textContent=ok?'true':'false';ans.classList.toggle('no',!ok);
     why.innerHTML=ok?orig:'Line 8 fails, so the rule body fails, and <code>default allow := false</code> answers. Nothing else changed: same file, same three lines.';});
   // (tabs removed)

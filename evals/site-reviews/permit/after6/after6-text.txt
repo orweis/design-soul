@@ -33,7 +33,8 @@ invoice 8841
 resource
 ?
 
-Asking the policy decision point in your VPC…
+allow
+dana is finance-approver on example-co; 4,200 is under her 10,000 limit. Decided in your VPC.
 
 Permit.io answers that question for every human, service and AI agent. Fine-grained authorization as a service, decided next to your code, logged with the reason.
 
@@ -116,7 +117,7 @@ PDP in your VPC
 decision
 allow
 
-Author policy in the no-code editor or as code in Git. Ship it with SDKs, the CLI, Terraform and GitOps. Read the docs
+Developers keep policy as code in Git and ship it with SDKs, the CLI, Terraform and GitOps. Security, product and support edit the same policy in the no-code editor and embedded Elements, without a deploy. Read the docs
 
 One question. Three ways to answer it.
 
@@ -155,20 +156,21 @@ approve
  
 invoice 8841
 ?
+
+Then Dana’s access is revoked.
+
 MCP gateway
 May this agent call this tool, with these arguments?
-deny
+allow deny
 API gateway
 May this delegated token reach this endpoint?
-deny
+allow deny
 Application
 May this user approve this record in this tenant?
-deny
+allow deny
 Database
 May this query read this column?
-deny
-
-Dana’s access was revoked.
+allow deny
 
 Deny
 
@@ -216,15 +218,6 @@ Free forever: 1,000 monthly active users, 20 tenants and every feature. No black
 
 Or explore the docs
 Talk with our engineers
-Developers first. The rest of the company can finally help.
-Developers
-SDKs, APIs, Terraform, GitOps and a local PDP. Policy as code you can review in a pull request.
-Architects
-One authorization plane across apps, APIs, data and MCP.
-Security and IAM
-Least privilege, human delegation, decision traces.
-Product and ops
-A no-code policy editor, embedded Elements and approval flows, without a deploy.
 Permit.io
 
 Runtime Access Control for the AI Era

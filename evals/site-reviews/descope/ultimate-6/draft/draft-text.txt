@@ -1,0 +1,411 @@
+Descope | Customer and Agentic Identity Platform
+file:///home/user/design-soul/evals/site-reviews/descope/after6/index.html
+
+Skip to main content
+See how Descope is moving to post-quantum cryptography.
+Learn more
+Product
+Use Cases
+Developers
+Customers
+Resources
+Company
+Pricing
+Log In
+Book a demo
+Sign up
+START
+Welcome Screen
+flowId: sign-up-or-in
+Identity journeys for customers and AI agents
+
+Draw sign-up, login, MFA, SSO and step-up as one flow of blocks, for your customers, partners, AI agents and MCP servers. Change it without redeploying your app.
+
+Sign up
+Free up to 7,500 monthly users
+Sign Up or In / Magic Link / Email
+Email Sent
+Successful authentication
+reCAPTCHA Enterprise / Assess
+Assessed
+Is risky?
+Yes: score below 0.5
+No
+Watch the video overview
+Book a demo
+
+Powering auth for 1000s of organizations from startups to the Fortune 500.
+
+Login is the one screen nobody wants to touch.
+
+So it grows as custom rules in the codebase: a bot check here, an MFA exception for one tenant there, and every change waits for a release. A flow holds the same logic where you can see it, and changes without one.
+
+Example: login rules written by hand
+async function login(req, res, user, tenant) {
+  if (riskScore(req) < 0.5 && !user.trustedDevice) {
+    await sendOtp(user)   // step-up, added later
+    return res.status(202).json({ step: 'otp' })
+  }
+  if (tenant.ssoRequired && !req.query.sso) {
+    return res.redirect(tenant.ssoUrl)
+  }
+  if (user.mfaEnabled || tenant.requiresMfa) {
+    if (!(await verifyOtp(user, req.body.otp))) {
+      return res.status(401).end()
+    }
+  }
+  // TODO: passkeys
+  return issueSession(res, user)
+}
+The same journey, as blocks
+reCAPTCHA Enterprise / Assess
+Assessed
+Is risky? / SSO required? / MFA on?
+Step up
+Redirect to SSO
+Continue
+OTP / SMS / Verify Code
+Verified
+Wrong code
+End
+Session token (JWT) issued
+Flows replaced custom rules. Tens of millions of users moved with zero downtime.
+
+Linktree kept its own screens exactly as they were while the backend moved to Descope Flows.
+
+Read the Linktree story
+Live with magic links as MFA in four days.
+
+Navan added a phishing-resistant second factor alongside its existing username and password flow.
+
+Read the Navan story
+Draw arrows between blocks. That’s the integration.
+
+Descope Flows are visual, drag-and-drop workflows. Your app runs a flow by its ID, and the flow ends by issuing a session token. Test it, export it as JSON, version it with the rest of your code.
+
+The Sign Up or In flow in the Descope console.
+Screen
+The UI layer. A form that collects what the user types: credentials, profile fields, codes, consent.
+Action
+The logic layer. One task: send an OTP, verify a magic link, assign roles, add claims to the JWT.
+Condition
+The branching layer. Routes on user attributes, device, risk scores or a connector’s answer.
+Connector
+The integration layer. Calls your backend or one of 50+ third-party tools mid-flow.
+
+Explore Descope Flows
+
+Your users’ favorite auth methods just got easier.
+
+Believe it or not – implementing password auth also got easier. Each method is an output of one block: add it, wire it, publish.
+
+Your screens, your brand
+
+Style Descope’s screens with granular controls, or bring your own and let the flow run behind them.
+
+Sign Up or In / choose a method
+11 outputs
+Magic links
+One-click signup and login over email or SMS.
+Passkeys
+Log in the same way you unlock your device.
+Social login
+Google, LinkedIn, GitHub and others.
+One Tap
+Frictionless prompts that improve conversions.
+One-time passwords
+Quick login with codes over email and SMS.
+Single sign-on
+SAML / OIDC SSO and tenant configuration for B2B.
+OpenID Connect
+Add passwordless by making Descope a federated IdP.
+Biometrics
+FIDO-based biometrics native to the device.
+MFA
+Flexible MFA and step-up flows.
+Authenticator apps
+Users prove possession of their device.
+Passwords
+Strong password-based authentication.
+One platform for all your external identities.
+
+Four kinds of visitor, four ways in, one flow behind them.
+
+START
+Users
+
+Simplify onboarding, improve conversions, and experiment with auth flows.
+
+B2C CIAM
+START
+Business customers
+
+Self-service SSO and SCIM setup, multi-tenancy, delegated admin and fine-grained access.
+
+B2B CIAM
+START
+Partners
+
+Unified, tenant-aware IAM across web, mobile, partner and third-party apps, with any number of identity providers.
+
+Identity federation
+START
+AI agents and MCP servers
+
+Authorization, scope-based access control, consent and token management, DCR security.
+
+Agentic identity
+
+Also: ATO prevention   Identity orchestration
+
+Flow Note
+
+“We were skeptical about Descope Flows at first. Many dev-focused tools can limit velocity for more experienced teams. But when we saw how fast it can move, without any unnecessary hand-holding, we were fully bought in.”
+
+Zachary Lin, Senior Software Developer
+Read case study
+There is no separate orchestration layer. The flow is the orchestration.
+
+A risky sign-in takes the long way round, through a one-time code. Everyone else goes straight to a session and never sees it. Move the branch on the canvas; your app doesn’t redeploy.
+
+START
+Welcome Screen
+Continue
+Passkey (WebAuthn)
+Socials
+Sign Up or In / Magic Link / Email
+Email Sent
+Successful authentication
+Sign Up or In / Passkeys
+Successful authentication
+Sign Up or In / OAuth
+Successful authentication
+Magic Link Sent
+Polling
+Send again
+reCAPTCHA Enterprise / Assess
+Assessed
+Is risky?
+Yes: score below 0.5
+No
+Verify it’s you
+Submit code
+OTP / SMS / Verify Code
+Verified
+End
+Session token (JWT) issued
+Example: sign-up-or-in with a risk check
+Lit: the path one risky sign-in took
+How ATO prevention works
+Auth that meets devs where they are.
+
+Code as much (or little) as you want. The whole journey enters your app as one component and one flow ID.
+
+App.js, React
+import { AuthProvider, Descope } from '@descope/react-sdk'
+
+<AuthProvider projectId='__ProjectID__'>
+  <Descope
+    flowId="sign-up-or-in"
+    onSuccess={(e) => console.log(e.detail.user)}
+    onError={(err) => console.log('Error!', err)}
+  />
+</AuthProvider>
+
+Flows can be tested before production and exported as JSON for version control and CI / CD.
+
+Descope Flows
+“I want to go live with Descope in the fastest and easiest way possible.” Quick start
+Descope SDKs
+“I’ll build the authentication screens and flows, but may need help with session management.” Explore SDKs
+Descope REST API
+“I’ll handle all frontend flows and logic on my own.” Explore API
+Frontend
+React
+Next.js
+Vue.js
+JavaScript
+Angular
+Backend
+Python
+Node.js
+Java
+.NET
+Go
+PHP
+Ruby
+Mobile
+Kotlin
+Swift
+React Native
+Flutter
+Other frameworks
+Webflow
+Passport.js
+Auth.js
+Django
+
+View all frameworks
+
+Before you ship it: the settings you’ll be asked about.
+Security and compliance
+SOC 2
+Type 2 certified
+ISO 27001
+Certified
+FedRAMP
+High Authorized
+HIPAA
+Compliant
+PCI DSS
+Certified
+CSA STAR
+Level 2
+Data residency
+7 regions
+
+United States, European Union, United Kingdom, Canada, Singapore, Australia and Brazil. Security and compliance
+
+Free Forever
+$0 a month
+Monthly active users
+7,500
+Monthly active tenants
+10
+SSO connections
+3
+Auth methods
+All
+MFA / step-up
+Included
+
+Pro starts at $249 a month with a 99.99% SLA; Growth at $799 adds HIPAA BAA and multi-region residency. See all plans
+
+Welcome Screen
+Continue
+Magic Link / Email
+Successful authentication
+reCAPTCHA Enterprise / Assess
+Assessed
+Is risky?
+Yes: score below 0.5
+No
+End
+session issued
+Ready for liftoff?
+
+If you’ve seen all you need to see, sign up and get started with Descope. If you’d like a demo, meet with our auth experts.
+
+Sign up
+Free up to 7,500 monthly users
+Speak with us
+
+Example: what your app receives at the end of the flow
+
+"sub": "U2abc…", "iss": "P2xyz…", "amr": ["email"], "exp": 1765584000
+More notes from the teams running these flows
+Read our reviews on G2
+
+“Moving to Descope has been a game-changer for our engineering and product teams. The building-block nature of their platform helps us go live and iterate quickly on identity journeys, helping us provide frictionless and omnichannel user experiences while saving developer time.”
+
+Arnie Katz, Chief Product and Technology Officer, GoFundMe
+Read case study
+
+“Descope has been a great partner to our IAM team. We appreciate the simplicity of their product, the speed of innovation, and their active and responsive support. Whenever we launch a new application or user portal for external stakeholders, Descope is now the default auth provider in our minds.”
+
+Naveen Zutshi, CIO, Databricks
+Read case study
+
+“We love Descope SSO flows from a CX standpoint. A customer we onboarded just told us it was the fastest implementation ever. It usually takes weeks but we were done in 15 minutes - small talk included!”
+
+David Li, Senior Software Engineer, You.com
+Read case study
+
+“Partnering with Descope has helped Navan enhance both our user onboarding experience and security posture. The flexible nature of Descope Flows enables us to adapt better to changing business or security needs without burdening our developers.”
+
+Ofer Ben-David, EVP Engineering, Navan
+Read case study
+
+“Whether it’s easily adopting passwordless methods like One Tap, adding risk-based MFA, or unifying identity flows across web and mobile apps, Descope provides workflow-based building blocks to help us achieve these goals much faster than before.”
+
+Nitin Shingate, CTO, GoodRx
+Read case study
+
+“Descope satisfied our requirement for sophisticated multi-tenancy with support for complex, per-tenant configurations. The ability to define roles and permissions for each tenant, while delegating role creation to tenant admins, proved invaluable.”
+
+Bryan Wise, CIO, 6sense
+Read case study
+
+“I’d like to thank the Descope team for this winning partnership. They’ve completely changed how our engineering team thinks about and does auth in our applications today.”
+
+Ross Hosman, Chief Information Security Officer, b.well
+Read case study
+
+“Visualizing the user journey as a workflow enables us to audit and modify the registration and authentication journey without making significant code changes.”
+
+Arkadiy Goykhberg, CISO, Branch
+Read case study
+We play well with others
+
+Enrich and secure your user journeys with third-party connectors. Go passwordless without changing your primary IdP using OIDC federated authentication.
+
+Explore integrations
+Explore OIDC
+
+Chat with Sales
+Anonymously, no Slack account required
+
+Leave a Descope review
+
+Product
+Platform Overview
+Descope Flows
+Enterprise Readiness Suite
+Agentic Identity Hub
+Integrations
+Descope vs Auth0
+Descope vs Ping Identity
+Descope vs Okta CIS
+Descope vs Amazon Cognito
+Descope vs Keycloak
+Descope vs Stytch
+Descope vs WorkOS
+Descope vs Frontegg
+Descope vs Akamai Identity Cloud
+App use cases
+Passwordless
+Identity Federation
+ATO Prevention
+Identity Orchestration
+Authentication methods
+Social Logins
+Passkeys
+MFA
+Biometrics / WebAuthn
+Magic Links
+SSO
+OpenID Connect
+nOTP
+One-Time Passwords
+Authenticator Apps
+Passwords
+Developers
+Docs
+Tutorials
+Community
+Open Source
+Resources
+Learning Center
+Blog
+Company
+Our Story
+Careers
+Partners
+Newsroom
+Security & Compliance
+Contact Us
+Legal
+Privacy Policy
+Terms of Use
+Copyright © Descope Inc. All rights reserved.
+Unofficial design concept. Not affiliated with Descope.

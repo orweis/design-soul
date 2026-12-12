@@ -108,4 +108,4 @@ Reference blocks: footer links carried as pipes; Search carried; no other blocks
 8. Unlike a rival's page made the same way: Reddit or Lobsters would plot votes against age too, but only HN publishes "You can't derive rank from votes and time alone", has the pool and the 3-point second chance, and is drawn in Verdana on #f6f6ef with this ▲.
 
 ## Status
-draft, critique packet ready
+final (revised once after outside critique)

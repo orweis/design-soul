@@ -99,20 +99,20 @@ Beat table:
 |---|---|---|---|---|---|---|---|---|
 | 1 | Opening | 1/3 | — | directory, agents in shadow | headline + directory | navy, open | 1 | the shadow rows run into the next screen |
 | 2 | Every day | 2 | timing | 15 lit cells beside 150,000 dark ones | the dot field | navy, silent-ish | 1 | dot field fades at bottom edge |
-| 3 | Four questions | 4 | fit | directory again, columns lit one per question; Kind legend = products; Blueprint lockup | directory with column notes | deep blue, dense | 1.3 | glow crosses boundary |
+| 3 | Four questions | 4 | fit | directory again, one plain header per column; (revision) the pillar row is folded in as a Customer row and Kind cells link to the three products; Blueprint lockup | directory with column notes | deep blue, dense | 1.3 | glow crosses boundary |
 | 4 | What they're doing (TURN: ground goes light; scale: one number) | 4 | trust | the "Doing now" column alone, one figure | "128 a second" | glow → light, open | 0.8 | shared left edge |
 | 5 | PEAK: How do I respond | 5 | control | full directory, one row revoked orange | the orange row | light, dense (fullest) | 1.2 | the struck row's line runs on |
 | 6 | Who already runs it | 4 | trust/peers | customers as rows (real marks), analysts as rows | marks column | stone, open | 0.9 | hairline |
 | 7 | Price per row | 4 | price | price as a per-identity row | "$6 per user / month" | light, open | 0.6 | — |
 | 8 | Ending | 6 | effort | directory all lit, "Your organisation · Pending" + trial | directory + headline | navy glow again? no — light with glow, same composition | 1 | — |
-| 9 | Articles (below ending) | — | — | compressed list | — | off-white, dense | 0.8 | — |
+| 9 | (revision) articles cut to one line of links inside the ending; the your-organization row is the last thing above the footer | — | — | — | — | — | 0 | — |
 Turn: section 4 (ground to light, scale from table to one number). Peak: section 5 (fullest screen; the one thing you can work; only orange). One hard cut: none added; the ground moves gradually.
 
 First and last frames, as a pair:
 - First: "Bring agents out of the shadows." / directory, 1 of 6 rows lit / Start free trial.
 - Last: "Every agent answers to someone." / same directory, 6 of 6 lit + your row pending / Start free trial inside that row.
 
-Reference blocks — carried / compressed / moved: products → carried as Kind column legend; integrations → carried in "Can reach"; logos → carried as rows; Gartner/Forrester → carried as rows; Blueprint Alliance → carried in section 3; articles → compressed below the ending; closing trio → merged into ending links.
+Reference blocks — carried / compressed / moved: products → carried as Kind column legend; integrations → carried in "Can reach"; logos → carried as rows; Gartner/Forrester → carried as rows; Blueprint Alliance → carried in section 3; articles → (revision) one line of links inside the ending; closing trio → merged into ending links.
 
 ## Pre-build check (eight lines)
 1. Idea: Okta says bring agents out of the shadows, so the page is a directory whose rows come into the light as you read.
@@ -124,5 +124,11 @@ Reference blocks — carried / compressed / moved: products → carried as Kind 
 7. Brand art: navy/blue glow + star glyphs at opening; Okta orange at peak; full glow at the ending; Blueprint lockup in the middle.
 8. Unlike a rival's page: the rows are Okta's own four questions and its own kill switch, under Okta's own headline; a rival made this way would show a policy verdict, not a directory leaving the shadow.
 
+## Revision (after the outside critique, word "composed")
+1. Dot field made visible (dots at near-full opacity) and tied to the directory: the lit cluster is labelled with the five agent names from the first screen; dead band under it cut.
+2. Ends on the your-organization row: blog cards removed, replaced by one line of article links in the ending.
+3. Pillar row folded into the directory (storefront-login, Customer); single-line column headers; blue band before 128 closed; "Revoked: tokens revoked, sessions ended"; US spelling "Organization".
+Protected: the directory's life story; orange stays the only loud colour.
+
 ## Status
-draft, critique packet ready
+final
