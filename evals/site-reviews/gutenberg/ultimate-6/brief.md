@@ -116,5 +116,11 @@ Reference blocks — carried: categories (side column of the most-read section),
 7. Opening: logo + No. 1 and new covers. Peak: the field drawn from the catalogue. Ending: covers hung + logo.
 8. A rival library (Standard Ebooks, Internet Archive) has no single unbroken run of numbers from one book typed in 1971; the line, No. 1 and the 1971 date belong only to Project Gutenberg.
 
+## Revision (after critic: composed)
+- Ending: covers in one row, each tied by a leader to its number; No. 80,012 last in gold; dashed next-number slot after it holding Proofread a page a day and Donate.
+- Peak: says why 79,824 < 80,012 (GUTINDEX: Not Used / Reserved 182-199 Encyclopedia, 1984, 2001 / 9116-9142 lost audio); empty numbers drawn in library red; legend as four labelled rows; gold marks enlarged.
+- No. 1 section: the cover replaced by the first twelve lines of No. 1's plain-text file in monospace; hero new releases captioned with short titles.
+- Also: categories moved under the chart so the axis is full width again.
+
 ## Status
-draft, critique packet ready
+final
