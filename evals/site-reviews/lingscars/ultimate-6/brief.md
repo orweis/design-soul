@@ -116,3 +116,13 @@ Reference blocks — carried: twelve deals (as the peak); three category cards (
 6. Pair: see "First and last frames" above.
 7. Art: opening — paisley, logo truck, Ling-at-the-wheel hero; peak — the twelve real car cut-outs, motorbike Ling heads the board; ending — paisley, rocket-truck Ling, the blank ticket.
 8. Unlike a rival's page: a rival has no Ling, no paisley and no drawn ticket; its "deals grid" is equal cards — here the deals are measured against each other on Ling's bars.
+
+## Self-review (step 6), once
+1. First frame covered: frame 6 (FAQ + makes) read as liftable; rebuilt the commission text as a magenta ticket bar ("What we earn"). Others carry Ling's art, bars or lettering.
+2. Ticket three times: opening (Ling's hero ticket), peak (twelve on one ruler), ending (blank ticket that is the finder). Yes.
+3. First and last frames: both one paisley screen, ticket left, white panel right; Get deals in both.
+4. Keep list: nothing smaller; Feefo badge now loads (it was broken); "I'm Ling" photo added.
+Show-me: phone at 390 checked section by section; Model select now waits for a make (was a dead control); finder with no choice goes to all deals; trunk test passes (logo, home, nav, finder as search).
+
+## Status
+draft, critique packet ready
