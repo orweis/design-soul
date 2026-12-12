@@ -1,4 +1,4 @@
-"""Make the review page's JPEGs from the captures. Usage: python3 images.py <out-img-dir> [r3|r4|r5|b ...]"""
+"""Make the review page's JPEGs from the captures. Usage: python3 images.py <out-img-dir> [b|r3|r4|r5|r6 ...]"""
 import sys, os
 from PIL import Image
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -10,6 +10,7 @@ SRC = {
     'r3': ('after3', {'d': 'after3-fold.png', 'm': 'after3-mobile.png', 'f': 'after3-full.png'}),
     'r4': ('after4', {'d': 'after4-fold.png', 'm': 'after4-mobile.png', 'f': 'after4-full.png'}),
     'r5': ('after5', {'d': 'after5-fold.png', 'm': 'after5-mobile.png', 'f': 'after5-full.png'}),
+    'r6': ('after6', {'d': 'after6-fold.png', 'm': 'after6-mobile.png', 'f': 'after6-full.png'}),
 }
 def save(src, dst, kind):
     im = Image.open(src).convert('RGB')
