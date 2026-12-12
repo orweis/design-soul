@@ -129,4 +129,4 @@ Reference blocks — carried / compressed / moved:
 8. Unlike the rival's page: a rival approvals inbox has no boulder, no slope and no "Sisyphus delegating"; the rising slope is Phean's own logo line, and the request at the summit is where Phean's own story says the agents stop.
 
 ## Status
-draft
+draft, critique packet ready

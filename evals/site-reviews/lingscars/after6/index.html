@@ -176,7 +176,10 @@ button:disabled,select:disabled{opacity:.55;cursor:not-allowed}
 .print{background:var(--paper);padding:var(--space-9) 0}
 .print__grid{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:var(--space-8)}
 .print h2{font-size:clamp(34px,3.6vw,52px);line-height:1.08;margin:0 0 var(--space-5);font-weight:700}
-.print__big{font-size:25px;line-height:1.4;color:var(--black);max-width:52ch;margin:0 0 var(--space-3);font-weight:500}
+.print__bar{background:var(--magenta);color:var(--on-dark);border-radius:var(--radius-pill) var(--radius-pill) 0 0;padding:var(--space-6) var(--space-6) var(--space-5);border-bottom:3px solid var(--black);margin:0 0 var(--space-7)}
+.print__bar .tbar__v{display:block;font-size:24px;margin-bottom:var(--space-3);color:var(--yellow);-webkit-text-stroke:1.5px var(--black);paint-order:stroke fill;text-transform:uppercase}
+.print__big{font-size:25px;line-height:1.4;max-width:52ch;margin:0 0 var(--space-3);font-weight:500}
+.print__bar a{color:var(--on-dark);font-weight:600}
 .print__more{margin:0 0 var(--space-7)}
 .faq details{border-top:2px solid var(--line)}
 .faq details:last-child{border-bottom:2px solid var(--line)}
@@ -592,8 +595,9 @@ button:disabled,select:disabled{opacity:.55;cursor:not-allowed}
   <div class="wrap print__grid">
     <div>
       <h2 id="print-h">The small print, set large.</h2>
+      <div class="print__bar"><span class="tbar__v">What we earn</span>
       <p class="print__big">We act as a credit broker not a lender. Whichever lender we introduce you to, we will typically receive commission from them (either a fixed fee or a fixed percentage of the amount you borrow) this will not affect the rate you are offered or the amount you will pay back.</p>
-      <p class="print__more"><a href="https://www.lingscars.com/commission-disclosure/">Commission Disclosure</a></p>
+      <p style="margin:0"><a href="https://www.lingscars.com/commission-disclosure/">Commission Disclosure</a></p></div>
       <div class="faq"><details><summary>What is car leasing?</summary><p>Car leasing is a simple way to drive a brand-new car without buying it outright. You pay a fixed monthly rental over an agreed term, then return the car at the end of the contract. It&#x27;s a popular choice for drivers who like changing cars every few years while avoiding the depreciation associated with ownership.</p></details><details><summary>How does car leasing work?</summary><p>Choose your car, select your contract length, annual mileage and initial rental, get a quote, then place your order. Once your vehicle is ready, it&#x27;s delivered to your home or workplace. At the end of the lease, simply hand the car back, subject to the BVRLA fair wear and tear Guide and mileage conditions.</p></details><details><summary>Is car leasing cheaper than buying?</summary><p>For many drivers, leasing can be more affordable than buying a new car. Monthly payments are often lower than finance used to purchase a vehicle, and you don&#x27;t have to worry about selling the car or its future value when your agreement ends.</p></details><details><summary>Can I lease a car for personal use?</summary><p>Absolutely. Personal Contract Hire (PCH) is one of the most popular ways to lease a new car. It offers fixed monthly payments and allows you to enjoy a new vehicle every few years without the commitment of ownership.</p></details><details><summary>Can businesses lease cars and vans?</summary><p>Yes. We offer Business Contract Hire (BCH) for companies, sole traders and partnerships. Leasing can provide fixed monthly costs, potential tax advantages and access to the latest vehicles without tying up capital.</p></details><details><summary>What cars can I lease?</summary><p>At LINGsCARS, you can lease everything from compact city cars and family SUVs to electric vehicles, hybrid cars, performance models and commercial vans. We work with leading manufacturers to offer thousands of lease deals across the UK.</p></details><details><summary>Are maintenance packages available?</summary><p>Many lease deals can include an optional maintenance package covering routine servicing, maintenance and replacement tyres for an additional monthly cost. It&#x27;s a convenient way to budget for your motoring expenses.</p></details><details><summary>Is delivery included?</summary><p>Yes. Most of our lease vehicles include free delivery to mainland UK but some can incur charges to Scotland (Mainly highlands) but that very much depends on the deal, making it easy to have your new car delivered directly to your home or workplace.</p></details><details><summary>Why Lease With LINGsCARS?</summary><p>Because life&#x27;s too short for pushy salespeople and boring car buying. We&#x27;ve been helping people lease cars since 2005, finding brilliant deals, giving honest advice and making the whole process far less painful than it should be. No confusing jargon. No pressure. Just a friendly team who genuinely want to help you get a great car for a great price.</p></details></div>
     </div>
     <div class="makes">
@@ -680,6 +684,16 @@ button:disabled,select:disabled{opacity:.55;cursor:not-allowed}
       if(van&&van.checked){url='https://www.lingscars.com/van-lease-deals/';}
       else if(make&&make.value){url=make.value;}
       ev.preventDefault();window.location.href=url;
+    });
+  });
+  // model select: waits for a make, then offers that make's models page
+  document.querySelectorAll('[data-make]').forEach(function(mk){
+    var form=mk.closest('form'),md=form.querySelector('select[name=model]');
+    md.disabled=true;
+    mk.addEventListener('change',function(){
+      var name=mk.options[mk.selectedIndex].text;
+      md.innerHTML='';var o=document.createElement('option');o.value='';
+      o.textContent=mk.value?('All '+name+' models'):'All models';md.appendChild(o);md.disabled=!mk.value;
     });
   });
   // board: sort by monthly, upfront or contract; bars grow once

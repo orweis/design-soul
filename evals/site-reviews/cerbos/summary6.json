@@ -1,0 +1,90 @@
+{
+  "slug": "cerbos",
+  "kind": "story",
+  "status": "draft, critique packet ready",
+  "idea": "Cerbos denies everything until a policy says yes -> the page is one decision grid that a real policy answers as you read",
+  "native_object": "the authorization decision: one principal, one resource, a row of actions each answered ALLOW or DENY (CheckResources response)",
+  "signature": {
+    "object": "decision grid for expense report EXP-2291 (maria, dev, priya, agent-7 x view, approve, export, delete), mascot shield in the corner cell",
+    "opening": "all 16 cells deny, 'Policies loaded: none'",
+    "decisive": "on full yellow ground, one added EFFECT_DENY rule turns agent-7's row red; working CSS switch, static state shows it revoked",
+    "answered": "same grid, same size, answered by the policy, with a fifth row 'you' holding Book a demo"
+  },
+  "one_action": "Book a demo (/workshop); Try Cerbos free as text link",
+  "old_exits": 11,
+  "villain": "authorization written as scattered if-statements across services (their phrase), and agents that inherit users' permissions",
+  "internal_problem_line": "Ask who can approve an expense. If the answer starts with grep, nobody really knows.",
+  "objections": [
+    {"objection": "effort: rewriting our authorization", "counter": "real policy file + one docker command from the quickstart; Karen Kim 'five-minute job'", "proof_rung": 5},
+    {"objection": "latency / trust: a hop in every request", "counter": "PDP open source, stateless, <1 ms, runs in your environment; Steve High (Complex) quote", "proof_rung": 2},
+    {"objection": "timing: why now", "counter": "Cerbos's own AI-agent problem statements, inherited-row example", "proof_rung": 6},
+    {"objection": "compliance: can we prove who did what", "counter": "decision log with policy version, real compliance badges, Rob Crowe quote with portrait", "proof_rung": 2},
+    {"objection": "price", "counter": "PDP free forever; Hub $0 PoC up to 100 MAP, from $25, from $933; 4G Capital $264k/yr saved", "proof_rung": 1}
+  ],
+  "sameness_check": "Grid of verdicts is the category's obvious demo; kept because it is Cerbos's own register (CheckResources effects, its documented default deny), it is light rather than a dark right-hand panel, the headline sits above the grid not beside it, and the mascot owns the corner. Avoided: dark code panel ending in ALLOW, page-as-file in monospace, cut to dark (the turn is to the brand's yellow), 01/02/03 steps, stats band, logo slider, closing CTA band.",
+  "kept": ["logo (live Christmas-hat file)", "mascot shield, amplified, at opening, peak, ending", "yellow #FFC11E, near-black, Poppins, Fira Code", "headline verbatim", "ebook banner with emoji", "GitHub 4.7k", "Solutions/Product/Resources/Pricing nav", "Try Cerbos", "customer logos (real files)", "nine compliance badges (real files)", "Rob Crowe portrait and quote", "six customer quotes", "awards (as text)", "use-case and team links", "footer index, What is Cerbos?, legal links"],
+  "cut_or_merged": ["Book a call merged into Book a demo (same /workshop page)", "Security/Engineering/IAM tabs and team cards -> 'For your team' links", "triple-duplicated quote carousel -> three quotes below ending", "generic-engine comparison table -> short list below ending", "architecture cards -> one decision's path", "integrations logo wall -> one sentence and link", "award images -> one line of text", "'Authorization software that scales' tag cloud cut"],
+  "brand_art": {"opening": "mascot shield in the grid's corner cell", "peak": "mascot shield large on full yellow ground beside the revoke", "ending": "mascot shield in the same corner cell"},
+  "pictures": [
+    {"file": "after6/assets/cerbos-shield.svg", "how": "real", "prompt": ""},
+    {"file": "after6/assets/cerbos-xmas.svg", "how": "real", "prompt": ""},
+    {"file": "after6/assets/rob-crowe.png", "how": "real", "prompt": ""},
+    {"file": "after6/assets/logos/*.svg", "how": "real", "prompt": ""},
+    {"file": "after6/assets/badges/*", "how": "real", "prompt": ""},
+    {"file": "decision grids (inline HTML)", "how": "drawn in code", "prompt": "states taken from cerbos 0.58.0 run locally on the sample policy"}
+  ],
+  "derived_figures": [],
+  "critic": {"word": "", "changes": ["", "", ""], "what_i_did": ["", "", ""]},
+  "skills_invoked": [
+    {"skill": "design-soul", "section": "material.md Finding the material / Keep / True", "used_for": "ten facts, native object, keep list"},
+    {"skill": "design-soul", "section": "idea.md Finding it / Tests on paper / This skill's own habits", "used_for": "three candidates, swap and habit checks"},
+    {"skill": "design-soul", "section": "score.md section 2", "used_for": "turn and peak kind (ground + working control)"},
+    {"skill": "design-soul", "section": "space.md 1-4", "used_for": "one figure per screen, grouping"},
+    {"skill": "design-soul", "section": "scripts/look.js", "used_for": "all captures"},
+    {"skill": "cro-methodology", "section": "Quick Diagnostic, ONE action row", "used_for": "counting 11 exits, choosing Book a demo"},
+    {"skill": "obviously-awesome", "section": "Step 1 Competitive Alternatives", "used_for": "villain: in-house if-statements"},
+    {"skill": "storybrand-messaging", "section": "2. Has a Problem", "used_for": "internal-problem line"},
+    {"skill": "made-to-stick", "section": "3. Concrete, 4. Credible", "used_for": "one concrete report, real run decisions as proof"},
+    {"skill": "top-design", "section": "Design Process 1-2", "used_for": "design the peak first"},
+    {"skill": "hallmark", "section": "Floor + sloplint", "used_for": "tokens, focus, reduced motion, overflow; two lint runs"}
+  ],
+  "overrides": [
+    "Hallmark 30a (emoji opening text): the ebook banner emoji is the live site's; kept. Waiver rejected by lint as Floor; left as open finding.",
+    "Hallmark 54 (eyebrow): 'Authorization management platform' is the owner's label above its h1; kept.",
+    "Hallmark 58 (word budget): owner quotes, link index and What is Cerbos? text below the ending exceed it; kept per skills-map.",
+    "Hallmark 7b (pure white ground): the brand's ground is white; kept.",
+    "Design Soul material.md 'When the right change is small' ignored as instructed."
+  ],
+  "not_checked": [
+    "JS SDK snippet not executed (method names from published SDK, field names from docs)",
+    "Fira Code may not have loaded at capture time",
+    "no screen-reader pass",
+    "1920 wide not looked at by eye",
+    "GitHub star count is the home page's 4.7k, not checked against GitHub"
+  ],
+  "skill_notes": {
+    "helped": [
+      "Sameness check named my first instinct (verdict panel) and forced a reason; it pushed the grid to be the whole first screen instead of a right-hand panel.",
+      "'Choose by the middle frame' killed candidate B quickly: its middle was a 'vs' in a yellow stripe.",
+      "Honesty rung 5 ('if you show an answer, run it') led me to download Cerbos and run the policy; every grid on the page is real output, which also caught nothing wrong but made the code trustworthy.",
+      "'The visitor placed in the story: the last row is theirs' gave the ending its form directly.",
+      "middle.md's table (comparison -> alternative drawn in same form) gave the scattered-if grid."
+    ],
+    "unclear_or_missing": [
+      "One action when the brand pushes demo but the free tier is a better story fit: the skill gives no rule for enterprise vs self-serve; I guessed demo because the owner repeats it five times.",
+      "Whether the ending should follow the peak in time (agent revoked) or show the steady state; I chose the steady state.",
+      "brief.md should be 'two screens' but the template plus beat table runs longer; no guidance on which to cut.",
+      "SKILL.md names the working file 'ultimate-design/brief.md' while the trial brief says ultimate-6/; harmless but confusing."
+    ],
+    "ignored": [
+      "Three first-screen studies (optional) skipped for time.",
+      "Hallmark word/section budgets (12 sections, 1,333 words), because the extra is owner quotes and reference links below the ending."
+    ],
+    "conflicts": [
+      "Hallmark Floor treats emoji, eyebrows and word budgets as unwaivable; ultimate-design says brand assets win. Lint will never be clean on a brand with an emoji banner and an eyebrow, and its waiver syntax rejects these.",
+      "Hallmark 7b flags pure white even when it is the brand ground.",
+      "The look.js header check flags 119px on the phone because it counts the brand's banner; the skill says to keep the banner."
+    ],
+    "cost": "Hallmark lint output (64 REFLEX lines mostly about a 4px spacing scale) cost the most attention for the least change. Reading the docs and running Cerbos took longest but paid off the most."
+  }
+}
