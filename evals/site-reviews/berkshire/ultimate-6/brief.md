@@ -111,3 +111,10 @@ Reference blocks — carried: 16-link index (first screen), 70 companies (as lea
 
 ## Status
 draft, critique packet ready
+
+## Step 6: own look, once (not the critique)
+1. First frame covered: the memory, record, peak and ending frames each carry Berkshire's own figures, people or table; the operating-companies frame is the weakest (a dense list with leaders; it could be any conglomerate's directory without its names).
+2. Signature object found: first screen (yearly bars, 2025 marked, 2026 slot), memory section (small, with the Buffett/Abel handover bracket), peak (the 61 rows compounded: $1 → about $61,000 vs about $462, to scale), ending (same row, all bars now open letters, 2026 "next").
+3. First and last frames: same row at the same size, same button; the ending's heading is lighter than the masthead wordmark. Action in both.
+4. Keep list: nothing smaller; index links now 19px (old 16px); GEICO ad, comment notice, disclaimer, copyright carried in the old order.
+Show-me checks: phone at 390 has a one-row header and a working menu; no sideways scroll at 320, 390, 768, 1024. Script off: the readout shows 2025 and every bar is still a link; the dollar column is drawn full height. Reduced motion: no animation. "All 61 years" opens the full table without script.
