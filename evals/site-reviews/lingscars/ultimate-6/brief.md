@@ -125,4 +125,11 @@ Reference blocks — carried: twelve deals (as the peak); three category cards (
 Show-me: phone at 390 checked section by section; Model select now waits for a make (was a dead control); finder with no choice goes to all deals; trunk test passes (logo, home, nav, finder as search).
 
 ## Status
-draft, critique packet ready
+final
+
+## Revision (after the critic: "composed, only just")
+Plan changes, made here first:
+- Opening state redrawn: the hero ticket is now built in code on the peak's ruler (24 / 9 / 8,000 as bars to scale, numbers inside, legend under), with Ling-at-the-wheel cut from her own hero art (crop only; the baked bars and caption removed). The Mazda's £280 at 8,000 miles is tied to the board's £267 at 6,000. Paint captions that named a colour other than the car shown were dropped; status words kept.
+- The bar now appears only where it measures: contact columns became three lines of large type; the four-step staircase became one line from quote to delivery plus one measured span, weeks 4 to 12 on a 0 to 12 week axis; baseline rules under the doors and the commission box removed.
+- Ending is the visitor's own ruler: contract / upfront / miles bars on the same scale, rising as chosen, beside the parking bay and the budget; Make/Model/Body left to the first-screen finder; the Electric card removed so the phone number stands alone.
+- Smaller: cyan swatch in the legend; makes list shows the 51 real logo files; second Kamiq photo unchanged (the CDN has one photo for both trims).
