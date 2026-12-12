@@ -1,0 +1,244 @@
+Keycloak: one sign-in page for every app you build
+file:///home/user/design-soul/evals/site-reviews/keycloak/after6/index.html
+
+Skip to content
+Guides
+Docs
+Downloads
+Community
+Blog
+Get started
+
+localhost:8080/realms/myrealm/protocol/openid-connect/auth?client_id=webshop
+
+webshop
+redirecting…
+intranet
+redirecting…
+payroll-api
+redirecting…
+Open source identity and access management
+One sign-in page for every app you build.
+
+Your applications send users to Keycloak. It signs them in and sends them back. No login forms, no password tables in your code.
+
+Username or email
+myuser
+Password
+••••••••••
+
+Example
+
+Get started
+
+Download 26.8.2
+Read the docs
+
+News
+08 Dec
+Keycloak Node.js Adapter End-of-Life
+27 Nov
+Keycloak Workflows in Practice, Part 1: Automating Identity Lifecycle
+20 Nov
+Meet Keycloak at FOSDEM on Jan 30/31!
+You set out to build an app, not a password table.
+
+Every app that signs users in needs a login form, a user store, password resets, sessions, two-factor authentication, and sooner or later social login and the company directory. With Keycloak there is no need to deal with storing users or authenticating users.
+
+Users authenticate with Keycloak rather than individual applications.
+
+Your app hands the visitor to Keycloak over OpenID Connect or SAML, and gets them back signed in. Your code never sees a password.
+
+Your app
+
+webshop
+
+The visitor clicks sign in. The app redirects to its realm.
+
+redirect
+Keycloak’s sign-in page
+
+/realms/myrealm/…/auth
+
+Password, two-factor, social login or the company directory. One page, in your theme.
+
+code → token
+Back, signed in
+
+webshop
+
+The app receives a token for myuser and carries on.
+
+Sign in once
+
+Once signed in to Keycloak, users don’t sign in again to reach a different application. intranet: signed in payroll-api: signed in
+
+Sign out once
+
+Single sign-out: users sign out once and are signed out of every application that uses Keycloak.
+
+Every part of that page is code you don’t write.
+
+Take the sign-in page apart and each piece is something Keycloak already does, configured in the admin console rather than built into your app.
+
+1Standard protocols
+
+OpenID Connect, OAuth 2.0 and SAML 2.0. The address your apps redirect to is a standard endpoint.
+
+2LDAP and Active Directory
+
+The username can come from the directory you already run, or from your own provider for users kept elsewhere.
+
+3Password policies
+
+Length, history, expiry and more, set per realm, with two-factor authentication on top.
+
+myrealm
+
+/realms/myrealm/protocol/openid-connect/auth 1
+
+Sign in to your account 6
+Username or email 2
+myuser
+Password 3
+••••••••••
+Sign In 4
+
+Or sign in with 5
+
+GitHub
+Google
+Company SAML identity provider
+
+Example
+
+4Single sign-on
+
+One sign-in for every application in the realm, and one sign-out for all of them.
+
+5Social login and identity brokering
+
+Pick a social network in the admin console, or broker to any OpenID Connect or SAML 2.0 identity provider. No code or changes to your application.
+
+6Themes
+
+The page is yours to restyle: its look and feel, its emails, its account pages.
+
+Authorization services
+
+When roles aren’t enough, define fine-grained permissions for all your services from the admin console.
+
+Adapters and client libraries
+
+Secure applications and services with standard libraries, plus admin and authorization clients.
+
+Clustering, high performance
+
+Lightweight, fast and scalable. Run several instances for scale and availability.
+
+Extensible
+
+Customise through code: providers for storage, authentication flows and more.
+
+Centralized management
+
+An admin console for administrators and an account console for users.
+
+Realms
+
+Each realm is a tenant: its own applications, users and settings, isolated from the rest.
+
+The sign-in page as it ships, before you theme it.
+Identity brokering: social networks, and OpenID Connect, SAML 2.0 or Kerberos providers.
+User federation: connect the user directory you already have.
+Admin console: realms, clients, users, identity providers, federation and authorization policies.
+Your admins run it from one console. Your users look after themselves.
+
+Administrators manage every aspect of the server, enable and disable features, and manage users, permissions and sessions.
+
+Users update their profile, change passwords, set up two-factor authentication, see their sessions and link other accounts.
+
+Account console, for the people who sign in.
+13k clients.
+One sign-in page.
+Each square is one application at CERN: 13,000 of them
+300k users
+CERN
+“Single Sign-On is a core service at CERN with 300k users and 13k clients.”
+CERN, the world’s largest particle physics laboratory. Why CERN chose Keycloak
+Governments, banks and retailers send their users through it too.
+
+Austrian Business Service Portal: 2+ million users and 130+ public services.
+
+Read the case study
+
+API management for Japanese banks, with Financial-grade API security.
+
+Read the case study
+
+A Japanese pharmaceutical company onboarded 200,000+ users in four years.
+
+Read the case study
+
+An Open Gateway sandbox that saves around five months of development time a year.
+
+Read the case study
+
+Strong authentication for all staff of a major German fashion retailer.
+
+Read the case study
+
+Single sign-on across a Brazilian federal institute, integrated with Gov.br.
+
+Read the case study
+
+Compliant user authentication for a videoconferencing service.
+
+Read the case study
+
+Running Keycloak in production? Add your story to the list.
+
+All case studies
+Free to run, free to change
+
+Keycloak is open source under the Apache License 2.0. Run it on your own machines, on Kubernetes or OpenShift with the Operator.
+
+Built in the open
+
+Keycloak is a Cloud Native Computing Foundation incubation project, with 38.3k stars on GitHub.
+
+localhost:8080/realms/myrealm/account
+
+webshop
+signed in
+intranet
+signed in
+payroll-api
+signed in
+myrealm
+Run your own in one command.
+docker run -p 127.0.0.1:8080:8080 -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin quay.io/keycloak/keycloak:26.8.2 start-dev
+Copy
+
+Then create a realm, a user and your first client. Signed in everywhere.
+
+Get started
+
+Download 26.8.2
+Join the community
+
+Keycloak is a Cloud Native Computing Foundation incubation project
+
+Guides
+Docs
+Downloads
+Community
+Blog
+Case studies
+Security
+GitHub
+RSS
+
+© Keycloak Authors 2026. © 2026 The Linux Foundation. All rights reserved. The Linux Foundation has registered trademarks and uses trademarks. For a list of trademarks of The Linux Foundation, please see our Trademark Usage page.
+
+Unofficial design concept. Not affiliated with Keycloak.

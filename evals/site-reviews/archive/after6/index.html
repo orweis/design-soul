@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internet Archive: Digital Library of Free &amp; Borrowable Texts, Movies, Music &amp; Wayback Machine</title>
+<meta name="description" content="Internet Archive is a non-profit library of millions of free texts, movies, software, music, websites, and more.">
+<style>
+/* Hallmark · custom route · direction: "the library's shelf, drawn at its real size" (ultimate-design brief) */
+/* critique: pending outside critic */
+/* waivers: none */
+:root{
+  --ink:#222222; --ink-2:#555555; --ink-3:#767676; --paper:#ffffff; --paper-2:#f5f5f5; --rule:#dddddd;
+  --head:#222222; --subnav:#3c3c3c; --on-dark:#ffffff; --on-dark-2:#c9c9c9;
+  --web:#ffcd27; --texts:#faac3a; --videos:#f2644a; --audio:#00aef2; --tv:#f1644a;
+  --software:#9ece4f; --images:#aa98ca; --concerts:#00aeee; --collections:#4d65ff;
+  --wb-red:#ab2e33; --banner:#f9bf3b; --link:#2f4ae0; --focus:#2f4ae0; --heart:#e3141b;
+  --face:"Helvetica Neue", Helvetica, Arial, sans-serif;
+  --lab:13.5rem; --bar-h:1.75rem; --gap-in:.375rem; --gap-row:.5rem; --gap-sec:9rem;
+  --edge:clamp(1.25rem, 5vw, 5rem); --max:84rem;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--face);color:var(--ink);background:var(--paper);font-size:1rem;line-height:1.5}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+img,svg{display:block;max-width:100%}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--edge)}
+h1,h2,h3{overflow-wrap:break-word;min-width:0;margin:0}
+
+/* top strip: the banner's voice, kept at the top in one line */
+.strip{background:var(--banner);color:var(--ink);font-size:.9rem}
+.strip .wrap{display:flex;gap:1rem;align-items:center;min-height:2.5rem;flex-wrap:wrap;padding-top:.35rem;padding-bottom:.35rem}
+.strip b{font-weight:700}
+.strip a{color:var(--ink);font-weight:700}
+
+/* header */
+.top{background:var(--head);color:var(--on-dark)}
+.top .wrap{display:flex;align-items:center;gap:2rem;height:3.25rem}
+.brand{display:flex;align-items:center;gap:.6rem;color:var(--on-dark);text-decoration:none;flex:none}
+.brand .t{width:1.6rem;height:1.8rem}
+.brand .w{width:6rem;height:1.9rem}
+.media{display:flex;gap:1.5rem;list-style:none;margin:0;padding:0;font-size:.95rem}
+.media a,.acct a{color:var(--on-dark-2);text-decoration:none}
+.media a:hover,.acct a:hover{color:var(--on-dark)}
+.acct{margin-left:auto;display:flex;gap:1.25rem;font-size:.95rem}
+.sub{background:var(--subnav)}
+.sub ul{display:flex;gap:2rem;justify-content:center;list-style:none;margin:0;padding:.5rem 0;font-size:.85rem}
+.sub a{color:var(--on-dark-2);text-decoration:none}
+.sub a:hover{color:var(--on-dark)}
+.sub .donate::after{content:"";display:inline-block;width:.7em;height:.62em;margin-left:.35em;background:var(--heart);
+  clip-path:path("M5 9 L0.6 4.6 A2.4 2.4 0 0 1 5 1.6 A2.4 2.4 0 0 1 9.4 4.6 Z");transform:scale(1.15)}
+.menu{display:none}
+
+/* opening */
+.open{padding:3rem 0 0}
+.lead{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:start}
+.temple{width:9.5rem;color:#2c2c2c}
+.temple img{width:100%;height:auto}
+.lead h1{font-weight:300;font-size:clamp(1.6rem,2.6vw,2.4rem);line-height:1.18;max-width:34ch;letter-spacing:-.005em}
+.lead h1 strong{font-weight:500}
+.search{display:flex;margin-top:1.5rem;max-width:46rem;border:2px solid var(--ink);border-radius:.4rem;background:var(--paper);overflow:hidden}
+.search select{font:inherit;font-size:.95rem;border:0;border-right:1px solid var(--rule);background:var(--paper-2);color:var(--ink);padding:0 .75rem}
+.search input,.bar-form input{font:inherit;font-size:1.1rem;border:0;flex:1;min-width:0;padding:.8rem 1rem;background:transparent;color:var(--ink)}
+.search button,.bar-form button{font:inherit;font-weight:700;border:0;background:var(--ink);color:var(--on-dark);padding:0 1.6rem;cursor:pointer}
+.search button:hover,.bar-form button:hover{background:#000}
+.hint{margin:.6rem 0 0;font-size:.875rem;color:var(--ink-2)}
+.hint a{margin-left:.5rem}
+.empty{margin:.5rem 0 0;font-size:.9rem;color:var(--wb-red);font-weight:700}
+
+/* the shelf */
+.shelf{list-style:none;margin:2.75rem 0 0;padding:0;display:grid;gap:var(--gap-row)}
+.row{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:center}
+.lab{display:flex;align-items:center;gap:.6rem;color:var(--ink);text-decoration:none;font-size:.95rem}
+.lab b{margin-left:auto;margin-right:1.25rem;font-weight:400;color:var(--ink-3);font-size:.85rem;font-variant-numeric:tabular-nums}
+.lab:hover{text-decoration:underline}
+.ic{width:1.5rem;height:1.5rem;background:var(--c,var(--ink));-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;flex:none}
+.ic-web{--c:var(--web);--m:url(assets/icon-web.svg)} .ic-texts{--c:var(--texts);--m:url(assets/icon-texts.svg)}
+.ic-videos{--c:var(--videos);--m:url(assets/icon-videos.svg)} .ic-audio{--c:var(--audio);--m:url(assets/icon-audio.svg)}
+.ic-tv{--c:var(--tv);--m:url(assets/icon-tv.svg)} .ic-software{--c:var(--software);--m:url(assets/icon-software.svg)}
+.ic-images{--c:var(--images);--m:url(assets/icon-images.svg)} .ic-concerts{--c:var(--concerts);--m:url(assets/icon-concerts.svg)}
+.ic-collections{--c:var(--collections);--m:url(assets/icon-collections.svg)}
+.track{display:flex;align-items:center;gap:.75rem;min-width:0;text-decoration:none;color:var(--ink-2);font-size:.875rem;height:var(--bar-h)}
+.bar{display:block;height:var(--bar-h);width:calc((100% - 9rem) * var(--f, 1));background:var(--c);flex:none;transform-origin:left center}
+.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.track:hover .n{color:var(--ink);text-decoration:underline}
+.row-web .track{overflow:visible}
+.bar-web{background:var(--web);display:flex;align-items:center;gap:1rem;padding-left:.75rem}
+.shelf-open .row-web .bar-web{width:400%}
+.shelf-end .row-web .bar-form{width:100%}
+.inbar{display:flex;align-items:center;gap:1rem;color:var(--ink);font-size:.9rem;white-space:nowrap}
+.wb{height:1.35rem;width:auto;flex:none}
+.shelf-open .row:not(.row-web) .bar{animation:grow .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 70ms)}
+.shelf-open .bar-web{animation:run 1.6s cubic-bezier(.3,.6,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+@keyframes run{from{transform:translateX(-80%)}to{transform:none}}
+
+/* sections */
+.sec{padding-top:var(--gap-sec)}
+.sec h2{font-weight:300;font-size:clamp(1.6rem,2.6vw,2.4rem);line-height:1.18;max-width:30ch}
+.sec p{max-width:62ch}
+.grid2{display:grid;grid-template-columns:var(--lab) minmax(0,1fr)}
+.grid2 > .body{grid-column:2}
+.kicker{font-size:.95rem;color:var(--ink-2);margin:0 0 .75rem}
+
+/* two copies */
+.copies{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem;margin-top:2.5rem;max-width:52rem}
+.copy{overflow:clip;border-left:2px solid var(--ink);padding:.6rem 0 .6rem 0}
+.copy .m{display:block;height:.55rem;width:calc(100% * var(--f));background:var(--c);margin:0 0 .3rem}
+.copy figcaption{font-size:.85rem;color:var(--ink-2);margin-top:.5rem;padding-left:.6rem}
+
+/* collections */
+.cols{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;gap:.9rem}
+.cols a{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);grid-template-rows:auto auto;text-decoration:none;color:var(--ink)}
+.cols img{grid-row:1 / span 2;width:2.75rem;height:2.75rem;object-fit:cover;border-radius:.2rem}
+.cn{grid-column:2;font-size:.95rem;line-height:1.3}
+.ct{grid-column:2;display:flex;align-items:center;gap:.75rem;height:1rem;margin-top:.25rem;color:var(--ink-2);font-size:.8rem}
+.ct .bar{height:.8rem}
+.cols a:hover .cn{text-decoration:underline}
+.fit{margin-top:2.5rem;font-size:1rem}
+
+/* costs: zero-length bars */
+.zero{list-style:none;margin:2.25rem 0 0;padding:0;display:grid;gap:var(--gap-row)}
+.zero li{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:center;font-size:.95rem}
+.zero .z{display:flex;align-items:center;gap:.9rem;height:var(--bar-h)}
+.zero .z::before{content:"";width:3px;height:var(--bar-h);background:var(--ink)}
+.zero .z b{font-size:1.15rem}
+
+/* who stands behind it */
+.law{margin-top:var(--gap-sec);background:var(--paper-2);padding:4rem 0}
+.law h2{font-weight:300;font-size:clamp(1.4rem,2vw,1.9rem);line-height:1.2}
+.marks{display:flex;align-items:center;gap:2.5rem;flex-wrap:wrap;margin-top:2rem;list-style:none;padding:0}
+.marks img{height:4rem;width:auto;mix-blend-mode:multiply}
+.marks .fdlp img{height:5.5rem}
+
+/* peak */
+.peak{background:var(--web);color:var(--ink);padding:6rem 0 5rem;overflow:clip}
+.peak .wb{height:2.6rem}
+.peak p{font-size:clamp(1.2rem,1.8vw,1.6rem);font-weight:300;max-width:34ch;margin:2rem 0 0;line-height:1.3}
+.big{font-size:clamp(6rem,19vw,17rem);font-weight:700;line-height:.85;letter-spacing:-.04em;margin:1.5rem 0 0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big span{font-size:.28em;letter-spacing:0;font-weight:300}
+.ruler{display:flex;margin-top:3rem;width:max-content}
+.ruler span{width:5.5rem;flex:none;border-left:2px solid var(--ink);padding:1.4rem 0 0 .35rem;font-size:.8rem;font-variant-numeric:tabular-nums;position:relative}
+.ruler span:first-child{border-left:0;background:var(--texts);padding-left:.35rem}
+.ruler span::before{content:"";position:absolute;left:0;right:0;top:0;height:.9rem}
+.peak .after{margin-top:2.5rem}
+
+/* reference: help + news */
+.ref{display:grid;grid-template-columns:var(--lab) minmax(0,1fr) minmax(0,1fr);gap:0 3rem}
+.ref h2{font-size:1.25rem;font-weight:500}
+.ref ul{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.5rem;font-size:.95rem}
+.ref .c1{grid-column:2}
+
+/* ending */
+.end{padding-top:var(--gap-sec);padding-bottom:5rem}
+.end .lead h2{font-weight:300;font-size:clamp(1.6rem,2.6vw,2.4rem);line-height:1.18;max-width:30ch}
+.end .lead p{margin:.9rem 0 0;color:var(--ink-2);max-width:52ch}
+.bar-form{width:100%;height:3.25rem;padding:0 0 0 .9rem;border-radius:0;gap:.75rem;margin:0}
+.shelf-end .row-web .track{height:3.25rem}
+.bar-form input{background:var(--paper);height:2.4rem;border-radius:.3rem;padding:.4rem .8rem;font-size:1rem}
+.bar-form button{height:100%}
+.shelf-end .bar-form .wb{height:1.6rem}
+
+.give{background:var(--banner);padding:3rem 0}
+.give .grid2 h2{font-size:1.15rem;font-weight:700;margin:0}
+.give p{margin:.6rem 0 0;max-width:68ch}
+.amts{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.25rem}
+.amts a{display:inline-block;min-width:5.5rem;text-align:center;padding:.6rem 1rem;border:2px solid var(--ink);border-radius:.3rem;color:var(--ink);font-weight:700;text-decoration:none;background:var(--paper)}
+.amts a:hover{background:var(--ink);color:var(--on-dark)}
+
+footer{background:var(--head);color:var(--on-dark-2);font-size:.85rem;padding:2rem 0}
+footer .wrap{display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
+footer a{color:var(--on-dark)}
+footer .brand .w{width:5rem}
+footer .note{margin-left:auto}
+
+@media (prefers-reduced-motion: reduce){
+  .shelf-open .row:not(.row-web) .bar,.shelf-open .bar-web{animation:none}
+}
+
+/* phone */
+@media (max-width: 760px){
+  :root{--lab:6.75rem;--bar-h:1.15rem;--gap-sec:5rem;--gap-row:.45rem}
+  .strip{font-size:.8rem}
+  .strip .wrap{min-height:2rem;gap:.5rem}
+  .strip .more{display:none}
+  .media,.acct,.sub{display:none}
+  .top .wrap{gap:.75rem;height:3.25rem}
+  .menu{display:block;margin-left:auto}
+  .menu summary{list-style:none;cursor:pointer;color:var(--on-dark);padding:.4rem .6rem;border:1px solid #555;border-radius:.3rem;font-size:.9rem}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu[open] .panel{position:absolute;left:0;right:0;top:calc(2rem + 3.25rem);background:var(--head);z-index:10;padding:1rem var(--edge) 1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:.25rem 1rem}
+  .menu .panel a{color:var(--on-dark);text-decoration:none;padding:.4rem 0;display:block}
+  .menu .panel p{grid-column:1 / -1;margin:.6rem 0 0;color:var(--on-dark-2);font-size:.8rem}
+  .open{padding-top:1.25rem}
+  .lead{grid-template-columns:3.25rem minmax(0,1fr);gap:.9rem}
+  .temple{width:3.25rem}
+  .lead h1{font-size:1.25rem}
+  .search{margin-top:1rem;margin-left:-4.15rem}
+  .search select{max-width:5.2rem;font-size:.8rem;padding:0 .3rem}
+  .search input{font-size:1rem;padding:.65rem .6rem}
+  .search button{padding:0 .9rem}
+  .hint{margin-left:-4.15rem;font-size:.8rem}
+  .hint a{display:none}
+  .shelf{margin-top:1.4rem}
+  .lab{font-size:.8rem;gap:.35rem}
+  .lab b{margin-right:.5rem;font-size:.75rem}
+  .ic{width:1rem;height:1rem}
+  .track{font-size:.75rem;gap:.4rem}
+  .bar{width:calc((100% - 4.5rem) * var(--f, 1))}
+  .inbar{font-size:.75rem;gap:.5rem}
+  .inbar .wb{height:.9rem}
+  .grid2,.ref{grid-template-columns:minmax(0,1fr)}
+  .grid2 > .body,.ref .c1{grid-column:1}
+  .ref{gap:2rem}
+  .copies{grid-template-columns:minmax(0,1fr);gap:1.25rem}
+  .cols a{grid-template-columns:3.25rem minmax(0,1fr)}
+  .cols img{width:2.5rem;height:2.5rem}
+  .ct .bar{max-width:100%}
+  .zero li{grid-template-columns:minmax(0,1fr) auto;gap:.5rem}
+  .peak{padding:4rem 0}
+  .peak .wb{height:1.8rem}
+  .ruler span{width:3.4rem;font-size:.7rem}
+  .end .lead{grid-template-columns:3.25rem minmax(0,1fr)}
+  .shelf-end .row-web{grid-template-columns:minmax(0,1fr)}
+  .shelf-end .row-web .lab{display:none}
+  .bar-form{padding-left:.5rem;gap:.4rem}
+  .bar-form .wb{display:none}
+  footer .note{margin-left:0}
+}
+</style>
+</head>
+<body>
+<a class="vh" href="#main">Skip to main content</a>
+<div class="strip"><div class="wrap"><b>Please Don't Scroll Past This.</b> <span>Donations averaging about $14 keep the library free.</span> <a href="#give">Please pitch in</a></div></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://archive.org/" aria-label="Internet Archive home"><span class="t"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 27 30" fill="currentColor" aria-hidden="true" focusable="false"><path fill="#fff" fill-rule="evenodd" d="M26.6666667,28.6046512 L26.6666667,30 L0,30 L0.000283687943,28.6046512 L26.6666667,28.6046512 Z M25.6140351,26.5116279 L25.6140351,28.255814 L1.05263158,28.255814 L1.05263158,26.5116279 L25.6140351,26.5116279 Z M3.62469203,7.6744186 L3.91746909,7.82153285 L4.0639977,10.1739544 L4.21052632,13.9963932 L4.21052632,17.6725617 L4.0639977,22.255044 L4.03962296,25.3421929 L3.62469203,25.4651163 L2.16024641,25.4651163 L1.72094074,25.3421929 L1.55031755,22.255044 L1.40350877,17.6970339 L1.40350877,14.0211467 L1.55031755,10.1739544 L1.68423854,7.80887484 L1.98962322,7.6744186 L3.62469203,7.6744186 Z M24.6774869,7.6744186 L24.9706026,7.82153285 L25.1168803,10.1739544 L25.2631579,13.9963932 L25.2631579,17.6725617 L25.1168803,22.255044 L25.0927809,25.3421929 L24.6774869,25.4651163 L23.2130291,25.4651163 L22.7736357,25.3421929 L22.602418,22.255044 L22.4561404,17.6970339 L22.4561404,14.0211467 L22.602418,10.1739544 L22.7369262,7.80887484 L23.0420916,7.6744186 L24.6774869,7.6744186 Z M9.94042303,7.6744186 L10.2332293,7.82153285 L10.3797725,10.1739544 L10.5263158,13.9963932 L10.5263158,17.6725617 L10.3797725,22.255044 L10.3556756,25.3421929 L9.94042303,25.4651163 L8.47583122,25.4651163 L8.0362015,25.3421929 L7.86556129,22.255044 L7.71929825,17.6970339 L7.71929825,14.0211467 L7.86556129,10.1739544 L8.00005604,7.80887484 L8.30491081,7.6744186 L9.94042303,7.6744186 Z M18.0105985,7.6744186 L18.3034047,7.82153285 L18.449948,10.1739544 L18.5964912,13.9963932 L18.5964912,17.6725617 L18.449948,22.255044 L18.425851,25.3421929 L18.0105985,25.4651163 L16.5460067,25.4651163 L16.1066571,25.3421929 L15.9357367,22.255044 L15.7894737,17.6970339 L15.7894737,14.0211467 L15.9357367,10.1739544 L16.0702315,7.80887484 L16.3753664,7.6744186 L18.0105985,7.6744186 Z M25.6140351,4.53488372 L25.6140351,6.97674419 L1.05263158,6.97674419 L1.05263158,4.53488372 L25.6140351,4.53488372 Z M13.0806755,0 L25.9649123,2.93331338 L25.4484139,3.8372093 L0.771925248,3.8372093 L0,3.1041615 L13.0806755,0 Z"></path>
+  <path fill="#fff" fill-rule="evenodd" d="M26.6666667,28.6046512 L26.6666667,30 L0,30 L0.000283687943,28.6046512 L26.6666667,28.6046512 Z M25.6140351,26.5116279 L25.6140351,28.255814 L1.05263158,28.255814 L1.05263158,26.5116279 L25.6140351,26.5116279 Z M3.62469203,7.6744186 L3.91746909,7.82153285 L4.0639977,10.1739544 L4.21052632,13.9963932 L4.21052632,17.6725617 L4.0639977,22.255044 L4.03962296,25.3421929 L3.62469203,25.4651163 L2.16024641,25.4651163 L1.72094074,25.3421929 L1.55031755,22.255044 L1.40350877,17.6970339 L1.40350877,14.0211467 L1.55031755,10.1739544 L1.68423854,7.80887484 L1.98962322,7.6744186 L3.62469203,7.6744186 Z M24.6774869,7.6744186 L24.9706026,7.82153285 L25.1168803,10.1739544 L25.2631579,13.9963932 L25.2631579,17.6725617 L25.1168803,22.255044 L25.0927809,25.3421929 L24.6774869,25.4651163 L23.2130291,25.4651163 L22.7736357,25.3421929 L22.602418,22.255044 L22.4561404,17.6970339 L22.4561404,14.0211467 L22.602418,10.1739544 L22.7369262,7.80887484 L23.0420916,7.6744186 L24.6774869,7.6744186 Z M9.94042303,7.6744186 L10.2332293,7.82153285 L10.3797725,10.1739544 L10.5263158,13.9963932 L10.5263158,17.6725617 L10.3797725,22.255044 L10.3556756,25.3421929 L9.94042303,25.4651163 L8.47583122,25.4651163 L8.0362015,25.3421929 L7.86556129,22.255044 L7.71929825,17.6970339 L7.71929825,14.0211467 L7.86556129,10.1739544 L8.00005604,7.80887484 L8.30491081,7.6744186 L9.94042303,7.6744186 Z M18.0105985,7.6744186 L18.3034047,7.82153285 L18.449948,10.1739544 L18.5964912,13.9963932 L18.5964912,17.6725617 L18.449948,22.255044 L18.425851,25.3421929 L18.0105985,25.4651163 L16.5460067,25.4651163 L16.1066571,25.3421929 L15.9357367,22.255044 L15.7894737,17.6970339 L15.7894737,14.0211467 L15.9357367,10.1739544 L16.0702315,7.80887484 L16.3753664,7.6744186 L18.0105985,7.6744186 Z M25.6140351,4.53488372 L25.6140351,6.97674419 L1.05263158,6.97674419 L1.05263158,4.53488372 L25.6140351,4.53488372 Z M13.0806755,0 L25.9649123,2.93331338 L25.4484139,3.8372093 L0.771925248,3.8372093 L0,3.1041615 L13.0806755,0 Z"></path></svg></span><span class="w"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 95 30" fill="currentColor" aria-hidden="true" focusable="false"><g fill="#fff" fill-rule="evenodd">
+      <g transform="translate(0 17)">
+        <path d="m3.07645967 2.60391777c.09263226-.31901841.26275495-.97477846.26275495-1.10630359 0-.74950669-.57227138-.76816274-1.19041353-.88009902v-.41183224h2.90678232l3.77209227 12.60682378h-1.60725868l-1.16012991-3.8963154h-3.94266032l-1.15968456 3.8963154h-.95794221zm-.69607795 5.4317081h3.41670507l-1.76223957-5.469953z"></path><path d="m13.2661876 2.75363255c0-1.85487748-.0316196-1.85487748-1.469201-2.13611739v-.41183224h3.8032666c1.1601299 0 4.3599508 0 4.3599508 3.35342446 0 2.13518459-1.143652 2.84737918-2.3652399 3.0903742l2.8448791 6.16302512h-1.7773814l-2.7366596-5.82581707h-.9588329v5.82581707h-1.7007817zm1.7007817 3.35295806h.8817878c1.0042583 0 2.411556-.33674165 2.411556-2.43508055 0-2.0237147-.9588329-2.58572812-2.2579112-2.58572812-1.0354326 0-1.0354326.33720805-1.0354326 1.68650665z"></path><path d="m30.9386422 12.2878054c-.5250645.2817063-1.3761234.7121946-2.9682403.7121946-3.3552471 0-4.5612478-2.4537366-4.5612478-6.66860403 0-3.4089262.86531-6.18214759 4.3136347-6.18214759 1.3761234 0 2.3812724.28077351 3.0920468.56201342l.0930776 3.12908549h-.4484648c-.0619033-.95612241-.9125167-2.79187744-2.5821241-2.79187744-2.2726076 0-2.6440273 2.94065941-2.6440273 5.28292612 0 2.95931547.8510588 5.61966783 2.9994146 5.61966783 1.4692009 0 2.2267368-.5620135 2.7059306-.9551897z"></path><path d="m35.4546446 2.67900836c0-1.48129014-.0926322-1.64966096-1.5466914-1.83622143v-.41276504l3.2470277-.43002189v5.80669465h4.2049699v-5.60101173h1.7007816v12.60682378h-1.7007816v-6.12571303h-4.2049699v6.12571303h-1.7003363z"></path><path d="m46.0300434 12.3447063c1.0973359 0 1.3137748-.2807735 1.3137748-1.7420083v-8.05568117c0-1.46123489-.2164389-1.741542-1.3137748-1.741542v-.46919958h4.3287765v.46919958c-1.0826395 0-1.3137748.28030711-1.3137748 1.741542v8.05568117c0 1.4612348.2311353 1.7420083 1.3137748 1.7420083v.4678004h-4.3287765z"></path><path d="m55.1990352 2.60391777c-.494781-1.7051627-.6341747-1.7051627-1.8709043-1.98640261v-.41183224h2.9994145l3.0301436 10.26548988h.0307289l2.9535438-10.26548988h1.0042584l-3.771647 12.60682378h-1.344949z"></path><path d="m67.7842867 2.75363255c0-1.85487748-.0463161-1.85487748-1.4687557-2.13611739v-.41183224h7.4061269l.0463161 2.77228859h-.433323c0-1.49854698-.6488711-1.89218957-1.6696073-1.89218957h-1.2060007c-.7726777 0-.9735293.07462419-.9735293.97431206v3.7279446h1.8709043c1.0657162 0 1.174381-.82366447 1.2674586-1.44164603h.4324323v3.93316112h-.4324323c0-1.01162415-.3402454-1.61141607-1.2674586-1.61141607h-1.8709043v4.17755538c0 1.0489362.2008516 1.0867147.9735293 1.0867147h1.7168141c.8804518 0 1.2977423-.3749865 1.3908199-1.835755h.433323l-.0472068 2.715854h-6.1685065z"></path>
+      </g>
+      <path d="m1.55575146 9.89647882v-7.6678574c0-1.39053729-.25677019-1.65867172-1.55575146-1.65867172v-.44528687h5.12561364v.44528687c-1.28118091 0-1.55575146.26813443-1.55575146 1.65867172v7.6678574c0 1.39097468.27457055 1.65735948 1.55575146 1.65735948v.4461617h-5.12561364v-.4461617c1.29898127 0 1.55575146-.2663848 1.55575146-1.65735948z"></path><path d="m9.92299051 2.28198586c0-1.65823431-.25588017-1.58649851-1.83032201-1.88962601v-.39235985h3.8626781l5.7664266 9.70008019h.0364907v-9.70008019h1.1534634v12h-1.7577856l-6.0405521-10.14492965h-.0369358v10.14492965h-1.15346329z"></path><path d="m25.631543.83808413h-1.2633805c-1.4458343 0-1.8668128.44572428-1.977175 1.74834147h-.5122054l.0729815-2.5864256h9.3727795l.0734265 2.63935263h-.5126504c0-1.37304075-.5860768-1.8012685-1.9954203-1.8012685h-1.2442452v11.16191587h-2.0141107z"></path><path d="m36.1050097 2.42502005c0-1.7654006-.0556262-1.7654006-1.7399852-2.0326602v-.39235985h8.7684573l.0551811 2.63935263h-.5126504c0-1.42684261-.7685305-1.8012685-1.9762849-1.8012685h-1.4284789c-.9153835 0-1.1534633.0717358-1.1534633.92775388v3.54829773h2.2152547c1.2629356 0 1.3906532-.7851571 1.5010154-1.37391558h.5130954v3.74513378h-.5130954c0-.96274696-.4022881-1.53313407-1.5010154-1.53313407h-2.2152547v3.97608803c0 .9986149.2380798 1.033608 1.1534633 1.033608h2.0319111c1.0439911 0 1.5375061-.356492 1.6469783-1.74702926h.5135404l-.0551812 2.58511336h-7.3034876z"></path><path d="m48.1689385 2.42502005c0-1.7654006-.0364908-1.7654006-1.7382052-2.0326602v-.39235985h4.5026011c1.3732977 0 5.1621043 0 5.1621043 3.19180579 0 2.03309761-1.3537173 2.71065102-2.8004416 2.94248013l3.3682731 5.86571408h-2.1053376l-3.2396655-5.54552745h-1.1352179v5.54552745h-2.0141107zm2.0141107 3.19136837h1.0439911c1.189064 0 2.8556227-.32018663 2.8556227-2.31697893 0-1.92680615-1.1352179-2.46132536-2.673169-2.46132536-1.2264448 0-1.2264448.32062404-1.2264448 1.6057447z"></path><path d="m61.4610921 2.28198586c0-1.65823431-.2567702-1.58649851-1.830767-1.88962601v-.39235985h3.8622331l5.7659816 9.70008019h.0369357v-9.70008019h1.1534633v12h-1.7568955l-6.0414421-10.14492965h-.0364908v10.14492965h-1.1530183z"></path><path d="m75.1550889 2.42502005c0-1.7654006-.0547361-1.7654006-1.7390952-2.0326602v-.39235985h8.7684573l.0551811 2.63935263h-.5126504c0-1.42684261-.7694205-1.8012685-1.9771749-1.8012685h-1.4280339c-.9149385 0-1.1530183.0717358-1.1530183.92775388v3.54829773h2.2148098c1.2633805 0 1.3906531-.7851571 1.5010153-1.37391558h.5130954v3.74513378h-.5130954c0-.96274696-.4022881-1.53313407-1.5010153-1.53313407h-2.2148098v3.97608803c0 .9986149.2380798 1.033608 1.1530183 1.033608h2.0319111c1.0439911 0 1.5379511-.356492 1.6478683-1.74702926h.5126504l-.0551811 2.58511336h-7.3039327z"></path><path d="m89.2335734.83808413h-1.2624905c-1.4462793 0-1.8672578.44572428-1.97762 1.74834147h-.5122054l.0734265-2.5864256h9.3718895l.0734265 2.63935263h-.5122054c0-1.37304075-.5856318-1.8012685-1.9958653-1.8012685h-1.2446902v11.16191587h-2.0136657z"></path>
+    </g></svg></span></a>
+  <ul class="media">
+    <li><a href="https://web.archive.org">Web</a></li><li><a href="https://archive.org/details/texts">Texts</a></li><li><a href="https://archive.org/details/movies">Video</a></li><li><a href="https://archive.org/details/audio">Audio</a></li><li><a href="https://archive.org/details/software">Software</a></li><li><a href="https://archive.org/details/image">Images</a></li>
+  </ul>
+  <div class="acct"><a href="https://archive.org/signup">Sign up</a><a href="https://archive.org/login">Log in</a><a href="https://archive.org/upload">Upload</a></div>
+  <details class="menu"><summary>Menu</summary><nav class="panel" aria-label="Site">
+    <a href="#main">Search</a><a href="#collections">Collections</a>
+    <a href="https://web.archive.org">Web</a><a href="https://archive.org/details/texts">Texts</a>
+    <a href="https://archive.org/details/movies">Video</a><a href="https://archive.org/details/audio">Audio</a>
+    <a href="https://archive.org/details/software">Software</a><a href="https://archive.org/details/image">Images</a>
+    <a href="#help">Help &amp; news</a><a href="#give">Donate</a>
+    <a href="https://archive.org/signup">Sign up</a><a href="https://archive.org/login">Log in</a>
+    <a href="https://archive.org/upload">Upload</a><a href="https://archive.org/about/">About</a>
+    <a href="https://blog.archive.org">Blog</a><a href="https://archive.org/events">Events</a>
+    <a href="https://archive.org/projects/">Projects</a><a href="https://archive.org/about/contact">Contact</a>
+    <a href="https://archive.org/about/jobs">Jobs</a><a href="https://archive.org/about/volunteer-positions">Volunteer</a>
+  </nav></details>
+</div></header>
+<nav class="sub" aria-label="Organisation"><ul>
+  <li><a href="https://archive.org/about/">About</a></li><li><a href="https://blog.archive.org">Blog</a></li><li><a href="https://archive.org/events">Events</a></li><li><a href="https://archive.org/projects/">Projects</a></li><li><a href="https://archive.org/about/faqs.php">Help</a></li><li><a class="donate" href="https://archive.org/donate?origin=iawww-TopNavDonateButton">Donate</a></li><li><a href="https://archive.org/about/contact">Contact</a></li><li><a href="https://archive.org/about/jobs">Jobs</a></li><li><a href="https://archive.org/about/volunteer-positions">Volunteer</a></li>
+</ul></nav>
+
+<main id="main">
+<section class="open" aria-labelledby="h-open"><div class="wrap">
+  <div class="lead">
+    <div class="temple"><img src="assets/ia-logo-temple.svg" alt="Internet Archive" width="152" height="172"></div>
+    <div>
+      <h1 id="h-open"><strong>Internet Archive</strong> is a non-profit library of millions of free texts, movies, software, music, websites, and more.</h1>
+      <form class="search" action="https://archive.org/search" method="get" role="search" data-unified>
+<label class="vh" for="cat">Where to search</label>
+<select id="cat" name="cat"><option value="all">All</option><option value="web">Web (Wayback)</option><option value="texts">Texts</option><option value="movies">Video</option><option value="audio">Audio</option><option value="software">Software</option><option value="image">Images</option></select>
+<label class="vh" for="q">Search the Archive or enter a web address</label>
+<input id="q" name="query" type="search" placeholder="Enter a URL or words" autocomplete="off">
+<button type="submit">Search</button></form>
+<p class="hint">A web address opens it in the Wayback Machine. Words search the library. <a href="https://archive.org/advancedsearch.php">Advanced Search</a></p>
+    </div>
+  </div>
+  <ol class="shelf shelf-open"><li class="row row-web" style="--i:0"><a class="lab" href="https://web.archive.org"><span class="ic ic-web"></span>Web<b>1T</b></a>
+<a class="track" href="https://web.archive.org" aria-label="Web: 1 trillion pages in the Wayback Machine"><span class="bar bar-web"><span class="inbar"><svg class="wb" role="img" aria-label="Wayback Machine" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 205 55" fill="currentColor" focusable="false"><path fill="#ab2e33" d="m41.5442526 5.47625158v36.05869762s-.0825635.8039669.6808836.8039669c.7634442 0 .5779563-.8039669.5779563-.8039669v-36.05869762h5.4674088l.0001982 44.76728562c.0070059.1547261.1602174 4.7191467-6.1484876 4.7191467-6.1999371 0-6.1018528-4.697561-6.0880787-5.0160398l.0008628-1.7899844h5.5092566l.0006247 1.8215446c.0064131.111431.0698016.5292973.6598981.5292973.6808836 0 .5564693-.5981684.5564693-.5981684v-4.3726361s-.9489378 1.6294184-3.4044061 1.2370455c-2.4554712-.39237-2.8060919-1.8148639-2.9712219-2.4967105-.1651328-.6795829-.2680542-1.174855-.2680542-2.0625 0-.8599178-.0383122-34.61864321-.0406109-36.64339281l-.0001077-.09488771zm30.6351382 1.09344342c6.9117365 0 6.7805382 5.4445918 6.7805382 5.4445918v39.5210721h-5.7365952v-1.1522413s-2.086754 2.4978424-5.1507198.8955592c-3.0650979-1.6011513-2.5436924-5.1879097-2.5436924-5.1879097l.0000351-8.8028589c.0025794-.2398669.0684122-2.0251881 1.4352444-3.3674745 1.4669498-1.4405832 3.4553051-1.2178245 3.4553051-1.2178245h2.5425603v-20.4327721s-.0656021-.8966882-.7170766-.8966882c-.6526037 0-.6854033.9566179-.6854033.9566179v16.080489h-6.030665l-.0005626-16.2852138c-.0087587-.3366877-.0366527-5.555347 6.6510318-5.555347zm28.5031432-6.569695v31.41468l.711418.0192211c.593792 0 .593792-.4941403.593792-.4941403v-24.86759869h5.897202v21.90049339s.079171 1.404399-.791723 2.512539c-.870895 1.1081429-1.820962 1.1477197-1.820962 1.1477197s.989654.3946337 1.860548 1.4439758c.870894 1.0482132.791724 2.4921889.791724 2.4921889v14.4024477h-5.936789l-.000309-13.3243353c-.002165-.043998-.019484-.2297601-.158037-.3860879-.158343-.1775284-.277102-.1775284-.277102-.1775284h-.890123v13.8879516h-5.8180296v-49.9715266zm-14.2340414 8.02384579c5.9675612 0 6.2060902 4.59291681 6.2148001 5.06804611l.0002664 15.2041578h-5.556805v-15.4269123s-.0531603-.5009227-.6062332-.5009227c-.5519582 0-.5790885.42064-.5790885.42064v32.2254321s.079173.4477782.6582614.4477782c.4900102 0 .5467595-.3205986.552623-.4192443l.00045-8.2163433h5.4775891l.000339 7.8754281c.0126595.1654646.3391417 5.1294029-6.0570166 5.1294029-6.504565 0-6.1358477-5.1867779-6.1358477-5.1867779l-.0006428-31.5032204c-.0096883-.3249184-.0495263-5.11746431 6.0313048-5.11746431zm-73.7580006-5.70016816v42.49270187h.5575988s.2081099.2374581.5010473-.0554082.1956685-.3901121.1956685-.3901121v-42.04605262l5.7004019.00115789.0007682 41.01721663c.015678.1470376.248026 2.5994908-1.4903372 4.3374305-1.792686 1.7922473-4.4053704 1.6101973-4.4053704 1.6101973h-7.83579091s-2.61381542.18205-4.40650134-1.6101973c-1.79268592-1.7922503-1.48843833-4.344369-1.48843833-4.344369v-41.01027813l5.69927118-.00115789v42.04605262s-.09726862.0972458.19566849.3901121c.29293741.2928663.50217829.0554082.50217829.0554082h.55646783v-42.49270187zm44.8442957-.59701342s2.8128759.11081342 4.2515488 1.54913579 1.3572386 4.52302632 1.3572386 4.52302632v20.17269738s.1085791 1.6825658-.8324397 2.4967105c-.9410187.8141447-1.5743967.9950658-1.5743967.9950658s1.0495978.5789474 1.6105898 1.3026316c.5609919.7236842.7419571 1.3930921.7419571 2.3881579l.0007115 7.6426204c.0126941.1435677.1783816 2.2493941-.8874408 3.6468533-1.1038873 1.4473684-2.4430294 2.1348684-5.2298927 2.1348684h-6.4604558v-46.85176739zm14.5337626 35.74095399s-.1673942-.0203558-.3777654.1843136c-.2092421.2069274-.1459043.3301795-.1459043.3301795v8.4524058s.1673942.4523026.7329089.4523026c.5643854 0 .648084-.4523026.648084-.4523026v-8.9465489zm-44.3104484-34.72101373c5.9643432 0 6.16707 4.5349604 6.1720848 5.00409423l-.0000412 36.6461958h-5.2231058v-1.0674342s-1.8990049 2.3135258-4.6881295.8299731c-2.7891246-1.4824208-2.3140925-4.8057147-2.3140925-4.8057147l.0000416-8.1558683c.0025667-.229176.064831-1.8776574 1.3051717-3.1166422 1.3357486-1.3354261 3.1454001-1.1273669 3.1454001-1.1273669h2.3140896v-18.92660288s-.0588122-.831105-.6526037-.831105-.6232005.88538132-.6232005.88538132v14.89545606h-5.4888988l-.0005553-15.08585244c-.0080458-.3266358-.0237133-5.14451389 6.0538395-5.14451389zm28.932117 33.13115253-.4776089-.0000064v8.3947599h.705764c.5067025 0 .560992-.7236842.560992-.7236842v-6.712171c0-.9769737-.7962466-.9589047-.7962466-.9589047zm-29.0339092-4.5105709s-.1526883-.0203529-.3438338.1707431c-.1900134.191099-.1323304.305305-.1323304.305305v7.8282282s.1515591.419511.6661776.419511c.5146186 0 .5915302-.419511.5915302-.419511v-8.2861842zm29.0087131-25.54039926c-.6808813 0-.5443092.01385177-.4995274.01731471l.0109215.0007774v25.52796055s1.3391421.1085526 1.3391421-1.3569079v-23.35690792s.1085791-.83223684-.8505362-.83223684z"></path>
+  <path fill="#211e1e" d="m164.347608 2.25946661v7.4442539c.21729-.35229187 1.198489-1.67028746 3.735798-1.67028746 3.534354 0 3.281982 3.91684325 3.281982 3.91684325v39.9180342h-3.988173l-.000094-38.4191634c-.002249-.1296195-.058484-1.7498629-1.464346-1.7498629-1.087582 0-1.450864.5267465-1.565167 1.1683005v39.1020256h-4.190748v-49.71014369zm23.367699 5.4959617c3.58528 0 3.32838 3.94160559 3.32838 3.94160559v40.1712766h-4.045888l-.000761-38.6884533c-.008742-.2394578-.118025-1.7360686-1.484053-1.7360686-1.103423 0-1.471231.5301234-1.587799 1.1750516v39.3496435h-4.250729v-43.92154285h4.250729v1.38890288c.220685-.35566881 1.216596-1.68041542 3.790121-1.68041542zm11.392998-.52112204c6.124855 0 5.736674 5.39691513 5.736674 5.39691513v24.2844279h-7.17056l.000077 9.2728055c.001997 1.1852594.055922 2.3291557 1.511897 2.3291557 1.511974 0 1.588933-1.3483852 1.588933-1.3483852v-6.1679026h4.108134l-.00035 5.6892637c-.01289 1.7887967-.410235 4.8333128-5.736327 4.8333128-5.22451 0-5.490421-3.8596058-5.502952-4.1455025l-.000589-34.6706379s-.65866-5.47345253 5.465063-5.47345253zm-72.839588-6.23430627c4.55044 0 4.748706 4.49835393 4.756437 5.01739476l.000233 44.68489444h-4.246265l-.000015-45.39546442c-.001065-.11122824-.038841-1.27912478-1.155468-1.27912478-.689016 0-1.239407-.0003988-1.575847-.00072723l-.366181-.00042531v46.67574174h-4.288077v-46.69262361h-1.942025c-1.0608 0-1.147931 1.05402663-1.154906 1.2547936l-.00058 45.43783001h-4.296023l.000269-45.03840883c.008379-.46638804.223774-4.66388037 5.263374-4.66388037zm12.746531 4.73059864c5.939252 0 5.529572 4.80151166 5.529572 4.80151166v39.1864407h-3.791254v-1.7040541s-.748065 1.776088-2.920962 1.8481219-4.418224-.1913422-4.418224-3.9371049l.000537-10.0356421c.009666-.3007246.1911-3.4583326 3.548528-3.4583326h3.5253l-.000596-22.2422593c-.009853-.1121552-.157986-1.45801702-1.592862-1.45801702-1.497271 0-1.484813 1.94491522-1.484813 1.94491522v17.4051907h-3.99949l-.000952-17.7112484c-.014831-.304231-.125641-4.63952176 5.605216-4.63952176zm12.457944.74622797c5.704988 0 5.452616 4.56852529 5.452616 4.56852529v16.2188817h-3.836522v-16.7703934s-.202578-1.40578478-1.51537-1.40578478c-1.193447 0-1.427274 1.16180558-1.459925 1.37304298l-.004518.0327418v32.5368129c0 .9038006.353096 1.9584201 1.565167 1.9584201 1.212068 0 1.363719-1.3551363 1.363719-1.3551363v-9.239474h3.786725l.000848 7.3579585c.013087 2.5821014.10472 5.9480539-5.301813 5.9480539-5.604264 0-5.201371-4.7699955-5.201371-4.7699955l-.000475-31.3866454c-.017056-.171763-.453979-5.06700779 5.150919-5.06700779zm26.215101 3.66584829v37.0051649h-3.533221v-37.0051649zm-37.199548 25.1702202h-1.714552s-.530775.0720339-.917823.4558391c-.385924.3838082-.409681.9848389-.409681.9848389v8.5236357s.096195 1.56111 1.568559 1.56111c1.473497 0 1.473497-1.6095052 1.473497-1.6095052zm58.697648-25.2264959c-1.433886 0-1.511974 1.7344408-1.511974 1.7344408v21.9725922h3.100907v-22.1256642s-.155047-1.5813688-1.588933-1.5813688zm-23.264712-5.31700073c1.129455 0 2.045015.68657238 2.045015 1.53184407 0 .84639831-.91556 1.53184695-2.045015 1.53184695s-2.045012-.68544864-2.045012-1.53184695c0-.84527169.915557-1.53184407 2.045012-1.53184407z"></path></svg><span>1 trillion web pages. This shelf keeps going.</span></span></span></a></li>
+<li class="row" style="--i:1"><a class="lab" href="https://archive.org/details/texts"><span class="ic ic-texts"></span>Texts<b>53M</b></a>
+<a class="track" href="https://archive.org/details/texts" aria-label="Texts: 53 million"><span class="bar" style="--f:1.00000;--c:var(--texts)"></span><span class="n">53 million</span></a></li>
+<li class="row" style="--i:2"><a class="lab" href="https://archive.org/details/movies"><span class="ic ic-videos"></span>Video<b>17M</b></a>
+<a class="track" href="https://archive.org/details/movies" aria-label="Video: 17 million"><span class="bar" style="--f:0.32075;--c:var(--videos)"></span><span class="n">17 million</span></a></li>
+<li class="row" style="--i:3"><a class="lab" href="https://archive.org/details/audio"><span class="ic ic-audio"></span>Audio<b>14M</b></a>
+<a class="track" href="https://archive.org/details/audio" aria-label="Audio: 14 million"><span class="bar" style="--f:0.26415;--c:var(--audio)"></span><span class="n">14 million</span></a></li>
+<li class="row" style="--i:4"><a class="lab" href="https://archive.org/details/tv"><span class="ic ic-tv"></span>TV<b>4.7M</b></a>
+<a class="track" href="https://archive.org/details/tv" aria-label="TV: 4.7 million"><span class="bar" style="--f:0.08868;--c:var(--tv)"></span><span class="n">4.7 million</span></a></li>
+<li class="row" style="--i:5"><a class="lab" href="https://archive.org/details/software"><span class="ic ic-software"></span>Software<b>1.5M</b></a>
+<a class="track" href="https://archive.org/details/software" aria-label="Software: 1.5 million"><span class="bar" style="--f:0.02830;--c:var(--software)"></span><span class="n">1.5 million</span></a></li>
+<li class="row" style="--i:6"><a class="lab" href="https://archive.org/details/image"><span class="ic ic-images"></span>Images<b>5.8M</b></a>
+<a class="track" href="https://archive.org/details/image" aria-label="Images: 5.8 million"><span class="bar" style="--f:0.10943;--c:var(--images)"></span><span class="n">5.8 million</span></a></li>
+<li class="row" style="--i:7"><a class="lab" href="https://archive.org/details/etree"><span class="ic ic-concerts"></span>Concerts<b>298K</b></a>
+<a class="track" href="https://archive.org/details/etree" aria-label="Concerts: 298 thousand"><span class="bar" style="--f:0.00562;--c:var(--concerts)"></span><span class="n">298 thousand</span></a></li>
+<li class="row" style="--i:8"><a class="lab" href="https://archive.org/search.php?query=mediatype:collection&sort=-downloads"><span class="ic ic-collections"></span>Collections<b>3.8M</b></a>
+<a class="track" href="https://archive.org/search.php?query=mediatype:collection&sort=-downloads" aria-label="Collections: 3.8 million"><span class="bar" style="--f:0.07170;--c:var(--collections)"></span><span class="n">3.8 million</span></a></li></ol>
+</div></section>
+
+<section class="sec" aria-labelledby="h-gone"><div class="wrap grid2"><div class="body">
+  <h2 id="h-gone">The page you linked to last year may already be gone.</h2>
+  <p>Like newspapers, the web is ephemeral. Unlike newspapers, no one was saving it. We began archiving the Internet itself in 1996, and today a single copy of the library fills more than 200 petabytes. We store at least two copies of everything.</p>
+  <div class="copies">
+    <figure class="copy" style="margin:0"><div><span class="m" style="--f:1.4;--c:var(--web)"></span><span class="m" style="--f:1.00000;--c:var(--texts)"></span><span class="m" style="--f:0.32075;--c:var(--videos)"></span><span class="m" style="--f:0.26415;--c:var(--audio)"></span><span class="m" style="--f:0.08868;--c:var(--tv)"></span><span class="m" style="--f:0.02830;--c:var(--software)"></span><span class="m" style="--f:0.10943;--c:var(--images)"></span><span class="m" style="--f:0.00562;--c:var(--concerts)"></span><span class="m" style="--f:0.07170;--c:var(--collections)"></span></div><figcaption>Copy one</figcaption></figure>
+    <figure class="copy" style="margin:0"><div><span class="m" style="--f:1.4;--c:var(--web)"></span><span class="m" style="--f:1.00000;--c:var(--texts)"></span><span class="m" style="--f:0.32075;--c:var(--videos)"></span><span class="m" style="--f:0.26415;--c:var(--audio)"></span><span class="m" style="--f:0.08868;--c:var(--tv)"></span><span class="m" style="--f:0.02830;--c:var(--software)"></span><span class="m" style="--f:0.10943;--c:var(--images)"></span><span class="m" style="--f:0.00562;--c:var(--concerts)"></span><span class="m" style="--f:0.07170;--c:var(--collections)"></span></div><figcaption>Copy two</figcaption></figure>
+  </div>
+</div></div></section>
+
+<section class="sec" id="collections" aria-labelledby="h-cols"><div class="wrap grid2"><div class="body">
+  <h2 id="h-cols">Top collections</h2>
+  <p class="kicker">Measured on the same shelf as above. Each bar is a collection's item count.</p>
+  <ol class="cols">
+<li><a href="https://archive.org/details/government-documents"><img src="assets/col-government-documents.jpg" alt="" width="36" height="36" loading="lazy"><span class="cn">Government Documents (Worldwide)</span><span class="ct"><span class="bar" style="--f:0.35213;--c:var(--texts)"></span><span class="n">18,662,713 items</span></span></a></li>
+<li><a href="https://archive.org/details/usfederalcourts"><img src="assets/col-usfederalcourts.jpg" alt="" width="36" height="36" loading="lazy"><span class="cn">RECAP US Federal Court Documents</span><span class="ct"><span class="bar" style="--f:0.17372;--c:var(--texts)"></span><span class="n">9,207,022 items</span></span></a></li>
+<li><a href="https://archive.org/details/internetarchivebooks"><img src="assets/col-internetarchivebooks.jpg" alt="" width="36" height="36" loading="lazy"><span class="cn">Internet Archive Books</span><span class="ct"><span class="bar" style="--f:0.10873;--c:var(--texts)"></span><span class="n">5,762,749 items</span></span></a></li>
+<li><a href="https://archive.org/details/tvarchive"><img src="assets/col-tvarchive.jpg" alt="" width="36" height="36" loading="lazy"><span class="cn">Television Archive</span><span class="ct"><span class="bar" style="--f:0.09143;--c:var(--tv)"></span><span class="n">4,845,977 items</span></span></a></li>
+<li><a href="https://archive.org/details/tvnews"><img src="assets/col-tvnews.jpg" alt="" width="36" height="36" loading="lazy"><span class="cn">Television Archive News Search Service</span><span class="ct"><span class="bar" style="--f:0.09122;--c:var(--tv)"></span><span class="n">4,834,601 items</span></span></a></li>
+<li><a href="https://archive.org/details/manuals"><img src="assets/col-manuals.jpg" alt="" width="36" height="36" loading="lazy"><span class="cn">The Manual Library</span><span class="ct"><span class="bar" style="--f:0.05796;--c:var(--texts)"></span><span class="n">3,071,901 items</span></span></a></li>
+<li><a href="https://archive.org/details/JaiGyan"><img src="assets/col-JaiGyan.jpg" alt="" width="36" height="36" loading="lazy"><span class="cn">JaiGyan: Bharat Ek Khoj</span><span class="ct"><span class="bar" style="--f:0.03515;--c:var(--texts)"></span><span class="n">1,862,952 items</span></span></a></li>
+<li><a href="https://archive.org/details/booksbylanguage"><img src="assets/col-booksbylanguage.jpg" alt="" width="36" height="36" loading="lazy"><span class="cn">Books by Language</span><span class="ct"><span class="bar" style="--f:0.02988;--c:var(--texts)"></span><span class="n">1,583,693 items</span></span></a></li>
+<li><a href="https://archive.org/details/folksoundomy"><img src="assets/col-folksoundomy.jpg" alt="" width="36" height="36" loading="lazy"><span class="cn">Folksoundomy: A Library of Sound</span><span class="ct"><span class="bar" style="--f:0.02559;--c:var(--audio)"></span><span class="n">1,356,518 items</span></span></a></li>
+<li><a href="https://archive.org/details/audio_religion"><img src="assets/col-audio_religion.jpg" alt="" width="36" height="36" loading="lazy"><span class="cn">Spirituality &amp; Religion</span><span class="ct"><span class="bar" style="--f:0.01995;--c:var(--audio)"></span><span class="n">1,057,182 items</span></span></a></li>
+<li><a href="https://archive.org/details/folkscanomy"><img src="assets/col-folkscanomy.jpg" alt="" width="36" height="36" loading="lazy"><span class="cn">Folkscanomy: A Library of Books</span><span class="ct"><span class="bar" style="--f:0.01165;--c:var(--texts)"></span><span class="n">617,269 items</span></span></a></li>
+<li><a href="https://archive.org/details/digitallibraryindia"><img src="assets/col-digitallibraryindia.jpg" alt="" width="36" height="36" loading="lazy"><span class="cn">Public Library of India</span><span class="ct"><span class="bar" style="--f:0.01092;--c:var(--texts)"></span><span class="n">578,534 items</span></span></a></li>
+<li><a href="https://archive.org/details/uspto"><img src="assets/col-uspto.jpg" alt="" width="36" height="36" loading="lazy"><span class="cn">United States Patent and Trademark Office documents</span><span class="ct"><span class="bar" style="--f:0.00773;--c:var(--texts)"></span><span class="n">409,692 items</span></span></a></li>
+<li><a href="https://archive.org/details/audio_islamic"><img src="assets/col-audio_islamic.jpg" alt="" width="36" height="36" loading="lazy"><span class="cn">Islamic Sermons and Lessons</span><span class="ct"><span class="bar" style="--f:0.00739;--c:var(--audio)"></span><span class="n">391,500 items</span></span></a></li>
+<li><a href="https://archive.org/details/etree"><img src="assets/col-etree.jpg" alt="" width="36" height="36" loading="lazy"><span class="cn">Live Music Archive</span><span class="ct"><span class="bar" style="--f:0.00582;--c:var(--concerts)"></span><span class="n">308,375 items</span></span></a></li>
+<li><a href="https://archive.org/details/robarts"><img src="assets/col-robarts.jpg" alt="" width="36" height="36" loading="lazy"><span class="cn">University of Toronto - Robarts Library</span><span class="ct"><span class="bar" style="--f:0.00506;--c:var(--texts)"></span><span class="n">268,265 items</span></span></a></li>
+<li><a href="https://archive.org/details/phonesoftware"><img src="assets/col-phonesoftware.jpg" alt="" width="36" height="36" loading="lazy"><span class="cn">The Phone Software Archive</span><span class="ct"><span class="bar" style="--f:0.00441;--c:var(--software)"></span><span class="n">233,832 items</span></span></a></li>
+<li><a href="https://archive.org/details/apkarchive"><img src="assets/col-apkarchive.jpg" alt="" width="36" height="36" loading="lazy"><span class="cn">APK Archive</span><span class="ct"><span class="bar" style="--f:0.00257;--c:var(--software)"></span><span class="n">136,017 items</span></span></a></li>
+<li><a href="https://archive.org/details/moviesandfilms"><img src="assets/col-moviesandfilms.jpg" alt="" width="36" height="36" loading="lazy"><span class="cn">Movies</span><span class="ct"><span class="bar" style="--f:0.00216;--c:var(--videos)"></span><span class="n">114,695 items</span></span></a></li>
+<li><a href="https://archive.org/details/audio_bookspoetry"><img src="assets/col-audio_bookspoetry.jpg" alt="" width="36" height="36" loading="lazy"><span class="cn">Audio Books &amp; Poetry</span><span class="ct"><span class="bar" style="--f:0.00150;--c:var(--audio)"></span><span class="n">77,180 items</span></span></a></li>
+<li><a href="https://archive.org/details/kodi_archive"><img src="assets/col-kodi_archive.jpg" alt="" width="36" height="36" loading="lazy"><span class="cn">Kodi Archive and Support File Collection</span><span class="ct"><span class="bar" style="--f:0.00150;--c:var(--software)"></span><span class="n">44,649 items</span></span></a></li>
+<li><a href="https://archive.org/details/artsandmusicvideos"><img src="assets/col-artsandmusicvideos.jpg" alt="" width="36" height="36" loading="lazy"><span class="cn">Arts &amp; Music</span><span class="ct"><span class="bar" style="--f:0.00150;--c:var(--videos)"></span><span class="n">38,116 items</span></span></a></li>
+<li><a href="https://archive.org/details/open-research-datasets"><img src="assets/col-open-research-datasets.jpg" alt="" width="36" height="36" loading="lazy"><span class="cn">Open Research Datasets</span><span class="ct"><span class="bar" style="--f:0.00150;--c:var(--collections)"></span><span class="n">35,417 items</span></span></a></li>
+<li><a href="https://archive.org/details/librivoxaudio"><img src="assets/col-librivoxaudio.jpg" alt="" width="36" height="36" loading="lazy"><span class="cn">The LibriVox Free Audiobook Collection</span><span class="ct"><span class="bar" style="--f:0.00150;--c:var(--audio)"></span><span class="n">22,010 items</span></span></a></li>
+<li><a href="https://archive.org/details/ElectricSheep"><img src="assets/col-ElectricSheep.jpg" alt="" width="36" height="36" loading="lazy"><span class="cn">Electric Sheep</span><span class="ct"><span class="bar" style="--f:0.00150;--c:var(--collections)"></span><span class="n">876 items</span></span></a></li>
+  </ol>
+  <p class="fit">Modern books can be borrowed through <a href="https://openlibrary.org">Open Library</a>. Most of our digitised books are available to <a href="https://archive.org/details/printdisabled">people with print disabilities</a>.</p>
+</div></div></section>
+
+<section class="sec" aria-labelledby="h-cost"><div class="wrap grid2"><div class="body">
+  <h2 id="h-cost">What it costs you</h2>
+  <ul class="zero">
+    <li><span>To read, watch or listen</span><span class="z"><b>$0</b></span></li>
+    <li><span>Ads</span><span class="z"><b>none</b></span></li>
+    <li><span>Your information sold</span><span class="z"><b>none</b></span></li>
+    <li><span>Readers' IP addresses</span><span class="z">we avoid keeping them</span></li>
+  </ul>
+</div></div></section>
+
+<section class="law" aria-labelledby="h-law"><div class="wrap grid2"><div class="body">
+  <h2 id="h-law">A 501(c)(3) non-profit, and a congressionally designated depository for U.S. Government documents. Public access is guaranteed by public law (Title 44 United States Code).</h2>
+  <ul class="marks" aria-label="The Internet Archive is a member of">
+    <li class="fdlp"><img src="assets/member-fdlp.png" alt="Federal Depository Library Program" width="600" height="475"></li>
+    <li><img src="assets/member-ala-logo.jpg" alt="American Library Association" width="500" height="512"></li>
+    <li><img src="assets/member-ifla-logo.jpg" alt="International Federation of Library Associations and Institutions" width="300" height="300"></li>
+    <li><img src="assets/member-DPLA-logo.jpg" alt="Digital Public Library of America" width="879" height="880"></li>
+    <li><img src="assets/member-iipc-logo.png" alt="International Internet Preservation Consortium" width="280" height="280"></li>
+  </ul>
+</div></div></section>
+
+<section class="peak" aria-labelledby="h-peak"><div class="wrap">
+  <svg class="wb" role="img" aria-label="Wayback Machine" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 205 55" fill="currentColor" focusable="false"><path fill="#ab2e33" d="m41.5442526 5.47625158v36.05869762s-.0825635.8039669.6808836.8039669c.7634442 0 .5779563-.8039669.5779563-.8039669v-36.05869762h5.4674088l.0001982 44.76728562c.0070059.1547261.1602174 4.7191467-6.1484876 4.7191467-6.1999371 0-6.1018528-4.697561-6.0880787-5.0160398l.0008628-1.7899844h5.5092566l.0006247 1.8215446c.0064131.111431.0698016.5292973.6598981.5292973.6808836 0 .5564693-.5981684.5564693-.5981684v-4.3726361s-.9489378 1.6294184-3.4044061 1.2370455c-2.4554712-.39237-2.8060919-1.8148639-2.9712219-2.4967105-.1651328-.6795829-.2680542-1.174855-.2680542-2.0625 0-.8599178-.0383122-34.61864321-.0406109-36.64339281l-.0001077-.09488771zm30.6351382 1.09344342c6.9117365 0 6.7805382 5.4445918 6.7805382 5.4445918v39.5210721h-5.7365952v-1.1522413s-2.086754 2.4978424-5.1507198.8955592c-3.0650979-1.6011513-2.5436924-5.1879097-2.5436924-5.1879097l.0000351-8.8028589c.0025794-.2398669.0684122-2.0251881 1.4352444-3.3674745 1.4669498-1.4405832 3.4553051-1.2178245 3.4553051-1.2178245h2.5425603v-20.4327721s-.0656021-.8966882-.7170766-.8966882c-.6526037 0-.6854033.9566179-.6854033.9566179v16.080489h-6.030665l-.0005626-16.2852138c-.0087587-.3366877-.0366527-5.555347 6.6510318-5.555347zm28.5031432-6.569695v31.41468l.711418.0192211c.593792 0 .593792-.4941403.593792-.4941403v-24.86759869h5.897202v21.90049339s.079171 1.404399-.791723 2.512539c-.870895 1.1081429-1.820962 1.1477197-1.820962 1.1477197s.989654.3946337 1.860548 1.4439758c.870894 1.0482132.791724 2.4921889.791724 2.4921889v14.4024477h-5.936789l-.000309-13.3243353c-.002165-.043998-.019484-.2297601-.158037-.3860879-.158343-.1775284-.277102-.1775284-.277102-.1775284h-.890123v13.8879516h-5.8180296v-49.9715266zm-14.2340414 8.02384579c5.9675612 0 6.2060902 4.59291681 6.2148001 5.06804611l.0002664 15.2041578h-5.556805v-15.4269123s-.0531603-.5009227-.6062332-.5009227c-.5519582 0-.5790885.42064-.5790885.42064v32.2254321s.079173.4477782.6582614.4477782c.4900102 0 .5467595-.3205986.552623-.4192443l.00045-8.2163433h5.4775891l.000339 7.8754281c.0126595.1654646.3391417 5.1294029-6.0570166 5.1294029-6.504565 0-6.1358477-5.1867779-6.1358477-5.1867779l-.0006428-31.5032204c-.0096883-.3249184-.0495263-5.11746431 6.0313048-5.11746431zm-73.7580006-5.70016816v42.49270187h.5575988s.2081099.2374581.5010473-.0554082.1956685-.3901121.1956685-.3901121v-42.04605262l5.7004019.00115789.0007682 41.01721663c.015678.1470376.248026 2.5994908-1.4903372 4.3374305-1.792686 1.7922473-4.4053704 1.6101973-4.4053704 1.6101973h-7.83579091s-2.61381542.18205-4.40650134-1.6101973c-1.79268592-1.7922503-1.48843833-4.344369-1.48843833-4.344369v-41.01027813l5.69927118-.00115789v42.04605262s-.09726862.0972458.19566849.3901121c.29293741.2928663.50217829.0554082.50217829.0554082h.55646783v-42.49270187zm44.8442957-.59701342s2.8128759.11081342 4.2515488 1.54913579 1.3572386 4.52302632 1.3572386 4.52302632v20.17269738s.1085791 1.6825658-.8324397 2.4967105c-.9410187.8141447-1.5743967.9950658-1.5743967.9950658s1.0495978.5789474 1.6105898 1.3026316c.5609919.7236842.7419571 1.3930921.7419571 2.3881579l.0007115 7.6426204c.0126941.1435677.1783816 2.2493941-.8874408 3.6468533-1.1038873 1.4473684-2.4430294 2.1348684-5.2298927 2.1348684h-6.4604558v-46.85176739zm14.5337626 35.74095399s-.1673942-.0203558-.3777654.1843136c-.2092421.2069274-.1459043.3301795-.1459043.3301795v8.4524058s.1673942.4523026.7329089.4523026c.5643854 0 .648084-.4523026.648084-.4523026v-8.9465489zm-44.3104484-34.72101373c5.9643432 0 6.16707 4.5349604 6.1720848 5.00409423l-.0000412 36.6461958h-5.2231058v-1.0674342s-1.8990049 2.3135258-4.6881295.8299731c-2.7891246-1.4824208-2.3140925-4.8057147-2.3140925-4.8057147l.0000416-8.1558683c.0025667-.229176.064831-1.8776574 1.3051717-3.1166422 1.3357486-1.3354261 3.1454001-1.1273669 3.1454001-1.1273669h2.3140896v-18.92660288s-.0588122-.831105-.6526037-.831105-.6232005.88538132-.6232005.88538132v14.89545606h-5.4888988l-.0005553-15.08585244c-.0080458-.3266358-.0237133-5.14451389 6.0538395-5.14451389zm28.932117 33.13115253-.4776089-.0000064v8.3947599h.705764c.5067025 0 .560992-.7236842.560992-.7236842v-6.712171c0-.9769737-.7962466-.9589047-.7962466-.9589047zm-29.0339092-4.5105709s-.1526883-.0203529-.3438338.1707431c-.1900134.191099-.1323304.305305-.1323304.305305v7.8282282s.1515591.419511.6661776.419511c.5146186 0 .5915302-.419511.5915302-.419511v-8.2861842zm29.0087131-25.54039926c-.6808813 0-.5443092.01385177-.4995274.01731471l.0109215.0007774v25.52796055s1.3391421.1085526 1.3391421-1.3569079v-23.35690792s.1085791-.83223684-.8505362-.83223684z"></path>
+  <path fill="#211e1e" d="m164.347608 2.25946661v7.4442539c.21729-.35229187 1.198489-1.67028746 3.735798-1.67028746 3.534354 0 3.281982 3.91684325 3.281982 3.91684325v39.9180342h-3.988173l-.000094-38.4191634c-.002249-.1296195-.058484-1.7498629-1.464346-1.7498629-1.087582 0-1.450864.5267465-1.565167 1.1683005v39.1020256h-4.190748v-49.71014369zm23.367699 5.4959617c3.58528 0 3.32838 3.94160559 3.32838 3.94160559v40.1712766h-4.045888l-.000761-38.6884533c-.008742-.2394578-.118025-1.7360686-1.484053-1.7360686-1.103423 0-1.471231.5301234-1.587799 1.1750516v39.3496435h-4.250729v-43.92154285h4.250729v1.38890288c.220685-.35566881 1.216596-1.68041542 3.790121-1.68041542zm11.392998-.52112204c6.124855 0 5.736674 5.39691513 5.736674 5.39691513v24.2844279h-7.17056l.000077 9.2728055c.001997 1.1852594.055922 2.3291557 1.511897 2.3291557 1.511974 0 1.588933-1.3483852 1.588933-1.3483852v-6.1679026h4.108134l-.00035 5.6892637c-.01289 1.7887967-.410235 4.8333128-5.736327 4.8333128-5.22451 0-5.490421-3.8596058-5.502952-4.1455025l-.000589-34.6706379s-.65866-5.47345253 5.465063-5.47345253zm-72.839588-6.23430627c4.55044 0 4.748706 4.49835393 4.756437 5.01739476l.000233 44.68489444h-4.246265l-.000015-45.39546442c-.001065-.11122824-.038841-1.27912478-1.155468-1.27912478-.689016 0-1.239407-.0003988-1.575847-.00072723l-.366181-.00042531v46.67574174h-4.288077v-46.69262361h-1.942025c-1.0608 0-1.147931 1.05402663-1.154906 1.2547936l-.00058 45.43783001h-4.296023l.000269-45.03840883c.008379-.46638804.223774-4.66388037 5.263374-4.66388037zm12.746531 4.73059864c5.939252 0 5.529572 4.80151166 5.529572 4.80151166v39.1864407h-3.791254v-1.7040541s-.748065 1.776088-2.920962 1.8481219-4.418224-.1913422-4.418224-3.9371049l.000537-10.0356421c.009666-.3007246.1911-3.4583326 3.548528-3.4583326h3.5253l-.000596-22.2422593c-.009853-.1121552-.157986-1.45801702-1.592862-1.45801702-1.497271 0-1.484813 1.94491522-1.484813 1.94491522v17.4051907h-3.99949l-.000952-17.7112484c-.014831-.304231-.125641-4.63952176 5.605216-4.63952176zm12.457944.74622797c5.704988 0 5.452616 4.56852529 5.452616 4.56852529v16.2188817h-3.836522v-16.7703934s-.202578-1.40578478-1.51537-1.40578478c-1.193447 0-1.427274 1.16180558-1.459925 1.37304298l-.004518.0327418v32.5368129c0 .9038006.353096 1.9584201 1.565167 1.9584201 1.212068 0 1.363719-1.3551363 1.363719-1.3551363v-9.239474h3.786725l.000848 7.3579585c.013087 2.5821014.10472 5.9480539-5.301813 5.9480539-5.604264 0-5.201371-4.7699955-5.201371-4.7699955l-.000475-31.3866454c-.017056-.171763-.453979-5.06700779 5.150919-5.06700779zm26.215101 3.66584829v37.0051649h-3.533221v-37.0051649zm-37.199548 25.1702202h-1.714552s-.530775.0720339-.917823.4558391c-.385924.3838082-.409681.9848389-.409681.9848389v8.5236357s.096195 1.56111 1.568559 1.56111c1.473497 0 1.473497-1.6095052 1.473497-1.6095052zm58.697648-25.2264959c-1.433886 0-1.511974 1.7344408-1.511974 1.7344408v21.9725922h3.100907v-22.1256642s-.155047-1.5813688-1.588933-1.5813688zm-23.264712-5.31700073c1.129455 0 2.045015.68657238 2.045015 1.53184407 0 .84639831-.91556 1.53184695-2.045015 1.53184695s-2.045012-.68544864-2.045012-1.53184695c0-.84527169.915557-1.53184407 2.045012-1.53184407z"></path></svg>
+  <p>If the texts shelf at the top of this page were one screen wide, the web's shelf would run for about</p>
+  <h2 class="big" id="h-peak">18,900 <span>screens.</span></h2>
+  <div class="ruler" aria-hidden="true"><span>texts</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span></div>
+  <p class="after">More than 1 trillion web pages, kept since 1996, because no one else was keeping them.</p>
+</div></section>
+
+<section class="sec" id="help" aria-label="Help and news"><div class="wrap ref">
+  <div class="c1"><h2>New to the Archive?</h2><ul>
+    <li><a href="https://help.archive.org/help/search-a-basic-guide/">How to search the archive</a></li>
+    <li><a href="https://help.archive.org/help/files-formats-and-derivatives-file-definitions-2/">How to download files</a></li>
+    <li><a href="https://help.archive.org/help/audio-and-music-items-a-basic-guide/">Listening to music on the archive</a></li>
+    <li><a href="https://help.archive.org/help/using-the-wayback-machine/">How do I find old web pages?</a></li>
+    <li><a href="https://help.archive.org/help/uploading-a-basic-guide/">How to upload to the archive</a></li>
+    <li><a href="https://help.archive.org/help/category/disability-access/">Print disability resources</a></li>
+    <li><a href="https://help.archive.org/help/category/accounts/">How to change your account settings</a></li>
+    <li><a href="https://help.archive.org/">Other common questions</a></li>
+  </ul></div>
+  <div><h2>Archive News</h2><ul>
+    <li><a href="https://blog.archive.org">Celebrate “The Joy of the Public Domain” with the Internet Archive in January</a></li>
+    <li><a href="https://blog.archive.org">Are Frankenstein and Dracula in the Public Domain?</a></li>
+    <li><a href="https://blog.archive.org">Democracy’s Library Enriched with Addition of Local Government Documents</a></li>
+    <li><a href="https://blog.archive.org">More posts</a></li>
+  </ul></div>
+</div></section>
+
+<section class="end" aria-labelledby="h-end"><div class="wrap">
+  <div class="lead">
+    <div class="temple"><img src="assets/ia-logo-temple.svg" alt="" width="152" height="172"></div>
+    <div>
+      <h2 id="h-end">Universal Access to All Knowledge.</h2>
+      <p>The whole shelf, the web included, opens from one box.</p>
+    </div>
+  </div>
+  <ol class="shelf shelf-end"><li class="row row-web" style="--i:0"><a class="lab" href="https://web.archive.org"><span class="ic ic-web"></span>Web<b>1T</b></a>
+<div class="track"><form class="bar bar-web bar-form" action="https://archive.org/search" method="get" role="search" data-unified>
+<svg class="wb" role="img" aria-label="Wayback Machine" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 205 55" fill="currentColor" focusable="false"><path fill="#ab2e33" d="m41.5442526 5.47625158v36.05869762s-.0825635.8039669.6808836.8039669c.7634442 0 .5779563-.8039669.5779563-.8039669v-36.05869762h5.4674088l.0001982 44.76728562c.0070059.1547261.1602174 4.7191467-6.1484876 4.7191467-6.1999371 0-6.1018528-4.697561-6.0880787-5.0160398l.0008628-1.7899844h5.5092566l.0006247 1.8215446c.0064131.111431.0698016.5292973.6598981.5292973.6808836 0 .5564693-.5981684.5564693-.5981684v-4.3726361s-.9489378 1.6294184-3.4044061 1.2370455c-2.4554712-.39237-2.8060919-1.8148639-2.9712219-2.4967105-.1651328-.6795829-.2680542-1.174855-.2680542-2.0625 0-.8599178-.0383122-34.61864321-.0406109-36.64339281l-.0001077-.09488771zm30.6351382 1.09344342c6.9117365 0 6.7805382 5.4445918 6.7805382 5.4445918v39.5210721h-5.7365952v-1.1522413s-2.086754 2.4978424-5.1507198.8955592c-3.0650979-1.6011513-2.5436924-5.1879097-2.5436924-5.1879097l.0000351-8.8028589c.0025794-.2398669.0684122-2.0251881 1.4352444-3.3674745 1.4669498-1.4405832 3.4553051-1.2178245 3.4553051-1.2178245h2.5425603v-20.4327721s-.0656021-.8966882-.7170766-.8966882c-.6526037 0-.6854033.9566179-.6854033.9566179v16.080489h-6.030665l-.0005626-16.2852138c-.0087587-.3366877-.0366527-5.555347 6.6510318-5.555347zm28.5031432-6.569695v31.41468l.711418.0192211c.593792 0 .593792-.4941403.593792-.4941403v-24.86759869h5.897202v21.90049339s.079171 1.404399-.791723 2.512539c-.870895 1.1081429-1.820962 1.1477197-1.820962 1.1477197s.989654.3946337 1.860548 1.4439758c.870894 1.0482132.791724 2.4921889.791724 2.4921889v14.4024477h-5.936789l-.000309-13.3243353c-.002165-.043998-.019484-.2297601-.158037-.3860879-.158343-.1775284-.277102-.1775284-.277102-.1775284h-.890123v13.8879516h-5.8180296v-49.9715266zm-14.2340414 8.02384579c5.9675612 0 6.2060902 4.59291681 6.2148001 5.06804611l.0002664 15.2041578h-5.556805v-15.4269123s-.0531603-.5009227-.6062332-.5009227c-.5519582 0-.5790885.42064-.5790885.42064v32.2254321s.079173.4477782.6582614.4477782c.4900102 0 .5467595-.3205986.552623-.4192443l.00045-8.2163433h5.4775891l.000339 7.8754281c.0126595.1654646.3391417 5.1294029-6.0570166 5.1294029-6.504565 0-6.1358477-5.1867779-6.1358477-5.1867779l-.0006428-31.5032204c-.0096883-.3249184-.0495263-5.11746431 6.0313048-5.11746431zm-73.7580006-5.70016816v42.49270187h.5575988s.2081099.2374581.5010473-.0554082.1956685-.3901121.1956685-.3901121v-42.04605262l5.7004019.00115789.0007682 41.01721663c.015678.1470376.248026 2.5994908-1.4903372 4.3374305-1.792686 1.7922473-4.4053704 1.6101973-4.4053704 1.6101973h-7.83579091s-2.61381542.18205-4.40650134-1.6101973c-1.79268592-1.7922503-1.48843833-4.344369-1.48843833-4.344369v-41.01027813l5.69927118-.00115789v42.04605262s-.09726862.0972458.19566849.3901121c.29293741.2928663.50217829.0554082.50217829.0554082h.55646783v-42.49270187zm44.8442957-.59701342s2.8128759.11081342 4.2515488 1.54913579 1.3572386 4.52302632 1.3572386 4.52302632v20.17269738s.1085791 1.6825658-.8324397 2.4967105c-.9410187.8141447-1.5743967.9950658-1.5743967.9950658s1.0495978.5789474 1.6105898 1.3026316c.5609919.7236842.7419571 1.3930921.7419571 2.3881579l.0007115 7.6426204c.0126941.1435677.1783816 2.2493941-.8874408 3.6468533-1.1038873 1.4473684-2.4430294 2.1348684-5.2298927 2.1348684h-6.4604558v-46.85176739zm14.5337626 35.74095399s-.1673942-.0203558-.3777654.1843136c-.2092421.2069274-.1459043.3301795-.1459043.3301795v8.4524058s.1673942.4523026.7329089.4523026c.5643854 0 .648084-.4523026.648084-.4523026v-8.9465489zm-44.3104484-34.72101373c5.9643432 0 6.16707 4.5349604 6.1720848 5.00409423l-.0000412 36.6461958h-5.2231058v-1.0674342s-1.8990049 2.3135258-4.6881295.8299731c-2.7891246-1.4824208-2.3140925-4.8057147-2.3140925-4.8057147l.0000416-8.1558683c.0025667-.229176.064831-1.8776574 1.3051717-3.1166422 1.3357486-1.3354261 3.1454001-1.1273669 3.1454001-1.1273669h2.3140896v-18.92660288s-.0588122-.831105-.6526037-.831105-.6232005.88538132-.6232005.88538132v14.89545606h-5.4888988l-.0005553-15.08585244c-.0080458-.3266358-.0237133-5.14451389 6.0538395-5.14451389zm28.932117 33.13115253-.4776089-.0000064v8.3947599h.705764c.5067025 0 .560992-.7236842.560992-.7236842v-6.712171c0-.9769737-.7962466-.9589047-.7962466-.9589047zm-29.0339092-4.5105709s-.1526883-.0203529-.3438338.1707431c-.1900134.191099-.1323304.305305-.1323304.305305v7.8282282s.1515591.419511.6661776.419511c.5146186 0 .5915302-.419511.5915302-.419511v-8.2861842zm29.0087131-25.54039926c-.6808813 0-.5443092.01385177-.4995274.01731471l.0109215.0007774v25.52796055s1.3391421.1085526 1.3391421-1.3569079v-23.35690792s.1085791-.83223684-.8505362-.83223684z"></path>
+  <path fill="#211e1e" d="m164.347608 2.25946661v7.4442539c.21729-.35229187 1.198489-1.67028746 3.735798-1.67028746 3.534354 0 3.281982 3.91684325 3.281982 3.91684325v39.9180342h-3.988173l-.000094-38.4191634c-.002249-.1296195-.058484-1.7498629-1.464346-1.7498629-1.087582 0-1.450864.5267465-1.565167 1.1683005v39.1020256h-4.190748v-49.71014369zm23.367699 5.4959617c3.58528 0 3.32838 3.94160559 3.32838 3.94160559v40.1712766h-4.045888l-.000761-38.6884533c-.008742-.2394578-.118025-1.7360686-1.484053-1.7360686-1.103423 0-1.471231.5301234-1.587799 1.1750516v39.3496435h-4.250729v-43.92154285h4.250729v1.38890288c.220685-.35566881 1.216596-1.68041542 3.790121-1.68041542zm11.392998-.52112204c6.124855 0 5.736674 5.39691513 5.736674 5.39691513v24.2844279h-7.17056l.000077 9.2728055c.001997 1.1852594.055922 2.3291557 1.511897 2.3291557 1.511974 0 1.588933-1.3483852 1.588933-1.3483852v-6.1679026h4.108134l-.00035 5.6892637c-.01289 1.7887967-.410235 4.8333128-5.736327 4.8333128-5.22451 0-5.490421-3.8596058-5.502952-4.1455025l-.000589-34.6706379s-.65866-5.47345253 5.465063-5.47345253zm-72.839588-6.23430627c4.55044 0 4.748706 4.49835393 4.756437 5.01739476l.000233 44.68489444h-4.246265l-.000015-45.39546442c-.001065-.11122824-.038841-1.27912478-1.155468-1.27912478-.689016 0-1.239407-.0003988-1.575847-.00072723l-.366181-.00042531v46.67574174h-4.288077v-46.69262361h-1.942025c-1.0608 0-1.147931 1.05402663-1.154906 1.2547936l-.00058 45.43783001h-4.296023l.000269-45.03840883c.008379-.46638804.223774-4.66388037 5.263374-4.66388037zm12.746531 4.73059864c5.939252 0 5.529572 4.80151166 5.529572 4.80151166v39.1864407h-3.791254v-1.7040541s-.748065 1.776088-2.920962 1.8481219-4.418224-.1913422-4.418224-3.9371049l.000537-10.0356421c.009666-.3007246.1911-3.4583326 3.548528-3.4583326h3.5253l-.000596-22.2422593c-.009853-.1121552-.157986-1.45801702-1.592862-1.45801702-1.497271 0-1.484813 1.94491522-1.484813 1.94491522v17.4051907h-3.99949l-.000952-17.7112484c-.014831-.304231-.125641-4.63952176 5.605216-4.63952176zm12.457944.74622797c5.704988 0 5.452616 4.56852529 5.452616 4.56852529v16.2188817h-3.836522v-16.7703934s-.202578-1.40578478-1.51537-1.40578478c-1.193447 0-1.427274 1.16180558-1.459925 1.37304298l-.004518.0327418v32.5368129c0 .9038006.353096 1.9584201 1.565167 1.9584201 1.212068 0 1.363719-1.3551363 1.363719-1.3551363v-9.239474h3.786725l.000848 7.3579585c.013087 2.5821014.10472 5.9480539-5.301813 5.9480539-5.604264 0-5.201371-4.7699955-5.201371-4.7699955l-.000475-31.3866454c-.017056-.171763-.453979-5.06700779 5.150919-5.06700779zm26.215101 3.66584829v37.0051649h-3.533221v-37.0051649zm-37.199548 25.1702202h-1.714552s-.530775.0720339-.917823.4558391c-.385924.3838082-.409681.9848389-.409681.9848389v8.5236357s.096195 1.56111 1.568559 1.56111c1.473497 0 1.473497-1.6095052 1.473497-1.6095052zm58.697648-25.2264959c-1.433886 0-1.511974 1.7344408-1.511974 1.7344408v21.9725922h3.100907v-22.1256642s-.155047-1.5813688-1.588933-1.5813688zm-23.264712-5.31700073c1.129455 0 2.045015.68657238 2.045015 1.53184407 0 .84639831-.91556 1.53184695-2.045015 1.53184695s-2.045012-.68544864-2.045012-1.53184695c0-.84527169.915557-1.53184407 2.045012-1.53184407z"></path></svg><label class="vh" for="q2">Search the Archive or enter a web address</label><input id="q2" name="query" type="search" placeholder="Enter a URL or words" autocomplete="off"><button type="submit">Search</button></form></div></li>
+<li class="row" style="--i:1"><a class="lab" href="https://archive.org/details/texts"><span class="ic ic-texts"></span>Texts<b>53M</b></a>
+<a class="track" href="https://archive.org/details/texts" aria-label="Texts: 53 million"><span class="bar" style="--f:1.00000;--c:var(--texts)"></span><span class="n">53 million</span></a></li>
+<li class="row" style="--i:2"><a class="lab" href="https://archive.org/details/movies"><span class="ic ic-videos"></span>Video<b>17M</b></a>
+<a class="track" href="https://archive.org/details/movies" aria-label="Video: 17 million"><span class="bar" style="--f:0.32075;--c:var(--videos)"></span><span class="n">17 million</span></a></li>
+<li class="row" style="--i:3"><a class="lab" href="https://archive.org/details/audio"><span class="ic ic-audio"></span>Audio<b>14M</b></a>
+<a class="track" href="https://archive.org/details/audio" aria-label="Audio: 14 million"><span class="bar" style="--f:0.26415;--c:var(--audio)"></span><span class="n">14 million</span></a></li>
+<li class="row" style="--i:4"><a class="lab" href="https://archive.org/details/tv"><span class="ic ic-tv"></span>TV<b>4.7M</b></a>
+<a class="track" href="https://archive.org/details/tv" aria-label="TV: 4.7 million"><span class="bar" style="--f:0.08868;--c:var(--tv)"></span><span class="n">4.7 million</span></a></li>
+<li class="row" style="--i:5"><a class="lab" href="https://archive.org/details/software"><span class="ic ic-software"></span>Software<b>1.5M</b></a>
+<a class="track" href="https://archive.org/details/software" aria-label="Software: 1.5 million"><span class="bar" style="--f:0.02830;--c:var(--software)"></span><span class="n">1.5 million</span></a></li>
+<li class="row" style="--i:6"><a class="lab" href="https://archive.org/details/image"><span class="ic ic-images"></span>Images<b>5.8M</b></a>
+<a class="track" href="https://archive.org/details/image" aria-label="Images: 5.8 million"><span class="bar" style="--f:0.10943;--c:var(--images)"></span><span class="n">5.8 million</span></a></li>
+<li class="row" style="--i:7"><a class="lab" href="https://archive.org/details/etree"><span class="ic ic-concerts"></span>Concerts<b>298K</b></a>
+<a class="track" href="https://archive.org/details/etree" aria-label="Concerts: 298 thousand"><span class="bar" style="--f:0.00562;--c:var(--concerts)"></span><span class="n">298 thousand</span></a></li>
+<li class="row" style="--i:8"><a class="lab" href="https://archive.org/search.php?query=mediatype:collection&sort=-downloads"><span class="ic ic-collections"></span>Collections<b>3.8M</b></a>
+<a class="track" href="https://archive.org/search.php?query=mediatype:collection&sort=-downloads" aria-label="Collections: 3.8 million"><span class="bar" style="--f:0.07170;--c:var(--collections)"></span><span class="n">3.8 million</span></a></li></ol>
+</div></section>
+
+<section class="give" id="give" aria-labelledby="h-give"><div class="wrap grid2"><div class="body">
+  <h2 id="h-give">Can you chip in?</h2>
+  <p>As an independent nonprofit, the Internet Archive is fighting for universal access to quality information. We build and maintain all our own systems, but we don’t charge for access, sell user information, or run ads. Instead, we’re powered by online donations averaging about $14.</p>
+  <div class="amts"><a href="https://archive.org/donate?amt=10">$10</a><a href="https://archive.org/donate?amt=14">$14</a><a href="https://archive.org/donate?amt=50">$50</a><a href="https://archive.org/donate">Custom</a></div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">
+  <a class="brand" href="https://archive.org/" aria-label="Internet Archive home"><span class="t"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 27 30" fill="currentColor" aria-hidden="true" focusable="false"><path fill="#fff" fill-rule="evenodd" d="M26.6666667,28.6046512 L26.6666667,30 L0,30 L0.000283687943,28.6046512 L26.6666667,28.6046512 Z M25.6140351,26.5116279 L25.6140351,28.255814 L1.05263158,28.255814 L1.05263158,26.5116279 L25.6140351,26.5116279 Z M3.62469203,7.6744186 L3.91746909,7.82153285 L4.0639977,10.1739544 L4.21052632,13.9963932 L4.21052632,17.6725617 L4.0639977,22.255044 L4.03962296,25.3421929 L3.62469203,25.4651163 L2.16024641,25.4651163 L1.72094074,25.3421929 L1.55031755,22.255044 L1.40350877,17.6970339 L1.40350877,14.0211467 L1.55031755,10.1739544 L1.68423854,7.80887484 L1.98962322,7.6744186 L3.62469203,7.6744186 Z M24.6774869,7.6744186 L24.9706026,7.82153285 L25.1168803,10.1739544 L25.2631579,13.9963932 L25.2631579,17.6725617 L25.1168803,22.255044 L25.0927809,25.3421929 L24.6774869,25.4651163 L23.2130291,25.4651163 L22.7736357,25.3421929 L22.602418,22.255044 L22.4561404,17.6970339 L22.4561404,14.0211467 L22.602418,10.1739544 L22.7369262,7.80887484 L23.0420916,7.6744186 L24.6774869,7.6744186 Z M9.94042303,7.6744186 L10.2332293,7.82153285 L10.3797725,10.1739544 L10.5263158,13.9963932 L10.5263158,17.6725617 L10.3797725,22.255044 L10.3556756,25.3421929 L9.94042303,25.4651163 L8.47583122,25.4651163 L8.0362015,25.3421929 L7.86556129,22.255044 L7.71929825,17.6970339 L7.71929825,14.0211467 L7.86556129,10.1739544 L8.00005604,7.80887484 L8.30491081,7.6744186 L9.94042303,7.6744186 Z M18.0105985,7.6744186 L18.3034047,7.82153285 L18.449948,10.1739544 L18.5964912,13.9963932 L18.5964912,17.6725617 L18.449948,22.255044 L18.425851,25.3421929 L18.0105985,25.4651163 L16.5460067,25.4651163 L16.1066571,25.3421929 L15.9357367,22.255044 L15.7894737,17.6970339 L15.7894737,14.0211467 L15.9357367,10.1739544 L16.0702315,7.80887484 L16.3753664,7.6744186 L18.0105985,7.6744186 Z M25.6140351,4.53488372 L25.6140351,6.97674419 L1.05263158,6.97674419 L1.05263158,4.53488372 L25.6140351,4.53488372 Z M13.0806755,0 L25.9649123,2.93331338 L25.4484139,3.8372093 L0.771925248,3.8372093 L0,3.1041615 L13.0806755,0 Z"></path>
+  <path fill="#fff" fill-rule="evenodd" d="M26.6666667,28.6046512 L26.6666667,30 L0,30 L0.000283687943,28.6046512 L26.6666667,28.6046512 Z M25.6140351,26.5116279 L25.6140351,28.255814 L1.05263158,28.255814 L1.05263158,26.5116279 L25.6140351,26.5116279 Z M3.62469203,7.6744186 L3.91746909,7.82153285 L4.0639977,10.1739544 L4.21052632,13.9963932 L4.21052632,17.6725617 L4.0639977,22.255044 L4.03962296,25.3421929 L3.62469203,25.4651163 L2.16024641,25.4651163 L1.72094074,25.3421929 L1.55031755,22.255044 L1.40350877,17.6970339 L1.40350877,14.0211467 L1.55031755,10.1739544 L1.68423854,7.80887484 L1.98962322,7.6744186 L3.62469203,7.6744186 Z M24.6774869,7.6744186 L24.9706026,7.82153285 L25.1168803,10.1739544 L25.2631579,13.9963932 L25.2631579,17.6725617 L25.1168803,22.255044 L25.0927809,25.3421929 L24.6774869,25.4651163 L23.2130291,25.4651163 L22.7736357,25.3421929 L22.602418,22.255044 L22.4561404,17.6970339 L22.4561404,14.0211467 L22.602418,10.1739544 L22.7369262,7.80887484 L23.0420916,7.6744186 L24.6774869,7.6744186 Z M9.94042303,7.6744186 L10.2332293,7.82153285 L10.3797725,10.1739544 L10.5263158,13.9963932 L10.5263158,17.6725617 L10.3797725,22.255044 L10.3556756,25.3421929 L9.94042303,25.4651163 L8.47583122,25.4651163 L8.0362015,25.3421929 L7.86556129,22.255044 L7.71929825,17.6970339 L7.71929825,14.0211467 L7.86556129,10.1739544 L8.00005604,7.80887484 L8.30491081,7.6744186 L9.94042303,7.6744186 Z M18.0105985,7.6744186 L18.3034047,7.82153285 L18.449948,10.1739544 L18.5964912,13.9963932 L18.5964912,17.6725617 L18.449948,22.255044 L18.425851,25.3421929 L18.0105985,25.4651163 L16.5460067,25.4651163 L16.1066571,25.3421929 L15.9357367,22.255044 L15.7894737,17.6970339 L15.7894737,14.0211467 L15.9357367,10.1739544 L16.0702315,7.80887484 L16.3753664,7.6744186 L18.0105985,7.6744186 Z M25.6140351,4.53488372 L25.6140351,6.97674419 L1.05263158,6.97674419 L1.05263158,4.53488372 L25.6140351,4.53488372 Z M13.0806755,0 L25.9649123,2.93331338 L25.4484139,3.8372093 L0.771925248,3.8372093 L0,3.1041615 L13.0806755,0 Z"></path></svg></span><span class="w"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 95 30" fill="currentColor" aria-hidden="true" focusable="false"><g fill="#fff" fill-rule="evenodd">
+      <g transform="translate(0 17)">
+        <path d="m3.07645967 2.60391777c.09263226-.31901841.26275495-.97477846.26275495-1.10630359 0-.74950669-.57227138-.76816274-1.19041353-.88009902v-.41183224h2.90678232l3.77209227 12.60682378h-1.60725868l-1.16012991-3.8963154h-3.94266032l-1.15968456 3.8963154h-.95794221zm-.69607795 5.4317081h3.41670507l-1.76223957-5.469953z"></path><path d="m13.2661876 2.75363255c0-1.85487748-.0316196-1.85487748-1.469201-2.13611739v-.41183224h3.8032666c1.1601299 0 4.3599508 0 4.3599508 3.35342446 0 2.13518459-1.143652 2.84737918-2.3652399 3.0903742l2.8448791 6.16302512h-1.7773814l-2.7366596-5.82581707h-.9588329v5.82581707h-1.7007817zm1.7007817 3.35295806h.8817878c1.0042583 0 2.411556-.33674165 2.411556-2.43508055 0-2.0237147-.9588329-2.58572812-2.2579112-2.58572812-1.0354326 0-1.0354326.33720805-1.0354326 1.68650665z"></path><path d="m30.9386422 12.2878054c-.5250645.2817063-1.3761234.7121946-2.9682403.7121946-3.3552471 0-4.5612478-2.4537366-4.5612478-6.66860403 0-3.4089262.86531-6.18214759 4.3136347-6.18214759 1.3761234 0 2.3812724.28077351 3.0920468.56201342l.0930776 3.12908549h-.4484648c-.0619033-.95612241-.9125167-2.79187744-2.5821241-2.79187744-2.2726076 0-2.6440273 2.94065941-2.6440273 5.28292612 0 2.95931547.8510588 5.61966783 2.9994146 5.61966783 1.4692009 0 2.2267368-.5620135 2.7059306-.9551897z"></path><path d="m35.4546446 2.67900836c0-1.48129014-.0926322-1.64966096-1.5466914-1.83622143v-.41276504l3.2470277-.43002189v5.80669465h4.2049699v-5.60101173h1.7007816v12.60682378h-1.7007816v-6.12571303h-4.2049699v6.12571303h-1.7003363z"></path><path d="m46.0300434 12.3447063c1.0973359 0 1.3137748-.2807735 1.3137748-1.7420083v-8.05568117c0-1.46123489-.2164389-1.741542-1.3137748-1.741542v-.46919958h4.3287765v.46919958c-1.0826395 0-1.3137748.28030711-1.3137748 1.741542v8.05568117c0 1.4612348.2311353 1.7420083 1.3137748 1.7420083v.4678004h-4.3287765z"></path><path d="m55.1990352 2.60391777c-.494781-1.7051627-.6341747-1.7051627-1.8709043-1.98640261v-.41183224h2.9994145l3.0301436 10.26548988h.0307289l2.9535438-10.26548988h1.0042584l-3.771647 12.60682378h-1.344949z"></path><path d="m67.7842867 2.75363255c0-1.85487748-.0463161-1.85487748-1.4687557-2.13611739v-.41183224h7.4061269l.0463161 2.77228859h-.433323c0-1.49854698-.6488711-1.89218957-1.6696073-1.89218957h-1.2060007c-.7726777 0-.9735293.07462419-.9735293.97431206v3.7279446h1.8709043c1.0657162 0 1.174381-.82366447 1.2674586-1.44164603h.4324323v3.93316112h-.4324323c0-1.01162415-.3402454-1.61141607-1.2674586-1.61141607h-1.8709043v4.17755538c0 1.0489362.2008516 1.0867147.9735293 1.0867147h1.7168141c.8804518 0 1.2977423-.3749865 1.3908199-1.835755h.433323l-.0472068 2.715854h-6.1685065z"></path>
+      </g>
+      <path d="m1.55575146 9.89647882v-7.6678574c0-1.39053729-.25677019-1.65867172-1.55575146-1.65867172v-.44528687h5.12561364v.44528687c-1.28118091 0-1.55575146.26813443-1.55575146 1.65867172v7.6678574c0 1.39097468.27457055 1.65735948 1.55575146 1.65735948v.4461617h-5.12561364v-.4461617c1.29898127 0 1.55575146-.2663848 1.55575146-1.65735948z"></path><path d="m9.92299051 2.28198586c0-1.65823431-.25588017-1.58649851-1.83032201-1.88962601v-.39235985h3.8626781l5.7664266 9.70008019h.0364907v-9.70008019h1.1534634v12h-1.7577856l-6.0405521-10.14492965h-.0369358v10.14492965h-1.15346329z"></path><path d="m25.631543.83808413h-1.2633805c-1.4458343 0-1.8668128.44572428-1.977175 1.74834147h-.5122054l.0729815-2.5864256h9.3727795l.0734265 2.63935263h-.5126504c0-1.37304075-.5860768-1.8012685-1.9954203-1.8012685h-1.2442452v11.16191587h-2.0141107z"></path><path d="m36.1050097 2.42502005c0-1.7654006-.0556262-1.7654006-1.7399852-2.0326602v-.39235985h8.7684573l.0551811 2.63935263h-.5126504c0-1.42684261-.7685305-1.8012685-1.9762849-1.8012685h-1.4284789c-.9153835 0-1.1534633.0717358-1.1534633.92775388v3.54829773h2.2152547c1.2629356 0 1.3906532-.7851571 1.5010154-1.37391558h.5130954v3.74513378h-.5130954c0-.96274696-.4022881-1.53313407-1.5010154-1.53313407h-2.2152547v3.97608803c0 .9986149.2380798 1.033608 1.1534633 1.033608h2.0319111c1.0439911 0 1.5375061-.356492 1.6469783-1.74702926h.5135404l-.0551812 2.58511336h-7.3034876z"></path><path d="m48.1689385 2.42502005c0-1.7654006-.0364908-1.7654006-1.7382052-2.0326602v-.39235985h4.5026011c1.3732977 0 5.1621043 0 5.1621043 3.19180579 0 2.03309761-1.3537173 2.71065102-2.8004416 2.94248013l3.3682731 5.86571408h-2.1053376l-3.2396655-5.54552745h-1.1352179v5.54552745h-2.0141107zm2.0141107 3.19136837h1.0439911c1.189064 0 2.8556227-.32018663 2.8556227-2.31697893 0-1.92680615-1.1352179-2.46132536-2.673169-2.46132536-1.2264448 0-1.2264448.32062404-1.2264448 1.6057447z"></path><path d="m61.4610921 2.28198586c0-1.65823431-.2567702-1.58649851-1.830767-1.88962601v-.39235985h3.8622331l5.7659816 9.70008019h.0369357v-9.70008019h1.1534633v12h-1.7568955l-6.0414421-10.14492965h-.0364908v10.14492965h-1.1530183z"></path><path d="m75.1550889 2.42502005c0-1.7654006-.0547361-1.7654006-1.7390952-2.0326602v-.39235985h8.7684573l.0551811 2.63935263h-.5126504c0-1.42684261-.7694205-1.8012685-1.9771749-1.8012685h-1.4280339c-.9149385 0-1.1530183.0717358-1.1530183.92775388v3.54829773h2.2148098c1.2633805 0 1.3906531-.7851571 1.5010153-1.37391558h.5130954v3.74513378h-.5130954c0-.96274696-.4022881-1.53313407-1.5010153-1.53313407h-2.2148098v3.97608803c0 .9986149.2380798 1.033608 1.1530183 1.033608h2.0319111c1.0439911 0 1.5379511-.356492 1.6478683-1.74702926h.5126504l-.0551811 2.58511336h-7.3039327z"></path><path d="m89.2335734.83808413h-1.2624905c-1.4462793 0-1.8672578.44572428-1.97762 1.74834147h-.5122054l.0734265-2.5864256h9.3718895l.0734265 2.63935263h-.5122054c0-1.37304075-.5856318-1.8012685-1.9958653-1.8012685h-1.2446902v11.16191587h-2.0136657z"></path>
+    </g></svg></span></a>
+  <a href="https://archive.org/about/terms">Terms of Service (last updated 12/31/2014)</a>
+  <span class="note">Unofficial design concept. Not affiliated with the Internet Archive.</span>
+</div></footer>
+
+<script>
+(function(){
+  var looksLikeUrl=function(v){return /^(https?:\/\/)?[^\s\/]+\.[a-z]{2,}(\/\S*)?$/i.test(v)};
+  document.querySelectorAll('form[data-unified]').forEach(function(f){
+    f.addEventListener('submit',function(ev){
+      var input=f.querySelector('input[type=search]'), sel=f.querySelector('select');
+      var v=input.value.trim(), cat=sel?sel.value:'all';
+      ev.preventDefault();
+      var old=f.parentNode.querySelector('.empty'); if(old) old.remove();
+      if(!v){var m=document.createElement('p');m.className='empty';m.setAttribute('role','status');
+        m.textContent='Type a web address to see its past, or a few words to search the library.';
+        f.insertAdjacentElement('afterend',m);input.focus();return;}
+      if(cat==='web'||(cat==='all'&&looksLikeUrl(v))){location.href='https://web.archive.org/web/*/'+v;return;}
+      var q=encodeURIComponent(v);
+      location.href=(cat==='all')?'https://archive.org/search?query='+q:'https://archive.org/details/'+cat+'?query='+q;
+    });
+  });
+})();
+</script>
+</body>
+</html>
