@@ -125,5 +125,10 @@ Reference blocks — carried: hub (as board), managed-cloud features (as path), 
 7. Brand art: logo and gradient at the opening (headline, live line); the gradient broken by the one red at the peak; the gradient button inside the answered board at the ending. Their hub diagram is the board.
 8. A rival built this way (OpenFGA, Permit) would show one tuple and one ALLOW/DENY; this page shows six of the visitor's services agreeing at one ZedToken against a stale cache — consistency, AuthZed's own claim and its own word.
 
+## Revision (after outside critique, word "composed")
+New order: 1 first screen → 2 six copies → 3 one SpiceDB → 4 PEAK New Enemy → 5 37 billion, then the agent request drawn as the board (the old AI diagram restored: User → AI agent → MCP server → RAG retriever → App backend, each edge a SpiceDB call) → 6 we run it: Bob's one relationship in three true stops (written, checked, logged) + one sentence for migrations/patches/pager + Turo → 7 use cases on one six-column grid with Learn how links → 8 open source + Redpanda/Matillion/Reddit voices (logo wall cut; marks moved beside quotes; Anyscale into the first-screen row) → 9 ending.
+Peak now sits at about 30% down, earlier than the 50–75% rule: the critic's order wins (process.md).
+Gradient type only on the first and last headlines. Grounds: bg, alt, bg, alt (peak), bg, alt, bg, alt, bg.
+
 ## Status
-draft, critique packet ready
+final
