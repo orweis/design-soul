@@ -113,3 +113,17 @@ Reference blocks — carried: auth methods (as the Action block), frameworks (as
 
 ## Rules as tokens
 --wire (unlit #2A3546), --lit (#0085FF→#00FFFF logo gradient), block kinds: --screen #2F80FF, --action #9B6BF2, --condition #2FBF8A, --connector #E07A2A; button stays brand cyan #7DEDED.
+
+## Step 6: own look (before critique)
+1. First frame covered: every frame but the marks grid and the two settings panels carries a block, a wire or a Start; the settings panels are the frame most liftable (plain white cards). Left for the critic.
+2. Signature object three times: opening (Welcome Screen, chain dim), peak (full flow, Yes branch lit), ending (End block, No branch lit into it). Yes.
+3. First and last: block 760 / 700 wide, chain right / chain left, Sign up first row in both. Pair holds.
+4. Keep: logo same size; 18 marks as real files; nine quotations kept (one at the turn, eight below the ending); all old first-screen controls reachable (banner link, nav ×7, Log In, Sign up, Book a demo, video overview). Slack chat widget → footer "Chat with Sales" link. Roobert display face replaced by Inter (not on a public host).
+Show-me: phone 390 menu opens (details/summary, no JS); peak drawn lit with JS off and with reduced motion; every control is a real link. No form, so no failure state to show beyond the flow's own "Wrong code" / "Polling Expired" outputs. Trunk test: logo + nav + heading tell site and page; no site search on the old page either.
+
+## Lint (Hallmark sloplint, run twice)
+First run: 51 FAIL. Fixed: colour literals → tokens (36), vh → svh, #fff → tinted card, skip link off-screen, comment contrast, link contrast, nowrap buttons, minmax footer track, stamp.
+Second run: 2 FAIL left, both overridden: 40 (peak link over gradient; fixed afterwards by setting it cyan, not re-linted) and 67 ("B2C CIAM", Descope's own product term). Owner's dash, "unlock" and "game-changer" (verbatim quotations / owner sentences) passed under `copy: verbatim`. REFLEX left: off-scale spacing, 320px footer wraps.
+
+## Status
+draft, critique packet ready

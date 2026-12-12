@@ -1,61 +1,218 @@
 {
   "slug": "okta",
   "kind": "story",
-  "status": "draft, critique packet ready",
+  "status": "final",
   "idea": "Okta's own line is 'bring agents out of the shadows' -> the page is an identity directory whose rows come out of the shadow as you read, while the ground moves from navy to light",
   "native_object": "the directory row: identity, kind, owner, can reach, doing now",
-  "signature": {"object": "an Okta identity directory (example)", "opening": "one person lit, five agents in shadow with every field Unknown", "decisive": "ten rows lit, one agent's row cut in Okta orange: revoked by the kill switch (working Restore/Revoke control)", "answered": "all rows owned and lit; last row 'your-organisation, You, Pending' with Start free trial inside it"},
+  "signature": {
+    "object": "an Okta identity directory (example)",
+    "opening": "one person lit, five agents in shadow with every field Unknown",
+    "decisive": "ten rows lit, one agent's row cut in Okta orange: revoked by the kill switch (working Restore/Revoke control)",
+    "answered": "all rows owned and lit, travel-booker restored with narrower scope; last row 'your-organization, You, Pending' with Start free trial inside it, the last thing above the footer"
+  },
   "one_action": "Start free trial",
   "old_exits": 19,
   "villain": "the agent nobody owns: running on borrowed keys and ad-hoc consent prompts, missing from any inventory",
   "internal_problem_line": "You can't secure what you can't see.",
   "objections": [
-    {"objection": "Why now?", "counter": "Gartner prediction quoted by Okta: fewer than 15 agents (2025) to 150,000 (2028), drawn to scale as 150,000 cells", "proof_rung": 6},
-    {"objection": "Will it fit our apps and agents?", "counter": "8,000+ integrations, Cross App Access, no code changes to agents; agents, workforce and customers in one directory", "proof_rung": 3},
-    {"objection": "Can Okta see this at scale?", "counter": "1 billion+ attacks denied in 90 days = more than 128 a second; 255M+ risky attempts blocked; 99.99% uptime", "proof_rung": 4},
-    {"objection": "What if an agent goes rogue?", "counter": "the kill switch shown working on a row", "proof_rung": 5},
-    {"objection": "Who else trusts it?", "counter": "McLaren 100%, PGA, Gartner Leader 2026, Forrester 211%, two thirds of Fortune 100, 20,000+ customers", "proof_rung": 1},
-    {"objection": "What does it cost?", "counter": "$6 and $17 per user/month, $1,500 minimum, Agent SSO in core SSO plan, 30-day trial with no commitment", "proof_rung": 1}
+    {
+      "objection": "Why now?",
+      "counter": "Gartner prediction quoted by Okta: fewer than 15 agents (2025) to 150,000 (2028), drawn to scale as 150,000 cells",
+      "proof_rung": 6
+    },
+    {
+      "objection": "Will it fit our apps and agents?",
+      "counter": "8,000+ integrations, Cross App Access, no code changes to agents; agents, workforce and customers in one directory",
+      "proof_rung": 3
+    },
+    {
+      "objection": "Can Okta see this at scale?",
+      "counter": "1 billion+ attacks denied in 90 days = more than 128 a second; 255M+ risky attempts blocked; 99.99% uptime",
+      "proof_rung": 4
+    },
+    {
+      "objection": "What if an agent goes rogue?",
+      "counter": "the kill switch shown working on a row",
+      "proof_rung": 5
+    },
+    {
+      "objection": "Who else trusts it?",
+      "counter": "McLaren 100%, PGA, Gartner Leader 2026, Forrester 211%, two thirds of Fortune 100, 20,000+ customers",
+      "proof_rung": 1
+    },
+    {
+      "objection": "What does it cost?",
+      "counter": "$6 and $17 per user/month, $1,500 minimum, Agent SSO in core SSO plan, 30-day trial with no commitment",
+      "proof_rung": 1
+    }
   ],
   "sameness_check": "Considered: text-left/verdict-right panel (avoided: the directory is full-width under the headline, and its states are owned/unknown/revoked, not allow/deny); a large serif headline (kept: SeasonMix-style serif is Okta's own display face, with no italic line); page-as-ledger in monospace (avoided: mono only for identifiers); cut to dark (reversed: the ground moves dark to light because the subject's line is about leaving the shadows); stat band, three cards, logo strip, CTA band (all avoided; the three identity kinds are a legend row and the logos are table rows).",
-  "kept": ["Okta logo (real svg)", "utility bar: masterclass, phone, search, region, login", "full main nav, Free trial, Contact us", "headline and sentence verbatim", "three hero tabs as links", "Blueprint Alliance lockup", "three identity kinds with their lines", "customer marks McLaren, PGA, Hitachi, Booking.com, Mars, FedEx", "McLaren 100% story", "Gartner and Forrester marks and claims", "articles with five topic tabs (below ending)", "brand colours and gradient glows", "dark footer with all links and phone"],
-  "cut_or_merged": ["Midjourney hero scene retired, replaced by the directory; its four-point star kept as the agent glyph", "Midjourney disclosure line dropped (no such images remain)", "Dive deeper merged into the Okta secures AI link", "closing trio merged into the ending row and its links", "separate Blueprint card merged into the four-questions section"],
-  "brand_art": {"opening": "navy ground with Okta's blue/purple/orange glow; four-point star glyphs on agent rows", "peak": "the one Okta-orange row on the lightest ground", "ending": "Okta's glow on light ground behind the lit directory"},
-  "pictures": [
-    {"file": "after6/assets/okta.svg", "how": "real", "prompt": ""},
-    {"file": "after6/assets/{mclaren,pga,hitachi,booking,mars,fedex}.png", "how": "real", "prompt": ""},
-    {"file": "after6/assets/{gartner,forrester,blueprint-lockup}.svg", "how": "real", "prompt": ""},
-    {"file": "after6/assets/art-{blueprint,agent-sso,osai}.webp", "how": "real", "prompt": ""},
-    {"file": "directory tables, 150,000-cell field, glows", "how": "drawn in code", "prompt": ""}
+  "kept": [
+    "Okta logo (real svg)",
+    "utility bar: masterclass, phone, search, region, login",
+    "full main nav, Free trial, Contact us",
+    "headline and sentence verbatim",
+    "three hero tabs as links",
+    "Blueprint Alliance lockup",
+    "three identity kinds with their lines",
+    "customer marks McLaren, PGA, Hitachi, Booking.com, Mars, FedEx",
+    "McLaren 100% story",
+    "Gartner and Forrester marks and claims",
+    "brand colours and gradient glows",
+    "dark footer with all links and phone",
+    "article links as one line in the ending"
   ],
-  "derived_figures": ["128 attacks denied a second = 1,000,000,000 / (90 x 86,400 s), from 'over 1 billion attacks denied over a 90-day period', okta.com/secure-identity-commitment"],
-  "critic": {"word": "", "changes": ["", "", ""], "what_i_did": ["", "", ""]},
+  "cut_or_merged": [
+    "Midjourney hero scene retired, replaced by the directory; its four-point star kept as the agent glyph",
+    "Midjourney disclosure line dropped (no such images remain)",
+    "Dive deeper merged into the Okta secures AI link",
+    "closing trio merged into the ending row and its links",
+    "separate Blueprint card merged into the four-questions section",
+    "article cards and five topic tabs cut after the critique, replaced by one line of links",
+    "three identity-kind pillar row folded into the directory as Kind links and a Customer row"
+  ],
+  "brand_art": {
+    "opening": "navy ground with Okta's blue/purple/orange glow; four-point star glyphs on agent rows",
+    "peak": "the one Okta-orange row on the lightest ground",
+    "ending": "Okta's glow on light ground behind the lit directory"
+  },
+  "pictures": [
+    {
+      "file": "after6/assets/okta.svg",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after6/assets/{mclaren,pga,hitachi,booking,mars,fedex}.png",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after6/assets/{gartner,forrester,blueprint-lockup}.svg",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after6/assets/art-{blueprint,agent-sso,osai}.webp",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "directory tables, 150,000-cell field, glows",
+      "how": "drawn in code",
+      "prompt": ""
+    }
+  ],
+  "derived_figures": [
+    "128 attacks denied a second = 1,000,000,000 / (90 x 86,400 s), from 'over 1 billion attacks denied over a 90-day period', okta.com/secure-identity-commitment"
+  ],
+  "critic": {
+    "word": "composed",
+    "changes": [
+      "Make the 150,000 dot field visible and tie it to the directory (label the lit cluster with the agent rows); cut the dead band under it",
+      "End on the your-organization row: remove or shrink the blog cards",
+      "Fold the three-pillar row into the directory as a customer row; one header per column; close the blue band before 128; fix 'Revoked. Tokens revoked.' and 'Organisation'"
+    ],
+    "what_i_did": [
+      "Dots raised to near-full opacity; the marked cluster is labelled in mono with the five agents from the first screen; the section's bottom padding was cut; on the phone the labels sit outside the field",
+      "Blog cards removed; one line of article links placed inside the ending; the directory row is now last above the footer",
+      "Added a storefront-login Customer row and made the Kind cells link to the three product pages; pillar row deleted; single-line headers plus one notes sentence; gap closed; copy fixed to 'Revoked: tokens revoked, sessions ended' and 'Organization'; declined the McLaren-specific row (it would invent a customer configuration)"
+    ]
+  },
   "skills_invoked": [
-    {"skill": "design-soul", "section": "material.md: Finding the material, Keep, True", "used_for": "ten facts, native object, keep list with first-screen controls"},
-    {"skill": "design-soul", "section": "idea.md: Finding it, Tests on paper", "used_for": "three candidates in kind; phone, swap, ten-questions tests"},
-    {"skill": "design-soul", "section": "score.md 1-4", "used_for": "six sentences, turn/peak kinds, tempo, the one-direction ground"},
-    {"skill": "design-soul", "section": "space.md 1-2", "used_for": "one figure per screen, grouping by distance"},
-    {"skill": "design-soul", "section": "look.js, fresh-eyes.md, critique.md packet", "used_for": "captures and the critique packet"},
-    {"skill": "cro-methodology", "section": "Quick Diagnostic, ONE action row", "used_for": "Start free trial over 19 exits"},
-    {"skill": "obviously-awesome", "section": "Step 1 competitive alternatives", "used_for": "villain: unowned agents on borrowed keys and consent prompts"},
-    {"skill": "storybrand-messaging", "section": "2. Has a Problem", "used_for": "three levels; internal line taken from Okta's own sentence"},
-    {"skill": "made-to-stick", "section": "3. Concrete, 4. Credible", "used_for": "15 vs 150,000 to scale; 128 a second"},
-    {"skill": "hallmark", "section": "Floor, custom route, sloplint", "used_for": "tokens, focus, reduced motion, overflow; lint twice (46 FAIL to 3, the rest kept as brand voice)"}
+    {
+      "skill": "design-soul",
+      "section": "material.md: Finding the material, Keep, True",
+      "used_for": "ten facts, native object, keep list with first-screen controls"
+    },
+    {
+      "skill": "design-soul",
+      "section": "idea.md: Finding it, Tests on paper",
+      "used_for": "three candidates in kind; phone, swap, ten-questions tests"
+    },
+    {
+      "skill": "design-soul",
+      "section": "score.md 1-4",
+      "used_for": "six sentences, turn/peak kinds, tempo, the one-direction ground"
+    },
+    {
+      "skill": "design-soul",
+      "section": "space.md 1-2",
+      "used_for": "one figure per screen, grouping by distance"
+    },
+    {
+      "skill": "design-soul",
+      "section": "look.js, fresh-eyes.md, critique.md packet",
+      "used_for": "captures and the critique packet"
+    },
+    {
+      "skill": "cro-methodology",
+      "section": "Quick Diagnostic, ONE action row",
+      "used_for": "Start free trial over 19 exits"
+    },
+    {
+      "skill": "obviously-awesome",
+      "section": "Step 1 competitive alternatives",
+      "used_for": "villain: unowned agents on borrowed keys and consent prompts"
+    },
+    {
+      "skill": "storybrand-messaging",
+      "section": "2. Has a Problem",
+      "used_for": "three levels; internal line taken from Okta's own sentence"
+    },
+    {
+      "skill": "made-to-stick",
+      "section": "3. Concrete, 4. Credible",
+      "used_for": "15 vs 150,000 to scale; 128 a second"
+    },
+    {
+      "skill": "hallmark",
+      "section": "Floor, custom route, sloplint",
+      "used_for": "tokens, focus, reduced motion, overflow; lint twice (46 FAIL to 3, the rest kept as brand voice)"
+    }
   ],
   "overrides": [
-    "Hallmark FAIL 19 buzzwords 'Empower' and 'seamless': Okta's own sentences, kept",
+    "Hallmark FAIL 19 buzzwords 'seamless' ('Empower' left with the pillar row): Okta's own sentences, kept",
     "Hallmark FAIL 58 words per screen in the four-questions section: planned dense beat in Okta's own words",
     "Hallmark Floor 11 purple-to-blue gradient: Okta's own gradient",
     "Hallmark Floor 9 (no tracked-caps labels): the old tabs were tracked caps; set in sentence case here, a small loss of brand texture",
     "Brand faces SeasonMix/Aeonik/Aeonik Mono replaced by Newsreader/Hanken Grotesk/DM Mono: brief allows only a public font host",
     "Design Soul material.md 'a changing number carries the date on the page': followed honesty.md instead (wording that stays true, no read-on dates)"
   ],
-  "not_checked": ["several link targets are best guesses", "screen reader pass", "measured contrast over gradients (lint warned)", "behaviour with web fonts blocked", "the hero runs a few px past the 900 fold at 1440"],
+  "not_checked": [
+    "several link targets are best guesses",
+    "screen reader pass",
+    "measured contrast over gradients (lint warned)",
+    "behaviour with web fonts blocked",
+    "the hero runs a few px past the 900 fold at 1440",
+    "on the phone, the 150,000 field is drawn below 1 px per dot, so it reads as a haze, not countable dots"
+  ],
   "skill_notes": {
-    "helped": ["'Choose by the middle frame' killed the push-notification idea in two minutes", "the ten-questions test pushed price, logos and products into the directory instead of leaving template blocks", "the signature rule's ending pair (your row pending beside the action) gave the close a reason", "the honesty ladder's rung 4 legitimised the 128-a-second figure", "the score.md 'ground in one direction for a reason the subject gives' device fitted 'out of the shadows' exactly"],
-    "unclear_or_missing": ["how a uniform-row idea keeps tempo when the object is literally a table in four sections; score.md warns but gives little help", "whether example data (invented agent names and owners) in an illustrative directory is allowed beyond the 'Example' label; I assumed yes", "what to do when brand fonts are proprietary and the brief allows only a public font host", "the critique packet wants squint and strip for the old page, but before/ had only three captures; I made them with PIL"],
-    "ignored": ["three first-screen studies (optional, skipped for time)", "the Design Soul 'answer questions yourself as a self-check' fallback, because ultimate-design forbids self-critique"],
-    "conflicts": ["Design Soul material.md (date on changing numbers) vs ultimate Always 5 / honesty.md (no read-on dates)", "Design Soul critique.md 'when there is no one else, self-check' vs ultimate 'do not review your own page'", "Hallmark word budgets and tracked-caps ban vs the brand's own copy and labels; skills-map resolves it but the lint still FAILs", "Hallmark '44c hero one screen' vs a signature object that must be the first screen's figure under a two-line headline"],
+    "helped": [
+      "'Choose by the middle frame' killed the push-notification idea in two minutes",
+      "the ten-questions test pushed price, logos and products into the directory instead of leaving template blocks",
+      "the signature rule's ending pair (your row pending beside the action) gave the close a reason",
+      "the honesty ladder's rung 4 legitimised the 128-a-second figure",
+      "the score.md 'ground in one direction for a reason the subject gives' device fitted 'out of the shadows' exactly",
+      "the outside critic's three changes were all structural and cheap to make; the process.md rule 'decline only when it needs an invented fact' settled the McLaren suggestion at once"
+    ],
+    "unclear_or_missing": [
+      "how a uniform-row idea keeps tempo when the object is literally a table in four sections; score.md warns but gives little help",
+      "whether example data (invented agent names and owners) in an illustrative directory is allowed beyond the 'Example' label; I assumed yes",
+      "what to do when brand fonts are proprietary and the brief allows only a public font host",
+      "the critique packet wants squint and strip for the old page, but before/ had only three captures; I made them with PIL",
+      "how to draw a to-scale count that does not fit a phone width; the skill says nothing about phone scale for drawn figures"
+    ],
+    "ignored": [
+      "three first-screen studies (optional, skipped for time)",
+      "the Design Soul 'answer questions yourself as a self-check' fallback, because ultimate-design forbids self-critique"
+    ],
+    "conflicts": [
+      "Design Soul material.md (date on changing numbers) vs ultimate Always 5 / honesty.md (no read-on dates)",
+      "Design Soul critique.md 'when there is no one else, self-check' vs ultimate 'do not review your own page'",
+      "Hallmark word budgets and tracked-caps ban vs the brand's own copy and labels; skills-map resolves it but the lint still FAILs",
+      "Hallmark '44c hero one screen' vs a signature object that must be the first screen's figure under a two-line headline"
+    ],
     "cost": "Fetching and boiling down site pages for the True list took the most effort and was worth it. The lint's 75 REFLEX lines (the off-4px spacing scale) cost reading time for no design gain. The phone table took three passes, because table-layout with hidden columns breaks."
   }
 }

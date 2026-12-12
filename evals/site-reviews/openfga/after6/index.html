@@ -65,15 +65,15 @@ p{margin:0}
 .lat .node{fill:var(--signal)}
 .lat .ans{font:600 17px var(--mono);fill:var(--signal);paint-order:stroke;stroke:var(--ground);stroke-width:6px}
 .lat .rel{font:500 15px var(--mono);fill:var(--relation);paint-order:stroke;stroke:var(--deep);stroke-width:6px}
-.lat.end .dot:not(.on),.lat.end .amb{opacity:.22}
+.lat.end .field{opacity:.22}
 .lat.end .dot.on{fill:var(--signal)}
 .lat .bond.lit{stroke:var(--signal)}
-.lat.peak .dot:not(.on),.lat.peak .amb{opacity:.16}
+.lat.peak .field{opacity:.16}
 .lat.peak .dot.on{fill:var(--signal)}
 .lat.peak .nl{font-size:16px}
 .lat.peak .ans.big{font-size:26px;stroke:var(--deep)}
 .lat .bond.cut{stroke:var(--mute);stroke-dasharray:.1 26}
-.lat.hero .dot,.lat.hero .amb{opacity:.3}
+.lat.hero .field{opacity:.32}
 .lat .qnode{opacity:1}
 .lat.hero.m{display:none}
 .lat .dot.off{fill:var(--darker);opacity:1!important}
@@ -320,6 +320,7 @@ p{margin:0}
     </div>
   </div>
   <div class="art"><svg class="lat hero" viewBox="0 0 568 624" role="img" aria-label="The OpenFGA dot lattice. Two dots are marked: user anne and document roadmap. No path joins them yet." xmlns="http://www.w3.org/2000/svg">
+<g class="field">
 <line x1="88" y1="32" x2="144" y2="32" stroke="#6aee96" stroke-width="14" stroke-linecap="round" class="amb"/>
 <line x1="144" y1="32" x2="200" y2="32" stroke="#60eea3" stroke-width="14" stroke-linecap="round" class="amb"/>
 <line x1="256" y1="32" x2="256" y2="88" stroke="#51efb6" stroke-width="14" stroke-linecap="round" class="amb"/>
@@ -444,6 +445,7 @@ p{margin:0}
 <circle cx="424" cy="592" r="17" fill="#34f0dc" class="dot"/>
 <circle cx="480" cy="592" r="17" fill="#2af1e8" class="dot"/>
 <circle cx="536" cy="592" r="17" fill="#20f1f5" class="dot"/>
+</g>
 <circle cx="88" cy="88" r="24" class="ring"/>
 <circle cx="88" cy="88" r="18" fill="#6fed90" class="qnode"/>
 <rect x="111" y="76" width="99" height="25" rx="5" class="lb"/>
@@ -453,6 +455,7 @@ p{margin:0}
 <rect x="398" y="484" width="163" height="25" rx="5" class="lb"/>
 <text x="480" y="501" text-anchor="middle" class="nl">document:roadmap</text>
 </svg><svg class="lat hero m" viewBox="0 0 568 400" role="img" aria-label="The OpenFGA dot lattice. Two dots are marked: user anne and document roadmap. No path joins them yet." xmlns="http://www.w3.org/2000/svg">
+<g class="field">
 <line x1="88" y1="32" x2="144" y2="32" stroke="#6aee96" stroke-width="14" stroke-linecap="round" class="amb"/>
 <line x1="144" y1="32" x2="200" y2="32" stroke="#60eea3" stroke-width="14" stroke-linecap="round" class="amb"/>
 <line x1="256" y1="32" x2="256" y2="88" stroke="#51efb6" stroke-width="14" stroke-linecap="round" class="amb"/>
@@ -531,6 +534,7 @@ p{margin:0}
 <circle cx="424" cy="368" r="17" fill="#34f0dc" class="dot"/>
 <circle cx="480" cy="368" r="17" fill="#2af1e8" class="dot"/>
 <circle cx="536" cy="368" r="17" fill="#20f1f5" class="dot"/>
+</g>
 <circle cx="88" cy="88" r="24" class="ring"/>
 <circle cx="88" cy="88" r="18" fill="#6fed90" class="qnode"/>
 <rect x="111" y="76" width="99" height="25" rx="5" class="lb"/>
@@ -637,6 +641,7 @@ p{margin:0}
   </div>
   <div class="wide" id="walk">
     <svg class="lat peak" viewBox="0 0 1328 488" role="img" aria-label="Full-width lattice. One path is lit: user anne is a member of organization acme; acme members are viewers of folder product; product is the parent of document roadmap. The check returns allowed: true." xmlns="http://www.w3.org/2000/svg">
+<g class="field">
 <line x1="634" y1="34" x2="694" y2="94" stroke="#4cefbc" stroke-width="15" stroke-linecap="round" class="amb"/>
 <line x1="694" y1="34" x2="754" y2="34" stroke="#48efc1" stroke-width="15" stroke-linecap="round" class="amb"/>
 <line x1="1174" y1="34" x2="1234" y2="34" stroke="#26f1ed" stroke-width="15" stroke-linecap="round" class="amb"/>
@@ -702,10 +707,6 @@ p{margin:0}
 <circle cx="34" cy="154" r="18" fill="#79ed83" class="dot"/>
 <circle cx="94" cy="154" r="18" fill="#75ed88" class="dot"/>
 <circle cx="154" cy="154" r="18" fill="#71ed8e" class="dot"/>
-<circle cx="214" cy="154" r="18" fill="#6cee93" class="dot on"/>
-<circle cx="274" cy="154" r="18" fill="#68ee99" class="dot on"/>
-<circle cx="334" cy="154" r="18" fill="#64ee9e" class="dot on"/>
-<circle cx="394" cy="154" r="18" fill="#60eea4" class="dot on"/>
 <circle cx="454" cy="154" r="18" fill="#5beea9" class="dot"/>
 <circle cx="514" cy="154" r="18" fill="#57efae" class="dot"/>
 <circle cx="574" cy="154" r="18" fill="#53efb4" class="dot"/>
@@ -720,40 +721,29 @@ p{margin:0}
 <circle cx="1294" cy="154" r="18" fill="#20f1f5" class="dot"/>
 <circle cx="34" cy="214" r="18" fill="#79ed83" class="dot"/>
 <circle cx="94" cy="214" r="18" fill="#75ed88" class="dot"/>
-<circle cx="154" cy="214" r="18" fill="#71ed8e" class="dot on"/>
 <circle cx="214" cy="214" r="18" fill="#6cee93" class="dot"/>
 <circle cx="274" cy="214" r="18" fill="#68ee99" class="dot"/>
 <circle cx="334" cy="214" r="18" fill="#64ee9e" class="dot"/>
 <circle cx="394" cy="214" r="18" fill="#60eea4" class="dot"/>
-<circle cx="454" cy="214" r="18" fill="#5beea9" class="dot on"/>
 <circle cx="514" cy="214" r="18" fill="#57efae" class="dot"/>
 <circle cx="574" cy="214" r="18" fill="#53efb4" class="dot"/>
 <circle cx="634" cy="214" r="18" fill="#4fefb9" class="dot"/>
 <circle cx="694" cy="214" r="18" fill="#4aefbf" class="dot"/>
 <circle cx="754" cy="214" r="18" fill="#46efc4" class="dot"/>
 <circle cx="814" cy="214" r="18" fill="#42efca" class="dot"/>
-<circle cx="874" cy="214" r="18" fill="#3ef0cf" class="dot on"/>
-<circle cx="934" cy="214" r="18" fill="#39f0d4" class="dot on"/>
-<circle cx="994" cy="214" r="18" fill="#35f0da" class="dot on"/>
-<circle cx="1054" cy="214" r="18" fill="#31f0df" class="dot on"/>
-<circle cx="1114" cy="214" r="18" fill="#2df0e5" class="dot on"/>
-<circle cx="1174" cy="214" r="18" fill="#28f1ea" class="dot on"/>
 <circle cx="1234" cy="214" r="18" fill="#24f1f0" class="dot"/>
 <circle cx="1294" cy="214" r="18" fill="#20f1f5" class="dot"/>
 <circle cx="34" cy="274" r="18" fill="#79ed83" class="dot"/>
-<circle cx="94" cy="274" r="18" fill="#75ed88" class="dot on"/>
 <circle cx="154" cy="274" r="18" fill="#71ed8e" class="dot"/>
 <circle cx="214" cy="274" r="18" fill="#6cee93" class="dot"/>
 <circle cx="274" cy="274" r="18" fill="#68ee99" class="dot"/>
 <circle cx="334" cy="274" r="18" fill="#64ee9e" class="dot"/>
 <circle cx="394" cy="274" r="18" fill="#60eea4" class="dot"/>
 <circle cx="454" cy="274" r="18" fill="#5beea9" class="dot"/>
-<circle cx="514" cy="274" r="18" fill="#57efae" class="dot on"/>
 <circle cx="574" cy="274" r="18" fill="#53efb4" class="dot"/>
 <circle cx="634" cy="274" r="18" fill="#4fefb9" class="dot"/>
 <circle cx="694" cy="274" r="18" fill="#4aefbf" class="dot"/>
 <circle cx="754" cy="274" r="18" fill="#46efc4" class="dot"/>
-<circle cx="814" cy="274" r="18" fill="#42efca" class="dot on"/>
 <circle cx="874" cy="274" r="18" fill="#3ef0cf" class="dot"/>
 <circle cx="934" cy="274" r="18" fill="#39f0d4" class="dot"/>
 <circle cx="994" cy="274" r="18" fill="#35f0da" class="dot"/>
@@ -768,10 +758,6 @@ p{margin:0}
 <circle cx="394" cy="334" r="18" fill="#60eea4" class="dot"/>
 <circle cx="454" cy="334" r="18" fill="#5beea9" class="dot"/>
 <circle cx="514" cy="334" r="18" fill="#57efae" class="dot"/>
-<circle cx="574" cy="334" r="18" fill="#53efb4" class="dot on"/>
-<circle cx="634" cy="334" r="18" fill="#4fefb9" class="dot on"/>
-<circle cx="694" cy="334" r="18" fill="#4aefbf" class="dot on"/>
-<circle cx="754" cy="334" r="18" fill="#46efc4" class="dot on"/>
 <circle cx="814" cy="334" r="18" fill="#42efca" class="dot"/>
 <circle cx="874" cy="334" r="18" fill="#3ef0cf" class="dot"/>
 <circle cx="934" cy="334" r="18" fill="#39f0d4" class="dot"/>
@@ -822,6 +808,26 @@ p{margin:0}
 <circle cx="1174" cy="454" r="18" fill="#28f1ea" class="dot"/>
 <circle cx="1234" cy="454" r="18" fill="#24f1f0" class="dot"/>
 <circle cx="1294" cy="454" r="18" fill="#20f1f5" class="dot"/>
+</g>
+<circle cx="214" cy="154" r="18" fill="#6cee93" class="dot on"/>
+<circle cx="274" cy="154" r="18" fill="#68ee99" class="dot on"/>
+<circle cx="334" cy="154" r="18" fill="#64ee9e" class="dot on"/>
+<circle cx="394" cy="154" r="18" fill="#60eea4" class="dot on"/>
+<circle cx="154" cy="214" r="18" fill="#71ed8e" class="dot on"/>
+<circle cx="454" cy="214" r="18" fill="#5beea9" class="dot on"/>
+<circle cx="874" cy="214" r="18" fill="#3ef0cf" class="dot on"/>
+<circle cx="934" cy="214" r="18" fill="#39f0d4" class="dot on"/>
+<circle cx="994" cy="214" r="18" fill="#35f0da" class="dot on"/>
+<circle cx="1054" cy="214" r="18" fill="#31f0df" class="dot on"/>
+<circle cx="1114" cy="214" r="18" fill="#2df0e5" class="dot on"/>
+<circle cx="1174" cy="214" r="18" fill="#28f1ea" class="dot on"/>
+<circle cx="94" cy="274" r="18" fill="#75ed88" class="dot on"/>
+<circle cx="514" cy="274" r="18" fill="#57efae" class="dot on"/>
+<circle cx="814" cy="274" r="18" fill="#42efca" class="dot on"/>
+<circle cx="574" cy="334" r="18" fill="#53efb4" class="dot on"/>
+<circle cx="634" cy="334" r="18" fill="#4fefb9" class="dot on"/>
+<circle cx="694" cy="334" r="18" fill="#4aefbf" class="dot on"/>
+<circle cx="754" cy="334" r="18" fill="#46efc4" class="dot on"/>
 <path d="M94 274 L154 214 L214 154 L274 154 L334 154 L394 154" class="bond lit b0" pathLength="1" fill="none" stroke-width="15" stroke-linecap="round"/>
 <path d="M394 154 L454 214 L514 274 L574 334 L634 334 L694 334 L754 334" class="bond lit b1" pathLength="1" fill="none" stroke-width="15" stroke-linecap="round"/>
 <path d="M754 334 L814 274 L874 214 L934 214 L994 214 L1054 214 L1114 214 L1174 214" class="bond lit b2" pathLength="1" fill="none" stroke-width="15" stroke-linecap="round"/>
@@ -854,6 +860,7 @@ p{margin:0}
   </div>
   <div class="wide">
     <svg class="lat peak no" viewBox="0 0 1328 488" role="img" aria-label="The same lattice with one tuple removed: anne is no longer a member of acme. The other two relationships remain, but no path reaches anne. The check returns allowed: false." xmlns="http://www.w3.org/2000/svg">
+<g class="field">
 <line x1="634" y1="34" x2="694" y2="94" stroke="#4cefbc" stroke-width="15" stroke-linecap="round" class="amb"/>
 <line x1="694" y1="34" x2="754" y2="34" stroke="#48efc1" stroke-width="15" stroke-linecap="round" class="amb"/>
 <line x1="1174" y1="34" x2="1234" y2="34" stroke="#26f1ed" stroke-width="15" stroke-linecap="round" class="amb"/>
@@ -919,10 +926,6 @@ p{margin:0}
 <circle cx="34" cy="154" r="18" fill="#79ed83" class="dot"/>
 <circle cx="94" cy="154" r="18" fill="#75ed88" class="dot"/>
 <circle cx="154" cy="154" r="18" fill="#71ed8e" class="dot"/>
-<circle cx="214" cy="154" r="18" fill="#6cee93" class="dot off"/>
-<circle cx="274" cy="154" r="18" fill="#68ee99" class="dot off"/>
-<circle cx="334" cy="154" r="18" fill="#64ee9e" class="dot off"/>
-<circle cx="394" cy="154" r="18" fill="#60eea4" class="dot on"/>
 <circle cx="454" cy="154" r="18" fill="#5beea9" class="dot"/>
 <circle cx="514" cy="154" r="18" fill="#57efae" class="dot"/>
 <circle cx="574" cy="154" r="18" fill="#53efb4" class="dot"/>
@@ -937,40 +940,29 @@ p{margin:0}
 <circle cx="1294" cy="154" r="18" fill="#20f1f5" class="dot"/>
 <circle cx="34" cy="214" r="18" fill="#79ed83" class="dot"/>
 <circle cx="94" cy="214" r="18" fill="#75ed88" class="dot"/>
-<circle cx="154" cy="214" r="18" fill="#71ed8e" class="dot off"/>
 <circle cx="214" cy="214" r="18" fill="#6cee93" class="dot"/>
 <circle cx="274" cy="214" r="18" fill="#68ee99" class="dot"/>
 <circle cx="334" cy="214" r="18" fill="#64ee9e" class="dot"/>
 <circle cx="394" cy="214" r="18" fill="#60eea4" class="dot"/>
-<circle cx="454" cy="214" r="18" fill="#5beea9" class="dot on"/>
 <circle cx="514" cy="214" r="18" fill="#57efae" class="dot"/>
 <circle cx="574" cy="214" r="18" fill="#53efb4" class="dot"/>
 <circle cx="634" cy="214" r="18" fill="#4fefb9" class="dot"/>
 <circle cx="694" cy="214" r="18" fill="#4aefbf" class="dot"/>
 <circle cx="754" cy="214" r="18" fill="#46efc4" class="dot"/>
 <circle cx="814" cy="214" r="18" fill="#42efca" class="dot"/>
-<circle cx="874" cy="214" r="18" fill="#3ef0cf" class="dot on"/>
-<circle cx="934" cy="214" r="18" fill="#39f0d4" class="dot on"/>
-<circle cx="994" cy="214" r="18" fill="#35f0da" class="dot on"/>
-<circle cx="1054" cy="214" r="18" fill="#31f0df" class="dot on"/>
-<circle cx="1114" cy="214" r="18" fill="#2df0e5" class="dot on"/>
-<circle cx="1174" cy="214" r="18" fill="#28f1ea" class="dot on"/>
 <circle cx="1234" cy="214" r="18" fill="#24f1f0" class="dot"/>
 <circle cx="1294" cy="214" r="18" fill="#20f1f5" class="dot"/>
 <circle cx="34" cy="274" r="18" fill="#79ed83" class="dot"/>
-<circle cx="94" cy="274" r="18" fill="#75ed88" class="dot off"/>
 <circle cx="154" cy="274" r="18" fill="#71ed8e" class="dot"/>
 <circle cx="214" cy="274" r="18" fill="#6cee93" class="dot"/>
 <circle cx="274" cy="274" r="18" fill="#68ee99" class="dot"/>
 <circle cx="334" cy="274" r="18" fill="#64ee9e" class="dot"/>
 <circle cx="394" cy="274" r="18" fill="#60eea4" class="dot"/>
 <circle cx="454" cy="274" r="18" fill="#5beea9" class="dot"/>
-<circle cx="514" cy="274" r="18" fill="#57efae" class="dot on"/>
 <circle cx="574" cy="274" r="18" fill="#53efb4" class="dot"/>
 <circle cx="634" cy="274" r="18" fill="#4fefb9" class="dot"/>
 <circle cx="694" cy="274" r="18" fill="#4aefbf" class="dot"/>
 <circle cx="754" cy="274" r="18" fill="#46efc4" class="dot"/>
-<circle cx="814" cy="274" r="18" fill="#42efca" class="dot on"/>
 <circle cx="874" cy="274" r="18" fill="#3ef0cf" class="dot"/>
 <circle cx="934" cy="274" r="18" fill="#39f0d4" class="dot"/>
 <circle cx="994" cy="274" r="18" fill="#35f0da" class="dot"/>
@@ -985,10 +977,6 @@ p{margin:0}
 <circle cx="394" cy="334" r="18" fill="#60eea4" class="dot"/>
 <circle cx="454" cy="334" r="18" fill="#5beea9" class="dot"/>
 <circle cx="514" cy="334" r="18" fill="#57efae" class="dot"/>
-<circle cx="574" cy="334" r="18" fill="#53efb4" class="dot on"/>
-<circle cx="634" cy="334" r="18" fill="#4fefb9" class="dot on"/>
-<circle cx="694" cy="334" r="18" fill="#4aefbf" class="dot on"/>
-<circle cx="754" cy="334" r="18" fill="#46efc4" class="dot on"/>
 <circle cx="814" cy="334" r="18" fill="#42efca" class="dot"/>
 <circle cx="874" cy="334" r="18" fill="#3ef0cf" class="dot"/>
 <circle cx="934" cy="334" r="18" fill="#39f0d4" class="dot"/>
@@ -1039,6 +1027,26 @@ p{margin:0}
 <circle cx="1174" cy="454" r="18" fill="#28f1ea" class="dot"/>
 <circle cx="1234" cy="454" r="18" fill="#24f1f0" class="dot"/>
 <circle cx="1294" cy="454" r="18" fill="#20f1f5" class="dot"/>
+</g>
+<circle cx="214" cy="154" r="18" fill="#6cee93" class="dot off"/>
+<circle cx="274" cy="154" r="18" fill="#68ee99" class="dot off"/>
+<circle cx="334" cy="154" r="18" fill="#64ee9e" class="dot off"/>
+<circle cx="394" cy="154" r="18" fill="#60eea4" class="dot on"/>
+<circle cx="154" cy="214" r="18" fill="#71ed8e" class="dot off"/>
+<circle cx="454" cy="214" r="18" fill="#5beea9" class="dot on"/>
+<circle cx="874" cy="214" r="18" fill="#3ef0cf" class="dot on"/>
+<circle cx="934" cy="214" r="18" fill="#39f0d4" class="dot on"/>
+<circle cx="994" cy="214" r="18" fill="#35f0da" class="dot on"/>
+<circle cx="1054" cy="214" r="18" fill="#31f0df" class="dot on"/>
+<circle cx="1114" cy="214" r="18" fill="#2df0e5" class="dot on"/>
+<circle cx="1174" cy="214" r="18" fill="#28f1ea" class="dot on"/>
+<circle cx="94" cy="274" r="18" fill="#75ed88" class="dot off"/>
+<circle cx="514" cy="274" r="18" fill="#57efae" class="dot on"/>
+<circle cx="814" cy="274" r="18" fill="#42efca" class="dot on"/>
+<circle cx="574" cy="334" r="18" fill="#53efb4" class="dot on"/>
+<circle cx="634" cy="334" r="18" fill="#4fefb9" class="dot on"/>
+<circle cx="694" cy="334" r="18" fill="#4aefbf" class="dot on"/>
+<circle cx="754" cy="334" r="18" fill="#46efc4" class="dot on"/>
 <path d="M94 274 L154 214 L214 154 L274 154 L334 154 L394 154" class="bond cut" fill="none" stroke-width="15" stroke-linecap="round"/>
 <path d="M394 154 L454 214 L514 274 L574 334 L634 334 L694 334 L754 334" class="bond rest" fill="none" stroke-width="15" stroke-linecap="round"/>
 <path d="M754 334 L814 274 L874 214 L934 214 L994 214 L1054 214 L1114 214 L1174 214" class="bond rest" fill="none" stroke-width="15" stroke-linecap="round"/>
@@ -1108,6 +1116,7 @@ p{margin:0}
     </div>
   </div>
   <div class="art"><svg class="lat end" viewBox="0 0 568 624" role="img" aria-label="The same lattice, answered: anne to acme, acme to product, product to roadmap. Allowed." xmlns="http://www.w3.org/2000/svg">
+<g class="field">
 <line x1="88" y1="32" x2="144" y2="32" stroke="#6aee96" stroke-width="14" stroke-linecap="round" class="amb"/>
 <line x1="144" y1="32" x2="200" y2="32" stroke="#60eea3" stroke-width="14" stroke-linecap="round" class="amb"/>
 <line x1="256" y1="32" x2="256" y2="88" stroke="#51efb6" stroke-width="14" stroke-linecap="round" class="amb"/>
@@ -1138,7 +1147,6 @@ p{margin:0}
 <circle cx="480" cy="32" r="17" fill="#2af1e8" class="dot"/>
 <circle cx="536" cy="32" r="17" fill="#20f1f5" class="dot"/>
 <circle cx="32" cy="88" r="17" fill="#79ed83" class="dot"/>
-<circle cx="88" cy="88" r="17" fill="#6fed90" class="dot on"/>
 <circle cx="256" cy="88" r="17" fill="#51efb6" class="dot"/>
 <circle cx="312" cy="88" r="17" fill="#48efc2" class="dot"/>
 <circle cx="368" cy="88" r="17" fill="#3ef0cf" class="dot"/>
@@ -1146,7 +1154,6 @@ p{margin:0}
 <circle cx="480" cy="88" r="17" fill="#2af1e8" class="dot"/>
 <circle cx="536" cy="88" r="17" fill="#20f1f5" class="dot"/>
 <circle cx="32" cy="144" r="17" fill="#79ed83" class="dot"/>
-<circle cx="88" cy="144" r="17" fill="#6fed90" class="dot on"/>
 <circle cx="144" cy="144" r="17" fill="#65ee9c" class="dot"/>
 <circle cx="200" cy="144" r="17" fill="#5beea9" class="dot"/>
 <circle cx="256" cy="144" r="17" fill="#51efb6" class="dot"/>
@@ -1156,7 +1163,6 @@ p{margin:0}
 <circle cx="480" cy="144" r="17" fill="#2af1e8" class="dot"/>
 <circle cx="536" cy="144" r="17" fill="#20f1f5" class="dot"/>
 <circle cx="32" cy="200" r="17" fill="#79ed83" class="dot"/>
-<circle cx="88" cy="200" r="17" fill="#6fed90" class="dot on"/>
 <circle cx="144" cy="200" r="17" fill="#65ee9c" class="dot"/>
 <circle cx="200" cy="200" r="17" fill="#5beea9" class="dot"/>
 <circle cx="256" cy="200" r="17" fill="#51efb6" class="dot"/>
@@ -1166,7 +1172,6 @@ p{margin:0}
 <circle cx="480" cy="200" r="17" fill="#2af1e8" class="dot"/>
 <circle cx="536" cy="200" r="17" fill="#20f1f5" class="dot"/>
 <circle cx="32" cy="256" r="17" fill="#79ed83" class="dot"/>
-<circle cx="88" cy="256" r="17" fill="#6fed90" class="dot on"/>
 <circle cx="312" cy="256" r="17" fill="#48efc2" class="dot"/>
 <circle cx="368" cy="256" r="17" fill="#3ef0cf" class="dot"/>
 <circle cx="424" cy="256" r="17" fill="#34f0dc" class="dot"/>
@@ -1174,7 +1179,6 @@ p{margin:0}
 <circle cx="536" cy="256" r="17" fill="#20f1f5" class="dot"/>
 <circle cx="32" cy="312" r="17" fill="#79ed83" class="dot"/>
 <circle cx="88" cy="312" r="17" fill="#6fed90" class="dot"/>
-<circle cx="144" cy="312" r="17" fill="#65ee9c" class="dot on"/>
 <circle cx="200" cy="312" r="17" fill="#5beea9" class="dot"/>
 <circle cx="256" cy="312" r="17" fill="#51efb6" class="dot"/>
 <circle cx="312" cy="312" r="17" fill="#48efc2" class="dot"/>
@@ -1185,7 +1189,6 @@ p{margin:0}
 <circle cx="32" cy="368" r="17" fill="#79ed83" class="dot"/>
 <circle cx="88" cy="368" r="17" fill="#6fed90" class="dot"/>
 <circle cx="144" cy="368" r="17" fill="#65ee9c" class="dot"/>
-<circle cx="200" cy="368" r="17" fill="#5beea9" class="dot on"/>
 <circle cx="256" cy="368" r="17" fill="#51efb6" class="dot"/>
 <circle cx="312" cy="368" r="17" fill="#48efc2" class="dot"/>
 <circle cx="368" cy="368" r="17" fill="#3ef0cf" class="dot"/>
@@ -1196,7 +1199,6 @@ p{margin:0}
 <circle cx="88" cy="424" r="17" fill="#6fed90" class="dot"/>
 <circle cx="144" cy="424" r="17" fill="#65ee9c" class="dot"/>
 <circle cx="200" cy="424" r="17" fill="#5beea9" class="dot"/>
-<circle cx="256" cy="424" r="17" fill="#51efb6" class="dot on"/>
 <circle cx="480" cy="424" r="17" fill="#2af1e8" class="dot"/>
 <circle cx="536" cy="424" r="17" fill="#20f1f5" class="dot"/>
 <circle cx="32" cy="480" r="17" fill="#79ed83" class="dot"/>
@@ -1204,7 +1206,6 @@ p{margin:0}
 <circle cx="144" cy="480" r="17" fill="#65ee9c" class="dot"/>
 <circle cx="200" cy="480" r="17" fill="#5beea9" class="dot"/>
 <circle cx="256" cy="480" r="17" fill="#51efb6" class="dot"/>
-<circle cx="312" cy="480" r="17" fill="#48efc2" class="dot on"/>
 <circle cx="368" cy="480" r="17" fill="#3ef0cf" class="dot"/>
 <circle cx="32" cy="536" r="17" fill="#79ed83" class="dot"/>
 <circle cx="88" cy="536" r="17" fill="#6fed90" class="dot"/>
@@ -1212,9 +1213,6 @@ p{margin:0}
 <circle cx="200" cy="536" r="17" fill="#5beea9" class="dot"/>
 <circle cx="256" cy="536" r="17" fill="#51efb6" class="dot"/>
 <circle cx="312" cy="536" r="17" fill="#48efc2" class="dot"/>
-<circle cx="368" cy="536" r="17" fill="#3ef0cf" class="dot on"/>
-<circle cx="424" cy="536" r="17" fill="#34f0dc" class="dot on"/>
-<circle cx="480" cy="536" r="17" fill="#2af1e8" class="dot on"/>
 <circle cx="536" cy="536" r="17" fill="#20f1f5" class="dot"/>
 <circle cx="32" cy="592" r="17" fill="#79ed83" class="dot"/>
 <circle cx="88" cy="592" r="17" fill="#6fed90" class="dot"/>
@@ -1226,6 +1224,18 @@ p{margin:0}
 <circle cx="424" cy="592" r="17" fill="#34f0dc" class="dot"/>
 <circle cx="480" cy="592" r="17" fill="#2af1e8" class="dot"/>
 <circle cx="536" cy="592" r="17" fill="#20f1f5" class="dot"/>
+</g>
+<circle cx="88" cy="88" r="17" fill="#6fed90" class="dot on"/>
+<circle cx="88" cy="144" r="17" fill="#6fed90" class="dot on"/>
+<circle cx="88" cy="200" r="17" fill="#6fed90" class="dot on"/>
+<circle cx="88" cy="256" r="17" fill="#6fed90" class="dot on"/>
+<circle cx="144" cy="312" r="17" fill="#65ee9c" class="dot on"/>
+<circle cx="200" cy="368" r="17" fill="#5beea9" class="dot on"/>
+<circle cx="256" cy="424" r="17" fill="#51efb6" class="dot on"/>
+<circle cx="312" cy="480" r="17" fill="#48efc2" class="dot on"/>
+<circle cx="368" cy="536" r="17" fill="#3ef0cf" class="dot on"/>
+<circle cx="424" cy="536" r="17" fill="#34f0dc" class="dot on"/>
+<circle cx="480" cy="536" r="17" fill="#2af1e8" class="dot on"/>
 <path d="M88 88 L88 144 L88 200 L88 256" class="bond lit b0" pathLength="1" fill="none" stroke-width="14" stroke-linecap="round"/>
 <path d="M88 256 L144 312 L200 368 L256 424" class="bond lit b1" pathLength="1" fill="none" stroke-width="14" stroke-linecap="round"/>
 <path d="M256 424 L312 480 L368 536 L424 536 L480 536" class="bond lit b2" pathLength="1" fill="none" stroke-width="14" stroke-linecap="round"/>

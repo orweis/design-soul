@@ -106,12 +106,28 @@ code,.mono{font-family:var(--f-mono)}
 .wires path{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:6 6;vector-effect:non-scaling-stroke;opacity:.65}
 .lit .wires path{stroke:var(--cyan-deep);stroke-dasharray:none;opacity:1;stroke-width:3}
 
-.stage{display:grid;grid-template-columns:220px minmax(0,1fr) var(--card-w) minmax(0,1.1fr);align-items:center;min-height:calc(100vh - 72px);max-height:900px;padding:48px 0}
+.stage{display:grid;grid-template-columns:200px minmax(0,1fr) var(--card-w) minmax(0,1fr) 200px;align-items:center;min-height:calc(100vh - 72px);max-height:900px;padding:48px 0}
 .stage .url{grid-column:3;grid-row:1;font-family:var(--f-mono);font-size:13px;color:var(--paper);background:var(--scrim);padding:6px 12px;margin-bottom:14px;justify-self:start;overflow-wrap:anywhere}
 .stage .clients{grid-column:1;grid-row:2}
 .stage .wires{grid-column:2;grid-row:2;height:300px}
 .stage .card{grid-column:3;grid-row:2}
-.stage{grid-template-rows:auto auto;align-content:center}
+.stage{grid-template-rows:auto auto auto;align-content:center}
+.stage .back{grid-column:4;grid-row:2;height:300px}
+.stage .dest{grid-column:5;grid-row:2;justify-self:start}
+.stage .go{grid-column:3;grid-row:3}
+.back path{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:3 7;vector-effect:non-scaling-stroke;opacity:.4}
+.lit .back path{stroke:var(--cyan-deep);stroke-dasharray:none;opacity:1;stroke-width:3}
+.dest{list-style:none;margin:0;padding:0}
+.dest .client{align-items:flex-start}
+.dest .client b{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);opacity:.55}
+.lit .dest .client b{background:var(--cyan-deep);color:var(--paper);box-shadow:none;opacity:1}
+.go{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.go .sec{color:var(--paper);background:var(--scrim);padding:12px 16px;border-radius:12px;text-decoration:none;font-size:16px}
+.go .sec:hover{background:var(--ink);color:var(--paper)}
+.fields.blank .box{background:var(--paper);color:var(--ink-3);font-family:var(--f-text);min-height:40px}
+.mute-btn{margin-top:20px;background:var(--line);color:var(--ink-3);text-align:center;padding:10px;font-weight:500}
+.btn.ghost{background:transparent;color:var(--kc-blue-ink);box-shadow:inset 0 0 0 2px var(--kc-blue-ink)}
+.btn.ghost:hover{background:var(--kc-blue-ink);color:var(--paper)}
 
 /* news, problem */
 .news{background:var(--night);color:var(--on-night)}
@@ -133,8 +149,8 @@ code,.mono{font-family:var(--f-mono)}
 .node .who{font-family:var(--f-mono);font-size:14px;color:var(--ink-3);margin-top:4px}
 .node h3{font-size:24px}
 .node p{font-size:16px;color:var(--ink-2);margin-top:8px}
-.node.kc{border:0;border-top:4px solid var(--kc-rule);box-shadow:0 10px 30px var(--shadow-soft)}
-.node.done{border-color:var(--cyan-deep);border-width:2px}
+.node.kc{border-top:4px solid var(--kc-rule)}
+.node.done{border-top:4px solid var(--cyan-deep)}
 .hop{position:relative;height:2px;background:var(--ink)}
 .hop::after{content:"";position:absolute;right:-1px;top:-5px;border:6px solid transparent;border-left:9px solid var(--ink);border-right:0}
 .hop.back{background:var(--cyan-deep)}
@@ -173,27 +189,40 @@ code,.mono{font-family:var(--f-mono)}
 .or{margin-top:22px;font-size:14px;color:var(--ink-3);text-align:center}
 .idps{margin-top:10px;display:grid;gap:8px}
 .idps div{border:1px solid var(--line);padding:8px 12px;font-size:15px;text-align:center}
-.underneath{margin-top:72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:48px;border-top:1px solid var(--line);padding-top:28px}
-.underneath h3{font-family:var(--f-text);font-size:17px;font-weight:700}
-.underneath p{font-size:16px;color:var(--ink-2);margin-top:4px}
-.real{margin-top:72px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
-.real figure{margin:0}
-.real img{border:1px solid var(--line)}
-figcaption{font-size:15px;color:var(--ink-3);margin-top:10px}
-.real .diagrams{display:grid;gap:28px}
+.sources{margin-top:120px}
+.sources .sub{font-size:36px;font-weight:700;max-width:22ch}
+.sources .lede2{margin-top:12px;color:var(--ink-2);max-width:56ch}
+.src-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) 340px minmax(0,.8fr) minmax(0,1fr);align-items:center;margin-top:48px}
+.srcs{list-style:none;margin:0;padding:0;display:grid;gap:40px}
+.srcs.l{justify-items:end}
+.srcs.r{justify-items:start}
+.srcs b{display:inline-block;font-family:var(--f-mono);font-weight:500;font-size:15px;background:var(--scrim);color:var(--paper);padding:8px 14px;border-radius:999px}
+.src-stage .wires{height:260px}
+.src-stage .wires path{stroke-dasharray:none;stroke:var(--cyan-deep);opacity:1;stroke-width:2.5}
+.mini{width:100%;padding:24px 24px 20px}
+.mini h3{font-size:22px;font-weight:700}
+.mini .fields{margin-top:14px;gap:8px}
+.cap2{display:grid;grid-template-columns:minmax(0,1fr) 340px minmax(0,1fr);gap:48px;margin-top:28px}
+.cap2 h3{font-family:var(--f-text);font-size:17px;font-weight:700}
+.cap2 p{font-size:16px;color:var(--ink-2);margin-top:4px}
+.cap2 .r{grid-column:3}
+.band{margin-top:96px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px;border-top:2px solid var(--ink);padding-top:24px}
+.band h3{font-family:var(--f-text);font-size:17px;font-weight:700}
+.band p{font-size:16px;color:var(--ink-2);margin-top:4px}
+.band .lead h3{color:var(--cyan-ink)}
+.badges{margin-top:12px;height:76px;width:auto}
 
 /* consoles */
 .consoles{padding:112px 0}
-.consoles .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px}
+.consoles .txt{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:start}
 .consoles h2{font-size:44px;font-weight:700;max-width:16ch}
-.consoles .txt p{margin-top:14px;color:var(--ink-2);max-width:40ch}
-.consoles figure{margin:0}
-.consoles img{box-shadow:0 10px 30px var(--shadow-soft)}
-.consoles .wrap{row-gap:48px;align-items:start}
-.consoles .txt{grid-column:1 / -1;grid-row:1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:end}
-.consoles .txt p:first-of-type{margin-top:0}
-.consoles .admin{grid-column:1;grid-row:2}
-.consoles .account{grid-column:2;grid-row:2;margin-top:96px}
+.consoles .txt p{color:var(--ink-2);max-width:42ch}
+.consoles .txt p+p{margin-top:14px}
+.consoles .txt > div{padding-top:10px}
+.screens{margin-top:56px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:start}
+.screens figure{margin:0}
+.screens img{box-shadow:0 10px 30px var(--shadow-soft)}
+.screens .side{display:grid;gap:40px}
 
 /* the peak: 13k clients, one sign-in page */
 .peak{padding:120px 0 140px;color:var(--ink)}
@@ -205,21 +234,31 @@ figcaption{font-size:15px;color:var(--ink-3);margin-top:10px}
 .peak .count svg{width:100%;height:auto;display:block}
 .peak .legend{display:flex;justify-content:space-between;font-size:15px;background:var(--scrim);color:var(--paper);padding:6px 12px;margin-top:0}
 .funnel{display:block;width:100%;height:150px}
+.funnel path{fill:none;stroke:var(--cyan-deep);stroke-width:3;vector-effect:non-scaling-stroke}
+.count text{font-family:var(--f-mono);font-size:20px;fill:var(--paper)}
+.count .tag{fill:var(--ink)}
+.count .one{fill:var(--cyan-light);stroke:var(--paper);stroke-width:2}
+.peak .card .realm img{height:40px;width:40px}
 .peak .card{margin:0 auto;width:var(--card-w)}
 .peak blockquote{margin:0;font-family:var(--f-display);font-size:28px;line-height:1.25;font-weight:500}
 .peak cite{display:flex;align-items:center;gap:12px;font-style:normal;margin-top:20px;font-size:16px;color:var(--ink-2)}
-.peak cite img{height:48px;width:48px}
 
 /* who runs it */
 .proof{padding:var(--s3) 0 var(--s4)}
 .proof h2{font-size:36px;font-weight:700;max-width:24ch}
-.users{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px 48px}
+.proof .hd{display:flex;justify-content:space-between;align-items:end;gap:48px;flex-wrap:wrap}
+.users{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:56px 40px}
+.users li{grid-column:span 2}
+.users li.big{grid-column:span 5}
+.users li.big p{font-size:20px;color:var(--ink);font-family:var(--f-display);font-weight:500;max-width:30ch}
+.users li.big .mark{height:72px}
+.users li.big .mark img{max-height:68px;max-width:220px}
 .users li{display:flex;flex-direction:column;gap:14px}
 .users .mark{height:56px;display:flex;align-items:center}
 .users .mark img{max-height:52px;max-width:170px;width:auto}
 .users p{font-size:15px;color:var(--ink-2)}
 .users a{font-size:15px}
-.free{margin-top:72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;border-top:1px solid var(--line);padding-top:28px}
+.free{margin-top:72px;border-top:1px solid var(--line);padding-top:24px}
 .free h3{font-size:22px}
 .free p{color:var(--ink-2);margin-top:6px;font-size:17px}
 .free img{height:36px;width:auto;margin-top:14px}
@@ -245,14 +284,16 @@ footer .legal p+p{margin-top:8px}
 @media (prefers-reduced-motion:no-preference){
   .js .ending:not(.lit) .client b{background:var(--scrim)}
   .ending .client b{transition:background-color .4s ease}
-  .ending .wires path{transition:stroke .4s ease, opacity .4s ease}
+  .ending .wires path,.ending .back path{transition:stroke .4s ease, opacity .4s ease}
+  .ending .back path,.ending .dest b{transition-delay:1s}
   .ending .client:nth-child(2) b{transition-delay:.35s}
   .ending .client:nth-child(3) b{transition-delay:.7s}
 }
 
 /* phone */
 @media (max-width:1100px){
-  .stage{grid-template-columns:170px minmax(0,1fr) var(--card-w) 24px}
+  .stage{grid-template-columns:150px minmax(0,1fr) 440px minmax(0,1fr) 150px}
+  .src-stage{grid-template-columns:minmax(0,1fr) 60px 300px 60px minmax(0,1fr)}
   .board{grid-template-columns:minmax(0,1fr) 400px minmax(0,1fr)}
 }
 @media (max-width:900px){
@@ -271,8 +312,21 @@ footer .legal p+p{margin-top:8px}
   .stage .url{display:block;font-size:11.5px;margin:0 0 10px}
   .stage .clients{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
   .client{flex-direction:row;align-items:center;gap:0}
+  .src-stage{grid-template-columns:minmax(0,1fr);gap:16px}
+  .src-stage .wires{display:none}
+  .srcs{display:flex;flex-wrap:wrap;gap:8px}
+  .srcs b{font-size:13px;padding:4px 10px}
+  .cap2,.band{grid-template-columns:minmax(0,1fr);gap:20px}
+  .cap2 .r{grid-column:1}
+  .sources{margin-top:72px}
+  .sources .sub{font-size:28px}
+  .screens{grid-template-columns:minmax(0,1fr);gap:32px}
+  .users li,.users li.big{grid-column:span 5}
+  .users{grid-template-columns:repeat(10,minmax(0,1fr))}
   .client b{font-size:12.5px;padding:4px 10px}
-  .client span{display:none!important}
+  .client span{font-size:12px;padding:1px 8px;margin-left:4px}
+  .stage .back,.stage .dest{display:none}
+  .go{margin-top:16px}
   .stage .wires{display:none}
   .card{padding:26px 20px 22px}
   .fld .box{padding:5px 10px}
@@ -282,7 +336,7 @@ footer .legal p+p{margin-top:8px}
   .fields{margin-top:16px;gap:8px}
   .news .wrap{grid-template-columns:minmax(0,1fr);gap:16px}
   .problem{padding:88px 0 40px}
-  .problem .wrap,.redirect .head,.sso,.consoles .wrap,.free,footer .wrap,.real{grid-template-columns:minmax(0,1fr);gap:28px}
+  .problem .wrap,.redirect .head,.sso,.consoles .txt,footer .wrap{grid-template-columns:minmax(0,1fr);gap:28px}
   .problem h2{font-size:42px}
   .redirect{padding:40px 0 96px}
   .redirect h2,.consoles h2{font-size:32px}
@@ -298,10 +352,8 @@ footer .legal p+p{margin-top:8px}
   .notes.l .note,.notes.r .note{padding:0 0 0 24px;text-align:left}
   .notes.l .note p{margin-left:0}
   .notes.l .note::after,.notes.r .note::before{left:0;right:auto;width:12px}
-  .underneath,.users{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+  .users{gap:32px 20px}
   .consoles{padding:96px 0}
-  .consoles .admin,.consoles .txt,.consoles .account{grid-column:1;grid-row:auto;margin-top:0}
-  .consoles .txt{grid-template-columns:minmax(0,1fr);gap:16px}
   .peak{padding:72px 0 88px}
   .peak h2{font-size:36px}
   .peak h2 span{white-space:nowrap}
@@ -313,7 +365,7 @@ footer .legal p+p{margin-top:8px}
   .peak blockquote{font-size:22px}
 }
 @media (max-width:520px){
-  .underneath,.users{grid-template-columns:minmax(0,1fr)}
+  .users li,.users li.big{grid-column:1 / -1}
 }
 </style>
 </head>
@@ -333,7 +385,7 @@ footer .legal p+p{margin-top:8px}
     </nav>
     <div class="right">
       <a class="stars" href="https://github.com/keycloak/keycloak"><img src="assets/stars-large.svg" alt="GitHub stars: 38.3k" width="163" height="24"></a>
-      <a class="btn small" href="https://www.keycloak.org/guides#getting-started">Get started</a>
+      <a class="btn small ghost" href="https://www.keycloak.org/guides#getting-started">Get started</a>
       <details class="menu">
         <summary aria-label="Menu">Menu</summary>
         <ul>
@@ -364,14 +416,15 @@ footer .legal p+p{margin-top:8px}
       <div class="realm"><img src="assets/icon.svg" alt="" width="29" height="26">Open source identity and access management</div>
       <h1 id="h-open">One sign-in page for every app you build.</h1>
       <p class="lede">Your applications send users to Keycloak. It signs them in and sends them back. No login forms, no password tables in your code.</p>
-      <div class="fields" aria-hidden="true">
-        <div class="fld"><div class="lab">Username or email</div><div class="box">myuser</div></div>
-        <div class="fld"><div class="lab">Password</div><div class="box">••••••••••</div></div>
+      <div class="fields blank" aria-hidden="true">
+        <div class="fld"><div class="lab">Username or email</div><div class="box"></div></div>
+        <div class="fld"><div class="lab">Password</div><div class="box"></div></div>
       </div>
-      <p class="example">Example</p>
-      <div class="act"><a class="btn" href="https://www.keycloak.org/guides#getting-started">Get started</a></div>
-      <p class="alt"><a href="https://www.keycloak.org/downloads">Download 26.8.2</a><a href="https://www.keycloak.org/documentation">Read the docs</a></p>
+      <div class="mute-btn" aria-hidden="true">Sign In</div>
     </div>
+    <svg class="back" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150 L100 150"/></svg>
+    <ul class="dest" aria-hidden="true"><li class="client"><b>webshop</b><span class="wait">back, waiting</span><span class="ok">back, signed in</span></li></ul>
+    <div class="go"><a class="btn" href="https://www.keycloak.org/guides#getting-started">Get started</a><a class="sec" href="https://www.keycloak.org/downloads">Download 26.8.2</a><a class="sec" href="https://www.keycloak.org/documentation">Read the docs</a></div>
   </div>
 </section>
 
@@ -422,7 +475,7 @@ footer .legal p+p{margin-top:8px}
     </div>
     <div class="board">
       <ul class="notes l">
-        <li class="note"><h3><span class="n">1</span>Standard protocols</h3><p>OpenID Connect, OAuth 2.0 and SAML 2.0. The address your apps redirect to is a standard endpoint.</p></li>
+        <li class="note"><h3><span class="n">1</span>Standard protocols</h3><p>OpenID Connect, OAuth 2.0 and SAML 2.0. The address your apps redirect to is a standard endpoint.</p><img class="badges" src="assets/dia-protocols.png" alt="OpenID Certified, SAML (xml.org) and OAuth 2 marks" width="397" height="150"></li>
         <li class="note"><h3><span class="n">2</span>LDAP and Active Directory</h3><p>The username can come from the directory you already run, or from your own provider for users kept elsewhere.</p></li>
         <li class="note"><h3><span class="n">3</span>Password policies</h3><p>Length, history, expiry and more, set per realm, with two-factor authentication on top.</p></li>
       </ul>
@@ -441,24 +494,32 @@ footer .legal p+p{margin-top:8px}
       </div>
       <ul class="notes r">
         <li class="note"><h3><span class="n">4</span>Single sign-on</h3><p>One sign-in for every application in the realm, and one sign-out for all of them.</p></li>
-        <li class="note"><h3><span class="n">5</span>Social login and identity brokering</h3><p>Pick a social network in the admin console, or broker to any OpenID Connect or SAML 2.0 identity provider. No code or changes to your application.</p></li>
+        <li class="note"><h3><span class="n">5</span>Social login, brokering</h3><p>Pick a social network in the admin console, or broker to any OpenID Connect or SAML 2.0 identity provider. No code or changes to your application.</p></li>
         <li class="note"><h3><span class="n">6</span>Themes</h3><p>The page is yours to restyle: its look and feel, its emails, its account pages.</p></li>
       </ul>
     </div>
-    <div class="underneath">
-      <div><h3>Authorization services</h3><p>When roles aren’t enough, define fine-grained permissions for all your services from the admin console.</p></div>
-      <div><h3>Adapters and client libraries</h3><p>Secure applications and services with standard libraries, plus admin and authorization clients.</p></div>
-      <div><h3>Clustering, high performance</h3><p>Lightweight, fast and scalable. Run several instances for scale and availability.</p></div>
-      <div><h3>Extensible</h3><p>Customise through code: providers for storage, authentication flows and more.</p></div>
-      <div><h3>Centralized management</h3><p>An admin console for administrators and an account console for users.</p></div>
-      <div><h3>Realms</h3><p>Each realm is a tenant: its own applications, users and settings, isolated from the rest.</p></div>
-    </div>
-    <div class="real">
-      <figure><img src="assets/screen-login.png" alt="Keycloak's sign-in page as it ships, in a browser at localhost:8080/realms/master" width="811" height="496"><figcaption>The sign-in page as it ships, before you theme it.</figcaption></figure>
-      <div class="diagrams">
-        <figure><img src="assets/dia-identity-brokering.png" alt="Keycloak brokering to Google, GitHub and Facebook sign-in, and to OpenID Connect, SAML 2.0 and Kerberos providers" width="1037" height="381"><figcaption>Identity brokering: social networks, and OpenID Connect, SAML 2.0 or Kerberos providers.</figcaption></figure>
-        <figure><img src="assets/dia-user-fed.png" alt="Keycloak connected to LDAP and Active Directory user stores" width="1010" height="411"><figcaption>User federation: connect the user directory you already have.</figcaption></figure>
+    <div class="sources">
+      <h3 class="sub">The users can come from anywhere. They all arrive at one page.</h3>
+      <p class="lede2">Connect the directory you already run on one side and the identity providers your users already have on the other. Your app still sees one sign-in.</p>
+      <div class="src-stage" aria-hidden="true">
+        <ul class="srcs l"><li><b>Active Directory</b></li><li><b>LDAP</b></li><li><b>Your own user store</b></li></ul>
+        <svg class="wires" viewBox="0 0 100 300" preserveAspectRatio="none"><path d="M0 40 C55 40 45 150 100 150"/><path d="M0 150 L100 150"/><path d="M0 260 C55 260 45 150 100 150"/></svg>
+        <div class="card mini"><div class="realm"><img src="assets/icon.svg" alt="" width="29" height="26">myrealm</div><h3>Sign in to your account</h3><div class="fields blank"><div class="fld"><div class="lab">Username or email</div><div class="box"></div></div></div><p class="or">Or sign in with</p></div>
+        <svg class="wires" viewBox="0 0 100 300" preserveAspectRatio="none"><path d="M100 30 C45 30 55 150 0 150"/><path d="M100 115 C60 115 50 150 0 150"/><path d="M100 190 C60 190 50 150 0 150"/><path d="M100 275 C45 275 55 150 0 150"/></svg>
+        <ul class="srcs r"><li><b>GitHub</b></li><li><b>Google</b></li><li><b>Company SAML IdP</b></li><li><b>Kerberos</b></li></ul>
       </div>
+      <div class="cap2">
+        <div><h3>User federation</h3><p>Built-in LDAP and Active Directory, or your own provider for users kept in a relational database or elsewhere.</p></div>
+        <div class="r"><h3>Identity brokering and social login</h3><p>Any OpenID Connect or SAML 2.0 identity provider, Kerberos, or a social network picked in the admin console.</p></div>
+      </div>
+    </div>
+    <div class="band">
+      <div class="lead"><h3>Realms</h3><p>Each realm is a tenant: its own applications, users and sign-in page, isolated from the rest.</p></div>
+      <div><h3>Authorization services</h3><p>When roles aren’t enough, fine-grained permissions for all your services.</p></div>
+      <div><h3>Adapters and client libraries</h3><p>Secure applications and services, plus admin and authorization clients.</p></div>
+      <div><h3>Clustering, high performance</h3><p>Lightweight, fast and scalable. Several instances for scale and availability.</p></div>
+      <div><h3>Extensible</h3><p>Customise through code: providers for storage, authentication flows and more.</p></div>
+      <div><h3>Centralized management</h3><p>An admin console for administrators, an account console for users.</p></div>
     </div>
   </div>
 </section>
@@ -466,13 +527,18 @@ footer .legal p+p{margin-top:8px}
 <!-- 5. Because of that: who runs it -->
 <section class="consoles" aria-labelledby="h-consoles">
   <div class="wrap">
-    <figure class="admin"><img src="assets/screen-admin.png" alt="Keycloak admin console showing realm settings for the master realm" width="920" height="433"><figcaption>Admin console: realms, clients, users, identity providers, federation and authorization policies.</figcaption></figure>
     <div class="txt">
       <h2 id="h-consoles">Your admins run it from one console. Your users look after themselves.</h2>
       <div><p>Administrators manage every aspect of the server, enable and disable features, and manage users, permissions and sessions.</p>
       <p>Users update their profile, change passwords, set up two-factor authentication, see their sessions and link other accounts.</p></div>
     </div>
-    <figure class="account"><img src="assets/screen-account.png" alt="Keycloak account console where a user manages their own account" width="896" height="413"><figcaption>Account console, for the people who sign in.</figcaption></figure>
+    <div class="screens">
+      <figure><img src="assets/screen-admin.png" alt="Keycloak admin console showing realm settings for the master realm" width="920" height="433"><figcaption>Admin console: realms, clients, users, identity providers, federation and authorization policies.</figcaption></figure>
+      <div class="side">
+        <figure><img src="assets/screen-login.png" alt="Keycloak's sign-in page as it ships, in a browser at localhost:8080/realms/master" width="811" height="496"><figcaption>The sign-in page as it ships, before you theme it.</figcaption></figure>
+        <figure><img src="assets/screen-account.png" alt="Keycloak account console where a user manages their own account" width="896" height="413"><figcaption>Account console, for the people who sign in.</figcaption></figure>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -481,17 +547,20 @@ footer .legal p+p{margin-top:8px}
   <div class="wrap">
     <div class="say"><h2 id="h-peak"><span>13k clients.</span><span>One sign-in page.</span></h2></div>
     <figure class="count" style="margin:48px 0 0">
-      <svg viewBox="0 0 1000 325" role="img" aria-label="13,000 small squares, one for each client application at CERN">
-        <defs><pattern id="c" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#008aaa"/></pattern></defs>
-        <rect width="1000" height="325" fill="url(#c)"/>
+      <svg viewBox="0 0 1170 900" role="img" aria-label="13,000 squares, one for each client application at CERN">
+        <defs><pattern id="c" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#008aaa"/></pattern></defs>
+        <rect width="1170" height="900" fill="url(#c)"/>
+        <rect class="one" x="576" y="441" width="7" height="7"/>
+        <rect class="tag" x="596" y="428" width="212" height="34" rx="17"/>
+        <text x="612" y="451">one application</text>
       </svg>
       <figcaption class="legend"><span>Each square is one application at CERN: 13,000 of them</span><span>300k users</span></figcaption>
     </figure>
-    <svg class="funnel" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 1000,0 670,150 330,150" fill="#008aaa" opacity=".55"/></svg>
+    <svg class="funnel" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 C0 90 500 60 500 150"/><path d="M500 0 L500 150"/><path d="M1000 0 C1000 90 500 60 500 150"/></svg>
     <div class="card">
-      <div class="realm"><img src="assets/icon.svg" alt="" width="29" height="26">CERN</div>
+      <div class="realm"><img src="assets/logos/cern.svg" alt="" width="40" height="40">CERN</div>
       <blockquote>“Single Sign-On is a core service at CERN with 300k users and 13k clients.”</blockquote>
-      <cite><img src="assets/logos/cern.svg" alt="CERN" width="48" height="48"><span>CERN, the world’s largest particle physics laboratory. <a href="https://auth.docs.cern.ch/documents/why-keycloak/">Why CERN chose Keycloak</a></span></cite>
+      <cite><span>CERN, the world’s largest particle physics laboratory. <a href="https://auth.docs.cern.ch/documents/why-keycloak/">Why CERN chose Keycloak</a></span></cite>
     </div>
   </div>
 </section>
@@ -499,21 +568,17 @@ footer .legal p+p{margin-top:8px}
 <!-- 6b. proof tail -->
 <section class="proof" aria-labelledby="h-proof">
   <div class="wrap">
-    <h2 id="h-proof">Governments, banks and retailers send their users through it too.</h2>
+    <div class="hd"><h2 id="h-proof">Governments, banks and retailers send their users through it too.</h2><a href="https://www.keycloak.org/case-studies">All case studies</a></div>
     <ul class="users">
-      <li><div class="mark"><img src="assets/logos/brz.svg" alt="BRZ"></div><p>Austrian Business Service Portal: 2+ million users and 130+ public services.</p><a href="https://www.cncf.io/case-studies/brz-migrated-the-austrian-business-service-portal-with-2m-users-to-keycloak/">Read the case study</a></li>
-      <li><div class="mark"><img src="assets/logos/hitachi.jpg" alt="Hitachi"></div><p>API management for Japanese banks, with Financial-grade API security.</p><a href="https://www.cncf.io/case-studies/hitachi-ltd">Read the case study</a></li>
+      <li class="big"><div class="mark"><img src="assets/logos/brz.svg" alt="BRZ"></div><p>Austrian Business Service Portal: 2+ million users and 130+ public services.</p><a href="https://www.cncf.io/case-studies/brz-migrated-the-austrian-business-service-portal-with-2m-users-to-keycloak/">Read the case study</a></li>
+      <li class="big"><div class="mark"><img src="assets/logos/hitachi.jpg" alt="Hitachi"></div><p>API management for Japanese banks, with Financial-grade API security.</p><a href="https://www.cncf.io/case-studies/hitachi-ltd">Read the case study</a></li>
       <li><div class="mark"><img src="assets/logos/infosys.svg" alt="Infosys"></div><p>A Japanese pharmaceutical company onboarded 200,000+ users in four years.</p><a href="https://www.cncf.io/case-studies/infosys-ltd-client-5/">Read the case study</a></li>
       <li><div class="mark"><img src="assets/logos/gsma.svg" alt="GSMA"></div><p>An Open Gateway sandbox that saves around five months of development time a year.</p><a href="https://www.cncf.io/case-studies/gsma/">Read the case study</a></li>
       <li><div class="mark"><img src="assets/logos/breuninger.svg" alt="Breuninger"></div><p>Strong authentication for all staff of a major German fashion retailer.</p><a href="https://www.keycloak.org/case-studies">Read the case study</a></li>
       <li><div class="mark"><img src="assets/logos/iftm.png" alt="IFTM"></div><p>Single sign-on across a Brazilian federal institute, integrated with Gov.br.</p><a href="https://www.cncf.io/case-studies/iftm/">Read the case study</a></li>
       <li><div class="mark"><img src="assets/logos/opentalk.jpg" alt="OpenTalk"></div><p>Compliant user authentication for a videoconferencing service.</p><a href="https://www.cncf.io/case-studies/opentalk">Read the case study</a></li>
-      <li><div class="mark"></div><p>Running Keycloak in production? Add your story to the list.</p><a href="https://www.keycloak.org/case-studies">All case studies</a></li>
     </ul>
-    <div class="free">
-      <div><h3>Free to run, free to change</h3><p>Keycloak is open source under the Apache License 2.0. Run it on your own machines, on Kubernetes or OpenShift with the Operator.</p></div>
-      <div><h3>Built in the open</h3><p>Keycloak is a Cloud Native Computing Foundation incubation project, with 38.3k stars on GitHub.</p><img src="assets/cncf_logo.png" alt="Cloud Native Computing Foundation" width="300" height="48"></div>
-    </div>
+    <div class="free"><p>Open source under the Apache License 2.0. Run it on your own machines, or on Kubernetes and OpenShift with the Operator.</p></div>
   </div>
 </section>
 
@@ -527,6 +592,8 @@ footer .legal p+p{margin-top:8px}
       <li class="client"><b>payroll-api</b><span class="wait">redirecting…</span><span class="ok">signed in</span></li>
     </ul>
     <svg class="wires" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 C55 22 45 150 100 150"/><path d="M0 150 L100 150"/><path d="M0 278 C55 278 45 150 100 150"/></svg>
+    <svg class="back" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150 L100 150"/></svg>
+    <ul class="dest" aria-hidden="true"><li class="client"><b>webshop</b><span class="wait">back, waiting</span><span class="ok">back, signed in</span></li></ul>
     <div class="card">
       <div class="realm"><img src="assets/icon.svg" alt="" width="29" height="26">myrealm</div>
       <h2 id="h-end">Run your own in one command.</h2>

@@ -23,17 +23,13 @@ One sign-in page for every app you build.
 Your applications send users to Keycloak. It signs them in and sends them back. No login forms, no password tables in your code.
 
 Username or email
-myuser
 Password
-••••••••••
-
-Example
-
+Sign In
+webshop
+back, waiting
 Get started
-
 Download 26.8.2
 Read the docs
-
 News
 08 Dec
 Keycloak Node.js Adapter End-of-Life
@@ -116,7 +112,7 @@ Example
 
 One sign-in for every application in the realm, and one sign-out for all of them.
 
-5Social login and identity brokering
+5Social login, brokering
 
 Pick a social network in the admin console, or broker to any OpenID Connect or SAML 2.0 identity provider. No code or changes to your application.
 
@@ -124,17 +120,46 @@ Pick a social network in the admin console, or broker to any OpenID Connect or S
 
 The page is yours to restyle: its look and feel, its emails, its account pages.
 
+The users can come from anywhere. They all arrive at one page.
+
+Connect the directory you already run on one side and the identity providers your users already have on the other. Your app still sees one sign-in.
+
+Active Directory
+LDAP
+Your own user store
+myrealm
+Sign in to your account
+Username or email
+
+Or sign in with
+
+GitHub
+Google
+Company SAML IdP
+Kerberos
+User federation
+
+Built-in LDAP and Active Directory, or your own provider for users kept in a relational database or elsewhere.
+
+Identity brokering and social login
+
+Any OpenID Connect or SAML 2.0 identity provider, Kerberos, or a social network picked in the admin console.
+
+Realms
+
+Each realm is a tenant: its own applications, users and sign-in page, isolated from the rest.
+
 Authorization services
 
-When roles aren’t enough, define fine-grained permissions for all your services from the admin console.
+When roles aren’t enough, fine-grained permissions for all your services.
 
 Adapters and client libraries
 
-Secure applications and services with standard libraries, plus admin and authorization clients.
+Secure applications and services, plus admin and authorization clients.
 
 Clustering, high performance
 
-Lightweight, fast and scalable. Run several instances for scale and availability.
+Lightweight, fast and scalable. Several instances for scale and availability.
 
 Extensible
 
@@ -142,31 +167,27 @@ Customise through code: providers for storage, authentication flows and more.
 
 Centralized management
 
-An admin console for administrators and an account console for users.
+An admin console for administrators, an account console for users.
 
-Realms
-
-Each realm is a tenant: its own applications, users and settings, isolated from the rest.
-
-The sign-in page as it ships, before you theme it.
-Identity brokering: social networks, and OpenID Connect, SAML 2.0 or Kerberos providers.
-User federation: connect the user directory you already have.
-Admin console: realms, clients, users, identity providers, federation and authorization policies.
 Your admins run it from one console. Your users look after themselves.
 
 Administrators manage every aspect of the server, enable and disable features, and manage users, permissions and sessions.
 
 Users update their profile, change passwords, set up two-factor authentication, see their sessions and link other accounts.
 
+Admin console: realms, clients, users, identity providers, federation and authorization policies.
+The sign-in page as it ships, before you theme it.
 Account console, for the people who sign in.
 13k clients.
 One sign-in page.
+one application
 Each square is one application at CERN: 13,000 of them
 300k users
 CERN
 “Single Sign-On is a core service at CERN with 300k users and 13k clients.”
 CERN, the world’s largest particle physics laboratory. Why CERN chose Keycloak
 Governments, banks and retailers send their users through it too.
+All case studies
 
 Austrian Business Service Portal: 2+ million users and 130+ public services.
 
@@ -196,16 +217,7 @@ Compliant user authentication for a videoconferencing service.
 
 Read the case study
 
-Running Keycloak in production? Add your story to the list.
-
-All case studies
-Free to run, free to change
-
-Keycloak is open source under the Apache License 2.0. Run it on your own machines, on Kubernetes or OpenShift with the Operator.
-
-Built in the open
-
-Keycloak is a Cloud Native Computing Foundation incubation project, with 38.3k stars on GitHub.
+Open source under the Apache License 2.0. Run it on your own machines, or on Kubernetes and OpenShift with the Operator.
 
 localhost:8080/realms/myrealm/account
 
@@ -215,6 +227,8 @@ intranet
 signed in
 payroll-api
 signed in
+webshop
+back, signed in
 myrealm
 Run your own in one command.
 docker run -p 127.0.0.1:8080:8080 -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin quay.io/keycloak/keycloak:26.8.2 start-dev
