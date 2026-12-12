@@ -14,7 +14,8 @@
 :root{
   --navy:#00033e; --night:#000126; --blue:#0131ff; --blue-soft:#9ab7f0; --purple:#9921fe; --orange:#ff6217;
   --paper:#fbfbfa; --stone:#ece8e4; --ink:#1e1e1e; --ink-2:#383838; --grey:#ababab; --white:#fffefa; --rule-dark:rgba(255,254,250,.12); --rule-light:rgba(30,30,30,.14);
-  --shadow-text:rgba(255,254,250,.2);
+  --shadow-text:rgba(255,254,250,.36);
+  --caption-dark:rgba(255,254,250,.62);
   --f-display:"Newsreader", "SeasonMix", Georgia, serif;
   --f-body:"Hanken Grotesk", "Aeonik", "Helvetica Neue", Arial, sans-serif;
   --f-mono:"DM Mono", "Aeonik Mono", ui-monospace, monospace;
@@ -94,7 +95,7 @@ h1,h2,h3{text-wrap:balance;font-family:var(--f-display);font-weight:300;letter-s
 
 /* ---------- the directory (the signature object) ---------- */
 .dir{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}
-.dir caption{caption-side:top;text-align:left;font-size:13px;color:var(--shadow-text);padding:0 0 10px}
+.dir caption{caption-side:top;text-align:left;font-size:13px;color:var(--caption-dark);padding:0 0 10px}
 .dir th{font:500 13px/1.2 var(--f-body);text-align:left;padding:0 14px 10px;color:var(--c1);border-bottom:1px solid var(--rule-dark)}
 .dir td{height:var(--row);padding:0 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
 .dir col.c-id{width:24%}.dir col.c-kind{width:12%}.dir col.c-own{width:20%}.dir col.c-reach{width:22%}.dir col.c-do{width:22%}
@@ -122,24 +123,25 @@ tr.lit .glyph{color:var(--blue-soft)}
 .open .rail a:first-child{color:var(--white)}
 
 /* ---------- 2. every day ---------- */
-.see{background:var(--navy);color:var(--white);padding:110px 0 120px;position:relative}
+.see{background:var(--navy);color:var(--white);padding:110px 0 72px;position:relative}
 .see .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
 .see h2{font-size:clamp(36px,4.6vw,64px);line-height:1.04;max-width:16ch}
 .see .say{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end}
 .see .say p{margin:0;color:var(--c13);max-width:42ch}
 .field{position:relative;width:100%;max-width:1200px;aspect-ratio:1200/500;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2'%3E%3Crect width='1' height='1' fill='%239ab7f0' fill-opacity='.42'/%3E%3C/svg%3E");background-size:2px 2px;image-rendering:pixelated;}
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2'%3E%3Crect width='1' height='1' fill='%239ab7f0' fill-opacity='.95'/%3E%3C/svg%3E");background-size:2px 2px;image-rendering:pixelated;}
 .field .now{position:absolute;left:0;top:0;width:30px;height:2px;
-  background:repeating-linear-gradient(90deg,var(--white) 0 1.4px,transparent 1.4px 2px);box-shadow:0 0 0 6px var(--c14),0 0 14px 4px var(--c15)}
-.field .now-tag{position:absolute;left:0;top:-30px;font-size:14px;font-weight:500;color:var(--white)}
-.field .now-tag::before{content:"";position:absolute;left:0;top:22px;width:1px;height:6px;background:var(--white)}
-.field .then{position:absolute;right:24px;bottom:20px;font:300 clamp(28px,3.4vw,48px)/1 var(--f-display);color:var(--white);text-align:right}
+  background:repeating-linear-gradient(90deg,var(--white) 0 1.4px,transparent 1.4px 2px);box-shadow:0 0 0 3px var(--navy),0 0 0 4px var(--white)}
+.field .now-tag{position:absolute;left:44px;top:-6px;padding:12px 16px 14px;background:var(--navy);font:400 13px/1.7 var(--f-mono);color:var(--white);border-left:1px solid var(--white)}
+.field .now-tag b{display:block;font:500 14px/1.4 var(--f-body);margin-bottom:4px}
+.field .now-tag::before{content:"";position:absolute;left:-44px;top:6px;width:44px;height:1px;background:var(--white)}
+.field .then{position:absolute;right:0;bottom:0;padding:16px 20px;background:var(--navy);font:300 clamp(28px,3.4vw,48px)/1 var(--f-display);color:var(--white);text-align:right}
 .field .then small{display:block;font:400 14px var(--f-body);color:var(--c16);margin-top:8px}
 .field-cap{display:flex;justify-content:space-between;gap:24px;font-size:13px;color:var(--c1);margin-top:12px}
 .field-cap q{quotes:"\201C" "\201D"}
 
 /* ---------- 3. four questions ---------- */
-.four{background:linear-gradient(180deg,var(--navy),var(--c17) 70%,var(--c18));color:var(--white);padding:110px 0 120px}
+.four{background:linear-gradient(180deg,var(--navy),var(--c17) 70%,var(--c18));color:var(--white);padding:96px 0 64px}
 .four .head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end;margin-bottom:56px}
 .four h2{font-size:clamp(34px,4.2vw,58px);line-height:1.05}
 .four .bp{display:flex;align-items:center;gap:18px;font-size:14px;color:var(--c13)}
@@ -147,6 +149,10 @@ tr.lit .glyph{color:var(--blue-soft)}
 .four .dir th{color:var(--white);font-size:14px;vertical-align:bottom;white-space:normal}
 .four .dir th span{display:block;font:400 13px/1.4 var(--f-body);color:var(--c19);margin-top:6px}
 .four .dir th b{font-weight:500;color:var(--blue-soft)}
+.four .notes{margin:28px 0 0;max-width:72ch;font-size:15px;color:var(--c13)}
+.four .notes a{color:var(--white)}
+.dir .k a{text-decoration:underline;text-decoration-color:var(--rule-dark);text-underline-offset:4px}
+.glyph.q{clip-path:none;width:9px;height:9px}
 .kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:56px;border-top:1px solid var(--rule-dark);padding-top:24px}
 .kinds a{text-decoration:none;display:block}
 .kinds strong{display:block;font:300 26px/1.2 var(--f-display);margin-bottom:6px}
@@ -157,7 +163,7 @@ tr.lit .glyph{color:var(--blue-soft)}
 .kinds .k-ico.w{border-radius:50%}
 
 /* ---------- 4. turn: what are they doing ---------- */
-.doing{background:linear-gradient(180deg,var(--c18) 0,var(--c21) 34%,var(--c22) 62%,var(--paper) 100%);color:var(--ink);padding:120px 0 130px}
+.doing{background:linear-gradient(180deg,var(--c18) 0,var(--c21) 34%,var(--c22) 62%,var(--paper) 100%);color:var(--ink);padding:72px 0 130px}
 .doing .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end}
 .doing .num{font:300 clamp(140px,22vw,300px)/.8 var(--f-display);letter-spacing:-.04em;color:var(--navy);font-variant-numeric:tabular-nums}
 .doing .q{font-size:15px;color:var(--white);margin:0 0 40px}
@@ -234,6 +240,8 @@ tr.yours .pill{min-height:42px;padding:0 18px}
 .pend{color:var(--blue);font-weight:500;margin-right:12px}
 .end .rail{display:flex;gap:34px;margin-top:34px;font-size:15px}
 .end .rail a{text-underline-offset:4px}
+.end .reads{margin:18px 0 0;font-size:14px;color:var(--ink-2)}
+.end .reads a{text-underline-offset:3px}
 
 /* ---------- 9. reading ---------- */
 .read{background:var(--paper);padding:70px 0 90px;border-top:1px solid var(--rule-light)}
@@ -418,8 +426,8 @@ footer .concept{margin-top:18px;color:var(--c33);font-size:13px}
       <p>Agents act on behalf of people, connect to APIs, SaaS apps, MCP servers and other agents, often without a human in the loop. Most companies cannot yet answer “show me every agent in our environment”.</p>
     </div>
     <div>
-      <div class="field" role="img" aria-label="A field of 150,000 dots, one per agent, with 15 lit dots in the top-left corner.">
-        <span class="now-tag">Fewer than 15 in 2025, lit here</span>
+      <div class="field" role="img" aria-label="A field of 150,000 dots, one per agent, with 15 dots marked in the top-left corner, the five agents from the directory above among them.">
+        <span class="now-tag"><b>Fewer than 15 in 2025</b>invoice-agent<br>support-triage<br>pipeline-notes<br>travel-booker<br>code-review-bot</span>
         <span class="now"></span>
         <span class="then">150,000<small>agents per Fortune 500 enterprise by 2028</small></span>
       </div>
@@ -447,26 +455,18 @@ footer .concept{margin-top:18px;color:var(--c33);font-size:13px}
     <table class="dir">
       <colgroup><col class="c-id"><col class="c-kind"><col class="c-own"><col class="c-reach"><col class="c-do"></colgroup>
       <thead><tr>
-        <th><b>Where are my agents?</b><span>Discover and catalog every agent, including shadow AI.</span></th>
-        <th class="k">Kind<span>Agents, people and customers, one platform.</span></th>
-        <th>Owner<span>A verified identity and an accountable owner.</span></th>
-        <th class="r"><b>What can they do?</b><span>8,000+ integrations. Cross App Access in place of consent prompts.</span></th>
-        <th class="d"><b>What are they doing?</b><span>Each tool call logged, with no code changes.</span></th>
-      </tr></thead>
+        <th><b>Where are my agents?</b></th><th class="k">Kind</th><th>Owner</th><th class="r"><b>What can they do?</b></th><th class="d"><b>What are they doing?</b></th></tr></thead>
       <tbody>
-        <tr class="lit"><td class="id"><i class="glyph p"></i>maya.ortiz</td><td class="k">Person</td><td>People team</td><td class="r">Workday, Slack</td><td class="d">Signed in with FastPass</td></tr>
-        <tr class="lit"><td class="id"><i class="glyph"></i>invoice-agent</td><td class="k">Agent</td><td>Finance, D. Chen</td><td class="r">NetSuite, read only</td><td class="d">Read 14 invoices</td></tr>
-        <tr class="lit"><td class="id"><i class="glyph"></i>support-triage</td><td class="k">Agent</td><td>Support, A. Rossi</td><td class="r">Zendesk, tag tickets</td><td class="d">Tagged a ticket</td></tr>
-        <tr class="lit"><td class="id"><i class="glyph"></i>pipeline-notes</td><td class="k">Agent</td><td>Sales ops, J. Park</td><td class="r">Salesforce, read only</td><td class="d">Idle</td></tr>
-        <tr class="shadow"><td class="id"><i class="glyph"></i>travel-booker</td><td class="k">Agent</td><td>Unknown</td><td class="r">Concur, write</td><td class="d">Unknown</td></tr>
-        <tr class="shadow"><td class="id"><i class="glyph"></i>code-review-bot</td><td class="k">Agent</td><td>Unknown</td><td class="r">Unknown</td><td class="d">Unknown</td></tr>
+        <tr class="lit"><td class="id"><i class="glyph p"></i>maya.ortiz</td><td class="k"><a href="https://www.okta.com/products/workforce-identity/">Person</a></td><td>People team</td><td class="r">Workday, Slack</td><td class="d">Signed in with FastPass</td></tr>
+        <tr class="lit"><td class="id"><i class="glyph"></i>invoice-agent</td><td class="k"><a href="https://www.okta.com/products/govern-ai-agent-identity/">Agent</a></td><td>Finance, D. Chen</td><td class="r">NetSuite, read only</td><td class="d">Read 14 invoices</td></tr>
+        <tr class="lit"><td class="id"><i class="glyph"></i>support-triage</td><td class="k"><a href="https://www.okta.com/products/govern-ai-agent-identity/">Agent</a></td><td>Support, A. Rossi</td><td class="r">Zendesk, tag tickets</td><td class="d">Tagged a ticket</td></tr>
+        <tr class="lit"><td class="id"><i class="glyph"></i>pipeline-notes</td><td class="k"><a href="https://www.okta.com/products/govern-ai-agent-identity/">Agent</a></td><td>Sales ops, J. Park</td><td class="r">Salesforce, read only</td><td class="d">Idle</td></tr>
+        <tr class="shadow"><td class="id"><i class="glyph"></i>travel-booker</td><td class="k"><a href="https://www.okta.com/products/govern-ai-agent-identity/">Agent</a></td><td>Unknown</td><td class="r">Concur, write</td><td class="d">Unknown</td></tr>
+        <tr class="lit"><td class="id"><i class="glyph q"></i>storefront-login</td><td class="k"><a href="https://www.okta.com/products/okta-customer-identity/">Customer</a></td><td>Digital, K. Lee</td><td class="r">Web and mobile app</td><td class="d">Signed in a shopper</td></tr>
+        <tr class="shadow"><td class="id"><i class="glyph"></i>code-review-bot</td><td class="k"><a href="https://www.okta.com/products/govern-ai-agent-identity/">Agent</a></td><td>Unknown</td><td class="r">Unknown</td><td class="d">Unknown</td></tr>
       </tbody>
     </table>
-    <div class="kinds">
-      <a href="https://www.okta.com/products/govern-ai-agent-identity/"><strong><i class="k-ico a"></i>Agentic identity</strong><span>Secure the agentic enterprise.</span></a>
-      <a href="https://www.okta.com/products/workforce-identity/"><strong><i class="k-ico w"></i>Workforce identity</strong><span>Empower your workforce, human and non-human.</span></a>
-      <a href="https://www.okta.com/products/okta-customer-identity/"><strong><i class="k-ico"></i>Customer identity</strong><span>Protect your customer experience.</span></a>
-    </div>
+    <p class="notes">Discover every agent, including shadow AI, and give each a verified identity and an accountable owner. Connect through 8,000+ integrations, with Cross App Access in place of consent prompts. Log each tool call, with no code changes. People, agents and customers, <a href="https://www.okta.com/products/govern-ai-agent-identity/">one platform</a>.</p>
   </div>
 </section>
 
@@ -501,7 +501,7 @@ footer .concept{margin-top:18px;color:var(--c33);font-size:13px}
         <tr class="lit"><td class="id"><i class="glyph"></i>invoice-agent</td><td class="k">Agent</td><td>Finance, D. Chen</td><td class="r">NetSuite, read only</td><td class="d">Read 14 invoices</td></tr>
         <tr class="lit"><td class="id"><i class="glyph"></i>support-triage</td><td class="k">Agent</td><td>Support, A. Rossi</td><td class="r">Zendesk, tag tickets</td><td class="d">Tagged a ticket</td></tr>
         <tr class="lit"><td class="id"><i class="glyph"></i>pipeline-notes</td><td class="k">Agent</td><td>Sales ops, J. Park</td><td class="r">Salesforce, read only</td><td class="d">Idle</td></tr>
-        <tr class="lit cut" id="rogue"><td class="id"><i class="glyph"></i>travel-booker</td><td class="k">Agent</td><td>Travel, L. Moreau</td><td class="r">Concur, write</td><td class="d"><span class="state">Revoked. Tokens revoked.</span></td></tr>
+        <tr class="lit cut" id="rogue"><td class="id"><i class="glyph"></i>travel-booker</td><td class="k">Agent</td><td>Travel, L. Moreau</td><td class="r">Concur, write</td><td class="d"><span class="state">Revoked: tokens revoked, sessions ended</span></td></tr>
         <tr class="lit"><td class="id"><i class="glyph"></i>code-review-bot</td><td class="k">Agent</td><td>Engineering, S. Ali</td><td class="r">GitHub, comment</td><td class="d">Reviewed a pull request</td></tr>
         <tr class="lit"><td class="id"><i class="glyph p"></i>d.chen</td><td class="k">Person</td><td>Finance</td><td class="r">NetSuite, Concur</td><td class="d">Signed in with FastPass</td></tr>
         <tr class="lit"><td class="id"><i class="glyph"></i>hr-onboarding</td><td class="k">Agent</td><td>People team, M. Ortiz</td><td class="r">Workday, create users</td><td class="d">Idle</td></tr>
@@ -525,7 +525,7 @@ footer .concept{margin-top:18px;color:var(--c33);font-size:13px}
     </div>
     <table class="roster">
       <colgroup><col class="r-mark"><col class="r-kind"><col class="r-what"><col class="r-go"></colgroup>
-      <thead><tr><th>Organisation</th><th class="rk">Kind</th><th>On the record</th><th class="go"></th></tr></thead>
+      <thead><tr><th>Organization</th><th class="rk">Kind</th><th>On the record</th><th class="go"></th></tr></thead>
       <tbody>
         <tr><td><img src="assets/mclaren.png" alt="McLaren Racing"></td><td class="rk">Customer</td><td class="what"><b>100%</b> growth in the number of partner users being onboarded, as McLaren Racing speeds toward seamless fan and partner experiences.</td><td class="go"><a href="https://www.okta.com/customers/mclaren/">See full story</a></td></tr>
         <tr><td><img src="assets/pga.png" alt="PGA of America"></td><td class="rk">Customer</td><td class="what"><b>One</b> identity partner for all PGA of America identity use cases.</td><td class="go"><a href="https://www.okta.com/customers/">See how</a></td></tr>
@@ -573,7 +573,7 @@ footer .concept{margin-top:18px;color:var(--c33);font-size:13px}
         <tr class="lit"><td class="id"><i class="glyph"></i>pipeline-notes</td><td class="k">Agent</td><td>Sales ops, J. Park</td><td class="r">Salesforce, read only</td><td class="d">Idle</td></tr>
         <tr class="lit"><td class="id"><i class="glyph"></i>travel-booker</td><td class="k">Agent</td><td>Travel, L. Moreau</td><td class="r">Concur, read only</td><td class="d">Restored</td></tr>
         <tr class="lit"><td class="id"><i class="glyph"></i>code-review-bot</td><td class="k">Agent</td><td>Engineering, S. Ali</td><td class="r">GitHub, comment</td><td class="d">Reviewed a pull request</td></tr>
-        <tr class="yours"><td class="id"><i class="glyph p"></i>your-organisation</td><td class="k">Trial</td><td>You</td><td class="r">Up to 10 active users</td><td class="d"><span class="pend">Pending</span><a class="pill" href="https://www.okta.com/free-trial/">Start free trial</a></td></tr>
+        <tr class="yours"><td class="id"><i class="glyph p"></i>your-organization</td><td class="k">Trial</td><td>You</td><td class="r">Up to 10 active users</td><td class="d"><span class="pend">Pending</span><a class="pill" href="https://www.okta.com/free-trial/">Start free trial</a></td></tr>
       </tbody>
     </table>
     <div class="rail">
@@ -581,29 +581,10 @@ footer .concept{margin-top:18px;color:var(--c33);font-size:13px}
       <a href="https://www.okta.com/webinars/hub/">Expert webinars</a>
       <a href="tel:+18004251267">+1-800-425-1267</a>
     </div>
+    <p class="reads">Go inside the minds of the leaders in identity: <a href="https://www.okta.com/blueprint-alliance/">a shared blueprint for securing AI</a>, <a href="https://www.okta.com/products/single-sign-on-workforce-identity/">Agent SSO for agents and humans</a>, <a href="https://www.okta.com/solutions/secure-ai/">stopping shadow AI</a>, and <a href="https://www.okta.com/newsroom/">every article</a>.</p>
   </div>
 </section>
 
-<!-- 9. Reading, compressed below the ending -->
-<section class="read light" aria-labelledby="h-read">
-  <div class="wrap">
-    <div class="head">
-      <h2 id="h-read">Go inside the minds of the leaders in identity</h2>
-      <div class="topics">
-        <a href="https://www.okta.com/newsroom/">AI &amp; Innovation</a>
-        <a href="https://www.okta.com/newsroom/">Identity Security</a>
-        <a href="https://www.okta.com/blog/product-innovations/">Product Releases</a>
-        <a href="https://www.okta.com/newsroom/">Industry Insights</a>
-        <a href="https://www.okta.com/newsroom/">Company News</a>
-      </div>
-    </div>
-    <div class="arts">
-      <a href="https://www.okta.com/blueprint-alliance/"><img src="assets/art-blueprint.webp" alt=""><small>Blueprint Alliance</small><span>A shared blueprint for securing AI</span></a>
-      <a href="https://www.okta.com/products/single-sign-on-workforce-identity/"><img src="assets/art-agent-sso.webp" alt=""><small>Agent SSO</small><span>Strengthen security and simplify access for AI agents and humans</span></a>
-      <a href="https://www.okta.com/solutions/secure-ai/"><img src="assets/art-osai.webp" alt=""><small>Okta secures AI</small><span>Stop shadow AI, eliminate credential sprawl, and protect every identity</span></a>
-    </div>
-  </div>
-</section>
 
 </main>
 
@@ -656,7 +637,7 @@ footer .concept{margin-top:18px;color:var(--c33);font-size:13px}
     var cut=row.classList.toggle('cut');
     b.setAttribute('aria-pressed',cut?'true':'false');
     b.textContent=cut?'Restore travel-booker':'Revoke travel-booker';
-    st.textContent=cut?'Revoked. Tokens revoked.':'Restored, read only';
+    st.textContent=cut?'Revoked: tokens revoked, sessions ended':'Restored, read only';
   });
 })();
 </script>
