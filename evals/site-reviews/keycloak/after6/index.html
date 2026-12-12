@@ -282,14 +282,10 @@ footer .cncf img{height:40px;width:auto;background:var(--paper);padding:6px 10px
 footer .legal{grid-column:1 / -1;color:var(--night-quiet);font-size:13.5px;border-top:1px solid var(--night-line);padding-top:20px}
 footer .legal p+p{margin-top:8px}
 
-/* the one authored moment: the ending's apps light one after another */
+/* the one authored moment: the opening's redirect lines run toward the card */
 @media (prefers-reduced-motion:no-preference){
-  .js .ending:not(.lit) .client b{background:var(--scrim)}
-  .ending .client b{transition:background-color .4s ease}
-  .ending .wires path,.ending .back path{transition:stroke .4s ease, opacity .4s ease}
-  .ending .back path,.ending .dest b{transition-delay:1s}
-  .ending .client:nth-child(2) b{transition-delay:.35s}
-  .ending .client:nth-child(3) b{transition-delay:.7s}
+  .stage:not(.lit) .wires path{animation:flow 1.6s linear infinite}
+  @keyframes flow{to{stroke-dashoffset:-24}}
 }
 
 /* phone */
@@ -644,12 +640,6 @@ document.documentElement.classList.add('js');
       navigator.clipboard.writeText(c.textContent).then(function(){b.textContent='Copied';},function(){b.textContent='Select and copy';});
       setTimeout(function(){b.textContent='Copy';},2500);
     });
-  }
-  var end=document.querySelector('.ending');
-  if(end&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    end.classList.remove('lit');
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){end.classList.add('lit');io.disconnect();}});},{threshold:.45});
-    io.observe(end);
   }
 })();
 </script>

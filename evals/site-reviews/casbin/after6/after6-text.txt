@@ -13,7 +13,6 @@ ASF ▾
 Help
 English ▾
 Search the Casbin site
-◐
 News
 v3.11.0 released →
 Change who can do what by editing one file.
@@ -55,8 +54,6 @@ Can alice read the article?
 
 alice, article, read
 ?
-The matcher decides.
-Its first test is underlined.
 R
 request
 Every new role means hunting through handlers for the checks you might break.
@@ -91,23 +88,8 @@ Three values, in the order r = sub, obj, act names them. Who may do what moves t
 enforcer
 The file stays. The language changes.
 
-The same two files load the same way in each implementation. Casbin, jCasbin, node-Casbin, PHP-Casbin, PyCasbin, Casbin.NET, Casbin-CPP and Casbin-RS are marked production-ready.
+The same two files, model.conf and policy.csv, load the same way in each implementation. Casbin, jCasbin, node-Casbin, PHP-Casbin, PyCasbin, Casbin.NET, Casbin-CPP and Casbin-RS are marked production-ready.
 
-model.conf, unchanged
-[request_definition]
-r = sub, obj, act
-[policy_definition]
-p = sub, obj, act
-[role_definition]
-g = _, _
-[policy_effect]
-e = some(where (p.eft == allow))
-[matchers]
-m = g(r.sub, p.sub) && …
-policy.csv, unchanged
-p, editor, article, edit
-p, viewer, article, read
-g, alice, editor
 Go
 e, err := casbin.NewEnforcer("model.conf", "policy.csv")
 Java
@@ -183,7 +165,7 @@ bob is a viewer
 The policy never named alice in a p line, so comparing names found nothing. Following g finds her role. How RBAC works in Casbin
 
 M
-and E
+models
 RBAC was one line. So is the model you need next.
 
 Each of these is a model file in the Casbin repository. The line that makes it what it is:
@@ -221,31 +203,32 @@ blp_model.conf
 
 Also Biba, LBAC, OrBAC, UCON and more. All supported models
 
-The online editor: model, policy, requests and results side by side, with a role graph and a gallery of these models.
-Open the editor
+Load any of these in the online editor, with your own policy and requests.
+
 ✓
 in use
 Who's using Apache Casbin?
 
 From Fortune 500 companies to new startups. Each mark links to where Casbin appears in that organisation's work.
 
-GitHub stars, Casbin (Go)
 20.5k
-Latest release
+GitHub stars, Casbin (Go)
 v3.11.0
-OpenSSF Best Practices
+latest release
 Passing
-See all users
-Using Casbin? Tell us
+OpenSSF Best Practices
+
+See all users, from Docker and VMware Harbor to Bytebase and Milvus. Using Casbin? Tell us.
+
 #
 # Not in model.conf: checking a password at sign-in.
 # Not in model.conf: your list of users or roles.
 
 Casbin decides what a signed-in user may do. Keep your login and your user store; in RBAC mode Casbin keeps only the user-to-role links.
 
-One line changed. Alice can read.
+One line changed.
 
-The same file you just read, now answering. Install the library and write your own.
+The same file, the same policy, the same question. Install the library and write your own.
 
 model.conf
 policy.csv
