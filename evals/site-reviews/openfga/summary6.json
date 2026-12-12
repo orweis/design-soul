@@ -1,0 +1,191 @@
+{
+  "slug": "openfga",
+  "kind": "story",
+  "status": "draft, critique packet ready",
+  "idea": "OpenFGA's own dot lattice is already a graph of relationships -> the page lets the lattice answer one access check, bond by bond",
+  "native_object": "the check (user, relation, object) answered by a path of relationship tuples",
+  "signature": {
+    "object": "the brand's dot lattice read as a relationship graph",
+    "opening": "first screen: lattice with user:anne and document:roadmap ringed, no path; H1 'Can anne view the roadmap?'",
+    "decisive": "peak: full-width lattice on deep ground, three-tuple path lit (member, viewer, parent) to allowed: true; beside it the membership cut -> allowed: false",
+    "answered": "ending: same composition as first screen, path lit, 'Anne can. Now ask yours.', docker command and Getting Started action"
+  },
+  "one_action": "Quick start (run OpenFGA)",
+  "old_exits": 11,
+  "villain": "hand-rolled permission if-statements scattered through application code",
+  "internal_problem_line": "The code that decides who sees what is the code nobody wants to touch.",
+  "objections": [
+    {
+      "objection": "Effort: replacing my checks is a rewrite",
+      "counter": "one docker command; the same check call in five SDKs plus HTTP",
+      "proof_rung": 5
+    },
+    {
+      "objection": "Fit: my rules are roles, or unusual",
+      "counter": "docs' plain-sentence method, a parsing model, six modeling guides (RBAC, parent-child, blocklists, public, conditions/ABAC)",
+      "proof_rung": 5
+    },
+    {
+      "objection": "Trust: is anyone running it",
+      "counter": "real adopter marks; Grafana Labs' own sentence from ADOPTERS.md",
+      "proof_rung": 2
+    },
+    {
+      "objection": "Lock-in: who controls it",
+      "counter": "CNCF incubating project, RFC process, governance model, public roadmap",
+      "proof_rung": 3
+    },
+    {
+      "objection": "Speed: an extra network hop",
+      "counter": "their claim quoted: designed to answer authorization check calls in milliseconds",
+      "proof_rung": 6
+    }
+  ],
+  "sameness_check": "First screen is text-left / graphic-right (habit 1). Kept because that composition and the lattice are the brand's current first screen and art; the opening is a pending question, and the verdict is held for the peak and staged in the brand's own graph. Avoided: monospace whole page, left dot line, giant single word, 01/02/03, logo slider, closing CTA band. One hard ground change (peak to the brand's own #131519).",
+  "kept": [
+    "OpenFGA wordmark (header and first screen)",
+    "dot lattice art (amplified into signature object)",
+    "brand colours #272b33/#131519/#79ed83/#20f1f5 and gradient",
+    "Space Grotesk + Inter",
+    "all header controls: Home, Docs, API, Project, Blog, GitHub, Twitter, CNCF Slack, Ask AI",
+    "Quick start and Join us on GitHub",
+    "docker command with copy",
+    "adopter marks (real SVGs)",
+    "CNCF mark and incubation line",
+    "ReBAC resources and Get involved links",
+    "Linux Foundation legal line"
+  ],
+  "cut_or_merged": [
+    "six feature cards merged into middle beats",
+    "quick-start band moved into the ending",
+    "logo strip regridded on the lattice pitch",
+    "live star count shown as 6,000+",
+    "Ask AI points to docs (assistant widget not reproduced)"
+  ],
+  "brand_art": {
+    "opening": "lattice, question pending",
+    "peak": "lattice full width, path lit",
+    "ending": "lattice resolved beside the action"
+  },
+  "pictures": [
+    {
+      "file": "inline SVG lattices (hero, peak, end), glyphs, SDK fan, false strip",
+      "how": "drawn in code",
+      "prompt": ""
+    },
+    {
+      "file": "after6/assets/openfga_logo.svg, openfga-icon.svg, cncf-icon-white.svg",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after6/assets/adopters/*.svg (21)",
+      "how": "real",
+      "prompt": ""
+    }
+  ],
+  "derived_figures": [],
+  "critic": {
+    "word": "",
+    "changes": [
+      "",
+      "",
+      ""
+    ],
+    "what_i_did": [
+      "",
+      "",
+      ""
+    ]
+  },
+  "skills_invoked": [
+    {
+      "skill": "design-soul",
+      "section": "material.md: Finding the material, Keep, True",
+      "used_for": "ten facts, keep list, true list"
+    },
+    {
+      "skill": "design-soul",
+      "section": "idea.md: Finding it, Tests on paper",
+      "used_for": "three candidates and tests"
+    },
+    {
+      "skill": "design-soul",
+      "section": "score.md 1-4",
+      "used_for": "six sentences, beat table, turn/peak kinds, hand-overs"
+    },
+    {
+      "skill": "design-soul",
+      "section": "space.md 1-4, 8; pictures.md; builders.md conflict table",
+      "used_for": "composition, phone, drawn-in-code pictures, lint overrides"
+    },
+    {
+      "skill": "cro-methodology",
+      "section": "Quick Diagnostic (ONE action row); O/CO via middle.md",
+      "used_for": "one action, objection table"
+    },
+    {
+      "skill": "obviously-awesome",
+      "section": "Step 1: Competitive Alternatives",
+      "used_for": "villain: hand-rolled checks"
+    },
+    {
+      "skill": "storybrand-messaging",
+      "section": "2. Has a Problem",
+      "used_for": "internal-problem line"
+    },
+    {
+      "skill": "made-to-stick",
+      "section": "3. Concrete, 4. Credible",
+      "used_for": "one worked example (anne/roadmap) instead of adjectives"
+    },
+    {
+      "skill": "top-design",
+      "section": "Design Process steps 1-2",
+      "used_for": "signature moment designed first (peak)"
+    },
+    {
+      "skill": "hallmark",
+      "section": "sloplint --render",
+      "used_for": "one fix pass (tokens, overflow, skip link, grid tracks, labels) and one confirming run"
+    }
+  ],
+  "overrides": [
+    "Hallmark 54 eyebrow: brand tagline kept",
+    "Hallmark 63 arrows: owner's resource labels",
+    "Hallmark 58 word budgets: owner sentences and code as evidence",
+    "Hallmark 20 stamp: direction step not run",
+    "Design Soul 'date the changing number on the page' vs ultimate Always 5: used 6,000+"
+  ],
+  "not_checked": [
+    "worked check not run against real OpenFGA (no Docker; Go module proxy blocked)",
+    "SDK call shapes not compiled",
+    "DSL not validated with the CLI",
+    "screen reader",
+    "clipboard copy in a real browser",
+    "refactoring-ui, web-typography, steve-jobs-design-review, ux-heuristics sections not opened (time); step 6 checks done by eye"
+  ],
+  "skill_notes": {
+    "helped": [
+      "'If it works, it must work without a click' plus look.js capturing with reducedMotion made me ship the finished peak state statically",
+      "Keep rule on prominence: lattice was amplified rather than replaced",
+      "Choose by the middle frame: killed the 'sentence with blanks' idea in minutes",
+      "honesty.md 'Example' label rule solved the illustrative if-statements cleanly"
+    ],
+    "unclear_or_missing": [
+      "core.md's own example idea ('every answer is a path through relationships') is almost exactly the natural idea for any ReBAC subject; the rule 'do not take it' left me guessing whether brand-art provenance was enough of a difference",
+      "No guidance when the 'run it' proof (rung 5) is impossible in the sandbox",
+      "Step 1 says capture with look.js but before/ lacked squint and strip; process.md packet wants all five for the old page"
+    ],
+    "ignored": [
+      "refactoring-ui and web-typography sections (budget); steve-jobs and ux-heuristics only applied as their checks, not opened",
+      "Hallmark stamp/direction step"
+    ],
+    "conflicts": [
+      "material.md 'a changing number carries its date on the page' vs Always 5 'no read on ...'; honesty.md resolves it but only if you read it",
+      "Sameness habit 1 (text left, panel right) vs Keep (brand's own first screen is exactly that)",
+      "Hallmark eyebrow ban vs a brand tagline"
+    ],
+    "cost": "The Hallmark lint's first run produced ~100 findings, mostly 4px-scale and colour-literal bookkeeping; the useful items were overflow, skip link and grid tracks. Trying to build OpenFGA to run the check cost time for nothing."
+  }
+}

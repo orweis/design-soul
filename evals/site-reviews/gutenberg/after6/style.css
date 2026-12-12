@@ -74,11 +74,15 @@ h1, h2, h3 { overflow-wrap: break-word; min-width: 0; margin: 0; text-wrap: bala
 .book--one img { width: var(--cover-open); box-shadow: 0 0 0 3px var(--gold); }
 .book--one .cap { font: 400 15px/1.4 var(--book); padding-bottom: 4px; }
 .book--one .cap b { display: block; font: 700 28px/1.1 var(--book); color: var(--gold); }
-.fan { position: absolute; right: 0; bottom: 30px; height: 140px; width: calc(var(--fan-step) * 9 + var(--cover-fan)); }
-.fanbook { position: absolute; bottom: 0; right: calc((9 - var(--i)) * var(--fan-step)); z-index: var(--i); width: var(--cover-fan); transition: transform .2s ease; }
-.fanbook img { box-shadow: -3px 0 8px var(--shadow-soft); }
-.fanbook:hover, .fanbook:focus-visible { transform: translateY(-12px); }
-.fan-cap { position: absolute; right: calc(var(--fan-step) * 9 + var(--cover-fan) + 24px); bottom: 34px; margin: 0; font-size: 15px; line-height: 1.5; text-align: right; }
+.fan { position: absolute; right: 0; bottom: 30px; width: 660px; }
+.fan-row { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; }
+.fanbook { display: block; transition: transform .2s ease; }
+.fanbook img { width: 100%; box-shadow: 0 2px 6px var(--shadow-soft); }
+.fanbook:last-child img { box-shadow: 0 0 0 3px var(--gold); }
+.fanbook:hover, .fanbook:focus-visible { transform: translateY(-8px); }
+.fan-lead { display: block; width: 100%; height: 44px; margin-top: 8px; }
+.fan-lead line { stroke: var(--ink-soft); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.fan-cap { position: absolute; right: 676px; bottom: 112px; margin: 0; font-size: 15px; line-height: 1.5; text-align: right; }
 
 /* line draws in, once, from No. 1 */
 @media (prefers-reduced-motion: no-preference) {
@@ -89,7 +93,7 @@ h1, h2, h3 { overflow-wrap: break-word; min-width: 0; margin: 0; text-wrap: bala
 /* ---------- opening */
 .open { padding: 48px 0 40px; }
 h1, .h1like { font: 700 64px/1.08 var(--sans); color: var(--gold); max-width: 21ch; letter-spacing: -.01em; }
-.lede { font: 400 24px/1.45 var(--book); color: var(--ink); margin: 18px 0 24px; max-width: 52ch; }
+.lede { font: 400 24px/1.45 var(--book); color: var(--ink); margin: 18px 0 24px; max-width: 44ch; }
 .search label { display: block; font-size: 15px; font-weight: 600; color: var(--ink-soft); margin-bottom: 8px; }
 .search .field { display: flex; max-width: 640px; }
 .search input { flex: 1; min-width: 0; font: 400 19px/1 var(--sans); color: var(--ink); padding: 16px 20px; border: 2px solid var(--teal); border-right: 0; border-radius: 28px 0 0 28px; background: var(--paper); }
@@ -97,7 +101,7 @@ h1, .h1like { font: 700 64px/1.08 var(--sans); color: var(--gold); max-width: 21
 .search button { font: 700 19px/1 var(--sans); color: var(--paper); background: var(--teal); border: 0; padding: 0 30px; border-radius: 0 28px 28px 0; cursor: pointer; }
 .search button:hover { background: var(--teal-deep); }
 .open .wrap { position: relative; }
-.open .news { position: absolute; right: var(--gut); top: 196px; width: 360px; margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+.open .news { position: absolute; right: var(--gut); top: 12px; width: 340px; margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
 
 /* ---------- No. 1 */
 .one { background: var(--paper-blue); padding: 96px 0; }
@@ -247,8 +251,11 @@ blockquote footer { margin-top: 12px; font-size: 16px; color: var(--ink-soft); }
   .book--one .cap { font-size: 12px; }
   .book--one .cap b { font-size: 20px; }
   .book--one .cap br, .book--one .cap { display: none; }
-  .fan { height: 90px; }
-  .fan-cap { right: auto; left: calc(var(--cover-open) + 14px); bottom: 34px; text-align: left; font-size: 12px; width: 7.5em; }
+  .fan { width: calc(100% - var(--cover-open) - 12px); }
+  .fan-row { gap: 3px; }
+  .fan-lead { height: 24px; }
+  .fan-cap { right: 0; left: auto; bottom: 108px; text-align: right; font-size: 13px; }
+  .fan-cap br { display: none; }
   .tick span { font-size: 11px; }
   .one { padding: 56px 0; }
   .one-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }

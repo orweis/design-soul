@@ -9,12 +9,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* hallmark: custom route, direction from ultimate-design brief (the decision grid). Cerbos brand tokens. */
-/* critique: one figure per screen = the grid; yellow ground only at the peak. */
+/* Hallmark · custom · direction: the decision grid (ultimate-design brief) · posture: committed · nav: brand bar with ebook banner · footer: Cerbos link index in four columns, kept from the live site · hero: headline over the all-deny grid */
+/* Hallmark · waive 30a · banner text "🔐 New:" is the live site's own banner · the emoji is the brand's, kept */
+/* Hallmark · waive 54 · "Authorization management platform" sits above the live h1 · the owner's own label, kept */
+/* Hallmark · waive 58 · word count is the owner's quotes, link index and "What is Cerbos?" text below the ending · owner's sentences and reference blocks are exempt in the brief */
 :root{
   --yellow:#ffc11e; --yellow-2:#ffc42a; --yellow-soft:#fff0c7; --yellow-pale:#fff8e3;
-  --ink:#161616; --ink-2:#4a4a48; --mute:#8a8780; --line:#e6e3dc; --ground:#ffffff; --cream:#faf8f3;
-  --deny:#b7b3aa; --red:#d6342c; --red-soft:#fde8e6; --green:#1f8a4c;
+  --ink:#161616; --ink-2:#4a4a48; --mute:#6b675f; --line:#e6e3dc; --ground:#ffffff; --cream:#faf8f3;
+  --deny:#736e65; --red:#d6342c; --red-ink:#b3241d; --red-soft:#fde8e6; --green:#1f8a4c;
+  --paper:#fffdf8; --black:#0d0d0d; --code-ink:#f2efe8; --code-ln:#8f8a80; --peak-line:var(--peak-line); --switch-off:#8b7a40; --foot-ink:#e9e6df; --foot-link:#cfcbc2; --foot-mute:#bdb8ad; --foot-faint:#a9a399; --shadow:var(--shadow); --focus-on-dark:#ffc11e;
   --sans:"Poppins", system-ui, sans-serif; --mono:"Fira Code", ui-monospace, monospace;
   --wrap:1240px; --cell-h:64px; --lab-w:300px;
   --t1:clamp(2.4rem, 1.2rem + 3.2vw, 4rem); --t2:clamp(1.7rem, 1.1rem + 1.6vw, 2.6rem);
@@ -26,12 +29,12 @@ img{max-width:100%;height:auto}
 a{color:inherit}
 a:focus-visible,summary:focus-visible,input:focus-visible+label{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.skip{position:absolute;left:-999px}.skip:focus-visible{left:12px;top:12px;background:var(--yellow);padding:8px 12px;z-index:9}
+.skip{position:absolute;left:12px;top:12px;transform:translateY(-200%)}.skip:focus-visible{transform:none;background:var(--yellow);padding:8px 12px;z-index:9}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 40px}
 code,pre{font-family:var(--mono)}
 
 /* banner + header */
-.banner{background:var(--ink);color:#fff;text-align:center;font-size:15px}
+.banner{background:var(--ink);color:var(--paper);text-align:center;font-size:15px}
 .banner p{margin:0;padding:10px 16px}
 .banner a{color:var(--yellow);margin-left:6px}
 .top{border-bottom:1px solid var(--line);background:var(--ground)}
@@ -42,8 +45,8 @@ code,pre{font-family:var(--mono)}
 .mainnav a{text-decoration:none}
 .mainnav a:hover{text-decoration:underline}
 .navacts{display:flex;gap:10px;margin-left:24px}
-.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;font-size:16px;padding:12px 22px;border-radius:8px;border:1px solid var(--ink);transition:background-color .15s}
-.btn:hover{background:#000}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:500;font-size:16px;padding:12px 22px;border-radius:8px;border:1px solid var(--ink);transition:background-color .15s}
+.btn:hover{background:var(--black)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn.ghost:hover{border-color:var(--ink)}
 .tlink{font-weight:500;text-underline-offset:4px}
@@ -51,7 +54,7 @@ code,pre{font-family:var(--mono)}
 
 /* sections */
 .s{padding:120px 0}
-h1,h2,.h1{font-weight:600;letter-spacing:-0.02em;line-height:1.08;margin:0;overflow-wrap:break-word;min-width:0}
+h1,h2,.h1{text-wrap:balance;font-weight:600;letter-spacing:-0.02em;line-height:1.08;margin:0;overflow-wrap:break-word;min-width:0}
 h1,.h1{font-size:var(--t1)}
 h2{font-size:var(--t2);max-width:22ch}
 h2.small{font-size:1.4rem;max-width:none}
@@ -77,13 +80,13 @@ p{margin:0 0 1em}
 .c .ic{font-family:var(--sans);font-weight:600;width:18px}
 .c.deny{color:var(--deny)}
 .c.allow{background:var(--yellow);color:var(--ink);font-weight:500}
-.c.revoked{background:var(--red-soft);color:var(--red);font-weight:500}
+.c.revoked{background:var(--red-soft);color:var(--red-ink);font-weight:500}
 .c.inherited{background:var(--yellow-soft);color:var(--ink);font-size:13px}
 .c .rule{position:absolute;right:10px;bottom:6px;font-size:11px;color:var(--ink);opacity:.6}
 .gridnote{font-size:15px;color:var(--ink-2);margin:16px 0 0;max-width:70ch}
 
 /* first screen and ending: same composition */
-.open{padding:40px 0 56px}
+.open{padding:32px 0 56px}
 .end{padding:120px 0 120px}
 .lead{display:grid;grid-template-columns:var(--lab-w) minmax(0,1fr) minmax(0,1fr);gap:0;margin-bottom:28px;align-items:end}
 .leadtext{grid-column:1 / 3;padding-right:48px}
@@ -91,8 +94,8 @@ p{margin:0 0 1em}
 .leadside p{color:var(--ink-2);font-size:17px}
 .acts{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .mascot{width:96px;height:auto;display:block;flex:none}
-.g-open .corner,.g-end .corner{min-height:118px}
-.g-open .row:not(.headrow),.g-end .row:not(.headrow){--cell-h:54px}
+.g-open .corner,.g-end .corner{min-height:104px}
+.g-open .row:not(.headrow),.g-end .row:not(.headrow){--cell-h:50px}
 .you{background:var(--yellow-pale)}
 .youcell{grid-column:2 / 6;font-family:var(--sans);display:flex;justify-content:space-between;gap:24px;padding:18px 18px;flex-wrap:wrap;background:var(--yellow-pale)}
 .youcell p{margin:0;max-width:44ch;font-size:16px;color:var(--ink)}
@@ -113,9 +116,9 @@ p{margin:0 0 1em}
 .c.where.qm{color:var(--red);font-size:18px;justify-content:center}
 .col-b{padding-top:8px}
 .sideh{font-size:1.25rem;font-weight:600;line-height:1.3;margin-bottom:18px}
-.code{background:var(--ink);color:#f2efe8;border-radius:12px;padding:20px 22px;font-size:13.5px;line-height:1.65;overflow-x:auto;margin:0;counter-reset:ln}
+.code{background:var(--ink);color:var(--code-ink);border-radius:12px;padding:20px 22px;font-size:13.5px;line-height:1.65;overflow-x:auto;margin:0;counter-reset:ln}
 .code .ln{display:block;white-space:pre;counter-increment:ln}
-.code .ln::before{content:counter(ln);display:inline-block;width:2.2em;color:#77736a;text-align:right;margin-right:14px}
+.code .ln::before{content:counter(ln);display:inline-block;width:2.2em;color:var(--code-ln);text-align:right;margin-right:14px}
 .code.one{white-space:pre-wrap;word-break:break-all;font-size:12.5px}
 .q{margin:36px 0 0}
 .q blockquote{margin:0;font-size:1.15rem;line-height:1.5;font-weight:500}
@@ -162,14 +165,14 @@ p{margin:0 0 1em}
 .peakhead p{margin-top:18px;max-width:52ch;font-size:18px}
 .peakbody{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,2fr);gap:40px;align-items:start}
 .peakgrid{border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
-.peakgrid .row{border-color:#ece6d6}
-.peakgrid .c,.peakgrid .h{border-color:#ece6d6}
+.peakgrid .row{border-color:var(--peak-line)}
+.peakgrid .c,.peakgrid .h{border-color:var(--peak-line)}
 .peakgrid .row:not(.headrow){--cell-h:84px}
 .peakgrid .c{font-size:17px}
 .peakgrid .c.allow{background:var(--yellow-soft)}
 .peakgrid .r-agent-7 .c{background:var(--red-soft)}
 .peakgrid .r-agent-7 .lab{background:var(--red-soft)}
-.c.flip{padding:0;display:block;border-left:1px solid #ece6d6}
+.c.flip{padding:0;display:block;border-left:1px solid var(--peak-line)}
 .c.flip>span{display:block;height:100%}
 .c.flip>span>.c{border-left:0;height:100%}
 .c.flip .off{display:none}
@@ -178,7 +181,7 @@ p{margin:0 0 1em}
 .revoke label{display:flex;align-items:center;gap:12px;font-weight:600;cursor:pointer;margin-bottom:14px}
 .sw{width:48px;height:28px;border-radius:99px;background:var(--ink);position:relative;flex:none;transition:background-color .2s}
 .sw::after{content:"";position:absolute;top:4px;left:24px;width:20px;height:20px;border-radius:50%;background:var(--yellow);transition:transform .2s}
-.revoke input:not(:checked)+label .sw{background:#8b7a40}
+.revoke input:not(:checked)+label .sw{background:var(--switch-off)}
 .revoke input:not(:checked)+label .sw::after{transform:translateX(-20px)}
 .code.add{background:var(--ink)}
 .revoke input:not(:checked)~.code.add{opacity:.35;text-decoration:line-through}
@@ -227,13 +230,13 @@ p{margin:0 0 1em}
 .awards{margin-top:56px;font-size:14px;color:var(--ink-2);max-width:90ch}
 
 /* footer */
-.foot{background:var(--ink);color:#e9e6df;padding:72px 0 40px}
+.foot{background:var(--ink);color:var(--foot-ink);padding:72px 0 40px}
 .foot .fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
-.foot a{color:#cfcbc2}
-.foot h3{color:#fff}
-.what{margin-top:48px;font-size:14px;color:#bdb8ad;max-width:90ch}
-.legal{font-size:14px;color:#bdb8ad;display:flex;gap:20px;flex-wrap:wrap}
-.unofficial{font-size:13px;color:#9a958b;margin-top:24px}
+.foot a{color:var(--foot-link)}
+.foot h3{color:var(--paper)}
+.what{margin-top:48px;font-size:14px;color:var(--foot-mute);max-width:90ch}
+.legal{font-size:14px;color:var(--foot-mute);display:flex;gap:20px;flex-wrap:wrap}
+.unofficial{font-size:13px;color:var(--foot-faint);margin-top:24px}
 
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{transition:none !important;animation:none !important}
@@ -265,9 +268,9 @@ p{margin:0 0 1em}
   .menu summary{list-style:none;cursor:pointer;width:44px;height:44px;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:0 10px}
   .menu summary::-webkit-details-marker{display:none}
   .menu summary span{display:block;height:2px;background:var(--ink);border-radius:2px}
-  .menu .sheet{position:absolute;right:0;top:50px;background:var(--ground);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;min-width:240px;z-index:5;box-shadow:0 12px 30px rgba(0,0,0,.12)}
+  .menu .sheet{position:absolute;right:0;top:50px;background:var(--ground);border:0;border-radius:12px;padding:12px;display:flex;flex-direction:column;min-width:240px;z-index:5;box-shadow:0 12px 30px var(--shadow)}
   .menu .sheet a{padding:10px 8px;text-decoration:none;font-weight:500}
-  .menu .sheet .btn{margin-top:8px;color:#fff}
+  .menu .sheet .btn{margin-top:8px;color:var(--paper)}
   .s{padding:72px 0}
   .open{padding:24px 0 32px}
   .lead{grid-template-columns:minmax(0,1fr);margin-bottom:18px}
@@ -328,6 +331,11 @@ p{margin:0 0 1em}
   .peakgrid .c .ic{font-size:18px}
   .route .ans .c{font-size:14px;padding:0 12px;gap:6px}
 }
+
+.banner a:focus-visible,.foot a:focus-visible{outline-color:var(--focus-on-dark)}
+.peak:has(#kill:not(:checked)) .r-agent-7 .c.revoked{color:var(--deny)}
+.btn:active{transform:translateY(1px)}
+p{text-wrap:pretty}
 
 </style>
 </head>
@@ -486,7 +494,7 @@ p{margin:0 0 1em}
     </ol>
     <div class="two pathfoot">
       <figure class="q">
-        <blockquote>“One of our big considerations was speed. We have strict latency tolerances. When it comes to Cerbos, you can call it a hundred times during a request and it doesn't matter.”</blockquote>
+        <blockquote>“One of our big considerations was speed. We have strict latency tolerances. When it comes to Cerbos, you can call it a hundred times during a request and it doesn’t matter.”</blockquote>
         <figcaption>Steve High, Staff Engineer, Complex</figcaption>
       </figure>
       <p class="fits">Works with what you run: Okta, Auth0, Keycloak, Entra ID and AWS Cognito for identity; Kong, Envoy and Gravitee at the gateway; MCP, A2A and ADK for agents. <a class="tlink" href="https://www.cerbos.dev/ecosystem">All integrations</a></p>
@@ -560,8 +568,7 @@ p{margin:0 0 1em}
   <div class="wrap">
     <div class="lead">
       <div class="leadtext">
-        <p class="kicker">Answered</p>
-        <h2 id="h-end" class="h1">Every identity authorized. Every action governed.</h2>
+                <h2 id="h-end" class="h1">Every identity authorized. Every action governed.</h2>
       </div>
       <div class="leadside">
         <p>Your IdP authenticates. Your IGA provisions roles. Cerbos controls what identities actually do, at the resource level, at runtime.</p>
