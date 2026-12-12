@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BERKSHIRE HATHAWAY INC.</title>
+<meta name="description" content="Berkshire Hathaway Inc., 3555 Farnam Street, Omaha. Shareholder letters, reports, news releases and the annual meeting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* the brand's own colours, from the old <body> tag */
+  --ink:#000080;        /* text */
+  --link:#800080;       /* link: the one signal, "this opens a document" */
+  --visited:#ff0000;    /* visited link, kept */
+  --paper:#ffffff;
+  --sheet:#f7f6f1;      /* the printed page of the letter, used once */
+  --rule:#9a9a9a;
+  --faint:#5a5a8c;
+  --on-link:#ffffff;    /* the old page's white, on the filled link */
+  --link-deep:#5e005e;
+  --hair:#c8c8d8;
+  --serif:"Times New Roman", Tinos, Times, serif;
+  --body:19px;
+  --gap-in:6px;  --gap-row:20px;  --gap-group:88px;
+  --up:112px; --down:46px; --k:.85px;
+}
+*{box-sizing:border-box}
+html{overflow-x:clip;color:var(--ink);background:var(--paper);font-family:var(--serif);font-size:var(--body);line-height:1.45;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip}
+a:active{color:var(--visited)}
+a{color:var(--link);text-underline-offset:2px;text-decoration-thickness:1px}
+a:visited{color:var(--visited)}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 48px}
+hr{border:0;border-top:1px solid var(--rule);margin:0}
+h1,h2,h3{font-weight:700;margin:0;line-height:1.12;text-wrap:balance}
+p{margin:0}
+.skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{width:auto;height:auto;clip-path:none;left:12px;top:12px;background:var(--paper);padding:8px 12px;z-index:9}
+
+/* ---------- phone bar (hidden on desktop) ---------- */
+.bar{display:none}
+
+/* ---------- masthead, as the old page set it ---------- */
+.mast{text-align:center;padding-top:16px;padding-bottom:12px}
+.mast .wm{font-size:28px;letter-spacing:.01em;line-height:1}
+.mast .wm b{font-size:44px}
+.mast .wm small{font-size:17px}
+.mast .addr{font-weight:700;font-size:15px;line-height:1.35;margin-top:6px}
+.mast .off{font-weight:700;font-size:19px;margin-top:2px}
+
+/* ---------- the year row: the signature object ---------- */
+.obj{padding-top:20px;padding-bottom:6px}
+.obj-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:16px}
+.obj-head p{font-size:17px}
+.readout{font-size:17px;min-height:1.45em}
+.readout b{font-weight:700}
+.go{display:inline-block;background:var(--link);color:var(--on-link);text-decoration:none;font-weight:700;padding:9px 18px 10px;font-size:18px;white-space:nowrap;border:1px solid var(--link)}
+.go:visited{color:var(--on-link)}
+.go:active{background:var(--ink)}
+.go:hover{background:var(--link-deep);border-color:var(--link-deep)}
+.yr{position:relative;display:flex;height:calc(var(--up) + var(--down))}
+.yr.small{--up:42px;--down:18px;--k:.32px}
+.yr-zero{position:absolute;left:0;right:0;top:var(--up);border-top:1px solid var(--ink)}
+.y{position:relative;flex:1;display:block;color:var(--link)}
+.y:visited{color:var(--visited)}
+.y b{position:absolute;left:18%;right:18%;background:currentColor;height:calc(var(--p) * var(--k))}
+.y.pos b{bottom:calc(100% - var(--up))}
+.y.neg b{top:calc(var(--up) + 1px)}
+.y.off{color:var(--ink)}
+.yr.end .y.next b{height:var(--up);border:2px dashed var(--link)}
+.y.next em{position:absolute;bottom:calc(100% - var(--up) + var(--up) + 6px);left:50%;transform:translateX(-50%);font-style:normal;font-size:14px;text-align:center;line-height:1.15;white-space:nowrap}
+.yr.end{margin-top:40px}
+.y.next b{bottom:calc(100% - var(--up));height:34px;background:none;border:1px dashed var(--ink)}
+a.y:hover b,a.y:focus-visible b{left:4%;right:4%}
+a.y:focus-visible{outline:2px solid var(--ink);outline-offset:0}
+.axis{position:relative;height:22px;font-size:14px;margin-top:4px}
+.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.axis .r{transform:translateX(-100%)}
+.y.now::before{content:"";position:absolute;left:50%;bottom:calc(100% - var(--up) + var(--p) * var(--k) + 6px);height:30px;border-left:1px solid var(--ink)}
+.tag{position:absolute;right:calc(100% / 62 * 1.6);top:calc(var(--up) - 112px);font-size:15px;text-align:right;line-height:1.25}
+
+/* ---------- the index (old first screen, every link) ---------- */
+.index{list-style:none;margin:0;padding:18px 0 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:64px;row-gap:16px}
+.index li{padding-left:18px;position:relative;font-size:19px;line-height:1.3}
+.index li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.index small{display:block;font-size:13px;margin-top:var(--gap-in);color:var(--ink)}
+
+/* ---------- leaders: Berkshire's table row ---------- */
+.ld{display:flex;align-items:baseline;gap:8px}
+.ld i,.tr i,.co li i{flex:1 1 0;width:0;min-width:24px;overflow:hidden;white-space:nowrap;font-style:normal}
+.ld i::after,.tr i::after,.co li i::after{content:". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."}
+.ld .v{white-space:nowrap}
+
+section{padding-top:var(--gap-group);padding-bottom:var(--gap-group)}
+.sec-h{font-size:40px}
+
+/* ---------- in memory ---------- */
+.mem{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:64px;align-items:start}
+.mem h2{font-size:52px}
+.mem .life{font-size:19px;margin-top:10px}
+.mem blockquote{margin:44px 0 0;font-size:30px;line-height:1.3;max-width:24em}
+.mem blockquote footer{font-size:17px;margin-top:14px}
+.mem .rows{display:grid;row-gap:16px;font-size:18px;padding-top:12px}
+.mem .rows .ld .v{font-size:16px}
+.handover{margin-top:72px}
+.handover .line{font-size:30px;font-weight:700;margin-bottom:6px}
+.handover .fraud{font-size:18px;max-width:46em;margin-bottom:26px}
+.brk{position:relative;height:40px;font-size:15px;margin-top:6px}
+.brk span{position:absolute;top:0;border-top:1px solid var(--ink);padding-top:6px;text-align:center}
+.brk .web{left:calc(100%/62*12);width:calc(100%/62*48)}
+.brk .early{left:0;width:calc(100%/62*12);color:var(--faint)}
+.brk .gea{right:calc(100%/62*1);border-top:0;padding-top:9px;white-space:nowrap;text-align:right}
+.brk .gm{left:calc(100%/62*60);width:calc(100%/62*1);border-top:3px solid var(--link);padding:0}
+.brk .nxt{left:calc(100%/62*61);width:calc(100%/62*1);white-space:nowrap;border:0}
+
+/* ---------- the record: the letter's own last page ---------- */
+.record{background:var(--sheet);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.sheet{max-width:820px;margin:0 auto}
+.sheet h2{text-align:center;font-size:24px}
+.sheet .sub{text-align:center;font-size:16px;margin-top:4px}
+.thead,.tr{display:flex;align-items:baseline;gap:10px;font-size:19px}
+.thead{font-size:14px;line-height:1.25;margin:26px 0 8px;align-items:end}
+.thead span:first-child{flex:1}
+.c{width:150px;text-align:right;font-variant-numeric:tabular-nums}
+.tr .yy{width:52px}
+.tr{padding:3px 0}
+.tr.bl{font-weight:700;font-size:22px;padding:8px 0}
+.tr.bl .yy{width:auto}
+.tr.bl .c{width:150px}
+.gap{text-align:center;letter-spacing:.4em;padding:4px 0}
+.sheet .note{font-size:14px;margin-top:16px}
+details.all{margin-top:22px;font-size:17px}
+details.all summary{cursor:pointer;color:var(--link);text-decoration:underline}
+details.all table{border-collapse:collapse;margin-top:12px;width:100%;font-variant-numeric:tabular-nums;columns:2}
+details.all th,details.all td{text-align:right;padding:2px 10px;font-weight:400;border-bottom:1px dotted var(--hair)}
+details.all th{text-align:left}
+details.all thead th{font-size:14px;font-weight:700}
+
+/* ---------- the peak: one dollar, to scale ---------- */
+.peak{padding-top:110px;padding-bottom:90px}
+.peak .grid{display:grid;grid-template-columns:420px minmax(0,1fr);column-gap:64px;align-items:end}
+.cols{display:flex;align-items:flex-end;gap:36px;height:700px;border-bottom:2px solid var(--ink)}
+.col{width:160px;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.col .bar-x{background:var(--ink);color:var(--paper);width:100%;transform-origin:bottom}
+.col.brk-c .bar-x{height:660px}
+.col.spx .bar-x{height:5px}
+.col .amt{font-size:22px;font-weight:700;margin-bottom:8px;line-height:1.2}
+.peak .labels{display:flex;gap:36px;margin-top:10px;font-size:16px}
+.peak .labels span{width:160px}
+.peak h2{font-size:64px;line-height:1.04}
+.peak .say{font-size:21px;margin-top:26px;max-width:30em}
+.peak .say strong{white-space:nowrap}
+.peak blockquote{margin:56px 0 0;padding-left:0;font-size:24px;line-height:1.35;max-width:26em}
+.peak blockquote footer{font-size:16px;margin-top:10px}
+.peak .rd{margin-top:28px;font-size:18px}
+@media (prefers-reduced-motion:no-preference){
+  .js .col.brk-c .bar-x.wait{transform:scaleY(.0076)}
+  .js .col.brk-c .bar-x{transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+}
+
+/* ---------- operating companies ---------- */
+.biz .lead{font-size:21px;margin-top:12px;max-width:42em}
+.co{list-style:none;padding:0;margin:36px 0 0;columns:3;column-gap:56px;font-size:17px}
+.co li{display:flex;align-items:baseline;gap:6px;break-inside:avoid;padding:3px 0}
+.co li a{max-width:70%}
+.co li span{font-size:12px;color:var(--faint);white-space:nowrap}
+.co li i{font-size:12px}
+
+/* ---------- meeting ---------- */
+.meet{padding-top:70px;padding-bottom:70px}
+.meet .ld{font-size:34px;font-weight:700}
+.meet .ld .v{font-weight:700}
+.meet p{font-size:19px;margin-top:12px}
+
+/* ---------- ending: the first screen, answered ---------- */
+.end{padding-top:64px;padding-bottom:40px}
+.end h2{text-align:center;font-size:44px}
+.end .sub{text-align:center;font-size:19px;margin-top:8px}
+.shelf{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:64px;padding:18px 0 10px}
+.shelf h3{font-size:20px;margin-bottom:10px}
+.yrs{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:18px;font-variant-numeric:tabular-nums}
+.shelf .early{font-size:16px;margin-top:14px}
+.gea-y{font-size:48px;font-weight:700;line-height:1}
+.shelf .more{font-size:16px;margin-top:18px;display:grid;row-gap:8px}
+
+/* ---------- footer, as the old page ---------- */
+.foot{padding-top:28px;padding-bottom:40px;font-size:14px}
+.ad{text-align:center;padding:22px 0;font-size:12px;letter-spacing:.02em}
+.ad img{display:block;margin:0 auto 6px;width:75px;height:15px}
+.foot p{padding:18px 0}
+.foot .unoff{color:var(--faint);font-size:13px}
+
+/* ---------- phone ---------- */
+@media (max-width:900px){
+  .mem .rows .ld{flex-wrap:wrap;row-gap:0}
+  .mem .rows .ld i{display:none}
+  .mem .rows .ld .v{width:100%;white-space:normal}
+  :root{--body:17px;--up:84px;--down:34px;--k:.64px;--gap-group:60px}
+  .yr.small{--up:34px;--down:14px;--k:.25px}
+  .mast .wm{display:none}
+  .wrap{padding:0 18px}
+  .bar{display:flex;position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule);align-items:center;justify-content:space-between;padding:10px 18px;height:52px}
+  .bar .wm{font-weight:700;font-size:17px;text-decoration:none;color:var(--ink)}
+  .bar .wm b{font-size:22px}
+  .menu summary{list-style:none;cursor:pointer;font-size:16px;border:1px solid var(--ink);padding:4px 12px}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu[open] summary{background:var(--ink);color:var(--paper)}
+  .menu nav{position:absolute;right:0;left:0;top:52px;background:var(--paper);border-bottom:1px solid var(--rule);padding:8px 18px 14px}
+  .menu nav a{display:block;padding:10px 0;font-size:18px;border-top:1px solid var(--hair);white-space:nowrap}
+  .mast{padding-top:16px;padding-bottom:12px}
+  .mast .wm{font-size:20px}.mast .wm b{font-size:30px}.mast .wm small{font-size:13px}
+  .mast .addr{font-size:13px}.mast .off{font-size:15px}
+  .obj{padding-top:16px}
+  .obj-head{flex-direction:column;align-items:stretch;gap:12px}
+  .obj-head .go{text-align:center}
+  .readout,.obj-head p{font-size:15px}
+  .tag{display:none}
+  .axis{font-size:12px}
+  .index{grid-template-columns:minmax(0,1fr);row-gap:14px;padding-top:16px}
+  .index li{font-size:17px}
+  .mem{grid-template-columns:minmax(0,1fr);row-gap:28px}
+  .mem h2{font-size:34px}
+  .mem blockquote{font-size:22px;margin-top:24px}
+  .handover{margin-top:40px}.handover .line{font-size:22px}
+  .brk{font-size:12px;height:52px}
+  .brk .gea,.brk .nxt{white-space:normal}
+  .brk .gea{white-space:normal;max-width:60%}
+  .brk .nxt{display:none}
+  .brk .early{display:none}
+  .sheet h2{font-size:20px}
+  .thead,.tr{font-size:16px}.c{width:86px}.tr.bl{font-size:17px}.tr.bl .c{width:110px}
+  .thead{font-size:12px}
+  .peak{padding-top:64px;padding-bottom:64px}
+  .peak .grid{grid-template-columns:minmax(0,1fr);row-gap:40px}
+  .peak .text{order:-1}
+  .peak h2{font-size:40px}
+  .cols{height:480px;gap:20px}
+  .col{width:140px}
+  .col.brk-c .bar-x{height:462px}
+  .col.spx .bar-x{height:3.5px}
+  .peak .labels{gap:20px}.peak .labels span{width:140px}
+  .peak .say{font-size:18px}.peak blockquote{font-size:20px}
+  .sec-h{font-size:30px}
+  .co{columns:1}
+  .co li a{max-width:none}
+  .meet .ld{font-size:22px;flex-wrap:wrap}.meet .ld i{display:none}
+  .end h2{font-size:30px}
+  .shelf{grid-template-columns:minmax(0,1fr);row-gap:28px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#index">Skip to the index</a>
+
+<header class="bar">
+  <a class="wm" href="#top"><b>B</b>ERKSHIRE <b>H</b>ATHAWAY</a>
+  <details class="menu">
+    <summary>Menu</summary>
+    <nav aria-label="Sections">
+      <a href="#index">Index of documents</a>
+      <a href="#memory">Warren E. Buffett, 1930–2026</a>
+      <a href="#record">The record</a>
+      <a href="#companies">Operating companies</a>
+      <a href="#meeting">Annual meeting</a>
+      <a href="#letters">Shareholder letters</a>
+    </nav>
+  </details>
+</header>
+
+<div class="wrap mast" id="top">
+  <div class="wm"><b>B</b>ERKSHIRE <b>H</b>ATHAWAY <small>INC.</small></div>
+  <p class="addr">3555 Farnam Street<br>Omaha, NE 68131</p>
+  <p class="off">Official Home Page</p>
+</div>
+<div class="wrap"><hr></div>
+
+<main>
+<!-- 1. Opening: the year row, then every link the old page had -->
+<div class="wrap obj">
+  <div class="obj-head">
+    <p class="readout" aria-live="polite" id="readout"><b>2025:</b> per-share market value <b>+10.9%</b>, S&amp;P 500 +17.9%. <a href="https://www.berkshirehathaway.com/letters/2025ltr.pdf">Read the 2025 letter</a></p>
+    <a class="go" href="https://www.berkshirehathaway.com/letters/letters.html">Read the letters</a>
+  </div>
+  <div style="position:relative">
+    <div class="yr big" id="row-top" role="group" aria-label="Change in per-share market value of Berkshire, one bar a year, 1965 to 2025">
+<div class="yr-zero" aria-hidden="true"></div>
+<span class="y pos off" style="--p:49.5" data-y="1965" data-b="+49.5%" data-s="+10.0%" title="1965: Berkshire +49.5%, S&amp;P 500 +10.0%" aria-label="1965: Berkshire +49.5%, S&amp;P 500 +10.0%" role="img"><b></b></span>
+<span class="y neg off" style="--p:3.4" data-y="1966" data-b="−3.4%" data-s="−11.7%" title="1966: Berkshire −3.4%, S&amp;P 500 −11.7%" aria-label="1966: Berkshire −3.4%, S&amp;P 500 −11.7%" role="img"><b></b></span>
+<span class="y pos off" style="--p:13.3" data-y="1967" data-b="+13.3%" data-s="+30.9%" title="1967: Berkshire +13.3%, S&amp;P 500 +30.9%" aria-label="1967: Berkshire +13.3%, S&amp;P 500 +30.9%" role="img"><b></b></span>
+<span class="y pos off" style="--p:77.8" data-y="1968" data-b="+77.8%" data-s="+11.0%" title="1968: Berkshire +77.8%, S&amp;P 500 +11.0%" aria-label="1968: Berkshire +77.8%, S&amp;P 500 +11.0%" role="img"><b></b></span>
+<span class="y pos off" style="--p:19.4" data-y="1969" data-b="+19.4%" data-s="−8.4%" title="1969: Berkshire +19.4%, S&amp;P 500 −8.4%" aria-label="1969: Berkshire +19.4%, S&amp;P 500 −8.4%" role="img"><b></b></span>
+<span class="y neg off" style="--p:4.6" data-y="1970" data-b="−4.6%" data-s="+3.9%" title="1970: Berkshire −4.6%, S&amp;P 500 +3.9%" aria-label="1970: Berkshire −4.6%, S&amp;P 500 +3.9%" role="img"><b></b></span>
+<span class="y pos off" style="--p:80.5" data-y="1971" data-b="+80.5%" data-s="+14.6%" title="1971: Berkshire +80.5%, S&amp;P 500 +14.6%" aria-label="1971: Berkshire +80.5%, S&amp;P 500 +14.6%" role="img"><b></b></span>
+<span class="y pos off" style="--p:8.1" data-y="1972" data-b="+8.1%" data-s="+18.9%" title="1972: Berkshire +8.1%, S&amp;P 500 +18.9%" aria-label="1972: Berkshire +8.1%, S&amp;P 500 +18.9%" role="img"><b></b></span>
+<span class="y neg off" style="--p:2.5" data-y="1973" data-b="−2.5%" data-s="−14.8%" title="1973: Berkshire −2.5%, S&amp;P 500 −14.8%" aria-label="1973: Berkshire −2.5%, S&amp;P 500 −14.8%" role="img"><b></b></span>
+<span class="y neg off" style="--p:48.7" data-y="1974" data-b="−48.7%" data-s="−26.4%" title="1974: Berkshire −48.7%, S&amp;P 500 −26.4%" aria-label="1974: Berkshire −48.7%, S&amp;P 500 −26.4%" role="img"><b></b></span>
+<span class="y pos off" style="--p:2.5" data-y="1975" data-b="+2.5%" data-s="+37.2%" title="1975: Berkshire +2.5%, S&amp;P 500 +37.2%" aria-label="1975: Berkshire +2.5%, S&amp;P 500 +37.2%" role="img"><b></b></span>
+<span class="y pos off" style="--p:129.3" data-y="1976" data-b="+129.3%" data-s="+23.6%" title="1976: Berkshire +129.3%, S&amp;P 500 +23.6%" aria-label="1976: Berkshire +129.3%, S&amp;P 500 +23.6%" role="img"><b></b></span>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1977.html" style="--p:46.8" data-y="1977" data-b="+46.8%" data-s="−7.4%" aria-label="1977: Berkshire +46.8%, S&amp;P 500 −7.4%. Read the 1977 letter." title="1977: Berkshire +46.8%, S&amp;P 500 −7.4%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1978.html" style="--p:14.5" data-y="1978" data-b="+14.5%" data-s="+6.4%" aria-label="1978: Berkshire +14.5%, S&amp;P 500 +6.4%. Read the 1978 letter." title="1978: Berkshire +14.5%, S&amp;P 500 +6.4%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1979.html" style="--p:102.5" data-y="1979" data-b="+102.5%" data-s="+18.2%" aria-label="1979: Berkshire +102.5%, S&amp;P 500 +18.2%. Read the 1979 letter." title="1979: Berkshire +102.5%, S&amp;P 500 +18.2%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1980.html" style="--p:32.8" data-y="1980" data-b="+32.8%" data-s="+32.3%" aria-label="1980: Berkshire +32.8%, S&amp;P 500 +32.3%. Read the 1980 letter." title="1980: Berkshire +32.8%, S&amp;P 500 +32.3%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1981.html" style="--p:31.8" data-y="1981" data-b="+31.8%" data-s="−5.0%" aria-label="1981: Berkshire +31.8%, S&amp;P 500 −5.0%. Read the 1981 letter." title="1981: Berkshire +31.8%, S&amp;P 500 −5.0%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1982.html" style="--p:38.4" data-y="1982" data-b="+38.4%" data-s="+21.4%" aria-label="1982: Berkshire +38.4%, S&amp;P 500 +21.4%. Read the 1982 letter." title="1982: Berkshire +38.4%, S&amp;P 500 +21.4%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1983.html" style="--p:69.0" data-y="1983" data-b="+69.0%" data-s="+22.4%" aria-label="1983: Berkshire +69.0%, S&amp;P 500 +22.4%. Read the 1983 letter." title="1983: Berkshire +69.0%, S&amp;P 500 +22.4%"><b></b></a>
+<a class="y neg" href="https://www.berkshirehathaway.com/letters/1984.html" style="--p:2.7" data-y="1984" data-b="−2.7%" data-s="+6.1%" aria-label="1984: Berkshire −2.7%, S&amp;P 500 +6.1%. Read the 1984 letter." title="1984: Berkshire −2.7%, S&amp;P 500 +6.1%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1985.html" style="--p:93.7" data-y="1985" data-b="+93.7%" data-s="+31.6%" aria-label="1985: Berkshire +93.7%, S&amp;P 500 +31.6%. Read the 1985 letter." title="1985: Berkshire +93.7%, S&amp;P 500 +31.6%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1986.html" style="--p:14.2" data-y="1986" data-b="+14.2%" data-s="+18.6%" aria-label="1986: Berkshire +14.2%, S&amp;P 500 +18.6%. Read the 1986 letter." title="1986: Berkshire +14.2%, S&amp;P 500 +18.6%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1987.html" style="--p:4.6" data-y="1987" data-b="+4.6%" data-s="+5.1%" aria-label="1987: Berkshire +4.6%, S&amp;P 500 +5.1%. Read the 1987 letter." title="1987: Berkshire +4.6%, S&amp;P 500 +5.1%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1988.html" style="--p:59.3" data-y="1988" data-b="+59.3%" data-s="+16.6%" aria-label="1988: Berkshire +59.3%, S&amp;P 500 +16.6%. Read the 1988 letter." title="1988: Berkshire +59.3%, S&amp;P 500 +16.6%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1989.html" style="--p:84.6" data-y="1989" data-b="+84.6%" data-s="+31.7%" aria-label="1989: Berkshire +84.6%, S&amp;P 500 +31.7%. Read the 1989 letter." title="1989: Berkshire +84.6%, S&amp;P 500 +31.7%"><b></b></a>
+<a class="y neg" href="https://www.berkshirehathaway.com/letters/1990.html" style="--p:23.1" data-y="1990" data-b="−23.1%" data-s="−3.1%" aria-label="1990: Berkshire −23.1%, S&amp;P 500 −3.1%. Read the 1990 letter." title="1990: Berkshire −23.1%, S&amp;P 500 −3.1%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1991.html" style="--p:35.6" data-y="1991" data-b="+35.6%" data-s="+30.5%" aria-label="1991: Berkshire +35.6%, S&amp;P 500 +30.5%. Read the 1991 letter." title="1991: Berkshire +35.6%, S&amp;P 500 +30.5%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1992.html" style="--p:29.8" data-y="1992" data-b="+29.8%" data-s="+7.6%" aria-label="1992: Berkshire +29.8%, S&amp;P 500 +7.6%. Read the 1992 letter." title="1992: Berkshire +29.8%, S&amp;P 500 +7.6%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1993.html" style="--p:38.9" data-y="1993" data-b="+38.9%" data-s="+10.1%" aria-label="1993: Berkshire +38.9%, S&amp;P 500 +10.1%. Read the 1993 letter." title="1993: Berkshire +38.9%, S&amp;P 500 +10.1%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1994.html" style="--p:25.0" data-y="1994" data-b="+25.0%" data-s="+1.3%" aria-label="1994: Berkshire +25.0%, S&amp;P 500 +1.3%. Read the 1994 letter." title="1994: Berkshire +25.0%, S&amp;P 500 +1.3%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1995.html" style="--p:57.4" data-y="1995" data-b="+57.4%" data-s="+37.6%" aria-label="1995: Berkshire +57.4%, S&amp;P 500 +37.6%. Read the 1995 letter." title="1995: Berkshire +57.4%, S&amp;P 500 +37.6%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1996.html" style="--p:6.2" data-y="1996" data-b="+6.2%" data-s="+23.0%" aria-label="1996: Berkshire +6.2%, S&amp;P 500 +23.0%. Read the 1996 letter." title="1996: Berkshire +6.2%, S&amp;P 500 +23.0%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1997.html" style="--p:34.9" data-y="1997" data-b="+34.9%" data-s="+33.4%" aria-label="1997: Berkshire +34.9%, S&amp;P 500 +33.4%. Read the 1997 letter." title="1997: Berkshire +34.9%, S&amp;P 500 +33.4%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1998.html" style="--p:52.2" data-y="1998" data-b="+52.2%" data-s="+28.6%" aria-label="1998: Berkshire +52.2%, S&amp;P 500 +28.6%. Read the 1998 letter." title="1998: Berkshire +52.2%, S&amp;P 500 +28.6%"><b></b></a>
+<a class="y neg" href="https://www.berkshirehathaway.com/letters/1999.html" style="--p:19.9" data-y="1999" data-b="−19.9%" data-s="+21.0%" aria-label="1999: Berkshire −19.9%, S&amp;P 500 +21.0%. Read the 1999 letter." title="1999: Berkshire −19.9%, S&amp;P 500 +21.0%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2000.html" style="--p:26.6" data-y="2000" data-b="+26.6%" data-s="−9.1%" aria-label="2000: Berkshire +26.6%, S&amp;P 500 −9.1%. Read the 2000 letter." title="2000: Berkshire +26.6%, S&amp;P 500 −9.1%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2001.html" style="--p:6.5" data-y="2001" data-b="+6.5%" data-s="−11.9%" aria-label="2001: Berkshire +6.5%, S&amp;P 500 −11.9%. Read the 2001 letter." title="2001: Berkshire +6.5%, S&amp;P 500 −11.9%"><b></b></a>
+<a class="y neg" href="https://www.berkshirehathaway.com/letters/2002.html" style="--p:3.8" data-y="2002" data-b="−3.8%" data-s="−22.1%" aria-label="2002: Berkshire −3.8%, S&amp;P 500 −22.1%. Read the 2002 letter." title="2002: Berkshire −3.8%, S&amp;P 500 −22.1%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2003.html" style="--p:15.8" data-y="2003" data-b="+15.8%" data-s="+28.7%" aria-label="2003: Berkshire +15.8%, S&amp;P 500 +28.7%. Read the 2003 letter." title="2003: Berkshire +15.8%, S&amp;P 500 +28.7%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2004ltr.pdf" style="--p:4.3" data-y="2004" data-b="+4.3%" data-s="+10.9%" aria-label="2004: Berkshire +4.3%, S&amp;P 500 +10.9%. Read the 2004 letter." title="2004: Berkshire +4.3%, S&amp;P 500 +10.9%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2005ltr.pdf" style="--p:2.4" data-y="2005" data-b="+0.8%" data-s="+4.9%" aria-label="2005: Berkshire +0.8%, S&amp;P 500 +4.9%. Read the 2005 letter." title="2005: Berkshire +0.8%, S&amp;P 500 +4.9%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2006ltr.pdf" style="--p:24.1" data-y="2006" data-b="+24.1%" data-s="+15.8%" aria-label="2006: Berkshire +24.1%, S&amp;P 500 +15.8%. Read the 2006 letter." title="2006: Berkshire +24.1%, S&amp;P 500 +15.8%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2007ltr.pdf" style="--p:28.7" data-y="2007" data-b="+28.7%" data-s="+5.5%" aria-label="2007: Berkshire +28.7%, S&amp;P 500 +5.5%. Read the 2007 letter." title="2007: Berkshire +28.7%, S&amp;P 500 +5.5%"><b></b></a>
+<a class="y neg" href="https://www.berkshirehathaway.com/letters/2008ltr.pdf" style="--p:31.8" data-y="2008" data-b="−31.8%" data-s="−37.0%" aria-label="2008: Berkshire −31.8%, S&amp;P 500 −37.0%. Read the 2008 letter." title="2008: Berkshire −31.8%, S&amp;P 500 −37.0%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2009ltr.pdf" style="--p:2.7" data-y="2009" data-b="+2.7%" data-s="+26.5%" aria-label="2009: Berkshire +2.7%, S&amp;P 500 +26.5%. Read the 2009 letter." title="2009: Berkshire +2.7%, S&amp;P 500 +26.5%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2010ltr.pdf" style="--p:21.4" data-y="2010" data-b="+21.4%" data-s="+15.1%" aria-label="2010: Berkshire +21.4%, S&amp;P 500 +15.1%. Read the 2010 letter." title="2010: Berkshire +21.4%, S&amp;P 500 +15.1%"><b></b></a>
+<a class="y neg" href="https://www.berkshirehathaway.com/letters/2011ltr.pdf" style="--p:4.7" data-y="2011" data-b="−4.7%" data-s="+2.1%" aria-label="2011: Berkshire −4.7%, S&amp;P 500 +2.1%. Read the 2011 letter." title="2011: Berkshire −4.7%, S&amp;P 500 +2.1%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2012ltr.pdf" style="--p:16.8" data-y="2012" data-b="+16.8%" data-s="+16.0%" aria-label="2012: Berkshire +16.8%, S&amp;P 500 +16.0%. Read the 2012 letter." title="2012: Berkshire +16.8%, S&amp;P 500 +16.0%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2013ltr.pdf" style="--p:32.7" data-y="2013" data-b="+32.7%" data-s="+32.4%" aria-label="2013: Berkshire +32.7%, S&amp;P 500 +32.4%. Read the 2013 letter." title="2013: Berkshire +32.7%, S&amp;P 500 +32.4%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2014ltr.pdf" style="--p:27.0" data-y="2014" data-b="+27.0%" data-s="+13.7%" aria-label="2014: Berkshire +27.0%, S&amp;P 500 +13.7%. Read the 2014 letter." title="2014: Berkshire +27.0%, S&amp;P 500 +13.7%"><b></b></a>
+<a class="y neg" href="https://www.berkshirehathaway.com/letters/2015ltr.pdf" style="--p:12.5" data-y="2015" data-b="−12.5%" data-s="+1.4%" aria-label="2015: Berkshire −12.5%, S&amp;P 500 +1.4%. Read the 2015 letter." title="2015: Berkshire −12.5%, S&amp;P 500 +1.4%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2016ltr.pdf" style="--p:23.4" data-y="2016" data-b="+23.4%" data-s="+12.0%" aria-label="2016: Berkshire +23.4%, S&amp;P 500 +12.0%. Read the 2016 letter." title="2016: Berkshire +23.4%, S&amp;P 500 +12.0%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2017ltr.pdf" style="--p:21.9" data-y="2017" data-b="+21.9%" data-s="+21.8%" aria-label="2017: Berkshire +21.9%, S&amp;P 500 +21.8%. Read the 2017 letter." title="2017: Berkshire +21.9%, S&amp;P 500 +21.8%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2018ltr.pdf" style="--p:2.8" data-y="2018" data-b="+2.8%" data-s="−4.4%" aria-label="2018: Berkshire +2.8%, S&amp;P 500 −4.4%. Read the 2018 letter." title="2018: Berkshire +2.8%, S&amp;P 500 −4.4%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2019ltr.pdf" style="--p:11.0" data-y="2019" data-b="+11.0%" data-s="+31.5%" aria-label="2019: Berkshire +11.0%, S&amp;P 500 +31.5%. Read the 2019 letter." title="2019: Berkshire +11.0%, S&amp;P 500 +31.5%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2020ltr.pdf" style="--p:2.4" data-y="2020" data-b="+2.4%" data-s="+18.4%" aria-label="2020: Berkshire +2.4%, S&amp;P 500 +18.4%. Read the 2020 letter." title="2020: Berkshire +2.4%, S&amp;P 500 +18.4%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2021ltr.pdf" style="--p:29.6" data-y="2021" data-b="+29.6%" data-s="+28.7%" aria-label="2021: Berkshire +29.6%, S&amp;P 500 +28.7%. Read the 2021 letter." title="2021: Berkshire +29.6%, S&amp;P 500 +28.7%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2022ltr.pdf" style="--p:4.0" data-y="2022" data-b="+4.0%" data-s="−18.1%" aria-label="2022: Berkshire +4.0%, S&amp;P 500 −18.1%. Read the 2022 letter." title="2022: Berkshire +4.0%, S&amp;P 500 −18.1%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2023ltr.pdf" style="--p:15.8" data-y="2023" data-b="+15.8%" data-s="+26.3%" aria-label="2023: Berkshire +15.8%, S&amp;P 500 +26.3%. Read the 2023 letter." title="2023: Berkshire +15.8%, S&amp;P 500 +26.3%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2024ltr.pdf" style="--p:25.5" data-y="2024" data-b="+25.5%" data-s="+25.0%" aria-label="2024: Berkshire +25.5%, S&amp;P 500 +25.0%. Read the 2024 letter." title="2024: Berkshire +25.5%, S&amp;P 500 +25.0%"><b></b></a>
+<a class="y pos now" href="https://www.berkshirehathaway.com/letters/2025ltr.pdf" style="--p:10.9" data-y="2025" data-b="+10.9%" data-s="+17.9%" aria-label="2025: Berkshire +10.9%, S&amp;P 500 +17.9%. Read the 2025 letter." title="2025: Berkshire +10.9%, S&amp;P 500 +17.9%"><b></b></a>
+<span class="y next" aria-label="2026: next year's letter" role="img"><b></b></span>
+</div>
+    <p class="tag">2025: Greg Abel’s first letter<br>2026: still to be written</p>
+  </div>
+  <div class="axis" aria-hidden="true">
+    <span style="left:calc(100%/62*.5)">1965</span>
+    <span style="left:calc(100%/62*12.5)">1977</span>
+    <span style="left:calc(100%/62*35.5)">2000</span>
+    <span style="left:calc(100%/62*60.5)">2025</span>
+    
+  </div>
+</div>
+
+<div class="wrap" id="index">
+  <h2 class="skip">Index of documents</h2>
+  <ul class="index">
+<li><a href="https://www.berkshirehathaway.com/dec0126.pdf">Announcement of the Passing of Warren Buffett, and a Tribute from Greg Abel</a></li>
+<li><a href="https://www.berkshirehathaway.com/webfraud.pdf">Fraudulent Claims Regarding Warren Buffett’s Endorsements of Investment Products and Political Candidates</a></li>
+<li><a href="https://www.berkshirehathaway.com/message.html">Archived: A Message from Warren Buffett</a></li>
+<li><a href="https://www.berkshirehathaway.com/news/2026news.html">News Releases from Berkshire Hathaway (including archived releases from Warren Buffett)</a><small>Updated December 1, 2026</small></li>
+<li><a href="https://www.berkshirehathaway.com/reports.html">Annual &amp; Interim Reports</a><small>Updated November 7, 2026</small></li>
+<li><a href="https://www.berkshirehathaway.com/sharehold.html">Annual Meeting Information</a><small>Updated December 4, 2026</small></li>
+<li><a href="https://www.sec.gov/cgi-bin/browse-edgar?company=berkshire+hathaway&amp;owner=exclude&amp;action=getcompany">Link to SEC Filings</a></li>
+<li><a href="https://www.berkshirehathaway.com/subs/sublinks.html">Links to Berkshire Operating Companies</a></li>
+<li><a href="https://www.berkshirehathaway.com/letters/gealetters.html">Greg Abel’s Letters to Berkshire Shareholders</a><small>Updated February 28, 2026</small></li>
+<li><a href="https://www.berkshirehathaway.com/bhenergy/bhenergypresentations.html">Berkshire Hathaway Energy Investor Presentations</a></li>
+<li><a href="https://www.berkshirehathaway.com/letters/letters.html">Warren Buffett’s Letters to Berkshire Shareholders</a><small>Updated February 22, 2025</small></li>
+<li><a href="https://www.berkshirehathaway.com/govern/govern.html">Corporate Governance</a></li>
+<li><a href="https://www.berkshirehathaway.com/SpecialLetters/WEBCTMLtr.html">Berkshire’s 50th Anniversary Letters from Warren Buffett &amp; Charlie Munger: Past, Present and Future</a></li>
+<li><a href="https://www.berkshirehathaway.com/brkshareholderinfo/brkshareholderinfo.html">Common Stock Information</a></li>
+<li><a href="https://www.berkshirehathaway.com/wesco/WescoHome.html">Charlie Munger’s Letters to Wesco Shareholders</a></li>
+<li><a href="https://www.berkshirehathaway.com/sustainability/sustainabilityintro.html">Sustainability</a></li>
+  </ul>
+  <hr>
+</div>
+
+<!-- 2. In memory: who runs Berkshire now; the handover -->
+<section class="wrap" id="memory" aria-labelledby="mem-h">
+  <div class="mem">
+    <div>
+      <h2 id="mem-h">Warren E. Buffett, 1930–2026</h2>
+      <p class="life">Chairman Emeritus. He passed away peacefully on December 1, 2026, at the age of 96.</p>
+      <blockquote>
+        <p>“Asked once how he wished to be remembered, Warren chose the same word he used for his father: teacher. He was a great one.”</p>
+        <footer>Greg Abel, Chief Executive Officer, December 1, 2026</footer>
+      </blockquote>
+    </div>
+    <div class="rows">
+      <div class="ld"><a href="https://www.berkshirehathaway.com/dec0126.pdf">Announcement, and a tribute from Greg Abel</a><i aria-hidden="true"></i><span class="v">Dec. 1, 2026</span></div>
+      <div class="ld"><a href="https://www.berkshirehathaway.com/news/nov1626.pdf">Thanksgiving message from Warren Buffett</a><i aria-hidden="true"></i><span class="v">Nov. 16, 2026</span></div>
+      <div class="ld"><a href="https://www.berkshirehathaway.com/news/sep1826.pdf">Warren E. Buffett becomes Chairman Emeritus; Howard G. Buffett elected Chairman</a><i aria-hidden="true"></i><span class="v">Sept. 18, 2026</span></div>
+      <div class="ld"><a href="https://www.berkshirehathaway.com/letters/2025ltr.pdf">Greg Abel’s first letter as Chief Executive Officer</a><i aria-hidden="true"></i><span class="v">Feb. 28, 2026</span></div>
+      <div class="ld"><span>Share a written or video memory</span><i aria-hidden="true"></i><a class="v" href="mailto:rememberingwarren@brka.com">rememberingwarren@brka.com</a></div>
+    </div>
+  </div>
+  <div class="handover">
+    <p class="line">Everyone quotes him. Here is what he wrote.</p>
+    <p class="fraud">Berkshire has warned of fraudulent claims that Mr. Buffett endorsed investment products or political candidates: “Mr. Buffett does not currently and will not prospectively endorse investment products or endorse and support political candidates.” <a href="https://www.berkshirehathaway.com/webfraud.pdf">The notice</a></p>
+    <div class="yr small" id="row-mid" role="group" aria-label="Change in per-share market value of Berkshire, one bar a year, 1965 to 2025">
+<div class="yr-zero" aria-hidden="true"></div>
+<span class="y pos off" style="--p:49.5" data-y="1965" data-b="+49.5%" data-s="+10.0%" title="1965: Berkshire +49.5%, S&amp;P 500 +10.0%" aria-label="1965: Berkshire +49.5%, S&amp;P 500 +10.0%" role="img"><b></b></span>
+<span class="y neg off" style="--p:3.4" data-y="1966" data-b="−3.4%" data-s="−11.7%" title="1966: Berkshire −3.4%, S&amp;P 500 −11.7%" aria-label="1966: Berkshire −3.4%, S&amp;P 500 −11.7%" role="img"><b></b></span>
+<span class="y pos off" style="--p:13.3" data-y="1967" data-b="+13.3%" data-s="+30.9%" title="1967: Berkshire +13.3%, S&amp;P 500 +30.9%" aria-label="1967: Berkshire +13.3%, S&amp;P 500 +30.9%" role="img"><b></b></span>
+<span class="y pos off" style="--p:77.8" data-y="1968" data-b="+77.8%" data-s="+11.0%" title="1968: Berkshire +77.8%, S&amp;P 500 +11.0%" aria-label="1968: Berkshire +77.8%, S&amp;P 500 +11.0%" role="img"><b></b></span>
+<span class="y pos off" style="--p:19.4" data-y="1969" data-b="+19.4%" data-s="−8.4%" title="1969: Berkshire +19.4%, S&amp;P 500 −8.4%" aria-label="1969: Berkshire +19.4%, S&amp;P 500 −8.4%" role="img"><b></b></span>
+<span class="y neg off" style="--p:4.6" data-y="1970" data-b="−4.6%" data-s="+3.9%" title="1970: Berkshire −4.6%, S&amp;P 500 +3.9%" aria-label="1970: Berkshire −4.6%, S&amp;P 500 +3.9%" role="img"><b></b></span>
+<span class="y pos off" style="--p:80.5" data-y="1971" data-b="+80.5%" data-s="+14.6%" title="1971: Berkshire +80.5%, S&amp;P 500 +14.6%" aria-label="1971: Berkshire +80.5%, S&amp;P 500 +14.6%" role="img"><b></b></span>
+<span class="y pos off" style="--p:8.1" data-y="1972" data-b="+8.1%" data-s="+18.9%" title="1972: Berkshire +8.1%, S&amp;P 500 +18.9%" aria-label="1972: Berkshire +8.1%, S&amp;P 500 +18.9%" role="img"><b></b></span>
+<span class="y neg off" style="--p:2.5" data-y="1973" data-b="−2.5%" data-s="−14.8%" title="1973: Berkshire −2.5%, S&amp;P 500 −14.8%" aria-label="1973: Berkshire −2.5%, S&amp;P 500 −14.8%" role="img"><b></b></span>
+<span class="y neg off" style="--p:48.7" data-y="1974" data-b="−48.7%" data-s="−26.4%" title="1974: Berkshire −48.7%, S&amp;P 500 −26.4%" aria-label="1974: Berkshire −48.7%, S&amp;P 500 −26.4%" role="img"><b></b></span>
+<span class="y pos off" style="--p:2.5" data-y="1975" data-b="+2.5%" data-s="+37.2%" title="1975: Berkshire +2.5%, S&amp;P 500 +37.2%" aria-label="1975: Berkshire +2.5%, S&amp;P 500 +37.2%" role="img"><b></b></span>
+<span class="y pos off" style="--p:129.3" data-y="1976" data-b="+129.3%" data-s="+23.6%" title="1976: Berkshire +129.3%, S&amp;P 500 +23.6%" aria-label="1976: Berkshire +129.3%, S&amp;P 500 +23.6%" role="img"><b></b></span>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1977.html" style="--p:46.8" data-y="1977" data-b="+46.8%" data-s="−7.4%" aria-label="1977: Berkshire +46.8%, S&amp;P 500 −7.4%. Read the 1977 letter." title="1977: Berkshire +46.8%, S&amp;P 500 −7.4%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1978.html" style="--p:14.5" data-y="1978" data-b="+14.5%" data-s="+6.4%" aria-label="1978: Berkshire +14.5%, S&amp;P 500 +6.4%. Read the 1978 letter." title="1978: Berkshire +14.5%, S&amp;P 500 +6.4%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1979.html" style="--p:102.5" data-y="1979" data-b="+102.5%" data-s="+18.2%" aria-label="1979: Berkshire +102.5%, S&amp;P 500 +18.2%. Read the 1979 letter." title="1979: Berkshire +102.5%, S&amp;P 500 +18.2%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1980.html" style="--p:32.8" data-y="1980" data-b="+32.8%" data-s="+32.3%" aria-label="1980: Berkshire +32.8%, S&amp;P 500 +32.3%. Read the 1980 letter." title="1980: Berkshire +32.8%, S&amp;P 500 +32.3%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1981.html" style="--p:31.8" data-y="1981" data-b="+31.8%" data-s="−5.0%" aria-label="1981: Berkshire +31.8%, S&amp;P 500 −5.0%. Read the 1981 letter." title="1981: Berkshire +31.8%, S&amp;P 500 −5.0%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1982.html" style="--p:38.4" data-y="1982" data-b="+38.4%" data-s="+21.4%" aria-label="1982: Berkshire +38.4%, S&amp;P 500 +21.4%. Read the 1982 letter." title="1982: Berkshire +38.4%, S&amp;P 500 +21.4%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1983.html" style="--p:69.0" data-y="1983" data-b="+69.0%" data-s="+22.4%" aria-label="1983: Berkshire +69.0%, S&amp;P 500 +22.4%. Read the 1983 letter." title="1983: Berkshire +69.0%, S&amp;P 500 +22.4%"><b></b></a>
+<a class="y neg" href="https://www.berkshirehathaway.com/letters/1984.html" style="--p:2.7" data-y="1984" data-b="−2.7%" data-s="+6.1%" aria-label="1984: Berkshire −2.7%, S&amp;P 500 +6.1%. Read the 1984 letter." title="1984: Berkshire −2.7%, S&amp;P 500 +6.1%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1985.html" style="--p:93.7" data-y="1985" data-b="+93.7%" data-s="+31.6%" aria-label="1985: Berkshire +93.7%, S&amp;P 500 +31.6%. Read the 1985 letter." title="1985: Berkshire +93.7%, S&amp;P 500 +31.6%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1986.html" style="--p:14.2" data-y="1986" data-b="+14.2%" data-s="+18.6%" aria-label="1986: Berkshire +14.2%, S&amp;P 500 +18.6%. Read the 1986 letter." title="1986: Berkshire +14.2%, S&amp;P 500 +18.6%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1987.html" style="--p:4.6" data-y="1987" data-b="+4.6%" data-s="+5.1%" aria-label="1987: Berkshire +4.6%, S&amp;P 500 +5.1%. Read the 1987 letter." title="1987: Berkshire +4.6%, S&amp;P 500 +5.1%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1988.html" style="--p:59.3" data-y="1988" data-b="+59.3%" data-s="+16.6%" aria-label="1988: Berkshire +59.3%, S&amp;P 500 +16.6%. Read the 1988 letter." title="1988: Berkshire +59.3%, S&amp;P 500 +16.6%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1989.html" style="--p:84.6" data-y="1989" data-b="+84.6%" data-s="+31.7%" aria-label="1989: Berkshire +84.6%, S&amp;P 500 +31.7%. Read the 1989 letter." title="1989: Berkshire +84.6%, S&amp;P 500 +31.7%"><b></b></a>
+<a class="y neg" href="https://www.berkshirehathaway.com/letters/1990.html" style="--p:23.1" data-y="1990" data-b="−23.1%" data-s="−3.1%" aria-label="1990: Berkshire −23.1%, S&amp;P 500 −3.1%. Read the 1990 letter." title="1990: Berkshire −23.1%, S&amp;P 500 −3.1%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1991.html" style="--p:35.6" data-y="1991" data-b="+35.6%" data-s="+30.5%" aria-label="1991: Berkshire +35.6%, S&amp;P 500 +30.5%. Read the 1991 letter." title="1991: Berkshire +35.6%, S&amp;P 500 +30.5%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1992.html" style="--p:29.8" data-y="1992" data-b="+29.8%" data-s="+7.6%" aria-label="1992: Berkshire +29.8%, S&amp;P 500 +7.6%. Read the 1992 letter." title="1992: Berkshire +29.8%, S&amp;P 500 +7.6%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1993.html" style="--p:38.9" data-y="1993" data-b="+38.9%" data-s="+10.1%" aria-label="1993: Berkshire +38.9%, S&amp;P 500 +10.1%. Read the 1993 letter." title="1993: Berkshire +38.9%, S&amp;P 500 +10.1%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1994.html" style="--p:25.0" data-y="1994" data-b="+25.0%" data-s="+1.3%" aria-label="1994: Berkshire +25.0%, S&amp;P 500 +1.3%. Read the 1994 letter." title="1994: Berkshire +25.0%, S&amp;P 500 +1.3%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1995.html" style="--p:57.4" data-y="1995" data-b="+57.4%" data-s="+37.6%" aria-label="1995: Berkshire +57.4%, S&amp;P 500 +37.6%. Read the 1995 letter." title="1995: Berkshire +57.4%, S&amp;P 500 +37.6%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1996.html" style="--p:6.2" data-y="1996" data-b="+6.2%" data-s="+23.0%" aria-label="1996: Berkshire +6.2%, S&amp;P 500 +23.0%. Read the 1996 letter." title="1996: Berkshire +6.2%, S&amp;P 500 +23.0%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1997.html" style="--p:34.9" data-y="1997" data-b="+34.9%" data-s="+33.4%" aria-label="1997: Berkshire +34.9%, S&amp;P 500 +33.4%. Read the 1997 letter." title="1997: Berkshire +34.9%, S&amp;P 500 +33.4%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1998.html" style="--p:52.2" data-y="1998" data-b="+52.2%" data-s="+28.6%" aria-label="1998: Berkshire +52.2%, S&amp;P 500 +28.6%. Read the 1998 letter." title="1998: Berkshire +52.2%, S&amp;P 500 +28.6%"><b></b></a>
+<a class="y neg" href="https://www.berkshirehathaway.com/letters/1999.html" style="--p:19.9" data-y="1999" data-b="−19.9%" data-s="+21.0%" aria-label="1999: Berkshire −19.9%, S&amp;P 500 +21.0%. Read the 1999 letter." title="1999: Berkshire −19.9%, S&amp;P 500 +21.0%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2000.html" style="--p:26.6" data-y="2000" data-b="+26.6%" data-s="−9.1%" aria-label="2000: Berkshire +26.6%, S&amp;P 500 −9.1%. Read the 2000 letter." title="2000: Berkshire +26.6%, S&amp;P 500 −9.1%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2001.html" style="--p:6.5" data-y="2001" data-b="+6.5%" data-s="−11.9%" aria-label="2001: Berkshire +6.5%, S&amp;P 500 −11.9%. Read the 2001 letter." title="2001: Berkshire +6.5%, S&amp;P 500 −11.9%"><b></b></a>
+<a class="y neg" href="https://www.berkshirehathaway.com/letters/2002.html" style="--p:3.8" data-y="2002" data-b="−3.8%" data-s="−22.1%" aria-label="2002: Berkshire −3.8%, S&amp;P 500 −22.1%. Read the 2002 letter." title="2002: Berkshire −3.8%, S&amp;P 500 −22.1%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2003.html" style="--p:15.8" data-y="2003" data-b="+15.8%" data-s="+28.7%" aria-label="2003: Berkshire +15.8%, S&amp;P 500 +28.7%. Read the 2003 letter." title="2003: Berkshire +15.8%, S&amp;P 500 +28.7%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2004ltr.pdf" style="--p:4.3" data-y="2004" data-b="+4.3%" data-s="+10.9%" aria-label="2004: Berkshire +4.3%, S&amp;P 500 +10.9%. Read the 2004 letter." title="2004: Berkshire +4.3%, S&amp;P 500 +10.9%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2005ltr.pdf" style="--p:2.4" data-y="2005" data-b="+0.8%" data-s="+4.9%" aria-label="2005: Berkshire +0.8%, S&amp;P 500 +4.9%. Read the 2005 letter." title="2005: Berkshire +0.8%, S&amp;P 500 +4.9%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2006ltr.pdf" style="--p:24.1" data-y="2006" data-b="+24.1%" data-s="+15.8%" aria-label="2006: Berkshire +24.1%, S&amp;P 500 +15.8%. Read the 2006 letter." title="2006: Berkshire +24.1%, S&amp;P 500 +15.8%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2007ltr.pdf" style="--p:28.7" data-y="2007" data-b="+28.7%" data-s="+5.5%" aria-label="2007: Berkshire +28.7%, S&amp;P 500 +5.5%. Read the 2007 letter." title="2007: Berkshire +28.7%, S&amp;P 500 +5.5%"><b></b></a>
+<a class="y neg" href="https://www.berkshirehathaway.com/letters/2008ltr.pdf" style="--p:31.8" data-y="2008" data-b="−31.8%" data-s="−37.0%" aria-label="2008: Berkshire −31.8%, S&amp;P 500 −37.0%. Read the 2008 letter." title="2008: Berkshire −31.8%, S&amp;P 500 −37.0%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2009ltr.pdf" style="--p:2.7" data-y="2009" data-b="+2.7%" data-s="+26.5%" aria-label="2009: Berkshire +2.7%, S&amp;P 500 +26.5%. Read the 2009 letter." title="2009: Berkshire +2.7%, S&amp;P 500 +26.5%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2010ltr.pdf" style="--p:21.4" data-y="2010" data-b="+21.4%" data-s="+15.1%" aria-label="2010: Berkshire +21.4%, S&amp;P 500 +15.1%. Read the 2010 letter." title="2010: Berkshire +21.4%, S&amp;P 500 +15.1%"><b></b></a>
+<a class="y neg" href="https://www.berkshirehathaway.com/letters/2011ltr.pdf" style="--p:4.7" data-y="2011" data-b="−4.7%" data-s="+2.1%" aria-label="2011: Berkshire −4.7%, S&amp;P 500 +2.1%. Read the 2011 letter." title="2011: Berkshire −4.7%, S&amp;P 500 +2.1%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2012ltr.pdf" style="--p:16.8" data-y="2012" data-b="+16.8%" data-s="+16.0%" aria-label="2012: Berkshire +16.8%, S&amp;P 500 +16.0%. Read the 2012 letter." title="2012: Berkshire +16.8%, S&amp;P 500 +16.0%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2013ltr.pdf" style="--p:32.7" data-y="2013" data-b="+32.7%" data-s="+32.4%" aria-label="2013: Berkshire +32.7%, S&amp;P 500 +32.4%. Read the 2013 letter." title="2013: Berkshire +32.7%, S&amp;P 500 +32.4%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2014ltr.pdf" style="--p:27.0" data-y="2014" data-b="+27.0%" data-s="+13.7%" aria-label="2014: Berkshire +27.0%, S&amp;P 500 +13.7%. Read the 2014 letter." title="2014: Berkshire +27.0%, S&amp;P 500 +13.7%"><b></b></a>
+<a class="y neg" href="https://www.berkshirehathaway.com/letters/2015ltr.pdf" style="--p:12.5" data-y="2015" data-b="−12.5%" data-s="+1.4%" aria-label="2015: Berkshire −12.5%, S&amp;P 500 +1.4%. Read the 2015 letter." title="2015: Berkshire −12.5%, S&amp;P 500 +1.4%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2016ltr.pdf" style="--p:23.4" data-y="2016" data-b="+23.4%" data-s="+12.0%" aria-label="2016: Berkshire +23.4%, S&amp;P 500 +12.0%. Read the 2016 letter." title="2016: Berkshire +23.4%, S&amp;P 500 +12.0%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2017ltr.pdf" style="--p:21.9" data-y="2017" data-b="+21.9%" data-s="+21.8%" aria-label="2017: Berkshire +21.9%, S&amp;P 500 +21.8%. Read the 2017 letter." title="2017: Berkshire +21.9%, S&amp;P 500 +21.8%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2018ltr.pdf" style="--p:2.8" data-y="2018" data-b="+2.8%" data-s="−4.4%" aria-label="2018: Berkshire +2.8%, S&amp;P 500 −4.4%. Read the 2018 letter." title="2018: Berkshire +2.8%, S&amp;P 500 −4.4%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2019ltr.pdf" style="--p:11.0" data-y="2019" data-b="+11.0%" data-s="+31.5%" aria-label="2019: Berkshire +11.0%, S&amp;P 500 +31.5%. Read the 2019 letter." title="2019: Berkshire +11.0%, S&amp;P 500 +31.5%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2020ltr.pdf" style="--p:2.4" data-y="2020" data-b="+2.4%" data-s="+18.4%" aria-label="2020: Berkshire +2.4%, S&amp;P 500 +18.4%. Read the 2020 letter." title="2020: Berkshire +2.4%, S&amp;P 500 +18.4%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2021ltr.pdf" style="--p:29.6" data-y="2021" data-b="+29.6%" data-s="+28.7%" aria-label="2021: Berkshire +29.6%, S&amp;P 500 +28.7%. Read the 2021 letter." title="2021: Berkshire +29.6%, S&amp;P 500 +28.7%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2022ltr.pdf" style="--p:4.0" data-y="2022" data-b="+4.0%" data-s="−18.1%" aria-label="2022: Berkshire +4.0%, S&amp;P 500 −18.1%. Read the 2022 letter." title="2022: Berkshire +4.0%, S&amp;P 500 −18.1%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2023ltr.pdf" style="--p:15.8" data-y="2023" data-b="+15.8%" data-s="+26.3%" aria-label="2023: Berkshire +15.8%, S&amp;P 500 +26.3%. Read the 2023 letter." title="2023: Berkshire +15.8%, S&amp;P 500 +26.3%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2024ltr.pdf" style="--p:25.5" data-y="2024" data-b="+25.5%" data-s="+25.0%" aria-label="2024: Berkshire +25.5%, S&amp;P 500 +25.0%. Read the 2024 letter." title="2024: Berkshire +25.5%, S&amp;P 500 +25.0%"><b></b></a>
+<a class="y pos now" href="https://www.berkshirehathaway.com/letters/2025ltr.pdf" style="--p:10.9" data-y="2025" data-b="+10.9%" data-s="+17.9%" aria-label="2025: Berkshire +10.9%, S&amp;P 500 +17.9%. Read the 2025 letter." title="2025: Berkshire +10.9%, S&amp;P 500 +17.9%"><b></b></a>
+<span class="y next" aria-label="2026: next year's letter" role="img"><b></b></span>
+</div>
+    <div class="brk" aria-hidden="true">
+      <span class="early">1965–1976</span>
+      <span class="web">Warren E. Buffett’s letters online, 1977–2024</span>
+      <span class="gm"></span><span class="gea">Gregory E. Abel, 2025</span>
+    </div>
+  </div>
+</section>
+
+<!-- 3. The record: the last page of every letter (turn: medium) -->
+<section class="record" id="record" aria-labelledby="rec-h">
+  <div class="wrap">
+    <div class="sheet">
+      <h2 id="rec-h">Berkshire’s Performance vs. the S&amp;P 500</h2>
+      <p class="sub">The table that closes every letter. One row a year since 1965.</p>
+      <div class="thead"><span>Year</span><span class="c">In Per-Share Market Value of Berkshire</span><span class="c">In S&amp;P 500 with Dividends Included</span></div>
+      <p class="gap" aria-hidden="true">· · ·</p>
+<div class="tr"><span class="yy">2020</span><i aria-hidden="true"></i><span class="c">2.4%</span><span class="c">18.4%</span></div>
+<div class="tr"><span class="yy">2021</span><i aria-hidden="true"></i><span class="c">29.6%</span><span class="c">28.7%</span></div>
+<div class="tr"><span class="yy">2022</span><i aria-hidden="true"></i><span class="c">4.0%</span><span class="c">−18.1%</span></div>
+<div class="tr"><span class="yy">2023</span><i aria-hidden="true"></i><span class="c">15.8%</span><span class="c">26.3%</span></div>
+<div class="tr"><span class="yy">2024</span><i aria-hidden="true"></i><span class="c">25.5%</span><span class="c">25.0%</span></div>
+<div class="tr"><span class="yy">2025</span><i aria-hidden="true"></i><span class="c">10.9%</span><span class="c">17.9%</span></div>
+      <div class="tr bl"><span class="yy">Compounded Annual Gain – 1965-2025</span><i aria-hidden="true"></i><span class="c">19.7%</span><span class="c">10.5%</span></div>
+      <div class="tr bl"><span class="yy">Overall Gain – 1964-2025</span><i aria-hidden="true"></i><span class="c">6,099,294%</span><span class="c">46,061%</span></div>
+      <p class="note">Annual percentage change. Data are for calendar years with these exceptions: 1965 and 1966, year ended 9/30; 1967, 15 months ended 12/31. From the 2025 letter, page 20.</p>
+      <details class="all">
+        <summary>All 61 years</summary>
+        <table>
+          <thead><tr><th scope="col">Year</th><th scope="col">Berkshire</th><th scope="col">S&amp;P 500</th></tr></thead>
+          <tbody>
+<tr><th scope="row">1965</th><td>49.5%</td><td>10.0%</td></tr>
+<tr><th scope="row">1966</th><td>−3.4%</td><td>−11.7%</td></tr>
+<tr><th scope="row">1967</th><td>13.3%</td><td>30.9%</td></tr>
+<tr><th scope="row">1968</th><td>77.8%</td><td>11.0%</td></tr>
+<tr><th scope="row">1969</th><td>19.4%</td><td>−8.4%</td></tr>
+<tr><th scope="row">1970</th><td>−4.6%</td><td>3.9%</td></tr>
+<tr><th scope="row">1971</th><td>80.5%</td><td>14.6%</td></tr>
+<tr><th scope="row">1972</th><td>8.1%</td><td>18.9%</td></tr>
+<tr><th scope="row">1973</th><td>−2.5%</td><td>−14.8%</td></tr>
+<tr><th scope="row">1974</th><td>−48.7%</td><td>−26.4%</td></tr>
+<tr><th scope="row">1975</th><td>2.5%</td><td>37.2%</td></tr>
+<tr><th scope="row">1976</th><td>129.3%</td><td>23.6%</td></tr>
+<tr><th scope="row">1977</th><td>46.8%</td><td>−7.4%</td></tr>
+<tr><th scope="row">1978</th><td>14.5%</td><td>6.4%</td></tr>
+<tr><th scope="row">1979</th><td>102.5%</td><td>18.2%</td></tr>
+<tr><th scope="row">1980</th><td>32.8%</td><td>32.3%</td></tr>
+<tr><th scope="row">1981</th><td>31.8%</td><td>−5.0%</td></tr>
+<tr><th scope="row">1982</th><td>38.4%</td><td>21.4%</td></tr>
+<tr><th scope="row">1983</th><td>69.0%</td><td>22.4%</td></tr>
+<tr><th scope="row">1984</th><td>−2.7%</td><td>6.1%</td></tr>
+<tr><th scope="row">1985</th><td>93.7%</td><td>31.6%</td></tr>
+<tr><th scope="row">1986</th><td>14.2%</td><td>18.6%</td></tr>
+<tr><th scope="row">1987</th><td>4.6%</td><td>5.1%</td></tr>
+<tr><th scope="row">1988</th><td>59.3%</td><td>16.6%</td></tr>
+<tr><th scope="row">1989</th><td>84.6%</td><td>31.7%</td></tr>
+<tr><th scope="row">1990</th><td>−23.1%</td><td>−3.1%</td></tr>
+<tr><th scope="row">1991</th><td>35.6%</td><td>30.5%</td></tr>
+<tr><th scope="row">1992</th><td>29.8%</td><td>7.6%</td></tr>
+<tr><th scope="row">1993</th><td>38.9%</td><td>10.1%</td></tr>
+<tr><th scope="row">1994</th><td>25.0%</td><td>1.3%</td></tr>
+<tr><th scope="row">1995</th><td>57.4%</td><td>37.6%</td></tr>
+<tr><th scope="row">1996</th><td>6.2%</td><td>23.0%</td></tr>
+<tr><th scope="row">1997</th><td>34.9%</td><td>33.4%</td></tr>
+<tr><th scope="row">1998</th><td>52.2%</td><td>28.6%</td></tr>
+<tr><th scope="row">1999</th><td>−19.9%</td><td>21.0%</td></tr>
+<tr><th scope="row">2000</th><td>26.6%</td><td>−9.1%</td></tr>
+<tr><th scope="row">2001</th><td>6.5%</td><td>−11.9%</td></tr>
+<tr><th scope="row">2002</th><td>−3.8%</td><td>−22.1%</td></tr>
+<tr><th scope="row">2003</th><td>15.8%</td><td>28.7%</td></tr>
+<tr><th scope="row">2004</th><td>4.3%</td><td>10.9%</td></tr>
+<tr><th scope="row">2005</th><td>0.8%</td><td>4.9%</td></tr>
+<tr><th scope="row">2006</th><td>24.1%</td><td>15.8%</td></tr>
+<tr><th scope="row">2007</th><td>28.7%</td><td>5.5%</td></tr>
+<tr><th scope="row">2008</th><td>−31.8%</td><td>−37.0%</td></tr>
+<tr><th scope="row">2009</th><td>2.7%</td><td>26.5%</td></tr>
+<tr><th scope="row">2010</th><td>21.4%</td><td>15.1%</td></tr>
+<tr><th scope="row">2011</th><td>−4.7%</td><td>2.1%</td></tr>
+<tr><th scope="row">2012</th><td>16.8%</td><td>16.0%</td></tr>
+<tr><th scope="row">2013</th><td>32.7%</td><td>32.4%</td></tr>
+<tr><th scope="row">2014</th><td>27.0%</td><td>13.7%</td></tr>
+<tr><th scope="row">2015</th><td>−12.5%</td><td>1.4%</td></tr>
+<tr><th scope="row">2016</th><td>23.4%</td><td>12.0%</td></tr>
+<tr><th scope="row">2017</th><td>21.9%</td><td>21.8%</td></tr>
+<tr><th scope="row">2018</th><td>2.8%</td><td>−4.4%</td></tr>
+<tr><th scope="row">2019</th><td>11.0%</td><td>31.5%</td></tr>
+<tr><th scope="row">2020</th><td>2.4%</td><td>18.4%</td></tr>
+<tr><th scope="row">2021</th><td>29.6%</td><td>28.7%</td></tr>
+<tr><th scope="row">2022</th><td>4.0%</td><td>−18.1%</td></tr>
+<tr><th scope="row">2023</th><td>15.8%</td><td>26.3%</td></tr>
+<tr><th scope="row">2024</th><td>25.5%</td><td>25.0%</td></tr>
+<tr><th scope="row">2025</th><td>10.9%</td><td>17.9%</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Peak: the 61 rows, compounded -->
+<section class="peak wrap" id="dollar" aria-labelledby="peak-h">
+  <div class="grid">
+    <div>
+      <div class="cols" role="img" aria-label="Drawn to scale: one dollar in Berkshire from 1965 to 2025 became about 61,000 dollars; in the S&amp;P 500, about 462 dollars. The first column is 132 times the height of the second.">
+        <div class="col brk-c"><p class="amt">about $61,000</p><div class="bar-x" id="grow"></div></div>
+        <div class="col spx"><p class="amt">about $462</p><div class="bar-x"></div></div>
+      </div>
+      <div class="labels" aria-hidden="true"><span>$1 in Berkshire</span><span>$1 in the S&amp;P 500, dividends included</span></div>
+    </div>
+    <div class="text">
+      <h2 id="peak-h">One dollar, 1965 to 2025.</h2>
+      <p class="say">Sixty-one rows of that table, multiplied together. Berkshire’s per-share market value compounded at <strong>19.7% a year</strong>; the S&amp;P 500 at <strong>10.5%</strong>. Drawn to scale, the two columns stand 132 to 1.</p>
+      <blockquote>
+        <p>“At Berkshire’s scale, the math of compounding works against us – a reality long understood and best acknowledged plainly.”</p>
+        <footer>Greg Abel, 2025 letter to shareholders</footer>
+      </blockquote>
+      <p class="rd"><a href="https://www.berkshirehathaway.com/letters/2025ltr.pdf">Read the 2025 letter</a></p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><hr></div>
+
+<!-- 5. The businesses -->
+<section class="wrap biz" id="companies" aria-labelledby="co-h">
+  <h2 class="sec-h" id="co-h">The operating companies</h2>
+  <p class="lead">Insurance and reinsurance, utilities and energy, freight rail transportation, manufacturing, services and retailing. Seventy links, from Acme Brick to XTRA.</p>
+  <ul class="co">
+<li><a href="http://www.brick.com/">Acme Brick Company</a><i aria-hidden="true"></i><span>brick.com</span></li>
+<li><a href="https://www.alleghany.com/about-alleghany/default.aspx">Alleghany Corporation</a><i aria-hidden="true"></i><span>alleghany.com</span></li>
+<li><a href="https://www.belllabs.com/">Bell Laboratories</a><i aria-hidden="true"></i><span>belllabs.com</span></li>
+<li><a href="http://www.benbridge.com/">Ben Bridge Jeweler</a><i aria-hidden="true"></i><span>benbridge.com</span></li>
+<li><a href="http://www.benjaminmoore.com/">Benjamin Moore &amp; Co.</a><i aria-hidden="true"></i><span>benjaminmoore.com</span></li>
+<li><a href="http://www.berkshirehathawayautomotive.com/">Berkshire Hathaway Automotive</a><i aria-hidden="true"></i><span>berkshirehathawayautomotive.com</span></li>
+<li><a href="https://threeinsurance.com/">Berkshire Hathaway Direct Insurance Company</a><i aria-hidden="true"></i><span>threeinsurance.com</span></li>
+<li><a href="http://www.berkshirehathawayenergyco.com/">Berkshire Hathaway Energy Company</a><i aria-hidden="true"></i><span>berkshirehathawayenergyco.com</span></li>
+<li><a href="http://www.guard.com/">Berkshire Hathaway GUARD Insurance Companies</a><i aria-hidden="true"></i><span>guard.com</span></li>
+<li><a href="http://www.bhhc.com/">Berkshire Hathaway Homestate Companies</a><i aria-hidden="true"></i><span>bhhc.com</span></li>
+<li><a href="https://bhspecialty.com/">Berkshire Hathaway Specialty Insurance</a><i aria-hidden="true"></i><span>bhspecialty.com</span></li>
+<li><a href="https://www.biberk.com/">biBERK Business Insurance</a><i aria-hidden="true"></i><span>biberk.com</span></li>
+<li><a href="http://www.bnsf.com/">BNSF</a><i aria-hidden="true"></i><span>bnsf.com</span></li>
+<li><a href="http://www.boatus.com/">BoatU.S.</a><i aria-hidden="true"></i><span>boatus.com</span></li>
+<li><a href="http://www.borsheims.com/">Borsheims Fine Jewelry</a><i aria-hidden="true"></i><span>borsheims.com</span></li>
+<li><a href="http://www.brooksrunning.com/">Brooks</a><i aria-hidden="true"></i><span>brooksrunning.com</span></li>
+<li><a href="http://www.businesswire.com/">Business Wire</a><i aria-hidden="true"></i><span>businesswire.com</span></li>
+<li><a href="http://www.csi-omaha.com/">Central States Indemnity Company</a><i aria-hidden="true"></i><span>csi-omaha.com</span></li>
+<li><a href="http://charterbrokerage.net/">Charter Brokerage</a><i aria-hidden="true"></i><span>charterbrokerage.net</span></li>
+<li><a href="http://www.claytonhomes.com/">Clayton Homes</a><i aria-hidden="true"></i><span>claytonhomes.com</span></li>
+<li><a href="http://www.cort.com/">CORT Business Services</a><i aria-hidden="true"></i><span>cort.com</span></li>
+<li><a href="http://www.ctbinc.com/">CTB Inc.</a><i aria-hidden="true"></i><span>ctbinc.com</span></li>
+<li><a href="https://www.duracell.com/en-us/">Duracell</a><i aria-hidden="true"></i><span>duracell.com</span></li>
+<li><a href="http://www.fechheimer.com/">Fechheimer Brothers Company</a><i aria-hidden="true"></i><span>fechheimer.com</span></li>
+<li><a href="http://www.flightsafety.com/">FlightSafety</a><i aria-hidden="true"></i><span>flightsafety.com</span></li>
+<li><a href="http://www.forestriverinc.com/">Forest River</a><i aria-hidden="true"></i><span>forestriverinc.com</span></li>
+<li><a href="https://www.berkshirehathaway.com/subs/fruit.html">Fruit of the Loom Companies</a><i aria-hidden="true"></i><span>berkshirehathaway.com</span></li>
+<li><a href="http://www.garanimals.com/">Garan Incorporated</a><i aria-hidden="true"></i><span>garanimals.com</span></li>
+<li><a href="http://www.gua-stl.com/">Gateway Underwriters Agency</a><i aria-hidden="true"></i><span>gua-stl.com</span></li>
+<li><a href="http://www.geico.com/">GEICO Auto Insurance</a><i aria-hidden="true"></i><span>geico.com</span></li>
+<li><a href="http://www.genre.com/">General Re</a><i aria-hidden="true"></i><span>genre.com</span></li>
+<li><a href="http://www.hhbrown.com/">H.H. Brown Shoe Group</a><i aria-hidden="true"></i><span>hhbrown.com</span></li>
+<li><a href="http://www.helzberg.com/">Helzberg Diamonds</a><i aria-hidden="true"></i><span>helzberg.com</span></li>
+<li><a href="http://www.homeservices.com/">HomeServices of America</a><i aria-hidden="true"></i><span>homeservices.com</span></li>
+<li><a href="http://www.imc-companies.com/">IMC International Metalworking Companies</a><i aria-hidden="true"></i><span>imc-companies.com</span></li>
+<li><a href="http://www.dairyqueen.com/">International Dairy Queen, Inc.</a><i aria-hidden="true"></i><span>dairyqueen.com</span></li>
+<li><a href="https://www.ipsdb.com/">IPS</a><i aria-hidden="true"></i><span>ipsdb.com</span></li>
+<li><a href="https://www.jazwares.com/">Jazwares</a><i aria-hidden="true"></i><span>jazwares.com</span></li>
+<li><a href="http://www.jm.com/">Johns Manville</a><i aria-hidden="true"></i><span>jm.com</span></li>
+<li><a href="http://www.jordans.com/">Jordan’s Furniture</a><i aria-hidden="true"></i><span>jordans.com</span></li>
+<li><a href="https://www.berkshirehathaway.com/subs/justin.html">Justin Brands</a><i aria-hidden="true"></i><span>berkshirehathaway.com</span></li>
+<li><a href="http://www.larsonjuhl.com/">Larson-Juhl</a><i aria-hidden="true"></i><span>larsonjuhl.com</span></li>
+<li><a href="https://www.liquidpower.com/">LiquidPower Specialty Products Inc. (LSPI)</a><i aria-hidden="true"></i><span>liquidpower.com</span></li>
+<li><a href="https://www.louis-moto.com/en">Louis - Motorcycle &amp; Leisure</a><i aria-hidden="true"></i><span>louis-moto.com</span></li>
+<li><a href="http://www.lubrizol.com/">Lubrizol Corporation</a><i aria-hidden="true"></i><span>lubrizol.com</span></li>
+<li><a href="http://www.marmon.com/">Marmon Holdings, Inc.</a><i aria-hidden="true"></i><span>marmon.com</span></li>
+<li><a href="http://www.mclaneco.com/">McLane Company</a><i aria-hidden="true"></i><span>mclaneco.com</span></li>
+<li><a href="http://www.medpro.com/">MedPro Group</a><i aria-hidden="true"></i><span>medpro.com</span></li>
+<li><a href="http://www.mii.com/">MiTek Inc.</a><i aria-hidden="true"></i><span>mii.com</span></li>
+<li><a href="https://www.mlmic.com/">MLMIC Insurance Company</a><i aria-hidden="true"></i><span>mlmic.com</span></li>
+<li><a href="http://www.nationalindemnity.com/">National Indemnity Company</a><i aria-hidden="true"></i><span>nationalindemnity.com</span></li>
+<li><a href="http://www.netjets.com/">NetJets ®</a><i aria-hidden="true"></i><span>netjets.com</span></li>
+<li><a href="http://www.nfm.com/">NFM</a><i aria-hidden="true"></i><span>nfm.com</span></li>
+<li><a href="http://www.orientaltrading.com/">Oriental Trading Company</a><i aria-hidden="true"></i><span>orientaltrading.com</span></li>
+<li><a href="http://www.oxychem.com/">OxyChem - Occidental Chemical Corp.</a><i aria-hidden="true"></i><span>oxychem.com</span></li>
+<li><a href="http://www.pamperedchef.com/">Pampered Chef ®</a><i aria-hidden="true"></i><span>pamperedchef.com</span></li>
+<li><a href="https://pilotflyingj.com/">Pilot Travel Centers</a><i aria-hidden="true"></i><span>pilotflyingj.com</span></li>
+<li><a href="http://www.precast.com/">Precision Castparts Corp.</a><i aria-hidden="true"></i><span>precast.com</span></li>
+<li><a href="http://www.rcwilley.com/">RC Willey Home Furnishings</a><i aria-hidden="true"></i><span>rcwilley.com</span></li>
+<li><a href="http://www.richlinegroup.com/">Richline Group</a><i aria-hidden="true"></i><span>richlinegroup.com</span></li>
+<li><a href="https://www.berkshirehathaway.com/subs/scotfetz.html">Scott Fetzer Companies</a><i aria-hidden="true"></i><span>berkshirehathaway.com</span></li>
+<li><a href="http://www.sees.com/">See’s Candies</a><i aria-hidden="true"></i><span>sees.com</span></li>
+<li><a href="http://www.shawinc.com/">Shaw Industries</a><i aria-hidden="true"></i><span>shawinc.com</span></li>
+<li><a href="http://www.starfurniture.com/">Star Furniture</a><i aria-hidden="true"></i><span>starfurniture.com</span></li>
+<li><a href="http://www.taylormorrison.com/">Taylor Morrison</a><i aria-hidden="true"></i><span>taylormorrison.com</span></li>
+<li><a href="http://www.tti.com/">TTI, Inc.</a><i aria-hidden="true"></i><span>tti.com</span></li>
+<li><a href="http://www.usli.com/">United States Liability Insurance Group</a><i aria-hidden="true"></i><span>usli.com</span></li>
+<li><a href="https://www.wwafcosteel.com/">W&amp;W/AFCO Steel</a><i aria-hidden="true"></i><span>wwafcosteel.com</span></li>
+<li><a href="https://www.local10.com/">WPLG Local 10</a><i aria-hidden="true"></i><span>local10.com</span></li>
+<li><a href="http://www.xtralease.com/">XTRA Corporation</a><i aria-hidden="true"></i><span>xtralease.com</span></li>
+  </ul>
+</section>
+
+<div class="wrap"><hr></div>
+
+<!-- 6. The meeting -->
+<section class="wrap meet" id="meeting" aria-labelledby="mt-h">
+  <h2 class="skip" id="mt-h">Annual meeting</h2>
+  <div class="ld"><a href="https://www.berkshirehathaway.com/sharehold.html">2027 Annual Meeting</a><i aria-hidden="true"></i><span class="v">Saturday, May 1, 2027</span></div>
+  <p>Berkshire and the Buffett family will honor Warren’s life at the next Berkshire annual meeting. Written or video memories may be sent to <a href="mailto:rememberingwarren@brka.com">rememberingwarren@brka.com</a>.</p>
+</section>
+
+<div class="wrap"><hr></div>
+
+<!-- 7. Ending: the first screen, answered -->
+<section class="wrap end" id="letters" aria-labelledby="end-h">
+  <h2 id="end-h">Sixty-one years. Sixty-one letters.</h2>
+  <p class="sub">Every bar above was explained, in plain words, the following spring.</p>
+  <div class="obj">
+    <div class="obj-head">
+      <p>Every year now opens its letter. 1965–1976 are in the full collection, 1965–2024.</p>
+      <a class="go" href="https://www.berkshirehathaway.com/letters/letters.html">Read the letters</a>
+    </div>
+    <div class="yr big end" id="row-end" role="group" aria-label="Change in per-share market value of Berkshire, one bar a year, 1965 to 2025">
+<div class="yr-zero" aria-hidden="true"></div>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/letters.html" style="--p:49.5" aria-label="1965: Berkshire +49.5%, S&amp;P 500 +10.0%. The 1965 letter is in the full collection, 1965–2024." title="1965: Berkshire +49.5%, S&amp;P 500 +10.0%"><b></b></a>
+<a class="y neg" href="https://www.berkshirehathaway.com/letters/letters.html" style="--p:3.4" aria-label="1966: Berkshire −3.4%, S&amp;P 500 −11.7%. The 1966 letter is in the full collection, 1965–2024." title="1966: Berkshire −3.4%, S&amp;P 500 −11.7%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/letters.html" style="--p:13.3" aria-label="1967: Berkshire +13.3%, S&amp;P 500 +30.9%. The 1967 letter is in the full collection, 1965–2024." title="1967: Berkshire +13.3%, S&amp;P 500 +30.9%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/letters.html" style="--p:77.8" aria-label="1968: Berkshire +77.8%, S&amp;P 500 +11.0%. The 1968 letter is in the full collection, 1965–2024." title="1968: Berkshire +77.8%, S&amp;P 500 +11.0%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/letters.html" style="--p:19.4" aria-label="1969: Berkshire +19.4%, S&amp;P 500 −8.4%. The 1969 letter is in the full collection, 1965–2024." title="1969: Berkshire +19.4%, S&amp;P 500 −8.4%"><b></b></a>
+<a class="y neg" href="https://www.berkshirehathaway.com/letters/letters.html" style="--p:4.6" aria-label="1970: Berkshire −4.6%, S&amp;P 500 +3.9%. The 1970 letter is in the full collection, 1965–2024." title="1970: Berkshire −4.6%, S&amp;P 500 +3.9%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/letters.html" style="--p:80.5" aria-label="1971: Berkshire +80.5%, S&amp;P 500 +14.6%. The 1971 letter is in the full collection, 1965–2024." title="1971: Berkshire +80.5%, S&amp;P 500 +14.6%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/letters.html" style="--p:8.1" aria-label="1972: Berkshire +8.1%, S&amp;P 500 +18.9%. The 1972 letter is in the full collection, 1965–2024." title="1972: Berkshire +8.1%, S&amp;P 500 +18.9%"><b></b></a>
+<a class="y neg" href="https://www.berkshirehathaway.com/letters/letters.html" style="--p:2.5" aria-label="1973: Berkshire −2.5%, S&amp;P 500 −14.8%. The 1973 letter is in the full collection, 1965–2024." title="1973: Berkshire −2.5%, S&amp;P 500 −14.8%"><b></b></a>
+<a class="y neg" href="https://www.berkshirehathaway.com/letters/letters.html" style="--p:48.7" aria-label="1974: Berkshire −48.7%, S&amp;P 500 −26.4%. The 1974 letter is in the full collection, 1965–2024." title="1974: Berkshire −48.7%, S&amp;P 500 −26.4%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/letters.html" style="--p:2.5" aria-label="1975: Berkshire +2.5%, S&amp;P 500 +37.2%. The 1975 letter is in the full collection, 1965–2024." title="1975: Berkshire +2.5%, S&amp;P 500 +37.2%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/letters.html" style="--p:129.3" aria-label="1976: Berkshire +129.3%, S&amp;P 500 +23.6%. The 1976 letter is in the full collection, 1965–2024." title="1976: Berkshire +129.3%, S&amp;P 500 +23.6%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1977.html" style="--p:46.8" data-y="1977" data-b="+46.8%" data-s="−7.4%" aria-label="1977: Berkshire +46.8%, S&amp;P 500 −7.4%. Read the 1977 letter." title="1977: Berkshire +46.8%, S&amp;P 500 −7.4%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1978.html" style="--p:14.5" data-y="1978" data-b="+14.5%" data-s="+6.4%" aria-label="1978: Berkshire +14.5%, S&amp;P 500 +6.4%. Read the 1978 letter." title="1978: Berkshire +14.5%, S&amp;P 500 +6.4%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1979.html" style="--p:102.5" data-y="1979" data-b="+102.5%" data-s="+18.2%" aria-label="1979: Berkshire +102.5%, S&amp;P 500 +18.2%. Read the 1979 letter." title="1979: Berkshire +102.5%, S&amp;P 500 +18.2%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1980.html" style="--p:32.8" data-y="1980" data-b="+32.8%" data-s="+32.3%" aria-label="1980: Berkshire +32.8%, S&amp;P 500 +32.3%. Read the 1980 letter." title="1980: Berkshire +32.8%, S&amp;P 500 +32.3%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1981.html" style="--p:31.8" data-y="1981" data-b="+31.8%" data-s="−5.0%" aria-label="1981: Berkshire +31.8%, S&amp;P 500 −5.0%. Read the 1981 letter." title="1981: Berkshire +31.8%, S&amp;P 500 −5.0%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1982.html" style="--p:38.4" data-y="1982" data-b="+38.4%" data-s="+21.4%" aria-label="1982: Berkshire +38.4%, S&amp;P 500 +21.4%. Read the 1982 letter." title="1982: Berkshire +38.4%, S&amp;P 500 +21.4%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1983.html" style="--p:69.0" data-y="1983" data-b="+69.0%" data-s="+22.4%" aria-label="1983: Berkshire +69.0%, S&amp;P 500 +22.4%. Read the 1983 letter." title="1983: Berkshire +69.0%, S&amp;P 500 +22.4%"><b></b></a>
+<a class="y neg" href="https://www.berkshirehathaway.com/letters/1984.html" style="--p:2.7" data-y="1984" data-b="−2.7%" data-s="+6.1%" aria-label="1984: Berkshire −2.7%, S&amp;P 500 +6.1%. Read the 1984 letter." title="1984: Berkshire −2.7%, S&amp;P 500 +6.1%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1985.html" style="--p:93.7" data-y="1985" data-b="+93.7%" data-s="+31.6%" aria-label="1985: Berkshire +93.7%, S&amp;P 500 +31.6%. Read the 1985 letter." title="1985: Berkshire +93.7%, S&amp;P 500 +31.6%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1986.html" style="--p:14.2" data-y="1986" data-b="+14.2%" data-s="+18.6%" aria-label="1986: Berkshire +14.2%, S&amp;P 500 +18.6%. Read the 1986 letter." title="1986: Berkshire +14.2%, S&amp;P 500 +18.6%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1987.html" style="--p:4.6" data-y="1987" data-b="+4.6%" data-s="+5.1%" aria-label="1987: Berkshire +4.6%, S&amp;P 500 +5.1%. Read the 1987 letter." title="1987: Berkshire +4.6%, S&amp;P 500 +5.1%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1988.html" style="--p:59.3" data-y="1988" data-b="+59.3%" data-s="+16.6%" aria-label="1988: Berkshire +59.3%, S&amp;P 500 +16.6%. Read the 1988 letter." title="1988: Berkshire +59.3%, S&amp;P 500 +16.6%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1989.html" style="--p:84.6" data-y="1989" data-b="+84.6%" data-s="+31.7%" aria-label="1989: Berkshire +84.6%, S&amp;P 500 +31.7%. Read the 1989 letter." title="1989: Berkshire +84.6%, S&amp;P 500 +31.7%"><b></b></a>
+<a class="y neg" href="https://www.berkshirehathaway.com/letters/1990.html" style="--p:23.1" data-y="1990" data-b="−23.1%" data-s="−3.1%" aria-label="1990: Berkshire −23.1%, S&amp;P 500 −3.1%. Read the 1990 letter." title="1990: Berkshire −23.1%, S&amp;P 500 −3.1%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1991.html" style="--p:35.6" data-y="1991" data-b="+35.6%" data-s="+30.5%" aria-label="1991: Berkshire +35.6%, S&amp;P 500 +30.5%. Read the 1991 letter." title="1991: Berkshire +35.6%, S&amp;P 500 +30.5%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1992.html" style="--p:29.8" data-y="1992" data-b="+29.8%" data-s="+7.6%" aria-label="1992: Berkshire +29.8%, S&amp;P 500 +7.6%. Read the 1992 letter." title="1992: Berkshire +29.8%, S&amp;P 500 +7.6%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1993.html" style="--p:38.9" data-y="1993" data-b="+38.9%" data-s="+10.1%" aria-label="1993: Berkshire +38.9%, S&amp;P 500 +10.1%. Read the 1993 letter." title="1993: Berkshire +38.9%, S&amp;P 500 +10.1%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1994.html" style="--p:25.0" data-y="1994" data-b="+25.0%" data-s="+1.3%" aria-label="1994: Berkshire +25.0%, S&amp;P 500 +1.3%. Read the 1994 letter." title="1994: Berkshire +25.0%, S&amp;P 500 +1.3%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1995.html" style="--p:57.4" data-y="1995" data-b="+57.4%" data-s="+37.6%" aria-label="1995: Berkshire +57.4%, S&amp;P 500 +37.6%. Read the 1995 letter." title="1995: Berkshire +57.4%, S&amp;P 500 +37.6%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1996.html" style="--p:6.2" data-y="1996" data-b="+6.2%" data-s="+23.0%" aria-label="1996: Berkshire +6.2%, S&amp;P 500 +23.0%. Read the 1996 letter." title="1996: Berkshire +6.2%, S&amp;P 500 +23.0%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1997.html" style="--p:34.9" data-y="1997" data-b="+34.9%" data-s="+33.4%" aria-label="1997: Berkshire +34.9%, S&amp;P 500 +33.4%. Read the 1997 letter." title="1997: Berkshire +34.9%, S&amp;P 500 +33.4%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/1998.html" style="--p:52.2" data-y="1998" data-b="+52.2%" data-s="+28.6%" aria-label="1998: Berkshire +52.2%, S&amp;P 500 +28.6%. Read the 1998 letter." title="1998: Berkshire +52.2%, S&amp;P 500 +28.6%"><b></b></a>
+<a class="y neg" href="https://www.berkshirehathaway.com/letters/1999.html" style="--p:19.9" data-y="1999" data-b="−19.9%" data-s="+21.0%" aria-label="1999: Berkshire −19.9%, S&amp;P 500 +21.0%. Read the 1999 letter." title="1999: Berkshire −19.9%, S&amp;P 500 +21.0%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2000.html" style="--p:26.6" data-y="2000" data-b="+26.6%" data-s="−9.1%" aria-label="2000: Berkshire +26.6%, S&amp;P 500 −9.1%. Read the 2000 letter." title="2000: Berkshire +26.6%, S&amp;P 500 −9.1%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2001.html" style="--p:6.5" data-y="2001" data-b="+6.5%" data-s="−11.9%" aria-label="2001: Berkshire +6.5%, S&amp;P 500 −11.9%. Read the 2001 letter." title="2001: Berkshire +6.5%, S&amp;P 500 −11.9%"><b></b></a>
+<a class="y neg" href="https://www.berkshirehathaway.com/letters/2002.html" style="--p:3.8" data-y="2002" data-b="−3.8%" data-s="−22.1%" aria-label="2002: Berkshire −3.8%, S&amp;P 500 −22.1%. Read the 2002 letter." title="2002: Berkshire −3.8%, S&amp;P 500 −22.1%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2003.html" style="--p:15.8" data-y="2003" data-b="+15.8%" data-s="+28.7%" aria-label="2003: Berkshire +15.8%, S&amp;P 500 +28.7%. Read the 2003 letter." title="2003: Berkshire +15.8%, S&amp;P 500 +28.7%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2004ltr.pdf" style="--p:4.3" data-y="2004" data-b="+4.3%" data-s="+10.9%" aria-label="2004: Berkshire +4.3%, S&amp;P 500 +10.9%. Read the 2004 letter." title="2004: Berkshire +4.3%, S&amp;P 500 +10.9%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2005ltr.pdf" style="--p:2.4" data-y="2005" data-b="+0.8%" data-s="+4.9%" aria-label="2005: Berkshire +0.8%, S&amp;P 500 +4.9%. Read the 2005 letter." title="2005: Berkshire +0.8%, S&amp;P 500 +4.9%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2006ltr.pdf" style="--p:24.1" data-y="2006" data-b="+24.1%" data-s="+15.8%" aria-label="2006: Berkshire +24.1%, S&amp;P 500 +15.8%. Read the 2006 letter." title="2006: Berkshire +24.1%, S&amp;P 500 +15.8%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2007ltr.pdf" style="--p:28.7" data-y="2007" data-b="+28.7%" data-s="+5.5%" aria-label="2007: Berkshire +28.7%, S&amp;P 500 +5.5%. Read the 2007 letter." title="2007: Berkshire +28.7%, S&amp;P 500 +5.5%"><b></b></a>
+<a class="y neg" href="https://www.berkshirehathaway.com/letters/2008ltr.pdf" style="--p:31.8" data-y="2008" data-b="−31.8%" data-s="−37.0%" aria-label="2008: Berkshire −31.8%, S&amp;P 500 −37.0%. Read the 2008 letter." title="2008: Berkshire −31.8%, S&amp;P 500 −37.0%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2009ltr.pdf" style="--p:2.7" data-y="2009" data-b="+2.7%" data-s="+26.5%" aria-label="2009: Berkshire +2.7%, S&amp;P 500 +26.5%. Read the 2009 letter." title="2009: Berkshire +2.7%, S&amp;P 500 +26.5%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2010ltr.pdf" style="--p:21.4" data-y="2010" data-b="+21.4%" data-s="+15.1%" aria-label="2010: Berkshire +21.4%, S&amp;P 500 +15.1%. Read the 2010 letter." title="2010: Berkshire +21.4%, S&amp;P 500 +15.1%"><b></b></a>
+<a class="y neg" href="https://www.berkshirehathaway.com/letters/2011ltr.pdf" style="--p:4.7" data-y="2011" data-b="−4.7%" data-s="+2.1%" aria-label="2011: Berkshire −4.7%, S&amp;P 500 +2.1%. Read the 2011 letter." title="2011: Berkshire −4.7%, S&amp;P 500 +2.1%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2012ltr.pdf" style="--p:16.8" data-y="2012" data-b="+16.8%" data-s="+16.0%" aria-label="2012: Berkshire +16.8%, S&amp;P 500 +16.0%. Read the 2012 letter." title="2012: Berkshire +16.8%, S&amp;P 500 +16.0%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2013ltr.pdf" style="--p:32.7" data-y="2013" data-b="+32.7%" data-s="+32.4%" aria-label="2013: Berkshire +32.7%, S&amp;P 500 +32.4%. Read the 2013 letter." title="2013: Berkshire +32.7%, S&amp;P 500 +32.4%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2014ltr.pdf" style="--p:27.0" data-y="2014" data-b="+27.0%" data-s="+13.7%" aria-label="2014: Berkshire +27.0%, S&amp;P 500 +13.7%. Read the 2014 letter." title="2014: Berkshire +27.0%, S&amp;P 500 +13.7%"><b></b></a>
+<a class="y neg" href="https://www.berkshirehathaway.com/letters/2015ltr.pdf" style="--p:12.5" data-y="2015" data-b="−12.5%" data-s="+1.4%" aria-label="2015: Berkshire −12.5%, S&amp;P 500 +1.4%. Read the 2015 letter." title="2015: Berkshire −12.5%, S&amp;P 500 +1.4%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2016ltr.pdf" style="--p:23.4" data-y="2016" data-b="+23.4%" data-s="+12.0%" aria-label="2016: Berkshire +23.4%, S&amp;P 500 +12.0%. Read the 2016 letter." title="2016: Berkshire +23.4%, S&amp;P 500 +12.0%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2017ltr.pdf" style="--p:21.9" data-y="2017" data-b="+21.9%" data-s="+21.8%" aria-label="2017: Berkshire +21.9%, S&amp;P 500 +21.8%. Read the 2017 letter." title="2017: Berkshire +21.9%, S&amp;P 500 +21.8%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2018ltr.pdf" style="--p:2.8" data-y="2018" data-b="+2.8%" data-s="−4.4%" aria-label="2018: Berkshire +2.8%, S&amp;P 500 −4.4%. Read the 2018 letter." title="2018: Berkshire +2.8%, S&amp;P 500 −4.4%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2019ltr.pdf" style="--p:11.0" data-y="2019" data-b="+11.0%" data-s="+31.5%" aria-label="2019: Berkshire +11.0%, S&amp;P 500 +31.5%. Read the 2019 letter." title="2019: Berkshire +11.0%, S&amp;P 500 +31.5%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2020ltr.pdf" style="--p:2.4" data-y="2020" data-b="+2.4%" data-s="+18.4%" aria-label="2020: Berkshire +2.4%, S&amp;P 500 +18.4%. Read the 2020 letter." title="2020: Berkshire +2.4%, S&amp;P 500 +18.4%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2021ltr.pdf" style="--p:29.6" data-y="2021" data-b="+29.6%" data-s="+28.7%" aria-label="2021: Berkshire +29.6%, S&amp;P 500 +28.7%. Read the 2021 letter." title="2021: Berkshire +29.6%, S&amp;P 500 +28.7%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2022ltr.pdf" style="--p:4.0" data-y="2022" data-b="+4.0%" data-s="−18.1%" aria-label="2022: Berkshire +4.0%, S&amp;P 500 −18.1%. Read the 2022 letter." title="2022: Berkshire +4.0%, S&amp;P 500 −18.1%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2023ltr.pdf" style="--p:15.8" data-y="2023" data-b="+15.8%" data-s="+26.3%" aria-label="2023: Berkshire +15.8%, S&amp;P 500 +26.3%. Read the 2023 letter." title="2023: Berkshire +15.8%, S&amp;P 500 +26.3%"><b></b></a>
+<a class="y pos" href="https://www.berkshirehathaway.com/letters/2024ltr.pdf" style="--p:25.5" data-y="2024" data-b="+25.5%" data-s="+25.0%" aria-label="2024: Berkshire +25.5%, S&amp;P 500 +25.0%. Read the 2024 letter." title="2024: Berkshire +25.5%, S&amp;P 500 +25.0%"><b></b></a>
+<a class="y pos now" href="https://www.berkshirehathaway.com/letters/2025ltr.pdf" style="--p:10.9" data-y="2025" data-b="+10.9%" data-s="+17.9%" aria-label="2025: Berkshire +10.9%, S&amp;P 500 +17.9%. Read the 2025 letter." title="2025: Berkshire +10.9%, S&amp;P 500 +17.9%"><b></b></a>
+<span class="y next" aria-label="2026: next year's letter" role="img"><b></b><em>2026<br>next</em></span>
+</div>
+    <div class="brk" aria-hidden="true">
+      <span class="web" style="left:0;width:calc(100%/62*60)">Warren E. Buffett, 1965–2024</span>
+      <span class="gm"></span><span class="gea">G. E. Abel</span>
+      <span class="nxt"></span>
+    </div>
+  </div>
+  <div class="shelf">
+    <div>
+      <h3>Warren Buffett’s Letters to Berkshire Shareholders</h3>
+      <p class="yrs"><a href="https://www.berkshirehathaway.com/letters/1977.html">1977</a> <a href="https://www.berkshirehathaway.com/letters/1978.html">1978</a> <a href="https://www.berkshirehathaway.com/letters/1979.html">1979</a> <a href="https://www.berkshirehathaway.com/letters/1980.html">1980</a> <a href="https://www.berkshirehathaway.com/letters/1981.html">1981</a> <a href="https://www.berkshirehathaway.com/letters/1982.html">1982</a> <a href="https://www.berkshirehathaway.com/letters/1983.html">1983</a> <a href="https://www.berkshirehathaway.com/letters/1984.html">1984</a> <a href="https://www.berkshirehathaway.com/letters/1985.html">1985</a> <a href="https://www.berkshirehathaway.com/letters/1986.html">1986</a> <a href="https://www.berkshirehathaway.com/letters/1987.html">1987</a> <a href="https://www.berkshirehathaway.com/letters/1988.html">1988</a> <a href="https://www.berkshirehathaway.com/letters/1989.html">1989</a> <a href="https://www.berkshirehathaway.com/letters/1990.html">1990</a> <a href="https://www.berkshirehathaway.com/letters/1991.html">1991</a> <a href="https://www.berkshirehathaway.com/letters/1992.html">1992</a> <a href="https://www.berkshirehathaway.com/letters/1993.html">1993</a> <a href="https://www.berkshirehathaway.com/letters/1994.html">1994</a> <a href="https://www.berkshirehathaway.com/letters/1995.html">1995</a> <a href="https://www.berkshirehathaway.com/letters/1996.html">1996</a> <a href="https://www.berkshirehathaway.com/letters/1997.html">1997</a> <a href="https://www.berkshirehathaway.com/letters/1998.html">1998</a> <a href="https://www.berkshirehathaway.com/letters/1999.html">1999</a> <a href="https://www.berkshirehathaway.com/letters/2000.html">2000</a> <a href="https://www.berkshirehathaway.com/letters/2001.html">2001</a> <a href="https://www.berkshirehathaway.com/letters/2002.html">2002</a> <a href="https://www.berkshirehathaway.com/letters/2003.html">2003</a> <a href="https://www.berkshirehathaway.com/letters/2004ltr.pdf">2004</a> <a href="https://www.berkshirehathaway.com/letters/2005ltr.pdf">2005</a> <a href="https://www.berkshirehathaway.com/letters/2006ltr.pdf">2006</a> <a href="https://www.berkshirehathaway.com/letters/2007ltr.pdf">2007</a> <a href="https://www.berkshirehathaway.com/letters/2008ltr.pdf">2008</a> <a href="https://www.berkshirehathaway.com/letters/2009ltr.pdf">2009</a> <a href="https://www.berkshirehathaway.com/letters/2010ltr.pdf">2010</a> <a href="https://www.berkshirehathaway.com/letters/2011ltr.pdf">2011</a> <a href="https://www.berkshirehathaway.com/letters/2012ltr.pdf">2012</a> <a href="https://www.berkshirehathaway.com/letters/2013ltr.pdf">2013</a> <a href="https://www.berkshirehathaway.com/letters/2014ltr.pdf">2014</a> <a href="https://www.berkshirehathaway.com/letters/2015ltr.pdf">2015</a> <a href="https://www.berkshirehathaway.com/letters/2016ltr.pdf">2016</a> <a href="https://www.berkshirehathaway.com/letters/2017ltr.pdf">2017</a> <a href="https://www.berkshirehathaway.com/letters/2018ltr.pdf">2018</a> <a href="https://www.berkshirehathaway.com/letters/2019ltr.pdf">2019</a> <a href="https://www.berkshirehathaway.com/letters/2020ltr.pdf">2020</a> <a href="https://www.berkshirehathaway.com/letters/2021ltr.pdf">2021</a> <a href="https://www.berkshirehathaway.com/letters/2022ltr.pdf">2022</a> <a href="https://www.berkshirehathaway.com/letters/2023ltr.pdf">2023</a> <a href="https://www.berkshirehathaway.com/letters/2024ltr.pdf">2024</a></p>
+      <p class="early">1965 to 1976: in the full collection of letters, 1965–2024, offered on the <a href="https://www.berkshirehathaway.com/letters/letters.html">letters page</a>.</p>
+    </div>
+    <div>
+      <h3>Greg Abel’s Letters to Berkshire Shareholders</h3>
+      <p><a class="gea-y" href="https://www.berkshirehathaway.com/letters/2025ltr.pdf">2025</a></p>
+      <div class="more">
+        <a href="https://www.berkshirehathaway.com/SpecialLetters/WEBCTMLtr.html">50th Anniversary Letters: Past, Present and Future</a>
+        <a href="https://www.berkshirehathaway.com/wesco/WescoHome.html">Charlie Munger’s Letters to Wesco Shareholders</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <hr>
+  <div class="ad">
+    <a href="http://www.geico.com/"><img src="assets/geicoimg.gif" alt="GEICO logo" width="75" height="15"></a>
+    FOR A FREE CAR INSURANCE RATE QUOTE THAT COULD SAVE YOU SUBSTANTIAL MONEY<br>
+    <a href="http://www.geico.com/">WWW.GEICO.COM</a> OR CALL 1-888-395-6349, 24 HOURS A DAY
+  </div>
+  <hr>
+  <p>If you have any comments about our WEB page, you can write us at the address shown above. However, due to the limited number of personnel in our corporate office, we are unable to provide a direct response.</p>
+  <hr>
+  <p><a href="https://www.berkshirehathaway.com/disclaimer.html">Legal Disclaimer</a><br><br>Copyright © 1977-2026 <b>Berkshire Hathaway Inc.</b></p>
+  <p class="unoff">Unofficial design concept. Not affiliated with Berkshire Hathaway Inc.</p>
+</footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  // the year row: read a year by pointing at it or tabbing to it
+  var out=document.getElementById('readout');
+  document.querySelectorAll('#row-top .y[data-y]').forEach(function(el){
+    function show(){
+      var y=el.dataset.y, link=el.tagName==='A';
+      out.innerHTML='<b>'+y+':</b> per-share market value <b>'+el.dataset.b+'</b>, S&amp;P 500 '+el.dataset.s+'. '+
+        (link?'<a href="'+el.href+'">Read the '+y+' letter</a>':'The letter is in the full collection, 1965–2024.');
+    }
+    el.addEventListener('mouseenter',show); el.addEventListener('focus',show);
+  });
+  // the one authored moment: the dollar column rises once, when it comes into view
+  var g=document.getElementById('grow');
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
+    var r=g.getBoundingClientRect();
+    if(r.top>window.innerHeight){
+      g.classList.add('wait');
+      new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){g.classList.remove('wait');o.disconnect();}});},{threshold:.35}).observe(g);
+    }
+  }
+})();
+</script>
+</body>
+</html>

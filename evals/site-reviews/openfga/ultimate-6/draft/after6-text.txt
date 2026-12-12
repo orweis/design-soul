@@ -1,0 +1,175 @@
+OpenFGA: Fine-Grained Authorization
+file:///home/user/design-soul/evals/site-reviews/openfga/after6/index.html
+
+Skip to main content
+Home
+Docs
+API
+Project
+Blog
+GitHub | 6,000+ stars
+Twitter
+CNCF Slack
+Ask AI
+
+Fine-Grained Authorization
+
+Can anne view the roadmap?
+
+Every feature you ship asks a question like this. OpenFGA, the open-source authorization solution, answers it from the relationships between your users and your objects.
+
+Quick start
+Join us on GitHub
+user:anne
+document:roadmap
+
+today
+
+The code that decides who sees what is the code nobody wants to touch.
+
+It starts as one check. Then come shared folders, organizations, admins, a private flag. Each rule is another branch, copied into every service that needs to know.
+
+canView.jsExample
+
+if (user.id === doc.ownerId) return true;
+if (doc.sharedWith.includes(user.id)) return true;
+if (user.orgId === doc.orgId && doc.orgVisible) return true;
+const folder = await db.folders.find(doc.folderId);
+if (folder?.viewers.includes(user.id)) return true;
+if (await canViewFolder(user, folder?.parentId)) return true;
+if (user.role === "admin" && !doc.private) return true;
+return false;
+await fga.check({ user: "user:anne", relation: "viewer", object: "document:roadmap" })
+
+With OpenFGA the branches leave your application code. What is left is one question, asked the same way everywhere.
+
+model any authorization system
+
+Write the rule as a sentence. Then write it once, as a model.
+
+A user can view a document if they are a viewer of it, or a viewer of the folder that is its parent.
+
+OpenFGA takes the best ideas from Google’s Zanzibar paper for Relationship-Based Access Control, and also solves problems for Role-Based and Attribute-Based Access Control use cases. The modeling language is powerful enough for engineers, but friendly enough for other stakeholders on your team as well.
+
+model
+  schema 1.1
+
+type user
+
+type organization
+  relations
+    define member: [user]
+
+type folder
+  relations
+    define viewer: [user, organization#member]
+
+type document
+  relations
+    define parent: [folder]
+    define viewer: [user, organization#member] or viewer from parent
+
+Types are dots. Relations are the bonds between them.
+
+User groups
+many users, one team
+Roles and permissions
+RBAC, kept
+Parent-child objects
+folders, projects, orgs
+Blocklists
+a bond that says no
+Public access
+everyone, as user:*
+Conditions
+ABAC, in CEL
+
+works with your code
+
+Ask the same question from any service.
+JavaScript
+await fgaClient.check({ user, relation, object })
+Go
+fgaClient.Check(ctx).Body(client.ClientCheckRequest{...}).Execute()
+Python
+await fga_client.check(ClientCheckRequest(user=..., relation=..., object=...))
+Java
+fgaClient.check(new ClientCheckRequest().user(...).relation(...)._object(...))
+.NET
+await fgaClient.Check(new ClientCheckRequest { User = ..., Relation = ..., Object = ... })
+HTTP
+POST /stores/{store_id}/check
+OpenFGA
+HTTP :8080 · gRPC :8081
+Postgres
+MySQL
+SQLite
+memory
+
+SDKs for the most popular languages are already written, with a CLI, a VS Code extension and Helm charts beside them. And OpenFGA is designed to answer authorization check calls in milliseconds, for hobby projects and global platforms alike.
+
+the answer
+
+Yes, and here is why: three relationships, one path.
+user:anne
+organization:acme
+folder:product
+document:roadmap
+member
+viewer
+parent
+allowed: true
+
+check( user:anne, viewer, document:roadmap ) → { "allowed": true }Example
+
+Take one tuple away and the answer changes with it. Anne leaves acme. Nothing else is edited, no code is deployed, and the same check returns false, everywhere it is asked.
+
+anne
+acme
+product
+roadmap
+allowed: false
+
+adopted by teams at
+
+Their permissions are relationships now, too.
+
+“Grafana user authorization and Role Based Access Control (RBAC) are migrating to OpenFGA. … We’ve contributed the SQLite storage implementation to OpenFGA.”
+
+Grafana Labs, in the OpenFGA adopters list
+
+Built in the open. OpenFGA is a Cloud Native Computing Foundation incubating project. Its RFC process and governance model invite anyone to become a contributor and to shape the public roadmap.
+
+Quick start
+
+Anne can. Now ask yours.
+$ docker pull openfga/openfga && \
+  docker run -p 8080:8080 -p 8081:8081 \
+  -p 3000:3000 openfga/openfga run
+Copy
+
+OpenFGA will be running at localhost:8080 on your machine, with the Playground on localhost:3000.
+
+Getting Started guide
+Read the documentation
+user:anne
+organization:acme
+folder:product
+document:roadmap
+allowed: true
+Get involved
+Slack and GitHub community
+RFCs
+CONTRIBUTING.md
+Learn how to get involved→
+ReBAC resources
+Zanzibar Academy→
+Auth0 FGA Playground→
+Podcast: Authorization in Software→
+Project
+Modeling guides
+API reference
+All adopters
+Blog
+© 2026 The Linux Foundation®. All rights reserved. For a list of trademarks of The Linux Foundation, see our Trademark Usage page.
+Unofficial design concept. Not affiliated with OpenFGA, the Cloud Native Computing Foundation or The Linux Foundation.

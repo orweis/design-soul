@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf-8><title>B shelf</title><style>
+body{margin:0;font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;color:#222}
+.f{height:900px;box-sizing:border-box;padding:60px 80px;border-bottom:4px dashed #aaa;position:relative;overflow:hidden}
+.lab{position:absolute;top:8px;right:12px;color:#999;font-size:12px}
+.bar{height:34px;margin:6px 0;display:flex;align-items:center;color:#222;font-size:14px}.bar span{display:block;height:100%;margin-right:10px}
+h1{font-size:52px;font-weight:300;margin:0 0 24px}
+.field{border:2px solid #222;padding:14px 20px;font-size:20px;color:#888;width:640px;margin-bottom:30px}
+</style>
+<div class=f><span class=lab>B1 first screen</span><h1>A library of everything,<br>drawn at its real size.</h1><div class=field>Search the Archive [Search]</div>
+<div id=shelf></div></div>
+<div class=f><span class=lab>B2 dull middle: 25 top collections</span><h2>Top collections, each at its real length</h2><div id=cols></div><p style="color:#070">Works: every collection is a bar to scale, thumbnail at its end.</p></div>
+<div class=f><span class=lab>B3 ending</span><h1>All of it free. Find yours.</h1><div class=field>Search the Archive [Search]</div><div id=shelf2></div><p>[Donate — average gift about $14]</p></div>
+<script>
+const H=[['Web',1e12,'#ffcd27'],['Texts',53e6,'#faac3a'],['Video',17e6,'#f2644a'],['Audio',14e6,'#00aef2'],['Images',5.8e6,'#aa98ca'],['TV',4.7e6,'#f1644a'],['Collections',3.8e6,'#4d65ff'],['Software',1.5e6,'#9ece4f'],['Concerts',298e3,'#00aeee']];
+function shelf(el,ans){H.forEach(([n,v,c])=>{const w=n=='Web'?1240:Math.max(2,v/53e6*1100);el.innerHTML+=`<div class=bar><span style="width:${w}px;background:${c}"></span>${n} ${n=='Web'?(ans?'1T — 18,868× the texts bar':'→ continues off the page'):''}</div>`})}
+shelf(shelf1=document.getElementById('shelf'));shelf(document.getElementById('shelf2'),1);
+const C=[['Government Documents',18662713],['RECAP',9207022],['IA Books',5762749],['Television Archive',4845977],['TV News Search',4834601],['Manual Library',3071901],['JaiGyan',1862952],['Books by Language',1583693],['Folksoundomy',1356518],['Spirituality',1057182],['Folkscanomy',617269],['Public Library of India',578534],['USPTO',409692],['Islamic Sermons',391500],['Live Music',308375]];
+C.forEach(([n,v])=>document.getElementById('cols').innerHTML+=`<div class=bar style="height:26px"><span style="width:${v/18662713*900}px;background:#555"></span>${n} ${v.toLocaleString()}</div>`)
+</script>

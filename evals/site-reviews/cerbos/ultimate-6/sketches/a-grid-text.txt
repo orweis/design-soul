@@ -1,0 +1,38 @@
+
+file:///home/user/design-soul/evals/site-reviews/cerbos/ultimate-6/sketches/a-grid.html
+
+A1 first screen: every cell deny
+Until a policy says yes, the answer is no.
+
+Authorize every identity. Govern every action.
+
+Book a demo   Try Cerbos →	view	export	approve	delete
+Customer	deny	deny	deny	deny
+Auditor	deny	deny	deny	deny
+AI agent	deny	deny	deny	deny
+MCP client	deny	deny	deny	deny
+A2 dull middle: generic engines vs Cerbos, as two grids
+Purpose-built, not assembled
+
+Generic policy engine
+
+policy language	general-purpose
+auth model	assemble primitives
+latency	varies
+lifecycle	custom sync
+audit	extra infra
+
+Cerbos
+
+policy language	YAML for authz
+auth model	RBAC ABAC ReBAC PBAC
+latency	< 1 ms
+lifecycle	CI/CD, tests
+audit	logs + version
+A3 ending: same grid answered, You row holds the action
+Every identity. Every action. One answer.
+	view	export	approve	delete
+Customer	allow	deny	deny	deny
+Auditor	allow	allow	deny	deny
+AI agent	allow	revoked	deny	deny
+You	Book a demo

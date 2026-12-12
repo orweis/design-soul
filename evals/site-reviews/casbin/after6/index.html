@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apache Casbin: authorization you change by editing one file</title>
+<meta name="description" content="Apache Casbin is an open-source access control library for ACL, RBAC, ABAC and more. Write the model once; run it in Go, Java, Node.js, Python and more.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Hallmark custom route, under the ultimate-design brief: the model sheet. */
+/* Critique: idea = one line of the model edited, the same request answered differently. */
+:root{
+  --brand:#443d80;          /* Casbin purple, the site's ground */
+  --brand-deep:#38326c;
+  --brand-ink:#ffffff;
+  --brand-soft:#c9c5ee;
+  --violet:#a855f7;         /* brand gradient, start */
+  --pink:#ec4899;           /* brand gradient, end */
+  --edit:linear-gradient(90deg,var(--violet),var(--pink));
+  --allow:#1f9d55;          /* the shield's green: true */
+  --allow-soft:#dff3e7;
+  --deny:#8a86a6;           /* false: quiet, never red */
+  --ground:#ffffff;
+  --ground-2:#f3f1fb;       /* lavender, the old page's light band */
+  --paper:#ffffff;
+  --ink:#1d1a33;
+  --muted:#5d5980;
+  --rule:#dcd8ef;
+  --code-ink:#2d2a4a;
+  --kw:#6b5fc7;
+  --foot:#1f1d33;
+  --foot-ink:#c9c6de;
+  --sans:"Inter","Inter var",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"Fira Code","Fira Code VF",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --margin:72px;            /* the sheet's letter margin: every section hangs from it */
+  --max:1232px;
+  --pad:clamp(20px,4vw,56px);
+  --gap-in:8px; --gap-unit:24px; --gap-sec:128px;
+  --squiggle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 4 Q6 0 12 4 T24 4' fill='none' stroke='url(%23g)' stroke-width='2.2'/%3E%3C/svg%3E");
+}
+html[data-theme="dark"]{
+  --ground:#17152a; --ground-2:#1f1c38; --paper:#242140; --ink:#ecebf7; --muted:#aaa6c9;
+  --rule:#3a3660; --code-ink:#e3e0f7; --kw:#b6adf5; --allow-soft:#173a2a; --foot:#0f0e1c;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.6 var(--sans);font-feature-settings:"cv11","ss01"}
+img{max-width:100%;display:block}
+a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--pink);outline-offset:3px;border-radius:4px}
+code,.mono,pre{font-family:var(--mono);font-size:.88em;font-variant-ligatures:none}
+.sheet,.diff,.bigpol,.mini,.rt{font-variant-ligatures:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--paper);padding:8px 12px}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:22px;height:64px;max-width:none}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:17px;white-space:nowrap}
+.mark img{width:30px;height:auto}
+.nav{display:flex;gap:4px;align-items:center;font-size:15px}
+.nav>a,.nav summary{padding:8px 10px;text-decoration:none;border-radius:6px;cursor:pointer;list-style:none;white-space:nowrap}
+.nav summary::-webkit-details-marker{display:none}
+.nav>a:hover,.nav summary:hover{background:var(--ground-2)}
+.drop{position:relative}
+.drop .menu{position:absolute;top:44px;left:0;background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:8px;min-width:220px;display:grid;box-shadow:0 12px 30px -16px rgba(30,20,80,.35)}
+.drop .menu a{padding:7px 10px;text-decoration:none;border-radius:6px;font-size:15px}
+.drop .menu a:hover{background:var(--ground-2)}
+.tools{margin-left:auto;display:flex;align-items:center;gap:10px}
+.tools .ico{white-space:nowrap;display:grid;place-items:center;width:38px;height:38px;border-radius:8px;text-decoration:none}
+.tools .ico:hover{background:var(--ground-2)}
+.tools svg{width:22px;height:22px;fill:currentColor}
+.search{display:flex;align-items:center;border:1px solid var(--rule);border-radius:8px;padding:0 10px;height:38px;gap:6px;background:var(--ground)}
+.search input{border:0;background:transparent;font:inherit;font-size:15px;width:130px;color:var(--ink)}
+.search input:focus{outline:none}
+.search:focus-within{outline:3px solid var(--pink);outline-offset:2px}
+.theme{border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:8px;width:38px;height:38px;cursor:pointer;font:inherit}
+.menu-btn{display:none}
+
+/* ---------- the sheet: the signature object ---------- */
+.sheet{background:var(--paper);color:var(--code-ink);border-radius:12px;display:grid;
+  grid-template-columns:var(--margin) minmax(0,2fr) minmax(0,.95fr) minmax(0,1fr);
+  box-shadow:0 30px 60px -30px rgba(10,5,40,.55);overflow:hidden}
+.sheet .head{grid-row:1;font:500 13px/1 var(--sans);color:var(--muted);padding:16px 20px 0;display:flex;gap:8px;align-items:center}
+.sheet .head.m0{grid-column:1/3;padding-left:calc(var(--margin) + 2px)}
+.sheet .sec{display:contents}
+.sheet .let{grid-column:1;font:800 30px/1 var(--sans);color:var(--brand);padding:14px 0 0 24px;border-right:1px solid var(--rule)}
+.sheet .let small{font-size:20px;font-weight:700;opacity:.6}
+.sheet .lines{grid-column:2;font:400 14px/1.65 var(--mono);padding:12px 20px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.sheet .lines .s{color:var(--kw)}
+.sheet .col{grid-row:2/span 5;padding:12px 20px 24px;border-left:1px solid var(--rule);font:400 14.5px/1.65 var(--mono);white-space:pre-wrap}
+.sheet .col.pol{grid-column:3}
+.sheet .col.req{grid-column:4;background:var(--ground-2);font-family:var(--sans);white-space:normal}
+.sheet .last .let,.sheet .last .lines{padding-bottom:22px}
+.req .rq{font:500 16px/1.4 var(--mono);color:var(--ink)}
+.req .lab{font-size:13px;color:var(--muted);margin:0 0 4px}
+.answer{margin-top:18px;display:flex;align-items:center;gap:14px}
+.answer .q{width:84px;height:84px;border-radius:50%;border:2px dashed var(--brand);display:grid;place-items:center;font:800 46px/1 var(--sans);color:var(--brand)}
+.answer .t{font:800 64px/1 var(--sans);color:var(--allow);letter-spacing:-.02em}
+.answer small{display:block;font-size:14px;color:var(--muted);line-height:1.45}
+.edited{position:relative;color:var(--ink)}
+.edited::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:8px;background:var(--squiggle) repeat-x 0 0/24px 8px}
+.wait{position:relative}
+.wait::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:8px;background:var(--squiggle) repeat-x 0 0/24px 8px;opacity:.28}
+
+/* ---------- hero ---------- */
+.hero{background:var(--brand);color:var(--brand-ink);padding:34px 0 64px}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 14px 5px 6px;font-size:14px;text-decoration:none;color:var(--brand-ink)}
+.pill b{background:var(--brand-ink);color:var(--brand);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+.hero .row{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:56px;align-items:end;margin:22px 0 34px}
+h1{font:800 clamp(38px,4.6vw,62px)/1.03 var(--sans);letter-spacing:-.03em;margin:0;overflow-wrap:break-word;min-width:0}
+.hero p.lede{margin:0 0 20px;font-size:18px;line-height:1.55;color:var(--brand-soft);max-width:34em}
+.hero p.lede strong{color:var(--brand-ink);font-weight:600}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--brand-ink);color:var(--brand);font-weight:700;font-size:17px;text-decoration:none;padding:13px 24px;border-radius:8px;border:2px solid var(--brand-ink)}
+.btn:hover{background:transparent;color:var(--brand-ink)}
+.btn.on-light{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.btn.on-light:hover{background:var(--brand-deep);color:var(--brand-ink)}
+.tl{font-weight:600;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--brand-soft);text-decoration:none}
+.badge span{color:var(--allow-soft)}
+.badge i{font-style:normal;color:#7ee2a8}
+
+/* ---------- sections hang from the margin ---------- */
+.sec-row{display:grid;grid-template-columns:var(--margin) minmax(0,1fr);column-gap:0}
+.sec-row>.m{font:800 30px/1 var(--sans);color:var(--brand);padding-top:10px}
+html[data-theme="dark"] .sec-row>.m{color:var(--kw)}
+.sec-row>.m small{display:block;font:500 12px/1.3 var(--mono);color:var(--muted);margin-top:8px}
+section.band{padding:var(--gap-sec) 0}
+section.lav{background:var(--ground-2)}
+h2{font:800 clamp(30px,3.4vw,46px)/1.08 var(--sans);letter-spacing:-.025em;margin:0 0 18px;max-width:20em;overflow-wrap:break-word;min-width:0}
+.sub{color:var(--muted);font-size:18px;max-width:38em;margin:0}
+.code{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:18px 20px;font:400 14.5px/1.7 var(--mono);color:var(--code-ink);white-space:pre;overflow-x:auto;margin:0}
+.code .c{color:var(--muted)}
+.code .bad{background:var(--ground-2);border-radius:3px}
+.tag{font:500 13px/1 var(--sans);color:var(--muted);margin:0 0 10px}
+
+/* checks */
+.checks{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;margin-top:48px;align-items:start}
+.arrow-note{font-size:16px;color:var(--muted);margin:14px 0 0}
+
+/* languages */
+.langs{display:grid;grid-template-columns:300px minmax(0,1fr);gap:48px;margin-top:48px}
+.pinned{position:sticky;top:96px;align-self:start}
+.mini{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;font:400 13px/1.65 var(--mono);white-space:pre;color:var(--code-ink);overflow:hidden}
+.mini+.mini{margin-top:12px}
+.mini b{font:500 12px/1 var(--sans);color:var(--muted);display:block;margin-bottom:8px}
+.lrow{display:grid;grid-template-columns:28px 110px minmax(0,1fr);gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid var(--rule)}
+.lrow:first-child{border-top:1px solid var(--ink)}
+.lrow img{width:26px;height:26px;object-fit:contain}
+.lrow .n{font-weight:600;font-size:15px}
+.lrow code{font-size:14px;white-space:pre;overflow-x:auto;display:block}
+.lrow code .a{color:var(--kw)}
+.also{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:22px;font-size:15px;color:var(--muted)}
+.also img{width:22px;height:22px;object-fit:contain;display:inline-block;vertical-align:middle;margin-right:6px}
+
+/* storage */
+.store{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;margin-top:48px;align-items:start}
+.bigpol{font:400 clamp(17px,1.7vw,22px)/1.9 var(--mono);color:var(--code-ink);background:var(--paper);border-radius:12px;padding:22px 26px;white-space:pre;overflow-x:auto}
+.bigpol .k{color:var(--kw)}
+.stores{list-style:none;margin:0;padding:0}
+.stores li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.stores li:last-child{border-bottom:0}
+.stores li b{font-weight:600}
+.stores li span{color:var(--muted)}
+
+/* peak */
+.peak{background:var(--brand-deep);color:var(--brand-ink);padding:120px 0 128px}
+.peak h2{color:var(--brand-ink);font-size:clamp(40px,5.4vw,76px);max-width:14em}
+.peak .sub{color:var(--brand-soft)}
+.diff{margin:56px calc(var(--pad) * -1) 0;font:400 clamp(15px,1.8vw,25px)/1.5 var(--mono)}
+.diff .ln{display:grid;grid-template-columns:var(--margin) minmax(0,1fr);padding:16px var(--pad);overflow-wrap:anywhere}
+.diff .ln .sign{font-weight:500;padding-left:6px}
+.diff .old{color:var(--brand-soft)}
+.diff .old .txt{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.55);text-decoration-thickness:2px}
+.diff .new{background:var(--edit);color:var(--brand-ink);font-weight:500}
+.results{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.switch{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px;font-size:15px;color:var(--brand-soft)}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch label{border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 16px;cursor:pointer;font:500 14px/1 var(--mono);color:var(--brand-ink)}
+#m-acl:checked~.switch label[for=m-acl],#m-rbac:checked~.switch label[for=m-rbac]{background:var(--brand-ink);color:var(--brand-deep);border-color:var(--brand-ink)}
+.peak input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
+#m-acl:focus-visible~.switch label[for=m-acl],#m-rbac:focus-visible~.switch label[for=m-rbac]{outline:3px solid var(--pink);outline-offset:3px}
+table.rt{width:100%;border-collapse:collapse;font-size:17px}
+.rt th{font:500 14px/1.3 var(--sans);color:var(--brand-soft);text-align:left;padding:0 16px 12px 0;border-bottom:1px solid rgba(255,255,255,.3)}
+.rt td{padding:18px 16px 18px 0;border-bottom:1px solid rgba(255,255,255,.14);vertical-align:middle}
+.rt td.r{font:500 18px/1.3 var(--mono)}
+.rt .v{font:800 30px/1 var(--sans);transition:opacity .35s ease,transform .35s ease;display:inline-block}
+.rt .v.yes{color:#7ee2a8}
+.rt .v.no{color:var(--brand-soft)}
+.rt .why{display:block;font:400 13.5px/1.4 var(--mono);color:var(--brand-soft);margin-top:6px}
+#m-acl:checked~table .after .v,#m-acl:checked~table .after .why{opacity:.22}
+#m-rbac:checked~table .before .v,#m-rbac:checked~table .before .why{opacity:.22}
+#m-acl:checked~table .after .v.yes{transform:translateY(4px)}
+.peak .foot-note{margin-top:28px;color:var(--brand-soft);font-size:16px;max-width:40em}
+.peak .foot-note a{color:var(--brand-ink)}
+
+/* models */
+.models{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-top:44px}
+.mrow{display:grid;grid-template-columns:190px minmax(0,1fr) 230px;gap:20px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.mrow:first-child{border-top:1px solid var(--ink)}
+.mrow .n{font-weight:600}
+.mrow code{font-size:14px;color:var(--code-ink);overflow-wrap:anywhere}
+.mrow code .edited::after{bottom:-5px;height:6px;background-size:18px 6px}
+.mrow .f{font:400 13px/1.4 var(--mono);color:var(--muted);text-decoration:none}
+.mrow .f:hover{color:var(--ink);text-decoration:underline}
+.shot{margin:72px 0 0}
+.shot img{border-radius:10px;border:1px solid var(--rule)}
+.shot figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:14px;color:var(--muted);font-size:15px}
+
+/* users */
+.usheet{background:var(--paper);border:1px solid var(--rule);border-radius:12px;display:grid;grid-template-columns:240px minmax(0,1fr);overflow:hidden;margin-top:44px}
+.usheet .side{padding:26px 24px;border-right:1px solid var(--rule);background:var(--ground-2);display:grid;gap:22px;align-content:start;font-size:15px}
+.usheet .side img{width:150px}
+.usheet .side a{text-decoration:none}
+.usheet .side .k{display:block;color:var(--muted);font-size:13px}
+.usheet .side .big{font:800 30px/1 var(--sans);color:var(--ink)}
+.logos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center}
+.logos a{display:grid;place-items:center;height:92px;padding:16px 18px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.logos a:hover{background:var(--ground-2)}
+.logos img{height:40px;max-height:40px;max-width:100%;width:auto;object-fit:contain}
+html[data-theme="dark"] .logos a{background:#ffffff}
+html[data-theme="dark"] .logos a:hover{background:#efedf8}
+
+/* not here */
+.nothere{padding:64px 0}
+.nothere .code{font-size:16px;background:transparent;border:0;padding:0;white-space:pre-wrap}
+.nothere p{margin:14px 0 0;max-width:42em;color:var(--muted)}
+
+/* ending */
+.end{background:var(--brand);color:var(--brand-ink);padding:84px 0 72px}
+.end .row{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:56px;align-items:end;margin:0 0 34px}
+.end .lede{margin:0;color:var(--brand-soft);font-size:18px;max-width:30em}
+.req .go{margin-top:20px;display:grid;gap:12px}
+.req .go .btn{justify-content:center}
+.req .go code{font-size:12.5px;background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;display:block;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--code-ink)}
+.req .go .gopher{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.req .go .gopher img{width:56px}
+.req .go a.tl{color:var(--brand);font-size:15px}
+
+/* footer */
+footer{background:var(--foot);color:var(--foot-ink);padding:72px 0 40px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.3fr);gap:32px}
+footer h3{font:600 15px/1.2 var(--sans);color:var(--brand-ink);margin:0 0 14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline;color:var(--brand-ink)}
+.stars li{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:13.5px}
+footer .legal{margin-top:56px;padding-top:28px;border-top:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:120px minmax(0,1fr);gap:28px;font-size:13px;line-height:1.6}
+footer .legal p{margin:0 0 10px}
+footer .unofficial{margin-top:24px;font-size:13px;color:var(--foot-ink);opacity:.85}
+
+/* ---------- phone ---------- */
+@media (max-width:1080px){
+  .nav{display:none}
+  .search input{width:90px}
+}
+@media (max-width:820px){
+  :root{--margin:40px;--gap-sec:88px}
+  .top .wrap{gap:10px;height:60px}
+  .tools .hide-s{display:none}
+  .search{display:none}
+  .menu-btn{display:block;margin-left:auto}
+  .menu-btn summary{list-style:none;cursor:pointer;width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:8px}
+  .menu-btn summary::-webkit-details-marker{display:none}
+  .menu-btn .panel{position:absolute;left:0;right:0;top:60px;background:var(--paper);border-bottom:1px solid var(--rule);padding:12px var(--pad) 24px;display:grid;gap:2px;max-height:calc(100vh - 60px);overflow:auto}
+  .menu-btn .panel a{padding:10px 0;text-decoration:none;font-size:17px;border-bottom:1px solid var(--rule)}
+  .menu-btn .panel form{display:flex;margin-top:12px;border:1px solid var(--rule);border-radius:8px;padding:0 10px;height:44px;align-items:center}
+  .menu-btn .panel input{border:0;flex:1;font:inherit;background:transparent;color:var(--ink)}
+  .tools{margin-left:0}
+  .hero{padding:22px 0 40px}
+  .hero .row,.end .row{grid-template-columns:minmax(0,1fr);gap:16px;margin:16px 0 22px}
+  .hero p.lede{font-size:16px;margin-bottom:16px}
+  .sheet{grid-template-columns:var(--margin) minmax(0,1fr) minmax(0,.95fr)}
+  .sheet .head.m0{grid-column:1/3}
+  .sheet .let{font-size:20px;padding:12px 0 0 12px}
+  .sheet .let small{font-size:14px}
+  .sheet .lines{font-size:12px;padding:10px 10px 0}
+  .sheet .col.pol{display:none}
+  .sheet .head.hp{display:none}
+  .sheet .col.req{grid-column:3;padding:10px 12px 18px}
+  .sheet .head{padding:12px 10px 0}
+  .req .rq{font-size:13px}
+  .answer{flex-direction:column;align-items:flex-start;gap:8px;margin-top:12px}
+  .answer .q{width:56px;height:56px;font-size:30px}
+  .answer .t{font-size:40px}
+  .answer small{font-size:12.5px}
+  .checks,.langs,.store{grid-template-columns:minmax(0,1fr);gap:28px}
+  .pinned{position:static}
+  .lrow{grid-template-columns:24px minmax(0,1fr);gap:4px 10px}
+  .lrow code{font-size:12px;grid-column:1/3;white-space:pre-wrap;overflow-wrap:anywhere}
+  .stores li{grid-template-columns:110px minmax(0,1fr)}
+  .mrow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .usheet{grid-template-columns:minmax(0,1fr)}
+  .usheet .side{border-right:0;border-bottom:1px solid var(--rule);grid-template-columns:1fr 1fr}
+  .logos{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .logos a{height:76px;padding:12px}
+  .diff .ln{grid-template-columns:28px minmax(0,1fr)}
+  .rt td.r{font-size:14px}
+  .rt .v{font-size:22px}
+  footer .cols{grid-template-columns:1fr 1fr}
+  footer .legal{grid-template-columns:minmax(0,1fr)}
+  .sec-row{grid-template-columns:var(--margin) minmax(0,1fr)}
+  .sec-row>.m{font-size:22px}
+  .sec-row>.m small{display:none}
+}
+@media (max-width:820px){
+  .sheet{grid-template-columns:var(--margin) minmax(0,1fr)}
+  .sheet .head:not(.m0){display:none}
+  .sheet .col.req{grid-column:1/3!important;grid-row:7!important;border-left:0;border-top:1px solid var(--rule);padding:14px 16px 18px}
+  .sheet .lines{font-size:12.5px;line-height:1.55;padding-top:8px}
+  .sheet .let{padding-top:10px}
+  .answer{flex-direction:row;align-items:center}
+  .end .answer{flex-direction:row}
+  h1,.h1{font-size:34px}
+  .hero p.lede{font-size:15.5px}
+  .hero .badge{font-size:13px}
+  .hero .acts .btn{padding:11px 20px;font-size:16px}
+  .peak{padding:80px 0}
+  .diff{font-size:13.5px}
+}
+pre,code,.sheet,.sheet *,.diff,.diff *,.bigpol,.bigpol *,.mini,.rt td,.rt td *,.switch label,.mrow code,.mrow code *{font-variant-ligatures:none!important}
+.end .answer{flex-direction:column;align-items:flex-start;gap:6px}
+h1,.h1{font:800 clamp(38px,4.4vw,60px)/1.03 var(--sans);letter-spacing:-.03em;margin:0;overflow-wrap:break-word;min-width:0}
+footer .legal img{background:#ffffff;border-radius:6px;padding:8px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="https://casbin.apache.org/"><img src="assets/casbin.svg" alt="" width="30" height="32">Apache Casbin</a>
+    <nav class="nav" aria-label="Main">
+      <details class="drop"><summary>Docs ▾</summary>
+        <div class="menu">
+          <a href="https://casbin.apache.org/docs/overview/">Overview</a>
+          <a href="https://casbin.apache.org/docs/get-started/">Get started</a>
+          <a href="https://casbin.apache.org/docs/category/access-control-models/">Access control models</a>
+          <a href="https://casbin.apache.org/docs/category/storage/">Storage</a>
+          <a href="https://casbin.apache.org/docs/category/api/">API</a>
+          <a href="https://casbin.apache.org/docs/contributing/">Contributing</a>
+        </div>
+      </details>
+      <a href="https://casbin.apache.org/docs/download/">Download</a>
+      <a href="https://casbin.apache.org/docs/adapters/">Plugins</a>
+      <a href="https://editor.casbin.org/gallery">Authorization Models</a>
+      <a href="https://editor.casbin.org/">GUI Policy Editor</a>
+      <a href="https://casbin.apache.org/blog/">Blog</a>
+      <details class="drop"><summary>ASF ▾</summary>
+        <div class="menu">
+          <a href="https://www.apache.org/">Foundation</a>
+          <a href="https://www.apache.org/licenses/">License</a>
+          <a href="https://www.apache.org/events/current-event">Events</a>
+          <a href="https://www.apache.org/security/">Security</a>
+          <a href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a>
+          <a href="https://www.apache.org/foundation/thanks.html">Thanks</a>
+        </div>
+      </details>
+      <a href="https://casbin.apache.org/help/">Help</a>
+    </nav>
+    <div class="tools">
+      <details class="drop hide-s"><summary class="ico" aria-label="Language: English" style="width:auto;padding:0 8px;font-size:15px">English ▾</summary>
+        <div class="menu" style="left:auto;right:0;min-width:160px">
+          <a href="https://casbin.apache.org/">English</a><a href="https://casbin.apache.org/zh/">中文</a><a href="https://casbin.apache.org/ja/">日本語</a><a href="https://casbin.apache.org/ko/">한국어</a><a href="https://casbin.apache.org/fr/">Français</a><a href="https://casbin.apache.org/de/">Deutsch</a><a href="https://casbin.apache.org/es/">Español</a><a href="https://casbin.apache.org/ru/">Русский</a><a href="https://casbin.apache.org/pt/">Português</a><a href="https://casbin.apache.org/it/">Italiano</a><a href="https://casbin.apache.org/tr/">Türkçe</a><a href="https://casbin.apache.org/vi/">Tiếng Việt</a><a href="https://casbin.apache.org/id/">Bahasa Indonesia</a><a href="https://casbin.apache.org/ms/">Bahasa Melayu</a><a href="https://casbin.apache.org/th/">ไทย</a><a href="https://casbin.apache.org/uk/">Українська</a><a href="https://casbin.apache.org/ar/">العربية</a>
+        </div>
+      </details>
+      <a class="ico hide-s" href="https://github.com/apache/casbin" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+      <a class="ico hide-s" href="https://discord.gg/S5UjpzGZjN" aria-label="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.7 19.7 0 0 0 6 3l1.3-2a12.7 12.7 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4a12.7 12.7 0 0 1-2 1l1.3 2a19.6 19.6 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg></a>
+      <form class="search" action="https://duckduckgo.com/" method="get" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true" style="width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input type="hidden" name="sites" value="casbin.apache.org">
+        <label class="skip" for="q">Search the Casbin site</label>
+        <input id="q" name="q" type="search" placeholder="Search docs">
+      </form>
+      <button class="theme hide-s" type="button" id="theme" hidden aria-label="Switch light or dark">◐</button>
+    </div>
+    <details class="menu-btn"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+      <div class="panel">
+        <a href="https://casbin.apache.org/docs/get-started/">Get started</a>
+        <a href="https://casbin.apache.org/docs/overview/">Docs</a>
+        <a href="https://casbin.apache.org/docs/download/">Download</a>
+        <a href="https://casbin.apache.org/docs/adapters/">Plugins</a>
+        <a href="https://editor.casbin.org/gallery">Authorization Models</a>
+        <a href="https://editor.casbin.org/">GUI Policy Editor</a>
+        <a href="https://casbin.apache.org/blog/">Blog</a>
+        <a href="https://www.apache.org/">ASF</a>
+        <a href="https://casbin.apache.org/help/">Help</a>
+        <a href="https://github.com/apache/casbin">GitHub</a>
+        <a href="https://discord.gg/S5UjpzGZjN">Discord</a>
+        <a href="https://casbin.apache.org/zh/">Languages: English, 中文, 日本語 and 14 more</a>
+        <form action="https://duckduckgo.com/" method="get" role="search"><input type="hidden" name="sites" value="casbin.apache.org"><input name="q" type="search" placeholder="Search docs" aria-label="Search the Casbin site"></form>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+<!-- 1. Opening: the sheet, request pending -->
+<section class="hero">
+  <div class="wrap">
+    <a class="pill" href="https://github.com/apache/casbin/releases/tag/v3.11.0"><b>News</b>v3.11.0 released →</a>
+    <div class="row">
+      <h1>Change who can do what by editing one file.</h1>
+      <div>
+        <p class="lede"><strong>Apache Casbin</strong> is an open-source access control library for ACL, RBAC, ABAC and more. You write the model in a few short sections; your code asks one question.</p>
+        <div class="acts">
+          <a class="btn" href="https://casbin.apache.org/docs/get-started/">Get Started</a>
+          <a class="tl" href="https://editor.casbin.org/">Try Online Editor</a>
+        </div>
+        <p style="margin:18px 0 0"><a class="badge" href="https://www.bestpractices.dev/projects/15229">OpenSSF Best Practices <i>Passing</i></a></p>
+      </div>
+    </div>
+
+    <div class="sheet" role="figure" aria-label="A Casbin model, its policy, and a request waiting for an answer">
+      <div class="head m0">model.conf</div>
+      <div class="head hp" style="grid-column:3">policy.csv</div>
+      <div class="head" style="grid-column:4">request</div>
+      <div class="sec"><div class="let" style="grid-row:2">R</div><div class="lines" style="grid-row:2"><span class="s">[request_definition]</span>
+r = sub, obj, act</div></div>
+      <div class="sec"><div class="let" style="grid-row:3">P</div><div class="lines" style="grid-row:3"><span class="s">[policy_definition]</span>
+p = sub, obj, act</div></div>
+      <div class="sec"><div class="let" style="grid-row:4"><small>g</small></div><div class="lines" style="grid-row:4"><span class="s">[role_definition]</span>
+g = _, _</div></div>
+      <div class="sec"><div class="let" style="grid-row:5">E</div><div class="lines" style="grid-row:5"><span class="s">[policy_effect]</span>
+e = some(where (p.eft == allow))</div></div>
+      <div class="sec last"><div class="let" style="grid-row:6">M</div><div class="lines" style="grid-row:6"><span class="s">[matchers]</span>
+<span class="wait">m = r.sub == p.sub</span> &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</div></div>
+      <div class="col pol">p, editor, article, edit
+p, viewer, article, read
+
+g, editor, viewer
+g, alice, editor
+g, bob, viewer</div>
+      <div class="col req">
+        <p class="lab">Can alice read the article?</p>
+        <div class="rq">alice, article, read</div>
+        <div class="answer"><div class="q" aria-label="not answered yet">?</div><small>The matcher decides.<br>Its first test is underlined.</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Every day: the checks -->
+<section class="band">
+  <div class="wrap sec-row">
+    <div class="m">R<small>request</small></div>
+    <div>
+      <h2>Every new role means hunting through handlers for the checks you might break.</h2>
+      <p class="sub">Casbin takes the rules out of your handlers. What stays in the code is the request: who, what, which action.</p>
+      <div class="checks">
+        <div>
+          <p class="tag">Example: permission checks written by hand</p>
+<pre class="code"><span class="c">// articles.go</span>
+func Edit(w, r) {
+  <span class="bad">if u.Role != "admin" &amp;&amp; u.Role != "editor" {</span>
+    forbid(w); return
+  }
+  …
+func Read(w, r) {
+  <span class="bad">if u.Role != "admin" &amp;&amp; u.Role != "editor" &amp;&amp;
+     u.Role != "viewer" &amp;&amp; !u.IsOwner(a) {</span>
+    forbid(w); return
+  }
+  …</pre>
+        </div>
+        <div>
+          <p class="tag">With Casbin, in every handler</p>
+<pre class="code">ok, err := e.Enforce(<span class="edited">u.Name, "article", "read"</span>)
+if err != nil || !ok {
+  forbid(w); return
+}</pre>
+          <p class="arrow-note">Three values, in the order <code>r = sub, obj, act</code> names them. Who may do what moves to <code>policy.csv</code>, and how a request is matched moves to <code>model.conf</code>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Because of that: one file, every language -->
+<section class="band" style="padding-top:0">
+  <div class="wrap sec-row">
+    <div class="m">↳<small>enforcer</small></div>
+    <div>
+      <h2>The file stays. The language changes.</h2>
+      <p class="sub">The same two files load the same way in each implementation. Casbin, jCasbin, node-Casbin, PHP-Casbin, PyCasbin, Casbin.NET, Casbin-CPP and Casbin-RS are marked production-ready.</p>
+      <div class="langs">
+        <div class="pinned">
+          <div class="mini"><b>model.conf, unchanged</b>[request_definition]
+r = sub, obj, act
+[policy_definition]
+p = sub, obj, act
+[role_definition]
+g = _, _
+[policy_effect]
+e = some(where (p.eft == allow))
+[matchers]
+m = g(r.sub, p.sub) &amp;&amp; …</div>
+          <div class="mini"><b>policy.csv, unchanged</b>p, editor, article, edit
+p, viewer, article, read
+g, alice, editor</div>
+        </div>
+        <div>
+          <div class="lrow"><img src="assets/langs/go-logo-1.svg" alt=""><span class="n">Go</span><code>e, err := casbin.NewEnforcer(<span class="a">"model.conf", "policy.csv"</span>)</code></div>
+          <div class="lrow"><img src="assets/langs/jee-3.svg" alt=""><span class="n">Java</span><code>Enforcer e = new Enforcer(<span class="a">"model.conf", "policy.csv"</span>);</code></div>
+          <div class="lrow"><img src="assets/langs/nodejs-1.svg" alt=""><span class="n">Node.js</span><code>const e = await newEnforcer(<span class="a">'model.conf', 'policy.csv'</span>);</code></div>
+          <div class="lrow"><img src="assets/langs/PHP-logo.svg" alt=""><span class="n">PHP</span><code>$e = new Enforcer(<span class="a">"model.conf", "policy.csv"</span>);</code></div>
+          <div class="lrow"><img src="assets/langs/python-5.svg" alt=""><span class="n">Python</span><code>e = casbin.Enforcer(<span class="a">"model.conf", "policy.csv"</span>)</code></div>
+          <div class="lrow"><img src="assets/langs/dotnet-logo.svg" alt=""><span class="n">.NET</span><code>var e = new Enforcer(<span class="a">"model.conf", "policy.csv"</span>);</code></div>
+          <div class="lrow"><img src="assets/langs/c.svg" alt=""><span class="n">C++</span><code>casbin::Enforcer e(<span class="a">"model.conf", "policy.csv"</span>);</code></div>
+          <div class="lrow"><img src="assets/langs/rust.svg" alt=""><span class="n">Rust</span><code>let mut e = Enforcer::new(<span class="a">"model.conf", "policy.csv"</span>).await?;</code></div>
+          <div class="lrow"><img src="assets/langs/delphi-2.svg" alt=""><span class="n">Delphi</span><code>casbin := TCasbin.Create(<span class="a">'model.conf', 'policy.csv'</span>);</code></div>
+          <div class="lrow"><img src="assets/langs/lua-5.svg" alt=""><span class="n">Lua</span><code>local e = Enforcer:new(<span class="a">"model.conf", "policy.csv"</span>)</code></div>
+          <div class="also">
+            <span><img src="assets/langs/dart.svg" alt="">Dart</span>
+            <span><img src="assets/langs/elixir-lang-icon.svg" alt="">Elixir</span>
+            <span><img src="assets/langs/swift-15.svg" alt="">Swift</span>
+            <span><img src="assets/langs/ruby.svg" alt="">Ruby</span>
+            <a href="https://casbin.apache.org/docs/middlewares/"><img src="assets/langs/laravel-2.svg" alt="">Middlewares</a>
+            <a href="https://casbin.apache.org/docs/cloud-native/"><img src="assets/langs/kubernetes.svg" alt="">Cloud native</a>
+            <a class="tl" href="https://casbin.apache.org/docs/get-started/">Install lines for every language</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Because of that: policy storage -->
+<section class="band lav">
+  <div class="wrap sec-row">
+    <div class="m">P<small>policy</small></div>
+    <div>
+      <h2>Start with a CSV file. Keep the same rows in your database.</h2>
+      <p class="sub">Policies load through adapters. The file adapter is built in; the rest live in separate packages, so the library stays small.</p>
+      <div class="store">
+        <div>
+<pre class="bigpol"><span class="k">p</span>, editor, article, edit
+<span class="k">p</span>, viewer, article, read
+<span class="k">g</span>, editor, viewer
+<span class="k">g</span>, alice, editor
+<span class="k">g</span>, bob, viewer</pre>
+          <p class="arrow-note">Swap the second argument and the same rows come from a table: <code>casbin.NewEnforcer("model.conf", <span class="edited">adapter</span>)</code></p>
+        </div>
+        <ul class="stores">
+          <li><b>Built in</b><span>CSV file, and a filtered file adapter</span></li>
+          <li><b>Databases</b><span>MySQL, Postgres, Oracle, MongoDB, Redis, Cassandra, AWS S3 and dozens more. <a class="tl" href="https://casbin.apache.org/docs/adapters/">All adapters</a></span></li>
+          <li><b>At scale</b><span>Filtered loading reads only the subset you ask for, such as one tenant's rules.</span></li>
+          <li><b>Roles from elsewhere</b><span>Role managers can read user-role links from LDAP, Okta, Auth0 or Azure AD. <a class="tl" href="https://casbin.apache.org/docs/role-managers/">Role managers</a></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. PEAK: one line -->
+<section class="peak" id="one-line">
+  <div class="wrap">
+    <div class="sec-row" style="grid-template-columns:var(--margin) minmax(0,1fr)">
+      <div class="m" style="color:var(--brand-ink)">M<small style="color:var(--brand-soft)">matchers</small></div>
+      <div>
+        <h2>Change one line. Not your handlers.</h2>
+        <p class="sub">Same policy.csv. Same three requests. The matcher used to compare names; now it follows roles.</p>
+      </div>
+    </div>
+    <div class="diff" aria-label="The edit to model.conf">
+      <div class="ln old"><span class="sign">−</span><span class="txt">m = r.sub == p.sub &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</span></div>
+      <div class="ln new"><span class="sign">+</span><span>m = g(r.sub, p.sub) &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</span></div>
+    </div>
+    <div class="results">
+      <input type="radio" name="m" id="m-acl">
+      <input type="radio" name="m" id="m-rbac" checked>
+      <div class="switch">Show the answers for <label for="m-acl">r.sub == p.sub</label><label for="m-rbac">g(r.sub, p.sub)</label></div>
+      <table class="rt">
+        <thead><tr><th>Request</th><th>Before the edit</th><th>After the edit</th></tr></thead>
+        <tbody>
+          <tr><td class="r">alice, article, read</td><td class="before"><span class="v no">false</span></td><td class="after"><span class="v yes">true</span><span class="why">alice → editor → viewer, article, read</span></td></tr>
+          <tr><td class="r">alice, article, edit</td><td class="before"><span class="v no">false</span></td><td class="after"><span class="v yes">true</span><span class="why">alice → editor, article, edit</span></td></tr>
+          <tr><td class="r">bob, article, edit</td><td class="before"><span class="v no">false</span></td><td class="after"><span class="v no">false</span><span class="why">bob is a viewer</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="foot-note">The policy never named alice in a <code>p</code> line, so comparing names found nothing. Following <code>g</code> finds her role. <a href="https://casbin.apache.org/docs/rbac/">How RBAC works in Casbin</a></p>
+  </div>
+</section>
+
+<!-- 6. Because of that: models -->
+<section class="band">
+  <div class="wrap sec-row">
+    <div class="m">M<small>and E</small></div>
+    <div>
+      <h2>RBAC was one line. So is the model you need next.</h2>
+      <p class="sub">Each of these is a model file in the Casbin repository. The line that makes it what it is:</p>
+      <div class="models">
+        <div class="mrow"><span class="n">ACL</span><code>m = r.sub == p.sub &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</code><a class="f" href="https://github.com/apache/casbin/blob/master/examples/basic_model.conf">basic_model.conf</a></div>
+        <div class="mrow"><span class="n">RBAC</span><code>m = <span class="edited">g(r.sub, p.sub)</span> &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</code><a class="f" href="https://github.com/apache/casbin/blob/master/examples/rbac_model.conf">rbac_model.conf</a></div>
+        <div class="mrow"><span class="n">RBAC with tenants</span><code>m = <span class="edited">g(r.sub, p.sub, r.dom) &amp;&amp; r.dom == p.dom</span> &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</code><a class="f" href="https://github.com/apache/casbin/blob/master/examples/rbac_with_domains_model.conf">rbac_with_domains_model.conf</a></div>
+        <div class="mrow"><span class="n">ReBAC</span><code>m = <span class="edited">g(r.sub, r.obj, p.role) &amp;&amp; g2(r.obj, p.obj_type)</span> &amp;&amp; r.act == p.act</code><a class="f" href="https://github.com/apache/casbin/blob/master/examples/rebac_model.conf">rebac_model.conf</a></div>
+        <div class="mrow"><span class="n">ABAC</span><code>m = <span class="edited">r.sub == r.obj.Owner</span></code><a class="f" href="https://github.com/apache/casbin/blob/master/examples/abac_model.conf">abac_model.conf</a></div>
+        <div class="mrow"><span class="n">RESTful paths</span><code>m = r.sub == p.sub &amp;&amp; <span class="edited">keyMatch(r.obj, p.obj) &amp;&amp; regexMatch(r.act, p.act)</span></code><a class="f" href="https://github.com/apache/casbin/blob/master/examples/keymatch_model.conf">keymatch_model.conf</a></div>
+        <div class="mrow"><span class="n">IP match</span><code>m = <span class="edited">ipMatch(r.sub, p.sub)</span> &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</code><a class="f" href="https://github.com/apache/casbin/blob/master/examples/ipmatch_model.conf">ipmatch_model.conf</a></div>
+        <div class="mrow"><span class="n">Deny wins</span><code>e = <span class="edited">!some(where (p.eft == deny))</span></code><a class="f" href="https://github.com/apache/casbin/blob/master/examples/rbac_with_not_deny_model.conf">rbac_with_not_deny_model.conf</a></div>
+        <div class="mrow"><span class="n">Priority</span><code>e = <span class="edited">priority(p.eft) || deny</span></code><a class="f" href="https://github.com/apache/casbin/blob/master/examples/priority_model.conf">priority_model.conf</a></div>
+        <div class="mrow"><span class="n">Bell–LaPadula</span><code>m = <span class="edited">(r.act == "read" &amp;&amp; r.sub_level &gt;= r.obj_level) || (r.act == "write" &amp;&amp; r.sub_level &lt;= r.obj_level)</span></code><a class="f" href="https://github.com/apache/casbin/blob/master/examples/blp_model.conf">blp_model.conf</a></div>
+      </div>
+      <p class="arrow-note">Also Biba, LBAC, OrBAC, UCON and more. <a class="tl" href="https://casbin.apache.org/docs/supported-models/">All supported models</a></p>
+      <figure class="shot">
+        <img src="assets/online-editor.png" alt="The Casbin online editor: an RBAC model, its policy, four requests and their enforcement results, beside a role inheritance graph" width="2400" height="1186">
+        <figcaption><span>The online editor: model, policy, requests and results side by side, with a role graph and a gallery of these models.</span><a class="tl" href="https://editor.casbin.org/">Open the editor</a></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Trust -->
+<section class="band lav">
+  <div class="wrap sec-row">
+    <div class="m">✓<small>in use</small></div>
+    <div>
+      <h2>Who's using Apache Casbin?</h2>
+      <p class="sub">From Fortune 500 companies to new startups. Each mark links to where Casbin appears in that organisation's work.</p>
+      <div class="usheet">
+        <div class="side">
+          <a href="https://incubator.apache.org/"><img src="assets/incubator_feather_egg_logo_sm.png" alt="Apache Incubator" width="150"></a>
+          <a href="https://github.com/apache/casbin"><span class="k">GitHub stars, Casbin (Go)</span><span class="big">20.5k</span></a>
+          <a href="https://github.com/apache/casbin/releases/tag/v3.11.0"><span class="k">Latest release</span><span class="big">v3.11.0</span></a>
+          <a href="https://www.bestpractices.dev/projects/15229"><span class="k">OpenSSF Best Practices</span><b style="color:var(--allow)">Passing</b></a>
+        </div>
+        <div class="logos">
+          <a href="https://github.com/awslabs/visual-asset-management-system"><img src="assets/users/aws.svg" alt="AWS"></a>
+          <a href="https://github.com/intel/rmd"><img src="assets/users/intel.png" alt="Intel RMD"></a>
+          <a href="https://github.com/goharbor/harbor"><img src="assets/users/vmware.png" alt="VMware Harbor"></a>
+          <a href="https://github.com/dsx-ai-factory/infra-controller"><img src="assets/users/nvidia.svg" alt="NVIDIA Infra Controller"></a>
+          <a href="https://docs.docker.com/engine/extend/legacy_plugins/#authorization-plugins"><img src="assets/users/docker.png" alt="Docker"></a>
+          <a href="https://github.com/orange-cloudfoundry/gobis"><img src="assets/users/orange.png" alt="Orange Gobis"></a>
+          <a href="https://www.linkedin.com/in/openmohan/"><img src="assets/users/cisco.png" alt="Cisco"></a>
+          <a href="https://github.com/microsoft/mouselog"><img src="assets/users/microsoft.png" alt="Microsoft"></a>
+          <a href="https://github.com/apache/casbin/pull/56"><img src="assets/users/verizon.png" alt="Verizon"></a>
+          <a href="https://github.com/dragonflyoss/Dragonfly2/search?q=casbin&amp;type=code"><img src="assets/users/alibaba.png" alt="Alibaba"></a>
+          <a href="https://github.com/skydive-project/skydive"><img src="assets/users/redhat.png" alt="Red Hat"></a>
+          <a href="https://github.com/tkestack/tke"><img src="assets/users/tencent.png" alt="Tencent"></a>
+          <a href="https://github.com/netsec-ethz/"><img src="assets/users/eth.png" alt="ETH Zurich"></a>
+          <a href="https://github.com/tmobile/jazz"><img src="assets/users/t-mobile.png" alt="T-Mobile"></a>
+          <a href="https://loopback.io/doc/en/lb4/migration-auth-access-control-example.html#using-casbin"><img src="assets/users/ibm.png" alt="IBM"></a>
+          <a href="https://github.com/apache/casbin/issues/299"><img src="assets/users/f5.png" alt="F5"></a>
+          <a href="https://github.com/apache/casbin/issues/302"><img src="assets/users/bose.png" alt="Bose"></a>
+          <a href="https://github.com/r-spacex/SpaceX-API/commit/f8daa8f9878dcd7a281fc8081e3aeb8e5d216089"><img src="assets/users/rspacex.png" alt="r/SpaceX"></a>
+          <a href="https://www.elastic.co/guide/en/cloud-on-k8s/master/k8s-dependencies.html"><img src="assets/users/elastic.png" alt="Elastic"></a>
+          <a href="https://www.linkedin.com/search/results/people/?keywords=casbin%20honeywell"><img src="assets/users/honeywell.png" alt="Honeywell"></a>
+          <a href="https://www.linkedin.com/in/raghavbabu"><img src="assets/users/hpe.png" alt="HPE"></a>
+          <a href="https://www.linkedin.com/in/peterjotoole"><img src="assets/users/se.png" alt="Schneider Electric"></a>
+          <a href="https://www.linkedin.com/in/kshitij-rastogi19"><img src="assets/users/siemens.png" alt="Siemens"></a>
+          <a href="https://www.musma.net/"><img src="assets/users/musma.png" alt="Musma"></a>
+          <a href="https://jdlt.co.uk/"><img src="assets/users/jdlt.png" alt="Jdlt"></a>
+          <a href="https://www.linkedin.com/in/andrew-weng/"><img src="assets/users/360.png" alt="360"></a>
+          <a href="https://github.com/bytebase/bytebase/blob/740afc6286cd855fecc3cc54875583c6b650a41a/server/server.go"><img src="assets/users/bytebase.png" alt="Bytebase"></a>
+          <a href="https://github.com/milvus-io/milvus/blob/d7f38a803d5d23d3e061702e73770cb68aee1dc2/internal/proxy/privilege_interceptor.go"><img src="assets/users/zilliz.png" alt="Zilliz"></a>
+          <a href="https://www.linkedin.com/in/nihalpandit"><img src="assets/users/ontario.png" alt="Ontario Government"></a>
+          <a href="https://apachecon.com/acasia2021/sessions/1049.html"><img src="assets/users/pulsar.png" alt="Apache Pulsar"></a>
+          <a href="https://github.com/coinbase/baseca"><img src="assets/users/coinbase.png" alt="Coinbase"></a>
+          <a href="https://github.com/superplanehq/superplane"><img src="assets/users/superplane.png" alt="Superplane"></a>
+          <a href="https://github.com/bloom-housing/bloom"><img src="assets/users/bloom-housing.png" alt="Bloom Housing"></a>
+          <a href="https://github.com/Sphereon-Opensource/SSI-SDK"><img src="assets/users/sphereon.svg" alt="Sphereon"></a>
+          <a href="https://casbin.apache.org/users/" style="font-weight:600;font-size:15px;text-decoration:underline">See all users</a>
+          <a href="https://github.com/apache/casbin/issues" style="font-size:14px;color:var(--muted);text-align:center">Using Casbin? Tell us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. What stays yours -->
+<section class="nothere">
+  <div class="wrap sec-row">
+    <div class="m">#</div>
+    <div>
+<pre class="code"><span class="c"># Not in model.conf: checking a password at sign-in.</span>
+<span class="c"># Not in model.conf: your list of users or roles.</span></pre>
+      <p>Casbin decides what a signed-in user may do. Keep your login and your user store; in RBAC mode Casbin keeps only the user-to-role links.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Ending: answered -->
+<section class="end">
+  <div class="wrap">
+    <div class="row">
+      <h2 class="h1" style="color:var(--brand-ink);max-width:none">One line changed. Alice can read.</h2>
+      <p class="lede">The same file you just read, now answering. Install the library and write your own.</p>
+    </div>
+    <div class="sheet" role="figure" aria-label="The same model with the RBAC matcher; alice may read the article">
+      <div class="head m0">model.conf</div>
+      <div class="head hp" style="grid-column:3">policy.csv</div>
+      <div class="head" style="grid-column:4">request</div>
+      <div class="sec"><div class="let" style="grid-row:2">R</div><div class="lines" style="grid-row:2"><span class="s">[request_definition]</span>
+r = sub, obj, act</div></div>
+      <div class="sec"><div class="let" style="grid-row:3">P</div><div class="lines" style="grid-row:3"><span class="s">[policy_definition]</span>
+p = sub, obj, act</div></div>
+      <div class="sec"><div class="let" style="grid-row:4"><small>g</small></div><div class="lines" style="grid-row:4"><span class="s">[role_definition]</span>
+g = _, _</div></div>
+      <div class="sec"><div class="let" style="grid-row:5">E</div><div class="lines" style="grid-row:5"><span class="s">[policy_effect]</span>
+e = some(where (p.eft == allow))</div></div>
+      <div class="sec last"><div class="let" style="grid-row:6">M</div><div class="lines" style="grid-row:6"><span class="s">[matchers]</span>
+<span class="edited">m = g(r.sub, p.sub)</span> &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</div></div>
+      <div class="col pol">p, editor, article, edit
+p, viewer, article, read
+
+g, editor, viewer
+g, alice, editor
+g, bob, viewer</div>
+      <div class="col req end-req">
+        <p class="lab">Can alice read the article?</p>
+        <div class="rq">alice, article, read</div>
+        <div class="answer"><div class="t">true</div><small>via editor → viewer<br>p, viewer, article, read</small></div>
+        <div class="go">
+          <a class="btn on-light" href="https://casbin.apache.org/docs/get-started/">Get Started</a>
+          <code>go get github.com/casbin/casbin/v3</code>
+          <a class="tl" href="https://editor.casbin.org/">Or try this model in the online editor</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h3>Docs</h3><ul>
+        <li><a href="https://casbin.apache.org/docs/download/">Download</a></li>
+        <li><a href="https://casbin.apache.org/docs/get-started/">Getting Started</a></li>
+        <li><a href="https://casbin.apache.org/docs/management-api/">Management API</a></li>
+        <li><a href="https://casbin.apache.org/docs/rbac-api/">RBAC API</a></li>
+        <li><a href="https://casbin.apache.org/docs/middlewares/">Middlewares</a></li>
+      </ul></div>
+      <div><h3>Community</h3><ul>
+        <li><a href="https://discord.gg/S5UjpzGZjN">Discord</a></li>
+        <li><a href="https://stackoverflow.com/search?q=casbin">Stack Overflow</a></li>
+        <li><a href="https://groups.google.com/g/casbin">Google Groups</a></li>
+        <li><a href="https://crowdin.com/project/casbin-website">Translate the site</a></li>
+      </ul></div>
+      <div><h3>More</h3><ul>
+        <li><a href="https://casbin.apache.org/blog/">Blog</a></li>
+        <li><a href="https://casbin.apache.org/ecosystem/">Ecosystem</a></li>
+        <li><a href="https://twitter.com/casbinHQ">Follow @casbinHQ</a></li>
+        <li><a href="https://casbin.apache.org/docs/privacy-policy/">Privacy Policy</a></li>
+        <li><a href="https://casbin.apache.org/docs/terms-of-service/">Terms of Service</a></li>
+      </ul></div>
+      <div><h3>Implementations, GitHub stars</h3><ul class="stars">
+        <li><a href="https://github.com/apache/casbin">Casbin</a><span>20.5k</span></li>
+        <li><a href="https://github.com/apache/casbin-jcasbin">jCasbin</a><span>2.7k</span></li>
+        <li><a href="https://github.com/apache/casbin-node-casbin">Node-Casbin</a><span>2.9k</span></li>
+        <li><a href="https://github.com/php-casbin/php-casbin">PHP-Casbin</a><span>1.3k</span></li>
+        <li><a href="https://github.com/apache/casbin-pycasbin">PyCasbin</a><span>1.8k</span></li>
+        <li><a href="https://github.com/apache/casbin-Casbin.NET">Casbin.NET</a><span>1.3k</span></li>
+        <li><a href="https://github.com/apache/casbin-cpp">Casbin-CPP</a><span>258</span></li>
+        <li><a href="https://github.com/apache/casbin-rs">Casbin-RS</a><span>1.2k</span></li>
+      </ul></div>
+    </div>
+    <div class="legal">
+      <a href="https://incubator.apache.org/"><img src="assets/incubator_feather_egg_logo_sm.png" alt="Apache Incubator" width="120"></a>
+      <div>
+        <p>Apache Casbin (Incubating) is an effort undergoing incubation at The Apache Software Foundation (ASF), sponsored by the Apache Incubator. Incubation is required of all newly accepted projects until a further review indicates that the infrastructure, communications, and decision making process have stabilized in a manner consistent with other successful ASF projects. While incubation status is not necessarily a reflection of the completeness or stability of the code, it does indicate that the project has yet to be fully endorsed by the ASF.</p>
+        <p>Copyright © 2026 The Apache Software Foundation, Licensed under the Apache License, Version 2.0.</p>
+        <p>Apache, the names of Apache projects, and the feather logo are either registered trademarks or trademarks of the Apache Software Foundation in the United States and/or other countries. All other marks mentioned may be trademarks or registered trademarks of their respective owners.</p>
+        <p class="unofficial">Unofficial design concept. Not affiliated with Apache Casbin or The Apache Software Foundation.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var b=document.getElementById('theme'); if(!b) return;
+  b.hidden=false;
+  try{var s=localStorage.getItem('casbin-theme'); if(s) document.documentElement.dataset.theme=s;}catch(e){}
+  b.addEventListener('click',function(){
+    var d=document.documentElement.dataset.theme==='dark'?'light':'dark';
+    document.documentElement.dataset.theme=d;
+    try{localStorage.setItem('casbin-theme',d);}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

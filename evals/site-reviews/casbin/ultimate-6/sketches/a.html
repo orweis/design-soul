@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#222}
+.f{height:900px;box-sizing:border-box;padding:60px 120px;border-bottom:4px dashed #999;position:relative}
+.n{position:absolute;top:8px;left:8px;font:12px monospace;color:#999}
+.hero{background:#443d80;color:#fff}
+h1{font-size:60px;margin:0 0 10px;line-height:1.05}
+.sheet{background:#fff;color:#222;border-radius:6px;display:grid;grid-template-columns:60px 1.4fr 1fr 1fr;font:15px/1.6 monospace;margin-top:30px;min-height:420px}
+.sheet div{padding:14px;border-right:1px solid #ddd}
+.tab{font:700 34px/1.3 system-ui;color:#443d80}
+.chg{text-decoration:underline wavy #ec4899}
+.ans{font:700 64px system-ui}
+.btn{display:inline-block;background:#fff;color:#443d80;padding:12px 22px;border-radius:6px;font-weight:700}
+.btn2{background:#443d80;color:#fff}
+.side{display:grid;grid-template-columns:380px 1fr;gap:40px}
+.row{font:14px monospace;border-bottom:1px solid #ddd;padding:6px 0}
+</style></head><body>
+<section class="f hero"><span class="n">A1 opening</span>
+<h1>Change who can do what<br>by editing one file.</h1><p>Apache Casbin: R, P, E, M. Same model, any language.</p><span class="btn">Get started</span> &nbsp; Try the online editor
+<div class="sheet"><div class="tab">R<br><br>P<br><br>G<br>E<br><br>M</div><div>[request_definition]<br>r = sub, obj, act<br>[policy_definition]<br>p = sub, obj, act<br>[role_definition] g = _, _<br>[policy_effect] e = some(...)<br>[matchers]<br>m = r.sub == p.sub && ...</div><div>policy.csv<br>p, editor, article, edit<br>p, viewer, article, read<br>g, editor, viewer<br>g, alice, editor</div><div>request<br>alice, article, read<br><span class="ans">?</span></div></div></section>
+<section class="f"><span class="n">A2 dullest middle: languages list</span>
+<h2>The file stays. The language changes.</h2>
+<div class="side"><div class="sheet" style="grid-template-columns:40px 1fr;min-height:300px"><div class="tab">M</div><div>model.conf<br>policy.csv<br>(unchanged, pinned at side)</div></div>
+<div><div class="row">Go &nbsp; e, err := casbin.NewEnforcer("model.conf", "policy.csv")</div><div class="row">Java &nbsp; Enforcer e = new Enforcer("model.conf", "policy.csv");</div><div class="row">Node.js &nbsp; const e = await newEnforcer('model.conf', 'policy.csv');</div><div class="row">PHP &nbsp; $e = new Enforcer("model.conf", "policy.csv");</div><div class="row">Python &nbsp; e = casbin.Enforcer("model.conf", "policy.csv")</div><div class="row">.NET, C++, Rust, Delphi, Lua, Dart, Elixir ...</div><p>[language logos row]</p></div></div></section>
+<section class="f hero"><span class="n">A3 ending: answered</span>
+<h1>One line changed.<br>Alice can read.</h1>
+<div class="sheet"><div class="tab">R<br><br>P<br><br>G<br>E<br><br>M</div><div>...<br>[matchers]<br><span class="chg">m = g(r.sub, p.sub) && ...</span></div><div>policy.csv (untouched)</div><div>alice, article, read<br><span class="ans" style="color:green">true</span><br><span class="btn btn2">Get started</span><br>go get github.com/casbin/casbin/v3</div></div></section>
+</body></html>

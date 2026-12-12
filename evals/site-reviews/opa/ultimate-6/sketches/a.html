@@ -1,0 +1,14 @@
+<!doctype html><meta charset=utf-8><title>Sketch A</title><style>
+body{margin:0;font:16px system-ui;color:#1c1e21}.f{height:900px;box-sizing:border-box;padding:60px 96px;border-bottom:4px dashed #999;position:relative}
+.l{position:absolute;top:8px;left:8px;font:12px monospace;color:#999}h1{font-size:60px;margin:0 0 16px;max-width:900px;line-height:1.05}
+.files{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:40px;background:#ddd}.file{background:#f6f7f9;padding:18px;font:15px/1.7 ui-monospace,monospace;min-height:260px}
+.t{border-left:5px solid #ff8c00;background:#fff3e0;padding-left:8px}.q{border-left:5px solid #3578e5;background:#ebf2fc;padding-left:8px}.btn{display:inline-block;background:#3578e5;color:#fff;padding:14px 22px;border-radius:6px;font-weight:600}
+.tabs span{margin-right:24px;font-weight:600}.ex{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:24px;margin-top:24px}
+</style>
+<div class=f><span class=l>A1 first screen — opening: scattered</span><h1>Your policy is scattered through your code.</h1><p>When policy hides in code, nobody can say for sure who is allowed to do what. OPA gives it one home.</p><span class=btn>Run it in the Playground</span> &nbsp; Read the docs
+<div class=files><div class=file>transfer.go<br>func Transfer(...) {<br>…<br><div class=t>if acct.State != "open" { return ErrForbidden }</div>…</div><div class=file>checks.py<br>def check(user):<br>…<div class=t>if user.risk_score not in ("low","medium"): raise Denied</div></div><div class=file>limits.yaml<br>payments:<br><div class=t>  max_amount: 1000</div></div></div>
+<p style="margin-top:30px;color:#888">[16 customer marks row] · CNCF Graduated</p></div>
+<div class=f><span class=l>A2 dullest middle — integrations (fit)</span><h2>Everything can ask.</h2><div class=tabs><span style="color:#3578e5">API</span><span>Envoy</span><span>Kubernetes</span><span>Agent tool calling</span></div>
+<div class=ex><div class=file>input.json (from Envoy)<br>{ method: GET, path: / ... }</div><div class=file>policy.rego<br><div class=t>allow if { method == "GET"</div><div class=t>path == "/" }</div></div><div class=file>decision<br>{ "allow": true }</div></div><p>→ arrow: asker → same file → answer</p></div>
+<div class=f><span class=l>A3 ending — answered</span><h1>Your policy has one home.</h1><p>Each service asks one question. The rules live in one file.</p><span class=btn>Run it in the Playground</span>
+<div class=files><div class=file>transfer.go<br>…<div class=q>allowed := opa.Ask("payments/allow", input)</div></div><div class=file>checks.py<br>…<div class=q>POST /v1/data/payments/allow</div></div><div class=file>limits.yaml<br><div class=q>  # moved to payments.rego</div></div></div></div>

@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>arXiv.org e-Print archive</title>
+<meta name="description" content="arXiv: free, open-access archive of more than 3.2 million scholarly articles. Search, browse by subject, and read the newest papers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=STIX+Two+Text:wght@400&display=swap" rel="stylesheet">
+<style>
+/* Hallmark custom route — direction fixed by the ultimate-design brief: the margin stamp */
+/* critique: see ultimate-6/critique */
+/* waiver 58/25: the subject index is list content kept at its old density; word budget and measure do not apply to it */
+/* waiver 64: mono is the brand's face for arXiv identifiers (brand/fonts) */
+:root{
+  --brown:#1c1a17;          /* Repository Brown: header, footer, text */
+  --paper:#fbfaf6;
+  --paper-2:#f1ece2;
+  --grey:#6b6459;           /* Library Grey: the stamp, as on the PDF */
+  --grey-soft:#756d61;
+  --white:#fffdf8;
+  --line-dark:#4b463f;
+  --ink-2:#3a362f;
+  --foot-soft:#b9b2a5;
+  --field-edge:#8a8275;
+  --rule:#ddd6c9;
+  --link:#1f5e96;           /* Archival Blue: every link */
+  --link-soft:#3d6f9c;
+  --open:#a5d6fe;           /* Open Blue */
+  --red:#b31b1b;            /* Campus Red: the number being given, and nothing else */
+  --on-dark:#e9e4da;
+  --f-sans:"IBM Plex Sans",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --f-stamp:"STIX Two Text","Times New Roman",Times,serif;
+  --stamp-size:clamp(1.7rem,min(4vw,6.4vh),3.5rem);
+  --gut:clamp(1rem,3vw,2.5rem);
+  --margin:clamp(3.2rem,9vw,9.5rem);   /* the PDF's left margin, where the stamp runs */
+  --s1:.25rem;--s2:.875rem;--s3:3.5rem; /* inside a row, between rows, between groups */
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--brown);font:400 1rem/1.55 var(--f-sans);-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:var(--brown)}
+a:active{color:var(--red)}
+button:active,input[type=submit]:active{transform:translateY(1px)}
+button:disabled,input:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px;transition:none}
+.top :focus-visible,.foot :focus-visible,.menu :focus-visible{outline-color:var(--open)}
+.skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.skip:focus{width:auto;height:auto;clip-path:none;left:1rem;top:.5rem;z-index:9;background:var(--paper);padding:.4rem .6rem}
+.wrap{max-width:90rem;margin:0 auto}
+
+/* header: carried as the live site has it */
+.top{background:var(--brown);color:var(--on-dark)}
+.top .wrap{display:flex;align-items:center;gap:1.5rem;height:3.5rem;padding:0 var(--gut)}
+.top img{height:2.3rem;width:auto;display:block}
+.top nav{margin-left:auto;display:flex;align-items:center;gap:1.75rem}
+.top nav a{color:var(--on-dark);text-decoration:none;font-size:.95rem}
+.top nav a:hover{text-decoration:underline;color:var(--white)}
+.top nav .login{border-left:1px solid var(--line-dark);padding-left:1.5rem;font-weight:600}
+.menu{display:none}
+
+/* the stamp */
+.stamp{font-family:var(--f-stamp);color:var(--grey);writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;letter-spacing:.01em;line-height:1;margin:0}
+.stamp .blank{color:var(--red);letter-spacing:.06em}
+.stamp .given{color:var(--red)}
+.stamp a{color:inherit;text-decoration:none}
+.stamp a:hover .given{text-decoration:underline}
+
+/* opening and ending share one composition */
+.frame{display:grid;grid-template-columns:var(--margin) minmax(0,1fr);padding:0 var(--gut) 0 0}
+.frame > .margin{display:flex;justify-content:center;align-items:flex-start;padding:2.4rem 0 1.5rem}
+.frame .margin .stamp{font-size:var(--stamp-size)}
+.lead{padding:2.4rem 0 0}
+.about{max-width:44rem;margin:0 0 1.6rem;font-size:1.0625rem;color:var(--ink-2)}
+.find{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0;max-width:56rem;border-bottom:2px solid var(--brown)}
+.find label.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.find input,.find select,.find button{font:inherit;border:0;background:transparent;color:var(--brown)}
+.find input{font-size:clamp(1.25rem,2.2vw,1.75rem);padding:.55rem 0;min-width:0}
+.find input::placeholder{color:var(--grey-soft)}
+.find select{font-size:.95rem;padding:0 .75rem;color:var(--grey);border-left:1px solid var(--field-edge)}
+.find button{background:var(--link);color:var(--white);font-weight:600;padding:0 1.6rem;margin:.35rem 0;cursor:pointer;border-radius:2px}
+.find button:hover{background:var(--brown)}
+.find-note{font-size:.875rem;color:var(--grey);margin:.55rem 0 0}
+.find-note a{color:var(--grey)}
+.browse{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;margin:1.5rem 0 0;font-size:.92rem;color:var(--grey)}
+.browse select,.browse input{font:inherit;font-size:.9rem;color:var(--brown);background:var(--paper);border:1px solid var(--field-edge);padding:.3rem .5rem;border-radius:2px;min-height:2.75rem}
+.browse input[type=submit],.browse input[type=button]{cursor:pointer;color:var(--link)}
+.browse input:hover{border-color:var(--link)}
+
+/* the index: the list stays at its density */
+.index{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:0 3.5rem;margin:2.6rem 0 0;padding-bottom:4rem}
+.col{display:flex;flex-direction:column;gap:var(--s3)}
+.group{display:grid;grid-template-columns:1.6rem minmax(0,1fr);gap:0 .9rem}
+.gstamp{grid-row:1 / span 2;font-family:var(--f-stamp);color:var(--grey-soft);font-size:1.05rem;writing-mode:vertical-rl;transform:rotate(180deg);margin:0;align-self:end;line-height:1.6rem}
+.group h3{font-size:1.05rem;font-weight:600;margin:0 0 .6rem;letter-spacing:0}
+.rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s2)}
+.rhead{margin:0;line-height:1.4}
+.code{font-family:var(--f-mono);font-size:.84rem;color:var(--grey);margin-right:.15rem}
+.name{font-weight:500}
+.nrs{font-size:.84rem;color:var(--grey);white-space:nowrap}
+.subs{margin:var(--s1) 0 0;font-size:.8125rem;line-height:1.5;color:var(--grey)}
+.subs a{color:var(--link-soft)}
+
+/* sections of the short story */
+.beat{display:grid;grid-template-columns:var(--margin) minmax(0,1fr);padding:0 var(--gut) 0 0}
+.beat > .margin{display:flex;justify-content:center;align-items:flex-start;padding-top:4.5rem}
+.beat > .margin .stamp{font-size:1.15rem;color:var(--grey-soft)}
+h2{text-wrap:balance;font-family:var(--f-sans);font-weight:600;font-size:clamp(1.7rem,3.3vw,2.9rem);line-height:1.12;letter-spacing:-.01em;margin:0 0 1rem;max-width:22ch;overflow-wrap:break-word;min-width:0}
+.beat p.say{max-width:38rem;font-size:1.0625rem;margin:0 0 1rem}
+
+/* when it appears */
+.when{padding:4.5rem 0 5rem;border-top:1px solid var(--rule)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:2.5rem 0 0;max-width:64rem;border-left:1px solid var(--rule)}
+.day{border-right:1px solid var(--rule);padding:.2rem .7rem 0;min-height:14rem;display:flex;flex-direction:column}
+.day b{font-weight:600;font-size:.95rem}
+.day small{display:block;color:var(--grey);font-size:.78rem;line-height:1.35;margin-top:.2rem}
+.day .stamp{font-size:1.05rem;margin-top:auto;align-self:flex-start;padding:.6rem 0 .2rem}
+.day.off{background:repeating-linear-gradient(0deg,transparent 0 11px,var(--paper-2) 11px 12px)}
+.day.off .none{margin-top:auto;color:var(--grey-soft);font-size:.8rem;padding-bottom:.4rem}
+.when .fine{font-size:.875rem;color:var(--grey);margin:1rem 0 0;max-width:44rem}
+
+/* the peak: the stamp turns and runs across the page */
+.peak{background:var(--paper-2);padding:4.5rem 0 3rem;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.peak .head{padding:0 var(--gut) 0 var(--margin)}
+.chart{position:relative;margin:2.5rem 0 0}
+.bars{display:block;width:100%;height:min(46vh,26rem)}
+.bars rect{fill:var(--grey)}
+.bars rect.mark{fill:var(--brown)}
+.bars rect.now{fill:var(--red)}
+/* waiver 82: the bars are the archive's own monthly counts, the subject's data drawn once; not a counting device */
+.note{position:absolute;font-size:.8rem;line-height:1.3;color:var(--brown);max-width:13rem;border-left:1px solid var(--brown);padding:0 0 0 .45rem}
+.note b{font-family:var(--f-mono);font-weight:500;display:block}
+.axis{position:relative;height:3.4rem;margin:0;border-top:1px solid var(--brown)}
+.axis span{position:absolute;top:.35rem;transform:translateX(-50%);font-family:var(--f-stamp);font-size:clamp(.95rem,1.7vw,1.5rem);color:var(--grey);white-space:nowrap}
+.axis span.given{color:var(--red)}
+.total{padding:1.6rem var(--gut) 0 var(--margin);font-family:var(--f-stamp);font-size:clamp(1.3rem,2.4vw,2.1rem);color:var(--grey);margin:0}
+.total b{color:var(--brown);font-weight:400}
+
+/* what a paper here is */
+.paper{padding:5rem 0 5rem}
+.pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem;max-width:62rem;margin:2.5rem 0 0}
+.pages figure{margin:0}
+.pages img{display:block;width:100%;height:auto;border:1px solid var(--rule);background:var(--white);box-shadow:0 1px 0 var(--rule)}
+.pages figcaption{font-size:.86rem;color:var(--grey);margin-top:.6rem;line-height:1.45}
+.pages figcaption a{font-family:var(--f-mono);font-size:.84rem}
+.versions{list-style:none;padding:0;margin:1.2rem 0 0;font-size:.95rem;max-width:40rem}
+.versions li{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1rem;padding:.35rem 0;border-top:1px solid var(--rule)}
+.versions code{font-family:var(--f-mono);font-size:.86rem;color:var(--grey)}
+
+/* free */
+.free{padding:3.5rem 0 3.8rem;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.free h2.big{max-width:none;font-size:clamp(1.5rem,2.6vw,2.25rem);font-weight:600;margin:0 0 .6rem;line-height:1.2}
+.free p{max-width:44rem;margin:0 0 .6rem}
+
+/* ending */
+.ending{min-height:min(54rem,calc(100vh - 3.5rem))}
+.ending > .margin{align-items:center}
+.ending .lead{padding-top:4.5rem;padding-bottom:5rem;display:flex;flex-direction:column;justify-content:center}
+.ending h2{max-width:none}
+.found{font-size:1.0625rem;max-width:44rem;margin:0 0 2rem}
+.found a{font-weight:500}
+.also{margin:1.4rem 0 0;font-size:.95rem;color:var(--grey);display:flex;gap:1.6rem;flex-wrap:wrap}
+
+/* footer: carried */
+.foot{background:var(--brown);color:var(--on-dark);font-size:.875rem}
+.foot .wrap{padding:2.4rem var(--gut) 2.2rem var(--margin)}
+.foot ul{list-style:none;margin:0 0 1rem;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}
+.foot a{color:var(--on-dark)}
+.foot p{margin:.3rem 0;color:var(--foot-soft)}
+.foot img{height:1.9rem;width:auto;display:block;margin-bottom:1.2rem}
+
+@media (max-width:60rem){
+  .index{grid-template-columns:minmax(0,1fr)}
+  .col + .col{margin-top:var(--s3)}
+}
+@media (max-width:40rem){
+  .top nav{display:none}
+  .menu{display:block;margin-left:auto;position:relative}
+  .menu summary{list-style:none;cursor:pointer;color:var(--on-dark);font-size:.95rem;padding:.4rem .2rem}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu[open] .panel{color:var(--on-dark);position:absolute;right:-1rem;top:2.6rem;background:var(--brown);padding:.6rem 1.2rem 1rem;width:15rem;z-index:5;display:flex;flex-direction:column;gap:.2rem}
+  .menu .panel a{color:var(--on-dark);text-decoration:none;padding:.45rem 0;border-bottom:1px solid var(--line-dark)}
+  .top .wrap{gap:.8rem}
+  .top img{height:1.9rem}
+  .frame > .margin{padding:1.2rem 0 1rem;align-items:flex-start}
+  .lead{padding-top:1.3rem}
+  .about{font-size:.95rem;margin-bottom:1.1rem}
+  .find{grid-template-columns:minmax(0,1fr) auto}
+  .find select{display:none}
+  .find button{padding:0 1rem}
+  .week{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .day{padding:.2rem .25rem 0;min-height:11rem}
+  .day small{font-size:.66rem}
+  .day b{font-size:.78rem}
+  .day .stamp{font-size:.85rem}
+  .note{display:none}
+  .note.keep{display:block;max-width:9rem;font-size:.72rem}
+  .axis span{font-size:.8rem}
+  .axis span.hide-s{display:none}
+  .pages{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+  .versions li{grid-template-columns:5.5rem minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top">
+  <div class="wrap">
+    <a href="https://arxiv.org/" aria-label="arXiv home"><img src="assets/arxiv-logo.svg" alt="arXiv logo" width="247" height="111"></a>
+    <nav aria-label="Main">
+      <a href="#q">Search</a>
+      <a href="https://arxiv.org/submit">Submit</a>
+      <a href="https://info.arxiv.org/about/donate.html">Donate</a>
+      <a class="login" href="https://arxiv.org/login">Log in</a>
+    </nav>
+    <details class="menu">
+      <summary aria-label="Menu">Menu</summary>
+      <div class="panel">
+        <a href="#q">Search</a>
+        <a href="#g-physics">Browse subjects</a>
+        <a href="#when">When papers appear</a>
+        <a href="https://arxiv.org/submit">Submit</a>
+        <a href="https://info.arxiv.org/about/donate.html">Donate</a>
+        <a href="https://arxiv.org/login">Log in</a>
+        <a href="https://info.arxiv.org/about">About arXiv</a>
+        <a href="https://info.arxiv.org/help">Help</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+<!-- OPENING: the stamp, its number not yet given -->
+<section class="frame opening wrap" aria-label="Search arXiv">
+  <div class="margin">
+    <label for="q" class="stamp" id="stamp-open" aria-label="arXiv identifier, not yet given">arXiv:2612.<span class="blank" id="stamp-num">_____</span>v1 [<span class="blank">______</span>]</label>
+  </div>
+  <div class="lead">
+    <p class="about">arXiv is a free distribution service and an open-access archive for more than 3.2 million scholarly articles in the fields of physics, mathematics, computer science, quantitative biology, quantitative finance, statistics, electrical engineering and systems science, and economics. Materials on this site are not peer-reviewed by arXiv.</p>
+    <form class="find" method="get" action="https://arxiv.org/search" role="search">
+      <label class="sr" for="q">Search arXiv</label>
+      <input id="q" type="text" name="query" placeholder="Title, author, words, or arXiv ID" autocomplete="off">
+      <label class="sr" for="st">Search in</label>
+      <select id="st" name="searchtype">
+        <option value="all">All fields</option><option value="title">Title</option><option value="author">Author</option><option value="abstract">Abstract</option><option value="comments">Comments</option><option value="journal_ref">Journal reference</option><option value="report_num">Report number</option><option value="paper_id">arXiv identifier</option><option value="doi">DOI</option>
+      </select>
+      <button type="submit">Search</button>
+    </form>
+    <p class="find-note"><a href="https://arxiv.org/search/advanced">Advanced search</a></p>
+    <form class="browse" name="home-adv-search" action="https://arxiv.org/multi" method="get">
+      <label for="search-category">Subject search and browse:</label>
+      <select name="group" id="search-category">
+        <option value="grp_physics" data-url="https://arxiv.org/search/physics" selected>Physics</option>
+        <option value="grp_math" data-url="https://arxiv.org/search/math">Mathematics</option>
+        <option value="grp_q-bio" data-url="https://arxiv.org/search/q-bio">Quantitative Biology</option>
+        <option value="grp_cs" data-url="https://arxiv.org/search/cs">Computer Science</option>
+        <option value="grp_q-fin" data-url="https://arxiv.org/search/q-fin">Quantitative Finance</option>
+        <option value="grp_stat" data-url="https://arxiv.org/search/stat">Statistics</option>
+        <option value="grp_eess" data-url="https://arxiv.org/search/eess">Electrical Engineering and Systems Science</option>
+        <option value="grp_econ" data-url="https://arxiv.org/search/econ">Economics</option>
+      </select>
+      <input id="adv-search-btn" type="submit" name="/search" value="Search">
+      <input type="submit" name="/form" value="Form Interface">
+      <input type="submit" name="/catchup" value="Catchup">
+    </form>
+
+    <div class="index" id="index">
+      <div class="col"><section class="group" id="g-physics" aria-labelledby="h-physics">
+<p class="gstamp" aria-hidden="true">[physics]</p><h3 id="h-physics">Physics</h3><ul class="rows">
+<li class="row"><p class="rhead"><span class="code">[astro-ph]</span> <a class="name" href="https://arxiv.org/archive/astro-ph">Astrophysics</a> <span class="nrs"><a href="https://arxiv.org/list/astro-ph/new">new</a>, <a href="https://arxiv.org/list/astro-ph/recent">recent</a>, <a href="https://arxiv.org/search/astro-ph">search</a></span></p><p class="subs"><a href="https://arxiv.org/list/astro-ph.GA/recent">Astrophysics of Galaxies</a>; <a href="https://arxiv.org/list/astro-ph.CO/recent">Cosmology and Nongalactic Astrophysics</a>; <a href="https://arxiv.org/list/astro-ph.EP/recent">Earth and Planetary Astrophysics</a>; <a href="https://arxiv.org/list/astro-ph.HE/recent">High Energy Astrophysical Phenomena</a>; <a href="https://arxiv.org/list/astro-ph.IM/recent">Instrumentation and Methods for Astrophysics</a>; <a href="https://arxiv.org/list/astro-ph.SR/recent">Solar and Stellar Astrophysics</a></p></li>
+<li class="row"><p class="rhead"><span class="code">[cond-mat]</span> <a class="name" href="https://arxiv.org/archive/cond-mat">Condensed Matter</a> <span class="nrs"><a href="https://arxiv.org/list/cond-mat/new">new</a>, <a href="https://arxiv.org/list/cond-mat/recent">recent</a>, <a href="https://arxiv.org/search/cond-mat">search</a></span></p><p class="subs"><a href="https://arxiv.org/list/cond-mat.dis-nn/recent">Disordered Systems and Neural Networks</a>; <a href="https://arxiv.org/list/cond-mat.mtrl-sci/recent">Materials Science</a>; <a href="https://arxiv.org/list/cond-mat.mes-hall/recent">Mesoscale and Nanoscale Physics</a>; <a href="https://arxiv.org/list/cond-mat.other/recent">Other Condensed Matter</a>; <a href="https://arxiv.org/list/cond-mat.quant-gas/recent">Quantum Gases</a>; <a href="https://arxiv.org/list/cond-mat.soft/recent">Soft Condensed Matter</a>; <a href="https://arxiv.org/list/cond-mat.stat-mech/recent">Statistical Mechanics</a>; <a href="https://arxiv.org/list/cond-mat.str-el/recent">Strongly Correlated Electrons</a>; <a href="https://arxiv.org/list/cond-mat.supr-con/recent">Superconductivity</a></p></li>
+<li class="row"><p class="rhead"><span class="code">[gr-qc]</span> <a class="name" href="https://arxiv.org/archive/gr-qc">General Relativity and Quantum Cosmology</a> <span class="nrs"><a href="https://arxiv.org/list/gr-qc/new">new</a>, <a href="https://arxiv.org/list/gr-qc/recent">recent</a>, <a href="https://arxiv.org/search/gr-qc">search</a></span></p></li>
+<li class="row"><p class="rhead"><span class="code">[hep-ex]</span> <a class="name" href="https://arxiv.org/archive/hep-ex">High Energy Physics - Experiment</a> <span class="nrs"><a href="https://arxiv.org/list/hep-ex/new">new</a>, <a href="https://arxiv.org/list/hep-ex/recent">recent</a>, <a href="https://arxiv.org/search/hep-ex">search</a></span></p></li>
+<li class="row"><p class="rhead"><span class="code">[hep-lat]</span> <a class="name" href="https://arxiv.org/archive/hep-lat">High Energy Physics - Lattice</a> <span class="nrs"><a href="https://arxiv.org/list/hep-lat/new">new</a>, <a href="https://arxiv.org/list/hep-lat/recent">recent</a>, <a href="https://arxiv.org/search/hep-lat">search</a></span></p></li>
+<li class="row"><p class="rhead"><span class="code">[hep-ph]</span> <a class="name" href="https://arxiv.org/archive/hep-ph">High Energy Physics - Phenomenology</a> <span class="nrs"><a href="https://arxiv.org/list/hep-ph/new">new</a>, <a href="https://arxiv.org/list/hep-ph/recent">recent</a>, <a href="https://arxiv.org/search/hep-ph">search</a></span></p></li>
+<li class="row"><p class="rhead"><span class="code">[hep-th]</span> <a class="name" href="https://arxiv.org/archive/hep-th">High Energy Physics - Theory</a> <span class="nrs"><a href="https://arxiv.org/list/hep-th/new">new</a>, <a href="https://arxiv.org/list/hep-th/recent">recent</a>, <a href="https://arxiv.org/search/hep-th">search</a></span></p></li>
+<li class="row"><p class="rhead"><span class="code">[math-ph]</span> <a class="name" href="https://arxiv.org/archive/math-ph">Mathematical Physics</a> <span class="nrs"><a href="https://arxiv.org/list/math-ph/new">new</a>, <a href="https://arxiv.org/list/math-ph/recent">recent</a>, <a href="https://arxiv.org/search/math-ph">search</a></span></p></li>
+<li class="row"><p class="rhead"><span class="code">[nlin]</span> <a class="name" href="https://arxiv.org/archive/nlin">Nonlinear Sciences</a> <span class="nrs"><a href="https://arxiv.org/list/nlin/new">new</a>, <a href="https://arxiv.org/list/nlin/recent">recent</a>, <a href="https://arxiv.org/search/nlin">search</a></span></p><p class="subs"><a href="https://arxiv.org/list/nlin.AO/recent">Adaptation and Self-Organizing Systems</a>; <a href="https://arxiv.org/list/nlin.CG/recent">Cellular Automata and Lattice Gases</a>; <a href="https://arxiv.org/list/nlin.CD/recent">Chaotic Dynamics</a>; <a href="https://arxiv.org/list/nlin.SI/recent">Exactly Solvable and Integrable Systems</a>; <a href="https://arxiv.org/list/nlin.PS/recent">Pattern Formation and Solitons</a></p></li>
+<li class="row"><p class="rhead"><span class="code">[nucl-ex]</span> <a class="name" href="https://arxiv.org/archive/nucl-ex">Nuclear Experiment</a> <span class="nrs"><a href="https://arxiv.org/list/nucl-ex/new">new</a>, <a href="https://arxiv.org/list/nucl-ex/recent">recent</a>, <a href="https://arxiv.org/search/nucl-ex">search</a></span></p></li>
+<li class="row"><p class="rhead"><span class="code">[nucl-th]</span> <a class="name" href="https://arxiv.org/archive/nucl-th">Nuclear Theory</a> <span class="nrs"><a href="https://arxiv.org/list/nucl-th/new">new</a>, <a href="https://arxiv.org/list/nucl-th/recent">recent</a>, <a href="https://arxiv.org/search/nucl-th">search</a></span></p></li>
+<li class="row"><p class="rhead"><span class="code">[physics]</span> <a class="name" href="https://arxiv.org/archive/physics">Physics</a> <span class="nrs"><a href="https://arxiv.org/list/physics/new">new</a>, <a href="https://arxiv.org/list/physics/recent">recent</a>, <a href="https://arxiv.org/search/physics">search</a></span></p><p class="subs"><a href="https://arxiv.org/list/physics.acc-ph/recent">Accelerator Physics</a>; <a href="https://arxiv.org/list/physics.app-ph/recent">Applied Physics</a>; <a href="https://arxiv.org/list/physics.ao-ph/recent">Atmospheric and Oceanic Physics</a>; <a href="https://arxiv.org/list/physics.atm-clus/recent">Atomic and Molecular Clusters</a>; <a href="https://arxiv.org/list/physics.atom-ph/recent">Atomic Physics</a>; <a href="https://arxiv.org/list/physics.bio-ph/recent">Biological Physics</a>; <a href="https://arxiv.org/list/physics.chem-ph/recent">Chemical Physics</a>; <a href="https://arxiv.org/list/physics.class-ph/recent">Classical Physics</a>; <a href="https://arxiv.org/list/physics.comp-ph/recent">Computational Physics</a>; <a href="https://arxiv.org/list/physics.data-an/recent">Data Analysis, Statistics and Probability</a>; <a href="https://arxiv.org/list/physics.flu-dyn/recent">Fluid Dynamics</a>; <a href="https://arxiv.org/list/physics.gen-ph/recent">General Physics</a>; <a href="https://arxiv.org/list/physics.geo-ph/recent">Geophysics</a>; <a href="https://arxiv.org/list/physics.hist-ph/recent">History and Philosophy of Physics</a>; <a href="https://arxiv.org/list/physics.ins-det/recent">Instrumentation and Detectors</a>; <a href="https://arxiv.org/list/physics.med-ph/recent">Medical Physics</a>; <a href="https://arxiv.org/list/physics.optics/recent">Optics</a>; <a href="https://arxiv.org/list/physics.soc-ph/recent">Physics and Society</a>; <a href="https://arxiv.org/list/physics.ed-ph/recent">Physics Education</a>; <a href="https://arxiv.org/list/physics.plasm-ph/recent">Plasma Physics</a>; <a href="https://arxiv.org/list/physics.pop-ph/recent">Popular Physics</a>; <a href="https://arxiv.org/list/physics.space-ph/recent">Space Physics</a></p></li>
+<li class="row"><p class="rhead"><span class="code">[quant-ph]</span> <a class="name" href="https://arxiv.org/archive/quant-ph">Quantum Physics</a> <span class="nrs"><a href="https://arxiv.org/list/quant-ph/new">new</a>, <a href="https://arxiv.org/list/quant-ph/recent">recent</a>, <a href="https://arxiv.org/search/quant-ph">search</a></span></p></li>
+</ul></section>
+</div>
+      <div class="col"><section class="group" id="g-math" aria-labelledby="h-math">
+<p class="gstamp" aria-hidden="true">[math]</p><h3 id="h-math">Mathematics</h3><ul class="rows">
+<li class="row"><p class="rhead"><span class="code">[math]</span> <a class="name" href="https://arxiv.org/archive/math">Mathematics</a> <span class="nrs"><a href="https://arxiv.org/list/math/new">new</a>, <a href="https://arxiv.org/list/math/recent">recent</a>, <a href="https://arxiv.org/search/math">search</a></span></p><p class="subs"><a href="https://arxiv.org/list/math.AG/recent">Algebraic Geometry</a>; <a href="https://arxiv.org/list/math.AT/recent">Algebraic Topology</a>; <a href="https://arxiv.org/list/math.AP/recent">Analysis of PDEs</a>; <a href="https://arxiv.org/list/math.CT/recent">Category Theory</a>; <a href="https://arxiv.org/list/math.CA/recent">Classical Analysis and ODEs</a>; <a href="https://arxiv.org/list/math.CO/recent">Combinatorics</a>; <a href="https://arxiv.org/list/math.AC/recent">Commutative Algebra</a>; <a href="https://arxiv.org/list/math.CV/recent">Complex Variables</a>; <a href="https://arxiv.org/list/math.DG/recent">Differential Geometry</a>; <a href="https://arxiv.org/list/math.DS/recent">Dynamical Systems</a>; <a href="https://arxiv.org/list/math.FA/recent">Functional Analysis</a>; <a href="https://arxiv.org/list/math.GM/recent">General Mathematics</a>; <a href="https://arxiv.org/list/math.GN/recent">General Topology</a>; <a href="https://arxiv.org/list/math.GT/recent">Geometric Topology</a>; <a href="https://arxiv.org/list/math.GR/recent">Group Theory</a>; <a href="https://arxiv.org/list/math.HO/recent">History and Overview</a>; <a href="https://arxiv.org/list/math.IT/recent">Information Theory</a>; <a href="https://arxiv.org/list/math.KT/recent">K-Theory and Homology</a>; <a href="https://arxiv.org/list/math.LO/recent">Logic</a>; <a href="https://arxiv.org/list/math.MP/recent">Mathematical Physics</a>; <a href="https://arxiv.org/list/math.MG/recent">Metric Geometry</a>; <a href="https://arxiv.org/list/math.NT/recent">Number Theory</a>; <a href="https://arxiv.org/list/math.NA/recent">Numerical Analysis</a>; <a href="https://arxiv.org/list/math.OA/recent">Operator Algebras</a>; <a href="https://arxiv.org/list/math.OC/recent">Optimization and Control</a>; <a href="https://arxiv.org/list/math.PR/recent">Probability</a>; <a href="https://arxiv.org/list/math.QA/recent">Quantum Algebra</a>; <a href="https://arxiv.org/list/math.RT/recent">Representation Theory</a>; <a href="https://arxiv.org/list/math.RA/recent">Rings and Algebras</a>; <a href="https://arxiv.org/list/math.SP/recent">Spectral Theory</a>; <a href="https://arxiv.org/list/math.ST/recent">Statistics Theory</a>; <a href="https://arxiv.org/list/math.SG/recent">Symplectic Geometry</a></p></li>
+</ul></section>
+<section class="group" id="g-cs" aria-labelledby="h-cs">
+<p class="gstamp" aria-hidden="true">[cs]</p><h3 id="h-cs">Computer Science</h3><ul class="rows">
+<li class="row"><p class="rhead"><span class="code">[CoRR]</span> <a class="name" href="https://info.arxiv.org/help/cs/index.html">Computing Research Repository</a> <span class="nrs"><a href="https://arxiv.org/list/cs/new">new</a>, <a href="https://arxiv.org/list/cs/recent">recent</a>, <a href="https://arxiv.org/search/cs">search</a></span></p><p class="subs"><a href="https://arxiv.org/list/cs.AI/recent">Artificial Intelligence</a>; <a href="https://arxiv.org/list/cs.CL/recent">Computation and Language</a>; <a href="https://arxiv.org/list/cs.CC/recent">Computational Complexity</a>; <a href="https://arxiv.org/list/cs.CE/recent">Computational Engineering, Finance, and Science</a>; <a href="https://arxiv.org/list/cs.CG/recent">Computational Geometry</a>; <a href="https://arxiv.org/list/cs.GT/recent">Computer Science and Game Theory</a>; <a href="https://arxiv.org/list/cs.CV/recent">Computer Vision and Pattern Recognition</a>; <a href="https://arxiv.org/list/cs.CY/recent">Computers and Society</a>; <a href="https://arxiv.org/list/cs.CR/recent">Cryptography and Security</a>; <a href="https://arxiv.org/list/cs.DS/recent">Data Structures and Algorithms</a>; <a href="https://arxiv.org/list/cs.DB/recent">Databases</a>; <a href="https://arxiv.org/list/cs.DL/recent">Digital Libraries</a>; <a href="https://arxiv.org/list/cs.DM/recent">Discrete Mathematics</a>; <a href="https://arxiv.org/list/cs.DC/recent">Distributed, Parallel, and Cluster Computing</a>; <a href="https://arxiv.org/list/cs.ET/recent">Emerging Technologies</a>; <a href="https://arxiv.org/list/cs.FL/recent">Formal Languages and Automata Theory</a>; <a href="https://arxiv.org/list/cs.GL/recent">General Literature</a>; <a href="https://arxiv.org/list/cs.GR/recent">Graphics</a>; <a href="https://arxiv.org/list/cs.AR/recent">Hardware Architecture</a>; <a href="https://arxiv.org/list/cs.HC/recent">Human-Computer Interaction</a>; <a href="https://arxiv.org/list/cs.IR/recent">Information Retrieval</a>; <a href="https://arxiv.org/list/cs.IT/recent">Information Theory</a>; <a href="https://arxiv.org/list/cs.LO/recent">Logic in Computer Science</a>; <a href="https://arxiv.org/list/cs.LG/recent">Machine Learning</a>; <a href="https://arxiv.org/list/cs.MS/recent">Mathematical Software</a>; <a href="https://arxiv.org/list/cs.MA/recent">Multiagent Systems</a>; <a href="https://arxiv.org/list/cs.MM/recent">Multimedia</a>; <a href="https://arxiv.org/list/cs.NI/recent">Networking and Internet Architecture</a>; <a href="https://arxiv.org/list/cs.NE/recent">Neural and Evolutionary Computing</a>; <a href="https://arxiv.org/list/cs.NA/recent">Numerical Analysis</a>; <a href="https://arxiv.org/list/cs.OS/recent">Operating Systems</a>; <a href="https://arxiv.org/list/cs.OH/recent">Other Computer Science</a>; <a href="https://arxiv.org/list/cs.PF/recent">Performance</a>; <a href="https://arxiv.org/list/cs.PL/recent">Programming Languages</a>; <a href="https://arxiv.org/list/cs.RO/recent">Robotics</a>; <a href="https://arxiv.org/list/cs.SI/recent">Social and Information Networks</a>; <a href="https://arxiv.org/list/cs.SE/recent">Software Engineering</a>; <a href="https://arxiv.org/list/cs.SD/recent">Sound</a>; <a href="https://arxiv.org/list/cs.SC/recent">Symbolic Computation</a>; <a href="https://arxiv.org/list/cs.SY/recent">Systems and Control</a></p></li>
+</ul></section>
+<section class="group" id="g-q-bio" aria-labelledby="h-q-bio">
+<p class="gstamp" aria-hidden="true">[q-bio]</p><h3 id="h-q-bio">Quantitative Biology</h3><ul class="rows">
+<li class="row"><p class="rhead"><span class="code">[q-bio]</span> <a class="name" href="https://arxiv.org/archive/q-bio">Quantitative Biology</a> <span class="nrs"><a href="https://arxiv.org/list/q-bio/new">new</a>, <a href="https://arxiv.org/list/q-bio/recent">recent</a>, <a href="https://arxiv.org/search/q-bio">search</a></span></p><p class="subs"><a href="https://arxiv.org/list/q-bio.BM/recent">Biomolecules</a>; <a href="https://arxiv.org/list/q-bio.CB/recent">Cell Behavior</a>; <a href="https://arxiv.org/list/q-bio.GN/recent">Genomics</a>; <a href="https://arxiv.org/list/q-bio.MN/recent">Molecular Networks</a>; <a href="https://arxiv.org/list/q-bio.NC/recent">Neurons and Cognition</a>; <a href="https://arxiv.org/list/q-bio.OT/recent">Other Quantitative Biology</a>; <a href="https://arxiv.org/list/q-bio.PE/recent">Populations and Evolution</a>; <a href="https://arxiv.org/list/q-bio.QM/recent">Quantitative Methods</a>; <a href="https://arxiv.org/list/q-bio.SC/recent">Subcellular Processes</a>; <a href="https://arxiv.org/list/q-bio.TO/recent">Tissues and Organs</a></p></li>
+</ul></section>
+<section class="group" id="g-q-fin" aria-labelledby="h-q-fin">
+<p class="gstamp" aria-hidden="true">[q-fin]</p><h3 id="h-q-fin">Quantitative Finance</h3><ul class="rows">
+<li class="row"><p class="rhead"><span class="code">[q-fin]</span> <a class="name" href="https://arxiv.org/archive/q-fin">Quantitative Finance</a> <span class="nrs"><a href="https://arxiv.org/list/q-fin/new">new</a>, <a href="https://arxiv.org/list/q-fin/recent">recent</a>, <a href="https://arxiv.org/search/q-fin">search</a></span></p><p class="subs"><a href="https://arxiv.org/list/q-fin.CP/recent">Computational Finance</a>; <a href="https://arxiv.org/list/q-fin.EC/recent">Economics</a>; <a href="https://arxiv.org/list/q-fin.GN/recent">General Finance</a>; <a href="https://arxiv.org/list/q-fin.MF/recent">Mathematical Finance</a>; <a href="https://arxiv.org/list/q-fin.PM/recent">Portfolio Management</a>; <a href="https://arxiv.org/list/q-fin.PR/recent">Pricing of Securities</a>; <a href="https://arxiv.org/list/q-fin.RM/recent">Risk Management</a>; <a href="https://arxiv.org/list/q-fin.ST/recent">Statistical Finance</a>; <a href="https://arxiv.org/list/q-fin.TR/recent">Trading and Market Microstructure</a></p></li>
+</ul></section>
+<section class="group" id="g-stat" aria-labelledby="h-stat">
+<p class="gstamp" aria-hidden="true">[stat]</p><h3 id="h-stat">Statistics</h3><ul class="rows">
+<li class="row"><p class="rhead"><span class="code">[stat]</span> <a class="name" href="https://arxiv.org/archive/stat">Statistics</a> <span class="nrs"><a href="https://arxiv.org/list/stat/new">new</a>, <a href="https://arxiv.org/list/stat/recent">recent</a>, <a href="https://arxiv.org/search/stat">search</a></span></p><p class="subs"><a href="https://arxiv.org/list/stat.AP/recent">Applications</a>; <a href="https://arxiv.org/list/stat.CO/recent">Computation</a>; <a href="https://arxiv.org/list/stat.ML/recent">Machine Learning</a>; <a href="https://arxiv.org/list/stat.ME/recent">Methodology</a>; <a href="https://arxiv.org/list/stat.OT/recent">Other Statistics</a>; <a href="https://arxiv.org/list/stat.TH/recent">Statistics Theory</a></p></li>
+</ul></section>
+<section class="group" id="g-eess" aria-labelledby="h-eess">
+<p class="gstamp" aria-hidden="true">[eess]</p><h3 id="h-eess">Electrical Engineering and Systems Science</h3><ul class="rows">
+<li class="row"><p class="rhead"><span class="code">[eess]</span> <a class="name" href="https://arxiv.org/archive/eess">Electrical Engineering and Systems Science</a> <span class="nrs"><a href="https://arxiv.org/list/eess/new">new</a>, <a href="https://arxiv.org/list/eess/recent">recent</a>, <a href="https://arxiv.org/search/eess">search</a></span></p><p class="subs"><a href="https://arxiv.org/list/eess.AS/recent">Audio and Speech Processing</a>; <a href="https://arxiv.org/list/eess.IV/recent">Image and Video Processing</a>; <a href="https://arxiv.org/list/eess.SP/recent">Signal Processing</a>; <a href="https://arxiv.org/list/eess.SY/recent">Systems and Control</a></p></li>
+</ul></section>
+<section class="group" id="g-econ" aria-labelledby="h-econ">
+<p class="gstamp" aria-hidden="true">[econ]</p><h3 id="h-econ">Economics</h3><ul class="rows">
+<li class="row"><p class="rhead"><span class="code">[econ]</span> <a class="name" href="https://arxiv.org/archive/econ">Economics</a> <span class="nrs"><a href="https://arxiv.org/list/econ/new">new</a>, <a href="https://arxiv.org/list/econ/recent">recent</a>, <a href="https://arxiv.org/search/econ">search</a></span></p><p class="subs"><a href="https://arxiv.org/list/econ.EM/recent">Econometrics</a>; <a href="https://arxiv.org/list/econ.GN/recent">General Economics</a>; <a href="https://arxiv.org/list/econ.TH/recent">Theoretical Economics</a></p></li>
+</ul></section></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHEN: pending, then given -->
+<section class="beat wrap" id="when" aria-labelledby="h-when">
+  <div class="margin"><p class="stamp" aria-hidden="true">arXiv:YYMM.<span class="blank">NNNNN</span></p></div>
+  <div class="when">
+    <h2 id="h-when">Until it has a number, nobody can cite it.</h2>
+    <p class="say">New papers are announced Sunday to Thursday at 20:00 Eastern time. The number is given then, as part of the announcement, and not before.</p>
+    <div class="week" role="list" aria-label="Announcement week, Eastern US time">
+      <div class="day" role="listitem"><b>Sunday</b><small>received Thu 14:00 to Fri 14:00</small><p class="stamp">given <span class="given">20:00</span></p></div>
+      <div class="day" role="listitem"><b>Monday</b><small>received Fri 14:00 to Mon 14:00</small><p class="stamp">given <span class="given">20:00</span></p></div>
+      <div class="day" role="listitem"><b>Tuesday</b><small>received Mon 14:00 to Tue 14:00</small><p class="stamp">given <span class="given">20:00</span></p></div>
+      <div class="day" role="listitem"><b>Wednesday</b><small>received Tue 14:00 to Wed 14:00</small><p class="stamp">given <span class="given">20:00</span></p></div>
+      <div class="day" role="listitem"><b>Thursday</b><small>received Wed 14:00 to Thu 14:00</small><p class="stamp">given <span class="given">20:00</span></p></div>
+      <div class="day off" role="listitem"><b>Friday</b><span class="none">no announcement</span></div>
+      <div class="day off" role="listitem"><b>Saturday</b><span class="none">no announcement</span></div>
+    </div>
+    <p class="fine">Mailed to subscribers that night or the next morning. Quality checks can take one to four days. Holidays and deferred mailings are listed on the <a href="https://status.arxiv.org/">status page</a> and in the <a href="https://info.arxiv.org/help/availability.html">announcement schedule</a>.</p>
+  </div>
+</section>
+
+<!-- PEAK: the stamp turns and becomes the axis -->
+<section class="peak" aria-labelledby="h-count">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-count">The number counts.</h2>
+      <p class="say" style="max-width:40rem;margin:0">The digits after the point are a paper’s place in its month. One bar for every month since arXiv began; in January 2015 the count needed a fifth digit.</p>
+    </div>
+  </div>
+  <div class="chart">
+    <svg class="bars" viewBox="0 0 1440 420" role="img" aria-labelledby="chart-t" preserveAspectRatio="none"><title id="chart-t">Submissions to arXiv each month, July 1991 to December 2026: from 2 and 28 in 1991 to a record 42,152 in October 2026.</title>
+<rect x="40.00" y="413.00" width="2.30" height="1.00"><title>1991-07: 2</title></rect>
+<rect x="43.19" y="413.00" width="2.30" height="1.00"><title>1991-08: 28</title></rect>
+<rect x="46.38" y="413.00" width="2.30" height="1.00"><title>1991-09: 58</title></rect>
+<rect x="49.58" y="413.00" width="2.30" height="1.00"><title>1991-10: 76</title></rect>
+<rect x="52.77" y="413.00" width="2.30" height="1.00"><title>1991-11: 64</title></rect>
+<rect x="55.96" y="413.00" width="2.30" height="1.00"><title>1991-12: 78</title></rect>
+<rect x="59.15" y="412.21" width="2.30" height="1.79"><title>1992-01: 193</title></rect>
+<rect x="62.35" y="412.76" width="2.30" height="1.24"><title>1992-02: 134</title></rect>
+<rect x="65.54" y="412.89" width="2.30" height="1.11"><title>1992-03: 120</title></rect>
+<rect x="68.73" y="411.92" width="2.30" height="2.08"><title>1992-04: 225</title></rect>
+<rect x="71.92" y="411.81" width="2.30" height="2.19"><title>1992-05: 237</title></rect>
+<rect x="75.12" y="411.81" width="2.30" height="2.19"><title>1992-06: 237</title></rect>
+<rect x="78.31" y="411.26" width="2.30" height="2.74"><title>1992-07: 296</title></rect>
+<rect x="81.50" y="411.90" width="2.30" height="2.10"><title>1992-08: 227</title></rect>
+<rect x="84.69" y="410.89" width="2.30" height="3.11"><title>1992-09: 336</title></rect>
+<rect x="87.89" y="410.29" width="2.30" height="3.71"><title>1992-10: 401</title></rect>
+<rect x="91.08" y="409.81" width="2.30" height="4.19"><title>1992-11: 453</title></rect>
+<rect x="94.27" y="410.26" width="2.30" height="3.74"><title>1992-12: 404</title></rect>
+<rect x="97.46" y="410.30" width="2.30" height="3.70"><title>1993-01: 400</title></rect>
+<rect x="100.66" y="410.04" width="2.30" height="3.96"><title>1993-02: 428</title></rect>
+<rect x="103.85" y="409.34" width="2.30" height="4.66"><title>1993-03: 504</title></rect>
+<rect x="107.04" y="409.33" width="2.30" height="4.67"><title>1993-04: 505</title></rect>
+<rect x="110.23" y="409.02" width="2.30" height="4.98"><title>1993-05: 538</title></rect>
+<rect x="113.43" y="409.04" width="2.30" height="4.96"><title>1993-06: 536</title></rect>
+<rect x="116.62" y="408.05" width="2.30" height="5.95"><title>1993-07: 643</title></rect>
+<rect x="119.81" y="408.99" width="2.30" height="5.01"><title>1993-08: 541</title></rect>
+<rect x="123.00" y="409.21" width="2.30" height="4.79"><title>1993-09: 518</title></rect>
+<rect x="126.20" y="407.73" width="2.30" height="6.27"><title>1993-10: 678</title></rect>
+<rect x="129.39" y="407.39" width="2.30" height="6.61"><title>1993-11: 714</title></rect>
+<rect x="132.58" y="407.17" width="2.30" height="6.83"><title>1993-12: 738</title></rect>
+<rect x="135.77" y="408.36" width="2.30" height="5.64"><title>1994-01: 610</title></rect>
+<rect x="138.97" y="407.96" width="2.30" height="6.04"><title>1994-02: 653</title></rect>
+<rect x="142.16" y="407.03" width="2.30" height="6.97"><title>1994-03: 753</title></rect>
+<rect x="145.35" y="407.17" width="2.30" height="6.83"><title>1994-04: 738</title></rect>
+<rect x="148.54" y="406.22" width="2.30" height="7.78"><title>1994-05: 841</title></rect>
+<rect x="151.74" y="405.78" width="2.30" height="8.22"><title>1994-06: 888</title></rect>
+<rect x="154.93" y="406.02" width="2.30" height="7.98"><title>1994-07: 863</title></rect>
+<rect x="158.12" y="406.91" width="2.30" height="7.09"><title>1994-08: 766</title></rect>
+<rect x="161.31" y="405.82" width="2.30" height="8.18"><title>1994-09: 884</title></rect>
+<rect x="164.51" y="405.38" width="2.30" height="8.62"><title>1994-10: 932</title></rect>
+<rect x="167.70" y="403.69" width="2.30" height="10.31"><title>1994-11: 1,114</title></rect>
+<rect x="170.89" y="404.24" width="2.30" height="9.76"><title>1994-12: 1,055</title></rect>
+<rect x="174.08" y="405.37" width="2.30" height="8.63"><title>1995-01: 933</title></rect>
+<rect x="177.28" y="404.96" width="2.30" height="9.04"><title>1995-02: 977</title></rect>
+<rect x="180.47" y="403.19" width="2.30" height="10.81"><title>1995-03: 1,168</title></rect>
+<rect x="183.66" y="405.55" width="2.30" height="8.45"><title>1995-04: 913</title></rect>
+<rect x="186.85" y="403.73" width="2.30" height="10.27"><title>1995-05: 1,110</title></rect>
+<rect x="190.05" y="402.94" width="2.30" height="11.06"><title>1995-06: 1,195</title></rect>
+<rect x="193.24" y="404.59" width="2.30" height="9.41"><title>1995-07: 1,017</title></rect>
+<rect x="196.43" y="404.47" width="2.30" height="9.53"><title>1995-08: 1,030</title></rect>
+<rect x="199.62" y="403.52" width="2.30" height="10.48"><title>1995-09: 1,133</title></rect>
+<rect x="202.82" y="402.63" width="2.30" height="11.37"><title>1995-10: 1,229</title></rect>
+<rect x="206.01" y="403.25" width="2.30" height="10.75"><title>1995-11: 1,162</title></rect>
+<rect x="209.20" y="403.39" width="2.30" height="10.61"><title>1995-12: 1,147</title></rect>
+<rect x="212.39" y="404.28" width="2.30" height="9.72"><title>1996-01: 1,051</title></rect>
+<rect x="215.59" y="404.04" width="2.30" height="9.96"><title>1996-02: 1,076</title></rect>
+<rect x="218.78" y="403.18" width="2.30" height="10.82"><title>1996-03: 1,169</title></rect>
+<rect x="221.97" y="402.71" width="2.30" height="11.29"><title>1996-04: 1,220</title></rect>
+<rect x="225.16" y="401.44" width="2.30" height="12.56"><title>1996-05: 1,358</title></rect>
+<rect x="228.36" y="401.87" width="2.30" height="12.13"><title>1996-06: 1,311</title></rect>
+<rect x="231.55" y="400.82" width="2.30" height="13.18"><title>1996-07: 1,424</title></rect>
+<rect x="234.74" y="401.10" width="2.30" height="12.90"><title>1996-08: 1,394</title></rect>
+<rect x="237.93" y="400.36" width="2.30" height="13.64"><title>1996-09: 1,474</title></rect>
+<rect x="241.13" y="399.94" width="2.30" height="14.06"><title>1996-10: 1,520</title></rect>
+<rect x="244.32" y="401.03" width="2.30" height="12.97"><title>1996-11: 1,402</title></rect>
+<rect x="247.51" y="400.43" width="2.30" height="13.57"><title>1996-12: 1,467</title></rect>
+<rect x="250.70" y="401.90" width="2.30" height="12.10"><title>1997-01: 1,308</title></rect>
+<rect x="253.90" y="401.40" width="2.30" height="12.60"><title>1997-02: 1,362</title></rect>
+<rect x="257.09" y="400.95" width="2.30" height="13.05"><title>1997-03: 1,411</title></rect>
+<rect x="260.28" y="400.42" width="2.30" height="13.58"><title>1997-04: 1,468</title></rect>
+<rect x="263.47" y="399.37" width="2.30" height="14.63"><title>1997-05: 1,581</title></rect>
+<rect x="266.67" y="398.19" width="2.30" height="15.81"><title>1997-06: 1,709</title></rect>
+<rect x="269.86" y="397.31" width="2.30" height="16.69"><title>1997-07: 1,804</title></rect>
+<rect x="273.05" y="400.81" width="2.30" height="13.19"><title>1997-08: 1,426</title></rect>
+<rect x="276.24" y="396.59" width="2.30" height="17.41"><title>1997-09: 1,882</title></rect>
+<rect x="279.44" y="395.43" width="2.30" height="18.57"><title>1997-10: 2,007</title></rect>
+<rect x="282.63" y="398.11" width="2.30" height="15.89"><title>1997-11: 1,717</title></rect>
+<rect x="285.82" y="395.97" width="2.30" height="18.03"><title>1997-12: 1,949</title></rect>
+<rect x="289.01" y="398.06" width="2.30" height="15.94"><title>1998-01: 1,723</title></rect>
+<rect x="292.21" y="398.57" width="2.30" height="15.43"><title>1998-02: 1,668</title></rect>
+<rect x="295.40" y="396.32" width="2.30" height="17.68"><title>1998-03: 1,911</title></rect>
+<rect x="298.59" y="397.84" width="2.30" height="16.16"><title>1998-04: 1,747</title></rect>
+<rect x="301.78" y="396.25" width="2.30" height="17.75"><title>1998-05: 1,918</title></rect>
+<rect x="304.98" y="394.67" width="2.30" height="19.33"><title>1998-06: 2,089</title></rect>
+<rect x="308.17" y="394.56" width="2.30" height="19.44"><title>1998-07: 2,101</title></rect>
+<rect x="311.36" y="397.11" width="2.30" height="16.89"><title>1998-08: 1,826</title></rect>
+<rect x="314.55" y="391.67" width="2.30" height="22.33"><title>1998-09: 2,414</title></rect>
+<rect x="317.75" y="392.44" width="2.30" height="21.56"><title>1998-10: 2,330</title></rect>
+<rect x="320.94" y="393.26" width="2.30" height="20.74"><title>1998-11: 2,242</title></rect>
+<rect x="324.13" y="393.62" width="2.30" height="20.38"><title>1998-12: 2,203</title></rect>
+<rect x="327.32" y="396.88" width="2.30" height="17.12"><title>1999-01: 1,850</title></rect>
+<rect x="330.52" y="396.24" width="2.30" height="17.76"><title>1999-02: 1,919</title></rect>
+<rect x="333.71" y="391.85" width="2.30" height="22.15"><title>1999-03: 2,394</title></rect>
+<rect x="336.90" y="394.05" width="2.30" height="19.95"><title>1999-04: 2,156</title></rect>
+<rect x="340.09" y="393.45" width="2.30" height="20.55"><title>1999-05: 2,221</title></rect>
+<rect x="343.29" y="391.54" width="2.30" height="22.46"><title>1999-06: 2,427</title></rect>
+<rect x="346.48" y="391.67" width="2.30" height="22.33"><title>1999-07: 2,414</title></rect>
+<rect x="349.67" y="394.21" width="2.30" height="19.79"><title>1999-08: 2,139</title></rect>
+<rect x="352.86" y="390.85" width="2.30" height="23.15"><title>1999-09: 2,502</title></rect>
+<rect x="356.06" y="390.21" width="2.30" height="23.79"><title>1999-10: 2,571</title></rect>
+<rect x="359.25" y="390.70" width="2.30" height="23.30"><title>1999-11: 2,518</title></rect>
+<rect x="362.44" y="390.01" width="2.30" height="23.99"><title>1999-12: 2,593</title></rect>
+<rect x="365.63" y="392.12" width="2.30" height="21.88"><title>2000-01: 2,365</title></rect>
+<rect x="368.83" y="392.11" width="2.30" height="21.89"><title>2000-02: 2,366</title></rect>
+<rect x="372.02" y="389.94" width="2.30" height="24.06"><title>2000-03: 2,600</title></rect>
+<rect x="375.21" y="394.78" width="2.30" height="19.22"><title>2000-04: 2,077</title></rect>
+<rect x="378.40" y="388.77" width="2.30" height="25.23"><title>2000-05: 2,727</title></rect>
+<rect x="381.60" y="391.43" width="2.30" height="22.57"><title>2000-06: 2,439</title></rect>
+<rect x="384.79" y="391.23" width="2.30" height="22.77"><title>2000-07: 2,461</title></rect>
+<rect x="387.98" y="389.82" width="2.30" height="24.18"><title>2000-08: 2,613</title></rect>
+<rect x="391.17" y="390.67" width="2.30" height="23.33"><title>2000-09: 2,522</title></rect>
+<rect x="394.37" y="387.05" width="2.30" height="26.95"><title>2000-10: 2,913</title></rect>
+<rect x="397.56" y="387.50" width="2.30" height="26.50"><title>2000-11: 2,864</title></rect>
+<rect x="400.75" y="389.44" width="2.30" height="24.56"><title>2000-12: 2,654</title></rect>
+<rect x="403.94" y="390.03" width="2.30" height="23.97"><title>2001-01: 2,591</title></rect>
+<rect x="407.14" y="391.53" width="2.30" height="22.47"><title>2001-02: 2,429</title></rect>
+<rect x="410.33" y="388.90" width="2.30" height="25.10"><title>2001-03: 2,713</title></rect>
+<rect x="413.52" y="389.89" width="2.30" height="24.11"><title>2001-04: 2,606</title></rect>
+<rect x="416.71" y="387.06" width="2.30" height="26.94"><title>2001-05: 2,912</title></rect>
+<rect x="419.91" y="387.44" width="2.30" height="26.56"><title>2001-06: 2,871</title></rect>
+<rect x="423.10" y="388.46" width="2.30" height="25.54"><title>2001-07: 2,760</title></rect>
+<rect x="426.29" y="391.59" width="2.30" height="22.41"><title>2001-08: 2,422</title></rect>
+<rect x="429.48" y="390.43" width="2.30" height="23.57"><title>2001-09: 2,548</title></rect>
+<rect x="432.68" y="382.51" width="2.30" height="31.49"><title>2001-10: 3,404</title></rect>
+<rect x="435.87" y="384.02" width="2.30" height="29.98"><title>2001-11: 3,240</title></rect>
+<rect x="439.06" y="388.85" width="2.30" height="25.15"><title>2001-12: 2,718</title></rect>
+<rect x="442.25" y="388.87" width="2.30" height="25.13"><title>2002-01: 2,716</title></rect>
+<rect x="445.45" y="390.25" width="2.30" height="23.75"><title>2002-02: 2,567</title></rect>
+<rect x="448.64" y="389.33" width="2.30" height="24.67"><title>2002-03: 2,666</title></rect>
+<rect x="451.83" y="387.60" width="2.30" height="26.40"><title>2002-04: 2,853</title></rect>
+<rect x="455.02" y="385.42" width="2.30" height="28.58"><title>2002-05: 3,089</title></rect>
+<rect x="458.22" y="389.07" width="2.30" height="24.93"><title>2002-06: 2,695</title></rect>
+<rect x="461.41" y="383.75" width="2.30" height="30.25"><title>2002-07: 3,269</title></rect>
+<rect x="464.60" y="388.79" width="2.30" height="25.21"><title>2002-08: 2,725</title></rect>
+<rect x="467.79" y="383.34" width="2.30" height="30.66"><title>2002-09: 3,314</title></rect>
+<rect x="470.99" y="381.33" width="2.30" height="32.67"><title>2002-10: 3,531</title></rect>
+<rect x="474.18" y="382.17" width="2.30" height="31.83"><title>2002-11: 3,440</title></rect>
+<rect x="477.37" y="383.87" width="2.30" height="30.13"><title>2002-12: 3,256</title></rect>
+<rect x="480.56" y="386.93" width="2.30" height="27.07"><title>2003-01: 2,926</title></rect>
+<rect x="483.76" y="387.34" width="2.30" height="26.66"><title>2003-02: 2,881</title></rect>
+<rect x="486.95" y="386.08" width="2.30" height="27.92"><title>2003-03: 3,018</title></rect>
+<rect x="490.14" y="385.30" width="2.30" height="28.70"><title>2003-04: 3,102</title></rect>
+<rect x="493.33" y="383.77" width="2.30" height="30.23"><title>2003-05: 3,267</title></rect>
+<rect x="496.53" y="381.96" width="2.30" height="32.04"><title>2003-06: 3,463</title></rect>
+<rect x="499.72" y="382.38" width="2.30" height="31.62"><title>2003-07: 3,418</title></rect>
+<rect x="502.91" y="388.64" width="2.30" height="25.36"><title>2003-08: 2,741</title></rect>
+<rect x="506.10" y="379.33" width="2.30" height="34.67"><title>2003-09: 3,747</title></rect>
+<rect x="509.30" y="378.46" width="2.30" height="35.54"><title>2003-10: 3,841</title></rect>
+<rect x="512.49" y="383.01" width="2.30" height="30.99"><title>2003-11: 3,349</title></rect>
+<rect x="515.68" y="380.13" width="2.30" height="33.87"><title>2003-12: 3,661</title></rect>
+<rect x="518.87" y="385.59" width="2.30" height="28.41"><title>2004-01: 3,071</title></rect>
+<rect x="522.07" y="383.68" width="2.30" height="30.32"><title>2004-02: 3,277</title></rect>
+<rect x="525.26" y="380.66" width="2.30" height="33.34"><title>2004-03: 3,603</title></rect>
+<rect x="528.45" y="382.83" width="2.30" height="31.17"><title>2004-04: 3,369</title></rect>
+<rect x="531.64" y="381.13" width="2.30" height="32.87"><title>2004-05: 3,553</title></rect>
+<rect x="534.84" y="379.67" width="2.30" height="34.33"><title>2004-06: 3,710</title></rect>
+<rect x="538.03" y="379.96" width="2.30" height="34.04"><title>2004-07: 3,679</title></rect>
+<rect x="541.22" y="383.52" width="2.30" height="30.48"><title>2004-08: 3,294</title></rect>
+<rect x="544.41" y="377.56" width="2.30" height="36.44"><title>2004-09: 3,939</title></rect>
+<rect x="547.61" y="376.20" width="2.30" height="37.80"><title>2004-10: 4,086</title></rect>
+<rect x="550.80" y="375.58" width="2.30" height="38.42"><title>2004-11: 4,152</title></rect>
+<rect x="553.99" y="377.05" width="2.30" height="36.95"><title>2004-12: 3,994</title></rect>
+<rect x="557.18" y="381.68" width="2.30" height="32.32"><title>2005-01: 3,493</title></rect>
+<rect x="560.38" y="383.93" width="2.30" height="30.07"><title>2005-02: 3,250</title></rect>
+<rect x="563.57" y="378.09" width="2.30" height="35.91"><title>2005-03: 3,881</title></rect>
+<rect x="566.76" y="379.83" width="2.30" height="34.17"><title>2005-04: 3,693</title></rect>
+<rect x="569.95" y="379.04" width="2.30" height="34.96"><title>2005-05: 3,779</title></rect>
+<rect x="573.15" y="377.14" width="2.30" height="36.86"><title>2005-06: 3,984</title></rect>
+<rect x="576.34" y="378.48" width="2.30" height="35.52"><title>2005-07: 3,839</title></rect>
+<rect x="579.53" y="379.07" width="2.30" height="34.93"><title>2005-08: 3,775</title></rect>
+<rect x="582.72" y="373.80" width="2.30" height="40.20"><title>2005-09: 4,345</title></rect>
+<rect x="585.92" y="372.93" width="2.30" height="41.07"><title>2005-10: 4,439</title></rect>
+<rect x="589.11" y="374.27" width="2.30" height="39.73"><title>2005-11: 4,294</title></rect>
+<rect x="592.30" y="376.22" width="2.30" height="37.78"><title>2005-12: 4,083</title></rect>
+<rect x="595.49" y="378.30" width="2.30" height="35.70"><title>2006-01: 3,858</title></rect>
+<rect x="598.69" y="381.43" width="2.30" height="32.57"><title>2006-02: 3,520</title></rect>
+<rect x="601.88" y="375.02" width="2.30" height="38.98"><title>2006-03: 4,213</title></rect>
+<rect x="605.07" y="381.86" width="2.30" height="32.14"><title>2006-04: 3,474</title></rect>
+<rect x="608.26" y="375.10" width="2.30" height="38.90"><title>2006-05: 4,204</title></rect>
+<rect x="611.46" y="375.71" width="2.30" height="38.29"><title>2006-06: 4,139</title></rect>
+<rect x="614.65" y="375.17" width="2.30" height="38.83"><title>2006-07: 4,197</title></rect>
+<rect x="617.84" y="376.40" width="2.30" height="37.60"><title>2006-08: 4,064</title></rect>
+<rect x="621.03" y="374.45" width="2.30" height="39.55"><title>2006-09: 4,275</title></rect>
+<rect x="624.23" y="366.51" width="2.30" height="47.49"><title>2006-10: 5,133</title></rect>
+<rect x="627.42" y="369.09" width="2.30" height="44.91"><title>2006-11: 4,854</title></rect>
+<rect x="630.61" y="374.25" width="2.30" height="39.75"><title>2006-12: 4,296</title></rect>
+<rect x="633.80" y="370.95" width="2.30" height="43.05"><title>2007-01: 4,653</title></rect>
+<rect x="637.00" y="375.47" width="2.30" height="38.53"><title>2007-02: 4,164</title></rect>
+<rect x="640.19" y="372.43" width="2.30" height="41.57"><title>2007-03: 4,493</title></rect>
+<rect x="643.38" y="376.96" width="2.30" height="37.04"><title>2007-04: 4,003</title></rect>
+<rect x="646.57" y="370.66" width="2.30" height="43.34"><title>2007-05: 4,684</title></rect>
+<rect x="649.77" y="372.51" width="2.30" height="41.49"><title>2007-06: 4,484</title></rect>
+<rect x="652.96" y="370.69" width="2.30" height="43.31"><title>2007-07: 4,681</title></rect>
+<rect x="656.15" y="373.16" width="2.30" height="40.84"><title>2007-08: 4,414</title></rect>
+<rect x="659.34" y="370.68" width="2.30" height="43.32"><title>2007-09: 4,682</title></rect>
+<rect x="662.54" y="359.00" width="2.30" height="55.00"><title>2007-10: 5,945</title></rect>
+<rect x="665.73" y="367.47" width="2.30" height="46.53"><title>2007-11: 5,029</title></rect>
+<rect x="668.92" y="373.23" width="2.30" height="40.77"><title>2007-12: 4,406</title></rect>
+<rect x="672.11" y="368.02" width="2.30" height="45.98"><title>2008-01: 4,970</title></rect>
+<rect x="675.31" y="372.71" width="2.30" height="41.29"><title>2008-02: 4,463</title></rect>
+<rect x="678.50" y="372.19" width="2.30" height="41.81"><title>2008-03: 4,519</title></rect>
+<rect x="681.69" y="368.68" width="2.30" height="45.32"><title>2008-04: 4,898</title></rect>
+<rect x="684.88" y="369.26" width="2.30" height="44.74"><title>2008-05: 4,836</title></rect>
+<rect x="688.08" y="367.92" width="2.30" height="46.08"><title>2008-06: 4,980</title></rect>
+<rect x="691.27" y="366.45" width="2.30" height="47.55"><title>2008-07: 5,139</title></rect>
+<rect x="694.46" y="375.51" width="2.30" height="38.49"><title>2008-08: 4,160</title></rect>
+<rect x="697.65" y="365.08" width="2.30" height="48.92"><title>2008-09: 5,287</title></rect>
+<rect x="700.85" y="360.59" width="2.30" height="53.41"><title>2008-10: 5,773</title></rect>
+<rect x="704.04" y="369.83" width="2.30" height="44.17"><title>2008-11: 4,774</title></rect>
+<rect x="707.23" y="366.67" width="2.30" height="47.33"><title>2008-12: 5,116</title></rect>
+<rect x="710.42" y="367.97" width="2.30" height="46.03"><title>2009-01: 4,975</title></rect>
+<rect x="713.62" y="368.64" width="2.30" height="45.36"><title>2009-02: 4,903</title></rect>
+<rect x="716.81" y="362.68" width="2.30" height="51.32"><title>2009-03: 5,547</title></rect>
+<rect x="720.00" y="368.39" width="2.30" height="45.61"><title>2009-04: 4,930</title></rect>
+<rect x="723.19" y="368.16" width="2.30" height="45.84"><title>2009-05: 4,955</title></rect>
+<rect x="726.38" y="362.06" width="2.30" height="51.94"><title>2009-06: 5,614</title></rect>
+<rect x="729.58" y="362.13" width="2.30" height="51.87"><title>2009-07: 5,606</title></rect>
+<rect x="732.77" y="371.47" width="2.30" height="42.53"><title>2009-08: 4,597</title></rect>
+<rect x="735.96" y="361.30" width="2.30" height="52.70"><title>2009-09: 5,696</title></rect>
+<rect x="739.15" y="358.88" width="2.30" height="55.12"><title>2009-10: 5,957</title></rect>
+<rect x="742.35" y="360.98" width="2.30" height="53.02"><title>2009-11: 5,730</title></rect>
+<rect x="745.54" y="362.77" width="2.30" height="51.23"><title>2009-12: 5,537</title></rect>
+<rect x="748.73" y="363.38" width="2.30" height="50.62"><title>2010-01: 5,471</title></rect>
+<rect x="751.92" y="367.29" width="2.30" height="46.71"><title>2010-02: 5,048</title></rect>
+<rect x="755.12" y="357.26" width="2.30" height="56.74"><title>2010-03: 6,133</title></rect>
+<rect x="758.31" y="362.17" width="2.30" height="51.83"><title>2010-04: 5,602</title></rect>
+<rect x="761.50" y="360.92" width="2.30" height="53.08"><title>2010-05: 5,737</title></rect>
+<rect x="764.69" y="358.83" width="2.30" height="55.17"><title>2010-06: 5,963</title></rect>
+<rect x="767.89" y="362.92" width="2.30" height="51.08"><title>2010-07: 5,521</title></rect>
+<rect x="771.08" y="364.05" width="2.30" height="49.95"><title>2010-08: 5,399</title></rect>
+<rect x="774.27" y="356.34" width="2.30" height="57.66"><title>2010-09: 6,232</title></rect>
+<rect x="777.46" y="355.67" width="2.30" height="58.33"><title>2010-10: 6,304</title></rect>
+<rect x="780.66" y="352.23" width="2.30" height="61.77"><title>2010-11: 6,676</title></rect>
+<rect x="783.85" y="358.07" width="2.30" height="55.93"><title>2010-12: 6,045</title></rect>
+<rect x="787.04" y="357.74" width="2.30" height="56.26"><title>2011-01: 6,081</title></rect>
+<rect x="790.23" y="360.58" width="2.30" height="53.42"><title>2011-02: 5,774</title></rect>
+<rect x="793.43" y="355.84" width="2.30" height="58.16"><title>2011-03: 6,286</title></rect>
+<rect x="796.62" y="361.16" width="2.30" height="52.84"><title>2011-04: 5,711</title></rect>
+<rect x="799.81" y="355.03" width="2.30" height="58.97"><title>2011-05: 6,374</title></rect>
+<rect x="803.00" y="355.18" width="2.30" height="58.82"><title>2011-06: 6,357</title></rect>
+<rect x="806.20" y="358.06" width="2.30" height="55.94"><title>2011-07: 6,046</title></rect>
+<rect x="809.39" y="355.42" width="2.30" height="58.58"><title>2011-08: 6,331</title></rect>
+<rect x="812.58" y="349.82" width="2.30" height="64.18"><title>2011-09: 6,937</title></rect>
+<rect x="815.77" y="349.88" width="2.30" height="64.12"><title>2011-10: 6,930</title></rect>
+<rect x="818.97" y="346.28" width="2.30" height="67.72"><title>2011-11: 7,319</title></rect>
+<rect x="822.16" y="354.49" width="2.30" height="59.51"><title>2011-12: 6,432</title></rect>
+<rect x="825.35" y="352.13" width="2.30" height="61.87"><title>2012-01: 6,687</title></rect>
+<rect x="828.54" y="352.15" width="2.30" height="61.85"><title>2012-02: 6,685</title></rect>
+<rect x="831.74" y="350.13" width="2.30" height="63.87"><title>2012-03: 6,903</title></rect>
+<rect x="834.93" y="351.65" width="2.30" height="62.35"><title>2012-04: 6,739</title></rect>
+<rect x="838.12" y="348.38" width="2.30" height="65.62"><title>2012-05: 7,092</title></rect>
+<rect x="841.31" y="348.11" width="2.30" height="65.89"><title>2012-06: 7,121</title></rect>
+<rect x="844.51" y="345.92" width="2.30" height="68.08"><title>2012-07: 7,358</title></rect>
+<rect x="847.70" y="353.01" width="2.30" height="60.99"><title>2012-08: 6,592</title></rect>
+<rect x="850.89" y="352.66" width="2.30" height="61.34"><title>2012-09: 6,630</title></rect>
+<rect x="854.08" y="335.80" width="2.30" height="78.20"><title>2012-10: 8,452</title></rect>
+<rect x="857.28" y="345.81" width="2.30" height="68.19"><title>2012-11: 7,370</title></rect>
+<rect x="860.47" y="349.47" width="2.30" height="64.53"><title>2012-12: 6,974</title></rect>
+<rect x="863.66" y="342.30" width="2.30" height="71.70"><title>2013-01: 7,750</title></rect>
+<rect x="866.85" y="346.30" width="2.30" height="67.70"><title>2013-02: 7,317</title></rect>
+<rect x="870.05" y="344.83" width="2.30" height="69.17"><title>2013-03: 7,476</title></rect>
+<rect x="873.24" y="338.73" width="2.30" height="75.27"><title>2013-04: 8,135</title></rect>
+<rect x="876.43" y="344.46" width="2.30" height="69.54"><title>2013-05: 7,516</title></rect>
+<rect x="879.62" y="349.75" width="2.30" height="64.25"><title>2013-06: 6,944</title></rect>
+<rect x="882.82" y="335.85" width="2.30" height="78.15"><title>2013-07: 8,447</title></rect>
+<rect x="886.01" y="350.78" width="2.30" height="63.22"><title>2013-08: 6,833</title></rect>
+<rect x="889.20" y="340.03" width="2.30" height="73.97"><title>2013-09: 7,995</title></rect>
+<rect x="892.39" y="333.89" width="2.30" height="80.11"><title>2013-10: 8,658</title></rect>
+<rect x="895.59" y="342.83" width="2.30" height="71.17"><title>2013-11: 7,692</title></rect>
+<rect x="898.78" y="341.11" width="2.30" height="72.89"><title>2013-12: 7,878</title></rect>
+<rect x="901.97" y="337.26" width="2.30" height="76.74"><title>2014-01: 8,294</title></rect>
+<rect x="905.16" y="345.77" width="2.30" height="68.23"><title>2014-02: 7,374</title></rect>
+<rect x="908.36" y="338.56" width="2.30" height="75.44"><title>2014-03: 8,154</title></rect>
+<rect x="911.55" y="341.32" width="2.30" height="72.68"><title>2014-04: 7,855</title></rect>
+<rect x="914.74" y="340.21" width="2.30" height="73.79"><title>2014-05: 7,975</title></rect>
+<rect x="917.93" y="341.15" width="2.30" height="72.85"><title>2014-06: 7,874</title></rect>
+<rect x="921.13" y="334.90" width="2.30" height="79.10"><title>2014-07: 8,549</title></rect>
+<rect x="924.32" y="348.13" width="2.30" height="65.87"><title>2014-08: 7,119</title></rect>
+<rect x="927.51" y="333.73" width="2.30" height="80.27"><title>2014-09: 8,676</title></rect>
+<rect class="mark" x="930.70" y="331.92" width="2.30" height="82.08"><title>2014-10: 8,871</title></rect>
+<rect x="933.90" y="339.93" width="2.30" height="74.07"><title>2014-11: 8,006</title></rect>
+<rect x="937.09" y="332.86" width="2.30" height="81.14"><title>2014-12: 8,770</title></rect>
+<rect class="mark" x="940.28" y="340.80" width="2.30" height="73.20"><title>2015-01: 7,912</title></rect>
+<rect x="943.47" y="339.48" width="2.30" height="74.52"><title>2015-02: 8,054</title></rect>
+<rect x="946.67" y="328.96" width="2.30" height="85.04"><title>2015-03: 9,191</title></rect>
+<rect x="949.86" y="336.59" width="2.30" height="77.41"><title>2015-04: 8,367</title></rect>
+<rect x="953.05" y="338.39" width="2.30" height="75.61"><title>2015-05: 8,172</title></rect>
+<rect x="956.24" y="328.72" width="2.30" height="85.28"><title>2015-06: 9,217</title></rect>
+<rect x="959.44" y="330.78" width="2.30" height="83.22"><title>2015-07: 8,995</title></rect>
+<rect x="962.63" y="340.14" width="2.30" height="73.86"><title>2015-08: 7,983</title></rect>
+<rect x="965.82" y="327.79" width="2.30" height="86.21"><title>2015-09: 9,318</title></rect>
+<rect x="969.01" y="328.67" width="2.30" height="85.33"><title>2015-10: 9,223</title></rect>
+<rect x="972.21" y="326.36" width="2.30" height="87.64"><title>2015-11: 9,472</title></rect>
+<rect x="975.40" y="327.25" width="2.30" height="86.75"><title>2015-12: 9,376</title></rect>
+<rect x="978.59" y="337.66" width="2.30" height="76.34"><title>2016-01: 8,251</title></rect>
+<rect x="981.78" y="329.42" width="2.30" height="84.58"><title>2016-02: 9,142</title></rect>
+<rect x="984.98" y="323.83" width="2.30" height="90.17"><title>2016-03: 9,746</title></rect>
+<rect x="988.17" y="331.21" width="2.30" height="82.79"><title>2016-04: 8,948</title></rect>
+<rect x="991.36" y="323.40" width="2.30" height="90.60"><title>2016-05: 9,792</title></rect>
+<rect x="994.55" y="324.77" width="2.30" height="89.23"><title>2016-06: 9,644</title></rect>
+<rect x="997.75" y="331.55" width="2.30" height="82.45"><title>2016-07: 8,911</title></rect>
+<rect x="1000.94" y="330.58" width="2.30" height="83.42"><title>2016-08: 9,016</title></rect>
+<rect x="1004.13" y="322.69" width="2.30" height="91.31"><title>2016-09: 9,869</title></rect>
+<rect x="1007.32" y="320.55" width="2.30" height="93.45"><title>2016-10: 10,100</title></rect>
+<rect x="1010.52" y="318.13" width="2.30" height="95.87"><title>2016-11: 10,362</title></rect>
+<rect x="1013.71" y="325.19" width="2.30" height="88.81"><title>2016-12: 9,599</title></rect>
+<rect x="1016.90" y="329.01" width="2.30" height="84.99"><title>2017-01: 9,186</title></rect>
+<rect x="1020.09" y="331.56" width="2.30" height="82.44"><title>2017-02: 8,910</title></rect>
+<rect x="1023.29" y="312.15" width="2.30" height="101.85"><title>2017-03: 11,008</title></rect>
+<rect x="1026.48" y="330.46" width="2.30" height="83.54"><title>2017-04: 9,029</title></rect>
+<rect x="1029.67" y="310.43" width="2.30" height="103.57"><title>2017-05: 11,194</title></rect>
+<rect x="1032.86" y="318.73" width="2.30" height="95.27"><title>2017-06: 10,297</title></rect>
+<rect x="1036.06" y="321.66" width="2.30" height="92.34"><title>2017-07: 9,980</title></rect>
+<rect x="1039.25" y="322.83" width="2.30" height="91.17"><title>2017-08: 9,854</title></rect>
+<rect x="1042.44" y="316.69" width="2.30" height="97.31"><title>2017-09: 10,517</title></rect>
+<rect x="1045.63" y="306.42" width="2.30" height="107.58"><title>2017-10: 11,627</title></rect>
+<rect x="1048.83" y="306.78" width="2.30" height="107.22"><title>2017-11: 11,589</title></rect>
+<rect x="1052.02" y="318.41" width="2.30" height="95.59"><title>2017-12: 10,332</title></rect>
+<rect x="1055.21" y="315.84" width="2.30" height="98.16"><title>2018-01: 10,609</title></rect>
+<rect x="1058.40" y="315.99" width="2.30" height="98.01"><title>2018-02: 10,593</title></rect>
+<rect x="1061.60" y="307.04" width="2.30" height="106.96"><title>2018-03: 11,560</title></rect>
+<rect x="1064.79" y="308.97" width="2.30" height="105.03"><title>2018-04: 11,352</title></rect>
+<rect x="1067.98" y="297.47" width="2.30" height="116.53"><title>2018-05: 12,595</title></rect>
+<rect x="1071.17" y="306.97" width="2.30" height="107.03"><title>2018-06: 11,568</title></rect>
+<rect x="1074.37" y="303.55" width="2.30" height="110.45"><title>2018-07: 11,938</title></rect>
+<rect x="1077.56" y="313.43" width="2.30" height="100.57"><title>2018-08: 10,870</title></rect>
+<rect x="1080.75" y="310.64" width="2.30" height="103.36"><title>2018-09: 11,171</title></rect>
+<rect x="1083.94" y="289.59" width="2.30" height="124.41"><title>2018-10: 13,446</title></rect>
+<rect x="1087.14" y="294.27" width="2.30" height="119.73"><title>2018-11: 12,941</title></rect>
+<rect x="1090.33" y="303.22" width="2.30" height="110.78"><title>2018-12: 11,973</title></rect>
+<rect x="1093.52" y="307.26" width="2.30" height="106.74"><title>2019-01: 11,537</title></rect>
+<rect x="1096.71" y="309.43" width="2.30" height="104.57"><title>2019-02: 11,302</title></rect>
+<rect x="1099.91" y="296.92" width="2.30" height="117.08"><title>2019-03: 12,654</title></rect>
+<rect x="1103.10" y="290.06" width="2.30" height="123.94"><title>2019-04: 13,396</title></rect>
+<rect x="1106.29" y="286.78" width="2.30" height="127.22"><title>2019-05: 13,750</title></rect>
+<rect x="1109.48" y="299.73" width="2.30" height="114.27"><title>2019-06: 12,350</title></rect>
+<rect x="1112.68" y="287.86" width="2.30" height="126.14"><title>2019-07: 13,634</title></rect>
+<rect x="1115.87" y="304.19" width="2.30" height="109.81"><title>2019-08: 11,868</title></rect>
+<rect x="1119.06" y="285.57" width="2.30" height="128.43"><title>2019-09: 13,881</title></rect>
+<rect x="1122.25" y="278.22" width="2.30" height="135.78"><title>2019-10: 14,675</title></rect>
+<rect x="1125.45" y="290.93" width="2.30" height="123.07"><title>2019-11: 13,302</title></rect>
+<rect x="1128.64" y="288.94" width="2.30" height="125.06"><title>2019-12: 13,517</title></rect>
+<rect x="1131.83" y="302.88" width="2.30" height="111.12"><title>2020-01: 12,010</title></rect>
+<rect x="1135.02" y="294.35" width="2.30" height="119.65"><title>2020-02: 12,932</title></rect>
+<rect x="1138.22" y="280.63" width="2.30" height="133.37"><title>2020-03: 14,415</title></rect>
+<rect x="1141.41" y="274.99" width="2.30" height="139.01"><title>2020-04: 15,025</title></rect>
+<rect x="1144.60" y="277.82" width="2.30" height="136.18"><title>2020-05: 14,719</title></rect>
+<rect x="1147.79" y="256.71" width="2.30" height="157.29"><title>2020-06: 17,000</title></rect>
+<rect x="1150.99" y="264.04" width="2.30" height="149.96"><title>2020-07: 16,208</title></rect>
+<rect x="1154.18" y="286.50" width="2.30" height="127.50"><title>2020-08: 13,781</title></rect>
+<rect x="1157.37" y="276.82" width="2.30" height="137.18"><title>2020-09: 14,827</title></rect>
+<rect x="1160.56" y="262.10" width="2.30" height="151.90"><title>2020-10: 16,418</title></rect>
+<rect x="1163.76" y="274.01" width="2.30" height="139.99"><title>2020-11: 15,130</title></rect>
+<rect x="1166.95" y="267.22" width="2.30" height="146.78"><title>2020-12: 15,864</title></rect>
+<rect x="1170.14" y="296.06" width="2.30" height="117.94"><title>2021-01: 12,747</title></rect>
+<rect x="1173.33" y="287.65" width="2.30" height="126.35"><title>2021-02: 13,656</title></rect>
+<rect x="1176.53" y="254.19" width="2.30" height="159.81"><title>2021-03: 17,273</title></rect>
+<rect x="1179.72" y="273.91" width="2.30" height="140.09"><title>2021-04: 15,141</title></rect>
+<rect x="1182.91" y="273.32" width="2.30" height="140.68"><title>2021-05: 15,205</title></rect>
+<rect x="1186.10" y="263.67" width="2.30" height="150.33"><title>2021-06: 16,248</title></rect>
+<rect x="1189.30" y="277.04" width="2.30" height="136.96"><title>2021-07: 14,803</title></rect>
+<rect x="1192.49" y="284.41" width="2.30" height="129.59"><title>2021-08: 14,006</title></rect>
+<rect x="1195.68" y="272.24" width="2.30" height="141.76"><title>2021-09: 15,322</title></rect>
+<rect x="1198.87" y="266.33" width="2.30" height="147.67"><title>2021-10: 15,960</title></rect>
+<rect x="1202.07" y="268.99" width="2.30" height="145.01"><title>2021-11: 15,673</title></rect>
+<rect x="1205.26" y="269.70" width="2.30" height="144.30"><title>2021-12: 15,596</title></rect>
+<rect x="1208.45" y="289.54" width="2.30" height="124.46"><title>2022-01: 13,452</title></rect>
+<rect x="1211.64" y="284.12" width="2.30" height="129.88"><title>2022-02: 14,038</title></rect>
+<rect x="1214.84" y="254.16" width="2.30" height="159.84"><title>2022-03: 17,276</title></rect>
+<rect x="1218.03" y="281.93" width="2.30" height="132.07"><title>2022-04: 14,274</title></rect>
+<rect x="1221.22" y="265.89" width="2.30" height="148.11"><title>2022-05: 16,008</title></rect>
+<rect x="1224.41" y="270.79" width="2.30" height="143.21"><title>2022-06: 15,478</title></rect>
+<rect x="1227.61" y="276.94" width="2.30" height="137.06"><title>2022-07: 14,814</title></rect>
+<rect x="1230.80" y="275.19" width="2.30" height="138.81"><title>2022-08: 15,003</title></rect>
+<rect x="1233.99" y="269.30" width="2.30" height="144.70"><title>2022-09: 15,640</title></rect>
+<rect x="1237.18" y="251.61" width="2.30" height="162.39"><title>2022-10: 17,551</title></rect>
+<rect x="1240.38" y="254.20" width="2.30" height="159.80"><title>2022-11: 17,271</title></rect>
+<rect x="1243.57" y="276.26" width="2.30" height="137.74"><title>2022-12: 14,887</title></rect>
+<rect x="1246.76" y="285.67" width="2.30" height="128.33"><title>2023-01: 13,870</title></rect>
+<rect x="1249.95" y="276.48" width="2.30" height="137.52"><title>2023-02: 14,863</title></rect>
+<rect x="1253.15" y="245.16" width="2.30" height="168.84"><title>2023-03: 18,249</title></rect>
+<rect x="1256.34" y="275.12" width="2.30" height="138.88"><title>2023-04: 15,010</title></rect>
+<rect x="1259.53" y="228.10" width="2.30" height="185.90"><title>2023-05: 20,092</title></rect>
+<rect x="1262.72" y="248.87" width="2.30" height="165.13"><title>2023-06: 17,848</title></rect>
+<rect x="1265.92" y="257.67" width="2.30" height="156.33"><title>2023-07: 16,897</title></rect>
+<rect x="1269.11" y="257.53" width="2.30" height="156.47"><title>2023-08: 16,912</title></rect>
+<rect x="1272.30" y="252.52" width="2.30" height="161.48"><title>2023-09: 17,453</title></rect>
+<rect x="1275.49" y="222.39" width="2.30" height="191.61"><title>2023-10: 20,710</title></rect>
+<rect x="1278.69" y="239.68" width="2.30" height="174.32"><title>2023-11: 18,841</title></rect>
+<rect x="1281.88" y="249.79" width="2.30" height="164.21"><title>2023-12: 17,748</title></rect>
+<rect x="1285.07" y="246.67" width="2.30" height="167.33"><title>2024-01: 18,085</title></rect>
+<rect x="1288.26" y="233.76" width="2.30" height="180.24"><title>2024-02: 19,481</title></rect>
+<rect x="1291.46" y="225.88" width="2.30" height="188.12"><title>2024-03: 20,332</title></rect>
+<rect x="1294.65" y="231.17" width="2.30" height="182.83"><title>2024-04: 19,761</title></rect>
+<rect x="1297.84" y="219.00" width="2.30" height="195.00"><title>2024-05: 21,076</title></rect>
+<rect x="1301.03" y="228.04" width="2.30" height="185.96"><title>2024-06: 20,099</title></rect>
+<rect x="1304.23" y="212.36" width="2.30" height="201.64"><title>2024-07: 21,794</title></rect>
+<rect x="1307.42" y="252.54" width="2.30" height="161.46"><title>2024-08: 17,451</title></rect>
+<rect x="1310.61" y="223.69" width="2.30" height="190.31"><title>2024-09: 20,569</title></rect>
+<rect x="1313.80" y="189.86" width="2.30" height="224.14"><title>2024-10: 24,226</title></rect>
+<rect x="1317.00" y="229.41" width="2.30" height="184.59"><title>2024-11: 19,951</title></rect>
+<rect x="1320.19" y="217.80" width="2.30" height="196.20"><title>2024-12: 21,206</title></rect>
+<rect x="1323.38" y="234.44" width="2.30" height="179.56"><title>2025-01: 19,407</title></rect>
+<rect x="1326.57" y="216.73" width="2.30" height="197.27"><title>2025-02: 21,321</title></rect>
+<rect x="1329.77" y="188.33" width="2.30" height="225.67"><title>2025-03: 24,391</title></rect>
+<rect x="1332.96" y="211.77" width="2.30" height="202.23"><title>2025-04: 21,857</title></rect>
+<rect x="1336.15" y="183.82" width="2.30" height="230.18"><title>2025-05: 24,878</title></rect>
+<rect x="1339.34" y="190.75" width="2.30" height="223.25"><title>2025-06: 24,129</title></rect>
+<rect x="1342.54" y="193.92" width="2.30" height="220.08"><title>2025-07: 23,787</title></rect>
+<rect x="1345.73" y="212.07" width="2.30" height="201.93"><title>2025-08: 21,825</title></rect>
+<rect x="1348.92" y="167.47" width="2.30" height="246.53"><title>2025-09: 26,646</title></rect>
+<rect x="1352.11" y="157.79" width="2.30" height="256.21"><title>2025-10: 27,692</title></rect>
+<rect x="1355.31" y="196.78" width="2.30" height="217.22"><title>2025-11: 23,478</title></rect>
+<rect x="1358.50" y="182.00" width="2.30" height="232.00"><title>2025-12: 25,075</title></rect>
+<rect x="1361.69" y="198.55" width="2.30" height="215.45"><title>2026-01: 23,286</title></rect>
+<rect x="1364.88" y="189.26" width="2.30" height="224.74"><title>2026-02: 24,290</title></rect>
+<rect x="1368.08" y="136.02" width="2.30" height="277.98"><title>2026-03: 30,045</title></rect>
+<rect x="1371.27" y="153.11" width="2.30" height="260.89"><title>2026-04: 28,197</title></rect>
+<rect x="1374.46" y="121.59" width="2.30" height="292.41"><title>2026-05: 31,604</title></rect>
+<rect x="1377.65" y="117.56" width="2.30" height="296.44"><title>2026-06: 32,040</title></rect>
+<rect x="1380.85" y="139.65" width="2.30" height="274.35"><title>2026-07: 29,652</title></rect>
+<rect x="1384.04" y="125.58" width="2.30" height="288.42"><title>2026-08: 31,173</title></rect>
+<rect x="1387.23" y="40.55" width="2.30" height="373.45"><title>2026-09: 40,363</title></rect>
+<rect class="mark" x="1390.42" y="24.00" width="2.30" height="390.00"><title>2026-10: 42,152</title></rect>
+<rect x="1393.62" y="26.22" width="2.30" height="387.78"><title>2026-11: 41,912</title></rect>
+<rect class="now" x="1396.81" y="253.50" width="2.30" height="160.50"><title>2026-12: 17,347</title></rect>
+</svg>
+    <p class="note" style="left:3.6%;bottom:3.6rem"><b>9108</b>August 1991: 28 papers</p>
+    <p class="note" style="left:44.9%;bottom:9.2rem"><b>0704.0001</b>April 2007: identifiers take their current form</p>
+    <p class="note keep" style="left:64.8%;bottom:15.5rem"><b>1410: 8,871</b>Four digits nearly full. From 1501, five.</p>
+    <p class="note" style="right:5%;top:-1.4rem;text-align:right;border-left:0;border-right:1px solid var(--brown);padding:0 .45rem 0 0"><b>2610: 42,152</b>October 2026, the most in any month</p>
+  </div>
+  <div class="axis" aria-hidden="true">
+    <span style="left:2.78%;transform:none">arXiv:9108</span>
+    
+    <span style="left:25.5%">0001</span>
+    <span class="hide-s" style="left:44.79%">0704</span>
+    <span style="left:52.1%">1001</span>
+    <span style="left:65.4%">1501</span>
+    <span style="left:78.7%">2001</span>
+    <span class="given" style="left:95.4%">2612</span>
+  </div>
+  <p class="total wrap"><b>3,294,249</b> submissions, August 1991 to 11 Dec 2026, <span style="color:var(--red)">17,347</span> so far this month</p>
+</section>
+
+<!-- WHAT A PAPER HERE IS: real stamps on real pages -->
+<section class="beat wrap" aria-labelledby="h-paper">
+  <div class="margin"><p class="stamp" aria-hidden="true">arXiv:0704.0001v2 [hep-ph]</p></div>
+  <div class="paper">
+    <h2 id="h-paper">Materials on this site are not peer-reviewed by arXiv.</h2>
+    <p class="say">Volunteer moderators check that each submission is topical and of scholarly value. What a paper claims is its authors’ responsibility, and every version stays, so you can see what changed.</p>
+    <ol class="versions" aria-label="History of arXiv:0704.0001">
+      <li><code>v1</code><span>Mon, 2 Apr 2007. The first paper numbered in the current form</span></li>
+      <li><code>v2</code><span>Tue, 24 Jul 2007. Published version</span></li>
+      <li><code>journal ref</code><span>Phys.Rev.D76:013009,2007</span></li>
+      <li><code>DOI</code><span><a href="https://doi.org/10.48550/arXiv.0704.0001">10.48550/arXiv.0704.0001</a></span></li>
+    </ol>
+    <div class="pages">
+      <figure>
+        <img src="assets/page-0704.0001v2-01.png" alt="First page of arXiv:0704.0001v2, with its identifier stamped up the left margin" width="935" height="1210" loading="lazy">
+        <figcaption><a href="https://arxiv.org/abs/0704.0001">arXiv:0704.0001v2 [hep-ph] 24 Jul 2007</a><br>Calculation of prompt diphoton production cross sections at Tevatron and LHC energies</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/page-2612.17330v1-01.png" alt="First page of arXiv:2612.17330v1, with its identifier stamped up the left margin" width="935" height="1210" loading="lazy">
+        <figcaption><a href="https://arxiv.org/abs/2612.17330">arXiv:2612.17330v1 [hep-th] 10 Dec 2026</a><br>Instantons in Two-dimensional Yang-Mills from D1-Branes in Dual String Theory</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- FREE -->
+<section class="beat wrap" aria-labelledby="h-free">
+  <div class="margin"></div>
+  <div class="free">
+    <h2 class="big" id="h-free">Free to read. Free to submit.</h2>
+    <p>Donations have no impact on submission decisions. arXiv was founded by Paul Ginsparg in 1991 and has been an independent nonprofit since 2026, supported by Simons Foundation International, member institutions and donors.</p>
+    <p><a href="https://info.arxiv.org/about/donate.html">Donate</a> &emsp; <a href="https://info.arxiv.org/about/ourmembers.html">Membership</a> &emsp; <a href="https://info.arxiv.org/about/people/index.html">Who we are</a> &emsp; <a href="https://info.arxiv.org/help/submit/index.html">How to submit</a></p>
+  </div>
+</section>
+
+<!-- ENDING: the stamp, its number given -->
+<section class="frame ending wrap" aria-labelledby="h-end">
+  <div class="margin">
+    <p class="stamp"><a href="https://arxiv.org/abs/2612.17330" aria-label="arXiv:2612.17330v1, hep-th, 10 December 2026">arXiv:2612.<span class="given">17330</span>v1 [<span class="given">hep-th</span>]</a></p>
+  </div>
+  <div class="lead">
+    <h2 id="h-end">Given at 20:00. Readable by anyone.</h2>
+    <p class="found">The newest number in High Energy Physics - Theory this week: <a href="https://arxiv.org/abs/2612.17330">Instantons in Two-dimensional Yang-Mills from D1-Branes in Dual String Theory</a>, Pronobesh Maity. The next numbers are given on Sunday.</p>
+    <form class="find" method="get" action="https://arxiv.org/search" role="search">
+      <label class="sr" for="q2">Search arXiv</label>
+      <input id="q2" type="text" name="query" placeholder="Title, author, words, or arXiv ID" autocomplete="off">
+      <label class="sr" for="st2">Search in</label>
+      <select id="st2" name="searchtype"><option value="all">All fields</option><option value="title">Title</option><option value="author">Author</option><option value="abstract">Abstract</option><option value="paper_id">arXiv identifier</option></select>
+      <button type="submit">Search</button>
+    </form>
+    <p class="also"><a href="https://arxiv.org/submit">Submit a paper</a><a href="https://info.arxiv.org/about/donate.html">Donate</a><a href="#index">Browse every subject</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="assets/arxiv-logo.svg" alt="arXiv" width="247" height="111">
+    <ul>
+      <li><a href="https://info.arxiv.org/about">About</a></li>
+      <li><a href="https://info.arxiv.org/help">Help</a></li>
+      <li><a href="https://info.arxiv.org/help/contact.html">Contact</a></li>
+      <li><a href="https://info.arxiv.org/help/subscribe.html">Subscribe</a></li>
+      <li><a href="https://info.arxiv.org/help/license/index.html">Copyright</a></li>
+      <li><a href="https://info.arxiv.org/help/policies/privacy_policy.html">Privacy</a></li>
+      <li><a href="https://info.arxiv.org/help/web_accessibility.html">Accessibility</a></li>
+      <li><a href="https://status.arxiv.org/" target="_blank" rel="noopener">Operational Status (opens in new tab)</a></li>
+      <li><a href="https://info.arxiv.org/about/major_funders.html">Major funders</a></li>
+      <li><a href="https://info.arxiv.org/about/ourmembers.html">Member institutions</a></li>
+    </ul>
+    <p>We gratefully acknowledge support from our major funders, member institutions, and all contributors.</p>
+    <p>Unofficial design concept. Not affiliated with arXiv.</p>
+  </div>
+</footer>
+<script>
+/* The opening stamp takes the number the visitor types. Without scripting the stamp stays blank. */
+(function(){
+  var q=document.getElementById('q'),num=document.getElementById('stamp-num'),lab=document.getElementById('stamp-open');
+  if(!q||!num)return;
+  var pre=lab.firstChild;
+  q.addEventListener('input',function(){
+    var m=q.value.match(/(\d{4})\.(\d{4,5})/);
+    if(m){pre.nodeValue='arXiv:'+m[1]+'.';num.textContent=m[2];num.className='given';}
+    else{pre.nodeValue='arXiv:2612.';num.textContent='_____';num.className='blank';}
+  });
+  /* the subject Search button goes to that group's search, as on the live page */
+  var b=document.getElementById('adv-search-btn'),sel=document.getElementById('search-category');
+  b.addEventListener('click',function(e){var u=sel.options[sel.selectedIndex].getAttribute('data-url');if(u){e.preventDefault();location.href=u;}});
+})();
+</script>
+</body>
+</html>

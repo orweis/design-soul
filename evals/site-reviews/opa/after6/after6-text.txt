@@ -1,0 +1,241 @@
+Open Policy Agent: one home for your policy
+file:///home/user/design-soul/evals/site-reviews/opa/after6/index.html
+
+Skip to main content
+The 2026 OPA Community Survey is open - We need your input
+×
+Open Policy Agent
+Docs
+Resources
+Projects
+Ecosystem
+Play ↗
+Search
+Ask AI
+Your policy is scattered through your code.
+
+When policy hides in code, nobody can say for sure who is allowed to do what. OPA gives it one home: rules in one file, which every service can ask.
+
+Run your first Rego policy
+Read the docs
+
+3 rules,
+3 services,
+3 languages.
+Which one says who may move money?
+
+payments-api
+transfer.go
+38func transfer(w http.ResponseWriter,
+39    r *http.Request) {
+40  acct := accounts.Get(r)
+41  if acct.State != "open" {
+42    http.Error(w, "forbidden", 403)
+43    return
+44  }
+45  ledger.Move(acct, amount(r))
+risk-service
+checks.py
+112def check_transfer(user, t):
+113    log.debug("checking %s", user.id)
+114    if user.risk not in ("low", "medium"):
+115        raise PermissionDenied("risk")
+116    return queue.submit(t)
+gateway
+limits.yaml
+7payments:
+8  currency: EUR
+9  max_transaction_amount: 1000
+10  retries: 3
+
+Example
+
+In use at
+
+Open Policy Agent is a Cloud Native Computing Foundation Graduated project. 
+Apache License 2.0
+OPA at KubeCon + CloudNativeCon North America 2026 - See the schedule
+Take the rule out. Then anything can ask it.
+
+OPA decouples policy decision-making from policy enforcement. Your software sends a question as JSON; OPA evaluates it against your policy and data and answers. You can use OPA to enforce policies in applications, proxies, Kubernetes, CI/CD pipelines, API gateways, and more.
+
+API
+Envoy
+Kubernetes
+Agent tool calling
+
+Applications can directly integrate with OPA using the SDKs or REST API. This is great when your application needs to make domain specific runtime decisions.
+
+An application asks
+input.json
+1{
+2  "role": "staff",
+3  "owner": "bob@example.com",
+4  "path": [
+5    "pets",
+6    "pet113-987"
+7  ],
+8  "user": "alice@example.com"
+9}
+the policy
+policy.rego
+1package application.authz
+2 
+3# Only owner can update the pet's information. Ownership
+4# information is provided as part of the request data from
+5# the application.
+6default allow := false
+7 
+8allow if {
+9	input.method == "PUT"
+10	some petid
+11	input.path = ["pets", petid]
+12	input.user == input.owner
+13}
+OPA answers
+output
+1{
+2  "allow": false
+3}
+
+No method in the input, so the rule body fails and default allow := false answers.
+
+Open in OPA Playground
+The question never travels far.
+
+OPA is a lightweight policy engine that runs next to your service. Rego is built for speed: by operating on pre-loaded, in-memory data, OPA acts as a fast policy decision point for your applications.
+
+pod
+service
+opa
+:8181
+As a sidecar
+
+In the same pod. The question crosses localhost.
+
+host
+svc a
+svc b
+opa
+As a host-level daemon
+
+One OPA per machine, shared by the services on it.
+
+your process
+opa (Go)
+function call
+As a library
+
+Embedded in a Go program. No network at all.
+
+The same three rules, taken out of three services
+
+One file. Every line answers for the decision.
+1package payments
+2 
+3default allow := false
+4 
+5allow if {
+6	input.account.state == "open"✓
+7	input.user.risk_score in ["low", "medium"]✓
+8	input.transaction.amount <= 1000✓
+9}
+
+Lines 6, 7 and 8 were transfer.go:41, checks.py:114 and limits.yaml:9.
+
+Maria asks
+input.json
+1{
+2  "account": {
+3    "id": "acc-2291",
+4    "state": "open"
+5  },
+6  "user": {
+7    "name": "maria",
+8    "risk_score": "medium"
+9  },
+10  "transaction": {
+11    "amount": 740,
+12    "currency": "EUR"
+13  }
+14}
+{"allow": true}
+
+Every line in the body holds, so the rule holds. Make it 1,500 euros and line 8 fails; default allow := false answers instead. One place to read it, one place to change it.
+
+Run this policy in the Playground
+And it remembers what it said.
+
+OPA generates comprehensive audit trails for every policy decision. This detailed history supports auditing and compliance efforts and enables decisions to be replayed for analysis or debugging.
+
+Maria's decision, as a decision log event
+Example
+1{
+2  "decision_id": "4ca636c1-55e4-417a-b1d8-4aceb67960d1",
+3  "path": "payments/allow",
+4  "input": { "account": { "id": "acc-2291", "state": "open" }, "user": { "name": "maria", "risk_score": "medium" }, "transaction": { "amount": 740, "currency": "EUR" } },
+5  "result": true,
+6  "bundles": { "payments": { "revision": "W3sibCI6InN5cy9jYXRhbG9nIiwicyI6NDA3MX1d" } },
+7  "timestamp": "2026-12-12T09:41:07.000000Z"
+8}
+Your policy has one home.
+
+Each service keeps one line: a question. The rules live in payments.rego, where anyone responsible for them can read, test and change them.
+
+Run your first Rego policy
+Read the docs
+payments-api
+transfer.go
+38func transfer(w http.ResponseWriter,
+39    r *http.Request) {
+40  acct := accounts.Get(r)
+41  res, err := opa.Decision(ctx, opts)
+42  if err != nil || res.Result != true {
+43    http.Error(w, "forbidden", 403)
+44    return
+45  }
+risk-service
+checks.py
+112def check_transfer(user, t):
+113    log.debug("checking %s", user.id)
+114    r = opa.post("/v1/data/payments/allow",
+115                 json={"input": t.input()})
+116    if not r.json().get("result"):
+117        raise PermissionDenied("risk")
+118    return queue.submit(t)
+gateway
+limits.yaml
+7payments:
+8  currency: EUR
+9  # moved: payments.rego:8
+10  retries: 3
+
+Example
+
+Rego Playground
+
+Write your first Rego Policy
+
+Play with Rego
+OPA Slack Community
+
+Talk to other users and maintainers
+
+Join us on Slack
+Contribute to OPA
+
+Get involved with our project
+
+Get started
+Regal, the Rego linter
+
+Interested to see more? Watch the maintainers at KubeCon.
+
+Lint your Rego · Maintainer Track Session
+
+Open Policy Agent is a Cloud Native Computing Foundation Graduated project. 
+
+© 2026 Open Policy Agent contributors. Licensed under the Apache License, Version 2.0. See the contributing documentation for information about contributing.
+Copyright Open Policy Agent a Series of LF Projects, LLC. For website terms of use, trademark policy and other project policies please see lfprojects.org/policies/
+
+Unofficial design concept. Not affiliated with Open Policy Agent.

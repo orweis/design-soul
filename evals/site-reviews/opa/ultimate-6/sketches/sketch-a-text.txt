@@ -1,0 +1,55 @@
+Sketch A
+file:///home/user/design-soul/evals/site-reviews/opa/ultimate-6/sketches/a.html
+
+A1 first screen — opening: scattered
+Your policy is scattered through your code.
+
+When policy hides in code, nobody can say for sure who is allowed to do what. OPA gives it one home.
+
+Run it in the Playground   Read the docs
+transfer.go
+func Transfer(...) {
+…
+
+if acct.State != "open" { return ErrForbidden }
+…
+checks.py
+def check(user):
+…
+if user.risk_score not in ("low","medium"): raise Denied
+limits.yaml
+payments:
+
+max_amount: 1000
+
+[16 customer marks row] · CNCF Graduated
+
+A2 dullest middle — integrations (fit)
+Everything can ask.
+APIEnvoyKubernetesAgent tool calling
+input.json (from Envoy)
+{ method: GET, path: / ... }
+policy.rego
+
+allow if { method == "GET"
+path == "/" }
+decision
+{ "allow": true }
+
+→ arrow: asker → same file → answer
+
+A3 ending — answered
+Your policy has one home.
+
+Each service asks one question. The rules live in one file.
+
+Run it in the Playground
+transfer.go
+…
+allowed := opa.Ask("payments/allow", input)
+checks.py
+…
+POST /v1/data/payments/allow
+limits.yaml
+
+# moved to payments.rego

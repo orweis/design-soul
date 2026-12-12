@@ -1,0 +1,1061 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenFGA: Fine-Grained Authorization</title>
+<meta name="description" content="OpenFGA is an open-source authorization solution that allows developers to build granular access control using an easy-to-read modeling language and friendly APIs.">
+<link rel="icon" href="assets/openfga-icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* brand tokens, from openfga.dev */
+  --ground:#272b33; --deep:#131519; --darker:#3a3d44; --mute:#838892; --alu:#bdc4cf; --light:#d3d8df; --white:#fff;
+  --green:#79ed83; --cyan:#20f1f5; --green-dark:#558f69; --assignable:#ceec93;
+  --grad:linear-gradient(90deg,var(--green),var(--cyan));
+  --head:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+  --mono:SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
+  /* idea rules */
+  --pitch:56px;            /* shape: the dot and the bond, on the lattice pitch */
+  --signal:var(--green);   /* signal: a relationship that exists, and the one action */
+  --relation:var(--cyan);  /* a relation name, as the docs colour it */
+  --edge:max(32px,calc((100vw - 1260px)/2));
+  --ink-on-signal:#0d1013; --hair:#ffffff1a; --hair-2:#ffffff40; --hair-3:#ffffff59; --kw:#aaaaaa; --comment:#737981;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{background:var(--ground);color:var(--white);-webkit-text-size-adjust:100%}
+body{margin:0;font:400 17px/1.6 var(--body);}
+a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+img{display:block}
+code,pre,.mono{font-family:var(--mono)}
+h1,h2,h3{font-family:var(--head);font-weight:500;letter-spacing:-.01em;margin:0;text-wrap:balance}
+p{text-wrap:pretty}
+p{margin:0}
+.skip{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.skip:focus{width:auto;height:auto;clip:auto;left:16px;top:12px;z-index:9;background:var(--white);color:var(--deep);padding:8px 12px}
+
+/* header */
+.top{position:relative;z-index:5;display:flex;align-items:center;gap:40px;height:84px;padding:0 var(--edge);border-bottom:1px solid var(--hair)}
+.top::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad)}
+.top .mark img{height:30px;width:auto}
+.nav{display:flex;gap:28px;font:500 16px var(--head)}
+.nav a{text-decoration:none;color:var(--light)}.nav a:hover{color:var(--white)}
+.nav a[aria-current]{color:var(--white)}
+.ext{display:flex;gap:10px;margin-left:auto;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 11px;border:1px solid var(--hair-3);border-radius:6px;font:500 13px var(--body);text-decoration:none;color:var(--white)}
+.pill:hover{border-color:var(--white)}
+.pill svg{width:15px;height:15px;fill:currentColor}
+.ask{border:0;background:var(--grad);color:var(--ink-on-signal);font-weight:600}
+.menu{display:none}
+
+/* buttons */
+.go{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:8px;background:var(--signal);color:var(--ink-on-signal);font:600 17px var(--body);text-decoration:none;transition:transform .15s}
+.go:hover{transform:translateY(-1px)}.go svg{width:16px;height:16px}
+.tl{color:var(--light);font-weight:500;text-decoration:underline;text-decoration-color:var(--hair-2);text-underline-offset:4px}
+.tl:hover{text-decoration-color:var(--cyan);color:var(--white)}
+
+/* lattice */
+.lat{width:100%;height:auto;overflow:visible}
+.lat .nl{font:500 15px var(--mono);fill:var(--white)}
+.lat .lb{fill:var(--ground)}.lat.peak .lb{fill:var(--deep)}
+.lat .ring{fill:none;stroke:var(--white);stroke-width:2.5}
+.lat .node{fill:var(--signal)}
+.lat .ans{font:600 17px var(--mono);fill:var(--signal);paint-order:stroke;stroke:var(--ground);stroke-width:6px}
+.lat .rel{font:500 15px var(--mono);fill:var(--relation);paint-order:stroke;stroke:var(--deep);stroke-width:6px}
+.lat.end .dot:not(.on),.lat.end .amb{opacity:.22}
+.lat.end .dot.on{fill:var(--signal)}
+.lat .bond.lit{stroke:var(--signal)}
+.lat.peak .dot:not(.on),.lat.peak .amb{opacity:.16}
+.lat.peak .dot.on{fill:var(--signal)}
+.lat.peak .nl{font-size:16px}
+.lat.peak .ans.big{font-size:26px;stroke:var(--deep)}
+.lat .bond.cut{stroke:var(--mute);stroke-dasharray:.1 26}
+
+/* first screen and ending share one composition */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:56px;align-items:center;padding:56px var(--edge) 64px;min-height:780px}
+.stage .word img{width:330px;height:auto;margin-bottom:40px}
+.stage .eyebrow{font:500 20px var(--head);color:var(--light);margin-bottom:18px}
+.stage h1{font-size:clamp(44px,5.2vw,76px);line-height:1.02;max-width:11ch}
+.stage .lede{max-width:34em;color:var(--light);margin-top:26px;font-size:18px}
+.stage .acts{display:flex;align-items:center;gap:28px;margin-top:36px;flex-wrap:wrap}
+.stage .art{min-width:0}
+.q{color:var(--signal)}
+
+/* section frame */
+.sec{padding:120px var(--edge)}
+.kick{font:500 15px var(--mono);color:var(--relation);margin-bottom:18px}
+.sec h2{font-size:clamp(32px,3.4vw,48px);line-height:1.1;max-width:20ch}
+.sec .say{color:var(--light);max-width:36em;margin-top:20px}
+
+/* 2. the if-statements */
+.why{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;align-items:start;padding-top:72px}
+.why h2{max-width:14ch}
+.ifs{list-style:none;margin:0;padding:0;font:14px/1 var(--mono);color:var(--alu)}
+.ifs li{display:grid;grid-template-columns:56px 1fr;align-items:center;height:40px;white-space:nowrap}
+.ifs .bk{display:flex;align-items:center;gap:0}
+.ifs .bk i{width:12px;height:12px;border-radius:50%;background:var(--darker)}
+.ifs .bk b{width:10px;height:4px;margin:0 3px;background:var(--darker)}
+.ifs .bk b+b{display:none}
+.ifs li.one{margin-top:28px;color:var(--white);height:auto;white-space:normal;align-items:start;line-height:1.6}
+.ifs li.one .bk{margin-top:9px}
+.ifs li.one .bk i{background:var(--signal)}
+.ifs li.one .bk b{display:block;width:16px;margin:0;background:var(--signal)}
+.ifs li.one .bk b+b{display:none}
+.ifs .lbl{font:500 13px var(--mono);color:var(--mute);margin:0 0 8px 56px}
+.tok-r{color:var(--relation)}.tok-t{color:var(--green)}.tok-s{color:var(--assignable)}
+.why .note{margin-top:22px;color:var(--mute);font-size:15px;max-width:30em}
+
+/* 3. the model */
+.model{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;align-items:start}
+.plain{font:500 24px/1.45 var(--head);color:var(--white);max-width:22em;margin-top:28px;border-left:3px solid var(--signal);padding-left:22px}
+.dsl{margin:0;padding:28px 30px;background:var(--deep);border-radius:10px;font:15px/1.7 var(--mono);color:var(--light);overflow-x:auto}
+.dsl .k{color:var(--kw)}.dsl .t{color:var(--green)}.dsl .r{color:var(--relation)}.dsl .a{color:var(--assignable)}.dsl .c{color:var(--comment)}
+.dslcap{font:13px var(--mono);color:var(--mute);margin-top:10px}
+.guides{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:24px;margin-top:56px}
+.guides a{text-decoration:none;color:var(--light);font-size:15px}
+.guides a:hover{color:var(--white)}
+.gl{width:66px;height:66px;margin-bottom:10px}
+.gl .gd{fill:var(--darker)}.gl .gb{stroke:var(--green-dark);stroke-width:6;stroke-linecap:round}
+.guides a:hover .gb{stroke:var(--signal)}
+.gl .gx{stroke:var(--mute);stroke-width:2;stroke-dasharray:3 4}
+.gl .gc{stroke:var(--assignable)}
+.guides small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+
+/* 4. any language: a fan into one server */
+.code{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:0;align-items:start}
+.code h2{max-width:16ch}
+.sdk{list-style:none;margin:48px 0 0;padding:0}
+.sdk li{display:grid;grid-template-columns:28px 92px 1fr;align-items:center;height:64px;border-top:1px solid var(--hair)}
+.sdk li:last-child{border-bottom:1px solid var(--hair)}
+.sdk i{width:14px;height:14px;border-radius:50%;background:var(--relation)}
+.sdk b{font:600 15px var(--head)}
+.sdk code{font-size:13.5px;color:var(--alu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fan{margin-top:calc(48px + 1px);position:relative}
+.fan svg{width:100%;height:auto;display:block;overflow:visible}
+.fan .fl{stroke:var(--relation);stroke-width:5;stroke-linecap:round;opacity:.75}
+.fan .srv{fill:var(--signal)}
+.fan .st{fill:var(--darker)}
+.fan .sl{stroke:var(--darker);stroke-width:5}
+.fan text{font:500 14px var(--mono);fill:var(--light)}
+.fan .big{font:600 17px var(--head);fill:var(--white)}
+.claim{grid-column:1/-1;margin-top:44px;font:500 22px/1.4 var(--head);color:var(--light);max-width:40em}
+.claim q{color:var(--white)}
+
+/* 5. the peak */
+.peak{background:var(--deep);padding:120px 0 110px}
+.peak .in{padding:0 var(--edge)}
+.peak h2{font-size:clamp(40px,4.6vw,68px);line-height:1.06;max-width:18ch}
+.peak .wide{padding:56px 24px 0;max-width:1440px;margin:0 auto}
+.peak .call{font:15px var(--mono);color:var(--alu);margin-top:10px;text-align:center}
+.peak .call b{color:var(--signal);font-weight:600}
+.flip{display:grid;grid-template-columns:1fr 520px;gap:64px;align-items:center;margin-top:88px;padding:0 var(--edge)}
+.flip p{color:var(--light);font-size:19px;max-width:28em}
+.flip p strong{color:var(--white);font-weight:600}
+.flip svg{width:100%;height:auto}
+.flip .fd{fill:var(--darker)}.flip .fb{stroke:var(--darker);stroke-width:12;stroke-linecap:round}
+.flip .fx{stroke:var(--mute);stroke-width:3;stroke-dasharray:4 7}
+.flip text{font:500 13px var(--mono);fill:var(--alu)}
+.flip .no{font:600 22px var(--mono);fill:var(--white)}
+.ex{display:inline-block;font:500 13px var(--body);color:var(--mute);border:1px solid var(--hair-2);border-radius:4px;padding:0 8px;margin-left:12px;vertical-align:middle}
+
+/* 6. who runs it */
+.who{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:0;row-gap:0;margin-top:56px;
+  background-image:radial-gradient(circle,var(--darker) 3px,transparent 3.5px);background-size:calc(100%/6) 96px;background-position:0 0}
+.who li{list-style:none;display:flex;align-items:center;justify-content:center;height:96px;padding:0 22px}
+.who img{max-width:132px;max-height:30px;width:auto;height:auto;opacity:.9;filter:grayscale(1) brightness(1.8)}
+.who ul{display:contents}
+.voice{display:grid;grid-template-columns:120px minmax(0,1fr);gap:36px;align-items:start;margin-top:72px;max-width:1000px}
+.voice img{width:120px;height:auto;filter:grayscale(1) brightness(1.8);margin-top:12px}
+.voice blockquote{margin:0;font:500 clamp(24px,2.4vw,32px)/1.35 var(--head)}
+.voice cite{display:block;margin-top:16px;font:400 15px var(--body);color:var(--mute);font-style:normal}
+.open{display:grid;grid-template-columns:60px minmax(0,1fr);gap:24px;align-items:center;margin-top:72px;max-width:900px}
+.open img{width:52px;height:52px}
+.open p{color:var(--light)}
+.open a{color:var(--white);text-decoration-color:var(--hair-2);text-underline-offset:3px}
+
+/* 7. ending */
+.endsec{border-top:1px solid var(--hair)}
+.cmd{display:flex;align-items:center;gap:14px;margin-top:30px;max-width:640px;background:var(--deep);border-radius:8px;padding:16px 18px;font:14px/1.6 var(--mono);color:var(--light)}
+.cmd code{flex:1;white-space:pre-wrap;word-break:break-word}
+.cmd code .p{color:var(--signal)}
+.copy{flex:none;background:none;border:1px solid var(--hair-2);color:var(--light);border-radius:6px;height:44px;padding:0 12px;font:500 13px var(--body);cursor:pointer}
+.copy:hover{border-color:var(--white);color:var(--white)}
+.after{color:var(--mute);font-size:15px;margin-top:14px;max-width:36em}
+
+/* 8. more */
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;padding:72px var(--edge) 80px;border-top:1px solid var(--hair)}
+.more h3{font-size:18px;margin-bottom:14px}
+.more ul{list-style:none;margin:0;padding:0}
+.more li{margin:8px 0}
+.more .arr{margin-left:8px}
+.more a{color:var(--light);text-decoration:none;font-size:15px}.more a:hover{color:var(--white);text-decoration:underline}
+.foot{display:flex;gap:24px;align-items:center;flex-wrap:wrap;padding:28px var(--edge) 36px;border-top:1px solid var(--hair);color:var(--mute);font-size:13px}
+.foot a{color:var(--alu)}
+.foot .ic{display:flex;gap:16px;margin-left:auto}
+.foot .ic a{display:inline-flex}.foot .ic svg{width:18px;height:18px;fill:var(--light)}
+.foot .un{width:100%;color:var(--mute)}
+
+/* motion: one authored moment, the peak path lights bond by bond */
+@media (prefers-reduced-motion:no-preference){
+  .armed .bond.lit{stroke-dasharray:1;stroke-dashoffset:1}
+  .armed .dot.on,.armed .node,.armed .ans{opacity:0}
+  .run .bond.lit{transition:stroke-dashoffset .7s cubic-bezier(.4,0,.2,1);stroke-dashoffset:0}
+  .run .b1{transition-delay:.7s!important}.run .b2{transition-delay:1.4s!important}
+  .run .dot.on,.run .node{transition:opacity .3s .2s;opacity:1}
+  .run .ans{transition:opacity .4s 2.1s;opacity:1}
+}
+
+/* phone */
+@media (max-width:900px){
+  :root{--edge:22px}
+  .top{height:60px;gap:12px}
+  .top .mark img{height:24px}
+  .nav,.ext{display:none}
+  .menu{display:block;margin-left:auto;position:static}
+  .menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid var(--hair-2);border-radius:6px;font:500 14px var(--body)}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu[open] .panel{display:flex}
+  .menu .panel{display:none;position:absolute;left:0;right:0;top:60px;flex-direction:column;gap:2px;padding:12px 22px 20px;background:var(--deep);color:var(--white);border-bottom:1px solid var(--hair-2)}
+  .menu .panel a{padding:10px 0;text-decoration:none;font:500 17px var(--head);color:var(--light)}
+  .qs{height:40px;padding:0 12px;font-size:15px;white-space:nowrap}
+  .stage{grid-template-columns:minmax(0,1fr);min-height:0;max-height:none;padding:24px var(--edge) 56px;gap:18px}
+  .stage .word img{width:150px;margin-bottom:16px}
+  .stage .eyebrow{font-size:15px;margin-bottom:8px}
+  .stage h1{font-size:40px}
+  .stage .art{order:2;margin:0 -8px}
+  .stage .txt{display:contents}
+  .stage .word,.stage .eyebrow,.stage h1{order:1}
+  .stage .lede{order:3;margin-top:4px;font-size:16px}
+  .stage .acts{order:4;margin-top:10px}
+  .stage .cmd{order:4}
+  .stage .after{order:5}
+  .sec{padding:80px var(--edge)}
+  .why,.model,.code,.flip{grid-template-columns:minmax(0,1fr);gap:32px}
+  .stage .word{display:none}
+  .ifs{font-size:12px}.ifs li{grid-template-columns:40px 1fr;height:30px}.ifs .lbl{margin-left:40px}
+  .ifs li code{overflow:hidden;text-overflow:ellipsis}
+  .guides{grid-template-columns:repeat(2,1fr)}
+  .fan{display:none}
+  .sdk li{grid-template-columns:22px 70px 1fr;height:56px}
+  .sdk code{font-size:12px}
+  .peak{padding:80px 0}
+  .peak .wide{padding:32px 0 0;overflow-x:auto}
+  .peak .wide .lat{width:900px;max-width:none;margin:0 22px}
+  .flip{margin-top:56px}
+  .who{grid-template-columns:repeat(2,minmax(0,1fr));background-size:50% 80px}
+  .who li{height:80px}
+  .voice{grid-template-columns:minmax(0,1fr);gap:16px}
+  .more{grid-template-columns:1fr;gap:32px}
+  .foot .ic{margin-left:0}
+  .plain{font-size:20px}
+}
+@media (min-width:901px){.qs{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="top">
+  <a class="mark" href="https://openfga.dev/" aria-label="OpenFGA home"><img src="assets/openfga_logo.svg" alt="OpenFGA" width="125" height="30"></a>
+  <nav class="nav" aria-label="Main">
+    <a href="https://openfga.dev/" aria-current="page">Home</a>
+    <a href="https://openfga.dev/docs/fga">Docs</a>
+    <a href="https://openfga.dev/docs/api/service">API</a>
+    <a href="https://openfga.dev/project">Project</a>
+    <a href="https://openfga.dev/blog">Blog</a>
+  </nav>
+  <div class="ext">
+    <a class="pill" href="https://github.com/openfga/openfga"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub | 6,000+ stars</a>
+    <a class="pill" href="https://twitter.com/OpenFGA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg>Twitter</a>
+    <a class="pill" href="https://openfga.dev/community"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15a2 2 0 11-2-2h2v2zm1 0a2 2 0 014 0v5a2 2 0 01-4 0v-5zm3-10a2 2 0 112-2v2H9zm0 1a2 2 0 010 4H4a2 2 0 010-4h5zm10 3a2 2 0 112 2h-2V9zm-1 0a2 2 0 01-4 0V4a2 2 0 014 0v5zm-3 10a2 2 0 11-2 2v-2h2zm0-1a2 2 0 010-4h5a2 2 0 010 4h-5z"/></svg>CNCF Slack</a>
+    <a class="pill ask" href="https://openfga.dev/docs/fga">Ask AI</a>
+  </div>
+  <a class="go qs" href="#start">Quick start</a>
+  <details class="menu">
+    <summary aria-label="Open menu"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="#fff" stroke-width="2"/></svg>Menu</summary>
+    <div class="panel">
+      <a href="https://openfga.dev/">Home</a>
+      <a href="https://openfga.dev/docs/fga">Docs</a>
+      <a href="https://openfga.dev/docs/api/service">API</a>
+      <a href="https://openfga.dev/project">Project</a>
+      <a href="https://openfga.dev/blog">Blog</a>
+      <a href="https://github.com/openfga/openfga">GitHub (6,000+ stars)</a>
+      <a href="https://twitter.com/OpenFGA">Twitter</a>
+      <a href="https://openfga.dev/community">CNCF Slack</a>
+      <a href="https://openfga.dev/docs/fga">Ask AI</a>
+    </div>
+  </details>
+</header>
+
+<main id="main">
+
+<!-- 1. ONCE: the question, pending -->
+<section class="stage" aria-labelledby="h-top">
+  <div class="txt">
+    <div class="word"><img src="assets/openfga_logo.svg" alt="OpenFGA" width="330" height="79"></div>
+    <p class="eyebrow">Fine-Grained Authorization</p>
+    <h1 id="h-top">Can anne view the roadmap<span class="q">?</span></h1>
+    <p class="lede">Every feature you ship asks a question like this. OpenFGA, the open-source authorization solution, answers it from the relationships between your users and your objects.</p>
+    <div class="acts">
+      <a class="go" href="#start"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 0L2 9h5l-1 7 8-10H9l.5-6z" fill="currentColor"/></svg>Quick start</a>
+      <a class="tl" href="https://github.com/openfga/openfga">Join us on GitHub</a>
+    </div>
+  </div>
+  <div class="art"><svg class="lat hero" viewBox="0 0 568 624" role="img" aria-label="The OpenFGA dot lattice. Two dots are marked: user anne and document roadmap. No path joins them yet." xmlns="http://www.w3.org/2000/svg">
+<line x1="88" y1="32" x2="144" y2="32" stroke="#6aee96" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="144" y1="32" x2="200" y2="32" stroke="#60eea3" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="256" y1="32" x2="256" y2="88" stroke="#51efb6" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="256" y1="88" x2="312" y2="32" stroke="#4cefbc" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="312" y1="88" x2="312" y2="144" stroke="#48efc2" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="368" y1="88" x2="368" y2="144" stroke="#3ef0cf" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="480" y1="88" x2="536" y2="88" stroke="#25f1ef" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="200" y1="144" x2="200" y2="200" stroke="#5beea9" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="368" y1="144" x2="424" y2="144" stroke="#39f0d5" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="480" y1="200" x2="536" y2="256" stroke="#25f1ef" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="312" y1="256" x2="368" y2="200" stroke="#43efc9" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="88" y1="312" x2="144" y2="368" stroke="#6aee96" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="424" y1="312" x2="480" y2="312" stroke="#2ff0e2" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="88" y1="368" x2="144" y2="424" stroke="#6aee96" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="88" y1="536" x2="88" y2="592" stroke="#6fed90" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="144" y1="536" x2="144" y2="592" stroke="#65ee9c" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="200" y1="536" x2="200" y2="592" stroke="#5beea9" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="312" y1="536" x2="368" y2="480" stroke="#43efc9" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="144" y1="592" x2="200" y2="592" stroke="#60eea3" stroke-width="14" stroke-linecap="round" class="amb"/>
+<circle cx="32" cy="32" r="17" fill="#79ed83" class="dot"/>
+<circle cx="88" cy="32" r="17" fill="#6fed90" class="dot"/>
+<circle cx="144" cy="32" r="17" fill="#65ee9c" class="dot"/>
+<circle cx="200" cy="32" r="17" fill="#5beea9" class="dot"/>
+<circle cx="256" cy="32" r="17" fill="#51efb6" class="dot"/>
+<circle cx="312" cy="32" r="17" fill="#48efc2" class="dot"/>
+<circle cx="368" cy="32" r="17" fill="#3ef0cf" class="dot"/>
+<circle cx="424" cy="32" r="17" fill="#34f0dc" class="dot"/>
+<circle cx="480" cy="32" r="17" fill="#2af1e8" class="dot"/>
+<circle cx="536" cy="32" r="17" fill="#20f1f5" class="dot"/>
+<circle cx="32" cy="88" r="17" fill="#79ed83" class="dot"/>
+<circle cx="88" cy="88" r="17" fill="#6fed90" class="dot on"/>
+<circle cx="144" cy="88" r="17" fill="#65ee9c" class="dot"/>
+<circle cx="200" cy="88" r="17" fill="#5beea9" class="dot"/>
+<circle cx="256" cy="88" r="17" fill="#51efb6" class="dot"/>
+<circle cx="312" cy="88" r="17" fill="#48efc2" class="dot"/>
+<circle cx="368" cy="88" r="17" fill="#3ef0cf" class="dot"/>
+<circle cx="424" cy="88" r="17" fill="#34f0dc" class="dot"/>
+<circle cx="480" cy="88" r="17" fill="#2af1e8" class="dot"/>
+<circle cx="536" cy="88" r="17" fill="#20f1f5" class="dot"/>
+<circle cx="32" cy="144" r="17" fill="#79ed83" class="dot"/>
+<circle cx="88" cy="144" r="17" fill="#6fed90" class="dot on"/>
+<circle cx="144" cy="144" r="17" fill="#65ee9c" class="dot"/>
+<circle cx="200" cy="144" r="17" fill="#5beea9" class="dot"/>
+<circle cx="256" cy="144" r="17" fill="#51efb6" class="dot"/>
+<circle cx="312" cy="144" r="17" fill="#48efc2" class="dot"/>
+<circle cx="368" cy="144" r="17" fill="#3ef0cf" class="dot"/>
+<circle cx="424" cy="144" r="17" fill="#34f0dc" class="dot"/>
+<circle cx="480" cy="144" r="17" fill="#2af1e8" class="dot"/>
+<circle cx="536" cy="144" r="17" fill="#20f1f5" class="dot"/>
+<circle cx="32" cy="200" r="17" fill="#79ed83" class="dot"/>
+<circle cx="88" cy="200" r="17" fill="#6fed90" class="dot on"/>
+<circle cx="144" cy="200" r="17" fill="#65ee9c" class="dot"/>
+<circle cx="200" cy="200" r="17" fill="#5beea9" class="dot"/>
+<circle cx="256" cy="200" r="17" fill="#51efb6" class="dot"/>
+<circle cx="312" cy="200" r="17" fill="#48efc2" class="dot"/>
+<circle cx="368" cy="200" r="17" fill="#3ef0cf" class="dot"/>
+<circle cx="424" cy="200" r="17" fill="#34f0dc" class="dot"/>
+<circle cx="480" cy="200" r="17" fill="#2af1e8" class="dot"/>
+<circle cx="536" cy="200" r="17" fill="#20f1f5" class="dot"/>
+<circle cx="32" cy="256" r="17" fill="#79ed83" class="dot"/>
+<circle cx="88" cy="256" r="17" fill="#6fed90" class="dot on"/>
+<circle cx="144" cy="256" r="17" fill="#65ee9c" class="dot"/>
+<circle cx="200" cy="256" r="17" fill="#5beea9" class="dot"/>
+<circle cx="256" cy="256" r="17" fill="#51efb6" class="dot"/>
+<circle cx="312" cy="256" r="17" fill="#48efc2" class="dot"/>
+<circle cx="368" cy="256" r="17" fill="#3ef0cf" class="dot"/>
+<circle cx="424" cy="256" r="17" fill="#34f0dc" class="dot"/>
+<circle cx="480" cy="256" r="17" fill="#2af1e8" class="dot"/>
+<circle cx="536" cy="256" r="17" fill="#20f1f5" class="dot"/>
+<circle cx="32" cy="312" r="17" fill="#79ed83" class="dot"/>
+<circle cx="88" cy="312" r="17" fill="#6fed90" class="dot"/>
+<circle cx="144" cy="312" r="17" fill="#65ee9c" class="dot on"/>
+<circle cx="200" cy="312" r="17" fill="#5beea9" class="dot"/>
+<circle cx="256" cy="312" r="17" fill="#51efb6" class="dot"/>
+<circle cx="312" cy="312" r="17" fill="#48efc2" class="dot"/>
+<circle cx="368" cy="312" r="17" fill="#3ef0cf" class="dot"/>
+<circle cx="424" cy="312" r="17" fill="#34f0dc" class="dot"/>
+<circle cx="480" cy="312" r="17" fill="#2af1e8" class="dot"/>
+<circle cx="536" cy="312" r="17" fill="#20f1f5" class="dot"/>
+<circle cx="32" cy="368" r="17" fill="#79ed83" class="dot"/>
+<circle cx="88" cy="368" r="17" fill="#6fed90" class="dot"/>
+<circle cx="144" cy="368" r="17" fill="#65ee9c" class="dot"/>
+<circle cx="200" cy="368" r="17" fill="#5beea9" class="dot on"/>
+<circle cx="256" cy="368" r="17" fill="#51efb6" class="dot"/>
+<circle cx="312" cy="368" r="17" fill="#48efc2" class="dot"/>
+<circle cx="368" cy="368" r="17" fill="#3ef0cf" class="dot"/>
+<circle cx="424" cy="368" r="17" fill="#34f0dc" class="dot"/>
+<circle cx="480" cy="368" r="17" fill="#2af1e8" class="dot"/>
+<circle cx="536" cy="368" r="17" fill="#20f1f5" class="dot"/>
+<circle cx="32" cy="424" r="17" fill="#79ed83" class="dot"/>
+<circle cx="88" cy="424" r="17" fill="#6fed90" class="dot"/>
+<circle cx="144" cy="424" r="17" fill="#65ee9c" class="dot"/>
+<circle cx="200" cy="424" r="17" fill="#5beea9" class="dot"/>
+<circle cx="256" cy="424" r="17" fill="#51efb6" class="dot on"/>
+<circle cx="312" cy="424" r="17" fill="#48efc2" class="dot"/>
+<circle cx="368" cy="424" r="17" fill="#3ef0cf" class="dot"/>
+<circle cx="424" cy="424" r="17" fill="#34f0dc" class="dot"/>
+<circle cx="480" cy="424" r="17" fill="#2af1e8" class="dot"/>
+<circle cx="536" cy="424" r="17" fill="#20f1f5" class="dot"/>
+<circle cx="32" cy="480" r="17" fill="#79ed83" class="dot"/>
+<circle cx="88" cy="480" r="17" fill="#6fed90" class="dot"/>
+<circle cx="144" cy="480" r="17" fill="#65ee9c" class="dot"/>
+<circle cx="200" cy="480" r="17" fill="#5beea9" class="dot"/>
+<circle cx="256" cy="480" r="17" fill="#51efb6" class="dot"/>
+<circle cx="312" cy="480" r="17" fill="#48efc2" class="dot on"/>
+<circle cx="368" cy="480" r="17" fill="#3ef0cf" class="dot"/>
+<circle cx="424" cy="480" r="17" fill="#34f0dc" class="dot"/>
+<circle cx="480" cy="480" r="17" fill="#2af1e8" class="dot"/>
+<circle cx="536" cy="480" r="17" fill="#20f1f5" class="dot"/>
+<circle cx="32" cy="536" r="17" fill="#79ed83" class="dot"/>
+<circle cx="88" cy="536" r="17" fill="#6fed90" class="dot"/>
+<circle cx="144" cy="536" r="17" fill="#65ee9c" class="dot"/>
+<circle cx="200" cy="536" r="17" fill="#5beea9" class="dot"/>
+<circle cx="256" cy="536" r="17" fill="#51efb6" class="dot"/>
+<circle cx="312" cy="536" r="17" fill="#48efc2" class="dot"/>
+<circle cx="368" cy="536" r="17" fill="#3ef0cf" class="dot on"/>
+<circle cx="424" cy="536" r="17" fill="#34f0dc" class="dot on"/>
+<circle cx="480" cy="536" r="17" fill="#2af1e8" class="dot on"/>
+<circle cx="536" cy="536" r="17" fill="#20f1f5" class="dot"/>
+<circle cx="32" cy="592" r="17" fill="#79ed83" class="dot"/>
+<circle cx="88" cy="592" r="17" fill="#6fed90" class="dot"/>
+<circle cx="144" cy="592" r="17" fill="#65ee9c" class="dot"/>
+<circle cx="200" cy="592" r="17" fill="#5beea9" class="dot"/>
+<circle cx="256" cy="592" r="17" fill="#51efb6" class="dot"/>
+<circle cx="312" cy="592" r="17" fill="#48efc2" class="dot"/>
+<circle cx="368" cy="592" r="17" fill="#3ef0cf" class="dot"/>
+<circle cx="424" cy="592" r="17" fill="#34f0dc" class="dot"/>
+<circle cx="480" cy="592" r="17" fill="#2af1e8" class="dot"/>
+<circle cx="536" cy="592" r="17" fill="#20f1f5" class="dot"/>
+<circle cx="88" cy="88" r="24" class="ring"/>
+<rect x="111" y="76" width="99" height="25" rx="5" class="lb"/>
+<text x="119" y="93" text-anchor="start" class="nl">user:anne</text>
+<circle cx="480" cy="536" r="24" class="ring"/>
+<rect x="398" y="484" width="163" height="25" rx="5" class="lb"/>
+<text x="480" y="501" text-anchor="middle" class="nl">document:roadmap</text>
+</svg></div>
+</section>
+
+<!-- 2. EVERY DAY: the if-statements -->
+<section class="sec why" id="why" aria-labelledby="h-why">
+  <div>
+    <p class="kick">today</p>
+    <h2 id="h-why">The code that decides who sees what is the code nobody wants to touch.</h2>
+    <p class="say">It starts as one check. Then come shared folders, organizations, admins, a private flag. Each rule is another branch, copied into every service that needs to know.</p>
+  </div>
+  <div>
+    <p class="ifs lbl">canView.js<span class="ex">Example</span></p>
+    <ul class="ifs" aria-label="An example of hand-written permission checks">
+      <li><span class="bk"><i></i><b></b><i></i></span><code>if (user.id === doc.ownerId) return true;</code></li>
+      <li><span class="bk"><i></i><b></b><i></i></span><code>if (doc.sharedWith.includes(user.id)) return true;</code></li>
+      <li><span class="bk"><i></i><b></b><i></i></span><code>if (user.orgId === doc.orgId &amp;&amp; doc.orgVisible) return true;</code></li>
+      <li><span class="bk"><i></i><b></b><i></i></span><code>const folder = await db.folders.find(doc.folderId);</code></li>
+      <li><span class="bk"><i></i><b></b><i></i></span><code>if (folder?.viewers.includes(user.id)) return true;</code></li>
+      <li><span class="bk"><i></i><b></b><i></i></span><code>if (await canViewFolder(user, folder?.parentId)) return true;</code></li>
+      <li><span class="bk"><i></i><b></b><i></i></span><code>if (user.role === "admin" &amp;&amp; !doc.private) return true;</code></li>
+      <li><span class="bk"><i></i><b></b><i></i></span><code>return false;</code></li>
+      <li class="one"><span class="bk"><i></i><b></b><i></i></span><code>await fga.check({ user: <span class="tok-s">"user:anne"</span>, relation: <span class="tok-r">"viewer"</span>, object: <span class="tok-s">"document:roadmap"</span> })</code></li>
+    </ul>
+    <p class="note">With OpenFGA the branches leave your application code. What is left is one question, asked the same way everywhere.</p>
+  </div>
+</section>
+
+<!-- 3. UNTIL: write it down once -->
+<section class="sec model" id="model" aria-labelledby="h-model">
+  <div>
+    <p class="kick">model any authorization system</p>
+    <h2 id="h-model">Write the rule as a sentence. Then write it once, as a model.</h2>
+    <p class="plain">A user can view a document if they are a viewer of it, or a viewer of the folder that is its parent.</p>
+    <p class="say">OpenFGA takes the best ideas from Google’s Zanzibar paper for Relationship-Based Access Control, and also solves problems for Role-Based and Attribute-Based Access Control use cases. The modeling language is powerful enough for engineers, but friendly enough for other stakeholders on your team as well.</p>
+  </div>
+  <div>
+    <pre class="dsl" aria-label="Authorization model"><code><span class="k">model</span>
+  <span class="k">schema</span> 1.1
+
+<span class="k">type</span> <span class="t">user</span>
+
+<span class="k">type</span> <span class="t">organization</span>
+  <span class="k">relations</span>
+    <span class="k">define</span> <span class="r">member</span>: <span class="a">[user]</span>
+
+<span class="k">type</span> <span class="t">folder</span>
+  <span class="k">relations</span>
+    <span class="k">define</span> <span class="r">viewer</span>: <span class="a">[user, organization#member]</span>
+
+<span class="k">type</span> <span class="t">document</span>
+  <span class="k">relations</span>
+    <span class="k">define</span> <span class="r">parent</span>: <span class="a">[folder]</span>
+    <span class="k">define</span> <span class="r">viewer</span>: <span class="a">[user, organization#member]</span> <span class="k">or</span> <span class="r">viewer</span> <span class="k">from</span> <span class="r">parent</span></code></pre>
+    <p class="dslcap">Types are dots. Relations are the bonds between them.</p>
+  </div>
+  <div class="guides" aria-label="Modeling guides">
+    <a href="https://openfga.dev/docs/modeling/user-groups"><svg class="gl" viewBox="0 0 66 66" aria-hidden="true"><line x1="11.0" y1="11.0" x2="33.0" y2="33.0" class="gb"/><line x1="11.0" y1="33.0" x2="33.0" y2="33.0" class="gb"/><line x1="11.0" y1="55.0" x2="33.0" y2="33.0" class="gb"/><line x1="33.0" y1="33.0" x2="55.0" y2="33.0" class="gb"/><circle cx="11.0" cy="11.0" r="6" class="gd"/><circle cx="33.0" cy="11.0" r="6" class="gd"/><circle cx="55.0" cy="11.0" r="6" class="gd"/><circle cx="11.0" cy="33.0" r="6" class="gd"/><circle cx="33.0" cy="33.0" r="6" class="gd"/><circle cx="55.0" cy="33.0" r="6" class="gd"/><circle cx="11.0" cy="55.0" r="6" class="gd"/><circle cx="33.0" cy="55.0" r="6" class="gd"/><circle cx="55.0" cy="55.0" r="6" class="gd"/></svg>User groups<small>many users, one team</small></a>
+    <a href="https://openfga.dev/docs/modeling/roles-and-permissions"><svg class="gl" viewBox="0 0 66 66" aria-hidden="true"><line x1="11.0" y1="11.0" x2="33.0" y2="11.0" class="gb"/><line x1="33.0" y1="11.0" x2="55.0" y2="11.0" class="gb"/><line x1="33.0" y1="11.0" x2="33.0" y2="33.0" class="gb"/><line x1="33.0" y1="33.0" x2="33.0" y2="55.0" class="gb"/><circle cx="11.0" cy="11.0" r="6" class="gd"/><circle cx="33.0" cy="11.0" r="6" class="gd"/><circle cx="55.0" cy="11.0" r="6" class="gd"/><circle cx="11.0" cy="33.0" r="6" class="gd"/><circle cx="33.0" cy="33.0" r="6" class="gd"/><circle cx="55.0" cy="33.0" r="6" class="gd"/><circle cx="11.0" cy="55.0" r="6" class="gd"/><circle cx="33.0" cy="55.0" r="6" class="gd"/><circle cx="55.0" cy="55.0" r="6" class="gd"/></svg>Roles and permissions<small>RBAC, kept</small></a>
+    <a href="https://openfga.dev/docs/modeling/parent-child"><svg class="gl" viewBox="0 0 66 66" aria-hidden="true"><line x1="11.0" y1="11.0" x2="33.0" y2="33.0" class="gb"/><line x1="33.0" y1="33.0" x2="55.0" y2="55.0" class="gb"/><circle cx="11.0" cy="11.0" r="6" class="gd"/><circle cx="33.0" cy="11.0" r="6" class="gd"/><circle cx="55.0" cy="11.0" r="6" class="gd"/><circle cx="11.0" cy="33.0" r="6" class="gd"/><circle cx="33.0" cy="33.0" r="6" class="gd"/><circle cx="55.0" cy="33.0" r="6" class="gd"/><circle cx="11.0" cy="55.0" r="6" class="gd"/><circle cx="33.0" cy="55.0" r="6" class="gd"/><circle cx="55.0" cy="55.0" r="6" class="gd"/></svg>Parent-child objects<small>folders, projects, orgs</small></a>
+    <a href="https://openfga.dev/docs/modeling/blocklists"><svg class="gl" viewBox="0 0 66 66" aria-hidden="true"><line x1="11.0" y1="33.0" x2="33.0" y2="33.0" class="gb"/><circle cx="11.0" cy="11.0" r="6" class="gd"/><circle cx="33.0" cy="11.0" r="6" class="gd"/><circle cx="55.0" cy="11.0" r="6" class="gd"/><circle cx="11.0" cy="33.0" r="6" class="gd"/><circle cx="33.0" cy="33.0" r="6" class="gd"/><circle cx="55.0" cy="33.0" r="6" class="gd"/><circle cx="11.0" cy="55.0" r="6" class="gd"/><circle cx="33.0" cy="55.0" r="6" class="gd"/><circle cx="55.0" cy="55.0" r="6" class="gd"/><line x1="33.0" y1="33.0" x2="55.0" y2="33.0" class="gx"/></svg>Blocklists<small>a bond that says no</small></a>
+    <a href="https://openfga.dev/docs/modeling/public-access"><svg class="gl" viewBox="0 0 66 66" aria-hidden="true"><line x1="33.0" y1="33.0" x2="11.0" y2="11.0" class="gb"/><line x1="33.0" y1="33.0" x2="55.0" y2="11.0" class="gb"/><line x1="33.0" y1="33.0" x2="11.0" y2="55.0" class="gb"/><line x1="33.0" y1="33.0" x2="55.0" y2="55.0" class="gb"/><line x1="33.0" y1="33.0" x2="33.0" y2="11.0" class="gb"/><line x1="33.0" y1="33.0" x2="33.0" y2="55.0" class="gb"/><line x1="33.0" y1="33.0" x2="11.0" y2="33.0" class="gb"/><line x1="33.0" y1="33.0" x2="55.0" y2="33.0" class="gb"/><circle cx="11.0" cy="11.0" r="6" class="gd"/><circle cx="33.0" cy="11.0" r="6" class="gd"/><circle cx="55.0" cy="11.0" r="6" class="gd"/><circle cx="11.0" cy="33.0" r="6" class="gd"/><circle cx="33.0" cy="33.0" r="6" class="gd"/><circle cx="55.0" cy="33.0" r="6" class="gd"/><circle cx="11.0" cy="55.0" r="6" class="gd"/><circle cx="33.0" cy="55.0" r="6" class="gd"/><circle cx="55.0" cy="55.0" r="6" class="gd"/></svg>Public access<small>everyone, as user:*</small></a>
+    <a href="https://openfga.dev/docs/modeling/conditions"><svg class="gl" viewBox="0 0 66 66" aria-hidden="true"><line x1="11.0" y1="33.0" x2="33.0" y2="33.0" class="gb"/><circle cx="11.0" cy="11.0" r="6" class="gd"/><circle cx="33.0" cy="11.0" r="6" class="gd"/><circle cx="55.0" cy="11.0" r="6" class="gd"/><circle cx="11.0" cy="33.0" r="6" class="gd"/><circle cx="33.0" cy="33.0" r="6" class="gd"/><circle cx="55.0" cy="33.0" r="6" class="gd"/><circle cx="11.0" cy="55.0" r="6" class="gd"/><circle cx="33.0" cy="55.0" r="6" class="gd"/><circle cx="55.0" cy="55.0" r="6" class="gd"/><line x1="33.0" y1="33.0" x2="55.0" y2="33.0" class="gb gc"/></svg>Conditions<small>ABAC, in CEL</small></a>
+  </div>
+</section>
+
+<!-- 4. BECAUSE OF THAT: one question, any language -->
+<section class="sec code" id="code" aria-labelledby="h-code">
+  <div>
+    <p class="kick">works with your code</p>
+    <h2 id="h-code">Ask the same question from any service.</h2>
+    <ul class="sdk" aria-label="The check, in each SDK">
+      <li><i></i><b>JavaScript</b><code>await fgaClient.check({ user, relation, object })</code></li>
+      <li><i></i><b>Go</b><code>fgaClient.Check(ctx).Body(client.ClientCheckRequest{...}).Execute()</code></li>
+      <li><i></i><b>Python</b><code>await fga_client.check(ClientCheckRequest(user=..., relation=..., object=...))</code></li>
+      <li><i></i><b>Java</b><code>fgaClient.check(new ClientCheckRequest().user(...).relation(...)._object(...))</code></li>
+      <li><i></i><b>.NET</b><code>await fgaClient.Check(new ClientCheckRequest { User = ..., Relation = ..., Object = ... })</code></li>
+      <li><i></i><b>HTTP</b><code>POST /stores/{store_id}/check</code></li>
+    </ul>
+  </div>
+  <div class="fan" aria-hidden="true">
+    <svg viewBox="0 0 420 520">
+      <line class="fl" x1="10" y1="32" x2="300" y2="200"/>
+      <line class="fl" x1="10" y1="96" x2="300" y2="200"/>
+      <line class="fl" x1="10" y1="160" x2="300" y2="200"/>
+      <line class="fl" x1="10" y1="224" x2="300" y2="200"/>
+      <line class="fl" x1="10" y1="288" x2="300" y2="200"/>
+      <line class="fl" x1="10" y1="352" x2="300" y2="200"/>
+      <circle class="srv" cx="300" cy="200" r="34"/>
+      <text class="big" x="300" y="140" text-anchor="middle">OpenFGA</text>
+      <text x="300" y="262" text-anchor="middle">HTTP :8080 · gRPC :8081</text>
+      <line class="sl" x1="300" y1="290" x2="210" y2="400"/><line class="sl" x1="300" y1="290" x2="270" y2="400"/>
+      <line class="sl" x1="300" y1="290" x2="330" y2="400"/><line class="sl" x1="300" y1="290" x2="390" y2="400"/>
+      <circle class="st" cx="210" cy="400" r="12"/><circle class="st" cx="270" cy="400" r="12"/><circle class="st" cx="330" cy="400" r="12"/><circle class="st" cx="390" cy="400" r="12"/>
+      <text x="210" y="440" text-anchor="middle">Postgres</text><text x="270" y="464" text-anchor="middle">MySQL</text><text x="330" y="440" text-anchor="middle">SQLite</text><text x="390" y="464" text-anchor="middle">memory</text>
+    </svg>
+  </div>
+  <p class="claim">SDKs for the most popular languages are already written, with a CLI, a VS Code extension and Helm charts beside them. And OpenFGA is <q>designed to answer authorization check calls in milliseconds</q>, for hobby projects and global platforms alike.</p>
+</section>
+
+<!-- 5. UNTIL FINALLY: the answer, walked -->
+<section class="peak" id="answer" aria-labelledby="h-answer">
+  <div class="in">
+    <p class="kick">the answer</p>
+    <h2 id="h-answer">Yes, and here is why: three relationships, one path.</h2>
+  </div>
+  <div class="wide" id="walk">
+    <svg class="lat peak" viewBox="0 0 1328 488" role="img" aria-label="Full-width lattice. One path is lit: user anne is a member of organization acme; acme members are viewers of folder product; product is the parent of document roadmap. The check returns allowed: true." xmlns="http://www.w3.org/2000/svg">
+<line x1="634" y1="34" x2="694" y2="94" stroke="#4cefbc" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="694" y1="34" x2="754" y2="34" stroke="#48efc1" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="1174" y1="34" x2="1234" y2="34" stroke="#26f1ed" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="34" y1="94" x2="94" y2="34" stroke="#77ed86" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="394" y1="94" x2="454" y2="94" stroke="#5deea6" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="994" y1="94" x2="1054" y2="94" stroke="#33f0dd" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="34" y1="154" x2="34" y2="214" stroke="#79ed83" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="154" y1="154" x2="214" y2="94" stroke="#6eed91" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="574" y1="154" x2="574" y2="214" stroke="#53efb4" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="754" y1="154" x2="814" y2="214" stroke="#44efc7" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="814" y1="154" x2="874" y2="94" stroke="#40f0cc" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="1054" y1="154" x2="1114" y2="94" stroke="#2ff0e2" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="394" y1="214" x2="454" y2="274" stroke="#5deea6" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="574" y1="214" x2="574" y2="274" stroke="#53efb4" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="274" y1="274" x2="334" y2="274" stroke="#66ee9b" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="454" y1="274" x2="514" y2="334" stroke="#59eeac" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="1054" y1="274" x2="1054" y2="334" stroke="#31f0df" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="394" y1="334" x2="454" y2="334" stroke="#5deea6" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="394" y1="394" x2="454" y2="454" stroke="#5deea6" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="574" y1="394" x2="634" y2="454" stroke="#51efb7" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="754" y1="394" x2="814" y2="454" stroke="#44efc7" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="814" y1="394" x2="874" y2="334" stroke="#40f0cc" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="1114" y1="394" x2="1174" y2="394" stroke="#2bf1e7" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="94" y1="454" x2="154" y2="454" stroke="#73ed8b" stroke-width="15" stroke-linecap="round" class="amb"/>
+<circle cx="34" cy="34" r="18" fill="#79ed83" class="dot"/>
+<circle cx="94" cy="34" r="18" fill="#75ed88" class="dot"/>
+<circle cx="154" cy="34" r="18" fill="#71ed8e" class="dot"/>
+<circle cx="214" cy="34" r="18" fill="#6cee93" class="dot"/>
+<circle cx="274" cy="34" r="18" fill="#68ee99" class="dot"/>
+<circle cx="334" cy="34" r="18" fill="#64ee9e" class="dot"/>
+<circle cx="394" cy="34" r="18" fill="#60eea4" class="dot"/>
+<circle cx="454" cy="34" r="18" fill="#5beea9" class="dot"/>
+<circle cx="514" cy="34" r="18" fill="#57efae" class="dot"/>
+<circle cx="574" cy="34" r="18" fill="#53efb4" class="dot"/>
+<circle cx="634" cy="34" r="18" fill="#4fefb9" class="dot"/>
+<circle cx="694" cy="34" r="18" fill="#4aefbf" class="dot"/>
+<circle cx="754" cy="34" r="18" fill="#46efc4" class="dot"/>
+<circle cx="814" cy="34" r="18" fill="#42efca" class="dot"/>
+<circle cx="874" cy="34" r="18" fill="#3ef0cf" class="dot"/>
+<circle cx="934" cy="34" r="18" fill="#39f0d4" class="dot"/>
+<circle cx="994" cy="34" r="18" fill="#35f0da" class="dot"/>
+<circle cx="1054" cy="34" r="18" fill="#31f0df" class="dot"/>
+<circle cx="1114" cy="34" r="18" fill="#2df0e5" class="dot"/>
+<circle cx="1174" cy="34" r="18" fill="#28f1ea" class="dot"/>
+<circle cx="1234" cy="34" r="18" fill="#24f1f0" class="dot"/>
+<circle cx="1294" cy="34" r="18" fill="#20f1f5" class="dot"/>
+<circle cx="34" cy="94" r="18" fill="#79ed83" class="dot"/>
+<circle cx="94" cy="94" r="18" fill="#75ed88" class="dot"/>
+<circle cx="154" cy="94" r="18" fill="#71ed8e" class="dot"/>
+<circle cx="214" cy="94" r="18" fill="#6cee93" class="dot"/>
+<circle cx="274" cy="94" r="18" fill="#68ee99" class="dot"/>
+<circle cx="334" cy="94" r="18" fill="#64ee9e" class="dot"/>
+<circle cx="394" cy="94" r="18" fill="#60eea4" class="dot"/>
+<circle cx="454" cy="94" r="18" fill="#5beea9" class="dot"/>
+<circle cx="514" cy="94" r="18" fill="#57efae" class="dot"/>
+<circle cx="574" cy="94" r="18" fill="#53efb4" class="dot"/>
+<circle cx="634" cy="94" r="18" fill="#4fefb9" class="dot"/>
+<circle cx="694" cy="94" r="18" fill="#4aefbf" class="dot"/>
+<circle cx="754" cy="94" r="18" fill="#46efc4" class="dot"/>
+<circle cx="814" cy="94" r="18" fill="#42efca" class="dot"/>
+<circle cx="874" cy="94" r="18" fill="#3ef0cf" class="dot"/>
+<circle cx="934" cy="94" r="18" fill="#39f0d4" class="dot"/>
+<circle cx="994" cy="94" r="18" fill="#35f0da" class="dot"/>
+<circle cx="1054" cy="94" r="18" fill="#31f0df" class="dot"/>
+<circle cx="1114" cy="94" r="18" fill="#2df0e5" class="dot"/>
+<circle cx="1174" cy="94" r="18" fill="#28f1ea" class="dot"/>
+<circle cx="1234" cy="94" r="18" fill="#24f1f0" class="dot"/>
+<circle cx="1294" cy="94" r="18" fill="#20f1f5" class="dot"/>
+<circle cx="34" cy="154" r="18" fill="#79ed83" class="dot"/>
+<circle cx="94" cy="154" r="18" fill="#75ed88" class="dot"/>
+<circle cx="154" cy="154" r="18" fill="#71ed8e" class="dot"/>
+<circle cx="214" cy="154" r="18" fill="#6cee93" class="dot on"/>
+<circle cx="274" cy="154" r="18" fill="#68ee99" class="dot on"/>
+<circle cx="334" cy="154" r="18" fill="#64ee9e" class="dot on"/>
+<circle cx="394" cy="154" r="18" fill="#60eea4" class="dot on"/>
+<circle cx="454" cy="154" r="18" fill="#5beea9" class="dot"/>
+<circle cx="514" cy="154" r="18" fill="#57efae" class="dot"/>
+<circle cx="574" cy="154" r="18" fill="#53efb4" class="dot"/>
+<circle cx="634" cy="154" r="18" fill="#4fefb9" class="dot"/>
+<circle cx="694" cy="154" r="18" fill="#4aefbf" class="dot"/>
+<circle cx="754" cy="154" r="18" fill="#46efc4" class="dot"/>
+<circle cx="814" cy="154" r="18" fill="#42efca" class="dot"/>
+<circle cx="874" cy="154" r="18" fill="#3ef0cf" class="dot"/>
+<circle cx="934" cy="154" r="18" fill="#39f0d4" class="dot"/>
+<circle cx="994" cy="154" r="18" fill="#35f0da" class="dot"/>
+<circle cx="1054" cy="154" r="18" fill="#31f0df" class="dot"/>
+<circle cx="1114" cy="154" r="18" fill="#2df0e5" class="dot"/>
+<circle cx="1174" cy="154" r="18" fill="#28f1ea" class="dot"/>
+<circle cx="1234" cy="154" r="18" fill="#24f1f0" class="dot"/>
+<circle cx="1294" cy="154" r="18" fill="#20f1f5" class="dot"/>
+<circle cx="34" cy="214" r="18" fill="#79ed83" class="dot"/>
+<circle cx="94" cy="214" r="18" fill="#75ed88" class="dot"/>
+<circle cx="154" cy="214" r="18" fill="#71ed8e" class="dot on"/>
+<circle cx="214" cy="214" r="18" fill="#6cee93" class="dot"/>
+<circle cx="274" cy="214" r="18" fill="#68ee99" class="dot"/>
+<circle cx="334" cy="214" r="18" fill="#64ee9e" class="dot"/>
+<circle cx="394" cy="214" r="18" fill="#60eea4" class="dot"/>
+<circle cx="454" cy="214" r="18" fill="#5beea9" class="dot on"/>
+<circle cx="514" cy="214" r="18" fill="#57efae" class="dot"/>
+<circle cx="574" cy="214" r="18" fill="#53efb4" class="dot"/>
+<circle cx="634" cy="214" r="18" fill="#4fefb9" class="dot"/>
+<circle cx="694" cy="214" r="18" fill="#4aefbf" class="dot"/>
+<circle cx="754" cy="214" r="18" fill="#46efc4" class="dot"/>
+<circle cx="814" cy="214" r="18" fill="#42efca" class="dot"/>
+<circle cx="874" cy="214" r="18" fill="#3ef0cf" class="dot on"/>
+<circle cx="934" cy="214" r="18" fill="#39f0d4" class="dot on"/>
+<circle cx="994" cy="214" r="18" fill="#35f0da" class="dot on"/>
+<circle cx="1054" cy="214" r="18" fill="#31f0df" class="dot on"/>
+<circle cx="1114" cy="214" r="18" fill="#2df0e5" class="dot on"/>
+<circle cx="1174" cy="214" r="18" fill="#28f1ea" class="dot on"/>
+<circle cx="1234" cy="214" r="18" fill="#24f1f0" class="dot"/>
+<circle cx="1294" cy="214" r="18" fill="#20f1f5" class="dot"/>
+<circle cx="34" cy="274" r="18" fill="#79ed83" class="dot"/>
+<circle cx="94" cy="274" r="18" fill="#75ed88" class="dot on"/>
+<circle cx="154" cy="274" r="18" fill="#71ed8e" class="dot"/>
+<circle cx="214" cy="274" r="18" fill="#6cee93" class="dot"/>
+<circle cx="274" cy="274" r="18" fill="#68ee99" class="dot"/>
+<circle cx="334" cy="274" r="18" fill="#64ee9e" class="dot"/>
+<circle cx="394" cy="274" r="18" fill="#60eea4" class="dot"/>
+<circle cx="454" cy="274" r="18" fill="#5beea9" class="dot"/>
+<circle cx="514" cy="274" r="18" fill="#57efae" class="dot on"/>
+<circle cx="574" cy="274" r="18" fill="#53efb4" class="dot"/>
+<circle cx="634" cy="274" r="18" fill="#4fefb9" class="dot"/>
+<circle cx="694" cy="274" r="18" fill="#4aefbf" class="dot"/>
+<circle cx="754" cy="274" r="18" fill="#46efc4" class="dot"/>
+<circle cx="814" cy="274" r="18" fill="#42efca" class="dot on"/>
+<circle cx="874" cy="274" r="18" fill="#3ef0cf" class="dot"/>
+<circle cx="934" cy="274" r="18" fill="#39f0d4" class="dot"/>
+<circle cx="994" cy="274" r="18" fill="#35f0da" class="dot"/>
+<circle cx="1054" cy="274" r="18" fill="#31f0df" class="dot"/>
+<circle cx="1114" cy="274" r="18" fill="#2df0e5" class="dot"/>
+<circle cx="1174" cy="274" r="18" fill="#28f1ea" class="dot"/>
+<circle cx="1234" cy="274" r="18" fill="#24f1f0" class="dot"/>
+<circle cx="1294" cy="274" r="18" fill="#20f1f5" class="dot"/>
+<circle cx="34" cy="334" r="18" fill="#79ed83" class="dot"/>
+<circle cx="94" cy="334" r="18" fill="#75ed88" class="dot"/>
+<circle cx="154" cy="334" r="18" fill="#71ed8e" class="dot"/>
+<circle cx="214" cy="334" r="18" fill="#6cee93" class="dot"/>
+<circle cx="274" cy="334" r="18" fill="#68ee99" class="dot"/>
+<circle cx="334" cy="334" r="18" fill="#64ee9e" class="dot"/>
+<circle cx="394" cy="334" r="18" fill="#60eea4" class="dot"/>
+<circle cx="454" cy="334" r="18" fill="#5beea9" class="dot"/>
+<circle cx="514" cy="334" r="18" fill="#57efae" class="dot"/>
+<circle cx="574" cy="334" r="18" fill="#53efb4" class="dot on"/>
+<circle cx="634" cy="334" r="18" fill="#4fefb9" class="dot on"/>
+<circle cx="694" cy="334" r="18" fill="#4aefbf" class="dot on"/>
+<circle cx="754" cy="334" r="18" fill="#46efc4" class="dot on"/>
+<circle cx="814" cy="334" r="18" fill="#42efca" class="dot"/>
+<circle cx="874" cy="334" r="18" fill="#3ef0cf" class="dot"/>
+<circle cx="934" cy="334" r="18" fill="#39f0d4" class="dot"/>
+<circle cx="994" cy="334" r="18" fill="#35f0da" class="dot"/>
+<circle cx="1054" cy="334" r="18" fill="#31f0df" class="dot"/>
+<circle cx="1114" cy="334" r="18" fill="#2df0e5" class="dot"/>
+<circle cx="1174" cy="334" r="18" fill="#28f1ea" class="dot"/>
+<circle cx="1234" cy="334" r="18" fill="#24f1f0" class="dot"/>
+<circle cx="1294" cy="334" r="18" fill="#20f1f5" class="dot"/>
+<circle cx="34" cy="394" r="18" fill="#79ed83" class="dot"/>
+<circle cx="94" cy="394" r="18" fill="#75ed88" class="dot"/>
+<circle cx="154" cy="394" r="18" fill="#71ed8e" class="dot"/>
+<circle cx="214" cy="394" r="18" fill="#6cee93" class="dot"/>
+<circle cx="274" cy="394" r="18" fill="#68ee99" class="dot"/>
+<circle cx="334" cy="394" r="18" fill="#64ee9e" class="dot"/>
+<circle cx="394" cy="394" r="18" fill="#60eea4" class="dot"/>
+<circle cx="454" cy="394" r="18" fill="#5beea9" class="dot"/>
+<circle cx="514" cy="394" r="18" fill="#57efae" class="dot"/>
+<circle cx="574" cy="394" r="18" fill="#53efb4" class="dot"/>
+<circle cx="634" cy="394" r="18" fill="#4fefb9" class="dot"/>
+<circle cx="694" cy="394" r="18" fill="#4aefbf" class="dot"/>
+<circle cx="754" cy="394" r="18" fill="#46efc4" class="dot"/>
+<circle cx="814" cy="394" r="18" fill="#42efca" class="dot"/>
+<circle cx="874" cy="394" r="18" fill="#3ef0cf" class="dot"/>
+<circle cx="934" cy="394" r="18" fill="#39f0d4" class="dot"/>
+<circle cx="994" cy="394" r="18" fill="#35f0da" class="dot"/>
+<circle cx="1054" cy="394" r="18" fill="#31f0df" class="dot"/>
+<circle cx="1114" cy="394" r="18" fill="#2df0e5" class="dot"/>
+<circle cx="1174" cy="394" r="18" fill="#28f1ea" class="dot"/>
+<circle cx="1234" cy="394" r="18" fill="#24f1f0" class="dot"/>
+<circle cx="1294" cy="394" r="18" fill="#20f1f5" class="dot"/>
+<circle cx="34" cy="454" r="18" fill="#79ed83" class="dot"/>
+<circle cx="94" cy="454" r="18" fill="#75ed88" class="dot"/>
+<circle cx="154" cy="454" r="18" fill="#71ed8e" class="dot"/>
+<circle cx="214" cy="454" r="18" fill="#6cee93" class="dot"/>
+<circle cx="274" cy="454" r="18" fill="#68ee99" class="dot"/>
+<circle cx="334" cy="454" r="18" fill="#64ee9e" class="dot"/>
+<circle cx="394" cy="454" r="18" fill="#60eea4" class="dot"/>
+<circle cx="454" cy="454" r="18" fill="#5beea9" class="dot"/>
+<circle cx="514" cy="454" r="18" fill="#57efae" class="dot"/>
+<circle cx="574" cy="454" r="18" fill="#53efb4" class="dot"/>
+<circle cx="634" cy="454" r="18" fill="#4fefb9" class="dot"/>
+<circle cx="694" cy="454" r="18" fill="#4aefbf" class="dot"/>
+<circle cx="754" cy="454" r="18" fill="#46efc4" class="dot"/>
+<circle cx="814" cy="454" r="18" fill="#42efca" class="dot"/>
+<circle cx="874" cy="454" r="18" fill="#3ef0cf" class="dot"/>
+<circle cx="934" cy="454" r="18" fill="#39f0d4" class="dot"/>
+<circle cx="994" cy="454" r="18" fill="#35f0da" class="dot"/>
+<circle cx="1054" cy="454" r="18" fill="#31f0df" class="dot"/>
+<circle cx="1114" cy="454" r="18" fill="#2df0e5" class="dot"/>
+<circle cx="1174" cy="454" r="18" fill="#28f1ea" class="dot"/>
+<circle cx="1234" cy="454" r="18" fill="#24f1f0" class="dot"/>
+<circle cx="1294" cy="454" r="18" fill="#20f1f5" class="dot"/>
+<path d="M94 274 L154 214 L214 154 L274 154 L334 154 L394 154" class="bond lit b0" pathLength="1" fill="none" stroke-width="15" stroke-linecap="round"/>
+<path d="M394 154 L454 214 L514 274 L574 334 L634 334 L694 334 L754 334" class="bond lit b1" pathLength="1" fill="none" stroke-width="15" stroke-linecap="round"/>
+<path d="M754 334 L814 274 L874 214 L934 214 L994 214 L1054 214 L1114 214 L1174 214" class="bond lit b2" pathLength="1" fill="none" stroke-width="15" stroke-linecap="round"/>
+<circle cx="94" cy="274" r="25" class="ring"/>
+<circle cx="94" cy="274" r="19" class="node"/>
+<rect x="45" y="305" width="99" height="25" rx="5" class="lb"/>
+<text x="94" y="322" text-anchor="middle" class="nl">user:anne</text>
+<circle cx="394" cy="154" r="25" class="ring"/>
+<circle cx="394" cy="154" r="19" class="node"/>
+<rect x="308" y="101" width="172" height="25" rx="5" class="lb"/>
+<text x="394" y="118" text-anchor="middle" class="nl">organization:acme</text>
+<circle cx="754" cy="334" r="25" class="ring"/>
+<circle cx="754" cy="334" r="19" class="node"/>
+<rect x="682" y="365" width="145" height="25" rx="5" class="lb"/>
+<text x="754" y="382" text-anchor="middle" class="nl">folder:product</text>
+<circle cx="1174" cy="214" r="25" class="ring"/>
+<circle cx="1174" cy="214" r="19" class="node"/>
+<rect x="1092" y="161" width="163" height="25" rx="5" class="lb"/>
+<text x="1174" y="178" text-anchor="middle" class="nl">document:roadmap</text>
+<text x="226" y="235" text-anchor="start" class="rel">member</text>
+<text x="598" y="250" text-anchor="start" class="rel">viewer</text>
+<text x="994" y="184" text-anchor="middle" class="rel">parent</text>
+<text x="1174" y="307" text-anchor="middle" class="ans big">allowed: true</text>
+</svg>
+    <p class="call">check( user:anne, <span class="tok-r">viewer</span>, document:roadmap ) &rarr; <b>{ "allowed": true }</b><span class="ex">Example</span></p>
+  </div>
+  <div class="flip">
+    <p><strong>Take one tuple away and the answer changes with it.</strong> Anne leaves acme. Nothing else is edited, no code is deployed, and the same check returns false, everywhere it is asked.</p>
+    <svg viewBox="0 0 520 120" role="img" aria-label="The same path with anne's membership of acme removed. The check returns allowed: false.">
+      <line class="fx" x1="40" y1="50" x2="180" y2="50"/>
+      <line class="fb" x1="180" y1="50" x2="320" y2="50"/><line class="fb" x1="320" y1="50" x2="460" y2="50"/>
+      <circle class="fd" cx="40" cy="50" r="15"/><circle class="fd" cx="180" cy="50" r="15"/><circle class="fd" cx="320" cy="50" r="15"/><circle class="fd" cx="460" cy="50" r="15"/>
+      <text x="40" y="96" text-anchor="middle">anne</text><text x="180" y="96" text-anchor="middle">acme</text><text x="320" y="96" text-anchor="middle">product</text><text x="460" y="96" text-anchor="middle">roadmap</text>
+      <text class="no" x="505" y="20" text-anchor="end">allowed: false</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 6. EVER SINCE (a): who runs it -->
+<section class="sec" id="adopters" aria-labelledby="h-who">
+  <p class="kick">adopted by teams at</p>
+  <h2 id="h-who">Their permissions are relationships now, too.</h2>
+  <div class="who"><ul>
+    <li><img src="assets/adopters/grafana.svg" alt="Grafana Labs" loading="lazy"></li>
+    <li><img src="assets/adopters/canonical.svg" alt="Canonical" loading="lazy"></li>
+    <li><img src="assets/adopters/docker.svg" alt="Docker" loading="lazy"></li>
+    <li><img src="assets/adopters/supabase.svg" alt="Supabase" loading="lazy"></li>
+    <li><img src="assets/adopters/auth0.svg" alt="Auth0" loading="lazy"></li>
+    <li><img src="assets/adopters/okta.svg" alt="Okta" loading="lazy"></li>
+    <li><img src="assets/adopters/sourcegraph.svg" alt="Sourcegraph" loading="lazy"></li>
+    <li><img src="assets/adopters/headspace.svg" alt="Headspace" loading="lazy"></li>
+    <li><img src="assets/adopters/readai.svg" alt="Read AI" loading="lazy"></li>
+    <li><img src="assets/adopters/agicap.svg" alt="Agicap" loading="lazy"></li>
+    <li><img src="assets/adopters/zuplo.svg" alt="Zuplo" loading="lazy"></li>
+    <li><img src="assets/adopters/linuxfoundation.svg" alt="The Linux Foundation" loading="lazy"></li>
+    <li><img src="assets/adopters/earthscope.svg" alt="EarthScope Consortium" loading="lazy"></li>
+    <li><img src="assets/adopters/signoz.svg" alt="SigNoz" loading="lazy"></li>
+    <li><img src="assets/adopters/distyl.svg" alt="Distyl" loading="lazy"></li>
+    <li><img src="assets/adopters/eternal.svg" alt="Eternal" loading="lazy"></li>
+    <li><img src="assets/adopters/flex.svg" alt="flex" loading="lazy"></li>
+    <li><img src="assets/adopters/skyral.svg" alt="Skyral" loading="lazy"></li>
+  </ul></div>
+  <div class="voice">
+    <img src="assets/adopters/grafana.svg" alt="" aria-hidden="true">
+    <blockquote>
+      <p>&ldquo;Grafana user authorization and Role Based Access Control (RBAC) are migrating to OpenFGA. &hellip; We’ve contributed the SQLite storage implementation to OpenFGA.&rdquo;</p>
+      <cite>Grafana Labs, in the <a class="tl" href="https://github.com/openfga/community/blob/main/ADOPTERS.md">OpenFGA adopters list</a></cite>
+    </blockquote>
+  </div>
+  <div class="open">
+    <img src="assets/cncf-icon-white.svg" alt="Cloud Native Computing Foundation">
+    <p>Built in the open. OpenFGA is a <a href="https://www.cncf.io/">Cloud Native Computing Foundation</a> incubating project. Its <a href="https://github.com/openfga/rfcs">RFC process</a> and <a href="https://github.com/openfga/.github/blob/main/CONTRIBUTING.md">governance model</a> invite anyone to become a contributor and to shape the <a href="https://github.com/orgs/openfga/projects/1">public roadmap</a>.</p>
+  </div>
+</section>
+
+<!-- 7. EVER SINCE: the first screen, answered -->
+<section class="stage endsec" id="start" aria-labelledby="h-start">
+  <div class="txt">
+    <div class="word"><img src="assets/openfga_logo.svg" alt="" aria-hidden="true" width="330" height="79"></div>
+    <p class="eyebrow">Quick start</p>
+    <h1 id="h-start">Anne can. Now ask <span class="q">yours.</span></h1>
+    <div class="cmd"><code id="cmd"><span class="p">$</span> docker pull openfga/openfga &amp;&amp; \
+  docker run -p 8080:8080 -p 8081:8081 \
+  -p 3000:3000 openfga/openfga run</code><button class="copy" type="button" data-copy="docker pull openfga/openfga &amp;&amp; docker run -p 8080:8080 -p 8081:8081 -p 3000:3000 openfga/openfga run" hidden>Copy</button></div>
+    <p class="after">OpenFGA will be running at localhost:8080 on your machine, with the Playground on localhost:3000.</p>
+    <div class="acts">
+      <a class="go" href="https://openfga.dev/docs/getting-started"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 0L2 9h5l-1 7 8-10H9l.5-6z" fill="currentColor"/></svg>Getting Started guide</a>
+      <a class="tl" href="https://openfga.dev/docs/fga">Read the documentation</a>
+    </div>
+  </div>
+  <div class="art"><svg class="lat end" viewBox="0 0 568 624" role="img" aria-label="The same lattice, answered: anne to acme, acme to product, product to roadmap. Allowed." xmlns="http://www.w3.org/2000/svg">
+<line x1="88" y1="32" x2="144" y2="32" stroke="#6aee96" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="144" y1="32" x2="200" y2="32" stroke="#60eea3" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="256" y1="32" x2="256" y2="88" stroke="#51efb6" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="256" y1="88" x2="312" y2="32" stroke="#4cefbc" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="312" y1="88" x2="312" y2="144" stroke="#48efc2" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="368" y1="88" x2="368" y2="144" stroke="#3ef0cf" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="480" y1="88" x2="536" y2="88" stroke="#25f1ef" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="200" y1="144" x2="200" y2="200" stroke="#5beea9" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="368" y1="144" x2="424" y2="144" stroke="#39f0d5" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="480" y1="200" x2="536" y2="256" stroke="#25f1ef" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="312" y1="256" x2="368" y2="200" stroke="#43efc9" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="88" y1="312" x2="144" y2="368" stroke="#6aee96" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="424" y1="312" x2="480" y2="312" stroke="#2ff0e2" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="88" y1="368" x2="144" y2="424" stroke="#6aee96" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="88" y1="536" x2="88" y2="592" stroke="#6fed90" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="144" y1="536" x2="144" y2="592" stroke="#65ee9c" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="200" y1="536" x2="200" y2="592" stroke="#5beea9" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="312" y1="536" x2="368" y2="480" stroke="#43efc9" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="144" y1="592" x2="200" y2="592" stroke="#60eea3" stroke-width="14" stroke-linecap="round" class="amb"/>
+<circle cx="32" cy="32" r="17" fill="#79ed83" class="dot"/>
+<circle cx="88" cy="32" r="17" fill="#6fed90" class="dot"/>
+<circle cx="144" cy="32" r="17" fill="#65ee9c" class="dot"/>
+<circle cx="200" cy="32" r="17" fill="#5beea9" class="dot"/>
+<circle cx="256" cy="32" r="17" fill="#51efb6" class="dot"/>
+<circle cx="312" cy="32" r="17" fill="#48efc2" class="dot"/>
+<circle cx="368" cy="32" r="17" fill="#3ef0cf" class="dot"/>
+<circle cx="424" cy="32" r="17" fill="#34f0dc" class="dot"/>
+<circle cx="480" cy="32" r="17" fill="#2af1e8" class="dot"/>
+<circle cx="536" cy="32" r="17" fill="#20f1f5" class="dot"/>
+<circle cx="32" cy="88" r="17" fill="#79ed83" class="dot"/>
+<circle cx="88" cy="88" r="17" fill="#6fed90" class="dot on"/>
+<circle cx="144" cy="88" r="17" fill="#65ee9c" class="dot"/>
+<circle cx="200" cy="88" r="17" fill="#5beea9" class="dot"/>
+<circle cx="256" cy="88" r="17" fill="#51efb6" class="dot"/>
+<circle cx="312" cy="88" r="17" fill="#48efc2" class="dot"/>
+<circle cx="368" cy="88" r="17" fill="#3ef0cf" class="dot"/>
+<circle cx="424" cy="88" r="17" fill="#34f0dc" class="dot"/>
+<circle cx="480" cy="88" r="17" fill="#2af1e8" class="dot"/>
+<circle cx="536" cy="88" r="17" fill="#20f1f5" class="dot"/>
+<circle cx="32" cy="144" r="17" fill="#79ed83" class="dot"/>
+<circle cx="88" cy="144" r="17" fill="#6fed90" class="dot on"/>
+<circle cx="144" cy="144" r="17" fill="#65ee9c" class="dot"/>
+<circle cx="200" cy="144" r="17" fill="#5beea9" class="dot"/>
+<circle cx="256" cy="144" r="17" fill="#51efb6" class="dot"/>
+<circle cx="312" cy="144" r="17" fill="#48efc2" class="dot"/>
+<circle cx="368" cy="144" r="17" fill="#3ef0cf" class="dot"/>
+<circle cx="424" cy="144" r="17" fill="#34f0dc" class="dot"/>
+<circle cx="480" cy="144" r="17" fill="#2af1e8" class="dot"/>
+<circle cx="536" cy="144" r="17" fill="#20f1f5" class="dot"/>
+<circle cx="32" cy="200" r="17" fill="#79ed83" class="dot"/>
+<circle cx="88" cy="200" r="17" fill="#6fed90" class="dot on"/>
+<circle cx="144" cy="200" r="17" fill="#65ee9c" class="dot"/>
+<circle cx="200" cy="200" r="17" fill="#5beea9" class="dot"/>
+<circle cx="256" cy="200" r="17" fill="#51efb6" class="dot"/>
+<circle cx="312" cy="200" r="17" fill="#48efc2" class="dot"/>
+<circle cx="368" cy="200" r="17" fill="#3ef0cf" class="dot"/>
+<circle cx="424" cy="200" r="17" fill="#34f0dc" class="dot"/>
+<circle cx="480" cy="200" r="17" fill="#2af1e8" class="dot"/>
+<circle cx="536" cy="200" r="17" fill="#20f1f5" class="dot"/>
+<circle cx="32" cy="256" r="17" fill="#79ed83" class="dot"/>
+<circle cx="88" cy="256" r="17" fill="#6fed90" class="dot on"/>
+<circle cx="144" cy="256" r="17" fill="#65ee9c" class="dot"/>
+<circle cx="200" cy="256" r="17" fill="#5beea9" class="dot"/>
+<circle cx="256" cy="256" r="17" fill="#51efb6" class="dot"/>
+<circle cx="312" cy="256" r="17" fill="#48efc2" class="dot"/>
+<circle cx="368" cy="256" r="17" fill="#3ef0cf" class="dot"/>
+<circle cx="424" cy="256" r="17" fill="#34f0dc" class="dot"/>
+<circle cx="480" cy="256" r="17" fill="#2af1e8" class="dot"/>
+<circle cx="536" cy="256" r="17" fill="#20f1f5" class="dot"/>
+<circle cx="32" cy="312" r="17" fill="#79ed83" class="dot"/>
+<circle cx="88" cy="312" r="17" fill="#6fed90" class="dot"/>
+<circle cx="144" cy="312" r="17" fill="#65ee9c" class="dot on"/>
+<circle cx="200" cy="312" r="17" fill="#5beea9" class="dot"/>
+<circle cx="256" cy="312" r="17" fill="#51efb6" class="dot"/>
+<circle cx="312" cy="312" r="17" fill="#48efc2" class="dot"/>
+<circle cx="368" cy="312" r="17" fill="#3ef0cf" class="dot"/>
+<circle cx="424" cy="312" r="17" fill="#34f0dc" class="dot"/>
+<circle cx="480" cy="312" r="17" fill="#2af1e8" class="dot"/>
+<circle cx="536" cy="312" r="17" fill="#20f1f5" class="dot"/>
+<circle cx="32" cy="368" r="17" fill="#79ed83" class="dot"/>
+<circle cx="88" cy="368" r="17" fill="#6fed90" class="dot"/>
+<circle cx="144" cy="368" r="17" fill="#65ee9c" class="dot"/>
+<circle cx="200" cy="368" r="17" fill="#5beea9" class="dot on"/>
+<circle cx="256" cy="368" r="17" fill="#51efb6" class="dot"/>
+<circle cx="312" cy="368" r="17" fill="#48efc2" class="dot"/>
+<circle cx="368" cy="368" r="17" fill="#3ef0cf" class="dot"/>
+<circle cx="424" cy="368" r="17" fill="#34f0dc" class="dot"/>
+<circle cx="480" cy="368" r="17" fill="#2af1e8" class="dot"/>
+<circle cx="536" cy="368" r="17" fill="#20f1f5" class="dot"/>
+<circle cx="32" cy="424" r="17" fill="#79ed83" class="dot"/>
+<circle cx="88" cy="424" r="17" fill="#6fed90" class="dot"/>
+<circle cx="144" cy="424" r="17" fill="#65ee9c" class="dot"/>
+<circle cx="200" cy="424" r="17" fill="#5beea9" class="dot"/>
+<circle cx="256" cy="424" r="17" fill="#51efb6" class="dot on"/>
+<circle cx="312" cy="424" r="17" fill="#48efc2" class="dot"/>
+<circle cx="368" cy="424" r="17" fill="#3ef0cf" class="dot"/>
+<circle cx="424" cy="424" r="17" fill="#34f0dc" class="dot"/>
+<circle cx="480" cy="424" r="17" fill="#2af1e8" class="dot"/>
+<circle cx="536" cy="424" r="17" fill="#20f1f5" class="dot"/>
+<circle cx="32" cy="480" r="17" fill="#79ed83" class="dot"/>
+<circle cx="88" cy="480" r="17" fill="#6fed90" class="dot"/>
+<circle cx="144" cy="480" r="17" fill="#65ee9c" class="dot"/>
+<circle cx="200" cy="480" r="17" fill="#5beea9" class="dot"/>
+<circle cx="256" cy="480" r="17" fill="#51efb6" class="dot"/>
+<circle cx="312" cy="480" r="17" fill="#48efc2" class="dot on"/>
+<circle cx="368" cy="480" r="17" fill="#3ef0cf" class="dot"/>
+<circle cx="424" cy="480" r="17" fill="#34f0dc" class="dot"/>
+<circle cx="480" cy="480" r="17" fill="#2af1e8" class="dot"/>
+<circle cx="536" cy="480" r="17" fill="#20f1f5" class="dot"/>
+<circle cx="32" cy="536" r="17" fill="#79ed83" class="dot"/>
+<circle cx="88" cy="536" r="17" fill="#6fed90" class="dot"/>
+<circle cx="144" cy="536" r="17" fill="#65ee9c" class="dot"/>
+<circle cx="200" cy="536" r="17" fill="#5beea9" class="dot"/>
+<circle cx="256" cy="536" r="17" fill="#51efb6" class="dot"/>
+<circle cx="312" cy="536" r="17" fill="#48efc2" class="dot"/>
+<circle cx="368" cy="536" r="17" fill="#3ef0cf" class="dot on"/>
+<circle cx="424" cy="536" r="17" fill="#34f0dc" class="dot on"/>
+<circle cx="480" cy="536" r="17" fill="#2af1e8" class="dot on"/>
+<circle cx="536" cy="536" r="17" fill="#20f1f5" class="dot"/>
+<circle cx="32" cy="592" r="17" fill="#79ed83" class="dot"/>
+<circle cx="88" cy="592" r="17" fill="#6fed90" class="dot"/>
+<circle cx="144" cy="592" r="17" fill="#65ee9c" class="dot"/>
+<circle cx="200" cy="592" r="17" fill="#5beea9" class="dot"/>
+<circle cx="256" cy="592" r="17" fill="#51efb6" class="dot"/>
+<circle cx="312" cy="592" r="17" fill="#48efc2" class="dot"/>
+<circle cx="368" cy="592" r="17" fill="#3ef0cf" class="dot"/>
+<circle cx="424" cy="592" r="17" fill="#34f0dc" class="dot"/>
+<circle cx="480" cy="592" r="17" fill="#2af1e8" class="dot"/>
+<circle cx="536" cy="592" r="17" fill="#20f1f5" class="dot"/>
+<path d="M88 88 L88 144 L88 200 L88 256" class="bond lit b0" pathLength="1" fill="none" stroke-width="14" stroke-linecap="round"/>
+<path d="M88 256 L144 312 L200 368 L256 424" class="bond lit b1" pathLength="1" fill="none" stroke-width="14" stroke-linecap="round"/>
+<path d="M256 424 L312 480 L368 536 L424 536 L480 536" class="bond lit b2" pathLength="1" fill="none" stroke-width="14" stroke-linecap="round"/>
+<circle cx="88" cy="88" r="24" class="ring"/>
+<circle cx="88" cy="88" r="18" class="node"/>
+<rect x="111" y="76" width="99" height="25" rx="5" class="lb"/>
+<text x="119" y="93" text-anchor="start" class="nl">user:anne</text>
+<circle cx="88" cy="256" r="24" class="ring"/>
+<circle cx="88" cy="256" r="18" class="node"/>
+<rect x="111" y="244" width="172" height="25" rx="5" class="lb"/>
+<text x="119" y="261" text-anchor="start" class="nl">organization:acme</text>
+<circle cx="256" cy="424" r="24" class="ring"/>
+<circle cx="256" cy="424" r="18" class="node"/>
+<rect x="279" y="412" width="145" height="25" rx="5" class="lb"/>
+<text x="287" y="429" text-anchor="start" class="nl">folder:product</text>
+<circle cx="480" cy="536" r="24" class="ring"/>
+<circle cx="480" cy="536" r="18" class="node"/>
+<rect x="398" y="484" width="163" height="25" rx="5" class="lb"/>
+<text x="480" y="501" text-anchor="middle" class="nl">document:roadmap</text>
+<text x="480" y="592" text-anchor="middle" class="ans">allowed: true</text>
+</svg></div>
+</section>
+
+<!-- 8. below the ending -->
+<section class="more" aria-label="More">
+  <div>
+    <h3>Get involved</h3>
+    <ul>
+      <li><a href="https://openfga.dev/community">Slack and GitHub community</a></li>
+      <li><a href="https://github.com/openfga/rfcs">RFCs</a></li>
+      <li><a href="https://github.com/openfga/.github/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a></li>
+      <li><a href="https://github.com/openfga/.github/blob/main/CONTRIBUTING.md#contribution-process">Learn how to get involved<span aria-hidden="true" class="arr">&rarr;</span></a></li>
+    </ul>
+  </div>
+  <div>
+    <h3>ReBAC resources</h3>
+    <ul>
+      <li><a href="https://zanzibar.academy/">Zanzibar Academy<span aria-hidden="true" class="arr">&rarr;</span></a></li>
+      <li><a href="https://play.fga.dev/">Auth0 FGA Playground<span aria-hidden="true" class="arr">&rarr;</span></a></li>
+      <li><a href="https://podcastindex.org/podcast/4368675">Podcast: Authorization in Software<span aria-hidden="true" class="arr">&rarr;</span></a></li>
+    </ul>
+  </div>
+  <div>
+    <h3>Project</h3>
+    <ul>
+      <li><a href="https://openfga.dev/docs/modeling">Modeling guides</a></li>
+      <li><a href="https://openfga.dev/docs/api/service">API reference</a></li>
+      <li><a href="https://github.com/openfga/community/blob/main/ADOPTERS.md">All adopters</a></li>
+      <li><a href="https://openfga.dev/blog">Blog</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <span>&copy; 2026 <a href="https://www.linuxfoundation.org/">The Linux Foundation</a>&reg;. All rights reserved. For a list of trademarks of The Linux Foundation, see our <a href="https://www.linuxfoundation.org/trademark-usage">Trademark Usage page</a>.</span>
+  <span class="ic">
+    <a href="https://twitter.com/OpenFGA" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg></a>
+    <a href="https://openfga.dev/community" aria-label="CNCF Slack"><svg viewBox="0 0 24 24"><path d="M5 15a2 2 0 11-2-2h2v2zm1 0a2 2 0 014 0v5a2 2 0 01-4 0v-5zm3-10a2 2 0 112-2v2H9zm0 1a2 2 0 010 4H4a2 2 0 010-4h5zm10 3a2 2 0 112 2h-2V9zm-1 0a2 2 0 01-4 0V4a2 2 0 014 0v5zm-3 10a2 2 0 11-2 2v-2h2zm0-1a2 2 0 010-4h5a2 2 0 010 4h-5z"/></svg></a>
+    <a href="https://github.com/openfga" aria-label="GitHub"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    <a href="https://mastodon.social/@openfga" aria-label="Mastodon"><svg viewBox="0 0 24 24"><path d="M21.3 13.9c-.3 1.6-2.8 3.3-5.6 3.6-1.5.2-2.9.3-4.4.3-2.5-.1-4.4-.6-4.4-.6v.7c.3 2.4 2.4 2.5 4.3 2.6 2 .1 3.7-.5 3.7-.5l.1 1.8s-1.4.7-3.8.9c-1.4.1-3.1 0-5.1-.5C1.8 21.1 1 16.6.9 12.1V8.4C.9 3.9 3.8 2.6 3.8 2.6 5.3 1.9 7.9 1.6 10.6 1.6h.1c2.7 0 5.3.3 6.8 1 0 0 3 1.3 3 5.8 0 0 0 3.3-.4 5.5zM18 8.3c0-1.1-.3-2-.9-2.6-.6-.7-1.3-1-2.3-1-1.1 0-1.9.4-2.5 1.3l-.5.9-.5-.9c-.6-.9-1.4-1.3-2.5-1.3-1 0-1.7.3-2.3 1-.6.7-.9 1.5-.9 2.6v5.4h2.1V8.5c0-1.1.5-1.6 1.4-1.6 1 0 1.5.6 1.5 1.9v2.8h2.1V8.8c0-1.2.5-1.9 1.5-1.9.9 0 1.4.6 1.4 1.6v5.2H18V8.3z"/></svg></a>
+  </span>
+  <span class="un">Unofficial design concept. Not affiliated with OpenFGA, the Cloud Native Computing Foundation or The Linux Foundation.</span>
+</footer>
+
+<script>
+// copy button: shown only when scripting runs
+document.querySelectorAll('.copy').forEach(function(b){
+  b.hidden = false;
+  b.addEventListener('click', function(){
+    var t = b.getAttribute('data-copy');
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ b.textContent = 'Copied'; },
+      function(){ b.textContent = 'Select and copy'; });
+    setTimeout(function(){ b.textContent = 'Copy'; }, 2000);
+  });
+});
+// the one authored moment: the peak path lights bond by bond, once
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var el = document.querySelector('.lat.peak');
+  if (reduce || !el || !('IntersectionObserver' in window)) return;
+  var r = el.getBoundingClientRect();
+  if (r.top < innerHeight) return; // already on screen: leave it finished
+  el.classList.add('armed');
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ el.classList.add('run'); io.disconnect(); } });
+  }, {threshold: .45});
+  io.observe(el);
+})();
+</script>
+</body>
+</html>

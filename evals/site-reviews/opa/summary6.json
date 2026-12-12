@@ -1,0 +1,94 @@
+{
+  "slug": "opa",
+  "kind": "mixture",
+  "status": "draft, critique packet ready",
+  "idea": "Policy is hard-coded in every service -> the page lifts the scattered if-statements into one Rego file that everything asks",
+  "native_object": "the policy: a Rego file whose rule lines decide (OPA's own hero payments policy)",
+  "signature": {
+    "object": "the three-condition payments policy",
+    "opening": "three source files (Go, Python, YAML), each hiding one orange-ticked policy line",
+    "decisive": "the three lines in one payments.rego at display size, each ticked against a real input, {\"allow\": true}; the 1,500 case fails line 8",
+    "answered": "the same three files, each line now a one-line question to OPA, with the Playground button where it was on the first screen"
+  },
+  "one_action": "Run your first Rego policy in the Playground",
+  "old_exits": 12,
+  "villain": "policy hard-coded as if-statements, config limits and YAML inside each service",
+  "internal_problem_line": "When policy hides in code, nobody can say for sure who is allowed to do what.",
+  "objections": [
+    {"objection": "Fit: will it work for my stack?", "counter": "four homepage examples (API, Envoy, Kubernetes, agent tool calling), answers run on the Rego Playground", "proof_rung": 5},
+    {"objection": "Trust: who relies on it?", "counter": "16 customer marks from the home page as real files; CNCF Graduated; Apache 2.0", "proof_rung": 3},
+    {"objection": "Performance: a network hop on every request?", "counter": "sidecar / host daemon / library drawn as short distances; OPA's own in-memory sentence", "proof_rung": 6},
+    {"objection": "Audit: can we prove what was decided?", "counter": "the peak's decision as a decision-log event, fields from the docs", "proof_rung": 5},
+    {"objection": "Effort: another language to learn?", "counter": "Playground, Regal linter, Slack, contributing guide, maintainer talk", "proof_rung": 5}
+  ],
+  "sameness_check": "Text-left / dark-code-right ending in true: rejected; the first screen is three light files in other languages with the policy hidden in them, and the verdict waits for the peak. Page as a monospace file: rejected; mono only inside code. Closing CTA band: replaced by the answered composition. Row of three boxed panes: kept on the first and last screens because the scatter across three services is the subject's own problem; they are joined like editor panes, not spaced as cards. Peak is not a cut to dark: a pale orange ground with an orange rule, kind = scale.",
+  "kept": ["OPA logo and wordmark", "orange survey strip with close", "Docs, Resources, Projects, Ecosystem, Play, GitHub, Slack", "theme toggle (working)", "Search and Ask AI (link to docs)", "16 customer marks as real files", "CNCF Graduated line and mark", "productivity, performance and audit illustrations", "four runnable examples with their Playground links", "Playground / Slack / Contribute cards", "footer legal text whole", "system sans and mono, Docusaurus blue, banner orange"],
+  "cut_or_merged": ["KubeCon banner compressed to one link in the proof line", "'Context-aware, Expressive, Fast, Portable' paragraph merged into the Fit section", "YouTube embed replaced by the Maintainer Track Session link", "three feature blurbs split across the Fit, Performance and Audit sections"],
+  "brand_art": {"opening": "logo + orange strip; the hero's own payments policy, scattered", "peak": "the hero policy itself at display size, under the brand orange", "ending": "the OPA mark at 240px in the field the first screen left as a question"},
+  "pictures": [
+    {"file": "after6/assets/opa-logo.png, opa-logo-large.png", "how": "real", "prompt": ""},
+    {"file": "after6/assets/logos/*.svg (16)", "how": "real", "prompt": ""},
+    {"file": "after6/assets/cncf.svg, cncf-dark.svg", "how": "real", "prompt": ""},
+    {"file": "after6/assets/productivity.png, performance.png, audit.png", "how": "real", "prompt": ""},
+    {"file": "after6/assets/github.png, slack.png", "how": "real", "prompt": ""},
+    {"file": "placement diagrams and code panes in index.html", "how": "drawn in code", "prompt": ""}
+  ],
+  "derived_figures": [],
+  "critic": {"word": "", "changes": ["", "", ""], "what_i_did": ["", "", ""]},
+  "skills_invoked": [
+    {"skill": "design-soul", "section": "scripts/look.js", "used_for": "captures, squint, strip, readings"},
+    {"skill": "design-soul", "section": "material.md: Finding the material, Keep, True", "used_for": "ten facts, keep list, true list"},
+    {"skill": "design-soul", "section": "idea.md: Finding it, Tests on paper", "used_for": "three candidates of different kinds, swap and phone tests"},
+    {"skill": "design-soul", "section": "score.md: 2 beat table, 3 tempo, 4 hand-overs", "used_for": "turn kind (viewpoint), peak kind (scale)"},
+    {"skill": "design-soul", "section": "space.md 1-4, 8; pictures.md; builders.md conflict table", "used_for": "emptiness on first/last screen, phone header and menu, real files only, lint overrides"},
+    {"skill": "cro-methodology", "section": "Quick Diagnostic, ONE-action row", "used_for": "counting 12 exits, choosing the Playground"},
+    {"skill": "obviously-awesome", "section": "Step 1: Competitive Alternatives", "used_for": "the villain: hard-coded if-statements"},
+    {"skill": "storybrand-messaging", "section": "2. Has a Problem", "used_for": "the internal-problem line"},
+    {"skill": "made-to-stick", "section": "3. Concrete, 4. Credible", "used_for": "one concrete example (Maria, 740 EUR) and the testable credential (run it)"},
+    {"skill": "top-design", "section": "Design Process 1-2", "used_for": "building the peak first"},
+    {"skill": "hallmark", "section": "direction.md (custom): Before the first line, Spent; sloplint", "used_for": "worn defaults check; lint twice (38 FAIL -> 6, remaining recorded as overrides)"}
+  ],
+  "overrides": [
+    "material.md: 'a changing number carries the date you read it, on the page' vs ultimate-design Always 5; no changing numbers used, so moot",
+    "Hallmark FAIL 20 (stamp): scaffold not used",
+    "Hallmark FAIL 58 (words per screen, three hero blocks): code shown as evidence; the side note belongs to the signature object",
+    "Hallmark FAIL 67 (REST API in capitals): product term",
+    "Hallmark REFLEX 44c (hero past the fold): the three files are the hero; their policy lines sit above the fold",
+    "Hallmark 'pale ground with one timid accent' on the Spent list: the white ground, system face and Docusaurus blue are the brand's",
+    "Survey strip: brand orange kept, text changed from white to near-black for contrast"
+  ],
+  "not_checked": [
+    "Whether every organisation shown still uses OPA (carried from the home page as 'In use at')",
+    "Go SDK and Python example lines were not compiled or run",
+    "Decision-log values are sample values (field names from the docs)",
+    "Dark mode checked on the first screen only",
+    "No screen reader test",
+    "Ask AI and Search link to the docs instead of opening their widgets"
+  ],
+  "skill_notes": {
+    "helped": [
+      "The sameness check named exactly the page I would otherwise have built for OPA (text left, code right, 'true'); it pushed the verdict to the peak and put other languages' code on the first screen",
+      "'Seven if-statements beside one call' in middle.md's table and 'the pile of if-statements' in step 2 pointed straight at the subject's own villain",
+      "Signature rule: designing the ending as the first screen answered gave the page a real pair instead of a CTA band",
+      "'If you show an answer, run it' made me find the Playground's evaluate API; every output on the page is a real answer",
+      "material.md's Keep list caught the theme toggle, Search and Ask AI, which I would have dropped"
+    ],
+    "unclear_or_missing": [
+      "Whether step 3's three-frame sketches must be captured at 390 too (process.md's sketcher brief says yes; SKILL.md does not)",
+      "What 'Search' and 'Ask AI' should do on a static concept: kept as links to the docs, a guess",
+      "The packet asks for before/squint.png and strip.png, but before/ only supplies fold, full and mobile; I captured the live site to make them",
+      "How to treat the 'In use at' wording: the old page shows marks with no caption at all"
+    ],
+    "ignored": [
+      "Hallmark scaffold and stamp: the build is direct, with tokens declared by hand",
+      "Design Soul's three first-screen studies (optional per the skills map)",
+      "The silent beat (optional)"
+    ],
+    "conflicts": [
+      "material.md says a changing number carries its read date on the page; SKILL.md Always 5 forbids 'read on' notes. honesty.md resolves it only partly",
+      "Hallmark's 80 words a screen and three-block hero against code as evidence: builders.md's conflict table settles it, but the lint keeps failing",
+      "core.md's sameness list bans 'a row of three boxed cards'; the subject's problem is literally three services. I kept it and wrote the reason"
+    ],
+    "cost": "Reading across six skills' named sections took more time than building the peak. The Hallmark lint's 56 REFLEX spacing findings (4px grid) cost attention for no visible gain. The ten-fact Material list and the sameness check were cheap and changed the page the most."
+  }
+}

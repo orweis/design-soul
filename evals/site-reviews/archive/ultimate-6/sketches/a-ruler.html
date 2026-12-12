@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><title>A ruler</title><style>
+body{margin:0;font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;color:#222}
+.f{height:900px;box-sizing:border-box;padding:60px 80px;border-bottom:4px dashed #aaa;position:relative}
+.lab{position:absolute;top:8px;right:12px;color:#999;font-size:12px}
+.field{border:2px solid #222;border-radius:30px;padding:16px 24px;font-size:22px;color:#888;width:700px}
+.rul{display:flex;gap:4px;margin-top:40px}.rul i{flex:1;height:60px;background:#ddd;display:block}
+.rul i.on{background:#ab2e33}.yrs{display:flex;justify-content:space-between;color:#666;font-size:13px}
+h1{font-size:56px;font-weight:300;margin:0 0 30px}
+.row{display:grid;grid-template-columns:120px 1fr;border-top:1px solid #ccc;padding:10px 0}
+</style>
+<div class=f><span class=lab>A1 first screen</span><h1>No one was saving it.<br>So we started in 1996.</h1><div class=field>Enter a URL or words</div>
+<div class=rul><i class=on></i>${'<i></i>'}</div><div class=yrs><span>1996</span><span>2026</span></div><p>ruler: 31 years, only 1996 lit</p></div>
+<div class=f><span class=lab>A2 dull middle: top collections</span><h2>Filed on the ruler</h2>
+<div class=row><b>1996</b>Web pages</div><div class=row><b>2000</b>TV news (late 2000)</div><div class=row><b>2009</b>TV News search by captions</div><div class=row><b>?</b>Audio Books &amp; Poetry 77,180 — no date known</div><div class=row><b>?</b>LibriVox 22,010 — no date</div><div class=row><b>?</b>US Patent docs 409,692 — no date</div><div class=row><b>?</b>... 25 collections, none dated</div><p style="color:#b00">Fails: collections have no year in the True list. Ruler cannot carry them.</p></div>
+<div class=f><span class=lab>A3 ending</span><h1>Thirty years kept. Next is today.</h1><div class=field>Enter a URL or words &nbsp; [Search]</div><div class=rul id=r2></div><div class=yrs><span>1996</span><span>2026</span></div><p>[Donate]</p></div>
+<script>document.querySelectorAll('.rul').forEach((r,k)=>{r.innerHTML='';for(let i=0;i<31;i++){const e=document.createElement('i');if(k==1||i==0)e.className='on';r.appendChild(e)}})</script>

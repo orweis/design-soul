@@ -1,0 +1,325 @@
+Apache Casbin: authorization you change by editing one file
+file:///home/user/design-soul/evals/site-reviews/casbin/after6/index.html
+
+Skip to content
+Apache Casbin
+Docs ▾
+Download
+Plugins
+Authorization Models
+GUI Policy Editor
+Blog
+ASF ▾
+Help
+English ▾
+Search the Casbin site
+◐
+News
+v3.11.0 released →
+Change who can do what by editing one file.
+
+Apache Casbin is an open-source access control library for ACL, RBAC, ABAC and more. You write the model in a few short sections; your code asks one question.
+
+Get Started
+Try Online Editor
+
+OpenSSF Best Practices
+Passing
+
+model.conf
+policy.csv
+request
+R
+[request_definition]
+r = sub, obj, act
+P
+[policy_definition]
+p = sub, obj, act
+g
+[role_definition]
+g = _, _
+E
+[policy_effect]
+e = some(where (p.eft == allow))
+M
+[matchers]
+m = r.sub == p.sub && r.obj == p.obj && r.act == p.act
+p, editor, article, edit
+p, viewer, article, read
+
+g, editor, viewer
+g, alice, editor
+g, bob, viewer
+
+Can alice read the article?
+
+alice, article, read
+?
+The matcher decides.
+Its first test is underlined.
+R
+request
+Every new role means hunting through handlers for the checks you might break.
+
+Casbin takes the rules out of your handlers. What stays in the code is the request: who, what, which action.
+
+Example: permission checks written by hand
+
+// articles.go
+func Edit(w, r) {
+  if u.Role != "admin" && u.Role != "editor" {
+    forbid(w); return
+  }
+  …
+func Read(w, r) {
+  if u.Role != "admin" && u.Role != "editor" &&
+     u.Role != "viewer" && !u.IsOwner(a) {
+    forbid(w); return
+  }
+  …
+
+With Casbin, in every handler
+
+ok, err := e.Enforce(u.Name, "article", "read")
+if err != nil || !ok {
+  forbid(w); return
+}
+
+Three values, in the order r = sub, obj, act names them. Who may do what moves to policy.csv, and how a request is matched moves to model.conf.
+
+↳
+enforcer
+The file stays. The language changes.
+
+The same two files load the same way in each implementation. Casbin, jCasbin, node-Casbin, PHP-Casbin, PyCasbin, Casbin.NET, Casbin-CPP and Casbin-RS are marked production-ready.
+
+model.conf, unchanged
+[request_definition]
+r = sub, obj, act
+[policy_definition]
+p = sub, obj, act
+[role_definition]
+g = _, _
+[policy_effect]
+e = some(where (p.eft == allow))
+[matchers]
+m = g(r.sub, p.sub) && …
+policy.csv, unchanged
+p, editor, article, edit
+p, viewer, article, read
+g, alice, editor
+Go
+e, err := casbin.NewEnforcer("model.conf", "policy.csv")
+Java
+Enforcer e = new Enforcer("model.conf", "policy.csv");
+Node.js
+const e = await newEnforcer('model.conf', 'policy.csv');
+PHP
+$e = new Enforcer("model.conf", "policy.csv");
+Python
+e = casbin.Enforcer("model.conf", "policy.csv")
+.NET
+var e = new Enforcer("model.conf", "policy.csv");
+C++
+casbin::Enforcer e("model.conf", "policy.csv");
+Rust
+let mut e = Enforcer::new("model.conf", "policy.csv").await?;
+Delphi
+casbin := TCasbin.Create('model.conf', 'policy.csv');
+Lua
+local e = Enforcer:new("model.conf", "policy.csv")
+Dart
+Elixir
+Swift
+Ruby
+Middlewares
+Cloud native
+Install lines for every language
+P
+policy
+Start with a CSV file. Keep the same rows in your database.
+
+Policies load through adapters. The file adapter is built in; the rest live in separate packages, so the library stays small.
+
+p, editor, article, edit
+p, viewer, article, read
+g, editor, viewer
+g, alice, editor
+g, bob, viewer
+
+Swap the second argument and the same rows come from a table: casbin.NewEnforcer("model.conf", adapter)
+
+Built in
+CSV file, and a filtered file adapter
+Databases
+MySQL, Postgres, Oracle, MongoDB, Redis, Cassandra, AWS S3 and dozens more. All adapters
+At scale
+Filtered loading reads only the subset you ask for, such as one tenant's rules.
+Roles from elsewhere
+Role managers can read user-role links from LDAP, Okta, Auth0 or Azure AD. Role managers
+M
+matchers
+Change one line. Not your handlers.
+
+Same policy.csv. Same three requests. The matcher used to compare names; now it follows roles.
+
+−
+m = r.sub == p.sub && r.obj == p.obj && r.act == p.act
++
+m = g(r.sub, p.sub) && r.obj == p.obj && r.act == p.act
+Show the answers for
+r.sub == p.sub
+g(r.sub, p.sub)
+Request	Before the edit	After the edit
+alice, article, read	false	true
+alice → editor → viewer, article, read
+
+alice, article, edit	false	true
+alice → editor, article, edit
+
+bob, article, edit	false	false
+bob is a viewer
+
+The policy never named alice in a p line, so comparing names found nothing. Following g finds her role. How RBAC works in Casbin
+
+M
+and E
+RBAC was one line. So is the model you need next.
+
+Each of these is a model file in the Casbin repository. The line that makes it what it is:
+
+ACL
+m = r.sub == p.sub && r.obj == p.obj && r.act == p.act
+basic_model.conf
+RBAC
+m = g(r.sub, p.sub) && r.obj == p.obj && r.act == p.act
+rbac_model.conf
+RBAC with tenants
+m = g(r.sub, p.sub, r.dom) && r.dom == p.dom && r.obj == p.obj && r.act == p.act
+rbac_with_domains_model.conf
+ReBAC
+m = g(r.sub, r.obj, p.role) && g2(r.obj, p.obj_type) && r.act == p.act
+rebac_model.conf
+ABAC
+m = r.sub == r.obj.Owner
+abac_model.conf
+RESTful paths
+m = r.sub == p.sub && keyMatch(r.obj, p.obj) && regexMatch(r.act, p.act)
+keymatch_model.conf
+IP match
+m = ipMatch(r.sub, p.sub) && r.obj == p.obj && r.act == p.act
+ipmatch_model.conf
+Deny wins
+e = !some(where (p.eft == deny))
+rbac_with_not_deny_model.conf
+Priority
+e = priority(p.eft) || deny
+priority_model.conf
+Bell–LaPadula
+m = (r.act == "read" && r.sub_level >= r.obj_level) || (r.act == "write" && r.sub_level <= r.obj_level)
+blp_model.conf
+
+Also Biba, LBAC, OrBAC, UCON and more. All supported models
+
+The online editor: model, policy, requests and results side by side, with a role graph and a gallery of these models.
+Open the editor
+✓
+in use
+Who's using Apache Casbin?
+
+From Fortune 500 companies to new startups. Each mark links to where Casbin appears in that organisation's work.
+
+GitHub stars, Casbin (Go)
+20.5k
+Latest release
+v3.11.0
+OpenSSF Best Practices
+Passing
+See all users
+Using Casbin? Tell us
+#
+# Not in model.conf: checking a password at sign-in.
+# Not in model.conf: your list of users or roles.
+
+Casbin decides what a signed-in user may do. Keep your login and your user store; in RBAC mode Casbin keeps only the user-to-role links.
+
+One line changed. Alice can read.
+
+The same file you just read, now answering. Install the library and write your own.
+
+model.conf
+policy.csv
+request
+R
+[request_definition]
+r = sub, obj, act
+P
+[policy_definition]
+p = sub, obj, act
+g
+[role_definition]
+g = _, _
+E
+[policy_effect]
+e = some(where (p.eft == allow))
+M
+[matchers]
+m = g(r.sub, p.sub) && r.obj == p.obj && r.act == p.act
+p, editor, article, edit
+p, viewer, article, read
+
+g, editor, viewer
+g, alice, editor
+g, bob, viewer
+
+Can alice read the article?
+
+alice, article, read
+true
+via editor → viewer
+p, viewer, article, read
+Get Started
+go get github.com/casbin/casbin/v3
+Or try this model in the online editor
+Docs
+Download
+Getting Started
+Management API
+RBAC API
+Middlewares
+Community
+Discord
+Stack Overflow
+Google Groups
+Translate the site
+More
+Blog
+Ecosystem
+Follow @casbinHQ
+Privacy Policy
+Terms of Service
+Implementations, GitHub stars
+Casbin
+20.5k
+jCasbin
+2.7k
+Node-Casbin
+2.9k
+PHP-Casbin
+1.3k
+PyCasbin
+1.8k
+Casbin.NET
+1.3k
+Casbin-CPP
+258
+Casbin-RS
+1.2k
+
+Apache Casbin (Incubating) is an effort undergoing incubation at The Apache Software Foundation (ASF), sponsored by the Apache Incubator. Incubation is required of all newly accepted projects until a further review indicates that the infrastructure, communications, and decision making process have stabilized in a manner consistent with other successful ASF projects. While incubation status is not necessarily a reflection of the completeness or stability of the code, it does indicate that the project has yet to be fully endorsed by the ASF.
+
+Copyright © 2026 The Apache Software Foundation, Licensed under the Apache License, Version 2.0.
+
+Apache, the names of Apache projects, and the feather logo are either registered trademarks or trademarks of the Apache Software Foundation in the United States and/or other countries. All other marks mentioned may be trademarks or registered trademarks of their respective owners.
+
+Unofficial design concept. Not affiliated with Apache Casbin or The Apache Software Foundation.
