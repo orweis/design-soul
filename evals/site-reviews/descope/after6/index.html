@@ -118,9 +118,9 @@ p{margin:0}
 .stage .start{margin-right:46px;position:relative;flex:none}
 .stage .start::after{content:"";position:absolute;left:100%;top:50%;width:46px;height:var(--wire-w);background:var(--lit-solid)}
 .welcome{width:min(760px,100%);padding:22px 26px 26px}
-.welcome h1{font-size:clamp(40px,5.4vw,72px);margin-top:28px;max-width:13ch}
+.welcome h1{font-size:clamp(40px,5vw,68px);margin-top:26px;max-width:16ch}
 .welcome .lede{margin-top:18px;font-size:19px;line-height:1.55;color:var(--muted-2);max-width:56ch}
-.welcome .rows{max-width:520px}
+.welcome .rows{max-width:none}
 .welcome .state{font:500 13px/1 var(--f-code);color:var(--muted);margin-left:auto}
 .chain{position:absolute;left:calc(100% + 24px);top:50%;transform:translateY(calc(-1 * var(--y0)))}
 .chain-open .w-open{stroke-dasharray:6 6}
@@ -191,17 +191,19 @@ p{margin:0}
 .entry h3{font-size:22px;letter-spacing:-0.01em}
 .entry p{color:var(--muted-2);font-size:15.5px;margin-top:10px;line-height:1.55}
 .entry a{display:inline-block;margin-top:14px;font-size:15px}
-.entry::after{content:"";position:absolute;left:36px;top:34px;bottom:-84px;width:var(--wire-w);background:var(--line-2)}
+.entry::after{content:"";position:absolute;left:36px;top:100%;bottom:-84px;width:var(--wire-w);background:var(--line-2)}
 .entries::after{content:"";position:absolute;left:36px;right:calc(25% - 7px - 36px + 36px);bottom:0;height:var(--wire-w);background:var(--line-2)}
 .entries .merge{position:absolute;left:36px;width:calc(75% + 21px);bottom:0;height:var(--wire-w);background:var(--line-2)}
-.entry h3,.entry p,.entry a{position:relative;z-index:1;background:var(--canvas)}
+.entry{display:flex;flex-direction:column;align-items:flex-start}
+.entry .start{position:relative}
+.entry .start::after{content:"";position:absolute;left:50%;top:100%;width:var(--wire-w);height:22px;background:var(--line-2)}
 .uc-more{margin-top:var(--s-3);color:var(--muted-2);font-size:16px}
 
 /* ---------- 7. note (turn) ---------- */
-.turn{padding:var(--s-5) 0 var(--s-5)}
+.turn{padding:var(--s-4) 0 var(--s-4)}
 .turn .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:var(--s-4);align-items:start}
 .pin{position:relative;height:100%}
-.pin::before{content:"";position:absolute;left:36px;top:-128px;bottom:-128px;width:var(--wire-w);background:var(--line-2)}
+.pin::before{content:"";position:absolute;left:36px;top:-64px;bottom:-64px;width:var(--wire-w);background:var(--line-2)}
 .flownote{position:relative;border:1px dashed #4A5A70;border-radius:14px;padding:44px 48px;background:rgba(19,27,41,.7)}
 .flownote .tag{font:500 13px/1 var(--f-code);color:var(--muted);position:absolute;top:-10px;left:28px;background:var(--canvas);padding:0 10px}
 .flownote blockquote{margin:0}
@@ -210,7 +212,7 @@ p{margin:0}
 .flownote figcaption img{height:28px;width:auto}
 
 /* ---------- 8. peak ---------- */
-.peak{padding:var(--s-4) 0 var(--s-5);background:
+.peak{padding:var(--s-4) 0 var(--s-4);background:
   radial-gradient(60% 70% at 70% 40%, rgba(0,133,255,.10), transparent 70%),
   radial-gradient(circle at 1px 1px, #1E2838 1.1px, transparent 0) 0 0/22px 22px, var(--canvas)}
 .peak-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--s-4);align-items:end}
@@ -254,13 +256,14 @@ p{margin:0}
 
 /* ---------- 11. ending ---------- */
 .ending{position:relative;overflow:hidden}
-.ending .wrap{min-height:860px;display:flex;align-items:center;justify-content:flex-end;padding-top:var(--s-4);padding-bottom:var(--s-4)}
-.end-block{width:min(760px,100%);padding:22px 26px 26px}
-.end-block h2{font-size:clamp(40px,5.4vw,72px);margin-top:28px;max-width:13ch}
+.ending .wrap{min-height:860px;display:flex;align-items:flex-start;justify-content:flex-end;padding-top:300px;padding-bottom:var(--s-4)}
+.end-block{width:min(700px,100%);padding:22px 26px 26px}
+.end-block h2{font-size:clamp(40px,5vw,68px);margin-top:26px;max-width:16ch}
 .end-block .lede{margin-top:18px;font-size:19px;line-height:1.55;color:var(--muted-2);max-width:54ch}
-.end-block .rows{max-width:520px}
+.end-block .rows{max-width:none}
 .end-head-anchor{position:absolute;left:0;top:32px}
 .chain-end{position:absolute;right:calc(100% + 6px);left:auto;top:0;transform:translateY(calc(-1 * var(--y0)))}
+.chain-end .wire-lit{stroke:var(--lit-solid)}
 .token{margin-top:26px;background:#0D1522;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font:400 13.5px/1.7 var(--f-code);color:var(--muted-2)}
 .token .tk{color:#7FC4FF}.token .tv{color:#8FE3B0}
 .token-label{font-size:13px;color:var(--muted);margin-top:26px}
@@ -297,6 +300,7 @@ footer{padding:var(--s-4) 0 var(--s-3);font-size:15px;color:var(--muted)}
 .legal a{color:var(--muted)}
 
 /* ---------- responsive ---------- */
+@media (max-width:1380px){ .chain-end{display:none} .ending .wrap{padding-top:var(--s-4);align-items:center} }
 @media (max-width:1180px){
   .chain{display:none}
   .nav{gap:18px;font-size:14px}
@@ -783,41 +787,41 @@ footer{padding:var(--s-4) 0 var(--s-3);font-size:15px;color:var(--muted)}
   <div class="wrap">
     <div class="block end-block is-lit">
       <span class="in-port" aria-hidden="true"></span>
-      <span class="end-head-anchor"><svg class="flow-svg chain chain-end" viewBox="0 0 700 420" width="700" height="420" aria-hidden="true" style="--y0:362.0px"><defs><linearGradient id="litg2" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#0085FF"/><stop offset=".55" stop-color="#00E0FF"/><stop offset="1" stop-color="#6FEF2D"/></linearGradient></defs><g class="wires"><path class="wire " d="M620 321.0 L640.0 321.0 Q650 321.0 650.0 311.0 L650.0 240.0 Q650 230 660.0 230.0 L680 230" pathLength="1"/></g><g class="wires-lit"><path class="wire-lit " d="M250 111.0 L275.0 111.0 Q285 111.0 285.0 101.0 L285.0 76.0 Q285 66 295.0 66.0 L320 66" pathLength="1"/><path class="wire-lit " d="M620 111.0 L632.0 111.0 Q642 111.0 642.0 121.0 L642.0 195.0 Q642 205 632.0 205.0 L12.0 205.0 Q2 205 2.0 215.0 L2.0 266.0 Q2 276 11.0 276.0 L20 276" pathLength="1"/><path class="wire-lit " d="M310 321.0 L335.0 321.0 Q345 321.0 345.0 311.0 L345.0 286.0 Q345 276 355.0 276.0 L380 276" pathLength="1"/><path class="wire-lit " d="M620 362.0 L700 362.0" pathLength="1"/></g><g class="blk blk-lit" transform="translate(20 40)">
+      <span class="end-head-anchor"><svg class="flow-svg chain chain-end" viewBox="0 0 600 330" width="600" height="330" aria-hidden="true" style="--y0:282.0px"><g class="wires"><path class="wire " d="M540 241.0 L556.0 241.0 Q566 241.0 566.0 231.0 L566 181.0" pathLength="1"/></g><g class="wires-lit"><path class="wire-lit " d="M230 71.0 L250.0 71.0 Q260 71.0 260.0 61.0 L260.0 36.0 Q260 26 270.0 26.0 L290 26" pathLength="1"/><path class="wire-lit " d="M540 71.0 L550.0 71.0 Q560 71.0 560.0 81.0 L560.0 130.0 Q560 140 550.0 140.0 L-8.0 140.0 Q-18 140 -18.0 150.0 L-18.0 186.0 Q-18 196 -9.0 196.0 L0 196" pathLength="1"/><path class="wire-lit " d="M250 241.0 L270.0 241.0 Q280 241.0 280.0 231.0 L280.0 206.0 Q280 196 290.0 196.0 L310 196" pathLength="1"/><path class="wire-lit " d="M540 282.0 L600 282.0" pathLength="1"/></g><g class="blk blk-lit" transform="translate(0 0)">
 <rect class="blk-box" width="230" height="101" rx="10"/>
 <rect x="12" y="13" width="26" height="26" rx="6" fill="var(--k-screen)"/><g transform="translate(13 14)"><rect x="5" y="6" width="14" height="10" rx="1.5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M9 19h6" stroke="#fff" stroke-width="1.6"/></g>
-<text class="blk-title" x="48" y="32" font-size="15">Welcome Screen</text>
+<text class="blk-title" x="48" y="32" font-size="14">Welcome Screen</text>
 <circle class="port-in" cx="0" cy="26" r="4.5"/>
 <rect class="row row-lit" x="10" y="54" width="210" height="34" rx="6"/>
-<text class="row-t row-t-lit" x="22" y="76" font-size="13.5">Continue</text>
+<text class="row-t row-t-lit" x="22" y="76" font-size="12.5">Continue</text>
 <circle class="port port-lit" cx="230" cy="71.0" r="4.5"/>
-</g><g class="blk blk-lit" transform="translate(320 40)">
-<rect class="blk-box" width="300" height="101" rx="10"/>
+</g><g class="blk blk-lit" transform="translate(290 0)">
+<rect class="blk-box" width="250" height="101" rx="10"/>
 <rect x="12" y="13" width="26" height="26" rx="6" fill="var(--k-action)"/><g transform="translate(13 14)"><path d="M13 4 7 13h4.5L10 20l6.5-9.5H12z" fill="#fff"/></g>
-<text class="blk-title" x="48" y="32" font-size="15">Sign Up or In / Magic Link / Email</text>
+<text class="blk-title" x="48" y="32" font-size="14">Magic Link / Email</text>
 <circle class="port-in" cx="0" cy="26" r="4.5"/>
-<rect class="row row-lit" x="10" y="54" width="280" height="34" rx="6"/>
-<text class="row-t row-t-lit" x="22" y="76" font-size="13.5">Successful authentication</text>
-<circle class="port port-lit" cx="300" cy="71.0" r="4.5"/>
-</g><g class="blk blk-lit" transform="translate(20 250)">
-<rect class="blk-box" width="290" height="101" rx="10"/>
+<rect class="row row-lit" x="10" y="54" width="230" height="34" rx="6"/>
+<text class="row-t row-t-lit" x="22" y="76" font-size="12.5">Successful authentication</text>
+<circle class="port port-lit" cx="250" cy="71.0" r="4.5"/>
+</g><g class="blk blk-lit" transform="translate(0 170)">
+<rect class="blk-box" width="250" height="101" rx="10"/>
 <rect x="12" y="13" width="26" height="26" rx="6" fill="var(--k-connector)"/><g transform="translate(13 14)"><path d="M7 9h3a2 2 0 1 1 4 0h3v3a2 2 0 1 1 0 4v3H7z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></g>
-<text class="blk-title" x="48" y="32" font-size="15">reCAPTCHA Enterprise / Assess</text>
+<text class="blk-title" x="48" y="32" font-size="13.5">reCAPTCHA Enterprise / Assess</text>
 <circle class="port-in" cx="0" cy="26" r="4.5"/>
-<rect class="row row-lit" x="10" y="54" width="270" height="34" rx="6"/>
-<text class="row-t row-t-lit" x="22" y="76" font-size="13.5">Assessed</text>
-<circle class="port port-lit" cx="290" cy="71.0" r="4.5"/>
-</g><g class="blk blk-lit" transform="translate(380 250)">
-<rect class="blk-box" width="240" height="142" rx="10"/>
+<rect class="row row-lit" x="10" y="54" width="230" height="34" rx="6"/>
+<text class="row-t row-t-lit" x="22" y="76" font-size="12.0">Assessed</text>
+<circle class="port port-lit" cx="250" cy="71.0" r="4.5"/>
+</g><g class="blk blk-lit" transform="translate(310 170)">
+<rect class="blk-box" width="230" height="142" rx="10"/>
 <rect x="12" y="13" width="26" height="26" rx="6" fill="var(--k-condition)"/><g transform="translate(13 14)"><path d="M12 20v-7M12 13 7 6M12 13l5-7M7 6v3M7 6h3M17 6v3M17 6h-3" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>
-<text class="blk-title" x="48" y="32" font-size="15">Is risky?</text>
+<text class="blk-title" x="48" y="32" font-size="14">Is risky?</text>
 <circle class="port-in" cx="0" cy="26" r="4.5"/>
-<rect class="row" x="10" y="54" width="220" height="34" rx="6"/>
-<text class="row-t" x="22" y="76" font-size="13.5">Yes: score below 0.5</text>
-<circle class="port" cx="240" cy="71.0" r="4.5"/>
-<rect class="row row-lit" x="10" y="95" width="220" height="34" rx="6"/>
-<text class="row-t row-t-lit" x="22" y="117" font-size="13.5">No</text>
-<circle class="port port-lit" cx="240" cy="112.0" r="4.5"/>
+<rect class="row" x="10" y="54" width="210" height="34" rx="6"/>
+<text class="row-t" x="22" y="76" font-size="12.5">Yes: score below 0.5</text>
+<circle class="port" cx="230" cy="71.0" r="4.5"/>
+<rect class="row row-lit" x="10" y="95" width="210" height="34" rx="6"/>
+<text class="row-t row-t-lit" x="22" y="117" font-size="12.5">No</text>
+<circle class="port port-lit" cx="230" cy="112.0" r="4.5"/>
 </g></svg></span>
       <div class="block-head">
         <span class="chip chip-end" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12 4 4 8-8" stroke="#0a101a" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span>
