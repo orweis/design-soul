@@ -62,7 +62,7 @@ p{margin:0 0 1em}
 .kicker{color:var(--ink-2);font-size:15px;margin:0 0 14px}
 .tag{font-size:14px;color:var(--mute);margin:28px 0 10px}
 .intro{max-width:62ch;color:var(--ink-2);margin-top:20px}
-.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:72px;align-items:start}
+.two{display:grid;grid-template-columns:minmax(0,700px) minmax(0,412px);column-gap:48px;justify-content:space-between;align-items:start}
 
 /* the grid: the page's one shape */
 .grid{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--ground)}
@@ -88,13 +88,13 @@ p{margin:0 0 1em}
 /* first screen and ending: same composition */
 .open{padding:32px 0 56px}
 .end{padding:120px 0 120px}
-.lead{display:grid;grid-template-columns:var(--lab-w) minmax(0,1fr) minmax(0,1fr);gap:0;margin-bottom:28px;align-items:end}
-.leadtext{grid-column:1 / 3;padding-right:48px}
-.leadside{grid-column:3;padding-left:18px}
+.lead{display:grid;grid-template-columns:minmax(0,700px) minmax(0,412px);column-gap:48px;justify-content:space-between;margin-bottom:28px;align-items:end}
+.leadtext{grid-column:1}
+.leadside{grid-column:2}
 .leadside p{color:var(--ink-2);font-size:17px}
 .acts{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .mascot{width:96px;height:auto;display:block;flex:none}
-.g-open .corner,.g-end .corner{min-height:104px}
+
 .g-open .row:not(.headrow),.g-end .row:not(.headrow){--cell-h:50px}
 .you{background:var(--yellow-pale)}
 .youcell{grid-column:2 / 6;font-family:var(--sans);display:flex;justify-content:space-between;gap:24px;padding:18px 18px;flex-wrap:wrap;background:var(--yellow-pale)}
@@ -164,7 +164,7 @@ p{margin:0 0 1em}
 .peak h2{font-size:clamp(2rem,1.2rem + 2.4vw,3.4rem);max-width:20ch}
 .peakhead p{margin-top:18px;max-width:52ch;font-size:18px}
 .peakbody{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,2fr);gap:40px;align-items:start}
-.peakgrid{border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.peakgrid{border-color:var(--ink)}
 .peakgrid .row{border-color:var(--peak-line)}
 .peakgrid .c,.peakgrid .h{border-color:var(--peak-line)}
 .peakgrid .row:not(.headrow){--cell-h:84px}
@@ -337,6 +337,88 @@ p{margin:0 0 1em}
 .btn:active{transform:translateY(1px)}
 p{text-wrap:pretty}
 
+/* revision */
+.guarded{position:relative}
+.guard{position:absolute;left:-132px;top:-6px;width:112px;height:auto}
+.g-open .corner,.g-end .corner{min-height:0}
+.rightcol{padding-top:6px}
+.today .rightcol{padding-top:120px}
+.today .sideh{margin-bottom:28px}
+.today .intro{margin-top:20px}
+.scatter .row{grid-template-columns:170px repeat(4,minmax(0,1fr))}
+.c.where{font-size:12.5px;padding:0 12px}
+.c.inherited{font-size:12.5px}
+.g-policy .row{grid-template-columns:96px repeat(4,minmax(0,1fr))}
+.g-policy .headrow .h{padding:12px 8px;font-size:13px}
+.g-policy .lab{padding:10px 10px}
+.g-policy .c{padding:0 8px;font-size:12px;gap:4px}
+.g-policy .c .t{display:none}
+.g-policy .c .rule{position:static;opacity:.8;font-size:12px}
+.g-policy .row:not(.headrow){--cell-h:56px}
+.g-policy .corner{padding:12px 10px}
+.code.one{white-space:normal}
+.code.one .ln{white-space:pre}
+.yaml{font-size:13px}
+/* request path */
+.req{margin-top:48px;display:grid;grid-template-columns:minmax(0,640px) 108px minmax(0,412px);grid-template-areas:"svc . hub" "svc arrow pdp" "svc . syn";row-gap:0;align-items:stretch}
+.req .svc{grid-area:svc}
+.req .svc .step{font-size:13px;color:var(--mute);margin-bottom:10px}
+.req .langs{font-size:14px;color:var(--ink-2);margin-top:12px}
+.req .hub,.req .pdp,.req .syn{display:flex;flex-direction:column;gap:4px;padding:18px 22px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.req .hub{grid-area:hub;border-top:1px solid var(--line);border-radius:14px 14px 0 0;background:var(--ground)}
+.req .pdp{grid-area:pdp;background:var(--yellow-pale);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.req .syn{grid-area:syn;border-bottom:1px solid var(--line);border-radius:0 0 14px 14px;background:var(--ground)}
+.req b{font-size:1.05rem;font-weight:600}
+.req span{font-size:14.5px;color:var(--ink-2);line-height:1.5}
+.req .down,.req .up{font-family:var(--mono);font-size:12.5px;color:var(--mute)}
+.req .step{font-size:13px;color:var(--mute);margin:0}
+.req .pdp .step{margin:0}
+.req .ans{margin-top:8px}
+.req .ans .c{border:0;border-radius:8px;min-height:40px;display:inline-flex;font-size:14px}
+.req .arrow{grid-area:arrow;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;color:var(--ink-2)}
+/* plans */
+.plans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--ground)}
+.plan.oss{background:var(--yellow-pale);border-left:0;justify-content:flex-end}
+.hubplans{border-left:1px solid var(--line);display:flex;flex-direction:column}
+.hubname{margin:0;padding:14px 22px;font-size:14px;color:var(--ink-2);border-bottom:1px solid var(--line)}
+.hubrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1}
+.hubrow .plan:first-child{border-left:0;background:transparent}
+.voices{padding:96px 0 40px}
+.voices .quotes{margin-top:32px}
+.price{background:var(--ground);padding:64px 0 110px}
+.auditfor{font-size:14px;color:var(--mute);margin:32px 0 0}
+.badges{margin-top:12px}
+.badges img{height:44px}
+.end{padding:110px 0 120px}
+.foot .fcols{grid-template-columns:repeat(7,minmax(0,1fr));gap:28px}
+.foot .fcols ul{font-size:14px}
+.what{margin-top:32px}
+@media (max-width:1420px){
+  .guard{position:static;display:block;width:80px;margin:0 0 12px}
+}
+@media (max-width:1100px){
+  .two,.lead{grid-template-columns:minmax(0,1fr)}
+  .leadside{grid-column:1;margin-top:20px}
+  .today .rightcol{padding-top:24px}
+  .req{grid-template-columns:minmax(0,1fr);grid-template-areas:"hub" "pdp" "syn" "arrow" "svc"}
+  .req .arrow{flex-direction:row;padding:16px 0}
+  .plans{grid-template-columns:minmax(0,1fr)}
+  .hubplans{border-left:0;border-top:1px solid var(--line)}
+  .foot .fcols{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .guard{width:64px;margin-bottom:10px}
+  .scatter .row,.g-policy .row{grid-template-columns:var(--lab-w) repeat(4,minmax(0,1fr))}
+  .c.where{font-size:8.5px;padding:2px 3px;word-break:break-all}
+  .c.inherited{font-size:9px}
+  .g-policy .c .rule{display:none}
+  .hubrow{grid-template-columns:minmax(0,1fr)}
+  .hubrow .plan{border-left:0;border-top:1px solid var(--line)}
+  .hubrow .plan:first-child{border-top:0}
+  .foot .fcols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .code.one{font-size:11px}
+}
+
 </style>
 </head>
 <body>
@@ -386,14 +468,17 @@ p{text-wrap:pretty}
         <div class="acts"><a class="btn" href="https://www.cerbos.dev/workshop">Book a demo</a><a class="tlink" href="https://hub.cerbos.cloud/">Try Cerbos free</a></div>
       </div>
     </div>
-    <div class="grid g-open" role="table" aria-label="Decisions for expense report EXP-2291">
-<div class="row headrow" role="row"><div class="corner" role="columnheader"><img class="mascot" src="assets/cerbos-shield.svg" alt="The Cerbos mascot in its yellow shield" width="160" height="192"><span class="status">Policies loaded: none</span></div><div class="h" role="columnheader">view</div><div class="h" role="columnheader">approve</div><div class="h" role="columnheader">export</div><div class="h" role="columnheader">delete</div></div>
+    <div class="guarded">
+      <img class="guard" src="assets/cerbos-shield.svg" alt="The Cerbos mascot in its yellow shield" width="160" height="192">
+      <div class="grid g-open" role="table" aria-label="Decisions for expense report EXP-2291">
+<div class="row headrow" role="row"><div class="corner" role="columnheader"><span class="status">Policies loaded: none</span></div><div class="h" role="columnheader">view</div><div class="h" role="columnheader">approve</div><div class="h" role="columnheader">export</div><div class="h" role="columnheader">delete</div></div>
 <div class="row r-maria" role="row"><div class="lab" role="rowheader"><code>maria</code><span>Employee, owns the report</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div></div>
 <div class="row r-dev" role="row"><div class="lab" role="rowheader"><code>dev</code><span>Manager</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div></div>
 <div class="row r-priya" role="row"><div class="lab" role="rowheader"><code>priya</code><span>Auditor</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div></div>
 <div class="row r-agent-7" role="row"><div class="lab" role="rowheader"><code>agent-7</code><span>AI agent acting for maria</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div></div>
 
 </div>
+    </div>
     <p class="gridnote">Expense report EXP-2291, owned by maria. Until a policy says yes, every answer is no.</p>
   </div>
 </section>
@@ -406,49 +491,28 @@ p{text-wrap:pretty}
   </div>
 </section>
 
-<section class="s scatter-s" aria-labelledby="h-scatter">
+<section class="s today" aria-labelledby="h-today">
   <div class="wrap">
     <div class="two">
-      <div class="col-a">
-        <h2 id="h-scatter">Ask who can approve an expense. If the answer starts with grep, nobody really knows.</h2>
-        <p>In most codebases the same report is guarded in a dozen places. Each answer lives in a different file, written by a different team, at a different time.</p>
-      </div>
-      <div class="col-b">
-        <p class="sideh">Replace scattered if-statements with a single function call.</p>
-        <pre class="code" aria-label="JavaScript SDK call"><code><span class="ln">const decision = await cerbos.checkResource({</span><span class="ln">  principal: { id: &quot;dev&quot;, roles: [&quot;manager&quot;] },</span><span class="ln">  resource: {</span><span class="ln">    kind: &quot;expense&quot;, id: &quot;EXP-2291&quot;,</span><span class="ln">    attributes: { owner: &quot;maria&quot;, amount: 840 },</span><span class="ln">  },</span><span class="ln">  actions: [&quot;approve&quot;],</span><span class="ln">});</span><span class="ln"> </span><span class="ln">decision.isAllowed(&quot;approve&quot;); // true</span></code></pre>
-      </div>
-    </div>
-    <p class="tag">Example</p>
-    <div class="grid scatter" role="table" aria-label="Example: where each answer lives in an in-house codebase">
-<div class="row headrow" role="row"><div class="corner" role="columnheader"><span class="cornertext">Who can approve?</span></div><div class="h" role="columnheader">view</div><div class="h" role="columnheader">approve</div><div class="h" role="columnheader">export</div><div class="h" role="columnheader">delete</div></div>
+      <div>
+        <h2 id="h-today">Ask who can approve an expense. If the answer starts with grep, nobody really knows.</h2>
+        <p class="intro">In most codebases the same report is guarded in a dozen places, each in a different file. Then an AI agent arrives and simply inherits whatever its user can do.</p>
+        <p class="tag">Example</p>
+        <div class="grid scatter" role="table" aria-label="Example: who can do what today, and where the answer lives">
+<div class="row headrow" role="row"><div class="corner" role="columnheader"><span class="cornertext">Where the answer lives</span></div><div class="h" role="columnheader">view</div><div class="h" role="columnheader">approve</div><div class="h" role="columnheader">export</div><div class="h" role="columnheader">delete</div></div>
 <div class="row" role="row"><div class="lab" role="rowheader"><code>maria</code><span>Employee, owns the report</span></div><div class="c where " role="cell"><span class="t">api/expenses.ts:88</span></div><div class="c where " role="cell"><span class="t">api/expenses.ts:141</span></div><div class="c where qm" role="cell"><span class="t">?</span></div><div class="c where " role="cell"><span class="t">admin/delete.go:30</span></div></div>
 <div class="row" role="row"><div class="lab" role="rowheader"><code>dev</code><span>Manager</span></div><div class="c where " role="cell"><span class="t">api/expenses.ts:92</span></div><div class="c where " role="cell"><span class="t">approvals/rules.py:17</span></div><div class="c where qm" role="cell"><span class="t">?</span></div><div class="c where " role="cell"><span class="t">admin/delete.go:30</span></div></div>
 <div class="row" role="row"><div class="lab" role="rowheader"><code>priya</code><span>Auditor</span></div><div class="c where " role="cell"><span class="t">audit/views.rb:54</span></div><div class="c where qm" role="cell"><span class="t">?</span></div><div class="c where " role="cell"><span class="t">jobs/export.py:12</span></div><div class="c where qm" role="cell"><span class="t">?</span></div></div>
-<div class="row" role="row"><div class="lab" role="rowheader"><code>agent-7</code><span>AI agent acting for maria</span></div><div class="c where qm" role="cell"><span class="t">?</span></div><div class="c where qm" role="cell"><span class="t">?</span></div><div class="c where qm" role="cell"><span class="t">?</span></div><div class="c where qm" role="cell"><span class="t">?</span></div></div>
+<div class="row" role="row"><div class="lab" role="rowheader"><code>agent-7</code><span>AI agent acting for maria</span></div><div class="c inherited " role="cell"><span class="ic" aria-hidden="true"></span><span class="t">inherits maria</span></div><div class="c inherited " role="cell"><span class="ic" aria-hidden="true"></span><span class="t">inherits maria</span></div><div class="c inherited " role="cell"><span class="ic" aria-hidden="true"></span><span class="t">inherits maria</span></div><div class="c inherited " role="cell"><span class="ic" aria-hidden="true"></span><span class="t">inherits maria</span></div></div>
 </div>
-    <figure class="q small wideq">
-      <blockquote>“Having to modify authorization is a five-minute job now. Having to troubleshoot authorization is a five-minute job.”</blockquote>
-      <figcaption>Karen Kim, CEO, Human Managed</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="s agents" aria-labelledby="h-agents">
-  <div class="wrap">
-    <h2 id="h-agents">Authorization was always the gap. AI is making it impossible to ignore.</h2>
-    <div class="two narrowfirst">
-      <ul class="problems">
-        <li><b>Agents blur identity lines.</b> They act for users through MCP clients and other interfaces, and inherit permissions they should never have.</li>
-        <li><b>Standing access never expires.</b> Long-lived tokens and shared credentials stay valid long after they are needed.</li>
-        <li><b>No fine-grained kill switch.</b> If an agent goes beyond its scope, access continues until someone rotates credentials or restarts systems.</li>
-      </ul>
-      <div>
-        <p class="tag">Example</p>
-        <div class="grid inherit" role="table" aria-label="Example: an agent that inherits its user's permissions">
-<div class="row headrow" role="row"><div class="corner" role="columnheader"><span class="cornertext">Without a policy layer</span></div><div class="h" role="columnheader">view</div><div class="h" role="columnheader">approve</div><div class="h" role="columnheader">export</div><div class="h" role="columnheader">delete</div></div>
-<div class="row" role="row"><div class="lab" role="rowheader"><code>maria</code><span>Employee, owns the report</span></div><div class="c allow " role="cell"><span class="ic" aria-hidden="true">✓</span><span class="t">allow</span></div><div class="c allow " role="cell"><span class="ic" aria-hidden="true">✓</span><span class="t">allow</span></div><div class="c allow " role="cell"><span class="ic" aria-hidden="true">✓</span><span class="t">allow</span></div><div class="c allow " role="cell"><span class="ic" aria-hidden="true">✓</span><span class="t">allow</span></div></div>
-<div class="row" role="row"><div class="lab" role="rowheader"><code>agent-7</code><span>AI agent acting for maria</span></div><div class="c inherited " role="cell"><span class="ic" aria-hidden="true"></span><span class="t">inherits</span></div><div class="c inherited " role="cell"><span class="ic" aria-hidden="true"></span><span class="t">inherits</span></div><div class="c inherited " role="cell"><span class="ic" aria-hidden="true"></span><span class="t">inherits</span></div><div class="c inherited " role="cell"><span class="ic" aria-hidden="true"></span><span class="t">inherits</span></div></div>
-</div>
+      </div>
+      <div class="rightcol">
+        <p class="sideh">Authorization was always the gap. AI is making it impossible to ignore.</p>
+        <ul class="problems">
+          <li><b>Agents blur identity lines.</b> They act for users through MCP clients and other interfaces, and inherit permissions they should never have.</li>
+          <li><b>Standing access never expires.</b> Long-lived tokens and shared credentials stay valid long after they are needed.</li>
+          <li><b>No fine-grained kill switch.</b> If an agent goes beyond its scope, access continues until someone rotates credentials or restarts systems.</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -457,15 +521,15 @@ p{text-wrap:pretty}
 <section class="s policy" aria-labelledby="h-policy">
   <div class="wrap">
     <h2 id="h-policy">One file answers the grid.</h2>
-    <p class="intro">YAML policies purpose-built for authorization, readable by security teams. Each rule turns on the cells it names. Nothing else changes: delete stays denied because no rule allows it.</p>
-    <div class="two policy-two">
+    <p class="intro">YAML policies purpose-built for authorization, readable by security teams. Each rule turns on the cells it names. Delete stays denied because no rule allows it.</p>
+    <div class="two">
       <div>
         <p class="tag">Sample policy, resource_expense.yaml</p>
         <pre class="code yaml"><code><span class="ln">---</span><span class="ln">apiVersion: api.cerbos.dev/v1</span><span class="ln">resourcePolicy:</span><span class="ln">  version: &quot;default&quot;</span><span class="ln">  resource: &quot;expense&quot;</span><span class="ln">  importDerivedRoles:</span><span class="ln">    - expense_roles</span><span class="ln">  rules:</span><span class="ln">    - actions: [&quot;view&quot;]  # 1</span><span class="ln">      effect: EFFECT_ALLOW</span><span class="ln">      derivedRoles: [&quot;owner&quot;]</span><span class="ln"> </span><span class="ln">    - actions: [&quot;view&quot;, &quot;approve&quot;]  # 2</span><span class="ln">      effect: EFFECT_ALLOW</span><span class="ln">      roles: [&quot;manager&quot;]</span><span class="ln"> </span><span class="ln">    - actions: [&quot;view&quot;, &quot;export&quot;]  # 3</span><span class="ln">      effect: EFFECT_ALLOW</span><span class="ln">      roles: [&quot;auditor&quot;]</span><span class="ln"> </span><span class="ln">    - actions: [&quot;view&quot;]  # 4</span><span class="ln">      effect: EFFECT_ALLOW</span><span class="ln">      roles: [&quot;ai_agent&quot;]</span><span class="ln">      condition:</span><span class="ln">        match:</span><span class="ln">          expr: P.attr.acting_for == R.attr.owner</span></code></pre>
       </div>
-      <div>
+      <div class="rightcol">
         <div class="grid g-policy" role="table" aria-label="Decisions for expense report EXP-2291">
-<div class="row headrow" role="row"><div class="corner" role="columnheader"><span class="cornertext">Policies loaded: 2 files</span></div><div class="h" role="columnheader">view</div><div class="h" role="columnheader">approve</div><div class="h" role="columnheader">export</div><div class="h" role="columnheader">delete</div></div>
+<div class="row headrow" role="row"><div class="corner" role="columnheader"><span class="cornertext">2 files loaded</span></div><div class="h" role="columnheader">view</div><div class="h" role="columnheader">approve</div><div class="h" role="columnheader">export</div><div class="h" role="columnheader">delete</div></div>
 <div class="row r-maria" role="row"><div class="lab" role="rowheader"><code>maria</code><span>Employee, owns the report</span></div><div class="c allow " role="cell"><span class="ic" aria-hidden="true">✓</span><span class="t">allow</span><span class="rule">rule 1</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div></div>
 <div class="row r-dev" role="row"><div class="lab" role="rowheader"><code>dev</code><span>Manager</span></div><div class="c allow " role="cell"><span class="ic" aria-hidden="true">✓</span><span class="t">allow</span><span class="rule">rule 2</span></div><div class="c allow " role="cell"><span class="ic" aria-hidden="true">✓</span><span class="t">allow</span><span class="rule">rule 2</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div></div>
 <div class="row r-priya" role="row"><div class="lab" role="rowheader"><code>priya</code><span>Auditor</span></div><div class="c allow " role="cell"><span class="ic" aria-hidden="true">✓</span><span class="t">allow</span><span class="rule">rule 3</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div><div class="c allow " role="cell"><span class="ic" aria-hidden="true">✓</span><span class="t">allow</span><span class="rule">rule 3</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div></div>
@@ -475,7 +539,7 @@ p{text-wrap:pretty}
         <p class="gridnote">agent-7 may view only because it acts for maria, the owner. Acting for anyone else, it gets deny.</p>
         <div class="start">
           <p>Run it yourself: start the PDP, drop the files in, ask.</p>
-          <pre class="code one"><code>docker run --rm --name cerbos -d -v $(pwd)/cerbos-quickstart/policies:/policies -p 3592:3592 -p 3593:3593 ghcr.io/cerbos/cerbos:0.58.0</code></pre>
+          <pre class="code one"><code><span class="ln">docker run --rm --name cerbos -d \</span><span class="ln">  -v $(pwd)/cerbos-quickstart/policies:/policies \</span><span class="ln">  -p 3592:3592 -p 3593:3593 \</span><span class="ln">  ghcr.io/cerbos/cerbos:0.58.0</span></code></pre>
           <a class="tlink" href="https://docs.cerbos.dev/cerbos/latest/quickstart.html">Read the quickstart</a>
         </div>
       </div>
@@ -486,19 +550,59 @@ p{text-wrap:pretty}
 <section class="s path" aria-labelledby="h-path">
   <div class="wrap">
     <h2 id="h-path">Each answer is made next to your code, in under a millisecond.</h2>
-    <ol class="route" aria-label="The path of one decision">
-      <li><span class="step">Your service</span><b>Cerbos PEP SDK</b><span>Asks: may dev approve EXP-2291? JS, Python, Go, Rust, Java, .NET, PHP, Ruby.</span></li>
-      <li class="hot"><span class="step">Beside it</span><b>Cerbos PDP</b><span>Open source, stateless, under 1 ms. Cloud, on-premise or air-gapped.</span><span class="ans"><div class="c allow " role="cell"><span class="ic" aria-hidden="true">✓</span><span class="t">allow</span></div></span></li>
-      <li><span class="step">Context</span><b>Cerbos Synapse</b><span>Fetches identity, resource and relationship data from your systems before the decision.</span></li>
-      <li><span class="step">Control plane</span><b>Cerbos Hub</b><span>Policy authoring, testing, versioning, distribution to every PDP, and audit.</span></li>
-    </ol>
+    <div class="req" aria-label="The path of one decision">
+      <div class="hub"><b>Cerbos Hub</b><span>Control plane: writes, tests, versions and distributes policies to every PDP, and gathers the audit trail.</span><span class="down" aria-hidden="true">policies ↓</span></div>
+      <div class="svc">
+        <p class="step">Your service, with the Cerbos PEP SDK</p>
+        <pre class="code" aria-label="JavaScript SDK call"><code><span class="ln">const decision = await cerbos.checkResource({</span><span class="ln">  principal: { id: &quot;dev&quot;, roles: [&quot;manager&quot;] },</span><span class="ln">  resource: {</span><span class="ln">    kind: &quot;expense&quot;, id: &quot;EXP-2291&quot;,</span><span class="ln">    attributes: { owner: &quot;maria&quot;, amount: 840 },</span><span class="ln">  },</span><span class="ln">  actions: [&quot;approve&quot;],</span><span class="ln">});</span><span class="ln"> </span><span class="ln">decision.isAllowed(&quot;approve&quot;); // true</span></code></pre>
+        <p class="langs">Also in Python, Go, Rust, Java, .NET, PHP and Ruby.</p>
+      </div>
+      <div class="arrow" aria-hidden="true"><span>asks →</span><span>← answers</span></div>
+      <div class="pdp">
+        <p class="step">Beside it</p>
+        <b>Cerbos PDP</b>
+        <span>Open source and stateless. Under 1 ms. Cloud, on-premise or air-gapped.</span>
+        <div class="ans"><div class="c allow " role="cell"><span class="ic" aria-hidden="true">✓</span><span class="t">allow: approve</span></div></div>
+      </div>
+      <div class="syn"><span class="up" aria-hidden="true">context ↑</span><b>Cerbos Synapse</b><span>Fetches identity, resource and relationship data from your systems before the decision.</span></div>
+    </div>
     <div class="two pathfoot">
       <figure class="q">
         <blockquote>“One of our big considerations was speed. We have strict latency tolerances. When it comes to Cerbos, you can call it a hundred times during a request and it doesn’t matter.”</blockquote>
         <figcaption>Steve High, Staff Engineer, Complex</figcaption>
       </figure>
-      <p class="fits">Works with what you run: Okta, Auth0, Keycloak, Entra ID and AWS Cognito for identity; Kong, Envoy and Gravitee at the gateway; MCP, A2A and ADK for agents. <a class="tlink" href="https://www.cerbos.dev/ecosystem">All integrations</a></p>
+      <p class="fits rightcol">Works with what you run: Okta, Auth0, Keycloak, Entra ID and AWS Cognito for identity; Kong, Envoy and Gravitee at the gateway; MCP, A2A and ADK for agents. <a class="tlink" href="https://www.cerbos.dev/ecosystem">All integrations</a></p>
     </div>
+  </div>
+</section>
+
+<section class="s voices" aria-labelledby="h-voices">
+  <div class="wrap">
+    <h2 id="h-voices" class="small">From teams running Cerbos</h2>
+    <div class="quotes">
+      <figure class="q small"><blockquote>“Having to modify authorization is a five-minute job now. Having to troubleshoot authorization is a five-minute job.”</blockquote><figcaption>Karen Kim, CEO, Human Managed</figcaption></figure>
+      <figure class="q small"><blockquote>“When I did an audit, I found that the cost of managing authorization and authentication in-house over the entire lifespan of the company was in the 7 figures. Cerbos saved that.”</blockquote><figcaption>Chuck Hardy, Head of Engineering, Salesroom</figcaption></figure>
+      <figure class="q small"><blockquote>“We got the foundation set. Now we can scale and include more complex policies. And we can grow in the right direction and with the right security thanks to Cerbos authorization management.”</blockquote><figcaption>Edgar Rivera, CTO, 4G Capital</figcaption></figure>
+    </div>
+    <p class="more"><a class="tlink" href="https://www.cerbos.dev/customers">More success stories</a></p>
+  </div>
+</section>
+
+<section class="s price" aria-labelledby="h-price">
+  <div class="wrap">
+    <h2 id="h-price">Start free. Pay when it runs your production.</h2>
+    <div class="plans">
+      <div class="plan oss"><b>Cerbos PDP</b><span class="amt">Free forever</span><span>Open source. Run anywhere, on-premise or cloud.</span></div>
+      <div class="hubplans">
+        <p class="hubname">Cerbos Hub, managed control plane</p>
+        <div class="hubrow">
+          <div class="plan"><b>Proof of Concept</b><span class="amt">$0/month</span><span>Up to 100 monthly active principals.</span></div>
+          <div class="plan"><b>Development</b><span class="amt">From $25/month</span><span>First 100 monthly active principals included. 3 months free trial.</span></div>
+          <div class="plan"><b>Production</b><span class="amt">From $933/month</span><span>First 5,000 monthly active principals included.</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="case"><a href="https://www.cerbos.dev/customers/4g-capital">4G Capital saves $264k per year after switching authorization services</a> <a class="tlink" href="https://www.cerbos.dev/pricing">See pricing</a></p>
   </div>
 </section>
 
@@ -511,13 +615,7 @@ p{text-wrap:pretty}
         <p>Add one rule. Every PDP gets it, and agent-7 is refused everywhere at once. No credentials rotated, no restarts.</p>
       </div>
     </div>
-    <div class="peakbody">
-      <div class="revoke">
-        <input type="checkbox" id="kill" checked>
-        <label for="kill"><span class="sw" aria-hidden="true"></span><span>Rule 5 in resource_expense.yaml</span></label>
-        <pre class="code add"><code><span class="ln">    - actions: [&quot;*&quot;]</span><span class="ln">      effect: EFFECT_DENY</span><span class="ln">      roles: [&quot;ai_agent&quot;]</span></code></pre>
-        <p class="hint">Switch it off and agent-7 can view maria’s report again.</p>
-      </div>
+    <div class="two peakbody">
       <div class="grid big peakgrid" role="table" aria-label="Decisions with and without the revoke rule">
 <div class="row headrow" role="row"><div class="corner" role="columnheader"><span class="cornertext">EXP-2291</span></div><div class="h" role="columnheader">view</div><div class="h" role="columnheader">approve</div><div class="h" role="columnheader">export</div><div class="h" role="columnheader">delete</div></div>
 <div class="row r-maria" role="row"><div class="lab" role="rowheader"><code>maria</code><span>Employee, owns the report</span></div><div class="c allow " role="cell"><span class="ic" aria-hidden="true">✓</span><span class="t">allow</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div></div>
@@ -525,6 +623,12 @@ p{text-wrap:pretty}
 <div class="row r-priya" role="row"><div class="lab" role="rowheader"><code>priya</code><span>Auditor</span></div><div class="c allow " role="cell"><span class="ic" aria-hidden="true">✓</span><span class="t">allow</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div><div class="c allow " role="cell"><span class="ic" aria-hidden="true">✓</span><span class="t">allow</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div></div>
 <div class="row r-agent-7" role="row"><div class="lab" role="rowheader"><code>agent-7</code><span>AI agent acting for maria</span></div><div class="c flip" role="cell"><span class="on"><div class="c revoked " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div></span><span class="off"><div class="c allow " role="cell"><span class="ic" aria-hidden="true">✓</span><span class="t">allow</span></div></span></div><div class="c revoked " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div><div class="c revoked " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div><div class="c revoked " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div></div>
 </div>
+      <div class="revoke rightcol">
+        <input type="checkbox" id="kill" checked>
+        <label for="kill"><span class="sw" aria-hidden="true"></span><span>Rule 5 in resource_expense.yaml</span></label>
+        <pre class="code add"><code><span class="ln">    - actions: [&quot;*&quot;]</span><span class="ln">      effect: EFFECT_DENY</span><span class="ln">      roles: [&quot;ai_agent&quot;]</span></code></pre>
+        <p class="hint">Switch it off and agent-7 can view maria’s report again.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -533,7 +637,7 @@ p{text-wrap:pretty}
   <div class="wrap two">
     <div>
       <h2 id="h-record">Every answer is on record.</h2>
-      <p>Each cell of the grid is a logged decision: who, what, which resource, the effect, and the exact policy and version behind it. Audit-ready for SOC 2, ISO 27001, HIPAA, GDPR, NIS2, DORA and FedRAMP.</p>
+      <p>Each cell of the grid is a logged decision: who, what, which resource, the effect, and the exact policy and version behind it.</p>
       <p class="tag">Example decision log</p>
       <table class="log">
         <thead><tr><th scope="col">principal</th><th scope="col">action</th><th scope="col">resource</th><th scope="col">effect</th><th scope="col">policy</th></tr></thead>
@@ -541,9 +645,10 @@ p{text-wrap:pretty}
         <tr><td>dev</td><td>approve</td><td>expense:EXP-2291</td><td class="e-allow">ALLOW</td><td>resource.expense.vdefault</td></tr><tr><td>priya</td><td>export</td><td>expense:EXP-2291</td><td class="e-allow">ALLOW</td><td>resource.expense.vdefault</td></tr><tr><td>maria</td><td>approve</td><td>expense:EXP-2291</td><td class="e-deny">DENY</td><td>resource.expense.vdefault</td></tr><tr><td>agent-7</td><td>approve</td><td>expense:EXP-2291</td><td class="e-deny">DENY</td><td>resource.expense.vdefault</td></tr><tr><td>agent-7</td><td>view</td><td>expense:EXP-2291</td><td class="e-deny">DENY</td><td>resource.expense.vdefault</td></tr>
         </tbody>
       </table>
-      <ul class="badges"><li><img src="assets/badges/soc-2.svg" alt="SOC 2" height="52"></li><li><img src="assets/badges/soc-3.svg" alt="SOC 3" height="52"></li><li><img src="assets/badges/iso.svg" alt="ISO 27001" height="52"></li><li><img src="assets/badges/hipaa.png" alt="HIPAA" height="52"></li><li><img src="assets/badges/gdpr.png" alt="GDPR" height="52"></li><li><img src="assets/badges/fedramp.svg" alt="FedRAMP" height="52"></li><li><img src="assets/badges/pci-dss.svg" alt="PCI DSS" height="52"></li><li><img src="assets/badges/nis2.svg" alt="NIS2" height="52"></li><li><img src="assets/badges/dora.svg" alt="DORA" height="52"></li></ul>
+      <p class="auditfor">Audit-ready for</p>
+      <ul class="badges"><li><img src="assets/badges/soc-2.svg" alt="SOC 2" height="44"></li><li><img src="assets/badges/soc-3.svg" alt="SOC 3" height="44"></li><li><img src="assets/badges/iso.svg" alt="ISO 27001" height="44"></li><li><img src="assets/badges/hipaa.png" alt="HIPAA" height="44"></li><li><img src="assets/badges/gdpr.png" alt="GDPR" height="44"></li><li><img src="assets/badges/fedramp.svg" alt="FedRAMP" height="44"></li><li><img src="assets/badges/pci-dss.svg" alt="PCI DSS" height="44"></li><li><img src="assets/badges/nis2.svg" alt="NIS2" height="44"></li><li><img src="assets/badges/dora.svg" alt="DORA" height="44"></li></ul>
     </div>
-    <figure class="q portrait">
+    <figure class="q portrait rightcol">
       <img src="assets/rob-crowe.png" alt="Rob Crowe" width="120" height="120">
       <blockquote>“We can trace every permission, investigate suspicious behavior, and answer questions about who did what, when, and why. We’ve gone from guesswork to forensic-level auditing across humans, machines, and everything in between.”</blockquote>
       <figcaption>Rob Crowe, Principal Engineer, <img class="inl" src="assets/logos/utility-warehouse.svg" alt="Utility Warehouse" height="28"></figcaption>
@@ -551,31 +656,20 @@ p{text-wrap:pretty}
   </div>
 </section>
 
-<section class="s price" aria-labelledby="h-price">
-  <div class="wrap">
-    <h2 id="h-price">Start free. Pay when it runs your production.</h2>
-    <div class="plans" role="table" aria-label="Plans">
-      <div class="plan" role="row"><b role="cell">Cerbos PDP</b><span class="amt" role="cell">Free forever</span><span role="cell">Open source. Run anywhere, on-premise or cloud.</span></div>
-      <div class="plan" role="row"><b role="cell">Hub, Proof of Concept</b><span class="amt" role="cell">$0/month</span><span role="cell">Up to 100 monthly active principals.</span></div>
-      <div class="plan" role="row"><b role="cell">Hub, Development</b><span class="amt" role="cell">From $25/month</span><span role="cell">First 100 monthly active principals included. 3 months free trial.</span></div>
-      <div class="plan" role="row"><b role="cell">Hub, Production</b><span class="amt" role="cell">From $933/month</span><span role="cell">First 5,000 monthly active principals included.</span></div>
-    </div>
-    <p class="case"><a href="https://www.cerbos.dev/customers/4g-capital">4G Capital saves $264k per year after switching authorization services</a> <a class="tlink" href="https://www.cerbos.dev/pricing">See pricing</a></p>
-  </div>
-</section>
-
 <section class="s end" aria-labelledby="h-end">
   <div class="wrap">
     <div class="lead">
       <div class="leadtext">
-                <h2 id="h-end" class="h1">Every identity authorized. Every action governed.</h2>
+        <h2 id="h-end" class="h1">Every identity authorized. Every action governed.</h2>
       </div>
       <div class="leadside">
         <p>Your IdP authenticates. Your IGA provisions roles. Cerbos controls what identities actually do, at the resource level, at runtime.</p>
       </div>
     </div>
-    <div class="grid g-end" role="table" aria-label="Decisions for expense report EXP-2291">
-<div class="row headrow" role="row"><div class="corner" role="columnheader"><img class="mascot" src="assets/cerbos-shield.svg" alt="The Cerbos mascot in its yellow shield" width="160" height="192"><span class="status">Policies loaded: 2 files</span></div><div class="h" role="columnheader">view</div><div class="h" role="columnheader">approve</div><div class="h" role="columnheader">export</div><div class="h" role="columnheader">delete</div></div>
+    <div class="guarded">
+      <img class="guard" src="assets/cerbos-shield.svg" alt="The Cerbos mascot in its yellow shield" width="160" height="192">
+      <div class="grid g-end" role="table" aria-label="Decisions for expense report EXP-2291">
+<div class="row headrow" role="row"><div class="corner" role="columnheader"><span class="status">Policies loaded: 2 files</span></div><div class="h" role="columnheader">view</div><div class="h" role="columnheader">approve</div><div class="h" role="columnheader">export</div><div class="h" role="columnheader">delete</div></div>
 <div class="row r-maria" role="row"><div class="lab" role="rowheader"><code>maria</code><span>Employee, owns the report</span></div><div class="c allow " role="cell"><span class="ic" aria-hidden="true">✓</span><span class="t">allow</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div></div>
 <div class="row r-dev" role="row"><div class="lab" role="rowheader"><code>dev</code><span>Manager</span></div><div class="c allow " role="cell"><span class="ic" aria-hidden="true">✓</span><span class="t">allow</span></div><div class="c allow " role="cell"><span class="ic" aria-hidden="true">✓</span><span class="t">allow</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div></div>
 <div class="row r-priya" role="row"><div class="lab" role="rowheader"><code>priya</code><span>Auditor</span></div><div class="c allow " role="cell"><span class="ic" aria-hidden="true">✓</span><span class="t">allow</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div><div class="c allow " role="cell"><span class="ic" aria-hidden="true">✓</span><span class="t">allow</span></div><div class="c deny " role="cell"><span class="ic" aria-hidden="true">✕</span><span class="t">deny</span></div></div>
@@ -584,20 +678,14 @@ p{text-wrap:pretty}
 <div class="c youcell" role="cell"><p>Bring one of your own authorization rules. An engineer will write it as a policy with you and run it.</p>
 <div class="acts"><a class="btn" href="https://www.cerbos.dev/workshop">Book a demo</a><a class="tlink" href="https://hub.cerbos.cloud/">Or try Cerbos free</a></div></div></div>
 </div>
+    </div>
   </div>
 </section>
+</main>
 
-<section class="s tail" aria-labelledby="h-tail">
+<footer class="foot">
   <div class="wrap">
-    <h2 id="h-tail" class="small">More from teams running Cerbos</h2>
-    <div class="quotes">
-      <figure class="q small"><blockquote>“We rely on Cerbos to make authorization decisions across the whole mesh, millions of times a day. And it’s fast. We don’t even think about it anymore. It just works.”</blockquote><figcaption>Rob Crowe, Principal Engineer, Utility Warehouse</figcaption></figure>
-      <figure class="q small"><blockquote>“When I did an audit, I found that the cost of managing authorization and authentication in-house over the entire lifespan of the company was in the 7 figures. Cerbos saved that.”</blockquote><figcaption>Chuck Hardy, Head of Engineering, Salesroom</figcaption></figure>
-      <figure class="q small"><blockquote>“We got the foundation set. Now we can scale and include more complex policies. And we can grow in the right direction and with the right security thanks to Cerbos authorization management.”</blockquote><figcaption>Edgar Rivera, CTO, 4G Capital</figcaption></figure>
-    </div>
-    <p class="more"><a class="tlink" href="https://www.cerbos.dev/customers">More success stories</a></p>
-
-    <div class="index">
+    <div class="fcols">
       <div><h3>For your team</h3><ul>
         <li><a href="https://www.cerbos.dev/for-security-teams">Security teams</a></li>
         <li><a href="https://www.cerbos.dev/for-developers">Engineering teams</a></li>
@@ -611,29 +699,15 @@ p{text-wrap:pretty}
       <div><h3>Enterprise software</h3><ul>
         <li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/application-permissions">Application permissions</a></li>
         <li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/per-tenant-custom-policies">Multi-tenant SaaS access control</a></li>
-        <li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/dynamic-policies">Programmatic permission management</a></li>
+        <li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/dynamic-policies">Programmatic permissions</a></li>
         <li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/legacy-app-authorization">Legacy application authorization</a></li></ul></div>
-      <div><h3>Purpose-built, not a generic policy engine</h3><ul class="plain">
-        <li>YAML policies purpose-built for authorization</li>
-        <li>First-class RBAC, ABAC, PBAC and ReBAC</li>
-        <li>Sub-millisecond evaluation</li>
-        <li>Structured decision logs with policy version lineage</li>
-        <li><a href="https://www.cerbos.dev/comparisons">Compare Cerbos</a></li></ul></div>
-    </div>
-    <p class="awards">Recognised since 2021: Hackernoon Startup Awards 2025, Startups 100 Index 2025, API World 2025 Awards, Intellyx Digital Innovator 2023. Cerbos’ CPO Alex Olivier co-chairs the <a href="https://www.cerbos.dev/authzen">OpenID AuthZEN</a> working group.</p>
-  </div>
-</section>
-</main>
-
-<footer class="foot">
-  <div class="wrap">
-    <div class="fcols">
-      <div><h3>Platform</h3><ul><li><a href="https://www.cerbos.dev/how-it-works">Architecture</a></li><li><a href="https://www.cerbos.dev/product-cerbos-pdp">Cerbos PDP</a></li><li><a href="https://www.cerbos.dev/product-cerbos-hub">Cerbos Hub</a></li><li><a href="https://www.cerbos.dev/product-cerbos-synapse">Cerbos Synapse</a></li></ul></div>
+      <div><h3>Platform</h3><ul><li><a href="https://www.cerbos.dev/how-it-works">Architecture</a></li><li><a href="https://www.cerbos.dev/product-cerbos-pdp">Cerbos PDP</a></li><li><a href="https://www.cerbos.dev/product-cerbos-hub">Cerbos Hub</a></li><li><a href="https://www.cerbos.dev/product-cerbos-synapse">Cerbos Synapse</a></li><li><a href="https://www.cerbos.dev/comparisons">Compare Cerbos</a></li></ul></div>
       <div><h3>Getting started</h3><ul><li><a href="https://docs.cerbos.dev/cerbos/latest/index.html">Documentation</a></li><li><a href="https://docs.cerbos.dev/cerbos/latest/quickstart.html">Quickstart</a></li><li><a href="https://play.cerbos.dev/">Playground</a></li><li><a href="https://www.cerbos.dev/ecosystem">Integrations</a></li></ul></div>
       <div><h3>Resources</h3><ul><li><a href="https://www.cerbos.dev/customers">Success stories</a></li><li><a href="https://www.cerbos.dev/blog">Blog</a></li><li><a href="https://www.cerbos.dev/ebooks-webinars">Webinars, eBooks, checklists</a></li><li><a href="https://www.cerbos.dev/authzen">OpenID AuthZEN standards</a></li><li><a href="https://www.cerbos.dev/agent-skills">Cerbos agent skills</a></li></ul></div>
       <div><h3>Community</h3><ul><li><a href="https://community.cerbos.dev/">Community Slack support</a></li><li><a href="https://github.com/cerbos/cerbos">GitHub</a></li><li><a href="https://www.cerbos.dev/about">About Cerbos</a></li><li><a href="https://www.cerbos.dev/pricing">Pricing</a></li></ul></div>
     </div>
     <p class="what"><b>What is Cerbos?</b> Cerbos is an end-to-end enterprise authorization management platform for Zero Trust environments and AI-powered systems. It enforces fine-grained, contextual, and continuous authorization across apps, APIs, AI agents, MCP servers, services, and workloads.</p>
+    <p class="what">Recognised since 2021: Hackernoon Startup Awards 2025, Startups 100 Index 2025, API World 2025 Awards, Intellyx Digital Innovator 2023. Cerbos’ CPO Alex Olivier co-chairs the OpenID AuthZEN working group.</p>
     <p class="legal">© 2026 Cerbos.dev <a href="https://www.cerbos.dev/tos">Terms of Service</a> <a href="https://www.cerbos.dev/privacy-policy">Privacy Policy</a> <a href="https://www.cerbos.dev/legal">Legal Documents</a></p>
     <p class="unofficial">Unofficial design concept. Not affiliated with Cerbos.</p>
   </div>
