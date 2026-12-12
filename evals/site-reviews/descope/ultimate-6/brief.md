@@ -125,5 +125,17 @@ Show-me: phone 390 menu opens (details/summary, no JS); peak drawn lit with JS o
 First run: 51 FAIL. Fixed: colour literals → tokens (36), vh → svh, #fff → tinted card, skip link off-screen, comment contrast, link contrast, nowrap buttons, minmax footer track, stamp.
 Second run: 2 FAIL left, both overridden: 40 (peak link over gradient; fixed afterwards by setting it cyan, not re-linted) and 67 ("B2C CIAM", Descope's own product term). Owner's dash, "unlock" and "game-changer" (verbatim quotations / owner sentences) passed under `copy: verbatim`. REFLEX left: off-scale spacing, 320px footer wraps.
 
+## Revision (after critic: composed, narrowly)
+Plan changes: section 12 (eight quotations + integrations) removed from below the ending; three quotations (Databricks, You.com, GoodRx) become section 8b, Flow Notes pinned to named blocks, between the peak and developers. Integrations folded into the Connector key. End block is the last section above the footer; headline "Session issued. Your turn." (owner's "Ready for liftoff?" kept as the lede's first words). One continuous wire: four STARTs → merge → drop → past the Linktree Flow Note (hung off it) → peak head → elbow into the peak's START. Methods: BYOS moved under the intro; Passkeys output lit with a wire to a small End chip; "Believe it or not –" cut. Peak headline rewritten from the docs' argument to "A risky sign-in takes the long way round." Opening chain narrowed so reCAPTCHA no longer clips at 1440.
+
+## Finish list (final)
+True: every figure, name and quotation is from descope.com / docs (True list); "Example" on the peak flow, the hand-written rules and the token; no generated pictures; logo not redrawn. 
+Kept: logo, palette, block art, all first-screen controls, 18 marks; quotations cut from 9 to 4 (Linktree, Databricks, You.com, GoodRx) at the critic's request, rest reachable via "More customer stories". Integrations kept in the Connector key.
+Four measures: object three times (opening, peak, End); End is last above footer; internal-problem line present; each middle section has its objection.
+Visitor text: maker-note scan clean (only the footer "concept" line).
+Phone 390: one-row header + menu (details, no JS), signature block on first screen, no sideways overflow, peak scrolls sideways on purpose, notes stack.
+Usable: focus-visible on all controls; reduced motion and no-JS show the lit flow; scrolling native.
+Whole: all assets present; fonts from Google Fonts with system fallbacks. Lint confirm: 2 FAIL — 67 (owner's "B2C CIAM", overridden) and 34 (100vw in the peak elbow, fixed to 100% after the run, not re-linted).
+
 ## Status
-draft, critique packet ready
+final

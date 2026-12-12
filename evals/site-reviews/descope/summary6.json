@@ -1,14 +1,14 @@
 {
   "slug": "descope",
   "kind": "story",
-  "status": "draft, critique packet ready",
+  "status": "final",
   "idea": "The flow is the orchestration (Descope docs) -> the page is one Descope flow from Start to a session token; every section is a block on its wire",
   "native_object": "a Descope flow: typed blocks (Screen, Action, Condition, Connector) wired from START to End, ending in a session JWT",
   "signature": {
     "object": "the sign-up-or-in flow drawn in code in the console's block style",
     "opening": "START -> Welcome Screen block holding the headline; its output rows are the actions; dim dashed chain runs off right",
-    "decisive": "peak: whole flow full-bleed, 'Is risky?' takes the Yes branch through OTP to End, lit wire",
-    "answered": "ending: mirrored; lit chain via the No branch into the End 'session issued' block holding Ready for liftoff? and Sign up"
+    "decisive": "peak: whole flow full-bleed, entered by the merged wire from the four STARTs; 'Is risky?' takes the Yes branch through OTP to End, lit wire",
+    "answered": "ending, last above the footer: mirrored; lit chain via the No branch into the End 'session issued' block: 'Session issued. Your turn.' with Sign up"
   },
   "one_action": "Sign up (free)",
   "old_exits": 14,
@@ -55,7 +55,7 @@
     "post-quantum announcement bar",
     "nav x7, Log In, Sign up, Book a demo, Video overview",
     "18 customer marks as real files",
-    "9 quotations verbatim",
+    "4 of 9 quotations verbatim (critic asked for three plus Linktree)",
     "'Ready for liftoff?' closing and its sentence",
     "auth methods list, frameworks list",
     "footer index incl. 9 'Descope vs' pages",
@@ -65,11 +65,12 @@
     "use-case cards -> links under four START nodes",
     "Why customers choose Descope -> custom-rules section + Linktree/Navan proofs",
     "Build/Manage/Secure tabs -> real console screenshot with four-block key",
-    "quote carousel -> one quote at turn, eight as notes below the ending",
-    "integrations band -> one row below the ending",
     "floating Slack widget -> footer link",
     "icon tiles cut",
-    "Roobert display face -> Inter (not on a public host)"
+    "Roobert display face -> Inter (not on a public host)",
+    "quote carousel -> Linktree quote at the turn + three Flow Notes after the peak; five quotes cut (marks kept)",
+    "integrations band -> Connector key in the console legend",
+    "peak headline 'There is no separate orchestration layer...' -> 'A risky sign-in takes the long way round.'"
   ],
   "brand_art": {
     "opening": "Welcome Screen block + START + dim chain",
@@ -100,16 +101,16 @@
   ],
   "derived_figures": [],
   "critic": {
-    "word": "",
+    "word": "composed (narrowly), overall 7",
     "changes": [
-      "",
-      "",
-      ""
+      "End the page on the End node: testimonials above the close (keep GoodRx, Databricks, You.com), fold integrations into the Connector legend, rewrite 'Ready for liftoff?' as an End-node line",
+      "Connect the dangling wire: four STARTs -> past the Linktree quote as a hanging Flow Note -> into the lit flow's START",
+      "Close the hole in the auth-methods frame: BYOS under the intro, light Passkeys with its wire, cut 'Believe it or not –'"
     ],
     "what_i_did": [
-      "",
-      "",
-      ""
+      "Done: section 8b with three Flow Notes pinned to named blocks; integrations in Connector key; End block last; headline 'Session issued. Your turn.' with 'Ready for liftoff?' kept as the lede's opening",
+      "Done: merge -> drop -> pin line with stub into the note -> peak-head line -> elbow into an SVG wire down to START (hidden under 1180 px)",
+      "Done: BYOS moved up, Passkeys row lit with a wire to an 'End, session issued' chip, phrase cut; left column still shorter than the block"
     ]
   },
   "skills_invoked": [
@@ -184,7 +185,8 @@
     "destination URLs beyond hrefs the old page used",
     "whether the console UI still matches the docs screenshot",
     "the 0.5 risk threshold is an example, not a Descope default",
-    "final Hallmark run after the last contrast fix (peak link set cyan)"
+    "Hallmark run after the final 100vw->100% fix on the peak elbow and the phone notes-grid fix (both made after the confirming run)",
+    "wire alignment of the peak elbow at desktop widths other than 1440 (computed with calc; checked only at 1440)"
   ],
   "skill_notes": {
     "helped": [
@@ -192,14 +194,16 @@
       "Signature rule with three states gave a clear first/peak/end plan; mirroring opening and ending was easy to check",
       "'Choose by the middle frame' killed the sign-in-form idea quickly",
       "middle.md's 'alternative drawn beside the subject in the same form' produced the custom-rules vs blocks section",
-      "honesty.md ladder made the objection table fast: every row had published proof"
+      "honesty.md ladder made the objection table fast: every row had published proof",
+      "The outside critique was worth it: it caught the tail after the ending and the dangling wire, both invisible to me while building"
     ],
     "unclear_or_missing": [
       "How to stage the 'pre-build check' when the brief is already past two screens: the template plus beat table and pre-build check cannot fit two screens",
       "Whether the opening may be 'lit' at all: I lit only Start->Welcome",
       "No guidance on a brand display face that is commercial and not on a public host: substituted Inter",
       "Sketch capture format unspecified (single frames vs strip); I did both",
-      "Whether a lint FAIL found after the confirming run may be fixed without a third run"
+      "Whether a lint FAIL found after the confirming run may be fixed without a third run",
+      "process.md's 'critic wins on placement' vs Keep list (nine quotations, 'Ready for liftoff?'): I cut quotes and kept the owner's phrase as a lede; no rule says which kept items may yield to a critic"
     ],
     "ignored": [
       "Hallmark word budgets (80 words a screen, 450 total) for owner's quotes and lists, as the map allows",
@@ -209,7 +213,8 @@
     "conflicts": [
       "Hallmark floor 9/10 (no mono labels, no middle-dot strings) vs the console's own mono IDs: kept mono only for flow IDs, START and code",
       "Space.md 'boxes are the last resort' vs a native object that is a box: blocks are the idea, so boxes stayed, but the settings panels are plain cards and probably the weakest frame",
-      "Brief says brief fits two screens; core.md asks for a beat table with 8+ columns and 12 rows"
+      "Brief says brief fits two screens; core.md asks for a beat table with 8+ columns and 12 rows",
+      "Signature rule says the ending is the last screen, but middle.md says 'the others below the ending' for quotations: following middle.md created the tail the critic penalised"
     ],
     "cost": "Hallmark lint: the first run's 36 colour-literal FAILs cost a full token pass and changed nothing a visitor sees. Aligning SVG wires to HTML ports at the opening and ending took the most build time; worth it for the signature."
   }
