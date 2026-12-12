@@ -24,6 +24,8 @@ Read the docs
 3 languages.
 Which one says who may move money?
 
+Example: one payments policy, living in three services
+
 payments-api
 transfer.go
 38func transfer(w http.ResponseWriter,
@@ -48,62 +50,108 @@ limits.yaml
 9  max_transaction_amount: 1000
 10  retries: 3
 
-Example
+The same three rules, taken out of three services
 
-In use at
-
-Open Policy Agent is a Cloud Native Computing Foundation Graduated project. 
-Apache License 2.0
-OPA at KubeCon + CloudNativeCon North America 2026 - See the schedule
-Take the rule out. Then anything can ask it.
-
-OPA decouples policy decision-making from policy enforcement. Your software sends a question as JSON; OPA evaluates it against your policy and data and answers. You can use OPA to enforce policies in applications, proxies, Kubernetes, CI/CD pipelines, API gateways, and more.
-
-API
-Envoy
-Kubernetes
-Agent tool calling
-
-Applications can directly integrate with OPA using the SDKs or REST API. This is great when your application needs to make domain specific runtime decisions.
-
-An application asks
+One file. Every line answers for the decision.
+1package payments
+2 
+3default allow := false
+4 
+5allow if {
+6	input.account.state == "open"✓← transfer.go:41
+7	input.user.risk_score in ["low", "medium"]✓← checks.py:114
+8	input.transaction.amount <= 1000✓← limits.yaml:9
+9}
+Maria asks. Try another amount
 input.json
 1{
-2  "role": "staff",
-3  "owner": "bob@example.com",
-4  "path": [
-5    "pets",
-6    "pet113-987"
-7  ],
-8  "user": "alice@example.com"
-9}
-the policy
-policy.rego
-1package application.authz
-2 
-3# Only owner can update the pet's information. Ownership
-4# information is provided as part of the request data from
-5# the application.
-6default allow := false
-7 
-8allow if {
-9	input.method == "PUT"
-10	some petid
-11	input.path = ["pets", petid]
-12	input.user == input.owner
-13}
-OPA answers
-output
-1{
-2  "allow": false
-3}
+2  "account": {
+3    "id": "acc-2291",
+4    "state": "open"
+5  },
+6  "user": {
+7    "name": "maria",
+8    "risk_score": "medium"
+9  },
+10  "transaction": {
+11    "amount": ,
+12    "currency": "EUR"
+13  }
+14}
+{"allow": true}
 
-No method in the input, so the rule body fails and default allow := false answers.
+Every line in the body holds, so the rule holds. Make it 1,500 euros and line 8 fails; default allow := false answers instead. One place to read it, one place to change it.
+
+Run this policy in the Playground
+And it remembers what it said.
+
+With decision logging on, Maria's question, the policy revision that answered it and the answer itself are written down together. When someone asks next quarter why the transfer went through, you can replay it.
+
+Maria's decision, as a decision log event
+Example
+1{
+2  "decision_id": "4ca636c1-55e4-417a-b1d8-4aceb67960d1",
+3  "path": "payments/allow",
+4  "input": {
+5    "account": { "id": "acc-2291", "state": "open" },
+6    "user": { "name": "maria", "risk_score": "medium" },
+7    "transaction": { "amount": 740, "currency": "EUR" }
+8  },
+9  "result": true,
+10  "bundles": { "payments": { "revision": "W3sibCI6InN5cy9jYXRhbG9nIiwicyI6NDA3MX1d" } },
+11  "timestamp": "2026-12-12T09:41:07.000000Z"
+12}
+Payments was one question. Everything else asks the same way.
+
+An API, a proxy, a cluster and an AI agent each send their own JSON to OPA, and each gets an answer from a rule file. Here are four real ones, with the lines that decided marked. Applications, proxies, Kubernetes, CI/CD pipelines, API gateways: the same engine.
+
+An API
+
+asks whether Alice may update Bob's pet.
+
+input.method == "PUT"
+{"allow": false}
+
+The request has no method, so the body fails and the default answers.
+
+Open in OPA Playground
+Envoy
+
+asks whether Bob's GET / may pass.
+
+input.attributes.request.http.method == "GET"
+input.attributes.request.http.path == "/"
+{"allow": true}
+
+Both lines of the first rule hold. Bob is not Charlie, and does not need to be.
+
+Open in OPA Playground
+Kubernetes
+
+asks whether a Pod labelled costcenter: engineering may be created.
+
+value := input.request.object.metadata.labels.costcenter
+not startswith(value, "cccode-")
+deny: Costcenter must start `cccode-`; found `engineering`
+
+The answer is the reason, ready to show whoever sent the Pod.
+
+Open in OPA Playground
+An AI agent
+
+asks whether it may run ls -la in Bash and fetch http://example.com.
+
+tc.tool in _disallowed_tools
+not startswith(tc.params.url, "https://")
+deny: Tool Bash is not allowed
+deny: WebFetch can only load from HTTPS URLs
+
+Two of four rules fire, and the agent is told which, and why.
 
 Open in OPA Playground
 The question never travels far.
 
-OPA is a lightweight policy engine that runs next to your service. Rego is built for speed: by operating on pre-loaded, in-memory data, OPA acts as a fast policy decision point for your applications.
+Maria's transfer doesn't wait on a far-away service. OPA runs beside each one, with policy and data already loaded in memory, so the question goes no further than localhost, or no further than a function call.
 
 pod
 service
@@ -128,62 +176,19 @@ As a library
 
 Embedded in a Go program. No network at all.
 
-The same three rules, taken out of three services
-
-One file. Every line answers for the decision.
-1package payments
-2 
-3default allow := false
-4 
-5allow if {
-6	input.account.state == "open"✓
-7	input.user.risk_score in ["low", "medium"]✓
-8	input.transaction.amount <= 1000✓
-9}
-
-Lines 6, 7 and 8 were transfer.go:41, checks.py:114 and limits.yaml:9.
-
-Maria asks
-input.json
-1{
-2  "account": {
-3    "id": "acc-2291",
-4    "state": "open"
-5  },
-6  "user": {
-7    "name": "maria",
-8    "risk_score": "medium"
-9  },
-10  "transaction": {
-11    "amount": 740,
-12    "currency": "EUR"
-13  }
-14}
-{"allow": true}
-
-Every line in the body holds, so the rule holds. Make it 1,500 euros and line 8 fails; default allow := false answers instead. One place to read it, one place to change it.
-
-Run this policy in the Playground
-And it remembers what it said.
-
-OPA generates comprehensive audit trails for every policy decision. This detailed history supports auditing and compliance efforts and enables decisions to be replayed for analysis or debugging.
-
-Maria's decision, as a decision log event
-Example
-1{
-2  "decision_id": "4ca636c1-55e4-417a-b1d8-4aceb67960d1",
-3  "path": "payments/allow",
-4  "input": { "account": { "id": "acc-2291", "state": "open" }, "user": { "name": "maria", "risk_score": "medium" }, "transaction": { "amount": 740, "currency": "EUR" } },
-5  "result": true,
-6  "bundles": { "payments": { "revision": "W3sibCI6InN5cy9jYXRhbG9nIiwicyI6NDA3MX1d" } },
-7  "timestamp": "2026-12-12T09:41:07.000000Z"
-8}
+Already answering at
+Open Policy Agent is a Cloud Native Computing Foundation Graduated project. 
+Apache License 2.0
+OPA at KubeCon + CloudNativeCon North America 2026 - See the schedule
 Your policy has one home.
 
 Each service keeps one line: a question. The rules live in payments.rego, where anyone responsible for them can read, test and change them.
 
 Run your first Rego policy
 Read the docs
+
+The same three services, each now asking OPA
+
 payments-api
 transfer.go
 38func transfer(w http.ResponseWriter,
@@ -209,9 +214,6 @@ limits.yaml
 8  currency: EUR
 9  # moved: payments.rego:8
 10  retries: 3
-
-Example
-
 Rego Playground
 
 Write your first Rego Policy
@@ -227,11 +229,13 @@ Contribute to OPA
 Get involved with our project
 
 Get started
-Regal, the Rego linter
+Regal
 
-Interested to see more? Watch the maintainers at KubeCon.
+Lint your Rego as you write it
 
-Lint your Rego · Maintainer Track Session
+Try Regal
+
+Interested to see more? Watch the Maintainer Track Session from KubeCon.
 
 Open Policy Agent is a Cloud Native Computing Foundation Graduated project. 
 
