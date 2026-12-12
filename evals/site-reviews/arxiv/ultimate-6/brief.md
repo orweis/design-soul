@@ -98,5 +98,10 @@ Reference blocks: the full index — carried in the stamp's bracket form, at the
 7. Logo + blank stamp / stamp-as-axis / filled stamp + real pages + logo.
 8. A rival repository (bioRxiv, SSRN) has no shared margin stamp printed on every PDF, no YYMM.NNNNN count that grew a digit; their page built this way would have nothing to stamp.
 
+## Revision after critique (plan changed first)
+- Opening stamp set at figure weight: two lines, `arXiv:2612.` + five red empty boxes large, then `v1 [six boxes] given at 20:00 ET`; on the phone it runs across above the search. Declined: filling the blank with 17,347 as "the next number" — arXiv says the identifier cannot be known in advance, and submissions are not identifiers.
+- Index: groups flowed by height (Physics, Statistics, EESS, Economics | Mathematics, CS, q-bio, q-fin); gutter stamps removed; codes in a right-aligned slot so names share one edge; subject buttons as text links; "(see detailed description)" links restored (lost in the draft).
+- Beats 5 and 6 merged: versions table cut, versions moved into the page captions; "Free to read. Free to submit." folded into the ending under the search.
+
 ## Status
-draft, critique packet ready
+final

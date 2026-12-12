@@ -125,8 +125,8 @@ section{position:relative}
 
 /* 3. one store */
 .store{margin-top:0}
-.store .cols .col{border-top:none;padding-top:0;padding-bottom:18px;position:relative}
-.store .cols .col::after{content:"";position:absolute;left:0;bottom:0;width:1px;height:18px;background:var(--line-2)}
+.store .cols .col{border-top:none;padding-top:0;padding-bottom:28px;position:relative}
+.store .cols .col::after{content:"";position:absolute;left:0;bottom:0;width:1px;height:20px;background:var(--line-2)}
 .spice{border:1px solid var(--line-2);border-radius:14px;padding:28px 32px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 40px;align-items:center}
 .spice img{height:30px;width:auto;filter:var(--logo-filter)}
 .spice .rel{font-size:clamp(16px,2.1vw,28px)}
@@ -316,6 +316,42 @@ footer{border-top:1px solid var(--line);padding:var(--s3) 0 40px;font-size:14px}
   .badges{flex-wrap:wrap;gap:24px}
   .dir{grid-template-columns:1fr 1fr}
 }
+
+/* revision: AI flow drawn as the board */
+.flow{list-style:none;padding:0;margin:var(--s3) 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 var(--gut)}
+.flow li{border-top:1px solid var(--line-2);padding-top:14px}
+.flow li.lit{border-top:2px solid var(--pink)}
+.flow .svc{font:500 14px/1.3 var(--mono);color:var(--muted)}
+.flow .ans{font:400 19px/1.3 var(--sans);margin-top:10px}
+.edges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 var(--gut);margin-top:18px}
+.edges span{font:12px/1.3 var(--mono);color:var(--dim);border-left:1px solid var(--line-2);padding:10px 0 10px 10px}
+.edges span:first-child{border-left:none}
+.spice.slim{margin-top:0}
+.path.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.small-rel{font:400 15px/1.4 var(--mono);margin-top:12px;display:inline-block}
+.also{margin-top:40px;font-size:19px;color:var(--text)}
+.ucases{margin-top:var(--s3);border-bottom:1px solid var(--line)}
+.crow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 var(--gut);padding:22px 0;border-top:1px dashed var(--line-2);align-items:center}
+.crow .gname{grid-column:1;font:500 13px var(--mono);color:var(--dim);align-self:start;padding-top:4px}
+.crow .ct{grid-column:2 / span 2}
+.crow .ct p{font-size:15px;color:var(--muted);margin-top:4px}
+.crow .ct h3 a{text-decoration:none}
+.crow .ct h3 a:hover{color:var(--orange)}
+.crow code{grid-column:4 / span 2;font:14px/1.5 var(--mono);overflow-wrap:anywhere}
+.crow code del{text-decoration-color:var(--pink);text-decoration-thickness:2px;color:var(--muted)}
+.crow code .w{color:var(--orange)}
+.crow .lh{grid-column:6;justify-self:end}
+.qm{height:20px;width:auto;margin-bottom:10px;filter:var(--logo-filter)}
+.store{margin-bottom:12px}
+.peak.alt{background:var(--surface)}
+@media (max-width:900px){
+  .flow,.edges{grid-template-columns:minmax(0,1fr)}
+  .flow{gap:16px}
+  .edges{display:none}
+  .path.three{grid-template-columns:minmax(0,1fr)}
+  .crow{grid-template-columns:minmax(0,1fr);gap:10px}
+  .crow .gname,.crow .ct,.crow code,.crow .lh{grid-column:1;justify-self:start}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important;transition:none !important}
 }
@@ -387,7 +423,7 @@ footer{border-top:1px solid var(--line);padding:var(--s3) 0 40px;font-size:14px}
       <a class="link" href="#enemy">See how every service gets the same answer</a>
     </div>
     <div class="trusted" aria-label="Trusted by">
-      <img src="assets/logo-OpenAI.svg" alt="OpenAI"><img src="assets/logo-Zoom.svg" alt="Zoom"><img src="assets/logo-Workday-tight.svg" alt="Workday" class="tall"><img src="assets/logo-NationalBank.svg" alt="National Bank" class="tall"><img src="assets/logo-Modal.svg" alt="Modal"><img src="assets/logo-redpanda.svg" alt="Redpanda">
+      <img src="assets/logo-OpenAI.svg" alt="OpenAI"><img src="assets/logo-Zoom.svg" alt="Zoom"><img src="assets/logo-Workday-tight.svg" alt="Workday" class="tall"><img src="assets/logo-NationalBank.svg" alt="National Bank" class="tall"><img src="assets/logo-Modal.svg" alt="Modal"><img src="assets/logo-Anyscale.svg" alt="Anyscale">
     </div>
   </div>
 </section>
@@ -418,7 +454,7 @@ footer{border-top:1px solid var(--line);padding:var(--s3) 0 40px;font-size:14px}
 <section class="sec" aria-labelledby="h-store">
   <div class="wrap">
     <div class="head">
-      <h2 id="h-store">Define permissions once. <span class="live">Enforce them everywhere.</span></h2>
+      <h2 id="h-store">Define permissions once.<br>Enforce them everywhere.</h2>
       <p class="lede">Write each relationship once, to SpiceDB, the open source permissions database we built. Every service asks it the same question and gets the same answer.</p>
     </div>
     <div class="cols store" style="margin-top:72px" aria-hidden="true">
@@ -454,46 +490,11 @@ footer{border-top:1px solid var(--line);padding:var(--s3) 0 40px;font-size:14px}
   </div>
 </section>
 
-<!-- 4. FOR AI: agents and MCP ask the same store -->
-<section class="sec alt ai" aria-labelledby="h-ai">
+<!-- 4. PEAK: the New Enemy, decisive state -->
+<section class="peak alt" id="enemy" aria-labelledby="h-enemy">
   <div class="wrap">
     <div class="head">
-      <h2 id="h-ai">Your agents ask before they act.</h2>
-      <p class="lede">Deploy AI that respects every permission, prevents data leaks, and keeps a complete audit trail. Agents are first-class subjects with scoped, time-bound, audited access.</p>
-    </div>
-    <div class="cols" style="margin-top:72px">
-      <div class="col lit"><div class="svc">AI agents</div><div class="ans">plan + call tools</div><p class="note">Define and enforce what agents can do before they act.</p></div>
-      <div class="col lit"><div class="svc">MCP servers</div><div class="ans">run tools</div><p class="note">Each tool call is checked: may <span class="mono">agent:support-bot</span> invoke <span class="mono">tool:search_docs</span>?</p></div>
-      <div class="col lit"><div class="svc">RAG retriever</div><div class="ans">fetch context</div><p class="note">Revocations reflected immediately, not minutes or hours later.</p></div>
-      <div class="col"><div class="svc">Tenants</div><div class="ans">never mixed</div><p class="note">One schema handles ten tenants or ten thousand.</p></div>
-      <div class="col" style="grid-column:span 2"><div class="svc">Code</div>
-<pre style="margin-top:14px;font-size:12px;padding:16px 18px"><span class="c">// before support-bot runs a tool</span>
-<span class="k">const</span> { permissionship } =
-  <span class="k">await</span> client.promises.checkPermission(
-    v1.CheckPermissionRequest.create({
-      resource: ref(<span class="s">"tool"</span>, <span class="s">"search_docs"</span>),
-      permission: <span class="s">"invoke"</span>,
-      subject: v1.SubjectReference.create({
-        object: ref(<span class="s">"agent"</span>, <span class="s">"support-bot"</span>),
-      }),
-    }));</pre></div>
-    </div>
-    <div class="big">
-      <div class="n">37 billion<small>documents. How ChatGPT enforces permissions with AuthZed.</small></div>
-      <div class="q4">
-        <blockquote>“We're ingesting billions of documents from our customers, and every single document needs its own very fine-grained permission. The volume of data we are materializing is very, very high.”</blockquote>
-        <div class="who"><img src="assets/logo-OpenAI.svg" alt="OpenAI"><span class="small">Member of Technical Staff, OpenAI</span></div>
-        <p style="margin-top:20px"><a class="link" href="https://authzed.com/customers/openai">Read the case study</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 5. PEAK: the New Enemy, decisive state -->
-<section class="peak" id="enemy" aria-labelledby="h-enemy">
-  <div class="wrap">
-    <div class="head">
-      <h2 id="h-enemy">Alice removes Bob. <span class="live">Then the new file arrives.</span></h2>
+      <h2 id="h-enemy">Alice removes Bob.<br>Then the new file arrives.</h2>
       <p class="lede">Google's Zanzibar paper calls this the new enemy problem: old permissions applied to new content. It is where stale caches leak.</p>
     </div>
     <ol class="moments" style="list-style:none;padding:0">
@@ -531,7 +532,7 @@ footer{border-top:1px solid var(--line);padding:var(--s3) 0 40px;font-size:14px}
     </div>
   </div>
   <div class="verdict"><div class="wrap">
-    <p class="big-say">ZedTokens guarantee consistent permission reads, so a user who just lost access <span class="live">cannot slip through on a cached result.</span></p>
+    <p class="big-say">ZedTokens guarantee consistent permission reads, so a user who just lost access cannot slip through on a cached result.</p>
     <div class="row">
       <button class="replay" type="button" data-replay hidden>Replay the three moments</button>
       <span class="small">Most optimized production deployments achieve sub-25ms permission checks at millions of queries per second.</span>
@@ -540,26 +541,63 @@ footer{border-top:1px solid var(--line);padding:var(--s3) 0 40px;font-size:14px}
   </div></div>
 </section>
 
-<!-- 6. WE RUN IT: the revocation's path through AuthZed Cloud -->
+<!-- 5. FOR AI: the same guarantee at ChatGPT's scale, then the agent who asked for Bob -->
+<section class="sec ai" aria-labelledby="h-ai">
+  <div class="wrap">
+    <div class="big" style="margin-top:0">
+      <div class="n">37 billion<small>documents, each with its own fine-grained permission. That is how many ChatGPT checks with AuthZed.</small></div>
+      <div class="q4">
+        <blockquote>“We're ingesting billions of documents from our customers, and every single document needs its own very fine-grained permission. The volume of data we are materializing is very, very high.”</blockquote>
+        <div class="who"><img src="assets/logo-OpenAI.svg" alt="OpenAI"><span class="small">Member of Technical Staff, OpenAI</span></div>
+        <p style="margin-top:20px"><a class="link" href="https://authzed.com/customers/openai">Read the case study</a></p>
+      </div>
+    </div>
+    <div class="head" style="margin-top:var(--s4)">
+      <h2 id="h-ai">And Bob's assistant? It asks before it acts.</h2>
+      <p class="lede">Agents are first-class subjects with scoped, time-bound, audited access. Every step of the request asks SpiceDB, so the agent can only reach what Bob can, and one schema handles ten tenants or ten thousand.</p>
+    </div>
+    <ol class="flow" aria-label="An AI request, step by step">
+      <li><div class="svc">User</div><div class="ans">asks a question</div></li>
+      <li class="lit"><div class="svc">AI agent</div><div class="ans">plans, calls tools</div></li>
+      <li class="lit"><div class="svc">MCP server</div><div class="ans">runs tools</div></li>
+      <li class="lit"><div class="svc">RAG retriever</div><div class="ans">fetches context</div></li>
+      <li><div class="svc">App backend</div><div class="ans">sharing, writes</div></li>
+    </ol>
+    <div class="edges" aria-hidden="true"><span></span><span>CheckPermission</span><span>CheckPermission</span><span>LookupResources</span><span>WriteRelationships</span></div>
+    <div class="spice slim"><img src="assets/spicedb-logo.svg" alt="SpiceDB" width="130" height="30"><p class="say" style="grid-column:auto">One answer for every step, at Alice's ZedToken. Revocations reflected immediately, not minutes or hours later.</p></div>
+    <div class="split">
+      <div class="txt"><h3>Before support-bot runs a tool</h3><p class="small" style="margin-top:10px;font-size:16px;color:var(--muted)">Define and enforce what agents can do before they act.</p><p style="margin-top:20px"><a class="link" href="https://authzed.com/ai-authorization">AI authorization</a></p></div>
+<pre aria-label="Code"><span class="k">const</span> request = v1.CheckPermissionRequest.create({
+  resource: ref(<span class="s">"tool"</span>, <span class="s">"search_docs"</span>),
+  permission: <span class="s">"invoke"</span>,
+  subject: v1.SubjectReference.create({
+    object: ref(<span class="s">"agent"</span>, <span class="s">"support-bot"</span>),
+  }),
+});
+<span class="k">const</span> { permissionship } =
+  <span class="k">await</span> client.promises.checkPermission(request);</pre>
+    </div>
+  </div>
+</section>
+
+<!-- 6. WE RUN IT: Bob's one relationship, three true steps -->
 <section class="sec alt" aria-labelledby="h-run">
   <div class="wrap">
     <div class="head">
       <h2 id="h-run">You own the product.<br>We run the authorization.</h2>
-      <p class="lede">Follow Bob's removal through AuthZed Cloud. Every stop on the way is ours to operate, so your team stops owning authorization operations.</p>
+      <p class="lede">Follow Bob's one relationship through AuthZed Cloud.</p>
     </div>
-    <div class="path">
-      <div class="stop"><div class="what">written</div><h3>A proven engine</h3><p>Built on the same principles that power Google Drive and Cloud IAM. You don't build it or maintain it.</p></div>
-      <div class="stop"><div class="what">checked</div><h3>Built to scale</h3><p>Millions of queries per second. Authorization never becomes the bottleneck.</p></div>
-      <div class="stop"><div class="what">logged</div><h3>Audit logging</h3><p>Every permission check and policy change is logged, so compliance gets its evidence trail.</p></div>
-      <div class="stop"><div class="what">migrated</div><h3>Automated updates</h3><p>Updates and datastore migrations, run by AuthZed. No change-window war room.</p></div>
-      <div class="stop"><div class="what">patched</div><h3>Security patches</h3><p>AuthZed applies critical security patches for you.</p></div>
-      <div class="stop"><div class="what">paged</div><h3>Stop carrying the pager</h3><p>We operate your permissions system in production.</p></div>
+    <div class="path three">
+      <div class="stop"><div class="what">written</div><div class="rel struck mono small-rel"><span class="t">folder</span><span class="sep">:</span>finance<span class="sep">#</span><span class="t">viewer</span><span class="sep">@</span><span class="t">user</span><span class="sep">:</span>bob</div><p>Deleted once, in a proven engine built on the principles behind Google Drive and Cloud IAM.</p></div>
+      <div class="stop"><div class="what">checked</div><div class="mono small-rel">CheckPermission</div><p>Most optimized production deployments achieve sub-25ms permission checks at millions of queries per second.</p></div>
+      <div class="stop"><div class="what">logged</div><div class="rel struck mono small-rel"><span class="t">folder</span><span class="sep">:</span>finance<span class="sep">#</span><span class="t">viewer</span><span class="sep">@</span><span class="t">user</span><span class="sep">:</span>bob</div><p>Every permission check and policy change is logged, so compliance gets its evidence trail.</p></div>
     </div>
-    <div class="voice">
+    <p class="also">We also run the updates and datastore migrations, apply the security patches, and carry the pager.</p>
+    <div class="voice" style="margin-top:56px">
       <div class="who"><img src="assets/logo-Turo.svg" alt="Turo"><span class="small">Adam Safran, API Services Team Lead, Turo</span><p style="margin-top:14px"><a class="link" href="https://authzed.com/customers/turo">Turo's story</a></p></div>
       <blockquote>“One of the beautiful things about SpiceDB is that we're using the SaaS option so that we're not carrying the pagers for the authorization itself.”</blockquote>
     </div>
-    <p style="margin-top:56px" class="small">Cloud, Dedicated Cloud, Self-Hosted or open source. <a class="link" href="https://authzed.com/pricing">Compare deployment options and pricing</a></p>
+    <p style="margin-top:48px" class="small">Cloud, Dedicated Cloud, Self-Hosted or open source. <a class="link" href="https://authzed.com/pricing">Compare deployment options and pricing</a></p>
   </div>
 </section>
 
@@ -568,21 +606,15 @@ footer{border-top:1px solid var(--line);padding:var(--s3) 0 40px;font-size:14px}
   <div class="wrap">
     <div class="head">
       <h2 id="h-cases">Every authorization use case.<br>One system.</h2>
-      <p class="lede">Each of them comes down to a relationship written or removed, and every service seeing the change at once.</p>
+      <p class="lede">Each comes down to a relationship written or removed, and every service seeing the change at once.</p>
     </div>
-    <div class="cases">
-      <div class="group"><div class="gname">Collaborate</div>
-        <div class="case"><div><h3><a href="https://authzed.com/use-cases/sharing-link-access">Sharing and link access</a></h3><p>Users share with individuals, teams, or via links. Permissions just work.</p></div><code><span class="w">+</span> document:q4-plan#viewer@user:dana</code></div>
-        <div class="case"><div><h3><a href="https://authzed.com/use-cases/team-based-access-control">Team-based access control</a></h3><p>When someone joins a team, they get access. When they leave, it disappears.</p></div><code><del>team:finance#member@user:bob</del></code></div>
-      </div>
-      <div class="group"><div class="gname">Govern</div>
-        <div class="case"><div><h3><a href="https://authzed.com/use-cases/customer-managed-permissions">Customer-managed permissions</a></h3><p>Enterprise customers expect to manage their own access.</p></div><code><span class="w">+</span> organization:acme#admin@user:priya</code></div>
-        <div class="case"><div><h3><a href="https://authzed.com/use-cases/replacing-legacy-authorization">Replacing legacy authorization</a></h3><p>Stop maintaining authorization code and start building features.</p></div><code>permission view = viewer + parent-&gt;view</code></div>
-      </div>
-      <div class="group"><div class="gname">Query</div>
-        <div class="case"><div><h3><a href="https://authzed.com/use-cases/ai-retrieval-augmented-generation">Retrieval-augmented generation</a></h3><p>Build AI applications that respect data boundaries.</p></div><code>zed permission check document:q4-plan view user:bob</code></div>
-        <div class="case"><div><h3><a href="https://authzed.com/use-cases/permission-aware-lists-search">Permission-aware lists and search</a></h3><p>Show users only what they're allowed to see. Instantly.</p></div><code>zed permission lookup-resources document view user:bob</code></div>
-      </div>
+    <div class="ucases">
+      <div class="crow"><div class="gname">Collaborate</div><div class="ct"><h3><a href="https://authzed.com/use-cases/sharing-link-access">Sharing and link access</a></h3><p>Users share with individuals, teams, or via links. Permissions just work.</p></div><code><span class="w">+</span> document:q4-plan#viewer@user:dana</code><a class="link lh" href="https://authzed.com/use-cases/sharing-link-access" aria-label="Learn how: Sharing and link access">Learn how</a></div>
+      <div class="crow"><div class="gname"></div><div class="ct"><h3><a href="https://authzed.com/use-cases/team-based-access-control">Team-based access control</a></h3><p>When someone joins a team, they get access. When they leave, it disappears.</p></div><code><del>team:finance#member@user:bob</del></code><a class="link lh" href="https://authzed.com/use-cases/team-based-access-control" aria-label="Learn how: Team-based access control">Learn how</a></div>
+      <div class="crow"><div class="gname">Govern</div><div class="ct"><h3><a href="https://authzed.com/use-cases/customer-managed-permissions">Customer-managed permissions</a></h3><p>Enterprise customers expect to manage their own access.</p></div><code><span class="w">+</span> organization:acme#admin@user:priya</code><a class="link lh" href="https://authzed.com/use-cases/customer-managed-permissions" aria-label="Learn how: Customer-managed permissions">Learn how</a></div>
+      <div class="crow"><div class="gname"></div><div class="ct"><h3><a href="https://authzed.com/use-cases/replacing-legacy-authorization">Replacing legacy authorization</a></h3><p>Stop maintaining authorization code and start building features.</p></div><code>permission view = viewer + parent-&gt;view</code><a class="link lh" href="https://authzed.com/use-cases/replacing-legacy-authorization" aria-label="Learn how: Replacing legacy authorization">Learn how</a></div>
+      <div class="crow"><div class="gname">Query</div><div class="ct"><h3><a href="https://authzed.com/use-cases/ai-retrieval-augmented-generation">Retrieval-augmented generation</a></h3><p>Build AI applications that respect data boundaries.</p></div><code>zed permission check document:q4-plan view user:bob</code><a class="link lh" href="https://authzed.com/use-cases/ai-retrieval-augmented-generation" aria-label="Learn how: Retrieval-augmented generation">Learn how</a></div>
+      <div class="crow"><div class="gname"></div><div class="ct"><h3><a href="https://authzed.com/use-cases/permission-aware-lists-search">Permission-aware lists and search</a></h3><p>Show users only what they're allowed to see. Instantly.</p></div><code>zed permission lookup-resources document view user:bob</code><a class="link lh" href="https://authzed.com/use-cases/permission-aware-lists-search" aria-label="Learn how: Permission-aware lists and search">Learn how</a></div>
     </div>
   </div>
 </section>
@@ -607,21 +639,9 @@ footer{border-top:1px solid var(--line);padding:var(--s3) 0 40px;font-size:14px}
         </dl>
       </div>
     </div>
-    <div class="marks" aria-label="Teams that use AuthZed and SpiceDB">
-      <div><img src="assets/logo-OpenAI.svg" alt="OpenAI"></div>
-      <div><img src="assets/logo-Zoom.svg" alt="Zoom"></div>
-      <div><img src="assets/logo-Workday-tight.svg" alt="Workday" class="tall"></div>
-      <div><img src="assets/logo-NationalBank.svg" alt="National Bank" class="tall"></div>
-      <div><img src="assets/logo-Modal.svg" alt="Modal"></div>
-      <div><img src="assets/logo-Anyscale.svg" alt="Anyscale"></div>
-      <div><img src="assets/logo-redpanda.svg" alt="Redpanda"></div>
-      <div><img src="assets/logo-Turo.svg" alt="Turo"></div>
-      <div><img src="assets/logo-Matillion.svg" alt="Matillion"></div>
-      <div><img src="assets/reddit.svg" alt="Reddit" class="tall" style="filter:none"></div>
-    </div>
     <div class="quotes">
-      <figure><blockquote>“I wanted something that wasn’t coupled to an identity provider, had proven scalability that could sustain any growth our product experienced, that was flexible, without the constraints of JWTs, and that could run across multiple regions to a global scale.”</blockquote><figcaption><b>Gautam Pachnanda</b>Principal Engineer, Matillion<br><a class="link" href="https://authzed.com/customers/matillion">Read the story</a></figcaption></figure>
-      <figure><blockquote>“SpiceDB inspired the most confidence. There was so much documentation. We were impressed by the faithfulness to the Zanzibar paper and by the team behind SpiceDB. It’s clear the team has thought deeply about the authorization space.”</blockquote><figcaption><b>Braden Groom</b>Staff Engineer, Reddit<br><a class="link" href="https://authzed.com/spicedb/showcase/reddit">Read the story</a></figcaption></figure>
+      <figure><blockquote>“I wanted something that wasn’t coupled to an identity provider, had proven scalability that could sustain any growth our product experienced, that was flexible, without the constraints of JWTs, and that could run across multiple regions to a global scale.”</blockquote><figcaption><img class="qm" src="assets/logo-Matillion.svg" alt="Matillion"><b>Gautam Pachnanda</b>Principal Engineer, Matillion<br><a class="link" href="https://authzed.com/customers/matillion">Read the story</a></figcaption></figure>
+      <figure><blockquote>“SpiceDB inspired the most confidence. There was so much documentation. We were impressed by the faithfulness to the Zanzibar paper and by the team behind SpiceDB. It’s clear the team has thought deeply about the authorization space.”</blockquote><figcaption><img class="qm" src="assets/reddit.svg" alt="Reddit" style="filter:none"><b>Braden Groom</b>Staff Engineer, Reddit<br><a class="link" href="https://authzed.com/spicedb/showcase/reddit">Read the story</a></figcaption></figure>
     </div>
   </div>
 </section>

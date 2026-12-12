@@ -94,5 +94,11 @@ Reference blocks — carried: board, calendar, nearby cl. compressed: forums (51
 7. Art: peace + wordmark open; purple "(FOUND)" peak; peace + 🌎🐮🐷🐔🐟 end.
 8. Unlike a rival built the same way: no rival writes "wanted:" in its own category names, has reader-nominated best-of postings or "deal locally".
 
+## Revision (after outside critique: "composed, only just")
+- Plan: directory tightened (no row rules, 2px rows, housing and jobs in two columns, resumes as a plain line under gigs). The trust turn follows directly at 64px, on the board's left edge (the padding shorthand had cancelled the inline gutter).
+- First screen: a purple "(found)" hint under the wanted line points down to the rock post.
+- Peak: the rock is labelled "from nearby cl: redding". "rule #1" is said once, in the ending.
+- Phone: groups fold to their heads, like the old category rail. The first group is open; without scripting, every group is open.
+
 ## Status
-draft, critique packet ready
+final

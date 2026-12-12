@@ -73,6 +73,15 @@ p{margin:0}
 .lat.peak .nl{font-size:16px}
 .lat.peak .ans.big{font-size:26px;stroke:var(--deep)}
 .lat .bond.cut{stroke:var(--mute);stroke-dasharray:.1 26}
+.lat.hero .dot,.lat.hero .amb{opacity:.3}
+.lat .qnode{opacity:1}
+.lat.hero.m{display:none}
+.lat .dot.off{fill:var(--darker);opacity:1!important}
+.lat .bond.rest{stroke:var(--green-dark)}
+.lat.peak.no .dot.on{fill:var(--green-dark)}
+.lat .node.off{fill:var(--darker)}.lat .node.rest{fill:var(--green-dark)}
+.lat .rel.gone{fill:var(--mute);text-decoration:line-through}
+.lat .ans.no{fill:var(--white)}
 
 /* first screen and ending share one composition */
 .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:56px;align-items:center;padding:56px var(--edge) 64px;min-height:780px}
@@ -115,33 +124,33 @@ p{margin:0}
 .dsl .k{color:var(--kw)}.dsl .t{color:var(--green)}.dsl .r{color:var(--relation)}.dsl .a{color:var(--assignable)}.dsl .c{color:var(--comment)}
 .dslcap{font:13px var(--mono);color:var(--mute);margin-top:10px}
 .guides{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:24px;margin-top:56px}
-.guides a{text-decoration:none;color:var(--light);font-size:15px}
+.guides a{display:block;text-decoration:none;color:var(--light);font-size:15px}
 .guides a:hover{color:var(--white)}
-.gl{width:66px;height:66px;margin-bottom:10px}
+.gl{display:block;width:66px;height:66px;margin-bottom:12px}
 .gl .gd{fill:var(--darker)}.gl .gb{stroke:var(--green-dark);stroke-width:6;stroke-linecap:round}
 .guides a:hover .gb{stroke:var(--signal)}
 .gl .gx{stroke:var(--mute);stroke-width:2;stroke-dasharray:3 4}
 .gl .gc{stroke:var(--assignable)}
 .guides small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 
-/* 4. any language: a fan into one server */
-.code{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:0;align-items:start}
-.code h2{max-width:16ch}
-.sdk{list-style:none;margin:48px 0 0;padding:0}
-.sdk li{display:grid;grid-template-columns:28px 92px 1fr;align-items:center;height:64px;border-top:1px solid var(--hair)}
-.sdk li:last-child{border-bottom:1px solid var(--hair)}
+/* 4. any language: each row bonds into one server */
+.code{padding-top:40px}
+.code h2{max-width:22ch}
+.sdkwrap{display:grid;grid-template-columns:minmax(0,1fr) 500px;margin-top:48px;align-items:start}
+.sdk{list-style:none;margin:0;padding:0}
+.sdk li{display:grid;grid-template-columns:100px minmax(0,1fr) 14px;gap:16px;align-items:center;height:64px}
 .sdk i{width:14px;height:14px;border-radius:50%;background:var(--relation)}
 .sdk b{font:600 15px var(--head)}
 .sdk code{font-size:13.5px;color:var(--alu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fan{margin-top:calc(48px + 1px);position:relative}
-.fan svg{width:100%;height:auto;display:block;overflow:visible}
-.fan .fl{stroke:var(--relation);stroke-width:5;stroke-linecap:round;opacity:.75}
+.fan svg{display:block;overflow:visible}
+.fan .fl{stroke:var(--relation);stroke-width:12;stroke-linecap:round}
 .fan .srv{fill:var(--signal)}
-.fan .st{fill:var(--darker)}
-.fan .sl{stroke:var(--darker);stroke-width:5}
+.fan .st{fill:var(--green-dark)}
+.fan .sl{stroke:var(--green-dark);stroke-width:12;stroke-linecap:round}
 .fan text{font:500 14px var(--mono);fill:var(--light)}
-.fan .big{font:600 17px var(--head);fill:var(--white)}
-.claim{grid-column:1/-1;margin-top:44px;font:500 22px/1.4 var(--head);color:var(--light);max-width:40em}
+.fan .big{font:600 20px var(--head);fill:var(--white)}
+.claim{margin-top:32px;font:500 22px/1.4 var(--head);color:var(--light);max-width:40em}
+.claim strong{color:var(--white);font-weight:600}
 .claim q{color:var(--white)}
 
 /* 5. the peak */
@@ -150,8 +159,9 @@ p{margin:0}
 .peak h2{font-size:clamp(40px,4.6vw,68px);line-height:1.06;max-width:18ch}
 .peak .wide{padding:56px 24px 0;max-width:1440px;margin:0 auto}
 .peak .call{font:15px var(--mono);color:var(--alu);margin-top:10px;text-align:center}
-.peak .call b{color:var(--signal);font-weight:600}
-.flip{display:grid;grid-template-columns:1fr 520px;gap:64px;align-items:center;margin-top:88px;padding:0 var(--edge)}
+.peak .call b{color:var(--signal);font-weight:600}.peak .call b.f{color:var(--white)}
+.flip{padding:96px var(--edge) 0}
+.flip h3{font-size:clamp(28px,3vw,40px);line-height:1.15;max-width:22ch}
 .flip p{color:var(--light);font-size:19px;max-width:28em}
 .flip p strong{color:var(--white);font-weight:600}
 .flip svg{width:100%;height:auto}
@@ -165,11 +175,13 @@ p{margin:0}
 .who{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:0;row-gap:0;margin-top:56px;
   background-image:radial-gradient(circle,var(--darker) 3px,transparent 3.5px);background-size:calc(100%/6) 96px;background-position:0 0}
 .who li{list-style:none;display:flex;align-items:center;justify-content:center;height:96px;padding:0 22px}
-.who img{max-width:132px;max-height:30px;width:auto;height:auto;opacity:.9;filter:grayscale(1) brightness(1.8)}
+.who img{height:28px;width:auto;max-width:150px;opacity:.9;filter:grayscale(1) brightness(1.8)}
+.who img.tall{height:34px}
+.morelink{margin-top:8px;font-size:15px}
 .who ul{display:contents}
 .voice{display:grid;grid-template-columns:120px minmax(0,1fr);gap:36px;align-items:start;margin-top:72px;max-width:1000px}
 .voice img{width:120px;height:auto;filter:grayscale(1) brightness(1.8);margin-top:12px}
-.voice blockquote{margin:0;font:500 clamp(24px,2.4vw,32px)/1.35 var(--head)}
+.voice blockquote{margin:0;font:500 clamp(26px,3vw,40px)/1.3 var(--head)}
 .voice cite{display:block;margin-top:16px;font:400 15px var(--body);color:var(--mute);font-style:normal}
 .open{display:grid;grid-template-columns:60px minmax(0,1fr);gap:24px;align-items:center;margin-top:72px;max-width:900px}
 .open img{width:52px;height:52px}
@@ -226,6 +238,8 @@ p{margin:0}
   .stage .eyebrow{font-size:15px;margin-bottom:8px}
   .stage h1{font-size:40px}
   .stage .art{order:2;margin:0 -8px}
+  .lat.hero:not(.m){display:none}
+  .lat.hero.m{display:block}
   .stage .txt{display:contents}
   .stage .word,.stage .eyebrow,.stage h1{order:1}
   .stage .lede{order:3;margin-top:4px;font-size:16px}
@@ -233,13 +247,14 @@ p{margin:0}
   .stage .cmd{order:4}
   .stage .after{order:5}
   .sec{padding:80px var(--edge)}
-  .why,.model,.code,.flip{grid-template-columns:minmax(0,1fr);gap:32px}
+  .why,.model,.flip{grid-template-columns:minmax(0,1fr);gap:32px}
+  .sdkwrap{grid-template-columns:minmax(0,1fr)}
   .stage .word{display:none}
   .ifs{font-size:12px}.ifs li{grid-template-columns:40px 1fr;height:30px}.ifs .lbl{margin-left:40px}
   .ifs li code{overflow:hidden;text-overflow:ellipsis}
   .guides{grid-template-columns:repeat(2,1fr)}
   .fan{display:none}
-  .sdk li{grid-template-columns:22px 70px 1fr;height:56px}
+  .sdk li{grid-template-columns:70px minmax(0,1fr) 12px;gap:10px;height:56px}
   .sdk code{font-size:12px}
   .peak{padding:80px 0}
   .peak .wide{padding:32px 0 0;overflow-x:auto}
@@ -335,9 +350,7 @@ p{margin:0}
 <circle cx="480" cy="32" r="17" fill="#2af1e8" class="dot"/>
 <circle cx="536" cy="32" r="17" fill="#20f1f5" class="dot"/>
 <circle cx="32" cy="88" r="17" fill="#79ed83" class="dot"/>
-<circle cx="88" cy="88" r="17" fill="#6fed90" class="dot on"/>
-<circle cx="144" cy="88" r="17" fill="#65ee9c" class="dot"/>
-<circle cx="200" cy="88" r="17" fill="#5beea9" class="dot"/>
+<circle cx="88" cy="88" r="17" fill="#6fed90" class="dot"/>
 <circle cx="256" cy="88" r="17" fill="#51efb6" class="dot"/>
 <circle cx="312" cy="88" r="17" fill="#48efc2" class="dot"/>
 <circle cx="368" cy="88" r="17" fill="#3ef0cf" class="dot"/>
@@ -345,7 +358,7 @@ p{margin:0}
 <circle cx="480" cy="88" r="17" fill="#2af1e8" class="dot"/>
 <circle cx="536" cy="88" r="17" fill="#20f1f5" class="dot"/>
 <circle cx="32" cy="144" r="17" fill="#79ed83" class="dot"/>
-<circle cx="88" cy="144" r="17" fill="#6fed90" class="dot on"/>
+<circle cx="88" cy="144" r="17" fill="#6fed90" class="dot"/>
 <circle cx="144" cy="144" r="17" fill="#65ee9c" class="dot"/>
 <circle cx="200" cy="144" r="17" fill="#5beea9" class="dot"/>
 <circle cx="256" cy="144" r="17" fill="#51efb6" class="dot"/>
@@ -355,7 +368,7 @@ p{margin:0}
 <circle cx="480" cy="144" r="17" fill="#2af1e8" class="dot"/>
 <circle cx="536" cy="144" r="17" fill="#20f1f5" class="dot"/>
 <circle cx="32" cy="200" r="17" fill="#79ed83" class="dot"/>
-<circle cx="88" cy="200" r="17" fill="#6fed90" class="dot on"/>
+<circle cx="88" cy="200" r="17" fill="#6fed90" class="dot"/>
 <circle cx="144" cy="200" r="17" fill="#65ee9c" class="dot"/>
 <circle cx="200" cy="200" r="17" fill="#5beea9" class="dot"/>
 <circle cx="256" cy="200" r="17" fill="#51efb6" class="dot"/>
@@ -365,7 +378,7 @@ p{margin:0}
 <circle cx="480" cy="200" r="17" fill="#2af1e8" class="dot"/>
 <circle cx="536" cy="200" r="17" fill="#20f1f5" class="dot"/>
 <circle cx="32" cy="256" r="17" fill="#79ed83" class="dot"/>
-<circle cx="88" cy="256" r="17" fill="#6fed90" class="dot on"/>
+<circle cx="88" cy="256" r="17" fill="#6fed90" class="dot"/>
 <circle cx="144" cy="256" r="17" fill="#65ee9c" class="dot"/>
 <circle cx="200" cy="256" r="17" fill="#5beea9" class="dot"/>
 <circle cx="256" cy="256" r="17" fill="#51efb6" class="dot"/>
@@ -376,7 +389,7 @@ p{margin:0}
 <circle cx="536" cy="256" r="17" fill="#20f1f5" class="dot"/>
 <circle cx="32" cy="312" r="17" fill="#79ed83" class="dot"/>
 <circle cx="88" cy="312" r="17" fill="#6fed90" class="dot"/>
-<circle cx="144" cy="312" r="17" fill="#65ee9c" class="dot on"/>
+<circle cx="144" cy="312" r="17" fill="#65ee9c" class="dot"/>
 <circle cx="200" cy="312" r="17" fill="#5beea9" class="dot"/>
 <circle cx="256" cy="312" r="17" fill="#51efb6" class="dot"/>
 <circle cx="312" cy="312" r="17" fill="#48efc2" class="dot"/>
@@ -387,7 +400,7 @@ p{margin:0}
 <circle cx="32" cy="368" r="17" fill="#79ed83" class="dot"/>
 <circle cx="88" cy="368" r="17" fill="#6fed90" class="dot"/>
 <circle cx="144" cy="368" r="17" fill="#65ee9c" class="dot"/>
-<circle cx="200" cy="368" r="17" fill="#5beea9" class="dot on"/>
+<circle cx="200" cy="368" r="17" fill="#5beea9" class="dot"/>
 <circle cx="256" cy="368" r="17" fill="#51efb6" class="dot"/>
 <circle cx="312" cy="368" r="17" fill="#48efc2" class="dot"/>
 <circle cx="368" cy="368" r="17" fill="#3ef0cf" class="dot"/>
@@ -398,7 +411,7 @@ p{margin:0}
 <circle cx="88" cy="424" r="17" fill="#6fed90" class="dot"/>
 <circle cx="144" cy="424" r="17" fill="#65ee9c" class="dot"/>
 <circle cx="200" cy="424" r="17" fill="#5beea9" class="dot"/>
-<circle cx="256" cy="424" r="17" fill="#51efb6" class="dot on"/>
+<circle cx="256" cy="424" r="17" fill="#51efb6" class="dot"/>
 <circle cx="312" cy="424" r="17" fill="#48efc2" class="dot"/>
 <circle cx="368" cy="424" r="17" fill="#3ef0cf" class="dot"/>
 <circle cx="424" cy="424" r="17" fill="#34f0dc" class="dot"/>
@@ -409,20 +422,17 @@ p{margin:0}
 <circle cx="144" cy="480" r="17" fill="#65ee9c" class="dot"/>
 <circle cx="200" cy="480" r="17" fill="#5beea9" class="dot"/>
 <circle cx="256" cy="480" r="17" fill="#51efb6" class="dot"/>
-<circle cx="312" cy="480" r="17" fill="#48efc2" class="dot on"/>
+<circle cx="312" cy="480" r="17" fill="#48efc2" class="dot"/>
 <circle cx="368" cy="480" r="17" fill="#3ef0cf" class="dot"/>
-<circle cx="424" cy="480" r="17" fill="#34f0dc" class="dot"/>
-<circle cx="480" cy="480" r="17" fill="#2af1e8" class="dot"/>
-<circle cx="536" cy="480" r="17" fill="#20f1f5" class="dot"/>
 <circle cx="32" cy="536" r="17" fill="#79ed83" class="dot"/>
 <circle cx="88" cy="536" r="17" fill="#6fed90" class="dot"/>
 <circle cx="144" cy="536" r="17" fill="#65ee9c" class="dot"/>
 <circle cx="200" cy="536" r="17" fill="#5beea9" class="dot"/>
 <circle cx="256" cy="536" r="17" fill="#51efb6" class="dot"/>
 <circle cx="312" cy="536" r="17" fill="#48efc2" class="dot"/>
-<circle cx="368" cy="536" r="17" fill="#3ef0cf" class="dot on"/>
-<circle cx="424" cy="536" r="17" fill="#34f0dc" class="dot on"/>
-<circle cx="480" cy="536" r="17" fill="#2af1e8" class="dot on"/>
+<circle cx="368" cy="536" r="17" fill="#3ef0cf" class="dot"/>
+<circle cx="424" cy="536" r="17" fill="#34f0dc" class="dot"/>
+<circle cx="480" cy="536" r="17" fill="#2af1e8" class="dot"/>
 <circle cx="536" cy="536" r="17" fill="#20f1f5" class="dot"/>
 <circle cx="32" cy="592" r="17" fill="#79ed83" class="dot"/>
 <circle cx="88" cy="592" r="17" fill="#6fed90" class="dot"/>
@@ -435,11 +445,100 @@ p{margin:0}
 <circle cx="480" cy="592" r="17" fill="#2af1e8" class="dot"/>
 <circle cx="536" cy="592" r="17" fill="#20f1f5" class="dot"/>
 <circle cx="88" cy="88" r="24" class="ring"/>
+<circle cx="88" cy="88" r="18" fill="#6fed90" class="qnode"/>
 <rect x="111" y="76" width="99" height="25" rx="5" class="lb"/>
 <text x="119" y="93" text-anchor="start" class="nl">user:anne</text>
 <circle cx="480" cy="536" r="24" class="ring"/>
+<circle cx="480" cy="536" r="18" fill="#2af1e8" class="qnode"/>
 <rect x="398" y="484" width="163" height="25" rx="5" class="lb"/>
 <text x="480" y="501" text-anchor="middle" class="nl">document:roadmap</text>
+</svg><svg class="lat hero m" viewBox="0 0 568 400" role="img" aria-label="The OpenFGA dot lattice. Two dots are marked: user anne and document roadmap. No path joins them yet." xmlns="http://www.w3.org/2000/svg">
+<line x1="88" y1="32" x2="144" y2="32" stroke="#6aee96" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="144" y1="32" x2="200" y2="32" stroke="#60eea3" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="256" y1="32" x2="256" y2="88" stroke="#51efb6" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="256" y1="88" x2="312" y2="32" stroke="#4cefbc" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="312" y1="88" x2="312" y2="144" stroke="#48efc2" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="368" y1="88" x2="368" y2="144" stroke="#3ef0cf" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="480" y1="88" x2="536" y2="88" stroke="#25f1ef" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="144" y1="144" x2="144" y2="200" stroke="#65ee9c" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="312" y1="144" x2="368" y2="144" stroke="#43efc9" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="144" y1="256" x2="200" y2="200" stroke="#60eea3" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="200" y1="312" x2="256" y2="312" stroke="#56efaf" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="424" y1="312" x2="480" y2="368" stroke="#2ff0e2" stroke-width="14" stroke-linecap="round" class="amb"/>
+<line x1="312" y1="368" x2="368" y2="312" stroke="#43efc9" stroke-width="14" stroke-linecap="round" class="amb"/>
+<circle cx="32" cy="32" r="17" fill="#79ed83" class="dot"/>
+<circle cx="88" cy="32" r="17" fill="#6fed90" class="dot"/>
+<circle cx="144" cy="32" r="17" fill="#65ee9c" class="dot"/>
+<circle cx="200" cy="32" r="17" fill="#5beea9" class="dot"/>
+<circle cx="256" cy="32" r="17" fill="#51efb6" class="dot"/>
+<circle cx="312" cy="32" r="17" fill="#48efc2" class="dot"/>
+<circle cx="368" cy="32" r="17" fill="#3ef0cf" class="dot"/>
+<circle cx="424" cy="32" r="17" fill="#34f0dc" class="dot"/>
+<circle cx="480" cy="32" r="17" fill="#2af1e8" class="dot"/>
+<circle cx="536" cy="32" r="17" fill="#20f1f5" class="dot"/>
+<circle cx="32" cy="88" r="17" fill="#79ed83" class="dot"/>
+<circle cx="88" cy="88" r="17" fill="#6fed90" class="dot"/>
+<circle cx="256" cy="88" r="17" fill="#51efb6" class="dot"/>
+<circle cx="312" cy="88" r="17" fill="#48efc2" class="dot"/>
+<circle cx="368" cy="88" r="17" fill="#3ef0cf" class="dot"/>
+<circle cx="424" cy="88" r="17" fill="#34f0dc" class="dot"/>
+<circle cx="480" cy="88" r="17" fill="#2af1e8" class="dot"/>
+<circle cx="536" cy="88" r="17" fill="#20f1f5" class="dot"/>
+<circle cx="32" cy="144" r="17" fill="#79ed83" class="dot"/>
+<circle cx="88" cy="144" r="17" fill="#6fed90" class="dot"/>
+<circle cx="144" cy="144" r="17" fill="#65ee9c" class="dot"/>
+<circle cx="200" cy="144" r="17" fill="#5beea9" class="dot"/>
+<circle cx="256" cy="144" r="17" fill="#51efb6" class="dot"/>
+<circle cx="312" cy="144" r="17" fill="#48efc2" class="dot"/>
+<circle cx="368" cy="144" r="17" fill="#3ef0cf" class="dot"/>
+<circle cx="424" cy="144" r="17" fill="#34f0dc" class="dot"/>
+<circle cx="480" cy="144" r="17" fill="#2af1e8" class="dot"/>
+<circle cx="536" cy="144" r="17" fill="#20f1f5" class="dot"/>
+<circle cx="32" cy="200" r="17" fill="#79ed83" class="dot"/>
+<circle cx="88" cy="200" r="17" fill="#6fed90" class="dot"/>
+<circle cx="144" cy="200" r="17" fill="#65ee9c" class="dot"/>
+<circle cx="200" cy="200" r="17" fill="#5beea9" class="dot"/>
+<circle cx="256" cy="200" r="17" fill="#51efb6" class="dot"/>
+<circle cx="312" cy="200" r="17" fill="#48efc2" class="dot"/>
+<circle cx="368" cy="200" r="17" fill="#3ef0cf" class="dot"/>
+<circle cx="424" cy="200" r="17" fill="#34f0dc" class="dot"/>
+<circle cx="480" cy="200" r="17" fill="#2af1e8" class="dot"/>
+<circle cx="536" cy="200" r="17" fill="#20f1f5" class="dot"/>
+<circle cx="32" cy="256" r="17" fill="#79ed83" class="dot"/>
+<circle cx="88" cy="256" r="17" fill="#6fed90" class="dot"/>
+<circle cx="144" cy="256" r="17" fill="#65ee9c" class="dot"/>
+<circle cx="200" cy="256" r="17" fill="#5beea9" class="dot"/>
+<circle cx="256" cy="256" r="17" fill="#51efb6" class="dot"/>
+<circle cx="312" cy="256" r="17" fill="#48efc2" class="dot"/>
+<circle cx="368" cy="256" r="17" fill="#3ef0cf" class="dot"/>
+<circle cx="32" cy="312" r="17" fill="#79ed83" class="dot"/>
+<circle cx="88" cy="312" r="17" fill="#6fed90" class="dot"/>
+<circle cx="144" cy="312" r="17" fill="#65ee9c" class="dot"/>
+<circle cx="200" cy="312" r="17" fill="#5beea9" class="dot"/>
+<circle cx="256" cy="312" r="17" fill="#51efb6" class="dot"/>
+<circle cx="312" cy="312" r="17" fill="#48efc2" class="dot"/>
+<circle cx="368" cy="312" r="17" fill="#3ef0cf" class="dot"/>
+<circle cx="424" cy="312" r="17" fill="#34f0dc" class="dot"/>
+<circle cx="480" cy="312" r="17" fill="#2af1e8" class="dot"/>
+<circle cx="536" cy="312" r="17" fill="#20f1f5" class="dot"/>
+<circle cx="32" cy="368" r="17" fill="#79ed83" class="dot"/>
+<circle cx="88" cy="368" r="17" fill="#6fed90" class="dot"/>
+<circle cx="144" cy="368" r="17" fill="#65ee9c" class="dot"/>
+<circle cx="200" cy="368" r="17" fill="#5beea9" class="dot"/>
+<circle cx="256" cy="368" r="17" fill="#51efb6" class="dot"/>
+<circle cx="312" cy="368" r="17" fill="#48efc2" class="dot"/>
+<circle cx="368" cy="368" r="17" fill="#3ef0cf" class="dot"/>
+<circle cx="424" cy="368" r="17" fill="#34f0dc" class="dot"/>
+<circle cx="480" cy="368" r="17" fill="#2af1e8" class="dot"/>
+<circle cx="536" cy="368" r="17" fill="#20f1f5" class="dot"/>
+<circle cx="88" cy="88" r="24" class="ring"/>
+<circle cx="88" cy="88" r="18" fill="#6fed90" class="qnode"/>
+<rect x="111" y="76" width="99" height="25" rx="5" class="lb"/>
+<text x="119" y="93" text-anchor="start" class="nl">user:anne</text>
+<circle cx="480" cy="312" r="24" class="ring"/>
+<circle cx="480" cy="312" r="18" fill="#2af1e8" class="qnode"/>
+<rect x="398" y="260" width="163" height="25" rx="5" class="lb"/>
+<text x="480" y="277" text-anchor="middle" class="nl">document:roadmap</text>
 </svg></div>
 </section>
 
@@ -507,36 +606,27 @@ p{margin:0}
 
 <!-- 4. BECAUSE OF THAT: one question, any language -->
 <section class="sec code" id="code" aria-labelledby="h-code">
-  <div>
-    <p class="kick">works with your code</p>
-    <h2 id="h-code">Ask the same question from any service.</h2>
+  <p class="kick">works with your code</p>
+  <h2 id="h-code">Ask the same question from any service.</h2>
+  <div class="sdkwrap">
     <ul class="sdk" aria-label="The check, in each SDK">
-      <li><i></i><b>JavaScript</b><code>await fgaClient.check({ user, relation, object })</code></li>
-      <li><i></i><b>Go</b><code>fgaClient.Check(ctx).Body(client.ClientCheckRequest{...}).Execute()</code></li>
-      <li><i></i><b>Python</b><code>await fga_client.check(ClientCheckRequest(user=..., relation=..., object=...))</code></li>
-      <li><i></i><b>Java</b><code>fgaClient.check(new ClientCheckRequest().user(...).relation(...)._object(...))</code></li>
-      <li><i></i><b>.NET</b><code>await fgaClient.Check(new ClientCheckRequest { User = ..., Relation = ..., Object = ... })</code></li>
-      <li><i></i><b>HTTP</b><code>POST /stores/{store_id}/check</code></li>
+      <li><b>JavaScript</b><code>await fgaClient.check({ user, relation, object })</code><i></i></li>
+      <li><b>Go</b><code>fgaClient.Check(ctx).Body(client.ClientCheckRequest{...}).Execute()</code><i></i></li>
+      <li><b>Python</b><code>await fga_client.check(ClientCheckRequest(user=..., relation=..., object=...))</code><i></i></li>
+      <li><b>Java</b><code>fgaClient.check(new ClientCheckRequest().user(...).relation(...)._object(...))</code><i></i></li>
+      <li><b>.NET</b><code>await fgaClient.Check(new ClientCheckRequest { User = ..., Relation = ..., Object = ... })</code><i></i></li>
+      <li><b>HTTP</b><code>POST /stores/{store_id}/check</code><i></i></li>
     </ul>
+    <div class="fan" aria-hidden="true">
+      <svg viewBox="0 0 500 400" width="500" height="400">
+        <line class="fl" x1="-7" y1="32" x2="250" y2="192"/><line class="fl" x1="-7" y1="96" x2="250" y2="192"/><line class="fl" x1="-7" y1="160" x2="250" y2="192"/><line class="fl" x1="-7" y1="224" x2="250" y2="192"/><line class="fl" x1="-7" y1="288" x2="250" y2="192"/><line class="fl" x1="-7" y1="352" x2="250" y2="192"/><line class="sl" x1="250" y1="192" x2="120" y2="330"/><line class="sl" x1="250" y1="192" x2="200" y2="330"/><line class="sl" x1="250" y1="192" x2="280" y2="330"/><line class="sl" x1="250" y1="192" x2="360" y2="330"/><circle class="st" cx="120" cy="330" r="12"/><text x="120" y="368" text-anchor="middle">Postgres</text><circle class="st" cx="200" cy="330" r="12"/><text x="200" y="368" text-anchor="middle">MySQL</text><circle class="st" cx="280" cy="330" r="12"/><text x="280" y="368" text-anchor="middle">SQLite</text><circle class="st" cx="360" cy="330" r="12"/><text x="360" y="368" text-anchor="middle">memory</text>
+        <circle class="srv" cx="250" cy="192" r="30"/>
+        <text class="big" x="296" y="186">OpenFGA</text>
+        <text x="296" y="210">HTTP :8080 · gRPC :8081</text>
+      </svg>
+    </div>
   </div>
-  <div class="fan" aria-hidden="true">
-    <svg viewBox="0 0 420 520">
-      <line class="fl" x1="10" y1="32" x2="300" y2="200"/>
-      <line class="fl" x1="10" y1="96" x2="300" y2="200"/>
-      <line class="fl" x1="10" y1="160" x2="300" y2="200"/>
-      <line class="fl" x1="10" y1="224" x2="300" y2="200"/>
-      <line class="fl" x1="10" y1="288" x2="300" y2="200"/>
-      <line class="fl" x1="10" y1="352" x2="300" y2="200"/>
-      <circle class="srv" cx="300" cy="200" r="34"/>
-      <text class="big" x="300" y="140" text-anchor="middle">OpenFGA</text>
-      <text x="300" y="262" text-anchor="middle">HTTP :8080 · gRPC :8081</text>
-      <line class="sl" x1="300" y1="290" x2="210" y2="400"/><line class="sl" x1="300" y1="290" x2="270" y2="400"/>
-      <line class="sl" x1="300" y1="290" x2="330" y2="400"/><line class="sl" x1="300" y1="290" x2="390" y2="400"/>
-      <circle class="st" cx="210" cy="400" r="12"/><circle class="st" cx="270" cy="400" r="12"/><circle class="st" cx="330" cy="400" r="12"/><circle class="st" cx="390" cy="400" r="12"/>
-      <text x="210" y="440" text-anchor="middle">Postgres</text><text x="270" y="464" text-anchor="middle">MySQL</text><text x="330" y="440" text-anchor="middle">SQLite</text><text x="390" y="464" text-anchor="middle">memory</text>
-    </svg>
-  </div>
-  <p class="claim">SDKs for the most popular languages are already written, with a CLI, a VS Code extension and Helm charts beside them. And OpenFGA is <q>designed to answer authorization check calls in milliseconds</q>, for hobby projects and global platforms alike.</p>
+  <p class="claim"><strong>Blazing fast.</strong> OpenFGA is <q>designed to answer authorization check calls in milliseconds</q>, for hobby projects and global platforms alike. SDKs for the most popular languages are already written, with a CLI, a VS Code extension and Helm charts beside them.</p>
 </section>
 
 <!-- 5. UNTIL FINALLY: the answer, walked -->
@@ -551,7 +641,6 @@ p{margin:0}
 <line x1="694" y1="34" x2="754" y2="34" stroke="#48efc1" stroke-width="15" stroke-linecap="round" class="amb"/>
 <line x1="1174" y1="34" x2="1234" y2="34" stroke="#26f1ed" stroke-width="15" stroke-linecap="round" class="amb"/>
 <line x1="34" y1="94" x2="94" y2="34" stroke="#77ed86" stroke-width="15" stroke-linecap="round" class="amb"/>
-<line x1="394" y1="94" x2="454" y2="94" stroke="#5deea6" stroke-width="15" stroke-linecap="round" class="amb"/>
 <line x1="994" y1="94" x2="1054" y2="94" stroke="#33f0dd" stroke-width="15" stroke-linecap="round" class="amb"/>
 <line x1="34" y1="154" x2="34" y2="214" stroke="#79ed83" stroke-width="15" stroke-linecap="round" class="amb"/>
 <line x1="154" y1="154" x2="214" y2="94" stroke="#6eed91" stroke-width="15" stroke-linecap="round" class="amb"/>
@@ -567,8 +656,6 @@ p{margin:0}
 <line x1="394" y1="334" x2="454" y2="334" stroke="#5deea6" stroke-width="15" stroke-linecap="round" class="amb"/>
 <line x1="394" y1="394" x2="454" y2="454" stroke="#5deea6" stroke-width="15" stroke-linecap="round" class="amb"/>
 <line x1="574" y1="394" x2="634" y2="454" stroke="#51efb7" stroke-width="15" stroke-linecap="round" class="amb"/>
-<line x1="754" y1="394" x2="814" y2="454" stroke="#44efc7" stroke-width="15" stroke-linecap="round" class="amb"/>
-<line x1="814" y1="394" x2="874" y2="334" stroke="#40f0cc" stroke-width="15" stroke-linecap="round" class="amb"/>
 <line x1="1114" y1="394" x2="1174" y2="394" stroke="#2bf1e7" stroke-width="15" stroke-linecap="round" class="amb"/>
 <line x1="94" y1="454" x2="154" y2="454" stroke="#73ed8b" stroke-width="15" stroke-linecap="round" class="amb"/>
 <circle cx="34" cy="34" r="18" fill="#79ed83" class="dot"/>
@@ -598,9 +685,6 @@ p{margin:0}
 <circle cx="154" cy="94" r="18" fill="#71ed8e" class="dot"/>
 <circle cx="214" cy="94" r="18" fill="#6cee93" class="dot"/>
 <circle cx="274" cy="94" r="18" fill="#68ee99" class="dot"/>
-<circle cx="334" cy="94" r="18" fill="#64ee9e" class="dot"/>
-<circle cx="394" cy="94" r="18" fill="#60eea4" class="dot"/>
-<circle cx="454" cy="94" r="18" fill="#5beea9" class="dot"/>
 <circle cx="514" cy="94" r="18" fill="#57efae" class="dot"/>
 <circle cx="574" cy="94" r="18" fill="#53efb4" class="dot"/>
 <circle cx="634" cy="94" r="18" fill="#4fefb9" class="dot"/>
@@ -633,9 +717,6 @@ p{margin:0}
 <circle cx="934" cy="154" r="18" fill="#39f0d4" class="dot"/>
 <circle cx="994" cy="154" r="18" fill="#35f0da" class="dot"/>
 <circle cx="1054" cy="154" r="18" fill="#31f0df" class="dot"/>
-<circle cx="1114" cy="154" r="18" fill="#2df0e5" class="dot"/>
-<circle cx="1174" cy="154" r="18" fill="#28f1ea" class="dot"/>
-<circle cx="1234" cy="154" r="18" fill="#24f1f0" class="dot"/>
 <circle cx="1294" cy="154" r="18" fill="#20f1f5" class="dot"/>
 <circle cx="34" cy="214" r="18" fill="#79ed83" class="dot"/>
 <circle cx="94" cy="214" r="18" fill="#75ed88" class="dot"/>
@@ -681,9 +762,6 @@ p{margin:0}
 <circle cx="1174" cy="274" r="18" fill="#28f1ea" class="dot"/>
 <circle cx="1234" cy="274" r="18" fill="#24f1f0" class="dot"/>
 <circle cx="1294" cy="274" r="18" fill="#20f1f5" class="dot"/>
-<circle cx="34" cy="334" r="18" fill="#79ed83" class="dot"/>
-<circle cx="94" cy="334" r="18" fill="#75ed88" class="dot"/>
-<circle cx="154" cy="334" r="18" fill="#71ed8e" class="dot"/>
 <circle cx="214" cy="334" r="18" fill="#6cee93" class="dot"/>
 <circle cx="274" cy="334" r="18" fill="#68ee99" class="dot"/>
 <circle cx="334" cy="334" r="18" fill="#64ee9e" class="dot"/>
@@ -714,9 +792,6 @@ p{margin:0}
 <circle cx="514" cy="394" r="18" fill="#57efae" class="dot"/>
 <circle cx="574" cy="394" r="18" fill="#53efb4" class="dot"/>
 <circle cx="634" cy="394" r="18" fill="#4fefb9" class="dot"/>
-<circle cx="694" cy="394" r="18" fill="#4aefbf" class="dot"/>
-<circle cx="754" cy="394" r="18" fill="#46efc4" class="dot"/>
-<circle cx="814" cy="394" r="18" fill="#42efca" class="dot"/>
 <circle cx="874" cy="394" r="18" fill="#3ef0cf" class="dot"/>
 <circle cx="934" cy="394" r="18" fill="#39f0d4" class="dot"/>
 <circle cx="994" cy="394" r="18" fill="#35f0da" class="dot"/>
@@ -774,14 +849,221 @@ p{margin:0}
     <p class="call">check( user:anne, <span class="tok-r">viewer</span>, document:roadmap ) &rarr; <b>{ "allowed": true }</b><span class="ex">Example</span></p>
   </div>
   <div class="flip">
-    <p><strong>Take one tuple away and the answer changes with it.</strong> Anne leaves acme. Nothing else is edited, no code is deployed, and the same check returns false, everywhere it is asked.</p>
-    <svg viewBox="0 0 520 120" role="img" aria-label="The same path with anne's membership of acme removed. The check returns allowed: false.">
-      <line class="fx" x1="40" y1="50" x2="180" y2="50"/>
-      <line class="fb" x1="180" y1="50" x2="320" y2="50"/><line class="fb" x1="320" y1="50" x2="460" y2="50"/>
-      <circle class="fd" cx="40" cy="50" r="15"/><circle class="fd" cx="180" cy="50" r="15"/><circle class="fd" cx="320" cy="50" r="15"/><circle class="fd" cx="460" cy="50" r="15"/>
-      <text x="40" y="96" text-anchor="middle">anne</text><text x="180" y="96" text-anchor="middle">acme</text><text x="320" y="96" text-anchor="middle">product</text><text x="460" y="96" text-anchor="middle">roadmap</text>
-      <text class="no" x="505" y="20" text-anchor="end">allowed: false</text>
-    </svg>
+    <h3>Take one tuple away and the answer changes with it.</h3>
+    <p>Anne leaves acme. Nothing else is edited, no code is deployed, and the same check returns false, everywhere it is asked.</p>
+  </div>
+  <div class="wide">
+    <svg class="lat peak no" viewBox="0 0 1328 488" role="img" aria-label="The same lattice with one tuple removed: anne is no longer a member of acme. The other two relationships remain, but no path reaches anne. The check returns allowed: false." xmlns="http://www.w3.org/2000/svg">
+<line x1="634" y1="34" x2="694" y2="94" stroke="#4cefbc" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="694" y1="34" x2="754" y2="34" stroke="#48efc1" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="1174" y1="34" x2="1234" y2="34" stroke="#26f1ed" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="34" y1="94" x2="94" y2="34" stroke="#77ed86" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="994" y1="94" x2="1054" y2="94" stroke="#33f0dd" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="34" y1="154" x2="34" y2="214" stroke="#79ed83" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="154" y1="154" x2="214" y2="94" stroke="#6eed91" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="574" y1="154" x2="574" y2="214" stroke="#53efb4" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="754" y1="154" x2="814" y2="214" stroke="#44efc7" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="814" y1="154" x2="874" y2="94" stroke="#40f0cc" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="1054" y1="154" x2="1114" y2="94" stroke="#2ff0e2" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="394" y1="214" x2="454" y2="274" stroke="#5deea6" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="574" y1="214" x2="574" y2="274" stroke="#53efb4" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="274" y1="274" x2="334" y2="274" stroke="#66ee9b" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="454" y1="274" x2="514" y2="334" stroke="#59eeac" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="1054" y1="274" x2="1054" y2="334" stroke="#31f0df" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="394" y1="334" x2="454" y2="334" stroke="#5deea6" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="394" y1="394" x2="454" y2="454" stroke="#5deea6" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="574" y1="394" x2="634" y2="454" stroke="#51efb7" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="1114" y1="394" x2="1174" y2="394" stroke="#2bf1e7" stroke-width="15" stroke-linecap="round" class="amb"/>
+<line x1="94" y1="454" x2="154" y2="454" stroke="#73ed8b" stroke-width="15" stroke-linecap="round" class="amb"/>
+<circle cx="34" cy="34" r="18" fill="#79ed83" class="dot"/>
+<circle cx="94" cy="34" r="18" fill="#75ed88" class="dot"/>
+<circle cx="154" cy="34" r="18" fill="#71ed8e" class="dot"/>
+<circle cx="214" cy="34" r="18" fill="#6cee93" class="dot"/>
+<circle cx="274" cy="34" r="18" fill="#68ee99" class="dot"/>
+<circle cx="334" cy="34" r="18" fill="#64ee9e" class="dot"/>
+<circle cx="394" cy="34" r="18" fill="#60eea4" class="dot"/>
+<circle cx="454" cy="34" r="18" fill="#5beea9" class="dot"/>
+<circle cx="514" cy="34" r="18" fill="#57efae" class="dot"/>
+<circle cx="574" cy="34" r="18" fill="#53efb4" class="dot"/>
+<circle cx="634" cy="34" r="18" fill="#4fefb9" class="dot"/>
+<circle cx="694" cy="34" r="18" fill="#4aefbf" class="dot"/>
+<circle cx="754" cy="34" r="18" fill="#46efc4" class="dot"/>
+<circle cx="814" cy="34" r="18" fill="#42efca" class="dot"/>
+<circle cx="874" cy="34" r="18" fill="#3ef0cf" class="dot"/>
+<circle cx="934" cy="34" r="18" fill="#39f0d4" class="dot"/>
+<circle cx="994" cy="34" r="18" fill="#35f0da" class="dot"/>
+<circle cx="1054" cy="34" r="18" fill="#31f0df" class="dot"/>
+<circle cx="1114" cy="34" r="18" fill="#2df0e5" class="dot"/>
+<circle cx="1174" cy="34" r="18" fill="#28f1ea" class="dot"/>
+<circle cx="1234" cy="34" r="18" fill="#24f1f0" class="dot"/>
+<circle cx="1294" cy="34" r="18" fill="#20f1f5" class="dot"/>
+<circle cx="34" cy="94" r="18" fill="#79ed83" class="dot"/>
+<circle cx="94" cy="94" r="18" fill="#75ed88" class="dot"/>
+<circle cx="154" cy="94" r="18" fill="#71ed8e" class="dot"/>
+<circle cx="214" cy="94" r="18" fill="#6cee93" class="dot"/>
+<circle cx="274" cy="94" r="18" fill="#68ee99" class="dot"/>
+<circle cx="514" cy="94" r="18" fill="#57efae" class="dot"/>
+<circle cx="574" cy="94" r="18" fill="#53efb4" class="dot"/>
+<circle cx="634" cy="94" r="18" fill="#4fefb9" class="dot"/>
+<circle cx="694" cy="94" r="18" fill="#4aefbf" class="dot"/>
+<circle cx="754" cy="94" r="18" fill="#46efc4" class="dot"/>
+<circle cx="814" cy="94" r="18" fill="#42efca" class="dot"/>
+<circle cx="874" cy="94" r="18" fill="#3ef0cf" class="dot"/>
+<circle cx="934" cy="94" r="18" fill="#39f0d4" class="dot"/>
+<circle cx="994" cy="94" r="18" fill="#35f0da" class="dot"/>
+<circle cx="1054" cy="94" r="18" fill="#31f0df" class="dot"/>
+<circle cx="1114" cy="94" r="18" fill="#2df0e5" class="dot"/>
+<circle cx="1174" cy="94" r="18" fill="#28f1ea" class="dot"/>
+<circle cx="1234" cy="94" r="18" fill="#24f1f0" class="dot"/>
+<circle cx="1294" cy="94" r="18" fill="#20f1f5" class="dot"/>
+<circle cx="34" cy="154" r="18" fill="#79ed83" class="dot"/>
+<circle cx="94" cy="154" r="18" fill="#75ed88" class="dot"/>
+<circle cx="154" cy="154" r="18" fill="#71ed8e" class="dot"/>
+<circle cx="214" cy="154" r="18" fill="#6cee93" class="dot off"/>
+<circle cx="274" cy="154" r="18" fill="#68ee99" class="dot off"/>
+<circle cx="334" cy="154" r="18" fill="#64ee9e" class="dot off"/>
+<circle cx="394" cy="154" r="18" fill="#60eea4" class="dot on"/>
+<circle cx="454" cy="154" r="18" fill="#5beea9" class="dot"/>
+<circle cx="514" cy="154" r="18" fill="#57efae" class="dot"/>
+<circle cx="574" cy="154" r="18" fill="#53efb4" class="dot"/>
+<circle cx="634" cy="154" r="18" fill="#4fefb9" class="dot"/>
+<circle cx="694" cy="154" r="18" fill="#4aefbf" class="dot"/>
+<circle cx="754" cy="154" r="18" fill="#46efc4" class="dot"/>
+<circle cx="814" cy="154" r="18" fill="#42efca" class="dot"/>
+<circle cx="874" cy="154" r="18" fill="#3ef0cf" class="dot"/>
+<circle cx="934" cy="154" r="18" fill="#39f0d4" class="dot"/>
+<circle cx="994" cy="154" r="18" fill="#35f0da" class="dot"/>
+<circle cx="1054" cy="154" r="18" fill="#31f0df" class="dot"/>
+<circle cx="1294" cy="154" r="18" fill="#20f1f5" class="dot"/>
+<circle cx="34" cy="214" r="18" fill="#79ed83" class="dot"/>
+<circle cx="94" cy="214" r="18" fill="#75ed88" class="dot"/>
+<circle cx="154" cy="214" r="18" fill="#71ed8e" class="dot off"/>
+<circle cx="214" cy="214" r="18" fill="#6cee93" class="dot"/>
+<circle cx="274" cy="214" r="18" fill="#68ee99" class="dot"/>
+<circle cx="334" cy="214" r="18" fill="#64ee9e" class="dot"/>
+<circle cx="394" cy="214" r="18" fill="#60eea4" class="dot"/>
+<circle cx="454" cy="214" r="18" fill="#5beea9" class="dot on"/>
+<circle cx="514" cy="214" r="18" fill="#57efae" class="dot"/>
+<circle cx="574" cy="214" r="18" fill="#53efb4" class="dot"/>
+<circle cx="634" cy="214" r="18" fill="#4fefb9" class="dot"/>
+<circle cx="694" cy="214" r="18" fill="#4aefbf" class="dot"/>
+<circle cx="754" cy="214" r="18" fill="#46efc4" class="dot"/>
+<circle cx="814" cy="214" r="18" fill="#42efca" class="dot"/>
+<circle cx="874" cy="214" r="18" fill="#3ef0cf" class="dot on"/>
+<circle cx="934" cy="214" r="18" fill="#39f0d4" class="dot on"/>
+<circle cx="994" cy="214" r="18" fill="#35f0da" class="dot on"/>
+<circle cx="1054" cy="214" r="18" fill="#31f0df" class="dot on"/>
+<circle cx="1114" cy="214" r="18" fill="#2df0e5" class="dot on"/>
+<circle cx="1174" cy="214" r="18" fill="#28f1ea" class="dot on"/>
+<circle cx="1234" cy="214" r="18" fill="#24f1f0" class="dot"/>
+<circle cx="1294" cy="214" r="18" fill="#20f1f5" class="dot"/>
+<circle cx="34" cy="274" r="18" fill="#79ed83" class="dot"/>
+<circle cx="94" cy="274" r="18" fill="#75ed88" class="dot off"/>
+<circle cx="154" cy="274" r="18" fill="#71ed8e" class="dot"/>
+<circle cx="214" cy="274" r="18" fill="#6cee93" class="dot"/>
+<circle cx="274" cy="274" r="18" fill="#68ee99" class="dot"/>
+<circle cx="334" cy="274" r="18" fill="#64ee9e" class="dot"/>
+<circle cx="394" cy="274" r="18" fill="#60eea4" class="dot"/>
+<circle cx="454" cy="274" r="18" fill="#5beea9" class="dot"/>
+<circle cx="514" cy="274" r="18" fill="#57efae" class="dot on"/>
+<circle cx="574" cy="274" r="18" fill="#53efb4" class="dot"/>
+<circle cx="634" cy="274" r="18" fill="#4fefb9" class="dot"/>
+<circle cx="694" cy="274" r="18" fill="#4aefbf" class="dot"/>
+<circle cx="754" cy="274" r="18" fill="#46efc4" class="dot"/>
+<circle cx="814" cy="274" r="18" fill="#42efca" class="dot on"/>
+<circle cx="874" cy="274" r="18" fill="#3ef0cf" class="dot"/>
+<circle cx="934" cy="274" r="18" fill="#39f0d4" class="dot"/>
+<circle cx="994" cy="274" r="18" fill="#35f0da" class="dot"/>
+<circle cx="1054" cy="274" r="18" fill="#31f0df" class="dot"/>
+<circle cx="1114" cy="274" r="18" fill="#2df0e5" class="dot"/>
+<circle cx="1174" cy="274" r="18" fill="#28f1ea" class="dot"/>
+<circle cx="1234" cy="274" r="18" fill="#24f1f0" class="dot"/>
+<circle cx="1294" cy="274" r="18" fill="#20f1f5" class="dot"/>
+<circle cx="214" cy="334" r="18" fill="#6cee93" class="dot"/>
+<circle cx="274" cy="334" r="18" fill="#68ee99" class="dot"/>
+<circle cx="334" cy="334" r="18" fill="#64ee9e" class="dot"/>
+<circle cx="394" cy="334" r="18" fill="#60eea4" class="dot"/>
+<circle cx="454" cy="334" r="18" fill="#5beea9" class="dot"/>
+<circle cx="514" cy="334" r="18" fill="#57efae" class="dot"/>
+<circle cx="574" cy="334" r="18" fill="#53efb4" class="dot on"/>
+<circle cx="634" cy="334" r="18" fill="#4fefb9" class="dot on"/>
+<circle cx="694" cy="334" r="18" fill="#4aefbf" class="dot on"/>
+<circle cx="754" cy="334" r="18" fill="#46efc4" class="dot on"/>
+<circle cx="814" cy="334" r="18" fill="#42efca" class="dot"/>
+<circle cx="874" cy="334" r="18" fill="#3ef0cf" class="dot"/>
+<circle cx="934" cy="334" r="18" fill="#39f0d4" class="dot"/>
+<circle cx="994" cy="334" r="18" fill="#35f0da" class="dot"/>
+<circle cx="1054" cy="334" r="18" fill="#31f0df" class="dot"/>
+<circle cx="1114" cy="334" r="18" fill="#2df0e5" class="dot"/>
+<circle cx="1174" cy="334" r="18" fill="#28f1ea" class="dot"/>
+<circle cx="1234" cy="334" r="18" fill="#24f1f0" class="dot"/>
+<circle cx="1294" cy="334" r="18" fill="#20f1f5" class="dot"/>
+<circle cx="34" cy="394" r="18" fill="#79ed83" class="dot"/>
+<circle cx="94" cy="394" r="18" fill="#75ed88" class="dot"/>
+<circle cx="154" cy="394" r="18" fill="#71ed8e" class="dot"/>
+<circle cx="214" cy="394" r="18" fill="#6cee93" class="dot"/>
+<circle cx="274" cy="394" r="18" fill="#68ee99" class="dot"/>
+<circle cx="334" cy="394" r="18" fill="#64ee9e" class="dot"/>
+<circle cx="394" cy="394" r="18" fill="#60eea4" class="dot"/>
+<circle cx="454" cy="394" r="18" fill="#5beea9" class="dot"/>
+<circle cx="514" cy="394" r="18" fill="#57efae" class="dot"/>
+<circle cx="574" cy="394" r="18" fill="#53efb4" class="dot"/>
+<circle cx="634" cy="394" r="18" fill="#4fefb9" class="dot"/>
+<circle cx="874" cy="394" r="18" fill="#3ef0cf" class="dot"/>
+<circle cx="934" cy="394" r="18" fill="#39f0d4" class="dot"/>
+<circle cx="994" cy="394" r="18" fill="#35f0da" class="dot"/>
+<circle cx="1054" cy="394" r="18" fill="#31f0df" class="dot"/>
+<circle cx="1114" cy="394" r="18" fill="#2df0e5" class="dot"/>
+<circle cx="1174" cy="394" r="18" fill="#28f1ea" class="dot"/>
+<circle cx="1234" cy="394" r="18" fill="#24f1f0" class="dot"/>
+<circle cx="1294" cy="394" r="18" fill="#20f1f5" class="dot"/>
+<circle cx="34" cy="454" r="18" fill="#79ed83" class="dot"/>
+<circle cx="94" cy="454" r="18" fill="#75ed88" class="dot"/>
+<circle cx="154" cy="454" r="18" fill="#71ed8e" class="dot"/>
+<circle cx="214" cy="454" r="18" fill="#6cee93" class="dot"/>
+<circle cx="274" cy="454" r="18" fill="#68ee99" class="dot"/>
+<circle cx="334" cy="454" r="18" fill="#64ee9e" class="dot"/>
+<circle cx="394" cy="454" r="18" fill="#60eea4" class="dot"/>
+<circle cx="454" cy="454" r="18" fill="#5beea9" class="dot"/>
+<circle cx="514" cy="454" r="18" fill="#57efae" class="dot"/>
+<circle cx="574" cy="454" r="18" fill="#53efb4" class="dot"/>
+<circle cx="634" cy="454" r="18" fill="#4fefb9" class="dot"/>
+<circle cx="694" cy="454" r="18" fill="#4aefbf" class="dot"/>
+<circle cx="754" cy="454" r="18" fill="#46efc4" class="dot"/>
+<circle cx="814" cy="454" r="18" fill="#42efca" class="dot"/>
+<circle cx="874" cy="454" r="18" fill="#3ef0cf" class="dot"/>
+<circle cx="934" cy="454" r="18" fill="#39f0d4" class="dot"/>
+<circle cx="994" cy="454" r="18" fill="#35f0da" class="dot"/>
+<circle cx="1054" cy="454" r="18" fill="#31f0df" class="dot"/>
+<circle cx="1114" cy="454" r="18" fill="#2df0e5" class="dot"/>
+<circle cx="1174" cy="454" r="18" fill="#28f1ea" class="dot"/>
+<circle cx="1234" cy="454" r="18" fill="#24f1f0" class="dot"/>
+<circle cx="1294" cy="454" r="18" fill="#20f1f5" class="dot"/>
+<path d="M94 274 L154 214 L214 154 L274 154 L334 154 L394 154" class="bond cut" fill="none" stroke-width="15" stroke-linecap="round"/>
+<path d="M394 154 L454 214 L514 274 L574 334 L634 334 L694 334 L754 334" class="bond rest" fill="none" stroke-width="15" stroke-linecap="round"/>
+<path d="M754 334 L814 274 L874 214 L934 214 L994 214 L1054 214 L1114 214 L1174 214" class="bond rest" fill="none" stroke-width="15" stroke-linecap="round"/>
+<circle cx="94" cy="274" r="25" class="ring"/>
+<circle cx="94" cy="274" r="19" class="node off"/>
+<rect x="45" y="305" width="99" height="25" rx="5" class="lb"/>
+<text x="94" y="322" text-anchor="middle" class="nl">user:anne</text>
+<circle cx="394" cy="154" r="25" class="ring"/>
+<circle cx="394" cy="154" r="19" class="node rest"/>
+<rect x="308" y="101" width="172" height="25" rx="5" class="lb"/>
+<text x="394" y="118" text-anchor="middle" class="nl">organization:acme</text>
+<circle cx="754" cy="334" r="25" class="ring"/>
+<circle cx="754" cy="334" r="19" class="node rest"/>
+<rect x="682" y="365" width="145" height="25" rx="5" class="lb"/>
+<text x="754" y="382" text-anchor="middle" class="nl">folder:product</text>
+<circle cx="1174" cy="214" r="25" class="ring"/>
+<circle cx="1174" cy="214" r="19" class="node rest"/>
+<rect x="1092" y="161" width="163" height="25" rx="5" class="lb"/>
+<text x="1174" y="178" text-anchor="middle" class="nl">document:roadmap</text>
+<text x="226" y="235" text-anchor="start" class="rel gone">member</text>
+<text x="598" y="250" text-anchor="start" class="rel">viewer</text>
+<text x="994" y="184" text-anchor="middle" class="rel">parent</text>
+<text x="1174" y="307" text-anchor="middle" class="ans big no">allowed: false</text>
+</svg>
+    <p class="call">check( user:anne, <span class="tok-r">viewer</span>, document:roadmap ) &rarr; <b class="f">{ "allowed": false }</b></p>
   </div>
 </section>
 
@@ -790,25 +1072,14 @@ p{margin:0}
   <p class="kick">adopted by teams at</p>
   <h2 id="h-who">Their permissions are relationships now, too.</h2>
   <div class="who"><ul>
-    <li><img src="assets/adopters/grafana.svg" alt="Grafana Labs" loading="lazy"></li>
+    <li><img src="assets/adopters/grafana.svg" alt="Grafana Labs" class="tall" loading="lazy"></li>
     <li><img src="assets/adopters/canonical.svg" alt="Canonical" loading="lazy"></li>
     <li><img src="assets/adopters/docker.svg" alt="Docker" loading="lazy"></li>
     <li><img src="assets/adopters/supabase.svg" alt="Supabase" loading="lazy"></li>
     <li><img src="assets/adopters/auth0.svg" alt="Auth0" loading="lazy"></li>
-    <li><img src="assets/adopters/okta.svg" alt="Okta" loading="lazy"></li>
-    <li><img src="assets/adopters/sourcegraph.svg" alt="Sourcegraph" loading="lazy"></li>
-    <li><img src="assets/adopters/headspace.svg" alt="Headspace" loading="lazy"></li>
-    <li><img src="assets/adopters/readai.svg" alt="Read AI" loading="lazy"></li>
-    <li><img src="assets/adopters/agicap.svg" alt="Agicap" loading="lazy"></li>
-    <li><img src="assets/adopters/zuplo.svg" alt="Zuplo" loading="lazy"></li>
     <li><img src="assets/adopters/linuxfoundation.svg" alt="The Linux Foundation" loading="lazy"></li>
-    <li><img src="assets/adopters/earthscope.svg" alt="EarthScope Consortium" loading="lazy"></li>
-    <li><img src="assets/adopters/signoz.svg" alt="SigNoz" loading="lazy"></li>
-    <li><img src="assets/adopters/distyl.svg" alt="Distyl" loading="lazy"></li>
-    <li><img src="assets/adopters/eternal.svg" alt="Eternal" loading="lazy"></li>
-    <li><img src="assets/adopters/flex.svg" alt="flex" loading="lazy"></li>
-    <li><img src="assets/adopters/skyral.svg" alt="Skyral" loading="lazy"></li>
   </ul></div>
+  <p class="morelink"><a class="tl" href="https://github.com/openfga/community/blob/main/ADOPTERS.md">And more adopters, from Headspace to EarthScope</a></p>
   <div class="voice">
     <img src="assets/adopters/grafana.svg" alt="" aria-hidden="true">
     <blockquote>
@@ -825,7 +1096,6 @@ p{margin:0}
 <!-- 7. EVER SINCE: the first screen, answered -->
 <section class="stage endsec" id="start" aria-labelledby="h-start">
   <div class="txt">
-    <div class="word"><img src="assets/openfga_logo.svg" alt="" aria-hidden="true" width="330" height="79"></div>
     <p class="eyebrow">Quick start</p>
     <h1 id="h-start">Anne can. Now ask <span class="q">yours.</span></h1>
     <div class="cmd"><code id="cmd"><span class="p">$</span> docker pull openfga/openfga &amp;&amp; \
@@ -869,8 +1139,6 @@ p{margin:0}
 <circle cx="536" cy="32" r="17" fill="#20f1f5" class="dot"/>
 <circle cx="32" cy="88" r="17" fill="#79ed83" class="dot"/>
 <circle cx="88" cy="88" r="17" fill="#6fed90" class="dot on"/>
-<circle cx="144" cy="88" r="17" fill="#65ee9c" class="dot"/>
-<circle cx="200" cy="88" r="17" fill="#5beea9" class="dot"/>
 <circle cx="256" cy="88" r="17" fill="#51efb6" class="dot"/>
 <circle cx="312" cy="88" r="17" fill="#48efc2" class="dot"/>
 <circle cx="368" cy="88" r="17" fill="#3ef0cf" class="dot"/>
@@ -899,9 +1167,6 @@ p{margin:0}
 <circle cx="536" cy="200" r="17" fill="#20f1f5" class="dot"/>
 <circle cx="32" cy="256" r="17" fill="#79ed83" class="dot"/>
 <circle cx="88" cy="256" r="17" fill="#6fed90" class="dot on"/>
-<circle cx="144" cy="256" r="17" fill="#65ee9c" class="dot"/>
-<circle cx="200" cy="256" r="17" fill="#5beea9" class="dot"/>
-<circle cx="256" cy="256" r="17" fill="#51efb6" class="dot"/>
 <circle cx="312" cy="256" r="17" fill="#48efc2" class="dot"/>
 <circle cx="368" cy="256" r="17" fill="#3ef0cf" class="dot"/>
 <circle cx="424" cy="256" r="17" fill="#34f0dc" class="dot"/>
@@ -932,9 +1197,6 @@ p{margin:0}
 <circle cx="144" cy="424" r="17" fill="#65ee9c" class="dot"/>
 <circle cx="200" cy="424" r="17" fill="#5beea9" class="dot"/>
 <circle cx="256" cy="424" r="17" fill="#51efb6" class="dot on"/>
-<circle cx="312" cy="424" r="17" fill="#48efc2" class="dot"/>
-<circle cx="368" cy="424" r="17" fill="#3ef0cf" class="dot"/>
-<circle cx="424" cy="424" r="17" fill="#34f0dc" class="dot"/>
 <circle cx="480" cy="424" r="17" fill="#2af1e8" class="dot"/>
 <circle cx="536" cy="424" r="17" fill="#20f1f5" class="dot"/>
 <circle cx="32" cy="480" r="17" fill="#79ed83" class="dot"/>
@@ -944,9 +1206,6 @@ p{margin:0}
 <circle cx="256" cy="480" r="17" fill="#51efb6" class="dot"/>
 <circle cx="312" cy="480" r="17" fill="#48efc2" class="dot on"/>
 <circle cx="368" cy="480" r="17" fill="#3ef0cf" class="dot"/>
-<circle cx="424" cy="480" r="17" fill="#34f0dc" class="dot"/>
-<circle cx="480" cy="480" r="17" fill="#2af1e8" class="dot"/>
-<circle cx="536" cy="480" r="17" fill="#20f1f5" class="dot"/>
 <circle cx="32" cy="536" r="17" fill="#79ed83" class="dot"/>
 <circle cx="88" cy="536" r="17" fill="#6fed90" class="dot"/>
 <circle cx="144" cy="536" r="17" fill="#65ee9c" class="dot"/>

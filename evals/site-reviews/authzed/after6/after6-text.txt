@@ -69,7 +69,8 @@ updated just now
 no
 Member of Technical Staff, OpenAI
 “We decided to buy instead of build early on. This is an authorization system with established patterns. We didn’t want to reinvent the wheel when we could move fast with a proven solution.”
-Define permissions once. Enforce them everywhere.
+Define permissions once.
+Enforce them everywhere.
 
 Write each relationship once, to SpiceDB, the open source permissions database we built. Every service asks it the same question and gets the same answer.
 
@@ -111,49 +112,8 @@ definition document {
   relation viewer: user
   permission view = viewer + parent->view
 }
-Your agents ask before they act.
-
-Deploy AI that respects every permission, prevents data leaks, and keeps a complete audit trail. Agents are first-class subjects with scoped, time-bound, audited access.
-
-AI agents
-plan + call tools
-
-Define and enforce what agents can do before they act.
-
-MCP servers
-run tools
-
-Each tool call is checked: may agent:support-bot invoke tool:search_docs?
-
-RAG retriever
-fetch context
-
-Revocations reflected immediately, not minutes or hours later.
-
-Tenants
-never mixed
-
-One schema handles ten tenants or ten thousand.
-
-Code
-// before support-bot runs a tool
-const { permissionship } =
-  await client.promises.checkPermission(
-    v1.CheckPermissionRequest.create({
-      resource: ref("tool", "search_docs"),
-      permission: "invoke",
-      subject: v1.SubjectReference.create({
-        object: ref("agent", "support-bot"),
-      }),
-    }));
-37 billion
-documents. How ChatGPT enforces permissions with AuthZed.
-“We're ingesting billions of documents from our customers, and every single document needs its own very fine-grained permission. The volume of data we are materializing is very, very high.”
-Member of Technical Staff, OpenAI
-
-Read the case study
-
-Alice removes Bob. Then the new file arrives.
+Alice removes Bob.
+Then the new file arrives.
 
 Google's Zanzibar paper calls this the new enemy problem: old permissions applied to new content. It is where stale caches leak.
 
@@ -206,40 +166,70 @@ ZedTokens guarantee consistent permission reads, so a user who just lost access 
 
 Most optimized production deployments achieve sub-25ms permission checks at millions of queries per second.
 How consistency works
+37 billion
+documents, each with its own fine-grained permission. That is how many ChatGPT checks with AuthZed.
+“We're ingesting billions of documents from our customers, and every single document needs its own very fine-grained permission. The volume of data we are materializing is very, very high.”
+Member of Technical Staff, OpenAI
+
+Read the case study
+
+And Bob's assistant? It asks before it acts.
+
+Agents are first-class subjects with scoped, time-bound, audited access. Every step of the request asks SpiceDB, so the agent can only reach what Bob can, and one schema handles ten tenants or ten thousand.
+
+User
+asks a question
+AI agent
+plans, calls tools
+MCP server
+runs tools
+RAG retriever
+fetches context
+App backend
+sharing, writes
+CheckPermission
+CheckPermission
+LookupResources
+WriteRelationships
+
+One answer for every step, at Alice's ZedToken. Revocations reflected immediately, not minutes or hours later.
+
+Before support-bot runs a tool
+
+Define and enforce what agents can do before they act.
+
+AI authorization
+
+const request = v1.CheckPermissionRequest.create({
+  resource: ref("tool", "search_docs"),
+  permission: "invoke",
+  subject: v1.SubjectReference.create({
+    object: ref("agent", "support-bot"),
+  }),
+});
+const { permissionship } =
+  await client.promises.checkPermission(request);
 You own the product.
 We run the authorization.
 
-Follow Bob's removal through AuthZed Cloud. Every stop on the way is ours to operate, so your team stops owning authorization operations.
+Follow Bob's one relationship through AuthZed Cloud.
 
 written
-A proven engine
+folder:finance#viewer@user:bob
 
-Built on the same principles that power Google Drive and Cloud IAM. You don't build it or maintain it.
+Deleted once, in a proven engine built on the principles behind Google Drive and Cloud IAM.
 
 checked
-Built to scale
+CheckPermission
 
-Millions of queries per second. Authorization never becomes the bottleneck.
+Most optimized production deployments achieve sub-25ms permission checks at millions of queries per second.
 
 logged
-Audit logging
+folder:finance#viewer@user:bob
 
 Every permission check and policy change is logged, so compliance gets its evidence trail.
 
-migrated
-Automated updates
-
-Updates and datastore migrations, run by AuthZed. No change-window war room.
-
-patched
-Security patches
-
-AuthZed applies critical security patches for you.
-
-paged
-Stop carrying the pager
-
-We operate your permissions system in production.
+We also run the updates and datastore migrations, apply the security patches, and carry the pager.
 
 Adam Safran, API Services Team Lead, Turo
 
@@ -252,7 +242,7 @@ Cloud, Dedicated Cloud, Self-Hosted or open source. Compare deployment options a
 Every authorization use case.
 One system.
 
-Each of them comes down to a relationship written or removed, and every service seeing the change at once.
+Each comes down to a relationship written or removed, and every service seeing the change at once.
 
 Collaborate
 Sharing and link access
@@ -260,33 +250,39 @@ Sharing and link access
 Users share with individuals, teams, or via links. Permissions just work.
 
 + document:q4-plan#viewer@user:dana
+Learn how
 Team-based access control
 
 When someone joins a team, they get access. When they leave, it disappears.
 
 team:finance#member@user:bob
+Learn how
 Govern
 Customer-managed permissions
 
 Enterprise customers expect to manage their own access.
 
 + organization:acme#admin@user:priya
+Learn how
 Replacing legacy authorization
 
 Stop maintaining authorization code and start building features.
 
 permission view = viewer + parent->view
+Learn how
 Query
 Retrieval-augmented generation
 
 Build AI applications that respect data boundaries.
 
 zed permission check document:q4-plan view user:bob
+Learn how
 Permission-aware lists and search
 
 Show users only what they're allowed to see. Instantly.
 
 zed permission lookup-resources document view user:bob
+Learn how
 The open source permissions database.
 
 Google Zanzibar-inspired, for real-time, security-critical authorization. Run it yourself, or let the team that built it run it for you.

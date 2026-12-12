@@ -74,7 +74,7 @@
       <span class="slot"><span class="w">approve</span><span class="l">action</span></span>
       <span class="nw"><span class="slot"><span class="w">invoice&nbsp;8841</span><span class="l">resource</span></span>?</span>
     </h1>
-    <p class="verdict verdict-pending"><span class="tag tag-open" aria-hidden="true"></span><span>Asking the policy decision point in your VPC…</span></p>
+    <p class="verdict verdict-open"><span class="tag" aria-hidden="true"></span><span class="v-word">allow</span><span class="v-reason">dana is finance-approver on example-co; 4,200 is under her 10,000 limit. Decided in your VPC.</span></p>
     <p class="lede">Permit.io answers that question for every human, service and AI agent. Fine-grained authorization as a service, decided next to your code, logged with the reason.</p>
     <div class="acts">
       <a class="btn-go" href="https://app.permit.io/">Start building</a>
@@ -164,7 +164,7 @@ return false;</code></pre>
       <dt>decided by</dt><dd>PDP in your VPC</dd>
       <dt>decision</dt><dd class="allow"><span class="tag tag-small" aria-hidden="true"></span>allow</dd>
     </dl>
-    <p class="record-foot">Author policy in the no-code editor or as code in Git. Ship it with SDKs, the CLI, Terraform and GitOps. <a class="link" href="https://docs.permit.io/">Read the docs</a></p>
+    <p class="record-foot">Developers keep policy as code in Git and ship it with SDKs, the CLI, Terraform and GitOps. Security, product and support edit the same policy in the no-code editor and embedded Elements, without a deploy. <a class="link" href="https://docs.permit.io/">Read the docs</a></p>
   </div>
 </section>
 
@@ -188,8 +188,8 @@ return false;</code></pre>
   <h2 id="h-speed" class="h2">Asked beside your service. Answered in milliseconds.</h2>
   <p class="lede narrow">Nexus PDP runs next to the service that asks, so the check is a local hop instead of a round trip. Relationships live in an embedded on-disk graph, so memory stays bounded as identities grow.</p>
   <div class="bars" role="img" aria-label="P99 latency: 5.6 milliseconds for an RBAC check, 11.3 milliseconds for a three-hop ReBAC check">
-    <div class="bar-row"><span class="bar-name">RBAC check, P99</span><span class="bar-track"><span class="bar-fill" style="--w:49.6%"></span></span><span class="bar-val">5.6 ms</span></div>
-    <div class="bar-row"><span class="bar-name">Three-hop ReBAC check, P99</span><span class="bar-track"><span class="bar-fill" style="--w:100%"></span></span><span class="bar-val">11.3 ms</span></div>
+    <div class="bar-row"><span class="bar-name">RBAC check, P99</span><span class="bar-track" style="--w:43.6%"><span class="bar-fill"></span><span class="bar-val">5.6 ms</span></span></div>
+    <div class="bar-row"><span class="bar-name">Three-hop ReBAC check, P99</span><span class="bar-track" style="--w:88%"><span class="bar-fill"></span><span class="bar-val">11.3 ms</span></span></div>
   </div>
   <p class="speed-foot"><b>658</b> RBAC checks a second on one 2&nbsp;CPU pod. Measured server-side, October 2026. <a class="link" href="https://docs.permit.io/">See the Nexus PDP benchmarks</a></p>
 </section>
@@ -202,18 +202,18 @@ return false;</code></pre>
       <h2 id="h-peak" class="question question-peak">
         Can <span class="slot"><span class="w">invoice-assistant</span></span>, acting for <span class="slot"><span class="w">Dana</span></span>, <span class="slot"><span class="w">approve</span></span> <span class="nw"><span class="slot"><span class="w">invoice&nbsp;8841</span></span>?</span>
       </h2>
+      <p class="event" data-event>Then Dana’s access is revoked.</p>
       <ol class="points" data-points>
-        <li><span class="pt">MCP gateway</span><span class="pq">May this agent call this tool, with these arguments?</span><span class="pa" data-ans>deny</span></li>
-        <li><span class="pt">API gateway</span><span class="pq">May this delegated token reach this endpoint?</span><span class="pa" data-ans>deny</span></li>
-        <li><span class="pt">Application</span><span class="pq">May this user approve this record in this tenant?</span><span class="pa" data-ans>deny</span></li>
-        <li><span class="pt">Database</span><span class="pq">May this query read this column?</span><span class="pa" data-ans>deny</span></li>
+        <li><span class="pt">MCP gateway</span><span class="pq">May this agent call this tool, with these arguments?</span><span class="pa"><s class="was" data-was>allow</s> <span data-ans>deny</span></span></li>
+        <li><span class="pt">API gateway</span><span class="pq">May this delegated token reach this endpoint?</span><span class="pa"><s class="was" data-was>allow</s> <span data-ans>deny</span></span></li>
+        <li><span class="pt">Application</span><span class="pq">May this user approve this record in this tenant?</span><span class="pa"><s class="was" data-was>allow</s> <span data-ans>deny</span></span></li>
+        <li><span class="pt">Database</span><span class="pq">May this query read this column?</span><span class="pa"><s class="was" data-was>allow</s> <span data-ans>deny</span></span></li>
       </ol>
     </div>
     <img class="peak-art" src="assets/delegation.jpg" alt="The Akita inspects a glowing figure of a person through a magnifying glass" width="1376" height="768" loading="lazy">
   </div>
 
   <div class="decisive" data-decisive data-state="revoked">
-    <p class="decisive-event"><span data-event>Dana’s access was revoked.</span></p>
     <p class="decisive-word" aria-live="polite"><span data-word>Deny</span></p>
     <p class="decisive-reason" data-reason>Revoke the human, and every agent acting for them stops.</p>
     <button type="button" class="btn-toggle" data-toggle aria-pressed="true">Restore Dana’s access</button>
@@ -277,17 +277,6 @@ return false;</code></pre>
   </figure>
 </section>
 
-<!-- Below the ending: who it is for -->
-<section class="sec sec-teams" aria-labelledby="h-teams">
-  <h2 id="h-teams" class="h3">Developers first. The rest of the company can finally help.</h2>
-  <dl class="teams">
-    <div><dt>Developers</dt><dd>SDKs, APIs, Terraform, GitOps and a local PDP. Policy as code you can review in a pull request.</dd></div>
-    <div><dt>Architects</dt><dd>One authorization plane across apps, APIs, data and MCP.</dd></div>
-    <div><dt>Security and IAM</dt><dd>Least privilege, human delegation, decision traces.</dd></div>
-    <div><dt>Product and ops</dt><dd>A no-code policy editor, embedded Elements and approval flows, without a deploy.</dd></div>
-  </dl>
-</section>
-
 </main>
 
 <footer class="foot">
@@ -340,7 +329,8 @@ return false;</code></pre>
   var answers = document.querySelectorAll('[data-ans]');
   function render() {
     var revoked = box.getAttribute('data-state') === 'revoked';
-    box.querySelector('[data-event]').textContent = revoked ? "Dana’s access was revoked." : "Dana is a finance-approver. 4,200 is under her limit.";
+    document.querySelector('[data-event]').textContent = revoked ? 'Then Dana’s access is revoked.' : 'Dana is a finance-approver, and 4,200 is under her limit.';
+    document.querySelectorAll('[data-was]').forEach(function (w) { w.hidden = !revoked; });
     box.querySelector('[data-word]').textContent = revoked ? 'Deny' : 'Allow';
     box.querySelector('[data-reason]').textContent = revoked ? 'Revoke the human, and every agent acting for them stops.' : 'Every checkpoint asks the same policy. Each one says yes.';
     answers.forEach(function (a) { a.textContent = revoked ? 'deny' : 'allow'; a.classList.toggle('is-allow', !revoked); });

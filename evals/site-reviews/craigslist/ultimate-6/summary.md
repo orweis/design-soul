@@ -1,12 +1,13 @@
 # Summary: craigslist SF bay area (round 6)
 
-Status: **draft, critique packet ready**. The packet is at `ultimate-6/critique/`. It is waiting for the outside review (`review.md`).
+Status: **final** (one revision made after the outside critique; the draft's captures are in `ultimate-6/draft/`).
 
 **Idea.** Every craigslist search is a little wanted ad. So the search is written as one ("wanted: ____"), every category you point at writes itself into the blank, and the page ends with one found.
 
 **Signature object: the wanted line.**
 - Opening (first screen): "wanted: [blank] search", set in the wordmark's Times at display size, above the full category board.
-- Decisive (peak, about 65% down): a real posting nominated by readers, set full width: "This is a longshot, but any chance I can get my rock back?", with "(FOUND)" stamped in the brand purple. It is the only large purple on the page and the only rotated thing. It gives one small thunk when scrolled into view, and none under reduced motion.
+- A hint on the first screen: a purple "(found)" with the line “any chance I can get my rock back?”, linking down to the peak.
+- Decisive (peak, about half way down): a real posting nominated by readers, set full width: "This is a longshot, but any chance I can get my rock back?", with "(FOUND)" stamped in the brand purple. It is the only large purple on the page and the only rotated thing. It gives one small thunk when scrolled into view, and none under reduced motion.
 - Answered (ending): the same line at the same size. "(found)" waits in purple at the end of the blank, the search button sits inside the line, and "rule #1: deal locally." and "have one to give? post an ad" sit beside it.
 - A return in the middle: "wanted: someone honest, nearby", answered by craigslist's own safety sentence.
 
@@ -14,7 +15,7 @@ Status: **draft, critique packet ready**. The packet is at `ultimate-6/critique/
 
 **Objections and proof.**
 - Fit ("is what I need here?"): the whole board, all 184 links, at the old density. This is the thing itself.
-- Trust ("it's a stranger"): the internal line "It's a stranger. That's the part that makes you hesitate." It is answered by "The overwhelming majority of craigslist users are trustworthy and well-meaning." (from the scams help page) and by rule #1, "deal locally" (from the about page), with the scams and safety links beside them.
+- Trust ("it's a stranger"): the internal line "It's a stranger. That's the part that makes you hesitate." It is answered by "The overwhelming majority of craigslist users are trustworthy and well-meaning." (from the scams help page) and by rule #1, "deal locally" (from the about page), with the scams and safety links beside them. Rule #1 is now said once, in the ending.
 - Liveness and decency: the rock posting and its real edit (the rock was returned), seven real SF bay best-of postings with their dates, and "more than 5,000 readers' favourites" (5,076 on the best-of pager, 11 Dec 2026).
 - Price: left unanswered, because I gathered no published figure.
 
@@ -43,7 +44,11 @@ Status: **draft, critique packet ready**. The packet is at `ultimate-6/critique/
 - 184 links = 16 + 21 + 51 + 12 + 12 + 33 + 31 + 8, counted from the captured page.
 - "More than 5,000" comes from 5,076.
 
-**Critic.** Pending.
+**Critic.** The word was *composed*, "but only just". Overall 7, and better than the old page. The thing to protect was the ending, "wanted: ____ (found)", and it is untouched.
+1. *Bring the turn up, with no dead gap.* I dropped the rules under each link, closed the rows to 2px, set housing and jobs in two columns, and turned the empty "resumes" heading into a plain line under gigs. The directory now ends at about 1,180px instead of 1,600, and "It's a stranger." follows 64px later. Its 28px misalignment was a bug: the padding shorthand cancelled the gutter. That is fixed, and the stranger section, the ending and the board now share one left edge. On the phone, the groups fold to their heads, like the old category rail.
+2. *A hint of the story on the first screen.* A purple "(found)" with “any chance I can get my rock back?” sits on the line under the wanted line and links to the peak. I did not take the critic's example ("last found: Free volvo 240dl"), because nothing published says the volvo was found; the rock's edit says it was.
+3. *Make the rock local, and say rule #1 once.* The post is labelled "from nearby cl: redding", and redding is in the nearby cl column. The rock stays because it is the only best-of post I found with a published found-and-returned ending. The rule #1 line in the middle was cut, so it is said only in the ending. The apostrophes are now curly.
+Smaller fixes: the stamp no longer runs through the descender, and the best-of table header rule is 1px.
 
 **Skills used.**
 - ultimate-design, the whole order of work.
@@ -73,4 +78,15 @@ Status: **draft, critique packet ready**. The packet is at `ultimate-6/critique/
 - The us cities, us states and ca links: they go to anchors on the sites page, whereas the old page opened its lists in place.
 - The menu on a real touch device.
 - A screen-reader pass.
-- A capture with scripting off. The CSS shows every state, but I did not capture it.
+- A capture with scripting off. It was checked in a headless browser instead: the stamp is visible and all 8 groups are open.
+
+**Finish list.**
+- True: every figure and quotation is on the True list. "From nearby cl: redding" is true.
+- Kept: everything on the Keep list is present. The grey group bands were replaced, as noted.
+- Signature: the wanted line appears four times (opening, hint, peak, ending).
+- Maker's notes: only the footer line.
+- Phone at 390: the menu opens with 10 links, there is no sideways overflow, and the wanted line, search, subareas and the "(found)" hint are on the first screen.
+- Reduced motion: the stamp has no animation.
+- Scripting off: everything is shown.
+- Files: no request failed. The hover writes into the blank (checked with "bikes").
+- Hallmark lint: not re-run after the revision. The two runs were made on the draft.

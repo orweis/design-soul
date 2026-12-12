@@ -99,14 +99,14 @@ fgaClient.check(new ClientCheckRequest().user(...).relation(...)._object(...))
 await fgaClient.Check(new ClientCheckRequest { User = ..., Relation = ..., Object = ... })
 HTTP
 POST /stores/{store_id}/check
-OpenFGA
-HTTP :8080 · gRPC :8081
 Postgres
 MySQL
 SQLite
 memory
+OpenFGA
+HTTP :8080 · gRPC :8081
 
-SDKs for the most popular languages are already written, with a CLI, a VS Code extension and Helm charts beside them. And OpenFGA is designed to answer authorization check calls in milliseconds, for hobby projects and global platforms alike.
+Blazing fast. OpenFGA is designed to answer authorization check calls in milliseconds, for hobby projects and global platforms alike. SDKs for the most popular languages are already written, with a CLI, a VS Code extension and Helm charts beside them.
 
 the answer
 
@@ -122,17 +122,26 @@ allowed: true
 
 check( user:anne, viewer, document:roadmap ) → { "allowed": true }Example
 
-Take one tuple away and the answer changes with it. Anne leaves acme. Nothing else is edited, no code is deployed, and the same check returns false, everywhere it is asked.
+Take one tuple away and the answer changes with it.
 
-anne
-acme
-product
-roadmap
+Anne leaves acme. Nothing else is edited, no code is deployed, and the same check returns false, everywhere it is asked.
+
+user:anne
+organization:acme
+folder:product
+document:roadmap
+member
+viewer
+parent
 allowed: false
+
+check( user:anne, viewer, document:roadmap ) → { "allowed": false }
 
 adopted by teams at
 
 Their permissions are relationships now, too.
+
+And more adopters, from Headspace to EarthScope
 
 “Grafana user authorization and Role Based Access Control (RBAC) are migrating to OpenFGA. … We’ve contributed the SQLite storage implementation to OpenFGA.”
 

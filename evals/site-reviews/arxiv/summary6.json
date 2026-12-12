@@ -1,60 +1,182 @@
 {
   "slug": "arxiv",
   "kind": "mixture",
-  "status": "draft, critique packet ready",
+  "status": "final",
   "idea": "Every paper is stamped with one number down its margin -> the page is set along that stamp; the search is its blank",
   "native_object": "the arXiv identifier stamp printed up the left margin of every PDF: arXiv:YYMM.NNNNNvV [category] date",
   "signature": {
     "object": "the margin stamp, vertical, STIX Two serif, Library Grey, at screen height",
-    "opening": "arXiv:2612._____v1 [______] with red blanks beside the search; typing an identifier fills it",
+    "opening": "arXiv:2612. + five empty red boxes, large, with 'v1 [boxes] given at 20:00 ET'; margin on desktop, across the top on the phone; typing an identifier fills it",
     "decisive": "stamp turned horizontal as the axis (arXiv:9108 ... 2612) under 425 real monthly submission bars, current month red",
-    "answered": "arXiv:2612.17330v1 [hep-th], a real paper, linked, same size and place, with the search beside it"
+    "answered": "arXiv:2612.17330 large + 'v1 [hep-th] 10 Dec 2026', a real paper, linked, same size and place, with the search and 'Free to read. Free to submit.' beside it"
   },
   "one_action": "search",
   "old_exits": 158,
   "villain": "the journal queue / a PDF emailed around with nothing to cite",
   "internal_problem_line": "Until it has a number, nobody can cite it.",
   "objections": [
-    {"objection": "Is it current?", "counter": "announced Sunday to Thursday 20:00 ET; the week drawn, Fri/Sat empty", "proof_rung": 3},
-    {"objection": "Is it big / alive?", "counter": "425 monthly counts from the stats CSV; 3,294,249 total", "proof_rung": 3},
-    {"objection": "Can I trust it?", "counter": "'Materials on this site are not peer-reviewed by arXiv.' as heading; moderation; version history of 0704.0001; two real stamped first pages", "proof_rung": 7},
-    {"objection": "Is it free, who pays?", "counter": "free to read and submit; 'Donations have no impact on submission decisions'; funders named", "proof_rung": 3}
+    {
+      "objection": "Is it current?",
+      "counter": "announced Sunday to Thursday 20:00 ET; the week drawn, Fri/Sat empty",
+      "proof_rung": 3
+    },
+    {
+      "objection": "Is it big / alive?",
+      "counter": "425 monthly counts from the stats CSV; 3,294,249 total",
+      "proof_rung": 3
+    },
+    {
+      "objection": "Can I trust it?",
+      "counter": "'Materials on this site are not peer-reviewed by arXiv.' as heading; moderation; two real stamped first pages whose captions carry 0704.0001's v1/v2/journal ref",
+      "proof_rung": 7
+    },
+    {
+      "objection": "Is it free, who pays?",
+      "counter": "free to read and submit; 'Donations have no impact on submission decisions'; funders named",
+      "proof_rung": 3
+    }
   ],
   "sameness_check": "Considered: line down the left edge (kept: the subject's PDFs carry the stamp exactly there; no dots, and it changes role from blank to axis to answer); page-as-file in monospace (refused: prose in Plex Sans, mono only for identifiers as arXiv's brand guide specifies); dark cut at the turn (refused: only the brand's own header and footer are dark); one enormous word at the peak (refused: the peak is the 425-bar chart).",
-  "kept": ["real logo SVG on Repository Brown header", "Search, Submit, Donate, Log in", "owner's opening sentence verbatim", "Subject search and browse: select, Search, Form Interface, Catchup", "all 20 archives with new/recent/search, 146 subcategory links, detailed-description links", "density of the index", "footer links and funders acknowledgement", "brand colours and IBM Plex faces"],
-  "cut_or_merged": ["index reflowed from one column to two", "archive codes moved from bold-in-parentheses to a leading [code] in the stamp's bracket form"],
-  "brand_art": {"opening": "logo + blank stamp", "peak": "stamp as axis of the archive's own data", "ending": "filled stamp, two real stamped PDF pages just before, logo in footer"},
+  "kept": [
+    "real logo SVG on Repository Brown header",
+    "Search, Submit, Donate, Log in",
+    "owner's opening sentence verbatim",
+    "Subject search and browse: select, Search, Form Interface, Catchup",
+    "all 20 archives with new/recent/search, 146 subcategory links, detailed-description links",
+    "density of the index",
+    "footer links and funders acknowledgement",
+    "brand colours and IBM Plex faces"
+  ],
+  "cut_or_merged": [
+    "index reflowed into two columns balanced by height",
+    "archive codes as a right-aligned [code] slot",
+    "draft's versions table cut, facts moved into page captions",
+    "'free and who pays' beat merged into the ending"
+  ],
+  "brand_art": {
+    "opening": "logo + blank stamp",
+    "peak": "stamp as axis of the archive's own data",
+    "ending": "filled stamp, two real stamped PDF pages just before, logo in footer"
+  },
   "pictures": [
-    {"file": "after6/assets/arxiv-logo.svg", "how": "real", "prompt": ""},
-    {"file": "after6/assets/page-0704.0001v2-01.png", "how": "real", "prompt": "first page of arxiv.org/pdf/0704.0001 rendered with pdftoppm"},
-    {"file": "after6/assets/page-2612.17330v1-01.png", "how": "real", "prompt": "first page of arxiv.org/pdf/2612.17330 rendered with pdftoppm"},
-    {"file": "inline SVG chart", "how": "drawn in code", "prompt": "425 bars from arxiv.org/stats/get_monthly_submissions"}
+    {
+      "file": "after6/assets/arxiv-logo.svg",
+      "how": "real",
+      "prompt": ""
+    },
+    {
+      "file": "after6/assets/page-0704.0001v2-01.png",
+      "how": "real",
+      "prompt": "first page of arxiv.org/pdf/0704.0001 rendered with pdftoppm"
+    },
+    {
+      "file": "after6/assets/page-2612.17330v1-01.png",
+      "how": "real",
+      "prompt": "first page of arxiv.org/pdf/2612.17330 rendered with pdftoppm"
+    },
+    {
+      "file": "inline SVG chart",
+      "how": "drawn in code",
+      "prompt": "425 bars from arxiv.org/stats/get_monthly_submissions"
+    }
   ],
   "derived_figures": [],
-  "critic": {"word": "", "changes": ["", "", ""], "what_i_did": ["", "", ""]},
+  "critic": {
+    "word": "composed",
+    "changes": [
+      "Put the stamp on the first screen at figure weight (fill the blank with a real fact; horizontal on phone; fix clipped placeholder)",
+      "Rebalance the directory: flow groups by height, drop rotated gutter labels, codes in a fixed right-aligned slot, buttons as text links",
+      "Merge frames 5 and 6 into the ending: drop the versions table, captions carry versions, fold 'Free to read' into the ending"
+    ],
+    "what_i_did": [
+      "Opening stamp now two lines at ending size with solid red empty boxes and 'given at 20:00 ET'; horizontal above search on phone; placeholder 'Search arXiv'. Declined filling the blank with 17,347 as 'next number': arXiv says the id cannot be known in advance and submissions are not ids",
+      "Done as asked; also restored the '(see detailed description)' links the draft had lost",
+      "Done as asked; one bold headline fewer in the run"
+    ]
+  },
   "skills_invoked": [
-    {"skill": "design-soul", "section": "material.md: Finding the material, Keep, True", "used_for": "ten facts, native object, keep list"},
-    {"skill": "design-soul", "section": "idea.md: What an idea is, Finding it, Tests on paper, The rules, This skill's own habits", "used_for": "three candidates, rules, sameness"},
-    {"skill": "design-soul", "section": "score.md section 2 (turn, peak, ending)", "used_for": "choosing direction-turn and fullest-screen peak"},
-    {"skill": "design-soul", "section": "scripts/look.js", "used_for": "sketch, draft and before captures"},
-    {"skill": "cro-methodology", "section": "Quick Diagnostic ONE-action row", "used_for": "one action = search"},
-    {"skill": "obviously-awesome", "section": "Step 1 Competitive Alternatives", "used_for": "villain: journal queue"},
-    {"skill": "storybrand-messaging", "section": "2. Has a Problem", "used_for": "internal line"},
-    {"skill": "hallmark", "section": "The Floor + sloplint", "used_for": "tokens, focus, overflow, reduced motion; lint run to find and to confirm"}
+    {
+      "skill": "design-soul",
+      "section": "material.md: Finding the material, Keep, True",
+      "used_for": "ten facts, native object, keep list"
+    },
+    {
+      "skill": "design-soul",
+      "section": "idea.md: What an idea is, Finding it, Tests on paper, The rules, This skill's own habits",
+      "used_for": "three candidates, rules, sameness"
+    },
+    {
+      "skill": "design-soul",
+      "section": "score.md section 2 (turn, peak, ending)",
+      "used_for": "choosing direction-turn and fullest-screen peak"
+    },
+    {
+      "skill": "design-soul",
+      "section": "scripts/look.js",
+      "used_for": "sketch, draft and before captures"
+    },
+    {
+      "skill": "cro-methodology",
+      "section": "Quick Diagnostic ONE-action row",
+      "used_for": "one action = search"
+    },
+    {
+      "skill": "obviously-awesome",
+      "section": "Step 1 Competitive Alternatives",
+      "used_for": "villain: journal queue"
+    },
+    {
+      "skill": "storybrand-messaging",
+      "section": "2. Has a Problem",
+      "used_for": "internal line"
+    },
+    {
+      "skill": "hallmark",
+      "section": "The Floor + sloplint",
+      "used_for": "tokens, focus, overflow, reduced motion; lint run to find and to confirm"
+    },
+    {
+      "skill": "ultimate-design",
+      "section": "references/process.md: packet, revising, finish list",
+      "used_for": "critique packet, one revision, finish"
+    }
   ],
   "overrides": [
     "Hallmark word budget (FAIL 58) and measure (REFLEX 25): the subject index is kept list content, per skills-map",
     "Hallmark REFLEX 82 'counting device': the bars are the archive's own monthly counts and are the peak",
     "Hallmark REFLEX 64 mono labels: IBM Plex Mono is arXiv's face for identifiers",
     "Hallmark 'one act of invention'/dealt theme: not used; custom route with the brief as direction",
-    "list-pages rule 1: old first screen showed ~150 links; new shows ~90 plus the working search"
+    "list-pages rule 1: old first screen showed ~150 links; new shows ~90 plus the working search",
+    "Critic's suggestion to show 17,347 as the next identifier: declined under the True list (honesty outranks the critic)"
   ],
-  "not_checked": ["screen reader", "trademark acceptability of logo in a third-party concept", "final critic"],
+  "not_checked": [
+    "screen reader",
+    "real-device phone",
+    "trademark acceptability of logo in a third-party concept"
+  ],
   "skill_notes": {
-    "helped": ["'native object' + 'can it change state' led straight to the PDF margin stamp, which no rival has", "list-pages.md kept the index at density instead of posterising the first screen", "choose by the middle frame: the bar-chart idea died at the index frame and survived as the peak", "sameness check made me justify the left-edge line from the subject"],
-    "unclear_or_missing": ["material.md 'True' says a changing number carries its date on the page; Always rule 5 forbids 'read on' notes; honesty.md resolves it only at step 8 reading - should be stated at step 1", "list page + story mixture: which plan governs the beat table is left to judgement", "how 'decisive state' applies when the object is a label rather than a verdict"],
-    "ignored": ["six-sentence story (list plan used in its place, as list-pages says)", "a silent beat (optional)"],
-    "conflicts": ["Hallmark middot ban vs arXiv's own 'new, recent, search' punctuation (kept commas, no conflict in the end)", "Hallmark 80-words-a-screen vs list density", "arXiv brand guide forbids logo use outside acknowledgement vs trial brief's 'use the real logo'"],
+    "helped": [
+      "'native object' + 'can it change state' led straight to the PDF margin stamp, which no rival has",
+      "list-pages.md kept the index at density instead of posterising the first screen",
+      "choose by the middle frame: the bar-chart idea died at the index frame and survived as the peak",
+      "sameness check made me justify the left-edge line from the subject",
+      "The critic-only-sees-pixels rule caught what I could not: a faint first-screen stamp and a dead column I had read as fine"
+    ],
+    "unclear_or_missing": [
+      "material.md 'True' says a changing number carries its date on the page; Always rule 5 forbids 'read on' notes; honesty.md resolves it only at step 8 reading - should be stated at step 1",
+      "list page + story mixture: which plan governs the beat table is left to judgement",
+      "how 'decisive state' applies when the object is a label rather than a verdict",
+      "process.md says 'the critic wins' on placement but the critic can ask for facts that are false; honesty.md covers it, but the revising rules should say so in the same place"
+    ],
+    "ignored": [
+      "six-sentence story (list plan used in its place, as list-pages says)",
+      "a silent beat (optional)"
+    ],
+    "conflicts": [
+      "Hallmark middot ban vs arXiv's own 'new, recent, search' punctuation (kept commas, no conflict in the end)",
+      "Hallmark 80-words-a-screen vs list density",
+      "arXiv brand guide forbids logo use outside acknowledgement vs trial brief's 'use the real logo'"
+    ],
     "cost": "Reading four skills' named sections before any making; the Hallmark lint produced mostly token-literal nits and list-content false positives for the effort"
   }
 }
