@@ -31,3 +31,13 @@ Smaller: legend swatch now cyan; makes list uses the 51 real logo files. Decline
 **Derived figures.** None on the page. "Months upfront" (12, or 9 for the Mazda 6E) is from each deal's own offer code (`p-12-60-5000-n`) and matches initial ÷ monthly (£4,087 ÷ £341 = 11.99; £2,405 ÷ £267 = 9.0).
 
 **Skills, overrides, not checked:** see `../summary6.json`.
+
+**Finish list (after revision).**
+- True: every figure is from the captured page, its hero art, the classic site or a deal URL; no invented price, quote or rating. No generated pictures; no redrawn logo.
+- Kept: every old first-screen control is present (nav, phone, WhatsApp, car/van, personal/business, make, model, body, budget, Get deals, prev/next, Feefo). Legal text whole. Brand art at opening (Ling at the wheel, logo truck), peak (real cars), ending (paisley; the cartoon only in the header logo after the Electric card was removed).
+- Four measures: the ticket appears three times (Ling's deal, twelve on one ruler, your own); the first and last frames are the same composition and weight; the internal-problem line is on the page.
+- Written for the visitor: the search found only the required footer line.
+- Phone at 390: one-row header with a working menu; hero ticket on the first screen; no sideways overflow.
+- Usable: focus rings on every control; reduced motion stops the bar growth; with scripting off the page is whole (first hero deal shown, no broken images).
+- Whole: renders from `after6/` with no missing files; fonts are Jost and Lilita One from Google Fonts.
+- Hallmark lint, after revision: remaining FAILs are brand-asset findings (uppercase ticket lettering, owner's emoji and sentences), the word count on the FAQ/makes section, the brand's cyan toggle, and contrast on outlined yellow lettering that the lint cannot read.
