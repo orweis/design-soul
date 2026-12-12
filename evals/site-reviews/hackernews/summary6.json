@@ -1,14 +1,14 @@
 {
  "slug": "hackernews",
  "kind": "list",
- "status": "draft, critique packet ready",
+ "status": "final",
  "idea": "Stories rise by votes and sink with time -> the front page also draws itself as a field of points against age; every ▲ opens its story.",
  "native_object": "the row with its ▲ (rank, ▲, title, site, points by user, age, comments)",
  "signature": {
   "object": "the front-page field: every story on pages 1-2 as a ▲ at (age, points), log axes; filled = front page, hollow = 31-60, orange = next to read",
   "opening": "first screen right column beside rows 1-19: 1-30 lit, #1 orange, under 'How are stories ranked?' and the FAQ's answer",
   "decisive": "peak on orange ground (the one rule break): the FAQ's 'Why is A ranked below B even though A has more points and is newer?' with today's real A (#38, 477 pts, 21h) and B (#27, 327 pts, 1 day) joined in a zoomed field; answer 'You can't derive rank from votes and time alone.'",
-  "answered": "ending repeats the first screen's composition: rows 31-47 left, field right with 31-60 lit, 1-30 hollow, #31 orange, filled More beneath"
+  "answered": "ending repeats the first screen's composition: rows 31-60 left, sticky field right with 31-60 lit, 1-30 hollow ('already above'), #31 orange, filled More beneath"
  },
  "one_action": "read the next story (orange ▲/row); at the ending, More (page 2)",
  "old_exits": 160,
@@ -32,12 +32,7 @@
   },
   {
    "objection": "Is it all news?",
-   "counter": "Show HN rows marked in a small field; 'something you've made that other people can play with'",
-   "proof_rung": 6
-  },
-  {
-   "objection": "Is the discussion worth it?",
-   "counter": "guidelines: 'Be kind. Don't be snarky. Converse curiously; don't cross-examine.'",
+   "counter": "merged side note 'Not only votes': Show HN ▲s marked hollow orange in one small field; 'something you've made that other people can play with'",
    "proof_rung": 6
   },
   {
@@ -64,8 +59,9 @@
   "FAQ voice"
  ],
  "cut_or_merged": [
-  "nothing cut",
-  "added: margin notes in FAQ voice at rows 18, 22, 27; peak band; preview of rows 31-47 with the answered field"
+  "nothing from the old page cut",
+  "added: one merged side note ('Not only votes': Show HN + #23 second chance + YC independence); the peak band; rows 31-60 with the answered field",
+  "revision: merged two small charts into one, removed the guidelines note (link stays in footer), replaced the phone menu with a scrolling nav row in the one-row header"
  ],
  "brand_art": {
   "opening": "Y logo + orange bar; field with orange ▲ for #1",
@@ -90,16 +86,16 @@
   "A/B pair = scripted search of pages 1-2 for A.rank > B.rank, A.points > B.points, A.age < B.age, both with timestamps consistent with displayed age"
  ],
  "critic": {
-  "word": "",
+  "word": "composed",
   "changes": [
-   "",
-   "",
-   ""
+   "Raise the first screen: fill the right-column hole, make the orange #1 survive the squint, thin the phone chart so story #1 is on the first phone screen",
+   "Make frame 4 honest (list 31-60 or retitle), fix the 10/9 label collision, draw A hollow and B filled and mark the pair by size",
+   "Drop the ruled sidebar boxes, merge the two small charts into one, remove the guidelines note, even out the row gaps"
   ],
   "what_i_did": [
-   "",
-   "",
-   ""
+   "Right column made one flow (chart, #8 line, A/B teaser link, internal line, merged note), no hole; #1 ▲ drawn 2x with bold 14px label; phone chart cut to a 104px band, #1 now at y≈230; phone menu replaced by a scrolling nav row inside the one-row header",
+   "Ending lists all thirty (31-60) with a sticky chart column; colliding labels flip side; A drawn as a large hollow △, B as a large filled ▲, labels outlined; A/B indents fixed",
+   "Rules removed; one note 'Not only votes' with one small field (Show HN hollow orange, #23 solid orange) and a key; guidelines note removed; rows taken out of the note-stretched grid so the only extra gaps are after each ten"
   ]
  },
  "skills_invoked": [
@@ -177,7 +173,9 @@
   "whether #23 (3 points) is actually a second-chance pool item; the page does not say it is",
   "screen-reader pass",
   "keyboard tab order through ~60 SVG links per field",
-  "scripting-off rendering tested only by reasoning (no JS-dependent content)",
+  "Hallmark lint not rerun after the revision (brief allows two runs; both were on the draft)",
+  "scripting-off tested on desktop only",
+  "phone logo tap target 20px",
   "the live page changes by the minute; the concept is a frozen snapshot of 12 Dec 2026 18:51 UTC",
   "before/squint and before/strip were captured from the live site a day after the original before captures"
  ],
@@ -187,14 +185,16 @@
    "'Choose by the middle frame' killed the timeline candidate quickly (rank order lost)",
    "The proof ladder's rung 6/7 (the organisation's own strongest sentence; candour) gave the peak: HN's own FAQ question answered with live data",
    "'Make it concrete: draw to scale from the True list' pushed the field to real points/ages and a real A/B pair, not an illustrative one",
-   "Ending = first-screen composition answered gave a clear, buildable last frame"
+   "Ending = first-screen composition answered gave a clear, buildable last frame",
+   "process.md's rule to take the critic's changes first-screen-first and to compare strips made the revision structural (right column re-flowed, frame 4 completed) instead of cosmetic"
   ],
   "unclear_or_missing": [
    "list-pages' table hands over the idea for a ranked feed, while core.md says 'if one fits your subject, do not take it'; unclear whether the table counts as an example",
    "The one action on a list page is fuzzy: 'what visitors came to do' (read) has no single filled control; I chose 'next to read' + More",
    "No guidance on a live, changing dataset frozen into a static concept (snapshot time on the page or not)",
    "The skill says ultimate-design/brief.md; the trial uses ultimate-6/ (fine, but the path appears in several places)",
-   "fresh-eyes/process packet asks for before squint/strip that the before/ folder does not contain"
+   "fresh-eyes/process packet asks for before squint/strip that the before/ folder does not contain",
+   "list-pages.md says the first phone screen shows the signature object, but gives no size limit; my draft's 230px chart pushed story #1 off the phone fold, and the critic caught it"
   ],
   "ignored": [
    "Hallmark section/word budgets and its 'one idea per screen ~80 words' (list page)",
@@ -205,7 +205,8 @@
    "Design Soul material.md (date on page for changing numbers) vs Always rule 5 (no 'read on' notes); honesty.md settles it",
    "Hallmark contrast floor vs the brand grey #828282",
    "Hallmark 'never a dash' vs owners' titles",
-   "core.md 'cut to dark is worn' vs needing a ground change at the peak: resolved with the brand's orange"
+   "core.md 'cut to dark is worn' vs needing a ground change at the peak: resolved with the brand's orange",
+   "Always rule 7 / space.md (a one-row phone header with a menu) vs keeping HN's always-visible nav, which the critic counted as a loss; resolved with a sideways-scrolling nav row inside the one row, which space.md allows"
   ],
   "cost": "Reading the chain of named sections across five skill sets cost the most for the least; the Wondel.ai sections changed almost nothing on a list page (the O/CO table and villain were answerable in minutes from HN's FAQ). The two lint runs produced mostly brand-asset false positives. Sketches were cheap and useful."
  }

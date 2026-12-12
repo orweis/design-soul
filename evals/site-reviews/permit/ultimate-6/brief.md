@@ -133,5 +133,12 @@ Reference blocks — carried: customers' marks (row on the fold), badges (in tru
 7. Art: gate (opening), magnifier/delegation (peak), portal sunrise (ending), fire (problem).
 8. Unlike a rival's page made by this skill: a rival's verdict panel would show its own graph or file; this one is Permit's own published example (Dana's invoice), its delegation rule ("revoke the human"), its four enforcement points and its Akita world.
 
+## Revision (after the critic: "composed")
+Plan changes made before the page:
+- Opening state is now *answered for Dana* (allow, with the published reason), not pending; the question outweighs the Akita (text column 1.45fr, larger question); on the phone the question comes first and the Akita follows on the same screen.
+- Peak: the event ("Then Dana's access is revoked.") now sits above the four checkpoints, each shown as struck "allow" -> "deny"; Deny pulled up under them.
+- Ending is the last section: the teams row is cut and folded into one sentence in section 3.
+- Trust: logo wall unboxed; problem section: brand fire painting kept (brand art) but reduced so the code pair is the figure.
+
 ## Status
-draft, critique packet ready
+final
