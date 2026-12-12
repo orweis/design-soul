@@ -69,12 +69,12 @@ h1, h2, h3 { overflow-wrap: break-word; min-width: 0; margin: 0; text-wrap: bala
 .rule > .tick:nth-child(6) span { left: auto; right: 0; transform: none; }
 
 /* opening line: No. 1 alone, the newest ten at the far end */
-.line--open { height: 230px; margin-top: 24px; }
+.line--open { height: 262px; margin-top: 8px; }
 .book--one { position: absolute; left: 0; bottom: 30px; display: flex; align-items: flex-end; gap: 16px; text-decoration: none; color: var(--ink); }
 .book--one img { width: var(--cover-open); box-shadow: 0 0 0 3px var(--gold); }
 .book--one .cap { font: 400 15px/1.4 var(--book); padding-bottom: 4px; }
 .book--one .cap b { display: block; font: 700 28px/1.1 var(--book); color: var(--gold); }
-.fan { position: absolute; right: 0; bottom: 30px; width: 660px; }
+.fan { position: absolute; right: 0; bottom: 30px; width: 760px; }
 .fan-row { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; }
 .fanbook { display: block; transition: transform .2s ease; }
 .fanbook img { width: 100%; box-shadow: 0 2px 6px var(--shadow-soft); }
@@ -82,7 +82,7 @@ h1, h2, h3 { overflow-wrap: break-word; min-width: 0; margin: 0; text-wrap: bala
 .fanbook:hover, .fanbook:focus-visible { transform: translateY(-8px); }
 .fan-lead { display: block; width: 100%; height: 44px; margin-top: 8px; }
 .fan-lead line { stroke: var(--ink-soft); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.fan-cap { position: absolute; right: 676px; bottom: 112px; margin: 0; font-size: 15px; line-height: 1.5; text-align: right; }
+.fan-cap { position: absolute; right: 0; bottom: 206px; margin: 0; font-size: 15px; line-height: 1.5; text-align: right; }
 
 /* line draws in, once, from No. 1 */
 @media (prefers-reduced-motion: no-preference) {
@@ -254,8 +254,8 @@ blockquote footer { margin-top: 12px; font-size: 16px; color: var(--ink-soft); }
   .fan-row { gap: 3px; }
   .fan-lead { height: 24px; }
   .line--open { height: 176px; }
-  .fan-cap { right: 0; left: auto; bottom: 112px; text-align: right; font-size: 13px; max-width: calc(100% - var(--cover-open) - 16px); }
-  .fan-cap br { display: none; }
+  .fan-cap { right: 0; left: auto; bottom: 112px; top: auto; text-align: right; font-size: 13px; max-width: calc(100% - var(--cover-open) - 16px); }
+
   .tick span { font-size: 11px; }
   .one { padding: 56px 0; }
   .one-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }

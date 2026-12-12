@@ -9,12 +9,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Lilita+One&display=swap" rel="stylesheet">
 <style>
-/* hallmark · theme: custom · idea: "each Ling deal is a price with three bars, so every deal is drawn as that ticket, bars to one scale" · vibe: "loud paisley, Ling's ticket, honest bars" · brand: LINGsCARS (captured 9 Dec 2026) · posture: ledge · nav: brand's own header · footer: brand's own paisley footer */
-/* critique: the brand's yellow outlined capitals on the tickets are the brand's own lettering (hero art); kept as the one display. */
-/* waivers: 67 the ticket's yellow capitals copy the brand's hero art; 3 the three doors are the brand's three category cards, kept */
+/* Hallmark · theme: custom · idea: "each Ling deal is a price with three bars, so every deal is drawn as that ticket, bars to one scale" · vibe: "loud paisley, Ling's ticket, honest bars" · brand: LINGsCARS (captured 9 Dec 2026) · posture: full-palette · hero: ledge · nav: the brand's own header, logo left, six links, phone right · footer: the brand's own paisley footer with legal text whole */
+/* critique: the yellow outlined capitals are the brand's own hero lettering, kept as the one display; uppercase there is the brand's */
+/* Hallmark · waive 67 · .tk, .ticket__bars label, .ticket__price small · uppercase ticket lettering copies the brand's own hero art */
+/* Hallmark · waive 30a · door copy ⚡ ⏩ · emoji are the owner's own words on the current site, kept verbatim */
+/* Hallmark · waive 19 · No call centres. No sales robots. · the owner's own sentences, kept verbatim */
 :root{
-  --blue:#0505fc; --blue-deep:#0303b8; --magenta:#cf1c97; --magenta-deep:#a5127a; --cyan:#00b2e3; --teal:#0a8db3;
-  --yellow:#ffd200; --grey:#eeeeee; --paper:#fffffe; --ink:#0505fc; --black:#101014; --line:#d4d4e4; --muted:#4a4ab8;
+  --blue:#0505fc; --blue-deep:#0303b8; --magenta:#cf1c97; --magenta-deep:#a5127a; --cyan:#00b2e3; --teal:#06708f;
+  --yellow:#ffd200; --grey:#eeeeee; --paper:#fffffe; --ink:#0505fc; --black:#101014; --line:#8a8ac8; --muted:#4a4ab8;
   --on-dark:#fffffe;
   --font-body:"Jost","sofia-pro",system-ui,sans-serif; --font-ticket:"Lilita One","Jost",sans-serif;
   --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px; --space-7:48px; --space-8:72px; --space-9:112px; --space-10:160px;
@@ -26,7 +28,9 @@ html{scroll-behavior:auto}
 body{margin:0;font-family:var(--font-body);font-weight:400;color:var(--ink);background:var(--grey);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
-a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible+label{outline:3px solid var(--yellow);outline-offset:3px;box-shadow:0 0 0 6px var(--black)}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible+label{outline:3px solid var(--black);outline-offset:3px;box-shadow:0 0 0 6px var(--yellow)}
+.board :focus-visible,.paisley :focus-visible,.foot :focus-visible{outline-color:var(--yellow);box-shadow:0 0 0 6px var(--black)}
+h1,h2,h3,.tk{text-wrap:balance}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--space-7)}
 .skip{position:absolute;left:var(--space-4);top:-60px;background:var(--yellow);color:var(--black);padding:var(--space-2) var(--space-4);z-index:20}
@@ -40,7 +44,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,
 .top__in{display:flex;align-items:center;gap:var(--space-6);height:100px}
 .top__logo img{width:290px}
 .nav{display:flex;gap:var(--space-5);font-weight:400;font-size:17px}
-.nav a{text-decoration:none;color:var(--black)}
+.nav a{text-decoration:none;color:var(--black);white-space:nowrap}
 .nav a:hover{color:var(--magenta)}
 .top__call{margin-left:auto;text-align:right;line-height:1.3}
 .top__call a{text-decoration:none;color:var(--black)}
@@ -52,12 +56,12 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,
 .open{padding:var(--space-6) 0 var(--space-6)}
 .open__grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:var(--space-6);align-items:start}
 .show{position:relative}
-.slides{list-style:none;margin:0;padding:0;position:relative;aspect-ratio:16/9}
-.slide{position:absolute;inset:0;opacity:0;visibility:hidden}
-.slide.is-on{opacity:1;visibility:visible}
+.slides{list-style:none;margin:0;padding:0;aspect-ratio:16/9}
+.slide{display:none}
+.slide.is-on{display:block}
 .slide img{width:100%;height:100%;object-fit:contain}
-.show__btn{position:absolute;top:44%;width:48px;height:48px;border-radius:50%;border:0;background:var(--paper);color:var(--teal);font:600 24px/1 var(--font-body);cursor:pointer;display:none}
-.js .show__btn{display:block}
+.show__btn{position:absolute;top:40%;width:48px;height:48px;border-radius:50%;border:0;place-items:center;background:var(--paper);color:var(--teal);font:600 24px/1 var(--font-body);cursor:pointer;display:none}
+.js .show__btn{display:grid}
 .show__btn--prev{left:-8px}.show__btn--next{right:-8px}
 .open__foot{display:flex;align-items:center;gap:var(--space-5);margin-top:var(--space-3)}
 .open h1{margin:0;font-size:22px;font-weight:600;color:var(--on-dark);background:var(--blue);padding:var(--space-2) var(--space-4);border-radius:6px}
@@ -78,6 +82,8 @@ input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
 .finder select,.ticket select{appearance:none;-webkit-appearance:none;width:100%;font:400 17px var(--font-body);color:var(--magenta);background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0h12L6 8z' fill='%23cf1c97'/%3E%3C/svg%3E") right 20px center no-repeat;border:1px solid var(--line);border-radius:var(--radius-pill);padding:var(--space-3) var(--space-5);cursor:pointer}
 .act{font:500 20px var(--font-body);color:var(--on-dark);background:var(--magenta);border:0;border-radius:var(--radius-pill);padding:var(--space-3) var(--space-6);cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
 .act:hover{background:var(--magenta-deep)}
+.act:active,.sort button:active,.show__btn:active{transform:translateY(1px)}
+button:disabled,select:disabled{opacity:.55;cursor:not-allowed}
 .finder .act{margin-top:var(--space-2);width:100%}
 
 /* ===== bars: the shape everything is built from ===== */
@@ -150,13 +156,13 @@ input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
 .deal__spec{font-size:12.5px;line-height:1.3;min-height:50px;opacity:.92}
 .deal__price{font-size:13px;margin-top:var(--space-1)}
 .deal__price b{font:40px/1 var(--font-ticket);color:var(--yellow);-webkit-text-stroke:1.5px var(--black);paint-order:stroke fill;display:block}
-.deal__car{margin:var(--space-2) 0 calc(var(--space-6) * -1);position:relative;z-index:2;width:100%}
+.deal__car{margin:var(--space-2) 0 var(--space-2);width:100%}
 .deal .tbars{--bars-h:200px;border-bottom-color:var(--yellow)}
 .deal .tbar.is-contract,.deal .tbar.is-miles{background:var(--magenta)}
-.deal .tbar.is-upfront{background:var(--cyan)}
+.deal .tbar.is-upfront{background:var(--cyan);color:var(--black)}
 .deal .tbar__v{font-size:19px}
 .deal .tbar__k{font-size:11px}
-.deal .tbar{min-height:44px;padding-top:6px}
+.deal .tbar{min-height:44px;padding-top:var(--space-2)}
 .deal__tag{position:absolute;top:-30px;left:0;background:var(--cyan);color:var(--black);font-size:13px;font-weight:600;padding:2px var(--space-2);border-radius:4px}
 .deal__a:hover .deal__name{color:var(--paper)}
 .ruler{margin-top:var(--space-6);display:flex;flex-wrap:wrap;gap:var(--space-5);font-size:15px;align-items:center}
@@ -220,8 +226,8 @@ input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
 .foot a{color:var(--on-dark);text-decoration:none}.foot a:hover{text-decoration:underline}
 .foot__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-6);background:color-mix(in srgb,var(--black) 78%,transparent);padding:var(--space-6);border-radius:6px}
 .foot h2{font-size:18px;margin:0 0 var(--space-3);font-weight:600}
-.foot ul{list-style:none;margin:0;padding:0;line-height:1.9;font-size:15px;font-weight:300}
-.foot__legal{background:color-mix(in srgb,var(--black) 78%,transparent);padding:var(--space-5) var(--space-6);border-radius:6px;margin-top:var(--space-4);font-size:13px;line-height:1.6;font-weight:300}
+.foot ul{list-style:none;margin:0;padding:0;line-height:1.9;font-size:15px}
+.foot__legal{font-weight:400;background:color-mix(in srgb,var(--black) 78%,transparent);padding:var(--space-5) var(--space-6);border-radius:6px;margin-top:var(--space-4);font-size:13px;line-height:1.6}
 .foot__legal p{margin:0 0 var(--space-3);max-width:none}
 .foot__badges{display:flex;gap:var(--space-5);align-items:center;margin-top:var(--space-3)}
 .foot__badges img{width:120px;background:var(--paper);border-radius:4px;padding:var(--space-1)}
@@ -236,7 +242,7 @@ input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
   .menu summary::-webkit-details-marker{display:none}
   .menu[open] .menu__list{display:grid}
   .menu__list{position:absolute;right:0;top:calc(100% + 8px);background:var(--paper);border:2px solid var(--black);border-radius:6px;padding:var(--space-3);min-width:220px;gap:var(--space-1);z-index:10}
-  .menu__list a{padding:var(--space-2);text-decoration:none;color:var(--black)}
+  .menu__list a{padding:var(--space-2);text-decoration:none;color:var(--black);white-space:nowrap}
   .open__grid,.yours__grid{grid-template-columns:minmax(0,1fr)}
   .deals{grid-template-columns:repeat(3,minmax(0,1fr))}
   .ling__grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -316,7 +322,7 @@ input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
         <a href="https://customer.lingscars.com/lingo">Your Account</a>
         <a href="https://www.lingscars.com/contact/">Contact Us</a>
         <a href="https://wa.me/447457406295">Chat to us on WhatsApp</a>
-        <a href="#deals">This week's deals</a>
+        <a href="#deals">This week’s deals</a>
         <a href="#faq">Questions</a>
       </nav>
     </details>
@@ -325,12 +331,12 @@ input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
 
 <main>
 <!-- 1. Once: Ling's ticket, and the finder -->
-<section class="open paisley" aria-label="Ling's deals">
+<section class="open paisley" aria-label="Ling’s deals">
   <div class="wrap open__grid">
     <div class="show" data-show>
       <ul class="slides"><li class="slide is-on" data-n="0"><a href="https://www.lingscars.com/mazda-car-lease-deals/personal/6e/hatchback-190kw-takumi-plus-78kwh-5dr-auto/?financeType=Personal+Contract+Hire&amp;initialRental=9&amp;contractLength=24&amp;annualMileage=8000&amp;includeMaintenance=false"><img src="assets/hero4.png" alt="Mazda 6E 190kW Takumi Plus 78kWh 5dr Auto: £280 a month inc VAT, 24 month contract, 9 months upfront, 8000 miles a year. Business price £233 + VAT." width="1600" height="900" fetchpriority=high></a></li><li class="slide" data-n="1"><a href="https://www.lingscars.com/abarth-car-lease-deals/personal/500/convertible-114kw-turismo-42-2kwh-2dr-auto/?financeType=Personal+Contract+Hire&amp;initialRental=9&amp;contractLength=24&amp;annualMileage=8000&amp;includeMaintenance=false"><img src="assets/hero1.png" alt="Abarth 500e 114kW Turismo 42.2kWh 2dr Automatic: £264 a month inc VAT, 24 month contract, 9 months upfront, 8000 miles a year. Business price £220 + VAT." width="1600" height="900" loading=lazy></a></li><li class="slide" data-n="2"><a href="https://www.lingscars.com/byd-car-lease-deals/personal/dolphin-g/hatchback-1-5-dm-i-212-boost-5dr-auto/?tags=dealer+stock&amp;financeType=Personal+Contract+Hire&amp;initialRental=9&amp;contractLength=36&amp;annualMileage=8000&amp;includeMaintenance=false"><img src="assets/hero2.png" alt="BYD Dolphin G 1.5 PHEV DM-i 212 Boost 5dr Automatic: £222 a month inc VAT, 36 month contract, 9 months upfront, 8000 miles a year. Business price £185 + VAT. In stock now." width="1600" height="900" loading=lazy></a></li><li class="slide" data-n="3"><a href="https://www.lingscars.com/leapmotor-car-lease-deals/personal/b10/suv-160kw-70kwh-5dr-auto/?financeType=Personal+Contract+Hire&amp;initialRental=9&amp;contractLength=24&amp;annualMileage=8000&amp;includeMaintenance=false"><img src="assets/hero3.png" alt="LEAPMOTOR B10 160kW 70kWh 5dr Automatic: £237 a month inc VAT, 24 month contract, 9 months upfront, 8000 miles a year. Business price £193 + VAT." width="1600" height="900" loading=lazy></a></li></ul>
-      <button class="show__btn show__btn--prev" type="button" aria-label="Previous deal" data-prev>&#8249;</button>
-      <button class="show__btn show__btn--next" type="button" aria-label="Next deal" data-next>&#8250;</button>
+      <button class="show__btn show__btn--prev" type="button" aria-label="Previous deal" data-prev><svg width="14" height="22" viewBox="0 0 14 22" aria-hidden="true"><path d="M11 2 3 11l8 9" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
+      <button class="show__btn show__btn--next" type="button" aria-label="Next deal" data-next><svg width="14" height="22" viewBox="0 0 14 22" aria-hidden="true"><path d="M3 2l8 9-8 9" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
       <div class="open__foot">
         <h1>UK car leasing deals from Newcastle</h1>
         <span class="open__count" aria-live="polite" data-count>Deal 1 of 4</span>
@@ -357,13 +363,13 @@ input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
 <section class="day" aria-labelledby="day-h">
   <div class="wrap day__grid">
     <div>
-      <h2 class="day__line" id="day-h">Life's too short for pushy salespeople and boring car buying.</h2>
+      <h2 class="day__line" id="day-h">Life’s too short for pushy salespeople and boring car buying.</h2>
       <p class="day__lede">No call centres. No sales robots. Pick a door, and every deal behind it shows the whole ticket: the price, the contract, what you pay upfront and the miles.</p>
     </div>
     <ul class="doors">
       <li class="door door--e"><a href="https://www.lingscars.com/leasing/electric/"><img src="assets/art-electric.png" alt="Ling's electric deals: cartoon Ling on her rocket truck" width="1040" height="586" loading="lazy"><span class="door__t"><span>Switch to electric car leasing and enjoy zero emissions, lower costs, and instant power! ⚡</span><span class="door__go">Electric deals</span></span></a></li>
       <li class="door door--s"><a href="https://www.lingscars.com/leasing/in-stock/"><img src="assets/art-instock.png" alt="Ling's in stock deals: cartoon Ling on her motorbike" width="1040" height="586" loading="lazy"><span class="door__t"><span>WANNA LEASE FAST? ⏩ Already ordered, factory-confirmed, and just WAITING for you. Most arrive in 4 to 12 weeks.</span><span class="door__go">In-stock deals</span></span></a></li>
-      <li class="door door--o"><a href="https://www.lingscars.com/leasing/special-offers/"><img src="assets/art-special.png" alt="Ling's special offers: cartoon Ling in her tank" width="1040" height="586" loading="lazy"><span class="door__t"><span>We're OBSESSED with bringing you the BEST car lease deals!</span><span class="door__go">Special offers</span></span></a></li>
+      <li class="door door--o"><a href="https://www.lingscars.com/leasing/special-offers/"><img src="assets/art-special.png" alt="Ling's special offers: cartoon Ling in her tank" width="1040" height="586" loading="lazy"><span class="door__t"><span>We’re OBSESSED with bringing you the BEST car lease deals!</span><span class="door__go">Special offers</span></span></a></li>
     </ul>
   </div>
 </section>
@@ -374,9 +380,9 @@ input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
     <div class="ling__photo"><img src="assets/m-ling.png" alt="Ling Valentine, arms folded, with 'I'm Ling' written beside her" width="219" height="253" loading="lazy"></div>
     <div>
       <p class="ling__name tk" id="ling-h">Ling Valentine</p>
-      <blockquote><p style="margin:0">"Unlike most other internet car leasing sites, I publish all my contact information openly! ...so, you know who I am."</p><footer>Ling, founder</footer></blockquote>
+      <blockquote><p style="margin:0">“Unlike most other internet car leasing sites, I publish all my contact information openly! …so, you know who I am.”</p><footer>Ling, founder</footer></blockquote>
       <h2>Real People. No Scripts. No Nonsense.</h2>
-      <p>When you contact us, you'll speak to someone who actually knows what they're talking about. Just friendly people who'll help you find the right car, not the most expensive one.</p>
+      <p>When you contact us, you’ll speak to someone who actually knows what they’re talking about. Just friendly people who’ll help you find the right car, not the most expensive one.</p>
       <ul class="facts">
         <li>Leasing cars since 2005</li>
         <li>Company no. 06178634</li>
@@ -385,7 +391,7 @@ input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
       </ul>
     </div>
     <ol class="tbars reach" aria-label="Ways to reach Ling's team">
-      <li class="tbar is-contract"><span class="tbar__v">Phone</span><a href="tel:01914609444">0191 460 9444</a><span class="tbar__k">Mon–Fri 9am–5:30pm</span></li>
+      <li class="tbar is-contract"><span class="tbar__v">Phone</span><a href="tel:01914609444">0191 460 9444</a><span class="tbar__k">Mon-Fri 9am-5:30pm</span></li>
       <li class="tbar is-upfront"><span class="tbar__v">Chat</span><a href="https://wa.me/447457406295">WhatsApp</a></li>
       <li class="tbar is-miles"><span class="tbar__v">Email</span><a href="mailto:sales@lingscars.com">sales@<wbr>lingscars.com</a></li>
     </ol>
@@ -644,7 +650,7 @@ input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
       <div><h2>Legal &amp; Compliance</h2><ul>
         <li><a href="https://www.lingscars.com/code-of-conduct/">Code of Conduct</a></li><li><a href="https://www.lingscars.com/cookie-policy/">Cookie Policy</a></li><li><a href="https://www.lingscars.com/information-notice/">Information Notice</a></li><li><a href="https://www.lingscars.com/vulnerable-persons-policy/">Vulnerable Persons Policy</a></li><li><a href="https://www.lingscars.com/initial-disclosure-document/">Initial Disclosure Document</a></li><li><a href="https://www.lingscars.com/terms-conditions/">Terms &amp; Conditions</a></li><li><a href="https://www.lingscars.com/treat-customers-fairly/">Treat Customers Fairly</a></li><li><a href="https://www.lingscars.com/complaints-policy/">Complaints Policy</a></li><li><a href="https://www.lingscars.com/privacy-policy/">Privacy Policy</a></li><li><a href="https://www.lingscars.com/commission-disclosure/">Commission Disclosure</a></li></ul></div>
       <div><h2>Quick Links</h2><ul><li><a href="https://www.lingscars.com/car-lease-deals/">All Car leasing Deals</a></li><li><a href="https://www.lingscars.com/van-lease-deals/">All van lease deals</a></li><li><a href="https://museum.lingscars.com/">The classic LINGsCARS site</a></li></ul></div>
-      <div><h2>Information</h2><ul><li><a href="https://www.lingscars.com/about-us/">About Us</a></li><li><a href="https://www.lingscars.com/meet-the-team/">Meet The Team</a></li><li><a href="https://www.lingscars.com/faq">FAQ's</a></li><li><a href="https://www.feefo.com/reviews/lingscars-com-limited">Feefo reviews</a></li><li><a href="https://uk.trustpilot.com/review/lingscars.com">Trustpilot Reviews</a></li></ul></div>
+      <div><h2>Information</h2><ul><li><a href="https://www.lingscars.com/about-us/">About Us</a></li><li><a href="https://www.lingscars.com/meet-the-team/">Meet The Team</a></li><li><a href="https://www.lingscars.com/faq">FAQ’s</a></li><li><a href="https://www.feefo.com/reviews/lingscars-com-limited">Feefo reviews</a></li><li><a href="https://uk.trustpilot.com/review/lingscars.com">Trustpilot Reviews</a></li></ul></div>
     </div>
     <div class="foot__legal">
       <p>LINGsCARS.com Limited is registered in England and Wales under company number: 06178634 [15 Riverside Studios Amethyst Road, Newcastle Business Park, Newcastle Upon Tyne, Tyne And Wear, NE4 7YL] LINGsCARS.com Limited is authorised and regulated by the Financial Conduct Authority, under FCA number: 721481. We act as a credit broker not a lender. We work with a number of carefully selected credit providers who may be able to offer you finance for your purchase. (Written Quotation available upon request). Whichever lender we introduce you to, we will typically receive commission from them (either a fixed fee or a fixed percentage of the amount you borrow) this will not affect the rate you are offered or the amount you will pay back. The lenders we work with could pay commission at different rates. All finance is subject to status and income. Terms and conditions apply. Applicants must be 18 years or over. We are only able to offer finance products from these providers. LINGsCARS.com Limited are registered with the Information Commissioner's Office under registration number: Z1098490</p>

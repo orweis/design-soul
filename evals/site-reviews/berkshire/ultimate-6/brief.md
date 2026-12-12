@@ -7,7 +7,7 @@ Kind of page: **list** (a two-column index of 16 document links), with a short s
 2. Warren E. Buffett died on 1 December 2026, aged 96; Berkshire's release carries a tribute from Greg Abel (dec0126.pdf).
 3. 18 Sept 2026: Buffett became Chairman Emeritus; Howard G. Buffett elected Chairman (news/2026news.html). Greg Abel is CEO.
 4. Shareholder letters online, one a year: Buffett 1977–2024 (48), Abel 2025 (dated 28 Feb 2026). A book holds Buffett's full letters 1965–2024.
-5. Every letter ends with the same table: "Berkshire's Performance vs. the S&P 500", one row per year since 1965, set with dot leaders.
+5. The recent letters (2024, 2025) end with the table "Berkshire's Performance vs. the S&P 500", one row per year since 1965, set with dot leaders.
 6. Compounded annual gain 1965–2025: 19.7% vs 10.5%. Overall gain 1964–2025: 6,099,294% vs 46,061% (2025 letter, p. 20).
 7. Abel, 2025 letter: "At Berkshire's scale, the math of compounding works against us – a reality long understood and best acknowledged plainly."
 8. Abel, tribute: asked how he wished to be remembered, Warren chose "teacher". Abel, 2025 letter: the letters and meetings "are the clearest expression of Warren's – and Berkshire's – commitment to partnership with our shareholders."
