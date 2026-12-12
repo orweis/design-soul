@@ -59,7 +59,23 @@ h1,h2,h3,.tk{text-wrap:balance}
 .slides{list-style:none;margin:0;padding:0;aspect-ratio:16/9}
 .slide{display:none}
 .slide.is-on{display:block}
-.slide img{width:100%;height:100%;object-fit:contain}
+.slide{height:100%}
+.hero{position:relative;height:100%;container-type:inline-size}
+.hero__name{position:absolute;left:3%;top:6%;margin:0;font-size:7cqw}
+.hero__spec{position:absolute;left:3%;top:20%;font:2.3cqw/1.15 var(--font-ticket);color:var(--on-dark);text-transform:uppercase;-webkit-text-stroke:1px var(--black);paint-order:stroke fill;max-width:52%}
+.hero__price{position:absolute;right:3%;top:5%;display:flex;align-items:center;gap:1cqw}
+.hero__price .tk{font-size:8cqw}
+.hero__price small{font:2.6cqw/1.05 var(--font-ticket);color:var(--on-dark);text-transform:uppercase;-webkit-text-stroke:1px var(--black);paint-order:stroke fill}
+.hero__car{position:absolute;left:1%;bottom:9%;width:55%}
+.hero__bars{position:absolute;left:59%;right:3%;top:30%;height:52%;--bars-h:100%}
+.hero__bars .tbars{height:100%;border-bottom-color:var(--yellow)}
+.hero__bars .tbar{min-height:7cqw;padding-top:1cqw}
+.hero__bars .tbar.is-upfront{background:var(--cyan);color:var(--black)}
+.hero__bars .tbar__v{font-size:3.4cqw}
+.hero__bars .tbar__k{font-size:1.6cqw}
+.hero__legend{position:absolute;left:59%;right:3%;top:84%;font-size:1.55cqw;color:var(--on-dark);font-weight:500;text-shadow:0 1px 3px var(--black)}
+.hero__note{position:absolute;left:3%;bottom:2%;font:2.2cqw/1.1 var(--font-ticket);color:var(--on-dark);text-transform:uppercase;-webkit-text-stroke:1px var(--black);paint-order:stroke fill}
+.hero__note a{color:var(--yellow)}
 .show__btn{position:absolute;top:40%;width:48px;height:48px;border-radius:50%;border:0;place-items:center;background:var(--paper);color:var(--teal);font:600 24px/1 var(--font-body);cursor:pointer;display:none}
 .js .show__btn{display:grid}
 .show__btn--prev{left:-8px}.show__btn--next{right:-8px}
@@ -99,7 +115,7 @@ button:disabled,select:disabled{opacity:.55;cursor:not-allowed}
 .day__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-8);align-items:end}
 .day__line{font-size:clamp(36px,4.2vw,60px);line-height:1.08;font-weight:700;margin:0 0 var(--space-5);overflow-wrap:break-word;min-width:0}
 .day__lede{max-width:42ch;margin:0;font-size:19px;color:var(--black)}
-.doors{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4);align-items:end;border-bottom:3px solid var(--black)}
+.doors{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4);align-items:end}
 .door a{display:flex;flex-direction:column;text-decoration:none;border-radius:var(--radius-pill) var(--radius-pill) 0 0;overflow:hidden;height:100%}
 .door img{aspect-ratio:1040/586;object-fit:cover;width:100%}
 .door__t{padding:var(--space-4) var(--space-4) var(--space-5);font-size:15.5px;line-height:1.45;flex:1}
@@ -121,11 +137,11 @@ button:disabled,select:disabled{opacity:.55;cursor:not-allowed}
 .ling blockquote{margin:0 0 var(--space-5);font-size:24px;line-height:1.35;font-weight:500;color:var(--black);max-width:30ch}
 .ling blockquote footer{font-size:17px;color:var(--magenta);margin-top:var(--space-2)}
 .ling p{max-width:52ch;margin:0 0 var(--space-3)}
-.reach{--bars-h:300px}
-.reach .tbar{height:100%;justify-content:flex-start;padding-top:var(--space-4)}
-.reach .tbar a{color:var(--on-dark);text-decoration:none;font-weight:600;font-size:16px;line-height:1.25}
-.reach .tbar a:hover{text-decoration:underline}
-.reach .tbar .tbar__v{font-size:20px;margin-bottom:var(--space-2)}
+.reach{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-6);align-self:center}
+.reach li{display:grid;gap:var(--space-1)}
+.reach__k{font-size:15px;color:var(--black)}
+.reach a{font-size:clamp(24px,2.3vw,34px);font-weight:700;text-decoration:none;color:var(--blue);white-space:nowrap}
+.reach a:hover{color:var(--magenta);text-decoration:underline}
 .facts{list-style:none;margin:var(--space-5) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5);font-size:15px;color:var(--black);align-items:center}
 .facts img{width:110px}
 
@@ -134,12 +150,19 @@ button:disabled,select:disabled{opacity:.55;cursor:not-allowed}
 .path__head{display:flex;align-items:end;gap:var(--space-5);margin-bottom:var(--space-6)}
 .path h2{font-size:clamp(34px,3.6vw,52px);line-height:1.08;margin:0;font-weight:700}
 .path__light{width:60px}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-4);align-items:end;border-bottom:3px solid var(--black)}
-.step{border-radius:var(--radius-pill) var(--radius-pill) 0 0;padding:var(--space-5) var(--space-5) var(--space-5);color:var(--on-dark)}
-.step:nth-child(odd){background:var(--magenta)}.step:nth-child(even){background:var(--blue)}
-.step:nth-child(1){min-height:230px}.step:nth-child(2){min-height:290px}.step:nth-child(3){min-height:350px}.step:nth-child(4){min-height:410px}
-.step__n{font:34px/1 var(--font-ticket);display:block;margin-bottom:var(--space-3);color:var(--yellow);-webkit-text-stroke:1.5px var(--black);paint-order:stroke fill}
-.step p{margin:0;font-size:15.5px;line-height:1.45}
+.route{display:grid;gap:0}
+.route__stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-6)}
+.route__stops p{margin:0;font-size:16px;line-height:1.45;color:var(--black);max-width:30ch}
+.step__n{font:34px/1 var(--font-ticket);display:block;margin-bottom:var(--space-3);color:var(--yellow);-webkit-text-stroke:1.5px var(--black);paint-order:stroke fill;text-transform:uppercase}
+.route__line{display:grid;grid-template-columns:2fr 1fr 1fr;height:14px;margin:var(--space-5) 0 0;border-radius:7px;overflow:hidden}
+.route__line i:nth-child(1){background:var(--magenta)}.route__line i:nth-child(2){background:var(--blue)}.route__line i:nth-child(3){background:var(--cyan)}
+.weeks{margin-left:50%;padding-top:var(--space-4)}
+.weeks__say{margin:0 0 var(--space-3);font-size:18px;color:var(--black)}
+.weeks__say b{color:var(--blue)}
+.weeks__axis{position:relative;height:56px}
+.weeks__span{position:absolute;left:calc(4 / 12 * 100%);right:0;top:0;height:26px;background:var(--cyan);border-radius:var(--bar-r) var(--bar-r) 0 0}
+.weeks__ticks{list-style:none;margin:0;padding:0;position:absolute;left:0;right:0;top:26px;border-top:2px solid var(--black);display:flex;justify-content:space-between;font-size:13px;color:var(--black)}
+.weeks__ticks li{width:0;display:flex;justify-content:center;padding-top:var(--space-1)}
 
 /* ===== peak: the board ===== */
 .board{background:var(--blue);color:var(--on-dark);padding:var(--space-9) 0 var(--space-9)}
@@ -176,7 +199,7 @@ button:disabled,select:disabled{opacity:.55;cursor:not-allowed}
 .print{background:var(--paper);padding:var(--space-9) 0}
 .print__grid{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:var(--space-8)}
 .print h2{font-size:clamp(34px,3.6vw,52px);line-height:1.08;margin:0 0 var(--space-5);font-weight:700}
-.print__bar{background:var(--magenta);color:var(--on-dark);border-radius:var(--radius-pill) var(--radius-pill) 0 0;padding:var(--space-6) var(--space-6) var(--space-5);border-bottom:3px solid var(--black);margin:0 0 var(--space-7)}
+.print__bar{background:var(--magenta);color:var(--on-dark);border-radius:var(--radius-pill);padding:var(--space-6) var(--space-6) var(--space-5);margin:0 0 var(--space-7)}
 .print__bar .tbar__v{display:block;font-size:24px;margin-bottom:var(--space-3);color:var(--yellow);-webkit-text-stroke:1.5px var(--black);paint-order:stroke fill;text-transform:uppercase}
 .print__big{font-size:25px;line-height:1.4;max-width:52ch;margin:0 0 var(--space-3);font-weight:500}
 .print__bar a{color:var(--on-dark);font-weight:600}
@@ -189,7 +212,9 @@ button:disabled,select:disabled{opacity:.55;cursor:not-allowed}
 .faq details p{margin:0 0 var(--space-5) var(--space-5);max-width:62ch;color:var(--black)}
 .makes h3{font-size:24px;margin:0 0 var(--space-2);font-weight:600}
 .makes p{margin:0 0 var(--space-4);color:var(--black)}
-.makes ul{list-style:none;margin:0;padding:0;columns:2;column-gap:var(--space-5);font-size:16px;line-height:1.85}
+.makes .logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-2) var(--space-3)}
+.logos a{display:grid;justify-items:center;gap:2px;font-size:12px;line-height:1.2;text-align:center;padding:var(--space-1) 0}
+.logos img{width:64px;height:40px;object-fit:contain;mix-blend-mode:multiply}
 .makes a{text-decoration:none}.makes a:hover{color:var(--magenta);text-decoration:underline}
 .makes__more{margin-top:var(--space-5);display:grid;gap:var(--space-1)}
 .makes__more a{font-weight:600}
@@ -204,9 +229,10 @@ button:disabled,select:disabled{opacity:.55;cursor:not-allowed}
 .ticket__price .tk{font-size:7.4cqw}
 .ticket__price small{font:2.6cqw/1.05 var(--font-ticket);color:var(--on-dark);text-transform:uppercase;-webkit-text-stroke:1px var(--black);paint-order:stroke fill}
 .ticket__price select{font:600 2cqw var(--font-body);border-radius:var(--radius-pill);border:3px solid var(--black);padding:.8cqw 3.4cqw .8cqw 1.6cqw;background-color:var(--yellow);color:var(--black);background-position:right 1.3cqw center;width:auto}
-.ticket__bars{position:absolute;left:43%;top:37%;width:54%;height:36%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6cqw}
-.ticket__bars>div{border-radius:2.4cqw;padding:1.6cqw 1.2cqw;display:flex;flex-direction:column;gap:1cqw;justify-content:flex-start}
-.ticket__bars>div:nth-child(odd){background:var(--magenta)}.ticket__bars>div:nth-child(2){background:var(--blue)}
+.ticket__bars{position:absolute;left:43%;top:30%;width:54%;height:46%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6cqw;align-items:end}
+.ybar{height:var(--h);min-height:9cqw}
+.ticket__bars>div{border-radius:2.4cqw 2.4cqw 0 0;padding:1.4cqw 1.2cqw;display:flex;flex-direction:column;gap:1cqw;justify-content:flex-start}
+.ticket__bars>div:nth-child(odd){background:var(--magenta)}.ticket__bars>div:nth-child(2){background:var(--cyan)}.ticket__bars>div:nth-child(2) label{color:var(--black)}
 .ticket__bars label{font:2cqw/1.1 var(--font-ticket);color:var(--on-dark);text-transform:uppercase}
 .ticket__bars select{font-size:1.6cqw;padding:.8cqw 2.6cqw .8cqw 1.2cqw;background-position:right 1cqw center}
 .bay{position:absolute;left:5%;top:37%;width:35%;height:42%;border:.5cqw dashed var(--on-dark);border-top:0;display:grid;place-items:center;background:color-mix(in srgb,var(--black) 55%,transparent)}
@@ -218,11 +244,10 @@ button:disabled,select:disabled{opacity:.55;cursor:not-allowed}
 .ticket__kind label{color:var(--on-dark);background:var(--teal);padding:.6cqw 1.6cqw;border-radius:var(--radius-pill);cursor:pointer}
 .ticket__kind input:checked+label{background:var(--paper);color:var(--magenta)}
 .yours form{background:none;padding:0}
-.yours__side{background:var(--paper);border-radius:6px;overflow:hidden}
-.yours__side img{width:100%}
-.yours__side div{padding:var(--space-5)}
-.yours__side p{margin:0 0 var(--space-3);color:var(--black)}
-.yours__side a{font-weight:600}
+.yours__side{color:var(--on-dark);align-self:end;padding-bottom:var(--space-6)}
+.yours__side p{margin:0 0 var(--space-3);font-size:20px;font-weight:500;text-shadow:0 2px 6px var(--black)}
+.yours__side a{font-weight:600;color:var(--on-dark)}
+.yours__tel{font:clamp(34px,3.2vw,48px)/1 var(--font-ticket);color:var(--yellow)!important;-webkit-text-stroke:1.5px var(--black);paint-order:stroke fill;text-decoration:none}
 
 /* ===== footer ===== */
 .foot{color:var(--on-dark);padding:var(--space-8) 0 var(--space-6)}
@@ -261,6 +286,7 @@ button:disabled,select:disabled{opacity:.55;cursor:not-allowed}
   .top__tel::after{content:"Call";font-size:15px;font-weight:600;color:var(--blue);border:2px solid var(--blue);border-radius:var(--radius-pill);padding:var(--space-1) var(--space-3)}
   .open{padding:var(--space-3) 0 var(--space-5)}
   .show__btn{width:38px;height:38px;font-size:18px}
+  .hero__legend{font-size:11px;top:85%}
   .open__foot{flex-wrap:wrap;gap:var(--space-2)}
   .open h1{font-size:18px}
   .day,.ling,.path,.board,.print{padding:var(--space-8) 0}
@@ -272,10 +298,10 @@ button:disabled,select:disabled{opacity:.55;cursor:not-allowed}
   .door__t{padding:var(--space-3);font-size:14px}.door__t span:not(.door__go){display:none}
   .ling__photo img{width:200px}
   .ling__name{font-size:44px}
-  .reach{--bars-h:200px}
+  .reach a{font-size:24px}
   .steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .steps{align-items:stretch}
-  .step{min-height:0!important;border-radius:var(--radius-pill) var(--radius-pill) 0 0}
+  .route__stops{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-5)}
+  .weeks{margin-left:0}
   .deals{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-7) var(--space-3)}
   .deal .tbars{--bars-h:170px}
   .deal__name{font-size:20px}
@@ -291,6 +317,7 @@ button:disabled,select:disabled{opacity:.55;cursor:not-allowed}
   .ticket__bars>div{border-radius:var(--radius-pill);padding:var(--space-3) var(--space-4)}
   .ticket__bars label{font-size:16px}
   .bay{display:none!important}
+  .ybar{height:auto!important;min-height:0}
   .ticket__go{flex-wrap:wrap}.ticket__go .finder__who{font-size:15px;flex-basis:100%}
   .ticket__go .act{font-size:18px;padding:var(--space-3) var(--space-6);width:100%}
   .ticket__kind{font-size:15px}.ticket__kind label{padding:var(--space-2) var(--space-4)}
@@ -338,7 +365,39 @@ button:disabled,select:disabled{opacity:.55;cursor:not-allowed}
 <section class="open paisley" aria-label="Ling’s deals">
   <div class="wrap open__grid">
     <div class="show" data-show>
-      <ul class="slides"><li class="slide is-on" data-n="0"><a href="https://www.lingscars.com/mazda-car-lease-deals/personal/6e/hatchback-190kw-takumi-plus-78kwh-5dr-auto/?financeType=Personal+Contract+Hire&amp;initialRental=9&amp;contractLength=24&amp;annualMileage=8000&amp;includeMaintenance=false"><img src="assets/hero4.png" alt="Mazda 6E 190kW Takumi Plus 78kWh 5dr Auto: £280 a month inc VAT, 24 month contract, 9 months upfront, 8000 miles a year. Business price £233 + VAT." width="1600" height="900" fetchpriority=high></a></li><li class="slide" data-n="1"><a href="https://www.lingscars.com/abarth-car-lease-deals/personal/500/convertible-114kw-turismo-42-2kwh-2dr-auto/?financeType=Personal+Contract+Hire&amp;initialRental=9&amp;contractLength=24&amp;annualMileage=8000&amp;includeMaintenance=false"><img src="assets/hero1.png" alt="Abarth 500e 114kW Turismo 42.2kWh 2dr Automatic: £264 a month inc VAT, 24 month contract, 9 months upfront, 8000 miles a year. Business price £220 + VAT." width="1600" height="900" loading=lazy></a></li><li class="slide" data-n="2"><a href="https://www.lingscars.com/byd-car-lease-deals/personal/dolphin-g/hatchback-1-5-dm-i-212-boost-5dr-auto/?tags=dealer+stock&amp;financeType=Personal+Contract+Hire&amp;initialRental=9&amp;contractLength=36&amp;annualMileage=8000&amp;includeMaintenance=false"><img src="assets/hero2.png" alt="BYD Dolphin G 1.5 PHEV DM-i 212 Boost 5dr Automatic: £222 a month inc VAT, 36 month contract, 9 months upfront, 8000 miles a year. Business price £185 + VAT. In stock now." width="1600" height="900" loading=lazy></a></li><li class="slide" data-n="3"><a href="https://www.lingscars.com/leapmotor-car-lease-deals/personal/b10/suv-160kw-70kwh-5dr-auto/?financeType=Personal+Contract+Hire&amp;initialRental=9&amp;contractLength=24&amp;annualMileage=8000&amp;includeMaintenance=false"><img src="assets/hero3.png" alt="LEAPMOTOR B10 160kW 70kWh 5dr Automatic: £237 a month inc VAT, 24 month contract, 9 months upfront, 8000 miles a year. Business price £193 + VAT." width="1600" height="900" loading=lazy></a></li></ul>
+      <ul class="slides"><li class="slide is-on" data-n="0"><div class="hero">
+<h2 class="hero__name tk"><a href="https://www.lingscars.com/mazda-car-lease-deals/personal/6e/hatchback-190kw-takumi-plus-78kwh-5dr-auto/?financeType=Personal+Contract+Hire&amp;initialRental=9&amp;contractLength=24&amp;annualMileage=8000&amp;includeMaintenance=false" style="color:inherit;text-decoration:none">Mazda 6E</a></h2>
+<span class="hero__spec">190kW Takumi Plus 78kWh 5dr Auto (350 mile range)</span>
+<span class="hero__price"><span class="tk">£280</span><small>a month<br>inc VAT</small></span>
+<img class="hero__car" src="assets/ticket-car-0.png" alt="Mazda 6E, with Ling at the wheel" width="866" height="410" fetchpriority=high>
+<div class="hero__bars"><ol class="tbars" aria-label="24 month contract, 9 months upfront, 8,000 miles a year"><li class="tbar is-contract" style="--h:40.0%"><span class="tbar__v">24</span><span class="tbar__k">month contract</span></li><li class="tbar is-upfront" style="--h:15.0%"><span class="tbar__v">9</span><span class="tbar__k">months upfront</span></li><li class="tbar is-miles" style="--h:80.0%"><span class="tbar__v">8,000</span><span class="tbar__k">miles a year</span></li></ol></div>
+<span class="hero__legend">Full height is 60 months, or 10,000 miles a year.</span>
+<span class="hero__note">Business price £233 + VAT &nbsp; Insane deal! &nbsp; At 6,000 miles a year: <a href="#deals">£267</a></span>
+</div></li><li class="slide" data-n="1"><div class="hero">
+<h2 class="hero__name tk"><a href="https://www.lingscars.com/abarth-car-lease-deals/personal/500/convertible-114kw-turismo-42-2kwh-2dr-auto/?financeType=Personal+Contract+Hire&amp;initialRental=9&amp;contractLength=24&amp;annualMileage=8000&amp;includeMaintenance=false" style="color:inherit;text-decoration:none">Abarth 500e</a></h2>
+<span class="hero__spec">114kW Turismo 42.2kWh 2dr Automatic</span>
+<span class="hero__price"><span class="tk">£264</span><small>a month<br>inc VAT</small></span>
+<img class="hero__car" src="assets/ticket-car-1.png" alt="Abarth 500e, with Ling at the wheel" width="866" height="410" loading=lazy>
+<div class="hero__bars"><ol class="tbars" aria-label="24 month contract, 9 months upfront, 8,000 miles a year"><li class="tbar is-contract" style="--h:40.0%"><span class="tbar__v">24</span><span class="tbar__k">month contract</span></li><li class="tbar is-upfront" style="--h:15.0%"><span class="tbar__v">9</span><span class="tbar__k">months upfront</span></li><li class="tbar is-miles" style="--h:80.0%"><span class="tbar__v">8,000</span><span class="tbar__k">miles a year</span></li></ol></div>
+<span class="hero__legend">Full height is 60 months, or 10,000 miles a year.</span>
+<span class="hero__note">Business price £220 + VAT &nbsp; Factory order</span>
+</div></li><li class="slide" data-n="2"><div class="hero">
+<h2 class="hero__name tk"><a href="https://www.lingscars.com/byd-car-lease-deals/personal/dolphin-g/hatchback-1-5-dm-i-212-boost-5dr-auto/?tags=dealer+stock&amp;financeType=Personal+Contract+Hire&amp;initialRental=9&amp;contractLength=36&amp;annualMileage=8000&amp;includeMaintenance=false" style="color:inherit;text-decoration:none">BYD Dolphin G</a></h2>
+<span class="hero__spec">1.5 PHEV DM-i 212 Boost 5dr Automatic</span>
+<span class="hero__price"><span class="tk">£222</span><small>a month<br>inc VAT</small></span>
+<img class="hero__car" src="assets/ticket-car-2.png" alt="BYD Dolphin G, with Ling at the wheel" width="866" height="410" loading=lazy>
+<div class="hero__bars"><ol class="tbars" aria-label="36 month contract, 9 months upfront, 8,000 miles a year"><li class="tbar is-contract" style="--h:60.0%"><span class="tbar__v">36</span><span class="tbar__k">month contract</span></li><li class="tbar is-upfront" style="--h:15.0%"><span class="tbar__v">9</span><span class="tbar__k">months upfront</span></li><li class="tbar is-miles" style="--h:80.0%"><span class="tbar__v">8,000</span><span class="tbar__k">miles a year</span></li></ol></div>
+<span class="hero__legend">Full height is 60 months, or 10,000 miles a year.</span>
+<span class="hero__note">Business price £185 + VAT &nbsp; Pearl Sunset Orange! In stock now!</span>
+</div></li><li class="slide" data-n="3"><div class="hero">
+<h2 class="hero__name tk"><a href="https://www.lingscars.com/leapmotor-car-lease-deals/personal/b10/suv-160kw-70kwh-5dr-auto/?financeType=Personal+Contract+Hire&amp;initialRental=9&amp;contractLength=24&amp;annualMileage=8000&amp;includeMaintenance=false" style="color:inherit;text-decoration:none">LEAPMOTOR B10</a></h2>
+<span class="hero__spec">160kW 70kWh 5dr Automatic</span>
+<span class="hero__price"><span class="tk">£237</span><small>a month<br>inc VAT</small></span>
+<img class="hero__car" src="assets/ticket-car-3.png" alt="LEAPMOTOR B10, with Ling at the wheel" width="866" height="410" loading=lazy>
+<div class="hero__bars"><ol class="tbars" aria-label="24 month contract, 9 months upfront, 8,000 miles a year"><li class="tbar is-contract" style="--h:40.0%"><span class="tbar__v">24</span><span class="tbar__k">month contract</span></li><li class="tbar is-upfront" style="--h:15.0%"><span class="tbar__v">9</span><span class="tbar__k">months upfront</span></li><li class="tbar is-miles" style="--h:80.0%"><span class="tbar__v">8,000</span><span class="tbar__k">miles a year</span></li></ol></div>
+<span class="hero__legend">Full height is 60 months, or 10,000 miles a year.</span>
+<span class="hero__note">Business price £193 + VAT</span>
+</div></li></ul>
       <button class="show__btn show__btn--prev" type="button" aria-label="Previous deal" data-prev><svg width="14" height="22" viewBox="0 0 14 22" aria-hidden="true"><path d="M11 2 3 11l8 9" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
       <button class="show__btn show__btn--next" type="button" aria-label="Next deal" data-next><svg width="14" height="22" viewBox="0 0 14 22" aria-hidden="true"><path d="M3 2l8 9-8 9" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
       <div class="open__foot">
@@ -368,7 +427,7 @@ button:disabled,select:disabled{opacity:.55;cursor:not-allowed}
   <div class="wrap day__grid">
     <div>
       <h2 class="day__line" id="day-h">Life’s too short for pushy salespeople and boring car buying.</h2>
-      <p class="day__lede">No call centres. No sales robots. Pick a door, and every deal behind it shows the whole ticket: the price, the contract, what you pay upfront and the miles.</p>
+      <p class="day__lede">No call centres. No sales robots. Start with one of Ling’s three, and every deal shows the whole ticket: the price, the contract, what you pay upfront and the miles.</p>
     </div>
     <ul class="doors">
       <li class="door door--e"><a href="https://www.lingscars.com/leasing/electric/"><img src="assets/art-electric.png" alt="Ling's electric deals: cartoon Ling on her rocket truck" width="1040" height="586" loading="lazy"><span class="door__t"><span>Switch to electric car leasing and enjoy zero emissions, lower costs, and instant power! ⚡</span><span class="door__go">Electric deals</span></span></a></li>
@@ -394,11 +453,11 @@ button:disabled,select:disabled{opacity:.55;cursor:not-allowed}
         <li><img src="assets/bvrla.png" alt="BVRLA Leasing Broker" width="357" height="200" loading="lazy"></li>
       </ul>
     </div>
-    <ol class="tbars reach" aria-label="Ways to reach Ling's team">
-      <li class="tbar is-contract"><span class="tbar__v">Phone</span><a href="tel:01914609444">0191 460 9444</a><span class="tbar__k">Mon-Fri 9am-5:30pm</span></li>
-      <li class="tbar is-upfront"><span class="tbar__v">Chat</span><a href="https://wa.me/447457406295">WhatsApp</a></li>
-      <li class="tbar is-miles"><span class="tbar__v">Email</span><a href="mailto:sales@lingscars.com">sales@<wbr>lingscars.com</a></li>
-    </ol>
+    <ul class="reach" aria-label="Ways to reach Ling’s team">
+      <li><span class="reach__k">Phone, Mon-Fri 9am-5:30pm</span><a href="tel:01914609444">0191 460 9444</a></li>
+      <li><span class="reach__k">Chat</span><a href="https://wa.me/447457406295">WhatsApp</a></li>
+      <li><span class="reach__k">Email</span><a href="mailto:sales@lingscars.com">sales@lingscars.com</a></li>
+    </ul>
   </div>
 </section>
 
@@ -406,12 +465,22 @@ button:disabled,select:disabled{opacity:.55;cursor:not-allowed}
 <section class="path" aria-labelledby="path-h">
   <div class="wrap">
     <div class="path__head"><img class="path__light" src="assets/m-traffic-light.gif" alt="" width="79" height="126" loading="lazy"><h2 id="path-h">Simple from quote to keys.</h2></div>
-    <ol class="steps">
-      <li class="step"><span class="step__n">Quote</span><p>Choose your car, select your contract length, annual mileage and initial rental, get a quote.</p></li>
-      <li class="step"><span class="step__n">Proposal</span><p>We act as a credit broker not a lender, and introduce you to one of a number of carefully selected credit providers. All finance is subject to status and income.</p></li>
-      <li class="step"><span class="step__n">Order</span><p>Place your order. In-stock cars are already ordered, factory-confirmed, and just WAITING for you. We keep you updated from enquiry through to delivery.</p></li>
-      <li class="step"><span class="step__n">Delivery</span><p>Most in-stock cars arrive in 4 to 12 weeks, delivered to your home or workplace. Most of our lease vehicles include free delivery to mainland UK.</p></li>
-    </ol>
+    <div class="route">
+      <ol class="route__stops">
+        <li><span class="step__n">Quote</span><p>Choose your car, select your contract length, annual mileage and initial rental, get a quote.</p></li>
+        <li><span class="step__n">Proposal</span><p>We act as a credit broker not a lender. All finance is subject to status and income.</p></li>
+        <li><span class="step__n">Order</span><p>Place your order. In-stock cars are already ordered, factory-confirmed, and just WAITING for you.</p></li>
+        <li><span class="step__n">Delivery</span><p>Delivered to your home or workplace. Most of our lease vehicles include free delivery to mainland UK.</p></li>
+      </ol>
+      <div class="route__line" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="weeks">
+        <p class="weeks__say">In-stock cars, order to delivery: <b>most arrive in 4 to 12 weeks.</b></p>
+        <div class="weeks__axis" role="img" aria-label="A scale from 0 to 12 weeks with the span from week 4 to week 12 filled">
+          <span class="weeks__span"></span>
+          <ol class="weeks__ticks"><li>0</li><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li><li>11</li><li>12</li></ol>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -587,7 +656,7 @@ button:disabled,select:disabled{opacity:.55;cursor:not-allowed}
 
 </a></li>
     </ul>
-    <p class="ruler"><span><i class="k1"></i>Contract and upfront: full height is 60 months</span><span><i class="k1"></i>Miles: full height is 10,000 a year</span><span>Personal contract hire prices, inc VAT.</span><a href="https://www.lingscars.com/car-lease-deals/">All car leasing deals</a></p>
+    <p class="ruler"><span><i class="k1"></i>Contract and <i class="k2"></i>upfront: full height is 60 months</span><span><i class="k1"></i>Miles: full height is 10,000 a year</span><span>Personal contract hire prices, inc VAT.</span><a href="https://www.lingscars.com/car-lease-deals/">All car leasing deals</a></p>
   </div>
 </section>
 
@@ -604,7 +673,7 @@ button:disabled,select:disabled{opacity:.55;cursor:not-allowed}
     <div class="makes">
       <h3>51 makes</h3>
       <p>Pick a brand to see our best deals.</p>
-      <ul><li><a href="https://www.lingscars.com/abarth-car-lease-deals/">Abarth</a></li><li><a href="https://www.lingscars.com/aion-car-lease-deals/">Aion</a></li><li><a href="https://www.lingscars.com/alfa-romeo-car-lease-deals/">Alfa Romeo</a></li><li><a href="https://www.lingscars.com/alpine-car-lease-deals/">Alpine</a></li><li><a href="https://www.lingscars.com/audi-car-lease-deals/">Audi</a></li><li><a href="https://www.lingscars.com/bmw-car-lease-deals/">BMW</a></li><li><a href="https://www.lingscars.com/bmw-alpina-car-lease-deals/">BMW Alpina</a></li><li><a href="https://www.lingscars.com/byd-car-lease-deals/">BYD</a></li><li><a href="https://www.lingscars.com/changan-car-lease-deals/">Changan</a></li><li><a href="https://www.lingscars.com/chery-car-lease-deals/">Chery</a></li><li><a href="https://www.lingscars.com/citroen-car-lease-deals/">Citroen</a></li><li><a href="https://www.lingscars.com/cupra-car-lease-deals/">Cupra</a></li><li><a href="https://www.lingscars.com/dacia-car-lease-deals/">Dacia</a></li><li><a href="https://www.lingscars.com/ds-car-lease-deals/">DS</a></li><li><a href="https://www.lingscars.com/fiat-car-lease-deals/">Fiat</a></li><li><a href="https://www.lingscars.com/ford-car-lease-deals/">Ford</a></li><li><a href="https://www.lingscars.com/geely-car-lease-deals/">Geely</a></li><li><a href="https://www.lingscars.com/genesis-car-lease-deals/">Genesis</a></li><li><a href="https://www.lingscars.com/gwm-car-lease-deals/">GWM</a></li><li><a href="https://www.lingscars.com/honda-car-lease-deals/">Honda</a></li><li><a href="https://www.lingscars.com/hyundai-car-lease-deals/">Hyundai</a></li><li><a href="https://www.lingscars.com/ineos-car-lease-deals/">INEOS</a></li><li><a href="https://www.lingscars.com/jaecoo-car-lease-deals/">Jaecoo</a></li><li><a href="https://www.lingscars.com/jeep-car-lease-deals/">Jeep</a></li><li><a href="https://www.lingscars.com/kgm-car-lease-deals/">KGM</a></li><li><a href="https://www.lingscars.com/kia-car-lease-deals/">Kia</a></li><li><a href="https://www.lingscars.com/land-rover-car-lease-deals/">Land Rover</a></li><li><a href="https://www.lingscars.com/leapmotor-car-lease-deals/">LEAPMOTOR</a></li><li><a href="https://www.lingscars.com/lepas-car-lease-deals/">Lepas</a></li><li><a href="https://www.lingscars.com/lexus-car-lease-deals/">Lexus</a></li><li><a href="https://www.lingscars.com/maxus-car-lease-deals/">Maxus</a></li><li><a href="https://www.lingscars.com/mazda-car-lease-deals/">Mazda</a></li><li><a href="https://www.lingscars.com/mercedes-benz-car-lease-deals/">Mercedes-Benz</a></li><li><a href="https://www.lingscars.com/mg-motor-uk-car-lease-deals/">MG Motor UK</a></li><li><a href="https://www.lingscars.com/mini-car-lease-deals/">MINI</a></li><li><a href="https://www.lingscars.com/nissan-car-lease-deals/">Nissan</a></li><li><a href="https://www.lingscars.com/omoda-car-lease-deals/">Omoda</a></li><li><a href="https://www.lingscars.com/peugeot-car-lease-deals/">Peugeot</a></li><li><a href="https://www.lingscars.com/polestar-car-lease-deals/">Polestar</a></li><li><a href="https://www.lingscars.com/porsche-car-lease-deals/">Porsche</a></li><li><a href="https://www.lingscars.com/renault-car-lease-deals/">Renault</a></li><li><a href="https://www.lingscars.com/seat-car-lease-deals/">SEAT</a></li><li><a href="https://www.lingscars.com/skoda-car-lease-deals/">Skoda</a></li><li><a href="https://www.lingscars.com/smart-car-lease-deals/">smart</a></li><li><a href="https://www.lingscars.com/subaru-car-lease-deals/">Subaru</a></li><li><a href="https://www.lingscars.com/suzuki-car-lease-deals/">Suzuki</a></li><li><a href="https://www.lingscars.com/tesla-car-lease-deals/">Tesla</a></li><li><a href="https://www.lingscars.com/toyota-car-lease-deals/">Toyota</a></li><li><a href="https://www.lingscars.com/vauxhall-car-lease-deals/">Vauxhall</a></li><li><a href="https://www.lingscars.com/volkswagen-car-lease-deals/">Volkswagen</a></li><li><a href="https://www.lingscars.com/volvo-car-lease-deals/">Volvo</a></li></ul>
+      <ul class="logos"><li><a href="https://www.lingscars.com/abarth-car-lease-deals/"><img src="assets/makes/abarth.webp" alt="" width="200" height="125" loading="lazy">Abarth</a></li><li><a href="https://www.lingscars.com/aion-car-lease-deals/"><img src="assets/makes/aion.webp" alt="" width="200" height="125" loading="lazy">Aion</a></li><li><a href="https://www.lingscars.com/alfa-romeo-car-lease-deals/"><img src="assets/makes/alfa-romeo.webp" alt="" width="200" height="125" loading="lazy">Alfa Romeo</a></li><li><a href="https://www.lingscars.com/alpine-car-lease-deals/"><img src="assets/makes/alpine.webp" alt="" width="200" height="125" loading="lazy">Alpine</a></li><li><a href="https://www.lingscars.com/audi-car-lease-deals/"><img src="assets/makes/audi.webp" alt="" width="200" height="125" loading="lazy">Audi</a></li><li><a href="https://www.lingscars.com/bmw-car-lease-deals/"><img src="assets/makes/bmw.webp" alt="" width="200" height="125" loading="lazy">BMW</a></li><li><a href="https://www.lingscars.com/bmw-alpina-car-lease-deals/"><img src="assets/makes/bmw-alpina.webp" alt="" width="200" height="125" loading="lazy">BMW Alpina</a></li><li><a href="https://www.lingscars.com/byd-car-lease-deals/"><img src="assets/makes/byd.webp" alt="" width="200" height="125" loading="lazy">BYD</a></li><li><a href="https://www.lingscars.com/changan-car-lease-deals/"><img src="assets/makes/changan.webp" alt="" width="200" height="125" loading="lazy">Changan</a></li><li><a href="https://www.lingscars.com/chery-car-lease-deals/"><img src="assets/makes/chery.webp" alt="" width="200" height="125" loading="lazy">Chery</a></li><li><a href="https://www.lingscars.com/citroen-car-lease-deals/"><img src="assets/makes/citroen.webp" alt="" width="200" height="125" loading="lazy">Citroen</a></li><li><a href="https://www.lingscars.com/cupra-car-lease-deals/"><img src="assets/makes/cupra.webp" alt="" width="200" height="125" loading="lazy">Cupra</a></li><li><a href="https://www.lingscars.com/dacia-car-lease-deals/"><img src="assets/makes/dacia.webp" alt="" width="200" height="125" loading="lazy">Dacia</a></li><li><a href="https://www.lingscars.com/ds-car-lease-deals/"><img src="assets/makes/ds.webp" alt="" width="200" height="125" loading="lazy">DS</a></li><li><a href="https://www.lingscars.com/fiat-car-lease-deals/"><img src="assets/makes/fiat.webp" alt="" width="200" height="125" loading="lazy">Fiat</a></li><li><a href="https://www.lingscars.com/ford-car-lease-deals/"><img src="assets/makes/ford.webp" alt="" width="200" height="125" loading="lazy">Ford</a></li><li><a href="https://www.lingscars.com/geely-car-lease-deals/"><img src="assets/makes/geely.webp" alt="" width="200" height="125" loading="lazy">Geely</a></li><li><a href="https://www.lingscars.com/genesis-car-lease-deals/"><img src="assets/makes/genesis.webp" alt="" width="200" height="125" loading="lazy">Genesis</a></li><li><a href="https://www.lingscars.com/gwm-car-lease-deals/"><img src="assets/makes/gwm.webp" alt="" width="200" height="125" loading="lazy">GWM</a></li><li><a href="https://www.lingscars.com/honda-car-lease-deals/"><img src="assets/makes/honda.webp" alt="" width="200" height="125" loading="lazy">Honda</a></li><li><a href="https://www.lingscars.com/hyundai-car-lease-deals/"><img src="assets/makes/hyundai.webp" alt="" width="200" height="125" loading="lazy">Hyundai</a></li><li><a href="https://www.lingscars.com/ineos-car-lease-deals/"><img src="assets/makes/ineos.webp" alt="" width="200" height="125" loading="lazy">INEOS</a></li><li><a href="https://www.lingscars.com/jaecoo-car-lease-deals/"><img src="assets/makes/jaecoo.webp" alt="" width="200" height="125" loading="lazy">Jaecoo</a></li><li><a href="https://www.lingscars.com/jeep-car-lease-deals/"><img src="assets/makes/jeep.webp" alt="" width="200" height="125" loading="lazy">Jeep</a></li><li><a href="https://www.lingscars.com/kgm-car-lease-deals/"><img src="assets/makes/kgm.webp" alt="" width="200" height="125" loading="lazy">KGM</a></li><li><a href="https://www.lingscars.com/kia-car-lease-deals/"><img src="assets/makes/kia.webp" alt="" width="200" height="125" loading="lazy">Kia</a></li><li><a href="https://www.lingscars.com/land-rover-car-lease-deals/"><img src="assets/makes/land-rover.webp" alt="" width="200" height="125" loading="lazy">Land Rover</a></li><li><a href="https://www.lingscars.com/leapmotor-car-lease-deals/"><img src="assets/makes/leapmotor.webp" alt="" width="200" height="125" loading="lazy">LEAPMOTOR</a></li><li><a href="https://www.lingscars.com/lepas-car-lease-deals/"><img src="assets/makes/lepas.webp" alt="" width="200" height="125" loading="lazy">Lepas</a></li><li><a href="https://www.lingscars.com/lexus-car-lease-deals/"><img src="assets/makes/lexus.webp" alt="" width="200" height="125" loading="lazy">Lexus</a></li><li><a href="https://www.lingscars.com/maxus-car-lease-deals/"><img src="assets/makes/maxus.webp" alt="" width="200" height="125" loading="lazy">Maxus</a></li><li><a href="https://www.lingscars.com/mazda-car-lease-deals/"><img src="assets/makes/mazda.webp" alt="" width="200" height="125" loading="lazy">Mazda</a></li><li><a href="https://www.lingscars.com/mercedes-benz-car-lease-deals/"><img src="assets/makes/mercedes-benz.webp" alt="" width="200" height="125" loading="lazy">Mercedes-Benz</a></li><li><a href="https://www.lingscars.com/mg-motor-uk-car-lease-deals/"><img src="assets/makes/mg-motor-uk.webp" alt="" width="200" height="125" loading="lazy">MG Motor UK</a></li><li><a href="https://www.lingscars.com/mini-car-lease-deals/"><img src="assets/makes/mini.webp" alt="" width="200" height="125" loading="lazy">MINI</a></li><li><a href="https://www.lingscars.com/nissan-car-lease-deals/"><img src="assets/makes/nissan.webp" alt="" width="200" height="125" loading="lazy">Nissan</a></li><li><a href="https://www.lingscars.com/omoda-car-lease-deals/"><img src="assets/makes/omoda.webp" alt="" width="200" height="125" loading="lazy">Omoda</a></li><li><a href="https://www.lingscars.com/peugeot-car-lease-deals/"><img src="assets/makes/peugeot.webp" alt="" width="200" height="125" loading="lazy">Peugeot</a></li><li><a href="https://www.lingscars.com/polestar-car-lease-deals/"><img src="assets/makes/polestar.webp" alt="" width="200" height="125" loading="lazy">Polestar</a></li><li><a href="https://www.lingscars.com/porsche-car-lease-deals/"><img src="assets/makes/porsche.webp" alt="" width="200" height="125" loading="lazy">Porsche</a></li><li><a href="https://www.lingscars.com/renault-car-lease-deals/"><img src="assets/makes/renault.webp" alt="" width="200" height="125" loading="lazy">Renault</a></li><li><a href="https://www.lingscars.com/seat-car-lease-deals/"><img src="assets/makes/seat.webp" alt="" width="200" height="125" loading="lazy">SEAT</a></li><li><a href="https://www.lingscars.com/skoda-car-lease-deals/"><img src="assets/makes/skoda.webp" alt="" width="200" height="125" loading="lazy">Skoda</a></li><li><a href="https://www.lingscars.com/smart-car-lease-deals/"><img src="assets/makes/smart.webp" alt="" width="200" height="125" loading="lazy">smart</a></li><li><a href="https://www.lingscars.com/subaru-car-lease-deals/"><img src="assets/makes/subaru.webp" alt="" width="200" height="125" loading="lazy">Subaru</a></li><li><a href="https://www.lingscars.com/suzuki-car-lease-deals/"><img src="assets/makes/suzuki.webp" alt="" width="200" height="125" loading="lazy">Suzuki</a></li><li><a href="https://www.lingscars.com/tesla-car-lease-deals/"><img src="assets/makes/tesla.webp" alt="" width="200" height="125" loading="lazy">Tesla</a></li><li><a href="https://www.lingscars.com/toyota-car-lease-deals/"><img src="assets/makes/toyota.webp" alt="" width="200" height="125" loading="lazy">Toyota</a></li><li><a href="https://www.lingscars.com/vauxhall-car-lease-deals/"><img src="assets/makes/vauxhall.webp" alt="" width="200" height="125" loading="lazy">Vauxhall</a></li><li><a href="https://www.lingscars.com/volkswagen-car-lease-deals/"><img src="assets/makes/volkswagen.webp" alt="" width="200" height="125" loading="lazy">Volkswagen</a></li><li><a href="https://www.lingscars.com/volvo-car-lease-deals/"><img src="assets/makes/volvo.webp" alt="" width="200" height="125" loading="lazy">Volvo</a></li></ul>
       <div class="makes__more">
         <a href="https://www.lingscars.com/van-lease-deals/">All van lease deals</a>
         <a href="https://www.lingscars.com/leasing/personal-car-leasing-deals/">Personal car leasing</a>
@@ -617,15 +686,15 @@ button:disabled,select:disabled{opacity:.55;cursor:not-allowed}
 <!-- 7. Ever since: your ticket -->
 <section class="yours paisley" aria-labelledby="yours-h">
   <div class="wrap yours__grid">
-    <form class="ticket" action="https://www.lingscars.com/car-lease-deals/" method="get" data-finder>
+    <form class="ticket" action="https://www.lingscars.com/car-lease-deals/" method="get" data-yours>
       <h2 class="ticket__name tk" id="yours-h">Your car</h2>
-      <span class="ticket__sub">Any make. Any model. Your miles.</span>
+      <span class="ticket__sub">Your terms, on Ling’s ruler.</span>
       <div class="ticket__price"><label class="vh" for="f2-budget">Budget</label><select id="f2-budget" name="budget"><option value="">£ any budget</option><option value="250">up to £250</option><option value="350">up to £350</option><option value="500">up to £500</option></select><small>a month<br>inc VAT</small></div>
       <div class="bay" aria-hidden="true"><span>Your car<br>parks here</span></div>
       <div class="ticket__bars">
-        <div><label for="f2-make">Make</label><select id="f2-make" name="make" data-make><option value="">All makes</option><option value="https://www.lingscars.com/abarth-car-lease-deals/">Abarth</option><option value="https://www.lingscars.com/aion-car-lease-deals/">Aion</option><option value="https://www.lingscars.com/alfa-romeo-car-lease-deals/">Alfa Romeo</option><option value="https://www.lingscars.com/alpine-car-lease-deals/">Alpine</option><option value="https://www.lingscars.com/audi-car-lease-deals/">Audi</option><option value="https://www.lingscars.com/bmw-car-lease-deals/">BMW</option><option value="https://www.lingscars.com/bmw-alpina-car-lease-deals/">BMW Alpina</option><option value="https://www.lingscars.com/byd-car-lease-deals/">BYD</option><option value="https://www.lingscars.com/changan-car-lease-deals/">Changan</option><option value="https://www.lingscars.com/chery-car-lease-deals/">Chery</option><option value="https://www.lingscars.com/citroen-car-lease-deals/">Citroen</option><option value="https://www.lingscars.com/cupra-car-lease-deals/">Cupra</option><option value="https://www.lingscars.com/dacia-car-lease-deals/">Dacia</option><option value="https://www.lingscars.com/ds-car-lease-deals/">DS</option><option value="https://www.lingscars.com/fiat-car-lease-deals/">Fiat</option><option value="https://www.lingscars.com/ford-car-lease-deals/">Ford</option><option value="https://www.lingscars.com/geely-car-lease-deals/">Geely</option><option value="https://www.lingscars.com/genesis-car-lease-deals/">Genesis</option><option value="https://www.lingscars.com/gwm-car-lease-deals/">GWM</option><option value="https://www.lingscars.com/honda-car-lease-deals/">Honda</option><option value="https://www.lingscars.com/hyundai-car-lease-deals/">Hyundai</option><option value="https://www.lingscars.com/ineos-car-lease-deals/">INEOS</option><option value="https://www.lingscars.com/jaecoo-car-lease-deals/">Jaecoo</option><option value="https://www.lingscars.com/jeep-car-lease-deals/">Jeep</option><option value="https://www.lingscars.com/kgm-car-lease-deals/">KGM</option><option value="https://www.lingscars.com/kia-car-lease-deals/">Kia</option><option value="https://www.lingscars.com/land-rover-car-lease-deals/">Land Rover</option><option value="https://www.lingscars.com/leapmotor-car-lease-deals/">LEAPMOTOR</option><option value="https://www.lingscars.com/lepas-car-lease-deals/">Lepas</option><option value="https://www.lingscars.com/lexus-car-lease-deals/">Lexus</option><option value="https://www.lingscars.com/maxus-car-lease-deals/">Maxus</option><option value="https://www.lingscars.com/mazda-car-lease-deals/">Mazda</option><option value="https://www.lingscars.com/mercedes-benz-car-lease-deals/">Mercedes-Benz</option><option value="https://www.lingscars.com/mg-motor-uk-car-lease-deals/">MG Motor UK</option><option value="https://www.lingscars.com/mini-car-lease-deals/">MINI</option><option value="https://www.lingscars.com/nissan-car-lease-deals/">Nissan</option><option value="https://www.lingscars.com/omoda-car-lease-deals/">Omoda</option><option value="https://www.lingscars.com/peugeot-car-lease-deals/">Peugeot</option><option value="https://www.lingscars.com/polestar-car-lease-deals/">Polestar</option><option value="https://www.lingscars.com/porsche-car-lease-deals/">Porsche</option><option value="https://www.lingscars.com/renault-car-lease-deals/">Renault</option><option value="https://www.lingscars.com/seat-car-lease-deals/">SEAT</option><option value="https://www.lingscars.com/skoda-car-lease-deals/">Skoda</option><option value="https://www.lingscars.com/smart-car-lease-deals/">smart</option><option value="https://www.lingscars.com/subaru-car-lease-deals/">Subaru</option><option value="https://www.lingscars.com/suzuki-car-lease-deals/">Suzuki</option><option value="https://www.lingscars.com/tesla-car-lease-deals/">Tesla</option><option value="https://www.lingscars.com/toyota-car-lease-deals/">Toyota</option><option value="https://www.lingscars.com/vauxhall-car-lease-deals/">Vauxhall</option><option value="https://www.lingscars.com/volkswagen-car-lease-deals/">Volkswagen</option><option value="https://www.lingscars.com/volvo-car-lease-deals/">Volvo</option></select></div>
-        <div><label for="f2-model">Model</label><select id="f2-model" name="model"><option value="">All models</option></select></div>
-        <div><label for="f2-body">Body</label><select id="f2-body" name="body"><option value="">All body styles</option><option>Hatchback</option><option>Saloon</option><option>SUV</option><option>Estate</option><option>Coupe</option><option>Convertible</option></select></div>
+        <div class="ybar is-contract" style="--h:40%"><label for="f2-contract">Contract</label><select id="f2-contract" name="contractLength" data-scale="60"><option value="24" selected>24 months</option><option value="36">36 months</option><option value="48">48 months</option><option value="60">60 months</option></select></div>
+        <div class="ybar is-upfront" style="--h:15%"><label for="f2-up">Upfront</label><select id="f2-up" name="initialRental" data-scale="60"><option value="3">3 months</option><option value="6">6 months</option><option value="9" selected>9 months</option><option value="12">12 months</option></select></div>
+        <div class="ybar is-miles" style="--h:80%"><label for="f2-miles">Miles</label><select id="f2-miles" name="annualMileage" data-scale="10000"><option value="5000">5,000 a year</option><option value="6000">6,000 a year</option><option value="8000" selected>8,000 a year</option><option value="10000">10,000 a year</option></select></div>
       </div>
       <fieldset class="ticket__kind"><legend class="vh">Car or van</legend>
         <input type="radio" name="kind" id="f2-car" value="car" checked><label for="f2-car">Car</label>
@@ -638,11 +707,9 @@ button:disabled,select:disabled{opacity:.55;cursor:not-allowed}
       </div>
     </form>
     <aside class="yours__side" aria-label="Talk to us">
-      <img src="assets/art-electric.png" alt="Cartoon Ling on her rocket truck" width="1040" height="586" loading="lazy">
-      <div>
-        <p>Rather talk to a real person?</p>
-        <p><a href="tel:01914609444">0191 460 9444</a><br><a href="https://wa.me/447457406295">Chat to us on WhatsApp</a></p>
-      </div>
+      <p>Rather talk to a real person?</p>
+      <p><a class="yours__tel" href="tel:01914609444">0191 460 9444</a></p>
+      <p><a href="https://wa.me/447457406295">Chat to us on WhatsApp</a></p>
     </aside>
   </div>
 </section>
@@ -697,6 +764,18 @@ button:disabled,select:disabled{opacity:.55;cursor:not-allowed}
       o.textContent=mk.value?('All '+name+' models'):'All models';md.appendChild(o);md.disabled=!mk.value;
     });
   });
+  // your ruler: each bar stands at the height of the term chosen
+  document.querySelectorAll('.ybar select').forEach(function(sel){
+    function set(){sel.parentNode.style.setProperty('--h',Math.max(8,sel.value/sel.dataset.scale*100)+'%');}
+    sel.addEventListener('change',set);set();
+  });
+  var y=document.querySelector('[data-yours]');
+  if(y){y.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var van=y.querySelector('#f2-van').checked;
+    var q=['financeType='+encodeURIComponent(y.querySelector('input[name=financeType]:checked').value),'initialRental='+y.querySelector('#f2-up').value,'contractLength='+y.querySelector('#f2-contract').value,'annualMileage='+y.querySelector('#f2-miles').value];
+    window.location.href=(van?'https://www.lingscars.com/van-lease-deals/':'https://www.lingscars.com/car-lease-deals/')+'?'+q.join('&');
+  });}
   // board: sort by monthly, upfront or contract; bars grow once
   var list=document.querySelector('[data-deals]');
   if(list){

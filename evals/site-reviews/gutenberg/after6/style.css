@@ -115,6 +115,7 @@ h1, .h1like { font: 700 64px/1.08 var(--sans); color: var(--gold); max-width: 21
 .one-book { margin: 0; justify-self: start; position: relative; }
 .plain { display: block; text-decoration: none; color: var(--ink); background: var(--paper); padding: 28px 28px 24px; box-shadow: 0 0 0 2px var(--gold), 0 20px 40px var(--shadow); }
 .plain pre { margin: 0; font: 400 13.5px/1.6 var(--mono); white-space: pre; overflow-x: auto; }
+.flow { display: none; }
 .plain:hover { box-shadow: 0 0 0 3px var(--gold), 0 20px 40px var(--shadow); }
 .one-book figcaption { margin-top: 20px; font: 400 16px/1.45 var(--book); color: var(--ink-soft); max-width: 40ch; }
 .one-book figcaption b { display: block; font: 700 48px/1 var(--book); color: var(--gold); margin-bottom: 8px; }
@@ -275,7 +276,9 @@ blockquote footer { margin-top: 12px; font-size: 16px; color: var(--ink-soft); }
   .one-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .one-book { display: block; }
   .plain { padding: 16px; }
-  .plain pre { font-size: 12px; white-space: pre-wrap; }
+  .plain pre { display: none; }
+  .flow { display: block; font: 400 13px/1.6 var(--mono); }
+  .flow p { margin: 0 0 12px; } .flow p:last-child { margin: 0; }
   .one-book figcaption { font-size: 15px; }
   .one-book figcaption b { font-size: 32px; }
   .all .key { grid-template-columns: minmax(0, 1fr); }
