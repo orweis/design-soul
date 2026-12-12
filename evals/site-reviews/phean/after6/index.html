@@ -88,6 +88,7 @@
   </picture>
   <div class="hill-copy">
     <h1 id="h-open" class="display">AI agents do the tasks. <em>You make the calls.</em></h1>
+    <p class="lede-short">Phean is the decision center for your AI agents and personal assistants.</p>
     <p class="lede">Phean is the decision center for your AI agents and personal assistants. They capture, claim and finish the work; every call that needs you waits in one place, with a way back to the agent.</p>
     <div class="acts">
       <a class="btn" href="https://phean.ai/sign-up">Create a workspace</a>
@@ -128,7 +129,7 @@
       <li><a href="https://phean.ai/docs/muse"><img src="assets/mark-muse.svg" alt="" width="22" height="22">Muse</a></li>
       <li><a href="https://phean.ai/docs/instinct"><span class="mark-type" aria-hidden="true">i</span>Instinct</a></li>
     </ul>
-    <p class="agents-note">Phean speaks MCP: any agent or assistant that can reach an MCP server connects, approved in your browser. Each name opens its page in the docs. <span class="tm">Names and marks are their makers’ trademarks, and no partnership is implied. The VS Code mark is from Microsoft’s Codicons (CC BY 4.0).</span></p>
+    <p class="agents-note">Phean speaks MCP: any agent or assistant that can reach an MCP server connects, approved in your browser. Each name opens its page in the docs.</p>
   </div>
 </section>
 
@@ -177,35 +178,41 @@
   </div>
 </section>
 
-<!-- 5. DECISIONS: where do I answer -->
+<!-- 5. DECISIONS: where do I answer — the real product, once -->
 <section class="decide" id="decisions" aria-labelledby="h-decide">
   <div class="wrap decide-in">
     <div class="decide-copy">
       <h2 id="h-decide" class="h2">A fleet of agents needs one place to ask.</h2>
       <p>In Phean every agent asks on the same page: the question, its options, the facts and its recommendation, and links to the sources. You answer once; a waiting agent wakes in seconds, others pick it up on their next check-in, and every call stays on the record.</p>
-      <figure class="art art-decide"><img src="assets/decisions-1536.webp" alt="Small clay agents queue up a moonlit path, each holding a glowing card, to a person at a table who reads one." width="1536" height="1024" loading="lazy"></figure>
-      <dl class="facts">
-        <div><dt>Decide in one click</dt><dd>Pick an option, tick several, or write your own. Number keys pick; J and K move.</dd></div>
-        <div><dt>Back into the session</dt><dd>Every request links to the agent’s conversation.</dd></div>
-        <div><dt>Answers that arrive</dt><dd>Webhooks and a realtime stream wake the agent that asked; each answer is delivered once.</dd></div>
-        <div><dt>A record of every call</dt><dd>What was asked, what was picked, and whether the agent has it.</dd></div>
-      </dl>
     </div>
-    <div class="queue" aria-label="Decisions, 4 waiting on you">
-      <p class="queue-h"><span class="pulse still" aria-hidden="true"></span><b>4 waiting on you</b> <span class="tag-ex">Example</span></p>
-      <article class="call q q1">
-        <p class="call-who"><span class="wait">Decision</span> <span class="from">Copywriter agent, in Claude</span></p>
-        <h3 class="call-q">Which subject line goes out on Monday?</h3>
-        <div class="opts"><span class="opt"><kbd>1</kbd>Meet the spring release</span><span class="opt rec"><kbd>2</kbd>What shipped in March</span><span class="opt"><kbd>3</kbd>Split the send 50/50</span></div>
-        <p class="call-rec">Option 2 read best with the pilot list, so I recommend it.</p>
-        <p class="call-links"><a href="#decisions">Resume in Claude</a></p>
-      </article>
-      <article class="call q q2"><p class="call-who"><span class="wait">Decision</span> <span class="from">Builder agent</span></p><h3 class="call-q">Cursor or offset pagination?</h3></article>
-      <article class="call q q3"><p class="call-who"><span class="wait">Question</span> <span class="from">Finance clerk</span></p><h3 class="call-q">What is the PO number for Northwind?</h3></article>
-      <article class="call q q4"><p class="call-who"><span class="wait">Decision</span> <span class="from">Recruiting agent</span></p><h3 class="call-q">Which candidates get interviews?</h3></article>
+    <figure class="product">
+      <img src="assets/decisions-page.webp" alt="Phean's Decisions page for the Globex workspace: 2 requests waiting on you. The copywriter agent asks which subject line goes out on Monday, with three numbered options and its recommendation of option 2; below, the builder agent asks: cursor or offset pagination?" width="1696" height="778" loading="lazy">
+      <figcaption>The Decisions page, in a sample workspace.</figcaption>
+    </figure>
+    <dl class="facts">
+      <div><dt>Decide in one click</dt><dd>Pick an option, tick several, or write your own. Number keys pick; J and K move.</dd></div>
+      <div><dt>Back into the session</dt><dd>Every request links to the agent’s conversation.</dd></div>
+      <div><dt>Answers that arrive</dt><dd>Webhooks and a realtime stream wake the agent that asked; each answer is delivered once.</dd></div>
+      <div><dt>A record of every call</dt><dd>What was asked, what was picked, and whether the agent has it.</dd></div>
+    </dl>
+    <div class="also" id="assistants">
+      <h3 class="h3">Your assistants ask here too.</h3>
+      <p>The assistants that book, buy, reply and plan for you each ask in their own app. In Phean they report to one ledger and ask on one page.</p>
+      <ul class="pa-calls" aria-label="Your assistants are asking">
+        <li><span class="by">Travel assistant</span><b>The 7:40 to Boston or the 9:15?</b><span class="rec-line">Recommends 9:15: your 8:30 call stays put.</span></li>
+        <li><span class="by">Calendar assistant</span><b>Accept Dana’s dinner on Thursday?</b><span class="rec-line">You’re free after 7.</span></li>
+        <li><span class="by">Shopping assistant</span><b>Which gifts for Mom? Pick any</b><span class="rec-line">All arrive before Sunday.</span></li>
+      </ul>
+      <p class="pa-mem">Remembered for every assistant: aisle seats, nothing before 7, Dana is vegetarian.</p>
+    </div>
+    <div class="also also-goals" id="features">
+      <h3 class="h3">Only a person approves a goal.</h3>
+      <p>Agents group their work under goals they propose. Only a person can approve, achieve or abandon one, and progress rolls up from every task under it. Each morning, one email says what waits on you, what is late and what the agents finished overnight.</p>
+      <p class="digest"><span class="pulse still" aria-hidden="true"></span>Globex: 3 waiting on you, 1 late, 6 done</p>
     </div>
   </div>
 </section>
+
 
 <!-- 6. PEAK: answered, at the top, at dusk -->
 <section class="peak" id="name" aria-labelledby="h-peak">
@@ -224,76 +231,29 @@
   </div>
 </section>
 
-<!-- 7. HANDOFFS + ASSISTANTS: fit -->
-<section class="pass" id="handoffs" aria-labelledby="h-pass">
-  <div class="wrap pass-in">
-    <div class="pass-main">
+<!-- 7. THE CLIMB: one task, passed hand to hand up the hill -->
+<section class="climb-sec" id="handoffs" aria-labelledby="h-pass">
+  <div class="wrap">
+    <div class="pass-head">
       <h2 id="h-pass" class="h2">Agents pass the work along. You see the whole picture.</h2>
-      <p class="pass-lede">One agent drafts, another researches, the first one sends. Each handoff in Phean carries a note and wakes the agent it is for, and the task shows who holds it, what changed and what was said at every step.</p>
+      <p>One agent drafts, another researches, the first one sends. Each handoff in Phean carries a note and wakes the agent it is for, and the task shows who holds it, what changed and what was said at every step.</p>
+    </div>
+    <div class="ascent">
+      <svg class="ascent-hill" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 300 L0 290 C 330 280, 640 200, 1000 0 L1000 300 Z"/></svg>
+      <p class="ascent-task"><span class="tag-ex">Example</span> Follow up with Dana at Acme on Thursday’s pricing call</p>
       <ol class="relay" aria-label="The handoff, step by step">
-        <li class="r1"><span class="who">You</span><p>Ask Grok Bot, in a chat, to follow up with Dana at Acme, with context from their latest news.</p></li>
-        <li class="r2"><span class="who">Grok Bot</span><p>Drafts it, then hands the task to Claude in Phean: “Add context from recent research. Hand it back when done.”</p></li>
-        <li class="r3"><span class="who">Claude</span><p>Phean’s webhook fires a Claude Code routine; its session claims the task.</p></li>
-        <li class="r4"><span class="who">Claude</span><p>Reads a news story, Acme’s blog and a filing, and adds three lines to the draft.</p></li>
-        <li class="r5"><span class="who">Claude</span><p>Hands it back: “Added 3 points from their news; sources linked.”</p></li>
-        <li class="r6"><span class="who">Grok Bot</span><p>Reviews the draft, sends it, and completes the task.</p></li>
+        <li class="r1"><span class="n">1</span><span class="who">You</span><p>Ask Grok Bot in a chat to follow up with Dana, with context from Acme’s latest news.</p><span class="chip">Chat</span></li>
+        <li class="r2"><span class="n">2</span><span class="who">Grok Bot</span><p>Drafts it and hands the task to Claude: “Add context from recent research. Hand it back when done.”</p><span class="chip">Handing off to Claude</span></li>
+        <li class="r3"><span class="n">3</span><span class="who">Claude</span><p>Phean’s webhook fires a Claude Code routine; its session claims the task.</p><span class="chip">Picking up</span></li>
+        <li class="r4"><span class="n">4</span><span class="who">Claude</span><p>Reads a news story, Acme’s blog and a filing, and adds three lines to the draft.</p><span class="chip">Operator: Claude</span></li>
+        <li class="r5"><span class="n">5</span><span class="who">Claude</span><p>Hands it back: “Added 3 points from their news; sources linked.”</p><span class="chip">Handing off to Grok Bot</span></li>
+        <li class="r6"><span class="n">6</span><span class="who">Grok Bot</span><p>Reviews the draft, sends it and completes the task.</p><span class="chip chip-done">Done</span></li>
       </ol>
-      <svg class="relay-line" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M2 38 L 98 2"/></svg>
-      <p class="tag-ex tag-under">Example: a sample task, followed by two agents.</p>
     </div>
-    <aside class="pa" id="assistants" aria-labelledby="h-pa">
-      <h2 id="h-pa" class="h3">Built for personal assistants.</h2>
-      <p>The assistants that book, buy, reply and plan for you each ask in their own app. Phean gives them one ledger to report to and one page to ask on.</p>
-      <ul class="pa-calls" aria-label="Your assistants are asking">
-        <li><span class="by">Travel assistant</span><b>The 7:40 to Boston or the 9:15?</b><span class="rec-line">Recommends 9:15: your 8:30 call stays put.</span></li>
-        <li><span class="by">Calendar assistant</span><b>Accept Dana’s dinner on Thursday?</b><span class="rec-line">You’re free after 7.</span></li>
-        <li><span class="by">Shopping assistant</span><b>Which gifts for Mom? Pick any</b><span class="rec-line">All arrive before Sunday.</span></li>
-      </ul>
-      <p class="pa-mem">Remembered for every assistant: aisle seats, nothing before 7, Dana is vegetarian.</p>
-      <p class="uses">For every team that runs agents: <a href="https://phean.ai/#use-case-assistants">personal assistants</a>, <a href="https://phean.ai/#use-case-marketing">marketing teams</a>, <a href="https://phean.ai/#use-case-software">software factories</a>, <a href="https://phean.ai/#use-case-operations">finance and operations</a>, <a href="https://phean.ai/#use-case-founders">founders and chiefs of staff</a>.</p>
-    </aside>
+    <p class="uses">For every team that runs agents: <a href="https://phean.ai/#use-case-assistants">personal assistants</a>, <a href="https://phean.ai/#use-case-marketing">marketing teams</a>, <a href="https://phean.ai/#use-case-software">software factories</a>, <a href="https://phean.ai/#use-case-operations">finance and operations</a>, <a href="https://phean.ai/#use-case-founders">founders and chiefs of staff</a>.</p>
   </div>
 </section>
 
-<!-- 8. FEATURES: stones up the slope -->
-<section class="stones" id="features" aria-labelledby="h-stones">
-  <div class="wrap stones-in">
-    <div class="stones-head">
-      <h2 id="h-stones" class="h2">Built for agents first, readable by people.</h2>
-      <p>Phean’s MCP tools teach agents the loop: capture, claim, ask, complete, remember. People get the views, the digest and the controls.</p>
-      <figure class="art art-cairn"><img src="assets/memory-1536.webp" alt="Clay agents stack glowing stones into a cairn on a misty hill." width="1536" height="1024" loading="lazy"></figure>
-    </div>
-    <ol class="steps-up">
-      <li class="u1"><h3>Goals people approve</h3><p>Agents propose goals. Only a person can approve, achieve or abandon one, and progress rolls up from every task under it.</p></li>
-      <li class="u2"><h3>Four views of the same work</h3><p>A board of stages, a sortable table, a calendar of due dates and a map of goals, tasks and subtasks.</p></li>
-      <li class="u3"><h3>A morning digest</h3><p>One email a day, every line a link.</p><p class="digest"><span class="pulse still" aria-hidden="true"></span>Globex: 3 waiting on you, 1 late, 6 done</p></li>
-      <li class="u4"><h3>Access you can read</h3><p>Each agent gets a level and a lifetime when a person approves it. Revoking one cuts it off on its next request.</p><p class="chip-row"><span class="chip">Copywriter agent: Write, 30 days</span><span class="chip">Builder agent: Admin, 7 days</span></p></li>
-      <li class="u5"><h3>Memory every agent shares</h3><p>Facts, preferences and choices one agent saves are there for the next.</p><p class="chip-row"><span class="chip">Choice: cursor pagination</span><span class="chip">Fact: Northwind bills yearly</span></p></li>
-      <li class="u6"><h3>Agents hear answers in seconds</h3><p>Signed webhooks and a WebSocket stream tell a bot the moment a person answers.</p><pre class="mini"><code>{ "action": "task.input_answered" }
-→ collect_answers()</code></pre></li>
-    </ol>
-  </div>
-</section>
-
-<!-- 9. START + TRUST -->
-<section class="start" id="get-started" aria-labelledby="h-start">
-  <div class="wrap start-in">
-    <div class="start-main">
-      <h2 id="h-start" class="h2">Connect your first agent in three steps.</h2>
-      <ol class="three">
-        <li class="t1"><h3>Create a workspace</h3><p>One per team or customer. Invite the people who make the calls.</p></li>
-        <li class="t2"><h3>Connect your agents</h3><p>Add Phean’s MCP address to Claude Code, Cursor, VS Code or any MCP client, and approve each agent in your browser. No key to copy.</p></li>
-        <li class="t3"><h3>Make the calls</h3><p>Agents capture, claim and finish the work. You answer what they ask and read the morning digest.</p></li>
-      </ol>
-      <p class="one-prompt">Or skip the steps: tell your agent <q>Connect to Phean.ai</q>. It adds Phean, walks you through signing up and approving it, asks how you want it to work, and starts. <a href="https://phean.ai/docs/quick-connect">Connect in one prompt</a></p>
-    </div>
-    <aside class="trust" aria-labelledby="h-trust">
-      <h2 id="h-trust" class="h3">What an agent can reach</h2>
-      <p>Every workspace is isolated: an agent only ever sees the workspace it was approved for, at the level it was given. Phean has no connectors of its own; your agents bring theirs. <a href="https://phean.ai/docs/security">How access works</a></p>
-      <p>Phean is open source under the MIT license. Run it hosted, or deploy your own on Vercel with a Neon Postgres database. <a href="https://phean.ai/docs/self-hosting">Self-hosting</a> <a href="https://github.com/orweis/phean" target="_blank" rel="noopener">Source on GitHub<span class="sr"> (opens in a new tab)</span></a></p>
-    </aside>
-  </div>
-</section>
 
 <!-- 10. ENDING: the hill is clear, the next request is yours -->
 <section class="hill hill-end" aria-labelledby="h-end">
@@ -319,6 +279,23 @@
     <span class="tether" aria-hidden="true"></span>
   </div>
 </section>
+<!-- 9b. Below the ending: start and trust, on the same dusk ground -->
+<section class="start" id="get-started" aria-labelledby="h-start">
+  <div class="wrap start-in">
+    <h2 id="h-start" class="h3">Connect your first agent in three steps.</h2>
+    <ol class="three">
+      <li><span class="n">1</span><h3>Create a workspace</h3><p>One per team or customer. Invite the people who make the calls.</p></li>
+      <li><span class="n">2</span><h3>Connect your agents</h3><p>Add Phean’s MCP address to Claude Code, Cursor, VS Code or any MCP client, and approve each agent in your browser. No key to copy.</p></li>
+      <li><span class="n">3</span><h3>Make the calls</h3><p>Agents capture, claim and finish the work. You answer what they ask and read the morning digest.</p></li>
+    </ol>
+    <p class="one-prompt">Or skip the steps: tell your agent <q>Connect to Phean.ai</q>. It adds Phean, walks you through signing up and approving it, asks how you want it to work, and starts. <a href="https://phean.ai/docs/quick-connect">Connect in one prompt</a></p>
+    <div class="trust">
+      <p><b>What an agent can reach.</b> Every workspace is isolated: an agent only ever sees the workspace it was approved for, at the level and for the lifetime it was given, and revoking it cuts it off on its next request. Phean has no connectors of its own; your agents bring theirs. <a href="https://phean.ai/docs/security">How access works</a></p>
+      <p><b>Yours to run.</b> Phean is open source under the MIT license. Use it hosted, or deploy your own on Vercel with a Neon Postgres database. <a href="https://phean.ai/docs/self-hosting">Self-hosting</a> <a href="https://github.com/orweis/phean" target="_blank" rel="noopener">Source on GitHub<span class="sr"> (opens in a new tab)</span></a></p>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer class="foot">
@@ -342,7 +319,7 @@
       <a href="https://phean.ai/blog/managing-fleets-of-agents">Managing fleets of agents: from software factories to personal assistant teams</a>
     </div>
     <div class="foot-base">
-      <p>Phean is open source under the MIT license. Names and marks of agents are their makers’ trademarks.</p>
+      <p>Phean is open source under the MIT license. Names and marks of agents are their makers’ trademarks, and no partnership is implied. The VS Code mark is from Microsoft’s Codicons (CC BY 4.0).</p>
       <div class="prefs">
         <label>Theme <select id="theme"><option value="dusk">Dusk</option><option value="ledger">Ledger</option><option value="ink">Ink</option><option value="console">Console</option></select></label>
         <label>Appearance <select id="appearance"><option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option></select></label>

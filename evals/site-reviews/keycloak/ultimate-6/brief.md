@@ -111,5 +111,12 @@ Reference blocks — carried / compressed / moved: feature grid → carried as c
 7. Brand art: triangles + hexagon icon at opening, peak and ending; real screenshots and diagrams in the middle.
 8. Unlike a rival's (Auth0/Zitadel) page: it is staged on Keycloak's own sign-in page, its own triangles, its own realm URL and CERN's published count; a rival would show a hosted dashboard and pricing.
 
+## Revision (after the outside critique: "composed", stacked middle)
+- Section 4, lower half: the old diagrams and the twelve-feature grid were replaced by a drawing in the hero's own form. Directory pills (Active Directory, LDAP, your own user store) and identity-provider pills (GitHub, Google, Company SAML IdP, Kerberos) are wired into a small sign-in card. Below it sits a tight two-row band of six features, led by Realms. The OpenID, SAML and OAuth 2 marks are back, under annotation 1.
+- Section 5: now three real screens (admin console large, with the shipped sign-in page and the account console beside it), tops aligned.
+- Section 1: the hero card is now plainly a picture. Its fields are blank and its Sign In button is inert. The action row sits under the card. The right third holds the return trip ("webshop", "back, waiting"). On the phone the "redirecting…" labels are kept. The ending's right side now reads "back, signed in".
+- Peak: the squares are drawn larger so they read separately, and one is ringed and labelled "one application". The funnel is drawn with the hero's converging lines. The quote card carries CERN's mark.
+- Proof: BRZ and Hitachi are drawn larger. The ragged eighth cell is gone. "Free / Built in the open" is compressed to one licence line.
+
 ## Status
-draft, critique packet ready
+final

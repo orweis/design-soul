@@ -1,14 +1,14 @@
 {
   "slug": "keycloak",
   "kind": "mixture",
-  "status": "draft, critique packet ready",
+  "status": "final",
   "idea": "Users sign in to Keycloak, not to each app -> every app on the page redirects to one sign-in card",
   "native_object": "Keycloak's sign-in page ('Sign in to your account', the card with the blue top rule) and the client applications that redirect to it",
   "signature": {
-    "object": "the sign-in card on the triangle banner, with three example apps wired into it",
-    "opening": "apps 'redirecting…' on dashed lines into the card; headline as the card's title; Get started where Sign In sits",
-    "decisive": "'13k clients. One sign-in page.' 13,000 squares funnel into one card holding CERN's sentence",
-    "answered": "same composition, apps lit cyan 'signed in', the docker command and Get started inside the card"
+    "object": "Keycloak's sign-in card on its triangle banner, with three example apps wired into it and a return stub",
+    "opening": "apps 'redirecting…' on dashed lines; blank fields and an inert Sign In; 'webshop, back, waiting' on the right; Get started under the card",
+    "decisive": "'13k clients. One sign-in page.' 13,000 squares, one ringed 'one application', converge on lines into one card with CERN's mark and quote",
+    "answered": "same composition; apps and return lit 'signed in'; docker command and Get started inside the card where Sign In was"
   },
   "one_action": "Get started (getting-started guides)",
   "old_exits": 11,
@@ -53,15 +53,16 @@
     "Download (text link)",
     "news strip with three dated posts",
     "screenshots: sign-in, admin console, account console",
-    "diagrams: identity brokering, user federation",
     "all twelve features",
     "CNCF line and logo",
-    "Linux Foundation legal text verbatim"
+    "Linux Foundation legal text verbatim",
+    "protocol marks (OpenID Certified, SAML, OAuth 2) under annotation 1"
   ],
   "cut_or_merged": [
-    "long feature prose and twelve-tile grid merged into six annotations on the card plus six short notes",
-    "protocols diagram cut (covered by annotation 1)",
-    "hero centred headline replaced by the card's title",
+    "long feature prose and twelve-tile grid merged into six annotations on the card plus a two-row band led by Realms",
+    "identity-brokering and user-federation diagrams (with a stale Google+ button) retired, replaced by code-drawn pills wired into a small card with the same names",
+    "'Free / Built in the open' pair compressed to one licence line; CNCF stays in the footer",
+    "hero's centred headline replaced by the card's title",
     "case studies added from keycloak.org/case-studies"
   ],
   "brand_art": {
@@ -86,35 +87,35 @@
       "prompt": ""
     },
     {
-      "file": "after6/assets/dia-identity-brokering.png, dia-user-fed.png",
-      "how": "real",
-      "prompt": ""
-    },
-    {
       "file": "after6/assets/logos/* (CERN, BRZ, Hitachi, Infosys, GSMA, Breuninger, IFTM, OpenTalk)",
       "how": "real",
       "prompt": ""
     },
     {
-      "file": "sign-in cards, redirect wires, 13,000-square field, funnel (inline)",
+      "file": "sign-in cards, redirect/return wires, source pills and wires, 13,000-square field, converging lines (inline)",
       "how": "drawn in code",
+      "prompt": ""
+    },
+    {
+      "file": "after6/assets/dia-protocols.png",
+      "how": "real",
       "prompt": ""
     }
   ],
   "derived_figures": [
-    "13,000 squares = 200 x 65, from CERN's published '13k clients' (keycloak.org/case-studies)"
+    "13,000 squares = 130 x 100, from CERN's published '13k clients' (keycloak.org/case-studies)"
   ],
   "critic": {
-    "word": "",
+    "word": "composed (with a stacked middle; overall 7; 'much better')",
     "changes": [
-      "",
-      "",
-      ""
+      "Redraw the lower half of the features frame in the hero's language and cut the old diagrams (incl. the stale Google+ button)",
+      "Make the hero form read as a picture, not a live login; use the empty right third; keep 'redirecting…' on phone",
+      "Make the CERN grid read as apps and give the quote CERN's mark"
     ],
     "what_i_did": [
-      "",
-      "",
-      ""
+      "Directories and identity providers drawn as pills wired into a small sign-in card; the six remaining features set as a two-row band led by Realms; diagrams retired; protocol marks restored under annotation 1; the shipped sign-in screenshot moved beside the consoles instead of deleted (Keep list)",
+      "Blank fields, inert Sign In, primary action under the card, nav button made an outline (not removed, so the action stays strong); card centred; right third holds the return stub 'webshop, back, waiting' -> 'back, signed in' at the ending; phone keeps 'redirecting…'",
+      "Squares enlarged to read separately (130 x 100), one ringed 'one application'; funnel drawn as the hero's converging lines; CERN logo heads the quote card. Did not label cells with our example app names, which would imply CERN runs them"
     ]
   },
   "skills_invoked": [
@@ -173,27 +174,31 @@
     "Hallmark 82 (never one mark per thing) waived: signature rule asks for the published count drawn to scale",
     "Hallmark 58 hero text blocks / words per screen left FAIL (waiver rejected as Floor): the hero is the sign-in card and the middle carries the old feature list",
     "Hallmark 7b pure white left: the card is the product's own white",
-    "top-design / refactoring-ui centred-hero cautions: the card is centred-ish because Keycloak's own sign-in page centres it"
+    "top-design / refactoring-ui centred-hero cautions: the card is centred-ish because Keycloak's own sign-in page centres it",
+    "Critic's 'only the nav Get started stays a button': partly declined, the primary sits under the card so the one action stays prominent on the first screen (skill Always 4)",
+    "Critic's footer-line note declined: the trial brief requires that line"
   ],
   "not_checked": [
     "screen reader pass",
     "contrast over every part of the triangle ground",
     "cncf.io case-study links not opened",
     "fonts offline (system-ui fallback)",
-    "the critic's review (pending)"
+    "final Hallmark run after raising the inert Sign In contrast (two runs used, as the brief allows)"
   ],
   "skill_notes": {
     "helped": [
       "'Choose by the middle frame' killed the realm/admin-sidebar idea quickly and produced the annotated sign-in card, the best frame on the page",
       "honesty.md's own example (CERN 300k/13k) pointed straight at the case-studies page; middle.md's 'a case-studies page often holds the one figure' was right",
       "Keep list with ticked first-screen controls stopped news strip and stars badge being dropped",
-      "signature rule's 'ending = first screen again, same size' gave a clear ending instead of a CTA band"
+      "signature rule's 'ending = first screen again, same size' gave a clear ending instead of a CTA band",
+      "process.md's revising rules (structural change in the plan first; critic wins on placement; decline only for Keep/Always/truth) made the three changes quick to sort into do / partly decline"
     ],
     "unclear_or_missing": [
       "material.md says a changing number carries its date on the page; honesty.md and SKILL.md say no 'read on' notes. Had to choose (undated badge)",
       "whether a code-drawn copy of the product's own sign-in card counts as 'a drawing that passes for a screenshot' — guessed no, because it is live HTML labelled Example and carries the headline",
       "the brief template has no field for the 'where the idea has to reach' list idea.md requires",
-      "step 3 sketch frames: no guidance on how rough; I used one HTML per candidate"
+      "step 3 sketch frames: no guidance on how rough; I used one HTML per candidate",
+      "SKILL.md says motion must leave the page complete, but nothing warns that scroll-triggered state changes leave full-page captures in the wrong state; the critic only sees captures"
     ],
     "ignored": [
       "idea.md 'ten questions' count not written out (time)",
@@ -204,7 +209,8 @@
       "Hallmark gate 82 (never a counting device) vs core.md 'draw the count to scale' — the skill order resolves it but the lint keeps flagging",
       "Hallmark Floor 13/58 (~80 words a screen, hero = headline + sentence + actions) vs signature object on the first screen that is a form with fields; Floor is unwaivable so the lint can never pass",
       "Hallmark 'never a logo wall' vs pictures.md 'proof marks kept as real files in one calm grid'",
-      "material.md dated numbers vs honesty.md no sourcing notes"
+      "material.md dated numbers vs honesty.md no sourcing notes",
+      "Critic asked to delete a Keep-list asset (the shipped sign-in screenshot) and to demote the first-screen action; the skill allows declining the first and is silent on the second, which collides with Always 4"
     ],
     "cost": "Reading routes across five skills (map, then each file's named heading) took longer than any design step; the Hallmark lint's 60+ spacing REFLEXes cost time and changed nothing visible. The sketches were cheap and worth it."
   }
