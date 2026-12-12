@@ -87,7 +87,7 @@ p{margin:0}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:56px;align-items:center;padding:56px var(--edge) 64px;min-height:780px}
 .stage .word img{width:330px;height:auto;margin-bottom:40px}
 .stage .eyebrow{font:500 20px var(--head);color:var(--light);margin-bottom:18px}
-.stage h1{font-size:clamp(44px,5.2vw,76px);line-height:1.02;max-width:11ch}
+.stage h1,.stage .h1{font-size:clamp(44px,5.2vw,76px);line-height:1.02;max-width:11ch}
 .stage .lede{max-width:34em;color:var(--light);margin-top:26px;font-size:18px}
 .stage .acts{display:flex;align-items:center;gap:28px;margin-top:36px;flex-wrap:wrap}
 .stage .art{min-width:0}
@@ -206,8 +206,8 @@ p{margin:0}
 .more a{color:var(--light);text-decoration:none;font-size:15px}.more a:hover{color:var(--white);text-decoration:underline}
 .foot{display:flex;gap:24px;align-items:center;flex-wrap:wrap;padding:28px var(--edge) 36px;border-top:1px solid var(--hair);color:var(--mute);font-size:13px}
 .foot a{color:var(--alu)}
-.foot .ic{display:flex;gap:16px;margin-left:auto}
-.foot .ic a{display:inline-flex}.foot .ic svg{width:18px;height:18px;fill:var(--light)}
+.foot .ic{display:flex;gap:4px;margin-left:auto}
+.foot .ic a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px}.foot .ic svg{width:18px;height:18px;fill:var(--light)}
 .foot .un{width:100%;color:var(--mute)}
 
 /* motion: one authored moment, the peak path lights bond by bond */
@@ -236,12 +236,12 @@ p{margin:0}
   .stage{grid-template-columns:minmax(0,1fr);min-height:0;max-height:none;padding:24px var(--edge) 56px;gap:18px}
   .stage .word img{width:150px;margin-bottom:16px}
   .stage .eyebrow{font-size:15px;margin-bottom:8px}
-  .stage h1{font-size:40px}
+  .stage h1,.stage .h1{font-size:40px}
   .stage .art{order:2;margin:0 -8px}
   .lat.hero:not(.m){display:none}
   .lat.hero.m{display:block}
   .stage .txt{display:contents}
-  .stage .word,.stage .eyebrow,.stage h1{order:1}
+  .stage .word,.stage .eyebrow,.stage h1,.stage .h1{order:1}
   .stage .lede{order:3;margin-top:4px;font-size:16px}
   .stage .acts{order:4;margin-top:10px}
   .stage .cmd{order:4}
@@ -1105,7 +1105,7 @@ p{margin:0}
 <section class="stage endsec" id="start" aria-labelledby="h-start">
   <div class="txt">
     <p class="eyebrow">Quick start</p>
-    <h1 id="h-start">Anne can. Now ask <span class="q">yours.</span></h1>
+    <h2 id="h-start" class="h1">Anne can. Now ask <span class="q">yours.</span></h2>
     <div class="cmd"><code id="cmd"><span class="p">$</span> docker pull openfga/openfga &amp;&amp; \
   docker run -p 8080:8080 -p 8081:8081 \
   -p 3000:3000 openfga/openfga run</code><button class="copy" type="button" data-copy="docker pull openfga/openfga &amp;&amp; docker run -p 8080:8080 -p 8081:8081 -p 3000:3000 openfga/openfga run" hidden>Copy</button></div>

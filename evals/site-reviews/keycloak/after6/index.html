@@ -238,7 +238,8 @@ figcaption{font-size:15px;color:var(--ink-3);margin-top:10px}
 .funnel path{fill:none;stroke:var(--cyan-deep);stroke-width:3;vector-effect:non-scaling-stroke}
 .count text{font-family:var(--f-mono);font-size:20px;fill:var(--paper)}
 .count .tag{fill:var(--ink)}
-.count .one{fill:var(--cyan-light);stroke:var(--paper);stroke-width:2}
+.count .one{fill:var(--paper)}
+.count .ring{fill:none;stroke:var(--paper);stroke-width:3}
 .peak .card .realm img{height:40px;width:40px}
 .peak .card{margin:0 auto;width:var(--card-w)}
 .peak blockquote{margin:0;font-family:var(--f-display);font-size:28px;line-height:1.25;font-weight:500}
@@ -551,9 +552,9 @@ footer .legal p+p{margin-top:8px}
       <svg viewBox="0 0 1170 900" role="img" aria-label="13,000 squares, one for each client application at CERN">
         <defs><pattern id="c" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#008aaa"/></pattern></defs>
         <rect width="1170" height="900" fill="url(#c)"/>
-        <rect class="one" x="576" y="441" width="7" height="7"/>
-        <rect class="tag" x="596" y="428" width="212" height="34" rx="17"/>
-        <text x="612" y="451">one application</text>
+        <circle class="ring" cx="579.5" cy="444.5" r="13"/><rect class="one" x="576" y="441" width="7" height="7"/>
+        <rect class="tag" x="600" y="428" width="212" height="34" rx="17"/>
+        <text x="616" y="451">one application</text>
       </svg>
       <figcaption class="legend"><span>Each square is one application at CERN: 13,000 of them</span><span>300k users</span></figcaption>
     </figure>

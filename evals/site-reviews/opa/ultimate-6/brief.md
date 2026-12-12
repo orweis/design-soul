@@ -92,6 +92,11 @@ Turn: viewpoint, at 5 — from the services' side to the policy's side; peak kin
 First and last frames, as a pair: "Your policy is scattered through your code." over three files each hiding an orange line ↔ "Your policy has one home." over the same three files, each line now a question to OPA, Playground button in place.
 Reference blocks — carried: examples (in shape), marks (calm mass), cards (merged into ending links). Compressed: KubeCon notice, "Context-aware, Expressive, Fast, Portable" paragraph (one line in §3). Moved below the ending: Docs/Slack/Contribute/Regal/maintainer talk link row.
 
+## Revision after the outside critique (critic: composed, 7)
+New order: 1 first screen → 5 PEAK (now second, about 15% down; the critic's change 1 wins over the 50-75% rule) → 6 audit log → 3 "Everything else asks" (four compressed rows, decisive lines marked, real answers, Playground links; the pets tab screen is gone) → 4 beside the service → 2 proof (marks, CNCF, Apache, KubeCon) → 7 ending.
+Peak: each of lines 6-8 carries its origin at code size in orange ("← transfer.go:41"); Maria's amount is editable and line 8 / the verdict flip in place.
+Middle copy rewritten in the page's voice about Maria's example. Illustrations kept (brand art on the Keep list).
+
 ## Pre-build check (eight lines)
 1. Idea: the rules hidden in each service are pulled into one policy file that every service asks.
 2. Object: the payments policy — scattered in three files; one file, each line checked, answer `true`; three files holding only questions.
@@ -103,4 +108,4 @@ Reference blocks — carried: examples (in shape), marks (calm mass), cards (mer
 8. Unlike a rival's page: a rival (Cedar, OpenFGA) would stage its own verdict panel; this page's figure is other languages' code with the policy hidden in it, and its askers are a proxy, a cluster and an agent, not just an app.
 
 ## Status
-draft, critique packet ready
+final
