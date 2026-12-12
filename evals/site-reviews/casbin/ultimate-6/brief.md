@@ -122,4 +122,9 @@ Reference blocks — carried: languages (as Enforcer lines), customer marks (cal
 8. A rival (OPA, OpenFGA) would show a policy language and a verdict; this page's event is a one-line edit of a PERM model with the same policy file, which only Casbin's model/policy split allows.
 
 ## Status
-Status: draft, critique packet ready
+## Revision (after the critic: "composed", stacked middle)
+- Plan change: the online-editor screenshot is cut from the models section and becomes one link line ("Load any of these in the online editor"). The trust section is compressed: four facts unboxed in one row, twelve legible marks in one ruled row, "See all users" link. The languages section loses the "unchanged" file cards and the table spans the column.
+- First and last frames: the hero request column now shows the open result as a "?" at the size of the ending's `true`; the explaining note and the dashed circle are gone. The ending headline is "One line changed." so the card's `true` says the answer.
+- Phone: policy.csv now shows in the hero sheet between the model and the request.
+
+Status: final

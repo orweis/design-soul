@@ -1,14 +1,14 @@
 {
   "slug": "casbin",
   "kind": "story",
-  "status": "draft, critique packet ready",
+  "status": "final",
   "idea": "Casbin's authorization changes by editing its model file -> the page edits one matcher line and the same requests answer differently",
   "native_object": "model.conf beside policy.csv (the PERM model file)",
   "signature": {
     "object": "the model sheet: model.conf with R/P/g/E/M margin letters | policy.csv | request and answer",
-    "opening": "ACL matcher faintly underlined; alice, article, read pending behind a dashed ?",
+    "opening": "ACL matcher faintly underlined; alice, article, read with an open result: '?' at the ending's size",
     "decisive": "matcher struck and rewritten to g(r.sub, p.sub) on a full-bleed gradient band; three requests false,false,false -> true,true,false (run with PyCasbin); CSS toggle",
-    "answered": "same sheet, same size, edited line underlined, true (via editor -> viewer), Get Started + go get + logo inside the request column"
+    "answered": "same sheet, same size, edited line underlined, true (via editor -> viewer), Get Started + go get inside the request column; headline 'One line changed.'"
   },
   "one_action": "Get Started (/docs/get-started)",
   "old_exits": 33,
@@ -32,12 +32,12 @@
     },
     {
       "objection": "Fit: does it support my model?",
-      "counter": "defining line of 10 real example model files, linked; real editor screenshot",
+      "counter": "defining line of 10 real example model files, linked; link to load them in the online editor",
       "proof_rung": 5
     },
     {
       "objection": "Trust: who uses it, is it alive?",
-      "counter": "34 user marks each linked to evidence; Apache Incubator; OpenSSF Passing; v3.11.0; 20.5k stars",
+      "counter": "12 legible user marks each linked to evidence + See all users; Apache Incubator; OpenSSF Passing; v3.11.0; 20.5k stars",
       "proof_rung": 1
     },
     {
@@ -48,7 +48,7 @@
   ],
   "sameness_check": "Text-left/dark-panel-right ending in true: avoided, the sheet is light paper across the full width and the event is the edited line, not the verdict (verdict only at the peak and ending). Page-as-file in mono: avoided, prose in Inter, mono only for what Casbin reads. Hard cut to dark: the purple is the brand's own hero ground, used at opening/peak/ending as the object's three states. Margin letters per section resemble 'line down the left edge with dots': kept because the letters are PERM's own section names. No numbered steps, stats band, logo belt or closing CTA band.",
   "kept": [
-    "gopher-with-shield logo (nav, ending)",
+    "gopher-with-shield logo (sticky nav)",
     "brand purple ground (amplified)",
     "purple-to-pink gradient + wavy underline (amplified into the edit mark)",
     "Inter + Fira Code",
@@ -56,9 +56,8 @@
     "v3.11.0 news pill",
     "Get Started, Try Online Editor",
     "OpenSSF Passing badge",
-    "34 user marks with evidence links",
+    "12 of 34 user marks with evidence links (rest via /users)",
     "language logos",
-    "real online editor screenshot (larger)",
     "footer index, star counts, Incubator logo, full legal text"
   ],
   "cut_or_merged": [
@@ -67,21 +66,20 @@
     "first-screen logo belt -> own trust section",
     "hybrid models + authorization models merged into models section",
     "persistence + scale + role manager merged into storage section",
-    "cross-languages + 'Use with' merged into languages section"
+    "cross-languages + 'Use with' merged into languages section",
+    "revision: online editor screenshot cut, replaced by a link line",
+    "revision: 22 illegible user marks cut from the page (still on /users)",
+    "revision: 'unchanged' file cards beside the language table cut",
+    "revision: gopher beside the install line in the ending cut"
   ],
   "brand_art": {
     "opening": "logo, purple ground, faint wavy underline under the matcher",
     "peak": "brand gradient band on the rewritten line, full bleed",
-    "ending": "logo beside the install line and Get Started, underline settled on the edited line"
+    "ending": "purple ground, gradient wavy underline on the edited line; gopher only in the sticky header"
   },
   "pictures": [
     {
       "file": "after6/assets/casbin.svg",
-      "how": "real",
-      "prompt": ""
-    },
-    {
-      "file": "after6/assets/online-editor.png",
       "how": "real",
       "prompt": ""
     },
@@ -108,16 +106,16 @@
   ],
   "derived_figures": [],
   "critic": {
-    "word": "",
+    "word": "composed (with a stacked middle)",
     "changes": [
-      "",
-      "",
-      ""
+      "Cut the embedded online-editor screenshot to a one-line link",
+      "Make the hero's request an open result at the ending's size; drop the '?' circle and explaining note; don't give the answer away in the ending headline",
+      "Shrink the logo wall to one legible row; drop the 'unchanged' file cards"
     ],
     "what_i_did": [
-      "",
-      "",
-      ""
+      "Screenshot removed; 'Load any of these in the online editor' line under the models table",
+      "'?' set at 64px like the ending's true; circle and note removed; ending headline now 'One line changed.'; model rows no longer stretched in the ending sheet",
+      "Facts unboxed in one row, 12 legible marks in one ruled row + See all users; language table spans the column; also policy.csv restored on phone hero, theme icon fixed"
     ]
   },
   "skills_invoked": [
@@ -172,19 +170,22 @@
     "ASF dropdown targets chosen by me",
     "DuckDuckGo site search replaces hosted search",
     "dark theme not captured",
-    "no screen-reader pass"
+    "no screen-reader pass",
+    "second critic pass not run (by design)"
   ],
   "skill_notes": {
     "helped": [
       "The 'stage the verdict as only this subject can' line in the sameness check pushed the event from a verdict panel to a one-line edit of the model",
       "Proof rung 5 'if you show an answer, run it' made me actually run PyCasbin, which changed the example (opening model needed role_definition present so the edit is exactly one line)",
       "Choose-by-the-middle-frame killed the PERM-drawers idea in five minutes",
-      "middle.md's 'supported-languages list -> running example in each language' gave the languages section directly"
+      "middle.md's 'supported-languages list -> running example in each language' gave the languages section directly",
+      "The outside critic found the self-explaining hero note and the editor screenshot as a 'second hand' that my own step-6 review passed"
     ],
     "unclear_or_missing": [
       "'Opening state' of a verdict object: pending '?' is not strictly what the ACL model would return (false); had to decide that 'not yet evaluated' is honest",
       "No guidance on how far a brand gradient may be darkened for contrast before it stops being the brand's",
-      "Where a first-screen customer belt should go when the sameness list names it a habit but Keep says prominence is kept"
+      "Where a first-screen customer belt should go when the sameness list names it a habit but Keep says prominence is kept",
+      "Step 6's 'is any Keep asset smaller or gone' gave no way to judge whether cutting illegible customer marks counts as retiring proof"
     ],
     "ignored": [
       "Three first-screen studies (optional) skipped",
@@ -193,7 +194,8 @@
     "conflicts": [
       "Keep (prominence of logo belt on first screen) vs sameness check (sliding logo strip) vs Hallmark Floor 8 wording",
       "Hallmark 80-words-a-screen and 6-9 sections vs a library page whose proof is code",
-      "Hallmark ban on mono labels vs file names as labels inside the native object"
+      "Hallmark ban on mono labels vs file names as labels inside the native object",
+      "Keep rule 'the view of the thing' (real product screenshot) vs the critic's cut; process.md says the critic wins on placement, so the screenshot became a link"
     ],
     "cost": "Reading sections across six skill files cost more than the sketches; the lint's 90 REFLEX spacing items were the least useful output."
   }

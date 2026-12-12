@@ -109,8 +109,12 @@ Reference blocks — carried: 16-link index (first screen), 70 companies (as lea
 7. Brand art: wordmark + purple links at opening; leader table at peak; wordmark, GEICO gif and notice at the ending.
 8. Unlike a rival's: Markel or Fairfax would get a book-value table; only Berkshire has 61 rows that are also 61 letters, a handover in 2025, and $1 → $61,000.
 
+## Revision after critique (plan changed first)
+- Beat table now: 1 Opening (row, key, index) · 2 In memory (dated rows, meeting merged in; no second strip, no fraud paragraph) · 3 Record (table on the 148 px margin) · 4 Peak (text starts level with the column top) · 5 Ending (row answered; internal-problem line moved here as its lead) · below the ending: the 70 companies (reference block) · footer.
+- The row appears three times: opening, peak (compounded), ending. The mid-page return was cut on the critic's word.
+
 ## Status
-draft, critique packet ready
+final
 
 ## Step 6: own look, once (not the critique)
 1. First frame covered: the memory, record, peak and ending frames each carry Berkshire's own figures, people or table; the operating-companies frame is the weakest (a dense list with leaders; it could be any conglomerate's directory without its names).
