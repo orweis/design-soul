@@ -91,13 +91,13 @@ The logic layer. One task: send an OTP, verify a magic link, assign roles, add c
 Condition
 The branching layer. Routes on user attributes, device, risk scores or a connector’s answer.
 Connector
-The integration layer. Calls your backend or one of 50+ third-party tools mid-flow.
+The integration layer. Calls your backend or one of 50+ third-party tools mid-flow. Go passwordless without changing your primary IdP, with OIDC federation. Integrations OIDC
 
 Explore Descope Flows
 
 Your users’ favorite auth methods just got easier.
 
-Believe it or not – implementing password auth also got easier. Each method is an output of one block: add it, wire it, publish.
+Implementing password auth also got easier. Each method is an output of one block: add it, wire it, publish.
 
 Your screens, your brand
 
@@ -109,6 +109,8 @@ Magic links
 One-click signup and login over email or SMS.
 Passkeys
 Log in the same way you unlock your device.
+End
+session issued
 Social login
 Google, LinkedIn, GitHub and others.
 One Tap
@@ -130,6 +132,8 @@ Strong password-based authentication.
 One platform for all your external identities.
 
 Four kinds of visitor, four ways in, one flow behind them.
+
+Also: ATO prevention   Identity orchestration
 
 START
 Users
@@ -155,18 +159,15 @@ AI agents and MCP servers
 Authorization, scope-based access control, consent and token management, DCR security.
 
 Agentic identity
-
-Also: ATO prevention   Identity orchestration
-
 Flow Note
 
 “We were skeptical about Descope Flows at first. Many dev-focused tools can limit velocity for more experienced teams. But when we saw how fast it can move, without any unnecessary hand-holding, we were fully bought in.”
 
 Zachary Lin, Senior Software Developer
 Read case study
-There is no separate orchestration layer. The flow is the orchestration.
+A risky sign-in takes the long way round.
 
-A risky sign-in takes the long way round, through a one-time code. Everyone else goes straight to a session and never sees it. Move the branch on the canvas; your app doesn’t redeploy.
+reCAPTCHA scores it, a condition branches, and a one-time code stands between it and a session. Everyone else goes straight through and never sees the step. Move the branch on the canvas; your app doesn’t redeploy.
 
 START
 Welcome Screen
@@ -197,6 +198,29 @@ Session token (JWT) issued
 Example: sign-up-or-in with a risk check
 Lit: the path one risky sign-in took
 How ATO prevention works
+Notes left on the flow by the teams running it
+Flow Note on Welcome Screen
+
+“Descope has been a great partner to our IAM team. We appreciate the simplicity of their product, the speed of innovation, and their active and responsive support. Whenever we launch a new application or user portal for external stakeholders, Descope is now the default auth provider in our minds.”
+
+Naveen Zutshi, CIO, Databricks
+Read case study
+Flow Note on Single sign-on
+
+“We love Descope SSO flows from a CX standpoint. A customer we onboarded just told us it was the fastest implementation ever. It usually takes weeks but we were done in 15 minutes - small talk included!”
+
+David Li, Senior Software Engineer, You.com
+Read case study
+Flow Note on OTP / SMS / Verify Code
+
+“Whether it’s easily adopting passwordless methods like One Tap, adding risk-based MFA, or unifying identity flows across web and mobile apps, Descope provides workflow-based building blocks to help us achieve these goals much faster than before.”
+
+Nitin Shingate, CTO, GoodRx
+Read case study
+
+More customer stories
+Read our reviews on G2
+
 Auth that meets devs where they are.
 
 Code as much (or little) as you want. The whole journey enters your app as one component and one flow ID.
@@ -292,9 +316,9 @@ Yes: score below 0.5
 No
 End
 session issued
-Ready for liftoff?
+Session issued. Your turn.
 
-If you’ve seen all you need to see, sign up and get started with Descope. If you’d like a demo, meet with our auth experts.
+Ready for liftoff? If you’ve seen all you need to see, sign up and get started with Descope. If you’d like a demo, meet with our auth experts.
 
 Sign up
 Free up to 7,500 monthly users
@@ -303,54 +327,6 @@ Speak with us
 Example: what your app receives at the end of the flow
 
 "sub": "U2abc…", "iss": "P2xyz…", "amr": ["email"], "exp": 1765584000
-More notes from the teams running these flows
-Read our reviews on G2
-
-“Moving to Descope has been a game-changer for our engineering and product teams. The building-block nature of their platform helps us go live and iterate quickly on identity journeys, helping us provide frictionless and omnichannel user experiences while saving developer time.”
-
-Arnie Katz, Chief Product and Technology Officer, GoFundMe
-Read case study
-
-“Descope has been a great partner to our IAM team. We appreciate the simplicity of their product, the speed of innovation, and their active and responsive support. Whenever we launch a new application or user portal for external stakeholders, Descope is now the default auth provider in our minds.”
-
-Naveen Zutshi, CIO, Databricks
-Read case study
-
-“We love Descope SSO flows from a CX standpoint. A customer we onboarded just told us it was the fastest implementation ever. It usually takes weeks but we were done in 15 minutes - small talk included!”
-
-David Li, Senior Software Engineer, You.com
-Read case study
-
-“Partnering with Descope has helped Navan enhance both our user onboarding experience and security posture. The flexible nature of Descope Flows enables us to adapt better to changing business or security needs without burdening our developers.”
-
-Ofer Ben-David, EVP Engineering, Navan
-Read case study
-
-“Whether it’s easily adopting passwordless methods like One Tap, adding risk-based MFA, or unifying identity flows across web and mobile apps, Descope provides workflow-based building blocks to help us achieve these goals much faster than before.”
-
-Nitin Shingate, CTO, GoodRx
-Read case study
-
-“Descope satisfied our requirement for sophisticated multi-tenancy with support for complex, per-tenant configurations. The ability to define roles and permissions for each tenant, while delegating role creation to tenant admins, proved invaluable.”
-
-Bryan Wise, CIO, 6sense
-Read case study
-
-“I’d like to thank the Descope team for this winning partnership. They’ve completely changed how our engineering team thinks about and does auth in our applications today.”
-
-Ross Hosman, Chief Information Security Officer, b.well
-Read case study
-
-“Visualizing the user journey as a workflow enables us to audit and modify the registration and authentication journey without making significant code changes.”
-
-Arkadiy Goykhberg, CISO, Branch
-Read case study
-We play well with others
-
-Enrich and secure your user journeys with third-party connectors. Go passwordless without changing your primary IdP using OIDC federated authentication.
-
-Explore integrations
-Explore OIDC
 
 Chat with Sales
 Anonymously, no Slack account required
