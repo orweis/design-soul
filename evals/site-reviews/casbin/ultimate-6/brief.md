@@ -122,4 +122,4 @@ Reference blocks — carried: languages (as Enforcer lines), customer marks (cal
 8. A rival (OPA, OpenFGA) would show a policy language and a verdict; this page's event is a one-line edit of a PERM model with the same policy file, which only Casbin's model/policy split allows.
 
 ## Status
-draft, critique packet ready
+Status: draft, critique packet ready

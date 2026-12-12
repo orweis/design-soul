@@ -1,0 +1,91 @@
+{
+  "slug": "gutenberg",
+  "kind": "mixture",
+  "status": "draft, critique packet ready",
+  "idea": "Every book has a number, counted from No. 1 in 1971 -> the page is that number line, with real books hung from their numbers",
+  "native_object": "the eBook number (No. 1 ... No. 80,012)",
+  "signature": {
+    "object": "a log-scale number line from No. 1 to No. 80,012 with real covers hung at their numbers",
+    "opening": "line almost empty: No. 1 (1971) alone at the left, the ten new releases leading to the 80,012 end, search above",
+    "decisive": "the line unfolded at linear scale into 81 rows of 1,000, one mark per book from the real catalogue, '79,824' alone above it",
+    "answered": "the same line, same width, hung with No. 1, the ten most read and the newest, under 'Pick a number between 1 and 80,012.' with the search"
+  },
+  "one_action": "search the catalogue by title, author or number",
+  "old_exits": 21,
+  "villain": "the account wall: the store's 'free classic' that wants an account, an app and a card on file",
+  "internal_problem_line": "A free book shouldn't come with a catch. Here there isn't one: no fees, no registration, no app.",
+  "objections": [
+    {"objection": "price: what's the catch?", "counter": "'No fees, no registration'; Hart: 'Literature should be as free as the air we breathe.'", "proof_rung": 6},
+    {"objection": "effort/fit: will it open on my device?", "counter": "No. 1's real files: read online, EPUB3 2.3 MB, Kindle 2.6 MB, Plain Text 30 kB", "proof_rung": 5},
+    {"objection": "fit: is there anything I'd want?", "counter": "ten most read with real 30-day downloads (Pride and Prejudice 47,420), nine categories, reading lists", "proof_rung": 3},
+    {"objection": "trust: who made these, are they accurate?", "counter": "No. 80,012's published credits and source library; Distributed Proofreaders' own sentence", "proof_rung": 3},
+    {"objection": "legal: am I allowed?", "counter": "'Public domain in the USA.' and the permissions page", "proof_rung": 3}
+  ],
+  "sameness_check": "Considered: left text/right dark panel (no), painted scene (no), serif headline with italic second line (no), centred headline + two buttons (no), page-as-ledger in monospace (no: numbers set in Caslon, prose in Open Sans), left dot line (no), dark cut at the turn (no: the turn is a scale change on a light ground), one enormous word at the peak (partly: '79,824' is large, but it is the subject's own count and the field of marks under it does the work), boxed cards/stat band/CTA band (no). Kept habit: one large number at the peak, because the count is the library's own headline fact.",
+  "kept": ["logo file pg-logo-new.jpg, same position and size", "gold headline sentence verbatim, amplified", "brand colours: gold, header blue, sub-nav blue, teal button, navy links", "search + Go!", "Donate", "About menu (6 items), Frequently Downloaded, Main Categories, Reading Lists, Search Options", "WE'RE BAAAACK!!!! notice verbatim + Newsletter link", "ten new-release covers on the first screen", "ten most-popular covers", "nine categories", "Get Help, How to Help, Useful Links, Newsletter, Audio Books, Social, feeds, Greg Newby, footer links", "stickers line"],
+  "cut_or_merged": ["PayPal badge merged into Donate", "two-row header merged into one row", "four check-mark selling points cut as a list; content carried by the internal-problem line and a '55+ years' link", "help/link blocks compressed below the ending"],
+  "brand_art": {"opening": "logo + real covers: No. 1 and the ten newest", "peak": "the field of every eBook number drawn in code from the catalogue, in the brand's colours", "ending": "real covers of No. 1, the ten most read and the newest hung on the line; logo in header"},
+  "pictures": [
+    {"file": "after6/assets/pg-logo-new.jpg", "how": "real", "prompt": ""},
+    {"file": "after6/assets/pg*.jpg (21 covers)", "how": "real", "prompt": ""},
+    {"file": "after6/assets/field.png", "how": "drawn in code", "prompt": "PIL from pg_catalog.csv: one 2px mark per entry, 1,000 per row, ink=English, blue=other, gold=No. 1 and 80,001-80,012"}
+  ],
+  "derived_figures": [
+    "about one in five in another language = (16,607 non-English catalogue entries + 6 non-English new releases) / 79,779 = 20.8%, from pg_catalog.csv and home page",
+    "69 other languages = 70 language codes in pg_catalog.csv - English",
+    "line positions = log10(n)/log10(80,012); bar heights = downloads/47,420, from /ebooks/N pages on 12 Dec 2026"
+  ],
+  "critic": {"word": "", "changes": ["", "", ""], "what_i_did": ["", "", ""]},
+  "skills_invoked": [
+    {"skill": "design-soul", "section": "scripts/look.js; material.md Finding the material / Keep / True", "used_for": "captures, ten facts, Keep list, True list"},
+    {"skill": "design-soul", "section": "idea.md Finding it, Tests on paper, This skill's own habits", "used_for": "three candidates of different kinds, phone/swap/literal tests, habit check"},
+    {"skill": "design-soul", "section": "score.md section 2; space.md sections 1-3", "used_for": "turn and peak kinds (scale turn, fullest screen); one figure per screen, grouping by distance"},
+    {"skill": "cro-methodology", "section": "Quick Diagnostic, ONE action row", "used_for": "counting 21 exits, choosing search"},
+    {"skill": "obviously-awesome", "section": "Step 1: Competitive Alternatives", "used_for": "the account wall / store 'free classic' as villain"},
+    {"skill": "storybrand-messaging", "section": "2. Has a Problem", "used_for": "external/internal/philosophical, internal line"},
+    {"skill": "made-to-stick", "section": "3. Concrete, 4. Credible", "used_for": "drawing the count to scale (field of marks), downloads as bars"},
+    {"skill": "top-design", "section": "Design Process steps 1-2", "used_for": "designing the line first, screenshot test"},
+    {"skill": "hallmark", "section": "The Floor; sloplint --render twice", "used_for": "tokens, focus, overflow, reduced motion; lint found colour literals, focus-ring contrast, nav wrap, skip-link overflow"}
+  ],
+  "overrides": [
+    "Hallmark 58 word budget and 'headline, one sentence, actions': waived for the owner's link index and the kept WE'RE BAAAACK notice",
+    "Hallmark 82 'never one mark for each thing': waived; the ruler and the one-mark-per-book field are the idea, drawn from real data",
+    "Hallmark 7b pure white: brand ground is white",
+    "Hallmark 9 (no eyebrow) honoured; Hallmark 78 section-head size reflex left: section heads sit below the brand's own headline on purpose",
+    "Design Soul material.md 'a number that changes carries the date you read it, on the page' vs ultimate-design Always 5 'no read on 10 December': phrased as content ('in the thirty days to 12 December') instead of a note"
+  ],
+  "not_checked": [
+    "catalogue CSV ends 8 Nov 2026 (to No. 79,956); last row of the field may show false gaps for Nos. 79,957-80,000",
+    "download counts change daily; read 12 Dec 2026",
+    "not every outbound link clicked; format links follow the site's URL patterns",
+    "screen reader and keyboard order not tested in a reader",
+    "tablet widths 1000-1180 px not inspected",
+    "refactoring-ui, web-typography, steve-jobs-design-review and ux-heuristics sections not opened; their checks done from the skills-map fallback"
+  ],
+  "skill_notes": {
+    "helped": [
+      "list-pages.md's 'catalogue with numbers: the run of numbers from the first to the latest, with the famous ones hung from theirs' confirmed the idea and kept the new releases on the first screen",
+      "Choose by the middle frame: the catalogue-card candidate died at the dull middle in minutes",
+      "The middle.md rule 'each section answers an objection in the idea's shape' turned the dull blocks into No. 1's files, the downloads skyline and the newest book's credits",
+      "Keep's 'prominence is part of what you keep' made me enlarge the new-release covers after the first build had hidden them in a pile",
+      "The lint caught real faults: colour literals, focus ring at 2:1 on the blue header, the skip link overflowing, nav labels wrapping at 768"
+    ],
+    "unclear_or_missing": [
+      "How a log scale squares with 'draw it to scale'. I used log for the line and linear for the peak, and called the switch the rule break",
+      "Whether a list-page table suggestion that exactly fits the subject counts as 'taking an example' (core.md says not to take its examples)",
+      "Where the date of a changing figure goes, given material.md and Always 5 disagree",
+      "Brief path naming: SKILL.md says ultimate-design/, the trial brief says ultimate-6/"
+    ],
+    "ignored": [
+      "Design Soul's three first-screen studies (optional per skills-map)",
+      "The silent beat (optional)",
+      "refactoring-ui and web-typography sections not opened, to save time; type sizes set by eye"
+    ],
+    "conflicts": [
+      "Hallmark word budget and hero rule against list-pages.md 'the first screen still works as before' and the kept notice",
+      "Hallmark 'never one mark for each thing' against core.md 'draw the count to scale'",
+      "core.md 'one figure per screen' against the old first screen's row of ten covers, which Keep says must stay at prominence"
+    ],
+    "cost": "Step 1's material hunt (fetching about pages, book pages, the catalogue CSV) took the most time and paid off. The sketches were cheap and decisive. The two-screen brief limit could not be met with the beat table and objection table. Lint REFLEX noise (57 items, mostly 4px-scale spacing) cost time for little gain."
+  }
+}
