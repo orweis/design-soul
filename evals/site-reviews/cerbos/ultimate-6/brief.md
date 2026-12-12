@@ -99,4 +99,10 @@ Reference blocks: comparison table → carried inside §5 as two answers for one
 8. Unlike the rival's page (e.g. a generic policy-engine site): the grid is answered by a real Cerbos policy whose YAML is on the page, starts from Cerbos's documented default deny, and is guarded by its mascot in its yellow.
 
 ## Status
-draft, critique packet ready
+final (revised once after outside critique)
+
+## Revision (after critique: "composed")
+New order of the beats: first screen (all deny) → logos → today (one grid that merges the old §3 and §4: file paths and "?" for three people, "inherits maria" in the agent row, with the AI problem lines beside it) → one file (YAML plus the grid with rule numbers) → request path (SDK call asks, PDP answers, Synapse feeds context, Hub above) → three quotes → price (the open-source PDP set apart from the Hub plans) → peak (revoke) → record → ending (the "you" row is the last thing before the footer).
+Moved or cut: the second Rob Crowe quote is gone. The link columns and the awards line moved into the footer.
+Right column: one edge at x=888 in every two-column frame.
+The mascot now stands outside the grid as its guard, so the header row is a normal height.

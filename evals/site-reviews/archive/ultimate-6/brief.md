@@ -105,5 +105,8 @@ Reference blocks — carried: 9 counts (the shelf), top collections (as bars). C
 7. Opening: temple, Wayback logo, nine icon colours. Peak: web-icon yellow, Wayback logo. Ending: temple, Wayback logo, banner yellow.
 8. A rival library (Library of Congress, HathiTrust) has no web shelf that dwarfs everything; its shelf would fit on one screen.
 
+## Revision (after outside critique: "composed", 7, much better)
+Plan changes: collections cut to the 12 with visible bars + one "and 13 more" line (real); cost and legitimacy merged into one white section (grey band dropped); donate band redrawn as the shelf (amounts as bars, $14 marked the average gift) and led by "No one else was keeping them"; first-screen shelf grouped by kind (TV under Video, Concerts under Audio, Collections set apart) so it steps down and the shared brand colours mean kind; gaps closed; phone web band shortened to "1 trillion web pages."
+
 ## Status
-draft, critique packet ready
+final

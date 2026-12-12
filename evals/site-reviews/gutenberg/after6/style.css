@@ -1,6 +1,6 @@
 /* Hallmark: custom route, direction fixed by the brief (the number line). No dealt theme. */
-/* Critique: draft, before outside review.
-   Waivers: 58 (word budget) on the owner's link index and the kept WE'RE BAAAACK notice; 82 (counting marks) the ruler and field are the page's idea, drawn from the real catalogue; 7b pure white is the brand's ground; 24b off-scale spacing left as found; 78 section heads kept below the brand headline on purpose. */
+/* Critique: revised once after outside review (composed).
+   Waivers: 19 (dash) in the real title “Till death—”; 58 (word budget) on No. 1’s own plain text and the owner’s link index and the kept WE'RE BAAAACK notice; 82 (counting marks) the ruler and field are the page's idea, drawn from the real catalogue; 7b pure white is the brand's ground; 24b off-scale spacing left as found; 78 section heads kept below the brand headline on purpose. */
 :root {
   --gold: #9a772b;
   --gold-deep: #7a5d1f;
@@ -84,7 +84,7 @@ h1, h2, h3 { overflow-wrap: break-word; min-width: 0; margin: 0; text-wrap: bala
 .fanbook:last-child img { box-shadow: 0 0 0 3px var(--gold); }
 .fanbook:hover, .fanbook:focus-visible { transform: translateY(-8px); }
 .fanbook { text-decoration: none; color: var(--ink); }
-.ft { display: block; margin-top: 6px; font: 400 12px/1.25 var(--book); height: 2.5em; overflow: hidden; }
+.ft { display: block; margin-top: 6px; font: 400 12px/1.25 var(--book); min-height: 2.5em; }
 .fanbook:hover .ft { text-decoration: underline; color: var(--navy); }
 .fan-lead { display: block; width: 100%; height: 44px; margin-top: 8px; }
 .fan-lead line { stroke: var(--ink-soft); stroke-width: 1; vector-effect: non-scaling-stroke; }
@@ -120,7 +120,7 @@ h1, .h1like { font: 700 64px/1.08 var(--sans); color: var(--gold); max-width: 21
 .one-book figcaption b { display: block; font: 700 48px/1 var(--book); color: var(--gold); margin-bottom: 8px; }
 .one-text h2 { font: 700 38px/1.2 var(--sans); max-width: 24ch; }
 .one-text > p { font-size: 19px; max-width: 58ch; margin: 24px 0 32px; }
-.files { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--rule); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.files { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--rule); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
 .files li { position: relative; padding-top: 20px; }
 .files li::before { content: ""; position: absolute; top: 0; left: 0; width: 2px; height: 14px; background: var(--rule); }
 .files a { display: block; text-decoration: none; color: var(--ink); padding: 0 16px 0 14px; }
@@ -201,15 +201,15 @@ blockquote footer { margin-top: 12px; font-size: 16px; color: var(--ink-soft); }
 .next span { font: 400 italic 18px/1.3 var(--book); color: var(--teal-deep); padding: 12px; }
 
 /* ---------- ending: the opening, answered */
-.end { padding: 112px 0 48px; }
+.end { padding: 72px 0 24px; }
 .end .h1like { max-width: 21ch; }
-.endline { margin-top: 48px; }
+.endline { margin-top: 32px; }
 .endrow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 0 10px; align-items: end; }
 .ec a { display: block; text-decoration: none; color: var(--ink); }
 .ec img { width: 100%; box-shadow: 0 2px 6px var(--shadow-soft); transition: transform .2s ease; }
 .ec a:hover img, .ec a:focus-visible img { transform: translateY(-6px); }
 .ec.is-gold img { box-shadow: 0 0 0 3px var(--gold); }
-.et { display: block; margin-top: 6px; font: 400 12px/1.25 var(--book); height: 2.5em; overflow: hidden; }
+.et { display: block; margin-top: 6px; font: 400 12px/1.25 var(--book); min-height: 2.5em; }
 .ec .no { display: block; font: 700 12px/1.2 var(--book); color: var(--ink-soft); margin-top: 2px; }
 .ec.is-gold .no { color: var(--gold-deep); }
 .ec-next { grid-column: span 2; }
@@ -275,7 +275,7 @@ blockquote footer { margin-top: 12px; font-size: 16px; color: var(--ink-soft); }
   .one-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .one-book { display: block; }
   .plain { padding: 16px; }
-  .plain pre { font-size: 10.5px; }
+  .plain pre { font-size: 12px; white-space: pre-wrap; }
   .one-book figcaption { font-size: 15px; }
   .one-book figcaption b { font-size: 32px; }
   .all .key { grid-template-columns: minmax(0, 1fr); }

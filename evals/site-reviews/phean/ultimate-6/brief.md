@@ -129,4 +129,12 @@ Reference blocks — carried / compressed / moved:
 8. Unlike the rival's page: a rival approvals inbox has no boulder, no slope and no "Sisyphus delegating"; the rising slope is Phean's own logo line, and the request at the summit is where Phean's own story says the agents stop.
 
 ## Status
-draft, critique packet ready
+final
+
+## Revision (after the critic: "composed", 7, better)
+Plan changes made here before the page:
+- Beats 7, 8 and 9 merged into one climb (beat 7): the handoff as six numbered cards climbing a drawn hill, each with its status chip. The feature grid is cut. Its "Goals people approve" and the digest line move into beat 5, and so do the personal-assistant calls. The three steps and the trust notes move below the ending, on the ending's dusk ground.
+- Beat 5 now shows the real product once: Phean's Decisions page as phean.ai renders it, captured from the live site. It replaces the drawn queue and the cairn picture.
+- The stagger is dropped outside the climb: the marks sit on one baseline and the task rows form a straight column.
+- Finish: the full MCP URL fits; the trademark note moves to the footer; the Camus subtitle gets a dark field; the phone gets one line of what Phean is above the buttons.
+- Protected: the request's three states (waiting, answered at the peak, shipped and next at the ending). Unchanged.
