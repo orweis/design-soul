@@ -13,6 +13,7 @@ def run_svg(pitch=21.5,u=8.8,r=4.1,ink='#000080',new='#724423',old='#a9a9d6',lin
     o.append(f'<text x="{tx+5:.1f}" y="{H-5:.0f}" class="yl yb" fill="{ink}">{"1977" if small else "1977: first letter here"}</text>')
     lx=(len(D)-.5)*pitch
     o.append(f'<line x1="{lx:.1f}" x2="{lx:.1f}" y1="{base+7:.0f}" y2="{H:.0f}" stroke="{new}" stroke-width="{1.2 if small else 2}" stroke-dasharray="{"1 3" if small else "2 5"}" stroke-linecap="round"/>')
+    if not small: o.append(f'<text x="{W:.0f}" y="{base-u*2-8:.0f}" text-anchor="end" class="yl yb" fill="{new}">10.9</text>')
     for i,d in enumerate(D):
         x=i*pitch+pitch/2; y=d['y']; n=max(1,round(abs(d['b'])/5)); c=new if y==2025 else (old if y<1977 else ink)
         g=[f'<rect x="{i*pitch:.1f}" y="0" width="{pitch}" height="{H-22:.0f}" fill="transparent"/>']

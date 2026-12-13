@@ -1,18 +1,17 @@
-// Hover or focus a year in the run: its row is read out beside the button. Nothing here is needed to use the page.
+// Hover or focus a year in the run: the row under it names that year, and the link opens its letter. Nothing here is needed to use the page.
 (function () {
   var out = document.getElementById('readout'), cta = document.getElementById('cta');
   if (!out || !cta) return;
-  var rest = { y: '2025', b: '10.9', href: cta.href };
-  function show(y, b, href) {
+  var rest = cta.href;
+  function show(y, href) {
     out.querySelector('b').textContent = y;
-    out.querySelector('span').textContent = b;
     if (href) { cta.href = href; cta.textContent = 'Read the ' + y + ' letter'; }
-    else { cta.href = rest.href; cta.textContent = 'Read the 2025 letter'; }
+    else { cta.href = rest; cta.textContent = 'Read the 2025 letter'; out.querySelector('b').textContent = '2025'; }
   }
   document.querySelectorAll('.run-d .col').forEach(function (g) {
     var a = g.closest('a'), t = a || g;
-    function on() { show(g.dataset.y, g.dataset.b, a ? a.getAttribute('href') : null); }
-    function off() { show(rest.y, rest.b, rest.href); }
+    function on() { if (a) show(g.dataset.y, a.getAttribute('href')); }
+    function off() { show('2025', null); }
     t.addEventListener('mouseenter', on); t.addEventListener('mouseleave', off);
     if (a) { a.addEventListener('focus', on); a.addEventListener('blur', off); }
   });

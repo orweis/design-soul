@@ -260,7 +260,7 @@ Reference blocks — carried / compressed / moved: product lines carried as rows
 
 ## Status
 
-round 1 revised, packet 2 ready
+round 2 revised, packet 3 ready
 
 ## My own look at round 0 (skill step 7)
 
@@ -319,3 +319,14 @@ Plan / beat table changes:
 - The directory: one list where an agent, its owner group and your customers sit as rows together (IDENTITY · KIND · PRODUCT), the agent row leading; every cell filled. Avatars: the sunburst glyph for the agent, initials for people. No faces.
 - Articles: Okta's own three thumbnail files from its home page (Blueprint Alliance, Agent SSO, Okta secures AI), small, Blueprint leading.
 - No real Okta console crop exists in the material I have that is a published, unaltered screen of this flow; Q2 stays a drawn record labelled Example (allowed by the coordinator's honesty limit).
+
+## Round 2 revision (look review), as built
+
+Done as planned above. Notes from building and looking:
+- Pairwise r1 vs r0: new. The judges' point about the close is answered by order: the blue ending is again the last section before the footer, and its "Talk to us" is a filled blue button inside the answered row, with "How Okta finds unmanaged agents" set under the row's sentence. (While building I found the round 1 ending's button had been pushed out of its tile at 1440 by a no-wrap link: the judges were right; fixed.)
+- Change 1, bare sections: the orphan line is now the hero table's last row; the three-kinds list is one directory with the agent (aura glyph), its owner group IT-Admins (initials) and your customers (initials), the agent leading at 72, every cell filled; the articles carry Okta's own three thumbnail files (downloaded from okta.com/content/dam/okta-www/en_us/homepage/), Blueprint leading. No faces anywhere.
+- Change 2, card monotony: Q2 flat at full width (name at 72, scopes as larger mono plates); Q3 a full-bleed night stream, no card; Q4's continued log sits inside the black band and the record crosses its edge; proof unboxed. White shadow cards now: hero directory, found row, peak record, ending row (4 of 10). No real console crop used: none in the material is a published, unaltered screen of this flow. The stepper is shown once, as a sticky numeral index (CSS sticky, anchor links, a small script only marks the current number; scrolling is the browser's own), hidden on the phone where each section's eyebrow does the job.
+- Change 3, dead space and warmth: McLaren block top-aligned with "100%" leading; owners pulled up under the band; the directory follows the proof with one section gap; the ending's link list starts level with the tile. Coral #ff6b4a carries UNMANAGED, DENY, "AI agent is deactivated" and the switch's off state.
+- The 2025 mark is now one dot enlarged with its 15% wedge (the ring that read as a clock is gone).
+- Readings r2: first screen sizes 13 · 18 · 72 · 176; phone overflow 0; boxes per screen 2.1 → 1.4; worst left-edge count 6 (frame 3, the Q2 heading row with the opened record). Strip compared with r1: frames 4, 5, 7, 8 and 9 changed visibly.
+Not done: lint (runs after the finish pass); the giant-word-on-dark peak kept as the protected thread.

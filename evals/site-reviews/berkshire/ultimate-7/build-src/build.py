@@ -4,24 +4,26 @@ from run import year_svg
 OUT=sys.argv[1]; L=json.load(open('links.json')); B='https://www.berkshirehathaway.com/'
 e=html.escape
 def wm(tag='div',cls='wm'): return f'<{tag} class="{cls}"><span class="wm-n"><b>B</b>erkshire <b>H</b>athaway <small>inc.</small></span></{tag}>'
-ROWS=[('Dec. 1, 2026','Announcement of the Passing of Warren Buffett, and a Tribute from Greg Abel','news/dec0126.pdf',''),
-('','Fraudulent Claims Regarding Warren Buffett’s Endorsements of Investment Products and Political Candidates','webfraud.pdf',''),
-('','Archived: A Message from Warren Buffett','message.html',''),
+LEFT=[('Dec. 1, 2026','Announcement of the Passing of Warren Buffett, and a Tribute from Greg Abel','news/dec0126.pdf',''),
 ('2001–2026','News Releases from Berkshire Hathaway (including archived releases from Warren Buffett)','news/2026news.html','Updated December 1, 2026'),
 ('1995–2026','Annual &amp; Interim Reports','reports.html','Updated November 7, 2026'),
 ('May 1, 2027','Annual Meeting Information','sharehold.html','Updated December 4, 2026'),
-('','Link to SEC Filings','http://www.sec.gov/cgi-bin/browse-edgar?company=berkshire+hathaway&match=&CIK=&filenum=&State=&Country=&SIC=&owner=exclude&Find=Find+Companies&action=getcompany',''),
-('','Links to Berkshire Operating Companies','subs/sublinks.html','70 companies'),
 ('2025','Greg Abel’s Letters to Berkshire Shareholders','letters/gealetters.html','Updated February 28, 2026'),
-('2022–2026','Berkshire Hathaway Energy Investor Presentations','bhenergy/bhenergypresentations.html',''),
 ('1977–2024','Warren Buffett’s Letters to Berkshire Shareholders','letters/letters.html','Updated February 22, 2025'),
-('','Corporate Governance','govern/govern.html','9 documents'),
 ('2014','Berkshire’s 50th Anniversary Letters from Warren Buffett &amp; Charlie Munger: Past, Present and Future','SpecialLetters/WEBCTMLtr.html',''),
+('1997–2009','Charlie Munger’s Letters to Wesco Shareholders','wesco/WescoHome.html','')]
+SEC='http://www.sec.gov/cgi-bin/browse-edgar?company=berkshire+hathaway&match=&CIK=&filenum=&State=&Country=&SIC=&owner=exclude&Find=Find+Companies&action=getcompany'
+RIGHT=[('2022–2026','Berkshire Hathaway Energy Investor Presentations','bhenergy/bhenergypresentations.html',''),
+('1967–2026','Links to Berkshire Operating Companies','subs/sublinks.html','70 companies'),
+('Standing','Fraudulent Claims Regarding Warren Buffett’s Endorsements of Investment Products and Political Candidates','webfraud.pdf',''),
+('','Archived: A Message from Warren Buffett','message.html',''),
+('','Link to SEC Filings',SEC,''),
+('','Corporate Governance','govern/govern.html','9 documents'),
 ('','Common Stock Information','brkshareholderinfo/brkshareholderinfo.html','2 documents'),
-('1997–2009','Charlie Munger’s Letters to Wesco Shareholders','wesco/WescoHome.html',''),
 ('','Sustainability','sustainability/sustainabilityintro.html','2 documents')]
+ROWS=[r for pair in zip(LEFT,RIGHT) for r in pair]
 def U(u): return e(u if u.startswith('http') else B+u)
-rows=''.join(f'<li{" class=lead" if i==0 else ""}><span class="y">{y}</span><a href="{U(u)}">{t}</a>{f"<span class=n>{n}</span>" if n else ""}</li>' for i,(y,t,u,n) in enumerate(ROWS))
+rows=''.join(f'<li class="{"lead" if i==0 else ""}{" stg" if y=="Standing" else ""}{" ing" if (i%2 and not y) else ""}"><span class="y">{y}</span><a href="{U(u)}">{t}</a>{f"<span class=n>{n}</span>" if n else ""}</li>' for i,(y,t,u,n) in enumerate(ROWS))
 # table
 def trow(d):
     y=d['y']; yl=f'<a href="{url(y)}">{y}</a>' if url(y) else str(y)
@@ -37,9 +39,14 @@ years=''.join(f'<a href="{url(y)}"{" class=new" if y==2025 else ""}>{y}</a> ' fo
 news=''.join(f'<li{" class=lead" if i==0 else ""}><span class="y">{d.replace(", 2026","")}</span><a href="{B}news/{u}">{e(t)}</a></li>' for i,(d,t,u) in enumerate(L['news']))
 GV={'Wesco':'Wesco%20Form%208937%20Report%20of%20Organizational%20Actions%20Affecting%20Basis%20in%20Securitites.pdf'}
 gov=''.join(f'<li><a href="{U(("govern/" if not u.startswith("http") else "")+GV.get(u,u).replace(chr(9),""))}">{e(t)}</a></li>' for u,t in L['gov'][1:])
-subs=sorted(L['subs'],key=lambda x:x[1].lower())
+subs=sorted(L['subs'],key=lambda x:x[1].lower()); url_={t:u for u,t in subs}
 new26={'OxyChem - Occidental Chemical Corp.':'2026','Taylor Morrison':'2026'}
 comp=''.join(f'<li{" class=j" if t in new26 else ""}><a href="{e(u)}">{e(t)}</a>{" <i>joined 2026</i>" if t in new26 else ""}</li>' for u,t in subs)
+from compyears import Y
+from run import comp_svg, month_svg
+cy=sorted(Y.items(),key=lambda kv:(kv[1][0],kv[0].lower()))
+cyrows=''.join(f'<li{" class=j" if y==2026 else ""}><span class="y">{y}</span><a href="{e(url_[n])}">{e(n)}</a></li>' for n,(y,lab,src) in cy)
+unplaced=', '.join(f'<a href="{e(u)}">{e(t)}</a>' for u,t in subs if t not in Y)
 bhe=' '.join(f'<a href="{B}bhenergy/BHE{y}InvestPresent.pdf">{y}</a>' for y in range(2026,2021,-1))
 AST='<p class="ast" aria-hidden="true">* * * * * * * * * * * *</p>'
 page=f'''<!DOCTYPE html>
@@ -61,10 +68,10 @@ page=f'''<!DOCTYPE html>
     {wm('p')}
     <p class="addr">3555 Farnam Street <span aria-hidden="true">·</span> Omaha, NE 68131<br><strong>Official Home Page</strong></p>
     <details class="menu"><summary>Contents</summary>
-      <nav aria-label="Contents"><a href="#list">The list</a><a href="#letters">Letters</a><a href="#table">The table</a><a href="#standing">Standing documents</a><a href="#companies">Companies</a><a href="#y2026">2026</a><a href="#next">The next row</a></nav>
+      <nav aria-label="Contents"><a href="#list">The list</a><a href="#letters">Letters</a><a href="#table">The table</a><a href="#companies">Companies</a><a href="#standing">Standing documents</a><a href="#y2026">2026</a><a href="#next">The next row</a></nav>
     </details>
     <p class="upd">Updated December 4, 2026</p>
-    <nav class="toc" aria-label="Contents"><a href="#letters">Letters</a><a href="#table">The table</a><a href="#standing">Standing documents</a><a href="#companies">Companies</a><a href="#y2026">2026</a></nav>
+    <nav class="toc" aria-label="Contents"><a href="#letters">Letters</a><a href="#table">The table</a><a href="#companies">Companies</a><a href="#standing">Standing documents</a><a href="#y2026">2026</a></nav>
   </div>
 </header>
 <main>
@@ -79,7 +86,7 @@ page=f'''<!DOCTYPE html>
         <p class="ann a74" aria-hidden="true">1974 <i></i> (48.7)</p>
         <figcaption>
           <p class="key"><b>From 1977 on, each year opens the letter written about it.</b> One dot is five percentage points of change in the per-share market value of Berkshire. Open dots are a year of loss. <span class="hands">1965–2024, Warren E. Buffett. 2025, Gregory E. Abel.</span></p>
-          <p class="act"><a class="btn" id="cta" href="{B}letters/2025ltr.pdf">Read the 2025 letter</a><span id="readout" class="readout"><i aria-hidden="true"></i><span>10.9</span><b>2025</b></span></p>
+          <p class="act" id="readout"><a class="cta" id="cta" href="{B}letters/2025ltr.pdf">Read the 2025 letter</a><i aria-hidden="true"></i><b>2025</b></p>
         </figcaption>
       </figure>
     </div>
@@ -98,11 +105,18 @@ page=f'''<!DOCTYPE html>
 </section>
 <section class="sec mem" id="teacher" aria-labelledby="h-mem">
   <div class="wrap">
+  <div class="memg">
+    <div class="memq">
     <h2 class="rh" id="h-mem">Warren E. Buffett, 1930–2026</h2>
     <blockquote><p>“Asked once how he wished to be remembered, Warren chose the same word he used for his father: teacher.”</p></blockquote>
     <p class="by">Greg Abel, December 1, 2026. <a href="{B}news/dec0126.pdf">Read the announcement and the tribute</a></p>
+    </div>
+    <figure class="l77"><a href="{B}letters/1977.html"><img src="assets/letter-1977-open.png" width="1060" height="505" loading="lazy" alt="The opening of the 1977 letter, as Berkshire publishes it: BERKSHIRE HATHAWAY INC. To the Stockholders of Berkshire Hathaway Inc.: Operating earnings in 1977 of $21,904,000, or $22.54 per share, were moderately better than anticipated a year ago."><img class="sig" src="assets/letter-1977-sign.png" width="1060" height="110" loading="lazy" alt="Its close: Warren E. Buffett, Chairman. March 14, 1978."></a>
+      <figcaption><span class="y">1977</span><span><b>The first on this site.</b> Forty-eight letters later, the teacher’s last. <a href="{B}letters/1977.html">Read the 1977 letter</a></span></figcaption></figure>
+  </div>
   </div>
 </section>
+{AST}
 <section class="sec tab" id="table" aria-labelledby="h-tab">
   <div class="wrap">
     <header class="th"><p class="rh">1965–2025</p><h2 id="h-tab">Berkshire’s Performance vs. the S&amp;P 500</h2><p class="lede">The run at the top of this page, as the annual report prints it. Losses are in parentheses. From 1977 on, the year opens its letter.</p><p class="colh">Annual percentage change: in per-share market value of Berkshire, and in the S&amp;P 500 with dividends included.</p></header>
@@ -111,19 +125,23 @@ page=f'''<!DOCTYPE html>
     <p class="folio"><a href="{B}letters/2025ltr.pdf">2025 letter, pages 19 and 20</a></p>
   </div>
 </section>
+<section class="sec cos" id="companies" aria-labelledby="h-cos">
+  <div class="wrap">
+    <header class="sh"><p class="rh">1967–2026</p><h2 id="h-cos">Seventy companies, by the year each&nbsp;joined.</h2><p class="lede">Each dot is one company, at the year Berkshire’s letters, annual report or news releases give for its purchase.</p></header>
+    <figure class="cxfig">{comp_svg(Y,L['subs'])}{comp_svg(Y,L['subs'],W=366,small=True)}</figure>
+    <ul class="rows cy">{cyrows}</ul>
+    <p class="unp"><b>Not on the line.</b> For these twelve, the documents read for this page give no year: {unplaced}.</p>
+    <p class="more"><a href="{B}subs/sublinks.html">Berkshire Operating Companies, A to X</a></p>
+  </div>
+</section>
 <section class="sec std" id="standing" aria-labelledby="h-std">
-  <div class="wrap grid">
-    <header class="sh"><p class="rh">No year</p><h2 id="h-std">What does not change with the&nbsp;year.</h2></header>
-    <div class="docs">
-      <h3><a href="{B}govern/govern.html">Corporate Governance</a></h3><ul class="plain lead1">{gov}</ul>
-      <h3><a href="{B}brkshareholderinfo/brkshareholderinfo.html">Common Stock Information</a></h3><ul class="plain"><li><a href="{B}brkshareholderinfo/compab.pdf">Comparative Rights and Relative Prices of Class A and B Stock</a></li><li><a href="{B}brkshareholderinfo/transferagentinfo.pdf">Common stock and stock transfer agent information</a></li></ul>
-      <h3><a href="{B}sustainability/sustainabilityintro.html">Sustainability</a></h3><ul class="plain"><li><a href="{B}sustainability/brkdiversity.html">Berkshire Hathaway EEO1-Data</a></li><li><a href="{B}sustainability/sustainability.html">Berkshire Hathaway Sustainability</a></li></ul>
-      <h3>Elsewhere</h3><ul class="plain"><li><a href="{U(ROWS[6][2])}">Link to SEC Filings</a></li><li><a href="{B}bhenergy/bhenergypresentations.html">Berkshire Hathaway Energy Investor Presentations</a>: {bhe}</li></ul>
-    </div>
-    <div class="comp" id="companies">
-      <h3><a href="{B}subs/sublinks.html">Berkshire Operating Companies</a></h3>
-      <p class="cnt">Seventy, from Acme Brick Company to XTRA Corporation.</p>
-      <ul class="cl">{comp}</ul>
+  <div class="wrap">
+    <h2 id="h-std" class="h3l">What does not change with the year.</h2>
+    <div class="docs4">
+      <div><h3><a href="{B}govern/govern.html">Corporate Governance</a></h3><ul class="plain lead1">{gov}</ul></div>
+      <div><h3><a href="{B}brkshareholderinfo/brkshareholderinfo.html">Common Stock Information</a></h3><ul class="plain"><li><a href="{B}brkshareholderinfo/compab.pdf">Comparative Rights and Relative Prices of Class A and B Stock</a></li><li><a href="{B}brkshareholderinfo/transferagentinfo.pdf">Common stock and stock transfer agent information</a></li></ul>
+      <h3><a href="{B}sustainability/sustainabilityintro.html">Sustainability</a></h3><ul class="plain"><li><a href="{B}sustainability/brkdiversity.html">Berkshire Hathaway EEO1-Data</a></li><li><a href="{B}sustainability/sustainability.html">Berkshire Hathaway Sustainability</a></li></ul></div>
+      <div><h3>Elsewhere</h3><ul class="plain"><li><a href="{e(SEC)}">Link to SEC Filings</a></li><li><a href="{B}bhenergy/bhenergypresentations.html">Berkshire Hathaway Energy Investor Presentations</a>: {bhe}</li><li><a href="{B}webfraud.pdf">Fraudulent Claims Regarding Warren Buffett’s Endorsements of Investment Products and Political Candidates</a></li><li><a href="{B}message.html">Archived: A Message from Warren Buffett</a></li></ul></div>
     </div>
   </div>
 </section>
@@ -131,11 +149,11 @@ page=f'''<!DOCTYPE html>
 <section class="sec y26" id="y2026" aria-labelledby="h-26">
   <div class="wrap">
     <header class="sh"><p class="rh">2026</p><h2 id="h-26">The year still open.</h2><p class="lede">Fifteen news releases, three quarterly reports and two companies joined, each on its day.</p></header>
-    <figure class="yrfig">{year_svg(L['news'],B)}{year_svg(L['news'],B,W=366,small=True)}</figure>
+    <figure class="yrfig">{month_svg(L['news'],B)}{month_svg(L['news'],B,W=366,small=True)}</figure>
     <h3>News releases, 2026</h3>
     <ul class="rows nw">{news}</ul>
     <p class="more"><a href="{B}news/2026news.html">All news releases, 2001–2026 and before</a></p>
-    <div class="grid y26g">
+    <div class="y26g">
       <div class="repc">
         <h3>Reports</h3>
         <ul class="rows one rp">
@@ -146,9 +164,7 @@ page=f'''<!DOCTYPE html>
       </div>
       <div class="stc">
         <h3>Still to come</h3>
-        <ul class="rows one rp">
-          <li><span class="y">May 1, 2027</span><span><a href="{B}sharehold.html">The 2027 Shareholder Meeting</a> will be held. More details to follow.</span></li>
-        </ul>
+        <p class="big27">May 1, 2027</p><p class="b27"><a href="{B}sharehold.html">The 2027 Shareholder Meeting</a> will be held. More details to follow.</p>
       </div>
     </div>
   </div>
@@ -161,14 +177,13 @@ page=f'''<!DOCTYPE html>
     <p class="nextrow"><b>2026</b><i aria-hidden="true"></i><em>not yet written</em></p>
     <div class="endgrid">
       <p class="endp">The letter comes as part of the annual report. Until the next one, the newest letter is the one for 2025, and the forty-eight before it are all here.</p>
-      <p class="endact"><a class="btn" href="{B}letters/2025ltr.pdf">Read the 2025 letter</a> <a class="alt" href="{B}letters/1977.html">or start at 1977</a></p>
+      <p class="endact"><a class="cta" href="{B}letters/2025ltr.pdf">Read the 2025 letter</a> <a class="alt" href="{B}letters/1977.html">or start at 1977</a></p>
     </div>
   </div>
 </section>
 </main>
 <footer class="foot">
   <div class="wrap">
-    <p class="endmark" aria-hidden="true">— END —</p>
     <div class="fgrid">
       <div class="fa">{wm('p')}<p>3555 Farnam Street<br>Omaha, NE 68131</p></div>
       <p class="fc">If you have any comments about our WEB page, you can write us at the address shown above. However, due to the limited number of personnel in our corporate office, we are unable to provide a direct response.</p>
