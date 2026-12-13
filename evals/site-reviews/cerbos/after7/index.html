@@ -53,7 +53,7 @@ pre,code,.scrap,.mono,.log td,.build .many span,.build .one{font-variant-ligatur
 .teeth-up{background-image:conic-gradient(from 150deg at 50% 0,var(--c,var(--y)) 60deg,transparent 0)}
 .num{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--ink);color:var(--paper);font:700 .78em/1 var(--text);font-variant-numeric:tabular-nums;flex:none}
 .ask{display:flex;align-items:center;gap:12px;font-weight:500;margin-bottom:var(--s-in)}
-.ask .stub{display:inline-block;width:auto;height:auto;border-radius:0;background:var(--ink);color:var(--y);font:400 17px/1 var(--display);padding:6px 10px 7px;letter-spacing:.01em;border-left:6px solid var(--y);box-shadow:-6px 0 0 var(--ink)}
+.ask .stub{display:inline-block;width:auto;height:auto;border-radius:0;background:var(--ink);color:var(--y);font:400 17px/1 var(--display);padding:6px 10px 7px;letter-spacing:.01em;border-left:6px solid var(--y)}
 .tooth-list li{position:relative;padding-left:24px}
 .tooth-list li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:12px;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}
 .btn{display:inline-block;background:var(--ink);color:var(--y);font:400 24px/1 var(--display);padding:16px 44px 16px 24px;text-decoration:none;
@@ -240,15 +240,15 @@ td{padding:8px 16px 8px 0;vertical-align:top}
 
 /* 7 who else */
 .versus h2{grid-column:1/7;grid-row:2;align-self:start}
-.build{grid-column:8/13;grid-row:1/4;align-self:start;display:grid;grid-template-columns:auto 40px 1fr;align-items:center;gap:0 16px}
-.build .many{display:grid;gap:10px}
-.build .many span{background:var(--tint);font:400 13px/1.4 var(--mono);padding:8px 10px;white-space:nowrap;justify-self:start}
+.build{grid-column:8/13;grid-row:1/4;align-self:stretch;display:grid;grid-template-columns:auto 40px 1fr;grid-template-rows:auto 1fr;align-items:center;gap:0 16px}
+.build .many{display:grid;gap:14px}
+.build .many span{background:var(--tint);font:400 15px/1.4 var(--mono);padding:10px 12px;white-space:nowrap;justify-self:start}
 .build .many .none{background:var(--ink);color:var(--y)}
 .build .into{height:28px;background:conic-gradient(from 240deg at 100% 50%,var(--ink) 60deg,transparent 0) 0 0/20px 28px repeat-x}
-.build .one{background:var(--white);padding:14px 16px 16px;border-top:var(--rule) solid var(--ink);display:grid;gap:4px;font:400 14px/1.5 var(--mono)}
+.build .one{background:var(--white);padding:16px 18px 18px;border-top:var(--rule) solid var(--ink);display:grid;gap:4px;font:400 14px/1.5 var(--mono)}
 .build .one p{font:400 20px/1.2 var(--display);margin-bottom:4px}
 .build .one span:first-of-type{background:var(--y);justify-self:start;padding:0 6px;margin-left:-6px}
-.build figcaption{grid-column:1/-1;margin-top:var(--s-in)}
+.build figcaption{grid-column:1/-1;align-self:end;margin-top:var(--s-in)}
 .versus .quote{grid-column:1/7;grid-row:3;margin-top:var(--s-between)}
 .versus .quote figcaption a{margin-left:0;flex-basis:100%}
 .versus .more{grid-column:1/13;margin:80px 0 0}
@@ -304,7 +304,8 @@ footer .note{margin-top:20px}
   .menu summary::-webkit-details-marker{display:none}
   .menu[open] .sheet{position:absolute;left:0;right:0;top:56px;background:var(--ink);color:var(--paper);z-index:20;padding:8px var(--margin) 24px}
   .menu .sheet a{display:block;padding:12px 0;font-size:20px;text-decoration:none;border-bottom:1px solid var(--ink-2)}
-  .hero .wrap{height:auto;min-height:0;max-height:none;padding-bottom:calc(var(--tooth) + 44px)}
+  .hero .wrap{height:auto;min-height:0;max-height:none;padding-bottom:calc(var(--tooth) + 72px)}
+  .field text{display:none}
   .hero h1{margin:12px 0 0 -2px;line-height:.88}
   .hero .lede,.hero .cta{position:static;width:auto}
   .hero .lede{margin-top:var(--s-in);max-width:520px}
@@ -422,6 +423,7 @@ footer .note{margin-top:20px}
 
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+pre,.scrap,.log td,.build .many span,.build .one{font-variant-ligatures:none!important;font-feature-settings:"calt" 0,"liga" 0!important}
 </style>
 </head>
 <body>

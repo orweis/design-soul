@@ -21,9 +21,9 @@ RIGHT=[('2022–2026','Berkshire Hathaway Energy Investor Presentations','bhener
 ('','Corporate Governance','govern/govern.html','9 documents'),
 ('','Common Stock Information','brkshareholderinfo/brkshareholderinfo.html','2 documents'),
 ('','Sustainability','sustainability/sustainabilityintro.html','2 documents')]
-ROWS=[r for pair in zip(LEFT,RIGHT) for r in pair]
+ROWS=LEFT+RIGHT
 def U(u): return e(u if u.startswith('http') else B+u)
-rows=''.join(f'<li class="{"lead" if i==0 else ""}{" stg" if y=="Standing" else ""}{" ing" if (i%2 and not y) else ""}"><span class="y">{y}</span><a href="{U(u)}">{t}</a>{f"<span class=n>{n}</span>" if n else ""}</li>' for i,(y,t,u,n) in enumerate(ROWS))
+rows=''.join(f'<li class="{"lead" if i==0 else ""}{" stg" if y=="Standing" else ""}{" ing" if (i>=len(LEFT) and not y) else ""}"><span class="y">{y}</span><a href="{U(u)}">{t}</a>{f"<span class=n>{n}</span>" if n else ""}</li>' for i,(y,t,u,n) in enumerate(ROWS))
 # table
 def trow(d):
     y=d['y']; yl=f'<a href="{url(y)}">{y}</a>' if url(y) else str(y)

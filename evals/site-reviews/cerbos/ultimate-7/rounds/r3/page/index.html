@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cerbos: nobody gets past the dog</title>
+<meta name="description" content="Authorization for apps, services and AI agents. You write what each may do; Cerbos decides on every request and keeps the evidence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Changa+One&family=Changa:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --y: oklch(0.85 0.17 85);          /* #FFC11E: Cerbos is deciding here */
+  --ink: oklch(0.225 0.004 265);     /* #1B1C1E */
+  --paper: oklch(0.985 0.012 92);
+  --white: oklch(0.997 0.004 92);
+  --shot: oklch(0.21 0.03 265);
+  --ink-2: oklch(0.4 0.004 265);
+  --tint: oklch(0.955 0.06 92);      /* #FFF0C7 */
+  --muted: oklch(0.38 0.01 90);
+  --s-in: 16px; --s-between: 48px; --s-section: 112px;
+  --t-small: 14px; --t-body: 18px; --t-lead: 28px; --t-h3: 44px; --t-h2: 72px; --t-display: 164px;
+  --rule: 2px;
+  --tooth: 34px; --tooth-w: 39.26px;
+  --display: 'Changa One', 'Arial Black', Impact, sans-serif;
+  --text: Changa, 'Trebuchet MS', Verdana, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  --margin: 64px; --gutter: 24px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--t-body)/1.5 var(--text);text-rendering:optimizeLegibility}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.on-ink a:focus-visible{outline-color:var(--y)}
+h1,h2,h3,p,dl,dd,ul,ol,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.02em;word-spacing:.1em;text-wrap:balance}
+p{text-wrap:pretty}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--margin)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter)}
+.skip{position:absolute;left:8px;top:-80px}.skip:focus{top:8px;background:var(--ink);color:var(--y);padding:8px 12px;z-index:99}
+.small{font-size:var(--t-small);line-height:1.45}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono)}
+pre,code,.scrap,.mono,.log td,.build .many span,.build .one{font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0}
+
+/* devices */
+.teeth-down,.teeth-up{height:var(--tooth);background-size:var(--tooth-w) var(--tooth);background-repeat:repeat-x;background-position:50% 0}
+.teeth-down{background-image:conic-gradient(from -30deg at 50% 100%,var(--c,var(--y)) 60deg,transparent 0)}  /* teeth hang from above */
+.teeth-up{background-image:conic-gradient(from 150deg at 50% 0,var(--c,var(--y)) 60deg,transparent 0)}
+.num{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--ink);color:var(--paper);font:700 .78em/1 var(--text);font-variant-numeric:tabular-nums;flex:none}
+.ask{display:flex;align-items:center;gap:12px;font-weight:500;margin-bottom:var(--s-in)}
+.ask .stub{display:inline-block;width:auto;height:auto;border-radius:0;background:var(--ink);color:var(--y);font:400 17px/1 var(--display);padding:6px 10px 7px;letter-spacing:.01em;border-left:6px solid var(--y)}
+.tooth-list li{position:relative;padding-left:24px}
+.tooth-list li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:12px;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}
+.btn{display:inline-block;background:var(--ink);color:var(--y);font:400 24px/1 var(--display);padding:16px 44px 16px 24px;text-decoration:none;
+  clip-path:polygon(0 0,100% 0,calc(100% - 14px) 12.5%,100% 25%,calc(100% - 14px) 37.5%,100% 50%,calc(100% - 14px) 62.5%,100% 75%,calc(100% - 14px) 87.5%,100% 100%,0 100%);transition:transform .15s ease-out}
+.btn:hover{transform:translateX(4px)}
+.btn:active{transform:translateX(8px)}
+.btn,.hdr a,.cta a,.go a{white-space:nowrap}
+.btn:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--y), inset 0 0 0 5px var(--ink)}
+.tag{background:var(--white);color:var(--ink);padding:20px 24px 20px;line-height:1.4}
+.tag dl{display:grid;grid-template-columns:auto 1fr;gap:2px 20px}
+.tag dt{color:var(--muted)}
+.tag dd{font-weight:700}
+.tag .eg{float:right;font-size:var(--t-small);color:var(--muted);margin-left:12px}
+.eg-label{font-size:var(--t-small);color:var(--muted)}
+
+/* top bar and header */
+.bar{background:var(--ink);color:var(--paper);font-size:var(--t-small);line-height:36px;height:36px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 16px}
+.bar a{color:var(--y)}
+.hdr{display:flex;align-items:center;gap:36px;height:88px;font-weight:500;font-size:17px}
+.hdr .logo img{height:36px;width:auto}
+.hdr nav{display:flex;gap:36px;margin-left:auto}
+.hdr a{text-decoration:none}.hdr a:hover{text-decoration:underline}
+.hdr .try{display:inline-block;background:var(--ink);color:var(--y);font:400 18px/1 var(--display);padding:12px 18px}
+.hdr .try:hover{text-decoration:none}
+.menu{display:none}
+
+/* 1 first screen */
+.hero{background:var(--y);position:relative;overflow:hidden}
+.hero .wrap{container-type:inline-size;position:relative;height:calc(100svh - 36px);min-height:800px;max-height:940px}
+.hero h1{font-size:var(--t-display);line-height:.86;margin:8px 0 0 -8px;position:relative;z-index:2}
+.gate{position:absolute;right:var(--margin);bottom:30px;height:min(630px,74%);aspect-ratio:31/37;z-index:1}
+.gate>img{height:100%;width:100%;position:relative;z-index:1}
+.gate .tag{position:absolute;left:9%;top:66%;width:310px;transform:rotate(-4deg);transform-origin:100% 0;z-index:3}
+.gate .tag .q{font:400 46px/.7 var(--display)}
+.queue{position:absolute;left:calc(100% - 100cqw);right:94%;top:58.5%;display:flex;align-items:center;gap:12px;z-index:0}
+.chip{background:var(--ink);color:var(--y);padding:8px 16px 8px;font-size:15px;line-height:1.25;white-space:nowrap;display:block}
+.chip b{display:block;font:400 21px/1.2 var(--display);color:var(--white)}
+.rope{flex:1;height:var(--rule);background:var(--ink);min-width:12px}
+.arrow{flex:none;width:11px;height:14px;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}
+.queue .chip{position:relative;margin-right:24px}
+.queue .chip::after{content:"";position:absolute;right:-24px;top:50%;margin-top:-7px;width:11px;height:14px;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}
+.queue .chip:last-child{margin-right:calc(6cqw - 36px)}
+.queue .chip:last-child::after{right:-28px}
+.hero .lede{position:absolute;left:var(--margin);bottom:62px;width:420px;z-index:2}
+.hero .cta{position:absolute;left:calc(var(--margin) + 462px);bottom:74px;display:flex;align-items:center;gap:28px;font-weight:700;z-index:2}
+.hero .edge{position:absolute;left:0;right:0;bottom:0;--c:var(--paper);height:var(--tooth);background:conic-gradient(from 150deg at 50% 0,var(--paper) 60deg,transparent 0) 50% 0/var(--tooth-w) var(--tooth) repeat-x}
+@media (prefers-reduced-motion:no-preference){
+  .queue .chip{animation:arrive .5s ease-out both}
+  .queue .chip:nth-child(2){animation-delay:.05s}.queue .chip:nth-child(3){animation-delay:.15s}.queue .chip:nth-child(4){animation-delay:.25s}.queue .chip:nth-child(5){animation-delay:.35s}
+  @keyframes arrive{from{transform:translateX(-36px);opacity:0}to{transform:none;opacity:1}}
+}
+.past{padding-top:var(--s-in)}
+.past .row{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.past .row p{font-weight:500;margin-right:8px}
+.past img{height:26px;width:auto}
+.past img.tall{height:28px}
+.past img.uw{height:34px}
+
+main>section[id]{padding-top:var(--s-section)}
+h2{font-size:var(--t-h2);line-height:.95}
+h3{font-size:var(--t-lead);line-height:1.1;letter-spacing:-.01em}
+.lead{font-size:var(--t-lead);line-height:1.3}
+
+/* 2 the room */
+.room h2{grid-column:1/8;font-size:56px;line-height:1.02}
+.room .body{grid-column:1/6;margin-top:var(--s-between)}
+.room .body p+p{margin-top:var(--s-in)}
+.scraps{grid-column:8/13;grid-row:1/4;position:relative;min-height:548px}
+.scrap{position:absolute;background:var(--tint);padding:12px 16px 16px;font:400 15px/1.5 var(--mono);white-space:pre}
+.scrap span{display:block;font:500 var(--t-small)/1.4 var(--text);color:var(--muted)}
+.scrap.none{background:var(--ink);color:var(--y)}.scrap.none span{color:var(--paper)}
+.scraps .eg-label{position:absolute;left:0;bottom:0}
+.folio{grid-column:1/13;margin-top:var(--s-between);font-weight:500;display:flex;align-items:center;gap:12px}
+.folio::after{content:"";width:14px;height:11px;background:var(--ink);clip-path:polygon(0 0,100% 0,50% 100%)}
+
+/* 3 the policy */
+.policy h2{grid-column:1/8}
+.policy .intro{grid-column:8/13;grid-row:2;align-self:end}
+.exhibit{grid-column:1/8;grid-row:3;margin-top:var(--s-between);border-top:var(--rule) solid var(--ink);display:flex;flex-direction:column}
+.exhibit .mn{font:500 14px/1 var(--text);color:var(--ink);margin-left:16px;display:inline-flex;gap:8px;align-items:center;vertical-align:2px}
+.exhibit .mn .num{margin:0;vertical-align:0}
+.foot{margin-top:auto;padding-top:var(--s-in);font-size:var(--t-small);line-height:20px;white-space:nowrap}
+.foot b{font:400 18px/20px var(--display);margin-right:8px}
+.exhibit .file{display:flex;justify-content:space-between;padding:8px 0;font-size:var(--t-small);font-weight:500}
+.exhibit pre{margin:0;font:400 16px/1.9 var(--mono);overflow-x:auto;padding-bottom:4px}
+.exhibit pre .hl{background:var(--y);display:inline-block;padding:0 8px;margin-left:-8px}
+.exhibit pre .num{font-size:12px;margin-left:12px;vertical-align:2px}
+.exhibit pre .c{color:var(--muted)}
+.notes{margin-top:var(--s-in);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px var(--gutter)}
+.notes li{display:flex;gap:12px;align-items:baseline}
+.notes .num{font-size:12px;transform:translateY(-1px)}
+.answer{grid-column:8/13;grid-row:3;margin-top:var(--s-between);display:flex;flex-direction:column}
+.asked{margin-top:var(--s-between);border-top:var(--rule) solid var(--ink)}
+.asked .head{padding:8px 0;font-weight:500;font-size:var(--t-small)}
+.asked li{display:grid;grid-template-columns:7.5em 4em auto 1fr;align-items:baseline;gap:0 12px;padding:6px 8px;margin:0 -8px}
+.asked li b{font:400 22px/1.1 var(--display)}
+.asked li em{font-style:normal;font-size:var(--t-small);color:var(--muted)}
+.asked li.no{background:var(--y)}
+.call{border-top:var(--rule) solid var(--ink)}
+.call p{padding:8px 0;font-weight:500;font-size:var(--t-small);display:flex;justify-content:space-between}
+.call pre{margin:0;font:400 16px/1.7 var(--mono);overflow-x:auto}
+.call .sdks{margin-top:var(--s-in);display:block}
+.shot{margin-top:var(--s-between);border-top:var(--rule) solid var(--ink)}
+.shot .crop{aspect-ratio:474/356;overflow:hidden;position:relative;background:var(--shot)}
+.shot .crop img{position:absolute;right:0;top:-228.2%;width:405%;max-width:none}
+.shot figcaption{padding-top:12px}
+.shot figcaption b{font:400 var(--t-lead)/1.1 var(--display);display:block;margin-bottom:4px}
+
+/* 4 after login */
+.after h2{grid-column:1/8}
+.after .intro{grid-column:8/13;grid-row:2;align-self:end}
+.gatewrap{grid-column:1/13;margin-top:var(--s-between);position:relative}
+.gatewrap::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:var(--tooth);margin-left:calc(var(--tooth) / -2);background:conic-gradient(from 60deg at 0 50%,var(--ink) 60deg,transparent 0) 0 0/var(--tooth) var(--tooth-w) repeat-y}
+.lane{display:grid;grid-template-columns:minmax(0,1fr) 232px minmax(0,1fr);align-items:center;position:relative}
+.lane .in,.lane .out{display:flex;align-items:center;gap:12px}
+.lane .in{padding-right:12px}.lane .out{padding-left:12px}
+.lane .st{position:relative;display:block}
+.lane small{font-size:14px}
+.lane .st small{position:absolute;left:0;bottom:100%;padding-bottom:6px;font-size:var(--t-small);font-weight:500;white-space:nowrap}
+.lane .core{display:flex;flex-direction:column;align-items:center;gap:0;position:relative;z-index:1}
+.lane .sheet{background:var(--white);width:232px;padding:10px 14px 12px;font-size:var(--t-small);line-height:1.35;border-top:var(--rule) solid var(--ink)}
+.lane .sheet b,.lane .pdp b{display:block;font:400 18px/1.2 var(--display)}
+.lane .pdp{background:var(--paper);width:232px;padding:8px 0 4px;text-align:center;font-size:var(--t-small)}
+.lane .pdp b{font-size:22px}
+.lane .pdp{margin-top:0}
+.lane .down,.lane .up{width:14px;height:11px;background:var(--ink);clip-path:polygon(0 0,100% 0,50% 100%);margin:6px 0}
+.lane .up{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.lane .pep{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;font-weight:500;white-space:nowrap;margin-top:-22px}
+.lane .cerbie{width:132px;height:132px;background:var(--y);display:grid;place-items:center;position:relative}
+.lane .cerbie img{height:100px;width:auto}
+.diagram{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(232px + 2 * var(--gutter));padding:var(--s-in) 0 0}
+.diagram h3{padding:0 0 var(--s-in)}
+.diagram .side ul{display:grid;gap:8px}
+.diagram .marks{display:flex;flex-wrap:wrap;gap:16px 18px;align-items:center;margin-top:32px}
+.diagram .marks img{height:24px;width:auto}
+.diagram .marks img.sq{height:30px}
+.diagram .marks .named{display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:15px}
+.diagram .marks p{flex-basis:100%;font-weight:500;font-size:var(--t-small)}
+.parts{grid-column:1/13;margin-top:var(--s-between);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gutter);border-top:var(--rule) solid var(--ink);padding-top:var(--s-in)}
+.parts b{font:400 20px/1.2 var(--display);display:block;margin-bottom:4px}
+.runs{grid-column:1/13;margin-top:var(--s-in)}
+
+/* 5 one second: the peak */
+main>section.second{background:var(--tint);margin-top:var(--s-section);padding-top:0;position:relative}
+main>section.second>.wrap:first-of-type{padding-top:72px}
+.second h2{grid-column:1/8;font-size:112px;line-height:.9}
+.second .intro{grid-column:8/13;align-self:end}
+.field{margin-top:var(--s-between)}
+.field svg{width:100%;height:auto}
+.jaw{--c:var(--ink);height:64px;background-size:73.9px 64px;margin-top:8px}
+.verdict{padding:var(--s-between) 0 96px;position:relative}
+.verdict .tag{grid-column:1/6;background:var(--white);font-size:20px;position:relative;z-index:2;align-self:start;transform:rotate(-2deg)}
+.verdict .tag dd.fx{background:var(--y);justify-self:start;padding:0 8px;margin-left:-8px}
+.verdict .tag .fx{font:400 var(--t-lead)/1.1 var(--display)}
+.verdict .said{grid-column:1/6;font:400 var(--t-h3)/1 var(--display);letter-spacing:-.01em;word-spacing:.14em;margin-bottom:var(--s-in)}
+.verdict .revoke{grid-column:1/6;margin-top:var(--s-in);grid-row:3}
+.quote{display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--gutter);align-items:start}
+.quote img.face{width:96px;height:96px;object-fit:cover;object-position:50% 20%}
+.quote blockquote{font-size:var(--t-lead);line-height:1.3}
+.quote figcaption{margin-top:var(--s-in);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.quote figcaption img{height:22px;width:auto}
+.quote figcaption img[alt="Utility Warehouse"]{height:30px}
+.verdict .quote{grid-column:7/13;grid-row:1/4;align-self:center}
+
+/* 6 the log */
+  .dummy{}
+main>section.log{padding-top:var(--s-section)}
+.log h2{grid-column:1/8}
+.log .intro{grid-column:8/13;grid-row:2;align-self:end}
+.log .tablewrap{grid-column:1/13;margin-top:var(--s-between);overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:500;font-size:var(--t-small);padding:12px 16px 12px 0;border-top:var(--rule) solid var(--ink);vertical-align:bottom}
+td{padding:8px 16px 8px 0;vertical-align:top}
+.log td{font:400 15px/1.5 var(--mono);white-space:nowrap}
+.log tr.first td{background:var(--y);font-weight:700}
+.log tr.first td:first-child{box-shadow:-8px 0 0 var(--y)}
+.log tr.first td:last-child{box-shadow:8px 0 0 var(--y)}
+.log .eg-label{display:block;margin-top:12px}
+.log .quote{grid-column:1/8;margin-top:var(--s-between)}
+.badges{grid-column:8/13;margin-top:var(--s-between)}
+.badges p{font-weight:500;margin-bottom:var(--s-in)}
+.badges ul.stamps{display:flex;flex-wrap:wrap;gap:8px}
+.stamps li{background:var(--ink);color:var(--paper);font:400 16px/1 var(--display);padding:7px 10px 8px;letter-spacing:.02em}
+
+/* 7 who else */
+.versus h2{grid-column:1/7;grid-row:2;align-self:start}
+.build{grid-column:8/13;grid-row:1/4;align-self:stretch;display:grid;grid-template-columns:auto 40px 1fr;grid-template-rows:auto 1fr;align-items:center;gap:0 16px}
+.build .many{display:grid;gap:14px}
+.build .many span{background:var(--tint);font:400 15px/1.4 var(--mono);padding:10px 12px;white-space:nowrap;justify-self:start}
+.build .many .none{background:var(--ink);color:var(--y)}
+.build .into{height:28px;background:conic-gradient(from 240deg at 100% 50%,var(--ink) 60deg,transparent 0) 0 0/20px 28px repeat-x}
+.build .one{background:var(--white);padding:16px 18px 18px;border-top:var(--rule) solid var(--ink);display:grid;gap:4px;font:400 14px/1.5 var(--mono)}
+.build .one p{font:400 20px/1.2 var(--display);margin-bottom:4px}
+.build .one span:first-of-type{background:var(--y);justify-self:start;padding:0 6px;margin-left:-6px}
+.build figcaption{grid-column:1/-1;align-self:end;margin-top:var(--s-in)}
+.versus .quote{grid-column:1/7;grid-row:3;margin-top:var(--s-between)}
+.versus .quote figcaption a{margin-left:0;flex-basis:100%}
+.versus .more{grid-column:1/13;margin:80px 0 0}
+.teams{grid-column:1/5;margin-top:var(--s-in)}
+.lead-team{font-size:22px;line-height:1.3;font-weight:500;margin-bottom:var(--s-in)}
+.versus h3{margin-bottom:var(--s-in)}
+.versus li{margin-bottom:8px}
+.versus .cmp{grid-column:1/13;margin-top:var(--s-between)}
+.cmp th:nth-child(1),.cmp td:nth-child(1){width:22%}
+.cmp th:nth-child(2),.cmp td:nth-child(2){width:33%;padding-right:48px}
+.cmp td{padding:8px 16px 8px 0}
+.cmp td:nth-child(1){font-weight:700}
+.cmp td:nth-child(2){color:var(--muted)}
+.cmp td:nth-child(3){font-weight:500}
+.cmp tbody tr:last-child td{border-bottom:var(--rule) solid var(--ink);padding-bottom:16px}
+.uses{grid-column:5/9;margin-top:var(--s-in)}
+.recog{grid-column:9/13;margin-top:var(--s-in)}
+.awards-line{margin-bottom:var(--s-in);line-height:1.4}
+.awards-line li+li{margin-top:8px}
+
+/* 8 the ending */
+main>section.end{background:var(--y);margin-top:var(--s-section);padding:0 0 96px;position:relative}
+footer{background:var(--y)}
+.end .teeth-down{--c:var(--paper)}
+.end .grid{padding-top:96px;align-items:center}
+.end h2{grid-column:1/8;font-size:128px;line-height:.86;margin-left:-4px}
+.end .line2{grid-column:1/7;grid-row:2;margin-top:var(--s-between)}
+.end .facts{grid-column:1/7;grid-row:3;margin-top:var(--s-in)}
+.end .pass{grid-column:8/13;grid-row:1/4;position:relative}
+.end .tag{font-size:22px;padding:28px 32px 32px;transform:rotate(2deg);margin-right:8px}
+.end .tag dl{gap:4px 24px}
+.end .tag .fx{font:400 34px/1.1 var(--display)}
+.end .tag .go{margin-top:24px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;font-size:var(--t-body);font-weight:700}
+.end .stamp{position:absolute;right:16px;top:-74px;height:120px;width:auto;transform:rotate(8deg)}
+
+footer .in{border-top:var(--rule) solid var(--ink);padding:24px 0 40px}
+footer .muted{color:var(--ink)}
+footer .row{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}
+footer img{height:28px;width:auto}
+footer .row a{text-decoration:none}footer .row a:hover{text-decoration:underline}
+footer .note{margin-top:20px}
+
+/* phone and tablet */
+@media (max-width:1100px){
+  :root{--margin:24px;--s-section:96px;--t-display:62px;--t-h2:44px;--t-h3:32px;--t-lead:22px;--gutter:16px}
+  .hdr{height:56px;gap:12px}
+  .hdr .logo img{height:28px}
+  .hdr nav{display:none}
+  .hdr .try{display:none}
+  .menu{margin-left:auto}
+  .menu{display:block}
+  .menu summary{list-style:none;cursor:pointer;font-weight:700;padding:12px 0 12px 8px;min-height:44px;display:flex;align-items:center}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu[open] .sheet{position:absolute;left:0;right:0;top:56px;background:var(--ink);color:var(--paper);z-index:20;padding:8px var(--margin) 24px}
+  .menu .sheet a{display:block;padding:12px 0;font-size:20px;text-decoration:none;border-bottom:1px solid var(--ink-2)}
+  .hero .wrap{height:auto;min-height:0;max-height:none;padding-bottom:calc(var(--tooth) + 72px)}
+  .field text{display:none}
+  .hero h1{margin:12px 0 0 -2px;line-height:.88}
+  .hero .lede,.hero .cta{position:static;width:auto}
+  .hero .lede{margin-top:var(--s-in);max-width:520px}
+  .hero .cta{margin-top:20px}
+  .btn{font-size:20px;padding:16px 40px 16px 20px}
+  .bar{white-space:normal;height:auto;line-height:1.4;padding:8px 16px}
+  .bar span{display:none}
+  .bar::before{content:"New: a CISO’s benchmark. "}
+  .gate{position:relative;right:auto;bottom:auto;height:250px;margin:32px 0 0 auto}
+  .queue{left:calc(100% - 100cqw);right:auto;top:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+  .queue .rope{display:none}
+  .queue .chip{margin:0;padding:3px 10px 5px;font-size:13px;width:124px}
+  .queue .chip b{font-size:16px}
+  .queue .chip::after{right:-14px;width:9px;height:12px;margin-top:-6px}
+  .queue .chip span{display:block;font-size:12px}
+  .queue .chip:last-child{margin-right:0}
+  .queue .chip:last-child::after{right:-16px}
+  .gate .tag{width:226px;left:-52%;top:70%;font-size:14px;padding:12px 12px 12px}
+  .gate .tag dd{overflow-wrap:normal;white-space:nowrap}
+  .gate .tag .q{font-size:34px}
+  .gate .tag dl{gap:0 12px}
+
+
+
+
+  .past .row{gap:20px 28px;justify-content:flex-start}.past img{height:20px}.past img.tall{height:22px}.past img.uw{height:26px}.past .row p{flex-basis:100%}
+  .grid{display:block}
+  .room h2{font-size:36px}
+  .scraps{min-height:0;margin-top:var(--s-between);display:grid;gap:12px}
+  .scrap{position:static;transform:none!important;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+  .scraps .eg-label{position:static}
+  .exhibit pre{font-size:13px}.call pre{font-size:13px}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  main>section.second{padding-top:64px}
+  .second h2{font-size:60px}
+  .second .intro{margin-top:var(--s-in)}
+  .jaw{height:34px;background-size:var(--tooth-w) 34px}
+  .verdict .tag{transform:none;margin-bottom:var(--s-between);font-size:17px}
+  .verdict .said{top:0}
+  .log .intro{margin-top:var(--s-in)}
+  .verdict .quote{padding-bottom:0;margin-top:var(--s-between)}
+  .verdict{padding-bottom:var(--s-between)}
+  .quote{grid-template-columns:64px minmax(0,1fr);gap:16px}.quote img.face{width:64px;height:64px}
+  main>section.log{padding-top:var(--s-section)}
+  .log td{font-size:13px}
+  .log th:nth-child(1),.log td:nth-child(1),.log th:nth-child(6),.log td:nth-child(6){display:none}
+  .cmp table,.cmp tbody,.cmp tr,.cmp td{display:block;width:auto!important}
+  .cmp thead{display:none}
+  .cmp tr{border-top:var(--rule) solid var(--ink);padding:16px 0}
+  .cmp td{padding:0 0 8px!important}
+
+
+
+
+
+  .notes{grid-template-columns:minmax(0,1fr)}
+  .answer{margin-top:var(--s-between)}
+  .gatewrap::before{left:auto;right:49px;margin:0}
+  .lane{display:block;padding-top:0;margin-bottom:32px}
+  .lane .core{margin:16px 0 16px auto;width:232px;align-items:center}
+  .lane .pep{margin-top:0;flex-direction:row}
+  .lane .in .pep small,.lane .out .pep small{display:none}
+  .build{margin-top:var(--s-between);grid-template-columns:minmax(0,1fr);gap:12px 0}
+  .build .into{width:40px;justify-self:center;transform:rotate(90deg)}
+  .exhibit .mn{display:flex;margin:0 0 6px 24px;white-space:normal}
+  .lane .out>.arrow{display:none}
+  .queue{gap:4px}
+  .gate .tag{top:78%}
+  .build .many span{font-size:11px}
+  .asked li{grid-template-columns:7em 3.5em auto;}
+  .asked li em{grid-column:1/-1}
+  .foot{white-space:normal}
+  .lane .in{padding:0 132px 0 0;justify-content:flex-end}
+  .lane .in .rope{display:none}
+  .lane .cerbie{width:132px;height:132px;margin:12px 0 12px auto}
+  .lane .out{padding:0 132px 0 0;justify-content:flex-end;flex-wrap:wrap}
+  .lane .out .rope,.lane .out .arrow:first-child{display:none}
+  .lane .st small{position:static;display:block;padding:0 0 4px}
+  .diagram{grid-template-columns:minmax(0,1fr);row-gap:var(--s-between);padding-right:96px}
+  .parts{grid-template-columns:minmax(0,1fr);row-gap:var(--s-in)}
+  .cmp td:nth-child(2)::before{content:"A generic policy engine: ";font-weight:500}
+  .cmp td:nth-child(3)::before{content:"Cerbos: ";font-weight:700}
+  .teams,.uses,.recog{margin-top:var(--s-between)}
+  .versus .more{margin-top:var(--s-section)}
+  .versus .quote figcaption a{margin-left:0;flex-basis:100%}
+  .versus .quote{margin-top:var(--s-between)}
+  .versus li a{display:inline-block;padding:4px 0}
+  .end .grid{padding-top:64px}
+  .end h2{font-size:60px;line-height:.9}
+  .end .pass{margin-top:72px}
+  .end .tag{font-size:18px;padding:24px 20px 24px}
+  .end .tag .fx{font-size:26px}
+  .end .stamp{height:92px;top:-60px;right:-6px}
+
+
+
+  footer .row a{padding:8px 0}
+}
+@media (min-width:1101px) and (max-width:1320px){
+  :root{--t-display:140px}
+  .chip{padding:4px 12px 8px;font-size:13px}.chip b{font-size:18px}
+
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+pre,.scrap,.log td,.build .many span,.build .one{font-variant-ligatures:none!important;font-feature-settings:"calt" 0,"liga" 0!important}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bar on-ink"><span>New: A CISO’s benchmark for authorization maturity.</span> <a href="https://solutions.cerbos.dev/authorization-maturity-model-a-cisos-benchmark">Download the ebook</a></div>
+
+<main id="main">
+<!-- 1 -->
+<div class="hero">
+  <div class="wrap">
+    <header class="hdr">
+      <a class="logo" href="https://www.cerbos.dev/"><img src="assets/logo.svg" alt="Cerbos" width="127" height="37"></a>
+      <nav aria-label="Main">
+        <a href="https://www.cerbos.dev/how-it-works">Product</a>
+        <a href="#after-login">Solutions</a>
+        <a href="https://www.cerbos.dev/customers">Resources</a>
+        <a href="https://www.cerbos.dev/pricing">Pricing</a>
+        <a href="https://github.com/cerbos/cerbos">GitHub ★ 4.7k</a>
+        <a href="https://www.cerbos.dev/workshop">Book a demo</a>
+      </nav>
+      <a class="try" href="https://hub.cerbos.cloud/">Try Cerbos</a>
+      <details class="menu">
+        <summary>Menu</summary>
+        <div class="sheet on-ink">
+          <a href="#the-question">The problem</a>
+          <a href="#the-policy">The policy</a>
+          <a href="#after-login">What it fits</a>
+          <a href="#one-second">Speed</a>
+          <a href="#the-log">Audit</a>
+          <a href="#versus">Compared</a>
+          <a href="https://www.cerbos.dev/pricing">Pricing</a>
+          <a href="https://github.com/cerbos/cerbos">GitHub ★ 4.7k</a>
+          <a href="https://www.cerbos.dev/workshop">Book a demo</a>
+          <a href="https://hub.cerbos.cloud/">Try Cerbos</a>
+        </div>
+      </details>
+    </header>
+
+    <h1>Nobody<br>gets past<br>the dog.</h1>
+
+    <p class="lede"><strong>Authorization for apps, services and AI agents.</strong> You write what each may do. Cerbos decides on every request, in under a millisecond, and keeps the evidence.</p>
+    <div class="cta"><a class="btn" href="https://hub.cerbos.cloud/">Try Cerbos</a><a href="https://www.cerbos.dev/workshop">Book a demo</a></div>
+
+    <div class="gate">
+      <ol class="queue" aria-label="Requests waiting to be checked"><li class="rope" aria-hidden="true"></li>
+        <li class="chip"><b>customer</b><span>view · account</span></li>
+        <li class="chip"><b>auditor</b><span>publish · report</span></li>
+        <li class="chip"><b>service</b><span>approve · transfer</span></li>
+        <li class="chip"><b>mcp-client</b><span>view · report</span></li>
+      </ol>
+      <img src="assets/cerbie.svg" alt="Cerbie, the Cerbos mascot" width="31" height="37">
+      <div class="tag">
+        <span class="eg">Example</span>
+        <dl><dt>principal</dt><dd>ai-agent</dd><dt>action</dt><dd>view</dd><dt>resource</dt><dd>salary_record</dd><dt>effect</dt><dd class="q" aria-label="not yet decided">?</dd></dl>
+      </div>
+    </div>
+  </div>
+  <div class="edge" aria-hidden="true"></div>
+</div>
+
+<div class="past wrap">
+  <div class="row">
+    <p>Already past him:</p>
+    <img src="assets/c-wizeline.svg" alt="Wizeline">
+    <img src="assets/c-9fin.svg" alt="9fin">
+    <img src="assets/c-blockchain.svg" alt="Blockchain.com">
+    <img src="assets/c-flash.svg" alt="Flash">
+    <img src="assets/c-doorfeed.svg" alt="DoorFeed">
+    <img src="assets/c-refine.svg" alt="Refine">
+    <img src="assets/c-salesroom.svg" alt="Salesroom">
+    <img class="uw" src="assets/c-utility-warehouse.svg" alt="Utility Warehouse">
+    <img class="tall" src="assets/c-volkswagen.svg" alt="Volkswagen">
+  </div>
+</div>
+
+<!-- 2 -->
+<section id="the-question" class="room wrap">
+  <div class="grid">
+    <div style="grid-column:1/8"><p class="ask"><span class="num stub">check 1</span>“Who is allowed to do what, today?”</p></div>
+    <h2>Someone asks what the agent is allowed to see, and nobody in the room can say.</h2>
+    <div class="body">
+      <p>The answer exists. It is spread across every service you run, in role checks written by whoever needed one that week.</p>
+      <p>Cerbos was founded in 2021 by three people who kept rebuilding those checks at every company they were part of.</p>
+    </div>
+    <div class="scraps" aria-label="Example: the same question answered in five places">
+      <div class="scrap" style="left:0;top:6px;transform:rotate(-3deg)"><span>billing-service / invoices.js</span>if (user.role === "admin" ||
+    user.id === invoice.ownerId) {</div>
+      <div class="scrap" style="left:150px;top:126px;transform:rotate(2deg)"><span>hr-api / salaries.py</span>if "hr_manager" in user.roles:</div>
+      <div class="scrap" style="left:24px;top:226px;transform:rotate(-1.5deg)"><span>gateway / routes.go</span>if claims.Role != "manager" { return 403 }</div>
+      <div class="scrap" style="left:130px;top:324px;transform:rotate(3deg)"><span>reports / export.rb</span>return unless current_user.finance?</div>
+      <div class="scrap none" style="left:20px;top:420px;transform:rotate(-2deg)"><span>agent-tools / query.ts</span>// TODO: what may the agent see?</div>
+      <p class="eg-label">Example: five services, five answers, one missing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="the-policy" class="policy wrap">
+  <div class="grid">
+    <div style="grid-column:1/8"><p class="ask"><span class="num stub">check 2</span>“How hard is this?”</p></div>
+    <h2>Write it down once.</h2>
+    <p class="intro">A Cerbos policy is a YAML file. Security can read it, engineering can review it, and changing a permission is a policy update instead of a code deploy.</p>
+
+    <figure class="exhibit">
+      <div class="file"><span>salary_record.yaml</span><span class="muted">Example</span></div>
+<pre><span class="c">---</span>
+apiVersion: api.cerbos.dev/v1
+resourcePolicy:
+  resource: "salary_record"<span class="mn"><span class="num">1</span>the thing they want to reach</span>
+  version: "default"
+  rules:
+    - actions: ["view"]<span class="mn"><span class="num">2</span>what they want to do to it</span>
+      roles: ["hr_manager"]
+      effect: EFFECT_ALLOW
+
+    - actions: ["view"]
+      roles: ["agent"]<span class="mn"><span class="num">3</span>who is asking</span>
+      <span class="hl">effect: EFFECT_DENY</span><span class="mn"><span class="num">4</span>the answer, where anyone can read it</span></pre>
+      <p class="foot"><b>Write a policy. Watch it decide.</b> <a href="https://play.cerbos.dev/">Open&nbsp;the&nbsp;playground</a></p>
+    </figure>
+
+    <div class="answer">
+      <div class="call">
+        <p><span>Your code asks one question</span><span class="muted">Example</span></p>
+<pre>const allowed = await cerbos.isAllowed({
+  principal: { id: "ai-agent", roles: ["agent"] },
+  resource:  { kind: "salary_record", id: "1042" },
+  action:    "view",
+});  <span class="muted">// false</span></pre>
+        <span class="sdks">SDKs for Go, Java, JavaScript, .NET, PHP, Python, Ruby and Rust.</span>
+      </div>
+      <div class="asked">
+        <p class="head">What this file answers</p>
+        <ul>
+          <li><span>hr_manager</span><span>view</span><b>ALLOW</b></li>
+          <li class="no"><span>agent</span><span>view</span><b>DENY</b></li>
+          <li><span>agent</span><span>edit</span><b>DENY</b><em>no rule matches</em></li>
+        </ul>
+      </div>
+      <p class="foot muted">Example: worked from the policy, not run.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="after-login" class="after wrap">
+  <div class="grid">
+    <div style="grid-column:1/8"><p class="ask"><span class="num stub">check 3</span>“Will it fit what we run?”</p></div>
+    <h2>After login, everyone meets the same teeth.</h2>
+    <p class="intro">Your IdP authenticates. Your IGA provisions roles. Cerbos controls what identities actually do at the resource level, at runtime: in the cloud, self-hosted, on-premise or air-gapped, with RBAC, ABAC, ReBAC and PBAC out of the box.</p>
+
+    <div class="gatewrap">
+      <div class="lane">
+        <div class="in"><span class="rope"></span><span class="st"><small>At the teeth now</small><span class="chip"><b>ai-agent</b>view · salary_record</span></span><span class="pep"><small>PEP SDK asks</small><span class="arrow"></span></span></div>
+        <div class="core">
+          <p class="sheet"><b>Cerbos Hub</b>writes, tests, versions and ships the policy</p>
+          <div class="cerbie"><img src="assets/cerbie.svg" alt="Cerbos"></div>
+          <p class="pdp"><b>Cerbos PDP decides.</b>Open source, stateless. It is the dog.</p>
+          <p class="sheet"><b>Cerbos Synapse</b>fetches identity, resource and relationship data</p>
+        </div>
+        <div class="out"><span class="pep"><small>PEP enforces</small><span class="arrow"></span></span><span class="st"><small>Let through a moment ago</small><span class="chip"><b>sally</b>view · expense</span></span><span class="arrow"></span><span class="rope"></span></div>
+      </div>
+      <div class="diagram">
+        <div class="side left">
+          <h3>Who is asking</h3>
+          <ul class="tooth-list">
+            <li>People: customers, employees, auditors</li>
+            <li>Services and workloads</li>
+            <li>AI agents and MCP clients</li>
+          </ul>
+          <div class="marks">
+            <p>Your identity provider says who they are:</p>
+            <img src="assets/i-okta.svg" alt="Okta"><img src="assets/i-auth-0.svg" alt="Auth0"><span class="named"><img class="sq" src="assets/i-entra-id.svg" alt="">Entra ID</span><img src="assets/i-keycloak.svg" alt="Keycloak"><span class="named"><img class="sq" src="assets/i-aws-cognito.svg" alt="">Cognito</span>
+          </div>
+        </div>
+        <div class="side right">
+          <h3>What they reach</h3>
+          <ul class="tooth-list">
+            <li>Your applications and APIs, tenant by tenant</li>
+            <li>Gateways and service meshes</li>
+            <li>Data platforms, MCP servers and RAG pipelines</li>
+          </ul>
+          <div class="marks">
+            <p>Cerbos is enforced inside: <a href="https://www.cerbos.dev/ecosystem">all integrations</a></p>
+            <img src="assets/i-kong.svg" alt="Kong"><img src="assets/i-envoy.svg" alt="Envoy"><img src="assets/i-gravitee.svg" alt="Gravitee"><span class="named"><img class="sq" src="assets/i-kubernetes.svg" alt="">Kubernetes</span><span class="named"><img class="sq" src="assets/i-trino.svg" alt="">Trino</span><span class="named"><img class="sq" src="assets/i-mcp.svg" alt="">MCP</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 5 the peak -->
+<section id="one-second" class="second">
+  <div class="teeth-down" style="--c:var(--paper)" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="grid">
+      <div style="grid-column:1/8"><p class="ask"><span class="num stub">check 4</span>“Will it slow every request down?”</p></div>
+      <h2>This is one second.</h2>
+      <p class="intro">Cerbos makes more than 10 billion authorization decisions a month. Spread evenly, that is 3,858 every second: one mark each. Every one is answered in under a millisecond.</p>
+    </div>
+    <div class="field" role="img" aria-label="3,858 small marks, one for each check in an average second">
+      <svg viewBox="0 0 1344 414" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><pattern id="m" width="14" height="10" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="10" height="4" fill="#1B1C1E"/></pattern></defs>
+        <rect width="1344" height="400" fill="url(#m)"/>
+        <rect y="400" width="252" height="10" fill="url(#m)"/>
+        <rect x="252" y="400" width="14" height="10" fill="#FFF0C7"/>
+        <rect x="251" y="401" width="16" height="9" fill="#FFC11E" stroke="#1B1C1E" stroke-width="2"/>
+        <text x="282" y="410" font-family="Changa, sans-serif" font-size="14" font-weight="500" fill="#1B1C1E">← 3,858th: ai-agent, view, salary_record</text>
+      </svg>
+    </div>
+  </div>
+  <div class="jaw teeth-up" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="grid verdict">
+      <p class="said">This one did not get past.</p>
+      <div class="tag">
+        <span class="eg">Example</span>
+        <dl><dt>principal</dt><dd>ai-agent</dd><dt>action</dt><dd>view</dd><dt>resource</dt><dd>salary_record</dd><dt>effect</dt><dd class="fx">EFFECT_DENY</dd><dt>policy</dt><dd>resource.<wbr>salary_record.<wbr>vdefault</dd></dl>
+      </div>
+      <figure class="quote">
+        <img class="face" src="assets/p-steve-high.png" alt="Steve High" loading="lazy">
+        <div>
+          <blockquote>“One of our big considerations was speed. We have strict latency tolerances. When it comes to Cerbos – you can call it a hundred times during a request and it doesn’t matter. It’s incredibly fast.”</blockquote>
+          <figcaption><span><strong>Steve High</strong>, Staff Engineer</span><img src="assets/q-complex.svg" alt="Complex"></figcaption>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section id="the-log" class="log wrap">
+  <div class="grid">
+    <div style="grid-column:1/8"><p class="ask"><span class="num stub">check 5</span>“Can I prove it to an auditor?”</p></div>
+    <h2>And he remembers every one.</h2>
+    <p class="intro">Every allow and every deny is written down: who, what, when, and the exact policy and version behind it. Change the policy and the next request gets the new answer; access is revoked in seconds.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>When</th><th>Principal</th><th>Action</th><th>Resource</th><th>Effect</th><th>Policy and version</th></tr></thead>
+        <tbody>
+          <tr class="first"><td>09:41:07.218</td><td>ai-agent</td><td>view</td><td>salary_record</td><td>EFFECT_DENY</td><td>resource.salary_record.vdefault</td></tr>
+          <tr><td>09:41:07.219</td><td>sally</td><td>view</td><td>expense</td><td>EFFECT_ALLOW</td><td>resource.expense.vdefault</td></tr>
+          <tr><td>09:41:07.219</td><td>expense-svc</td><td>update</td><td>expense</td><td>EFFECT_DENY</td><td>resource.expense.vdefault</td></tr>
+          <tr><td>09:41:07.220</td><td>finance-app</td><td>approve</td><td>expense</td><td>EFFECT_ALLOW</td><td>resource.expense.vdefault</td></tr>
+          <tr><td>09:41:07.221</td><td>auditor</td><td>view</td><td>report</td><td>EFFECT_ALLOW</td><td>resource.report.vdefault</td></tr>
+        </tbody>
+      </table>
+      <span class="eg-label">Example decision log</span>
+    </div>
+    <figure class="quote">
+      <img class="face" src="assets/p-rob-crowe.png" alt="Rob Crowe" loading="lazy">
+      <div>
+        <blockquote>“We can trace every permission, investigate suspicious behavior, and answer questions about who did what, when, and why. We’ve gone from guesswork to forensic-level auditing across humans, machines, and everything in between.”</blockquote>
+        <figcaption><span><strong>Rob Crowe</strong>, Principal Engineer</span><img src="assets/q-utility-warehouse.svg" alt="Utility Warehouse"></figcaption>
+      </div>
+    </figure>
+    <div class="badges">
+      <p>Evidence for:</p>
+      <ul class="stamps"><li>SOC 2</li><li>SOC 3</li><li>ISO 27001</li><li>HIPAA</li><li>GDPR</li><li>FedRAMP</li><li>PCI DSS</li><li>NIS2</li><li>DORA</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section id="versus" class="versus wrap">
+  <div class="grid">
+    <div style="grid-column:1/8"><p class="ask"><span class="num stub">check 6</span>“Why not build it ourselves?”</p></div>
+    <h2>Built for authorization, not bent to it.</h2>
+    <figure class="quote">
+      <img class="face" src="assets/p-chuck-hardy.png" alt="Chuck Hardy" loading="lazy">
+      <div>
+        <blockquote>“When I did an audit, I found that the cost of managing authorization and authentication in‑house over the entire lifespan of the company was in the 7 figures. Cerbos saved that.”</blockquote>
+        <figcaption><span><strong>Chuck Hardy</strong>, Head of Engineering</span><img src="assets/q-salesroom.svg" alt="Salesroom"><a href="https://www.cerbos.dev/customers">More success stories</a></figcaption>
+      </div>
+    </figure>
+    <figure class="build" aria-label="Example: five role checks in five services, and the same rules in one policy file">
+      <div class="many">
+        <span style="transform:rotate(-3deg)">if (user.role === "admin")</span>
+        <span style="transform:rotate(2deg);margin-left:28px">if "hr_manager" in roles:</span>
+        <span style="transform:rotate(-1deg)">if claims.Role != "manager"</span>
+        <span style="transform:rotate(3deg);margin-left:20px">unless current_user.finance?</span>
+        <span class="none" style="transform:rotate(-2deg)">// TODO: the agent?</span>
+      </div>
+      <div class="into" aria-hidden="true"></div>
+      <div class="one">
+        <p>policies/</p>
+        <span>salary_record.yaml</span><span>expense.yaml</span><span>report.yaml</span><span>invoice.yaml</span>
+      </div>
+      <figcaption class="small muted">Example: five services, five answers, built and kept in-house; or one folder of policies anyone can read.</figcaption>
+    </figure>
+    <div class="cmp">
+      <table>
+        <thead><tr><th>Or bend a general engine?</th><th>A generic policy engine</th><th>Cerbos</th></tr></thead>
+        <tbody>
+          <tr><td>Policy language</td><td>General-purpose policy languages designed for broader use cases.</td><td>YAML policies purpose-built for authorization, readable by security teams.</td></tr>
+          <tr><td>Authorization model</td><td>Authorization patterns must be assembled from generic primitives.</td><td>First-class RBAC, ABAC, PBAC, and ReBAC with principal/resource/action semantics.</td></tr>
+          <tr><td>Evaluation latency</td><td>Varies by policy complexity and engine architecture.</td><td>Sub-millisecond, optimized for per-request evaluation at machine speed.</td></tr>
+          <tr><td>Policy lifecycle</td><td>Custom sync, manual distribution, separate CI/CD tooling.</td><td>Managed policy lifecycle with CI/CD, testing, and real-time distribution.</td></tr>
+          <tr><td>Audit and compliance</td><td>Decision logs require additional infrastructure to capture and correlate.</td><td>Structured decision logs with policy version lineage, built in.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ask more"><span class="num stub">check 7</span>“Who else has to say yes?”</div>
+    <div class="teams">
+      <h3>Each team’s yes</h3>
+      <p class="lead-team"><a href="https://www.cerbos.dev/for-security-teams">Security</a>: see and govern every access decision.</p>
+      <ul class="tooth-list">
+        <li><a href="https://www.cerbos.dev/for-identity-teams">Identity</a>: close the gap in your IAM stack</li>
+        <li><a href="https://www.cerbos.dev/for-product-teams">Product</a>: ship without authorization holding you back</li>
+        <li><a href="https://www.cerbos.dev/for-developers">Developers</a>: implement authorization once</li>
+      </ul>
+    </div>
+    <div class="uses">
+      <h3>What it guards</h3>
+      <ul class="tooth-list">
+        <li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/ai-security">AI agent guardrails and MCP server security</a></li>
+        <li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/access-control-for-rag">RAG authorization</a></li>
+        <li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/ai-gateway-authorization">AI gateway governance</a></li>
+        <li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/application-permissions">Application permissions</a></li>
+        <li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/per-tenant-custom-policies">Multi-tenant SaaS access control</a></li>
+        <li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/legacy-app-authorization">Legacy application authorization</a></li>
+      </ul>
+    </div>
+    <div class="recog">
+      <h3>Recognised</h3>
+      <ul class="awards-line"><li>API World 2025, Best in Microservices Infrastructure</li><li>API World 2022, Best in API Security</li><li>HackerNoon Startup of the Year 2024</li><li>Startups 100, 2025</li><li>Intellyx Digital Innovator 2023</li></ul>
+      <p class="small">Cerbos’s CPO, Alex Olivier, co-chairs the OpenID AuthZEN working group.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section id="try" class="end">
+  <div class="teeth-down" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="grid">
+      <h2>Unless the policy says so.</h2>
+      <p class="line2 lead">Write a policy. Watch it decide.</p>
+      <p class="facts">The decision point is open source under Apache-2.0, at version 0.58.0, with 4.7k stars on GitHub in December 2026.</p>
+      <div class="pass">
+        <img class="stamp" src="assets/cerbie.svg" alt="">
+        <div class="tag">
+          <dl><dt>principal</dt><dd>you</dd><dt>action</dt><dd>try</dd><dt>resource</dt><dd>cerbos</dd><dt>effect</dt><dd class="fx">EFFECT_ALLOW</dd></dl>
+          <div class="go"><a class="btn" href="https://hub.cerbos.cloud/">Try Cerbos</a><a href="https://www.cerbos.dev/workshop">Book a demo</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap"><div class="in">
+  <div class="row">
+    <img src="assets/logo.svg" alt="Cerbos" width="127" height="37">
+    <a href="https://docs.cerbos.dev/cerbos/latest/index.html">Documentation</a>
+    <a href="https://docs.cerbos.dev/cerbos/latest/quickstart.html">Quickstart</a>
+    <a href="https://play.cerbos.dev/">Playground</a>
+    <a href="https://www.cerbos.dev/how-it-works">Architecture</a>
+    <a href="https://www.cerbos.dev/pricing">Pricing</a>
+    <a href="https://www.cerbos.dev/blog">Blog</a>
+    <a href="https://www.cerbos.dev/company">About</a>
+    <a href="https://github.com/cerbos/cerbos">GitHub</a>
+  </div>
+  <p class="note small muted">Unofficial design concept. Not affiliated with Cerbos.</p>
+</div></footer>
+</body>
+</html>

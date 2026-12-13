@@ -124,7 +124,7 @@ def comp_svg(Y,subs,W=1312,small=False,ink='#000080'):
     if not small:
         # names on two levels, alternating, so neighbours never touch
         lv=[top-56,top-30]
-        LV={1967:0,1972:1,1983:0,1996:1,1998:0,2010:0,2016:1,2022:1,2026:0}
+        LV={1967:0,1972:1,1983:0,1996:1,1998:0,2010:1,2016:0,2022:1,2026:0}
         AN={2016:'end',2026:'end',1967:'start'}
         grouped={}
         for x,cy,lab,y in labs: grouped.setdefault((x,cy,y),[]).append(lab)

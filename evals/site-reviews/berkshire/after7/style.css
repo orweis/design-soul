@@ -230,3 +230,9 @@ h3{font-size:var(--t-l);line-height:1.2;font-weight:700}
   .nextrow{flex-wrap:wrap;gap:4px 8px}
 }
 .repc .rows,.stc .rows{border-top:0}
+
+.open .rows{grid-template-rows:repeat(8,auto);grid-auto-flow:column}
+@media (max-width:900px){
+  .open .rows{grid-template-rows:none;grid-auto-flow:row}
+  .rows.cy li{grid-template-columns:40px 1fr;font-size:14px;column-gap:4px}
+}
