@@ -55,3 +55,82 @@ def year_svg(news,B,W=1312,small=False,ink='#000080',rule='#8a8ac4'):
             tx=x-4 if anc=='start' else x+4 if anc=='end' else x
             o.append(f'<text x="{tx:.1f}" y="{y0-66}" text-anchor="{anc}" class="yl{" yb" if m==12 else ""}" fill="{ink}">{lab}</text>')
     o.append('</svg>'); return ''.join(o)
+
+def month_svg(news,B,W=1312,small=False,ink='#000080'):
+    """2026 as the close-up of one column: one column of dots per month, a filled dot per news release (oldest at the foot),
+    an open dot for each quarterly report; four events named above; the baseline dotted after December 4."""
+    mi={n:i+1 for i,n in enumerate(['January','February','March','April','May','June','July','August','September','October','November','December'])}
+    Q={'May 2':('1st Quarter report','qtrly/links1stqtr26.html'),'August 8':('2nd Quarter report','qtrly/links2ndqtr26.html'),'November 7':('3rd Quarter report','qtrly/links3rdqtr26.html')}
+    EV={'January 2':'Jan. 2: OxyChem joins','July 24':'July 24: Taylor Morrison joins','September 18':'Sept. 18: a new Chairman','December 1':'Dec. 1'}
+    if small: r,u,top,pw=5,13,26,W/12
+    else: r,u,top,pw=9,22,96,W/12
+    base=top+4*u+4; H=base+(30 if small else 40)
+    cols={m:[] for m in range(1,13)}
+    for d,t,uu in sorted(news,key=lambda x:(mi[x[0].split()[0]],int(x[0].split()[1].rstrip(',')))):
+        mn,dd=d.replace(', 2026','').split(); key=f'{mn} {dd}'
+        cols[mi[mn]].append(('rel',key,d,t,uu))
+        if key in Q: cols[mi[mn]].append(('rep',key,)+Q[key])
+    o=[f'<svg class="yr{" yr-m" if small else " yr-d"}" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="The year 2026 drawn as twelve columns, one per month: a filled dot for each of the fifteen news releases and an open dot for each of the three quarterly reports. The line is open after December 4.">']
+    xe=11.5*pw+pw*0.3
+    o.append(f'<line x1="0" x2="{xe:.1f}" y1="{base+.5}" y2="{base+.5}" stroke="{ink}" stroke-width="1"/>')
+    o.append(f'<line x1="{xe+6:.1f}" x2="{W}" y1="{base+.5}" y2="{base+.5}" stroke="{ink}" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>')
+    evx=[]
+    for m in range(1,13):
+        x=(m-.5)*pw
+        o.append(f'<text x="{x:.1f}" y="{base+(16 if small else 26)}" text-anchor="middle" class="yl{" ym" if not small else ""}" fill="{ink}">{MON[m-1][0] if small else MON[m-1]}</text>')
+        for k,it in enumerate(cols[m]):
+            cy=base-u*(k+.5)
+            if it[0]=='rel':
+                _,key,d,t,uu=it
+                o.append(f'<a href="{B}news/{uu}" aria-label="{d}: {t.replace("&","&amp;")}"><title>{d}: {t.replace("&","&amp;")}</title><circle cx="{x:.1f}" cy="{cy:.1f}" r="{r}" fill="{ink}"/></a>')
+                if key in EV: evx.append((x,cy,EV[key],key=='December 1'))
+            else:
+                _,key,lab,qu=it
+                o.append(f'<a href="{B}{qu}" aria-label="{lab}"><title>{lab}</title><circle cx="{x:.1f}" cy="{cy:.1f}" r="{r-.6:.1f}" fill="#fff" stroke="{ink}" stroke-width="1.6"/></a>')
+    if not small:
+        for x,cy,lab,b in evx:
+            o.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{cy-r-4:.1f}" y2="{top-30}" stroke="{ink}" stroke-width="1"/>')
+            anc='start' if x<pw else ('end' if x>W-pw else 'middle')
+            tx=x-4 if anc=='start' else (x+4 if anc=='end' else x)
+            o.append(f'<text x="{tx:.1f}" y="{top-40}" text-anchor="{anc}" class="yl ye{" yb" if b else ""}" fill="{ink}">{lab}</text>')
+    o.append('</svg>'); return ''.join(o)
+
+def comp_svg(Y,subs,W=1312,small=False,ink='#000080'):
+    """The seventy companies on the run's own scale: one column per year 1965-2026, one dot per company at the year it joined."""
+    years=list(range(1965,2027)); pw=W/len(years)
+    if small: r,u,top=2.3,5.4,8
+    else: r,u,top=4.6,10.4,92
+    url={t:u for u,t in subs}
+    by={}
+    for n,(y,lab,src) in sorted(Y.items(),key=lambda kv:(kv[1][0],kv[0].lower())): by.setdefault(y,[]).append((n,lab))
+    mx=max(len(v) for v in by.values()); base=top+mx*u+4; H=base+(16 if small else 28)
+    o=[f'<svg class="cx{" cx-m" if small else " cx-d"}" viewBox="0 0 {W:.0f} {H:.0f}" width="{W:.0f}" height="{H:.0f}" role="img" aria-label="Fifty-eight of the seventy operating companies as dots on a line from 1965 to 2026, each at the year it joined Berkshire, from National Indemnity in 1967 to OxyChem and Taylor Morrison in 2026. The busiest year is 2000, with eight.">']
+    o.append(f'<line x1="0" x2="{W:.0f}" y1="{base+.5:.1f}" y2="{base+.5:.1f}" stroke="{ink}" stroke-width="1"/>')
+    for y in (1965,1975,1985,1995,2005,2015,2026):
+        i=y-1965; x=i*pw+pw/2; anc='start' if y==1965 else ('end' if y==2026 else 'middle'); px=i*pw if y==1965 else (W if y==2026 else x)
+        if small and y in (1975,1985,2005): continue
+        o.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{base+1}" y2="{base+5}" stroke="{ink}" stroke-width="1"/>')
+        o.append(f'<text x="{px:.1f}" y="{base+(14 if small else 22)}" text-anchor="{anc}" class="yl" fill="{ink}">{y}</text>')
+    labs=[]
+    for y,items in by.items():
+        x=(y-1965)*pw+pw/2
+        for k,(n,lab) in enumerate(items):
+            cy=base-u*(k+.5)
+            o.append(f'<a href="{url[n].replace("&","&amp;")}" aria-label="{n.replace("&","&amp;")}, {y}"><title>{n.replace("&","&amp;")}, {y}</title><circle cx="{x:.1f}" cy="{cy:.1f}" r="{r}" fill="{ink}"/></a>')
+        top_cy=base-u*(len(items)-.5)
+        for n,lab in items:
+            if lab: labs.append((x,top_cy,lab,y))
+    if not small:
+        # names on two levels, alternating, so neighbours never touch
+        lv=[top-56,top-30]
+        for j,(x,cy,lab,y) in enumerate(sorted(set((a,b,c,d) for a,b,c,d in labs))):
+            pass
+        grouped={}
+        for x,cy,lab,y in labs: grouped.setdefault((x,cy,y),[]).append(lab)
+        for j,((x,cy,y),names) in enumerate(sorted(grouped.items())):
+            ly=lv[j%2]; text=' and '.join(names)
+            anc='end' if x>W-120 else ('start' if x<60 else 'middle')
+            o.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{cy-r-4:.1f}" y2="{ly+6}" stroke="{ink}" stroke-width="1"/>')
+            tx=x+4 if anc=='end' else (x-4 if anc=='start' else x)
+            o.append(f'<text x="{tx:.1f}" y="{ly}" text-anchor="{anc}" class="yl" fill="{ink}"><tspan font-weight="700">{y}</tspan> {text}</text>')
+    o.append('</svg>'); return ''.join(o)

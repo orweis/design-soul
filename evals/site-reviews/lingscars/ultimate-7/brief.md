@@ -319,5 +319,8 @@ Critic's word: *composed*. Thing to protect: stop 3, the 32 counted blocks under
 
 Look block change: colour, the orange business-info ink is removed; enclosure, the business facts group by the keyline and distance. Ornament change: the term blocks leave the first screen; the giant appearance there is the lease sign; the generator returns medium as the week blocks at stop 4.
 
+**Done in the page (r1):** all three changes as planned above, with the two partial declines written there. Also: the facts list is a plain two-column list under a keyline; Ling's face now sits on the same screen as her stop-2 bubble (bubble beside and above her head, tail pointing at her); the lead offer's price sits inside its feature; the "How to read the sign" key sits in the grid's last cell; the "In stock today" duplicate row was tried and dropped (the six cars are already tagged in stop 1), replaced by an "All in-stock deals" link on the week row; section spacing 80 px. The page is now 9,109 px (10.1 screens), down from 9,753 px (10.8). That is still above eight; the rest of the length is the twelve offers, the facts and the team, which are Keep items.
+Not done: the purple keying halo on the Mazda cut-out's rear arch (the car files contain Ling's photograph, so they stay unaltered).
+
 ## Status
-draft, packet 1 ready
+round 1 revised, packet 2 ready
