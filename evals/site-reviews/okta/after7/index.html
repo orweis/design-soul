@@ -93,10 +93,10 @@
     <p class="line">You can’t answer for an agent you can’t name.</p>
 
     <ol class="qbar" aria-label="Okta’s four questions">
-      <li class="now"><span class="q">Where are my agents?</span><b class="chip">1 of 4</b></li>
-      <li><span class="q">What can they do?</span><b class="chip">2</b></li>
-      <li><span class="q">What are they doing?</span><b class="chip">3</b></li>
-      <li><span class="q">How do I respond?</span><b class="chip">4</b></li>
+      <li class="now" aria-current="step"><span class="q">Where are my agents?</span><small>1 of 4</small></li>
+      <li><span class="q">What can they do?</span><small>2</small></li>
+      <li><span class="q">What are they doing?</span><small>3</small></li>
+      <li><span class="q">How do I respond?</span><small>4</small></li>
     </ol>
 
     <div class="g">
@@ -105,15 +105,12 @@
     </div>
 
     <figure class="scale">
-      <div class="scale-then">
-        <img src="assets/15-agents.png" alt="Fifteen small dots" width="10" height="6">
-        <p><b>2025</b> Fewer than 15 agents</p>
+      <div class="scale-key">
+        <p class="k-then"><i class="dot-15" aria-hidden="true"></i><span><b>2025</b>Fewer than 15 agents. Less than a sixth of one dot.</span></p>
+        <p class="k-now"><span><b>2028</b>More than 150,000 agents. 1,500 dots.</span></p>
+        <figcaption>Agents in use at an average global Fortune 500 enterprise, as Gartner predicts. One dot is 100 agents. Only 13% of organizations think they have the right AI agent governance in place.</figcaption>
       </div>
-      <div class="scale-now">
-        <p><b>2028</b> More than 150,000</p>
-        <img src="assets/150000-agents.png" alt="A field of 150,000 dots, each the same size as the fifteen" width="1296" height="464">
-      </div>
-      <figcaption>Agents in use at an average global Fortune 500 enterprise, as Gartner predicts. One dot is one agent; both drawings are to the same scale. Only 13% of organizations think they have the right AI agent governance in place.</figcaption>
+      <div class="field" role="img" aria-label="1,500 dots, each standing for 100 agents: the 150,000 agents predicted for 2028. The fewer than 15 agents of 2025 fill less than a sixth of one dot."></div>
     </figure>
 
     <div class="found">
@@ -128,38 +125,42 @@
 <section class="sec can" id="can" aria-labelledby="h-can">
   <div class="w">
     <ol class="qbar" aria-label="Okta’s four questions">
-      <li class="done"><span class="q">Where are my agents?</span><b class="chip ok">Answered</b></li>
-      <li class="now"><span class="q">What can they do?</span><b class="chip">2 of 4</b></li>
-      <li><span class="q">What are they doing?</span><b class="chip">3</b></li>
-      <li><span class="q">How do I respond?</span><b class="chip">4</b></li>
+      <li class="done"><span class="q">Where are my agents?</span><small>Answered</small></li>
+      <li class="now" aria-current="step"><span class="q">What can they do?</span><small>2 of 4</small></li>
+      <li><span class="q">What are they doing?</span><small>3</small></li>
+      <li><span class="q">How do I respond?</span><small>4</small></li>
     </ol>
     <div class="g can-g">
-      <figure class="plate c1-6"><img src="assets/okta-art-agents-scopes.webp" alt="Okta’s illustration of the AI agents directory: two agents, each Active and owned by IT-Admins, with the scopes read:jira-work, write:jira-work and manage:jira-configuration listed under “Only include”." width="1400" height="1204"></figure>
-      <div class="c7-12 can-t">
+      <figure class="opened c1-7">
+        <p class="cap">Aurora Auditor, opened <span>Example</span></p>
+        <div class="tile">
+          <div class="hd"><span>Name</span><span>Status</span><span>Owner</span></div>
+          <div class="row"><span class="nm">Aurora Auditor</span><span><b class="chip ok">Active</b></span><span class="ow"><i class="om"></i>IT-Admins</span></div>
+          <div class="op">
+            <p class="op-l">Only include</p>
+            <p class="op-v"><code>read:jira-work</code><code>write:jira-work</code><code>manage:jira-configuration</code></p>
+            <p class="op-l">Connected resources</p>
+            <p class="op-v op-apps"><span>Jira</span><span>Google</span><span>GitHub</span></p>
+          </div>
+        </div>
+      </figure>
+      <div class="c8-12 can-t">
         <h2 id="h-can">Only what its owner allows.</h2>
         <p class="lead">Least-privilege policies on every connection an agent makes. Cross App Access moves the decision from each app’s consent screen to your identity provider, so IT decides what connects and sees what is accessed.</p>
         <p class="note">25+ early adopters of Cross App Access, including Anthropic, Zoom and Slack. 8,464 integrations in the Okta Integration Network, 17 of them AI agent providers (December 2026).</p>
       </div>
     </div>
 
-    <div class="kinds">
-      <p class="cap">One directory, three kinds of identity</p>
-      <div class="tile">
-        <a class="row kind kind-lead" href="https://www.okta.com/solutions/secure-ai/"><span class="nm">AI agents<small>Secure the agentic enterprise.</small></span><span><b class="chip ok">Agent SSO included</b></span><span class="go">Okta for AI Agents&nbsp;→</span></a>
-        <a class="row kind" href="https://www.okta.com/products/workforce-identity/"><span class="nm">Your workforce<small>Empower your workforce, human and non-human.</small></span><span></span><span class="go">Okta Workforce Identity&nbsp;→</span></a>
-        <a class="row kind" href="https://www.okta.com/products/okta-customer-identity/"><span class="nm">Your customers<small>Protect your customer experience.</small></span><span></span><span class="go">Okta Customer Identity&nbsp;→</span></a>
-      </div>
-    </div>
   </div>
 </section>
 
 <section class="sec doing" id="doing" aria-labelledby="h-doing">
   <div class="w">
     <ol class="qbar" aria-label="Okta’s four questions">
-      <li class="done"><span class="q">Where are my agents?</span><b class="chip ok">Answered</b></li>
-      <li class="done"><span class="q">What can they do?</span><b class="chip ok">Answered</b></li>
-      <li class="now"><span class="q">What are they doing?</span><b class="chip">3 of 4</b></li>
-      <li><span class="q">How do I respond?</span><b class="chip">4</b></li>
+      <li class="done"><span class="q">Where are my agents?</span><small>Answered</small></li>
+      <li class="done"><span class="q">What can they do?</span><small>Answered</small></li>
+      <li class="now" aria-current="step"><span class="q">What are they doing?</span><small>3 of 4</small></li>
+      <li><span class="q">How do I respond?</span><small>4</small></li>
     </ol>
     <div class="g doing-g">
       <div class="c1-7">
@@ -190,10 +191,10 @@
 <section class="sec respond" id="respond" aria-labelledby="h-respond">
   <div class="w">
     <ol class="qbar" aria-label="Okta’s four questions">
-      <li class="done"><span class="q">Where are my agents?</span><b class="chip ok">Answered</b></li>
-      <li class="done"><span class="q">What can they do?</span><b class="chip ok">Answered</b></li>
-      <li class="done"><span class="q">What are they doing?</span><b class="chip ok">Answered</b></li>
-      <li class="now"><span class="q">How do I respond?</span><b class="chip">4 of 4</b></li>
+      <li class="done"><span class="q">Where are my agents?</span><small>Answered</small></li>
+      <li class="done"><span class="q">What can they do?</span><small>Answered</small></li>
+      <li class="done"><span class="q">What are they doing?</span><small>Answered</small></li>
+      <li class="now" aria-current="step"><span class="q">How do I respond?</span><small>4 of 4</small></li>
     </ol>
     <div class="g">
       <h2 id="h-respond" class="c1-7">With one switch.</h2>
@@ -223,7 +224,18 @@
       </ol>
       <p class="cap">System Log, continued <span>Example</span></p>
     </figure>
-    <figure class="plate cross c9-12"><img src="assets/okta-art-agent-deactivated.webp" alt="Okta’s illustration of an agent record: Aurora Auditor, managed status Inactive, with the notice “AI agent deactivated successfully”." width="1200" height="1120"></figure>
+    <figure class="rec cross c9-12">
+      <div class="tile">
+        <p class="cap">AI agents <span>Example</span></p>
+        <p class="rec-nm">Aurora Auditor</p>
+        <p class="rec-act"><span>Actions</span><span class="s-off">Deactivate</span><span class="s-on">Activate</span></p>
+        <dl>
+          <div><dt>Managed status</dt><dd><b class="chip off s-off">Inactive</b><b class="chip ok s-on">Active</b></dd></div>
+          <div><dt>Name<code>agentName</code></dt><dd>Aurora Auditor</dd></div>
+        </dl>
+        <p class="rec-note s-off"><span aria-hidden="true">✓</span>AI agent deactivated successfully</p>
+      </div>
+    </figure>
   </div>
 </section>
 
@@ -265,7 +277,7 @@
       <div class="tile c1-8 end-tile">
         <div class="hd"><span>Name</span><span>Status</span><span>Owner</span></div>
         <div class="row end-row"><span class="nm">Your next agent</span><span><b class="chip ok">Active</b></span><span class="ow"><i class="om"></i>You</span></div>
-        <div class="end-act"><p>A name, an owner and an off switch for every agent you run.</p><a class="btn btn-b" href="https://www.okta.com/contact-sales/">Talk to us</a></div>
+        <div class="end-act"><p>A name, an owner and an off switch for every agent you run.</p><p class="end-btns"><a class="tl" href="https://www.okta.com/products/govern-ai-agent-identity/">How Okta finds unmanaged agents</a><a class="btn btn-b" href="https://www.okta.com/contact-sales/">Talk to us</a></p></div>
       </div>
       <div class="c10-12 end-more">
         <a href="https://www.okta.com/start-a-free-trial/">Start a free trial<small>30 days, in your own time</small></a>
@@ -278,14 +290,24 @@
 </section>
 </main>
 
-<section class="minds" aria-labelledby="h-minds">
-  <div class="w g">
-    <div class="c1-4"><h2 id="h-minds">Go inside the minds of the leaders in identity</h2><p class="cats"><a href="https://www.okta.com/blog/">AI &amp; Innovation</a><a href="https://www.okta.com/blog/">Identity Security</a><a href="https://www.okta.com/products/release-overview/">Product Releases</a><a href="https://www.okta.com/blog/">Industry Insights</a><a href="https://www.okta.com/newsroom/">Company News</a></p></div>
-    <ul class="c5-12">
-      <li><a href="https://www.okta.com/blueprint-alliance/"><b>Blueprint Alliance</b><span>A shared blueprint for securing AI</span><i>→</i></a></li>
-      <li><a href="https://www.okta.com/products/single-sign-on-workforce-identity/"><b>Agent SSO</b><span>Strengthen security &amp; simplify access for AI agents &amp; humans</span><i>→</i></a></li>
-      <li><a href="https://www.okta.com/solutions/secure-ai/"><b>Okta secures AI</b><span>Stop shadow AI, eliminate credential sprawl, &amp; protect every identity</span><i>→</i></a></li>
-    </ul>
+<section class="minds" aria-labelledby="h-kinds">
+  <div class="w">
+    <div class="kinds">
+      <h2 id="h-kinds">One directory, three kinds of identity</h2>
+      <div class="tile">
+        <a class="row kind kind-lead" href="https://www.okta.com/solutions/secure-ai/"><span class="nm">AI agents<small>Secure the agentic enterprise.</small></span><span><b class="chip ok">Agent SSO included</b></span><span class="go">Okta for AI Agents&nbsp;→</span></a>
+        <a class="row kind" href="https://www.okta.com/products/workforce-identity/"><span class="nm">Your workforce<small>Empower your workforce, human and non-human.</small></span><span></span><span class="go">Okta Workforce Identity&nbsp;→</span></a>
+        <a class="row kind" href="https://www.okta.com/products/okta-customer-identity/"><span class="nm">Your customers<small>Protect your customer experience.</small></span><span></span><span class="go">Okta Customer Identity&nbsp;→</span></a>
+      </div>
+    </div>
+    <div class="g minds-g">
+      <div class="c1-4"><h2 id="h-minds">Go inside the minds of the leaders in identity</h2><p class="cats"><a href="https://www.okta.com/blog/">AI &amp; Innovation</a><a href="https://www.okta.com/blog/">Identity Security</a><a href="https://www.okta.com/products/release-overview/">Product Releases</a><a href="https://www.okta.com/blog/">Industry Insights</a><a href="https://www.okta.com/newsroom/">Company News</a></p></div>
+      <ul class="c5-12">
+        <li><a href="https://www.okta.com/blueprint-alliance/"><b>Blueprint Alliance</b><span>A shared blueprint for securing AI</span><i>→</i></a></li>
+        <li><a href="https://www.okta.com/products/single-sign-on-workforce-identity/"><b>Agent SSO</b><span>Strengthen security &amp; simplify access for AI agents &amp; humans</span><i>→</i></a></li>
+        <li><a href="https://www.okta.com/solutions/secure-ai/"><b>Okta secures AI</b><span>Stop shadow AI, eliminate credential sprawl, &amp; protect every identity</span><i>→</i></a></li>
+      </ul>
+    </div>
   </div>
 </section>
 

@@ -179,14 +179,15 @@ Devices (device — specimen — structural job — where it appears):
 Also notation, not ornament: losses in parentheses (05); the false small-capital name (01).
 Ornament ink(s): navy; brown only for 2025.        Stroke weight: 1px (rules), 2px dotted (row rules).
 The motif at three sizes — giant: the run, 1312 px wide.      medium: the leaders of the table and of the "2026" row.      small: the dotted rule under each row and the dotted focus ring.
-Rich sections: 1 (the run), 4 (the table), 6 (the next row).        Quiet sections: 2, 3, 5.
+Rich sections: 1 (the run), 4 (the table), 6 (the year row), 7 (the next row).        Quiet sections: 2, 3 (empty on purpose), 5.
 Hand-overs (boundary — method):
   1|2  the asterisk rule
-  2|3  the asterisk rule
-  3|4  a ground hand-over: the index of years, last block of the letters, already stands on the table's tint
+  2|3  white space: the quiet frame needs no device
+  3|4  a ground hand-over: the tint begins with the table
   4|5  a folio: "2025 letter, pages 19 and 20", then the tint ends
   5|6  the asterisk rule
-  6|footer  "— END —"
+  6|7  the asterisk rule
+  7|footer  "— END —"
 ```
 
 ## Wow
@@ -214,8 +215,8 @@ Six sentences: Once, Berkshire printed one row for a year and wrote one letter a
 |---|---|
 | Opening | the run above the sixteen rows, all on the first screen; the button opens the newest letter |
 | The row | year or span (bold, 104 px column), the link in its exact old wording, then a date or a count; 4 px inside a row, a dotted rule between rows, 24 px and a solid rule between groups |
-| The groups | by the year they belong to: the open year; the letters; the table; what has no year |
-| The return | section 4, about 60% down: the run on its side as the printed table |
+| The groups | by the year they belong to: the letters; the table; what has no year; the open year (moved after the record in round 1) |
+| The return | section 4, about 45% down: the run on its side as the printed table |
 | The one exception | the two letter pages in section 3, the only photographs of anything on the page |
 | The ending | the next row: 2023, 2024, 2025 small, then "2026 . . . not yet written" at 132 px, with the button |
 
@@ -233,14 +234,15 @@ Beat table:
 
 | # | Section | Sentence | Objection | The idea here | Figure | Picture (claim, job, kind, says) | Devices | Ground, density | Emptiness | View | Height | Hand-over |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Every year since 1965 | Once | none yet | the run, opening state; every link a row | the run with the headline in its sky | each year has a place; set identity and show scale; data art from the table; that the early years were wild and the late ones calm | upright dots; ledger rule | white, dense | the sky right of 1990, taken by the headline | from far | 1 | asterisks |
-| 2 | The year still open | Every day | current? | the newest year's row opened: what 2026 holds so far | the news list | 2026 is filling; prove; the real cover and the reports table's row; that the annual column for 2026 is empty | year head; ledger rule | white, dense | above the lists, right of the head | as a list | 1 | asterisks |
-| 3 | Read it in the words it was written in | Until, Because | who writes now? is it him? | two rows, 2024 and 2025, opened to their letters | the two pages | the hand changed and the page did not; show the thing; the real first pages; the two salutations | year head; ledger rule | white, open | right of the head | close, one item | 1.2 | ground hand-over |
+| 1 | Every year since 1965 | Once | none yet | the run, opening state; every link a row | the run with the headline in its sky | each year has a place; set identity and show scale; data art from the table; 1965–76 drawn pale (no letter), 1977 ticked "first letter here", the 2025 column dropped by a brown dotted line to its row and the button | upright dots; ledger rule | white, dense | the sky right of 1990, taken by the headline | from far | 1 | asterisks |
+| 2 | Read it in the words it was written in | Until, Because | who writes now? is it him? | two rows, 2024 and 2025, opened to their letters | the two pages | the hand changed and the page did not; show the thing; the real first pages, matched in crop, unboxed; the two salutations | year head; ledger rule | white, open | right of the head | close, one item | 1.2 | white space |
+| 3 | Warren E. Buffett, 1930–2026 | (the hinge) | none | none: the quiet frame | the "teacher" line at heading scale | none, type only | year head | white, empty | everything right of the line | one sentence | 0.6 | ground hand-over to the tint |
 | 4 | Berkshire's Performance vs. the S&P 500 | Until finally | the whole record? | the run on its side, decisive state | the table | every year is there, losses too; prove; the table set with care; the S&P column and the parentheses | leaders; year head | tint, the densest | none: the dense screen | from the side, all rows | 1 | folio |
 | 5 | What does not change with the year | (reference) | complete? | rows with no year; two companies carry "joined 2026" | the seventy names | none: a reference block, compressed | ledger rule | white, dense | right of the head | as a list | 0.8 | asterisks |
-| 6 | The next row | Ever since | can I ask? | answered state: one row waiting | "2026" | the record goes on; set identity; type as the picture; that the row exists before its figure | giant leader; "— END —" | white, open | under the row, left of the button | one item, very close | 0.6 | END, then the footer |
+| 6 | The year still open | Every day | current? | the motif in a new state: 2026 as one row, January to December, a dot per release, rings for the quarterly reports, the line left open after December 4 | the year row | 2026 is filling; prove; drawn in code from the release dates; that the year has no figure yet | year row; ledger rule | white, dense under an open drawing | above the row | as a line, then a list | 1 | asterisks |
+| 7 | The next row | Ever since | can I ask? | answered state: one row waiting | "2026" | the record goes on; set identity; type as the picture; that the row exists before its figure | giant leader; "— END —" | white, open | under the row, left of the button | one item, very close | 0.6 | END, then the footer |
 
-Counts — sections: 6, plus the footer.   without a graphic: 1 (section 5, a compressed reference block).   commonest graphic form and its share: a designed table or list as the graphic, 2 of 6 (33%).
+Counts — sections: 7, plus the footer.   without a graphic: 2 (section 3, the quiet frame by design; section 5, a compressed reference block).   commonest graphic form and its share: a designed table or list as the graphic, 2 of 6 (33%).
 
 Lost-character check (old graphic — kept where / replaced by): GEICO logo — kept, the real file, in the footer with its line. Grooved rules — replaced by the asterisk rule and the dotted ledger rule. Bullets — replaced by the year at the head of each row. Nothing else was on the page.
 
@@ -274,6 +276,20 @@ Reference blocks — carried / compressed / moved: the sixteen links, carried on
 - Open: the 2025 mark is two dots at the right edge and still easy to pass over, though labelled twice. The squint shows the headline as the heaviest thing and the run second.
 - Lint after build: 7 FAIL, 93 REFLEX, 1 WARN. Standing, with reasons: en dashes in year ranges (Berkshire's notation); "Acme" (Acme Brick Company is a real subsidiary); the word count (a list page); no Hallmark stamp (built directly). Open: two phone menu labels reported as wrapping at 320 px, and one link reported past the 375 px screen inside the closed menu.
 
+## Round 1 revision (structure review, word: composed)
+
+Started by the previous lead, finished here. Plan changed first (beat table above), then the page.
+
+1. Frame 4 rebuilt as two things. The "Every letter, by year" strip is gone (the table's Year column links every letter). The four leftover rows beside it are gone (all are in the first-screen index). The "teacher" line has its own section between the letters and the table, at heading scale (44 px italic) with nothing beside it; its label is now an h2. The tint holds only the table. The table title is left-aligned like every other head. The table's totals sit under the third column as a ruled foot.
+2. The run is a row of doors. 1965 to 1976 are drawn pale (no letter); 1977 has a full-height tick and "1977: first letter here"; the 2025 column drops a brown dotted line to "10.9 2025" at the right end of the row beside the button, so column, row and button are one object. The index's left column now holds only dates and year spans ("Notice", "Archived", "sec.gov", "A to X", "Standing", "A and B" removed). Phone: the readout now runs the full width so "2025" sits under the dotted drop line, and the button is full width.
+3. 2026 is drawn in the motif and moved after the record: one row, January to December, a dot per release (fifteen), rings for the three quarterly reports with their links under the months, four labelled events, the line dotted open after December 4. The list sits beneath. The unreadable brown cover is deleted. The two facsimiles are recropped to the same margin and top offset, borders dropped. "not yet written" appears only in the ending.
+
+Protected: the ending (2023, 2024, 2025 rows, then "2026 . . . not yet written", the same brown button). Nothing added between the rows and the big one. On the phone the big row now holds on one line at 390 (64 px year, 22 px words) instead of wrapping "not yet written" to its own line; it still wraps at 320.
+
+Also fixed: the phone-menu lint failures (FAIL 34, the link past the 375 screen inside the closed menu; FAIL 49a, two menu labels wrapping at 320). The closed menu's nav is no longer laid out, and the open menu was checked at 320, 375 and 390: seven labels, one line each, inside the screen. A 320 px overflow in "Still to come" fixed. Quarter-report labels on the 2026 row moved below the months, where one collided with the July 24 tick. The phone table's three blocks now share column widths and show one header.
+
+Strip compared with r0: frames 2 to 6 differ visibly (quiet "teacher" frame, table alone on its tint, 2026 row before the ending).
+
 ## Status
 
-draft, packet 1 ready
+round 1 revised, packet 2 ready

@@ -1,0 +1,242 @@
+Cerbos: nobody gets past the dog
+file:///home/user/design-soul/evals/site-reviews/cerbos/after7/index.html
+
+Skip to content
+New: A CISO’s benchmark for authorization maturity. Download the ebook
+Product
+Solutions
+Resources
+Pricing
+GitHub ★ 4.7k
+Book a demo
+Nobody
+gets past
+the dog.
+
+Authorization for apps, services and AI agents. You write what each may do. Cerbos decides on every request, in under a millisecond, and keeps the evidence.
+
+Try Cerbos
+Book a demo
+customer
+view · account
+auditor
+publish · report
+service
+approve · transfer
+mcp-client
+view · report
+Example
+principal
+ai-agent
+action
+view
+resource
+salary_record
+effect
+?
+
+Already past him:
+
+1
+“Who is allowed to do what, today?”
+
+Someone asks what the agent is allowed to see, and nobody in the room can say.
+
+The answer exists. It is spread across every service you run, in role checks written by whoever needed one that week.
+
+Cerbos was founded in 2021 by three people who kept rebuilding those checks at every company they were part of.
+
+billing-service / invoices.js
+if (user.role === "admin" ||
+    user.id === invoice.ownerId) {
+hr-api / salaries.py
+if "hr_manager" in user.roles:
+gateway / routes.go
+if claims.Role != "manager" { return 403 }
+reports / export.rb
+return unless current_user.finance?
+agent-tools / query.ts
+// TODO: what may the agent see?
+
+Example: five services, five answers, one missing.
+
+Written down once
+
+2
+“How hard is this?”
+
+Write it down once.
+
+A Cerbos policy is a YAML file. Security can read it, engineering can review it, and changing a permission is a policy update instead of a code deploy.
+
+salary_record.yaml
+Example
+---
+apiVersion: api.cerbos.dev/v1
+resourcePolicy:
+  resource: "salary_record"1
+  version: "default"
+  rules:
+    - actions: ["view"]2
+      roles: ["hr_manager"]
+      effect: EFFECT_ALLOW
+
+    - actions: ["view"]
+      roles: ["agent"]3
+      effect: EFFECT_DENY4
+1
+The thing they want to reach.
+2
+What they want to do to it.
+3
+Who is asking: a user, a service, an agent.
+4
+The answer, where anyone can read it.
+
+Your code asks one question
+Example
+
+const allowed = await cerbos.isAllowed({
+  principal: { id: "ai-agent", roles: ["agent"] },
+  resource:  { kind: "salary_record", id: "1042" },
+  action:    "view",
+});  // false
+SDKs for Go, Java, JavaScript, .NET, PHP, Python, Ruby and Rust.
+Write a policy. Watch it decide.
+The real playground, cropped to its answer for an expense: each action allowed or denied. Open the playground
+
+3
+“Will it fit what we run?”
+
+After login, everyone meets the same teeth.
+
+Your IdP authenticates. Your IGA provisions roles. Cerbos controls what identities actually do at the resource level, at runtime: in the cloud, self-hosted, on-premise or air-gapped, with RBAC, ABAC, ReBAC and PBAC out of the box.
+
+At the teeth now
+ai-agent
+view · salary_record
+Let through a moment ago
+sally
+view · expense
+Who is asking
+People: customers, employees, auditors
+Services and workloads
+AI agents and MCP clients
+
+Your identity provider says who they are:
+
+What they reach
+Your applications and APIs, tenant by tenant
+Gateways and service meshes
+Data platforms, MCP servers and RAG pipelines
+
+Cerbos is enforced inside: all integrations
+
+Cerbos PDP decides.
+Open source, stateless, built to scale horizontally. It is the dog.
+PEP SDKs enforce.
+Language-native clients put the question from your code.
+Cerbos Hub administers.
+Write, test, version and distribute policies; see the audit trail.
+Cerbos Synapse enriches.
+Fetches identity, resource and relationship data before each decision.
+
+4
+“Will it slow every request down?”
+
+This is one second.
+
+Cerbos makes more than 10 billion authorization decisions a month. Spread evenly, that is 3,858 every second: one mark each. Every one is answered in under a millisecond.
+
+This one did not get past.
+
+Example
+principal
+ai-agent
+action
+view
+resource
+salary_record
+effect
+EFFECT_DENY
+policy
+resource.salary_record.vdefault
+“One of our big considerations was speed. We have strict latency tolerances. When it comes to Cerbos - you can call it a hundred times during a request and it doesn’t matter. It’s incredibly fast.”
+Steve High, Staff Engineer
+
+5
+“Can I prove it to an auditor?”
+
+And he remembers every one.
+
+Every allow and every deny is written down: who, what, when, and the exact policy and version behind it. Change the policy and the next request gets the new answer; access is revoked in seconds.
+
+When	Principal	Action	Resource	Effect	Policy and version
+09:41:07.218	ai-agent	view	salary_record	EFFECT_DENY	resource.salary_record.vdefault
+09:41:07.219	sally	view	expense	EFFECT_ALLOW	resource.expense.vdefault
+09:41:07.219	expense-svc	update	expense	EFFECT_DENY	resource.expense.vdefault
+09:41:07.220	finance-app	approve	expense	EFFECT_ALLOW	resource.expense.vdefault
+09:41:07.221	auditor	view	report	EFFECT_ALLOW	resource.report.vdefault
+Example decision log
+“We can trace every permission, investigate suspicious behavior, and answer questions about who did what, when, and why. We’ve gone from guesswork to forensic-level auditing across humans, machines, and everything in between.”
+Rob Crowe, Principal Engineer
+
+Evidence for:
+
+6
+“Why not build it ourselves?”
+
+Built for authorization, not bent to it.
+“When I did an audit, I found that the cost of managing authorization and authentication in-house over the entire lifespan of the company was in the 7 figures. Cerbos saved that.”
+Chuck Hardy, Head of Engineering
+More success stories
+Or bend a general engine?	A generic policy engine	Cerbos
+Policy language	General-purpose policy languages designed for broader use cases.	YAML policies purpose-built for authorization, readable by security teams.
+Authorization model	Authorization patterns must be assembled from generic primitives.	First-class RBAC, ABAC, PBAC, and ReBAC with principal/resource/action semantics.
+Evaluation latency	Varies by policy complexity and engine architecture.	Sub-millisecond, optimized for per-request evaluation at machine speed.
+Policy lifecycle	Custom sync, manual distribution, separate CI/CD tooling.	Managed policy lifecycle with CI/CD, testing, and real-time distribution.
+Audit and compliance	Decision logs require additional infrastructure to capture and correlate.	Structured decision logs with policy version lineage, built in.
+7
+“Who else has to say yes?”
+Each team’s yes
+Security: see and govern every access decision
+Identity: close the gap in your IAM stack
+Product: ship without authorization holding you back
+Developers: implement authorization once
+What it guards
+AI agent guardrails and MCP server security
+RAG authorization
+AI gateway governance
+Application permissions
+Multi-tenant SaaS access control
+Legacy application authorization
+Recognised
+
+HackerNoon Startup of the Year 2024, Startups 100 2025, API World 2025 and 2022, Intellyx Digital Innovator 2023. Cerbos’s CPO, Alex Olivier, co-chairs the OpenID AuthZEN working group.
+
+Unless the policy says so.
+
+Write a policy. Watch it decide.
+
+The decision point is open source under Apache-2.0, at version 0.58.0, with 4.7k stars on GitHub in December 2026.
+
+principal
+you
+action
+try
+resource
+cerbos
+effect
+EFFECT_ALLOW
+Try Cerbos
+Book a demo
+Documentation
+Quickstart
+Playground
+Architecture
+Pricing
+Blog
+About
+GitHub
+
+Unofficial design concept. Not affiliated with Cerbos.

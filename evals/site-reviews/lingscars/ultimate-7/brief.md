@@ -145,22 +145,151 @@ Rules
 - **B. Ling's road signs** (from the notation and process, 13, 14, 26): the page is signposted like a British road: a green route sign carries the headline and the four stops, the lease is a chevron sign reading 9+23, the price is the yellow sticker, the car stands on tarmac. Display face Overpass.
 - **C. Ling says** (from the people and the archive, 11, 16 to 19): a photo-comic in the classic site's clothes: bright paisley margins, a pale cyan column, Ling's photograph in a panel, her real line in a yellow bubble, an orange facts card. Display face Bangers; body Arial, as specimen 16.
 
-**Chosen, and which test decided:** waiting for the chooser.
+
+**Chosen, and which test decided:** C, "Ling says", ranked first by the blind chooser (`boards/choice.md`), decided by **logo swap and squint**: it is the only board whose figure no rival can own (the owner herself, speaking), and at 200 px the face and the yellow bubble win. Combined, as the chooser advised: from A, the price at poster scale crossed by the car, and the search on the first screen; from B, the plain "9 upfront, then 23 monthly" and the four numbered stops. The chooser's faults on C, and what the build does about each:
+- action cut off at the fold: the search is a full-width row whose bottom edge sits above 900 px; "Get deals" is whole.
+- dead bands: the first screen is one composition with no empty band; the bubble, price, car and blocks interlock.
+- the portrait pasted on a white box: Ling's photograph leaves the first screen; it appears once, at stop 2, standing on the page with no frame, at its native 433 px.
+- the face twice: one face on the first screen, the one at the car window; the bubble's tail points at it.
+- default sans in the price card: no price card; the price is the deal lettering (03), the terms are the three blocks, the sum line is Overpass 800.
+- the car too small: the car is the widest thing on the screen (850 px).
+- thick outlines, hard offset shadows, comic capitals: tied to specimens or dropped. The yellow outlined lettering with a hard shadow is used only where the deal slides use it, the price and the closing line (03 to 06). The comic capitals (Bangers) are used only for Ling's own published words, in her bubble (17). The black keyline is the one enclosure rule, from 07 to 09 and 03's blocks. No box carries an offset shadow.
 
 ## Look block
-After the choice.
+
+```
+Spacing     base 4 px. Three tiers:
+            inside a group   --s-in: 12px
+            between groups   --s-between: 32px
+            between sections --s-section: 112px
+            (phone: 12 / 24 / 64)
+Type        display face — Lilita One: the deal lettering (03 to 09: heavy, rounded, flared capitals). Price, headings, stop tabs, prices in lists.
+            speech face — Bangers: only Ling's own published words, in her bubble (17's comic italic capitals).
+            text face — Overpass (400, 600, 800): body, labels, and the lease sums, which are set as a road sign sets them (14; Overpass is the free Highway Gothic).
+            body 18 px; display 340 px (the first-screen price); ratio 18.9 : 1, a stance of two sizes far apart. Section heads 64 px.
+            sizes on one ratio: 14 / 16 / 18 / 24 / 40 / 64 / 112 / 340 (16 only for dense lists and form controls). Three or four on any one screen besides the price.
+Grid        12 columns, gutter 24 px; max width 1312 px inside the paisley margins.
+            lines: the left content edge (32 px), the column-7 line (the right half of every split), the right content edge.
+Enclosure   one method: a 4 px black keyline (--key), from the deal blocks and category cards (03, 07 to 09). Used on the page edge, the stop tabs and their baseline, the search controls, the category cards and the business-info list. No shadowed cards anywhere. Grouping otherwise by distance.
+Colour      ground paper oklch(1 0 0); ink oklch(0.17 0.02 275); tint oklch(0.93 0.05 200), the classic site's pale cyan column (11, 12); tint-2 oklch(0.97 0.02 200).
+            flat inks, never gradients: yellow oklch(0.94 0.2 106) = the stop you are at, the price, Ling's bubble; magenta oklch(0.55 0.25 348) = the one action, the monthly blocks, list prices; blue oklch(0.33 0.3 265) = headings, links, the upfront blocks; red oklch(0.56 0.24 27) only inside what Ling says; orange oklch(0.78 0.14 65) only on the business-info list (16).
+            the one saturated field: the classic paisley (11), only in the side margins and the ending's band, never behind reading.
+Radius      22 px (the block's rounded top, tabs and term blocks); 6 px (the road sign); 50% (the bubble). Shadow: none, except the hard 9/10 px ink offset under the deal lettering (03).
+Pictures    one style line: the subject's own, flat and bright, on white: the cars cut from the deal slides with Ling at the window, the cartoon cards, the published photographs at or below native size.
+            one treatment: no frames, no crops of faces, no filters; cars always side-on on the baseline; photographs of Ling unaltered.
+```
 
 ## Ornament block
-After the choice.
+
+```
+Generator: the term block, a rectangle with rounded top corners standing on a baseline (specimen 03's three pillars). Its sibling is the chevron road sign that writes the lease as a sum (14).
+Devices (device — specimen — structural job — where it appears):
+1. The stop tab — 03 + 15 ("Quote > Proposal > Order > Delivery") — section numbering and the navigation of the four stops — the first screen (stop 1 lit), each section opener ("2 Proposal ... stop 2 of 4"), the ending (all four lit).
+2. The lease sign "< 9+23" — 14, 12 — states each deal's payment shape; the key that reads the list — beside every price in the list and the ending, at giant size at the peak.
+3. The rental block — 03 — the unit of measure: one rental — 32 of them at the peak, small as the bullet of "Not in the 32".
+4. Ling's bubble — 17 — marks her own published words only, and is the page's h1 — first screen, stop 2, the team line, the ending.
+5. The blue-and-white candy rule — 17's top and bottom edges — divider at the two hard boundaries (stop 1 to stop 2; page to footer).
+Ornament inks: black, plus the block's own magenta/blue/yellow.   Stroke weight: 4 px (3 px on controls and small signs).
+The motif at three sizes — giant: the three term blocks and the £280 on the first screen; the 32 blocks at the peak.   medium: the stop tabs opening each section.   small: the "Not in the 32" bullets and the lease signs in the list.
+Rich sections: the first screen, the peak (stop 3), the ending.   Quiet sections: the list (stop 1), the proof (stop 2) is mid.
+Hand-overs (boundary — method):
+- first screen to the list: the term blocks stand on the search row, which is the next section's top edge (crossing element; the blocks' baseline becomes the form's top rule).
+- list to stop 2: the candy rule (17).
+- stop 2 to stop 3: ground hand-over to the pale cyan column.
+- stop 3 to stop 4: ground back to white; the stop tab rises (folio "stop 4 of 4").
+- stop 4 to the ending: the paisley band with the four cars standing across its bottom edge (crossing element).
+- ending to footer: the candy rule.
+```
 
 ## Wow
-After the choice.
+
+```
+The wow screen: the first screen. The peak (stop 3) is strong, not loud.
+Technique, and the specimen behind it: type as the picture, crossed by the object: the price at 340 px in the deal lettering, overlapped by the car with Ling at the window, standing on its three term blocks (03, the live headline-deal slide).
+First-screen studies (sketches/study-1..3.png):
+  1. the deal dominant: £280 huge, the car crossing it, the bubble from the car window, the blocks, the search row below. One figure (price + car) wins the squint. KEPT.
+  2. Ling's line dominant, her photograph left, the car crossing the bubble: two faces, price small; the bubble and the photograph compete.
+  3. full-bleed paisley with the price and bubble on it: the pattern fights the lettering; a white band below reads as a second page; the photograph again.
+Opening state at full ink — what is drawn: the whole deal as quoted: name and derivative, £280 a month inc VAT, "9 upfront, then 23 monthly", business price, the three labelled term blocks, the car with Ling shouting from the window, stop 1 of 4 lit, the working search beneath it.
+How the object changes at the peak and at the ending: peak — the same Mazda goes small and the price becomes 32 equal blocks, 9 blue upfront and 23 magenta monthly, drawn to scale with the sum (poster becomes diagram); ending — all four stops lit, the one car is joined by the other three headline deals, small, parked on the paisley, each with its price and sign, above the same search (one becomes all; picture becomes control).
+Motion (purpose, resting still): one orchestrated load: the car drives in from the left (0.7 s) and the bubble pops (0.25 s), so the deal arrives as a delivery. Rests on the full first screen; off under prefers-reduced-motion; nothing scroll-tied.
+```
 
 ## Plan
-After the choice.
+
+**Six sentences**
+1. *Once*, you wanted a new car for a fixed sum a month. (first screen: today's headline deal, quoted)
+2. *Every day*, the sites you tried were call centres, comparison grids and sales robots, and nobody would say who they were. (stop 1: every quote said plainly; stop 2's internal line "A lease is two years of your money. You should know who you're dealing with.")
+3. *Until* you found a seller who puts her name, her head and her address on every deal. (stop 2: Proposal, who she is)
+4. *Because of that*, you can count the whole lease before you sign. (stop 3: Order, the 32 rentals, the peak)
+5. *Until finally* the car is at your door in four to twelve weeks, delivered by named people. (stop 4: Delivery)
+6. *Ever since*, it has been four stops and a car with Ling in it. (ending: four cars, the search)
+
+**Objections and published counters**
+
+| Objection | Counter the organisation publishes | Where | Rung |
+|---|---|---|---|
+| Fit: "Do they have my car, at my price?" | the twelve special offers with initial payment, term and mileage; 52 makes; the search | stop 1 | 5 (the thing itself) |
+| Trust: "Who is this, and is it legitimate?" | business info published in full (company 06178634, FCA 721481, ICO); The Guardian, Feb 2017; Fleet News, Jan 2006; Dragons' Den, Feb 2007; Feefo; BVRLA | stop 2 | 3 and 2 |
+| Price: "What will I really pay?" | the deal's own terms, summed: 9 x £280 + 23 x £280 = £8,960; the £225 processing fee, optional maintenance and BVRLA hand-back stated | stop 3 | 4 (derived, arithmetic shown) and 7 (the limits stated) |
+| Timing and effort: "How long, and will I be passed round a call centre?" | "most arrive in 4 to 12 weeks"; free delivery to mainland UK on most deals; four named people, "No call centres. No sales robots." | stop 4 | 3 and 6 |
+
+**Beat table**
+
+| # | Section | Sentence | Objection | The idea here | Figure | Picture (claim / job / kind / says) | Devices | Ground, density | Emptiness | View | Height | Hand-over |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Quote (first screen) | Once | — | object quoted, stop 1 lit | £280 crossed by the car | "This car, this price, these terms" / show the thing / the real slide artwork, recut / Ling is in the car | stop tabs; term blocks (giant); bubble | white, rich | none: the dense poster | one item, close up, from the side | 1 | blocks stand on the search row |
+| 2 | Stop 1: every quote | Every day | Fit | the same sign on every deal; the lead deal larger | the lead offer (2 x 2) | "Twelve real offers, each said as a sum" / prove / the real car views + lease signs, a key / every deal has the same plain shape | lease sign (small); stop tab | white, dense | right of the heading | as a list | 2.5 | candy rule |
+| 3 | Stop 2: Proposal | Every day / Until | Trust | Ling herself, signed; the facts list | Ling's photograph under her bubble | "She publishes who she is" / show a person + prove / her published photograph, the business-info list (16), the Guardian mark, the signed Dragons' Den capture, the real truck / a face, an address and a refusal | bubble; stop tab | white, mid | left of the press quotes | one person, close | 1.8 | ground hand-over to cyan |
+| 4 | Stop 3: Order (peak) | Because of that | Price | object taken apart: 32 blocks, car small on top | the 32-block chart | "Count them before you sign" / show scale / unit chart drawn in code from the True list / the sum is a length you can see | rental block; lease sign (giant) | cyan, rich | above the monthly row, left of the car | as parts, from far | 1.4 | ground back to white, tab rises |
+| 5 | Stop 4: Delivery | Until finally | Timing, effort | the three categories as flat ink fields; the team | the blue in-stock card (lead) | "In stock arrives in weeks, from named people" / set identity + show a person / the cartoon cards (07 to 09) and the team portraits / Ling on a motorbike, the people who answer the phone | stop tab; bubble | white, mid | below the lead card's caption | as a set of three, then as people | 1.7 | paisley band with cars crossing |
+| 6 | Keys (ending) | Ever since | — | answered: four stops lit, four cars parked, the search | the four cars on the paisley | "Four stops. Which car?" / show the thing / the four real deal cars / the one deal joined by all | stop tabs (all lit); lease signs; candy rule | paisley band then white, rich | right of the closing line | all items, from far | 1 | candy rule to footer |
+
+**Counts** — sections: 6. Without a graphic: 0. Commonest graphic form: the real car views (sections 1, 2, 6) = 3 of 6, 50% by section; but they serve different jobs and views (one close, a list, a parked row). Over the 40% limit: accepted, because the car with Ling in it *is* the signature object and two of the three are its states; the middle sections use other forms (photograph and documents; unit chart; cartoon cards and portraits).
+Rich and quiet: rich, dense, mid, rich, mid, rich. Neighbours never match on ground, density and height. Every row of three or more has a lead: the offers (lead 2 x 2), categories (in stock lead), team (Ling first, the bubble spans), the four parked cars are true peers (four headline deals, same format).
+The turn: stop 3, one past the middle, changes medium: from pictures to a diagram drawn from the sum.
+
+**Lost-character check (old graphic — kept where / replaced by)**
+- paisley ground — kept: side margins and the ending's band.
+- wordmark with cartoon — kept: header, the real file.
+- four deal slides (carousel) — replaced by: the Mazda as the first-screen figure and all four parked together at the ending, each linked.
+- three cartoon cards — kept: stop 4, larger, the in-stock card as lead.
+- twelve car views — kept: stop 1.
+- 52 makes' marks — kept: stop 1, "Or start from a make".
+- Feefo — kept: first screen and ending. BVRLA — kept: ending.
+- social icons — replaced by: named text links in the footer (no icon set on the page).
+- motorcomplete mark — kept as a text credit "Powered by motorcomplete".
+
+**First and last frames, as a pair:** the first screen shows one car, huge, under its price, stop 1 lit, the search beneath. The last screen shows the same car small among the other three headline deals, each with its price and sign, all four stops lit, "Four stops. Which car?", and the same search, with "Get deals", directly beneath.
+
+**Reference blocks — carried / compressed / moved:** the offers and makes: carried at stop 1 in the sign format. The nine questions: carried, filed under the stop where they arise (four at stop 1, two at stop 2, one at stop 3, one at stop 4; "Why lease with LINGsCARS?" becomes the ending's line). The "Why Choose" claims: carried at stop 4. The contact block, legal links, regulatory paragraph, social links: moved to the footer, verbatim.
 
 ## Pre-build check (twelve lines)
-After the plan.
+
+1. **Idea:** every lease goes through Ling's four named stops, so the page takes one of her deals, with her at the wheel, from quote to delivery.
+2. **Object:** the Mazda 6e headline deal: quoted at poster scale on the first screen; taken apart into 32 rentals at the peak, the car small on top; parked, small, beside the other three deals and the search at the ending.
+3. **Action:** "Get deals", the search; on the last screen it is the full-width row directly under "Four stops. Which car?", with the four cars above it.
+4. **Internal line:** "A lease is two years of your money. You should know who you're dealing with." — the lead under stop 2's heading.
+5. **Middle:** stop 1 answers fit with every real offer written as the same sum; stop 2 answers trust with Ling's face, her published facts and the press, signed; stop 3 answers price with the 32 rentals counted; stop 4 answers timing and effort with "4 to 12 weeks", the three categories and the four named people.
+6. **Pair:** one car huge under £280 with stop 1 lit, then four cars small with all stops lit; the search under both.
+7. **Look:** the classic LINGsCARS site's clothes worn to her current deal artwork: paisley margins, a white column, flat magenta, blue and yellow, black keylines, her words in a comic bubble; the display face is Lilita One, from the deal lettering of specimen 03.
+8. **Do-not-use:** avoids the geometric sans headline, the boxed search as figure (it is a row below the figure), the anonymous car render, a colour band behind a white headline, review stars in the header, seasonal costume, rounded icon cards, pill controls, both house kits; uses a big price only as the deal lettering crossed by the car (03), numbered steps only as Ling's own four stops (15), and a car render only with Ling at the window (03 to 06).
+9. **Wow:** the first screen: type as picture crossed by the object (03); at full ink: the price, the car with Ling shouting, the three blocks, her line in the bubble, stop 1 lit, the search.
+10. **Graphics:** 1 the deal (show the thing); 2 the offers' car views and signs (prove); 3 Ling's photograph, facts list, press marks, the Dragons' Den capture and the truck (show a person, prove); 4 the 32-block chart (show scale); 5 the cartoon cards and the team (identity, person); 6 the four parked cars (show the thing). None bare.
+11. **Ornament:** generator the rounded-top block on a baseline; devices the stop tab, the lease sign, the rental block, the bubble, the candy rule; hand-overs as in the Ornament block (crossing blocks, candy rule, ground to cyan, ground back with the tab, the paisley band with cars, candy rule).
+12. **Unlike the nearest rival:** a page for Select or leasing.com in this method would be a brand-coloured search hero with a studio car and stars; this one is a named woman shouting from the car, her four stops, her address, her refusal of the Dragons, and the lease counted in her own road-sign notation.
+
+## Step 7: own look at round 0
+
+Captures: `rounds/r0/cap-*`.
+1. **First frame covered:** each frame still belongs only to LINGsCARS: lease signs on every offer, Ling's photograph and signed bubble, the Dragons' Den capture, the 32 blocks with the Mazda and her head, the cartoon cards, the four cars with her at every window.
+2. **Object three times:** yes: quoted (850 px car, 340 px price), taken apart (car at 44% width on 32 blocks), parked (four cars at about 280 px each, with the form).
+3. **First-screen tests:** delete the visual (cover the car): the price still stands, but the screen loses whose it is and the bubble points at nothing, so the visual carries it. Hide the navigation: the stop tabs, the bubble "I am Ling!" and her head at the window still say whose page.
+4. **Graphics and ornament:** no bare sections. Every device traces to 03, 14, 15 or 17 and sits on a number, a boundary, the data or the action.
+5. **Finish checklist, fixed in this pass:** the lease signs in the list were wrong (term minus upfront); now upfront + (term - 1), as the classic site and the Mazda check (9+23) require; the BYD now reads 9+35. Phone: the bubble had drifted over the car's nose from a desktop offset; it now sits above Ling's head with its tail on her, and "A month inc VAT" sits under the price. Stop 2's questions left a five-column hole on the right; they now run in two columns. Type sizes put on tokens (14 off-token sizes down to 8).
+6. **Keep smaller or gone?** The carousel is gone, replaced by all four deals shown; the social icons are text links. Nothing else is smaller.
+Show me (steve-jobs-design-review 3, 5) and trunk test (ux-heuristics): not separately run in this pass; the trunk test answers (site: logo; page: stop tabs; sections: menu; where am I: the lit tab; search: the row under the first screen).
+Known open faults left for the critics: the page is long (about 11 screens at 1440, against five or six) because the twelve offers and 52 makes are carried at stop 1; the peak chart leaves an open area between its labels and the car; Trustpilot is a bare text link at the ending.
 
 ## Status
-boards ready
+draft, packet 1 ready

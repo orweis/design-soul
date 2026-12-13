@@ -115,7 +115,7 @@ Chosen, and which test decided: **A, the gate sign**, chosen by a blind chooser 
 Spacing     base 8 px. Three tiers:
             inside a group  --s-in: 16px
             between groups  --s-between: 48px
-            between sections --s-section: 144px (96px on the phone)
+            between sections --s-section: 112px (96px on the phone; 144px until r1, tightened to bring the page nearer eight screens)
 Type        display face — Changa One: headlines, the button, effect words. Specimen 20 (the wordmark's heavy squared slab).
             text face — Changa (400, 500, 700): everything read.
             third face — JetBrains Mono: real policy text and code only. Never headings or eyebrows.
@@ -185,14 +185,14 @@ Beat table:
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Nobody gets past the dog | 1 | — | the check arrives: opening state | the headline, crossed by the dog | every request stops here / set identity, show the thing / the real mascot with drawn tags / who is in the queue and that the last is undecided | tooth row; tag (rich) | yellow, open | the band of yellow between headline and dog | the dog face on, the queue from the side | 1 | shaped edge, marks under it |
 | 2 | Nobody in the room can say | 2 | names the problem | the check with no gate: the same question answered in scraps | the internal line as heading | permission lives in scraps of code / show change (the before) / typographic illustration: five code scraps, one with no answer for the agent / that there is nowhere to look | callout number; tooth marker (quiet) | paper, open | left of the scraps, under the heading | from above, scattered | 0.9 | folio |
-| 3 | Write it down once | 3 | effort | the tag's four lines become a policy's four notes | the policy file | one file anyone can read / prove, show the thing / the policy set as an exhibit with four callouts; the real playground capture / which line decides | callout numbers; yellow highlight (quiet) | paper, dense | none: the dense screen | close up, one item | 1.2 | crossing caption |
-| 4 | What happens after login | 4 | fit | the gate from the side: who arrives, what lies beyond | the gate line with Cerbie on it | everything stops at one line / explain a mechanism / diagram with labels inside and real marks / what Cerbos is between | tooth row (vertical); tooth marker (medium) | paper, medium | above the diagram, right of the heading | plan, from the side | 1 | one line running on |
+| 3 | Write it down once | 3 | effort | the tag's four lines become a policy's four notes | the policy file | one file anyone can read / prove, show the thing / the policy set as an exhibit with four callouts; beside it the call (`// false`) and, under it, the real playground capture cropped to its answer rows / which line decides | callout numbers; yellow highlight (quiet) | paper, dense | none: the dense screen | close up, one item | 1.2 | crossing caption |
+| 4 | What happens after login | 4 | fit | the gate from the side: the example slip at the teeth, an allowed one already past | one lane: ai-agent's slip at the teeth, Cerbie, sally's slip let through; the spine ends where the columns end | everything stops at one line / explain a mechanism / one picture: the lane over two columns, identity marks on the asking side, enforcement marks on the reaching side; the four parts as one row of equals beneath / what Cerbos is between | tooth row (vertical); tooth marker (medium) | paper, medium | above the diagram, right of the heading | plan, from the side | 1 | one line running on |
 | 5 | This is one second | 5 | trust: speed | decisive state: the dog is a line, the tag is 3,858 | the field of marks meeting the line | 3,858 checks in a second / show scale / unit chart drawn to count; the decided tag enlarged; one portrait / how many, and that one was stopped | tooth row (giant); tag (rich) | tint, full | none: the full screen | from far, all of them | 1.2 | crossing tag |
 | 6 | And he remembers | 5 | trust: audit | logged state: the tag is a row | the log | every decision is kept / prove / ruled table of the log; nine real marks; one portrait / what is written down for each | callout number; tag as the first row (quiet) | paper, dense | right margin beside the quote | as a list | 1 | folio |
-| 7 | Why not build it yourself | 6 | alternative | the gate between two columns: what arrives, what passes | the gate line | purpose-built beats adapted / show change / the comparison with the tooth line down it; one portrait / which side is past the dog | tooth row (vertical); callout number (quiet) | paper, medium | under the left column | side by side | 1 | shaped edge |
+| 7 | Why not build it ourselves (6), then who else has to say yes (7) | 6 | alternative | the cost of building it, then the comparison, then each team's yes | heading beside Chuck Hardy's quotation | purpose-built beats adapted / show change / portrait and quotation beside the heading; the comparison ruled plainly (no teeth); then the team, use-case and award links in three columns under callout 7 / why not build it, and who else signs off | callout number (quiet) | paper, medium | under the table | side by side | 1.3 | shaped edge |
 | 8 | Unless the policy says so | 6 | — | answered: the visitor's own tag, allowed, holding the action | the tag with the button | your turn / set identity / the tag at large size, Cerbie as a stamp / that you are let through | tag; tooth row (rich) | yellow, open | left of the tag, under the headline | one item, close | 0.8 | — |
 
-Below the ending, compressed: links by team and use case, awards and standards, then the footer.
+Below the ending: only the footer row and the disclaimer (r1: the link block moved above the close, under callout 7).
 
 Counts — sections: 8.   without a graphic: 0.   commonest graphic form and its share: table, 2 of 8 (25%).
 Neighbours: views all differ; no two neighbours match on ground, density and height. One hard change of ground family (paper to tint at 5); no dark ground anywhere.
@@ -213,7 +213,7 @@ Lost-character check (old graphic — kept where / replaced by):
 
 First and last frames, as a pair: "Nobody gets past the dog." over a queue ending in a tag marked "?", with Try Cerbos beside it — and "Unless the policy says so." over one tag, yours, marked EFFECT_ALLOW, with Try Cerbos inside it. Same tag, same yellow; the dog shrinks from the figure to a stamp and the tag grows from a detail to the figure.
 
-Reference blocks — carried: the comparison (7), the integrations (4), the platform parts (4). compressed: team and use-case links, awards, AuthZEN (below the ending). moved: the remaining nine quotations (a link to success stories), the full footer link index (footer).
+Reference blocks — carried: the comparison (7), the integrations (4), the platform parts (4). compressed: team and use-case links, awards, AuthZEN (callout 7, above the ending). moved: the remaining nine quotations (a link to success stories), the full footer link index (footer).
 
 ## Pre-build check (twelve lines)
 
@@ -230,6 +230,18 @@ Reference blocks — carried: the comparison (7), the integrations (4), the plat
 11. The tooth; devices: tooth row, numbered callout, paper tag, single-tooth marker; hand-overs as listed, four kinds.
 12. Permit's page built this way would have its Akita in a painted scene and no gate; only Cerbos has "the one dog nobody gets past", a mascot whose teeth can be the page's rule, and a request grammar of principal, action, resource to hang on them.
 
+## Revision r1 (structure review)
+
+Review: `critique/1-structure/review.md` (word: composed). Taken in order; plan changed above first.
+
+1. Frames 4-5 rebuilt as one picture: a lane across the gate (ai-agent's slip "at the teeth now", Cerbie, sally's slip "let through a moment ago"), the two columns under it with identity marks on the asking side and enforcement marks on the reaching side, each on one row, and the tooth spine ending where the columns end. PDP / SDKs / Hub / Synapse taken out of the spine and set as one row of four equals with one left edge; the models line folded into the intro, the integrations link into the enforcement label. The intro fills the right half beside the headline.
+2. Playground: no new capture could be made (no binary or container may be run, and the hosted playground's example cannot be changed to ours without running it), so the real capture is cropped to its Actions / Result rows, unclipped, set under the `isAllowed` call, captioned honestly as "cropped to its answer for an expense". The YAML is the one figure of frame 3. No capture was faked.
+3. The page ends on the ALLOW slip: the team / use / award links moved above the close under a new callout 7, "Who else has to say yes?"; Chuck Hardy's quotation given a home beside the heading under callout 6, now "Why not build it ourselves?" (his sentence is about the cost of building in-house). Numbering starts at 1. The tooth spine is gone from the comparison; a plain 2px rule closes it.
+
+Faults fixed: phone bar shows its link; phone chips keep their actions and one arrow points down to the dog; playground no longer clipped; no spine tooth in the tinted band and the DENY card stays inside it; awards at a readable size; the hero's last arrow now touches the dog. Kept: the slip's journey, unchanged (?, the yellow mark, "This one did not get past.", the log row, you / try / cerbos / EFFECT_ALLOW).
+
+Length: 9.8 screens (r0) to 9.0 (r1) by merging (section rhythm 144 to 112, the heading and quote of section 6 side by side, the parts row and its line merged, the link block folded into one three-column row). Nothing kept was cut. Still above eight: the peak and the comparison are not shortened further without cutting.
+
 ## Status
 
-draft, packet 1 ready
+round 1 revised, packet 2 ready

@@ -191,11 +191,12 @@ h3{font-size:var(--t-l);line-height:1.2;font-weight:700}
   .repc,.comp{margin-top:calc(var(--s-between)*2)}
   .pg+.pg{margin-top:var(--s-between)}
   .perfs{grid-template-columns:1fr;row-gap:0}
-  .perf+.perf thead{display:none}
+  .perf+.perf thead,.perfs>div .perf thead{display:none}
+  .perf{table-layout:fixed}.perf tr>:first-child{width:72px}.perf tr>:nth-child(n+3){width:84px}.perf td.ld,.perf thead td{width:auto}
   .perf td{padding:8px 0}.perf tbody th a{display:inline-block;padding:8px 12px 8px 0}
   .cl{columns:2}.cl li{padding:8px 0}
   .plain li{padding:8px 0}
-  .nextrow{flex-wrap:wrap;gap:8px 12px}.nextrow b{font-size:84px;margin-left:-4px}.nextrow i{min-width:60px}.nextrow em{font-size:26px}
+  .nextrow{gap:8px}.nextrow b{font-size:64px;margin-left:-4px}.nextrow i{min-width:32px;background-size:16px 8px}.nextrow em{font-size:22px;white-space:nowrap}
   .last b{width:var(--ycol)}
   .endgrid,.fgrid{grid-template-columns:minmax(0,1fr);row-gap:var(--s-between)}
   .endact{justify-content:flex-start;flex-wrap:wrap}
@@ -206,4 +207,5 @@ h3{font-size:var(--t-l);line-height:1.2;font-weight:700}
   .mast .wm-n{font-size:13px}.mast .wm-n b{font-size:20px}
   .addr strong{display:block;margin-left:0}
   .menu summary{padding:0 8px}
+  .nextrow{flex-wrap:wrap;gap:4px 8px}
 }
