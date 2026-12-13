@@ -1,20 +1,46 @@
 {
   "slug": "okta",
   "kind": "story",
-  "status": "boards ready",
+  "status": "draft, packet 1 ready",
   "idea": "Okta asks four questions of every agent -> the page asks them of one unnamed agent until it has a name, an owner and an off switch",
   "native_object": "one row of Okta's AI agents directory: NAME, STATUS, OWNER",
   "signature": {
     "object": "the directory row",
     "opening": "the directory written out in full, with one row reading 'No name yet / UNMANAGED / No owner' as the heaviest thing on the screen",
-    "decisive": "planned: the row alone at screen width, set INACTIVE, with Okta's own 'deactivated successfully' art and the real event type",
-    "answered": "planned: the row at stamp size, named, ACTIVE, with an owner, beside the one action"
+    "decisive": "the row alone at screen width on black, 'Aurora Auditor · INACTIVE · IT-Admins', with a working CSS switch, Okta's deactivation art and the documented DENY event",
+    "answered": "the row inside a tile on the blue stage: 'Your next agent · ACTIVE · You', with the one action in the row"
   },
   "one_action": "Talk to us (contact sales)",
   "old_exits": 20,
   "villain": "the agent nobody listed (shadow AI); the alternative is doing nothing",
   "internal_problem_line": "You can't answer for an agent you can't name.",
-  "objections": [],
+  "objections": [
+    {
+      "objection": "timing",
+      "counter": "Gartner via Okta: under 15 agents in 2025, over 150,000 by 2028; 13% say governance is right",
+      "where": "Where are my agents?"
+    },
+    {
+      "objection": "fit",
+      "counter": "one directory for workforce, customers and agents; 8,464 integrations; 25+ Cross App Access adopters",
+      "where": "What can they do?"
+    },
+    {
+      "objection": "effort",
+      "counter": "no code changes to agents or tools; the real System Log event types",
+      "where": "What are they doing?"
+    },
+    {
+      "objection": "risk",
+      "counter": "the kill switch; DENY 'AI agent is deactivated'; restore safely",
+      "where": "How do I respond? (peak)"
+    },
+    {
+      "objection": "trust",
+      "counter": "McLaren 100%, Yahoo quotation, Gartner, Forrester, 99.99%",
+      "where": "owners"
+    }
+  ],
   "sameness_check": "Considered: text left with a dark verdict panel right; a headline beside an empty or pending table; the page as a monospace log; bare numbered steps; a dark statistics band. Kept: a table on the first screen, because specimen 10 is Okta's own picture of that table, and it is drawn full with the odd row darkest.",
   "look": {
     "do_not_use": [
@@ -37,39 +63,161 @@
       "B. The blueprint sheet",
       "C. The Oktane stage"
     ],
-    "chosen": "",
-    "decided_by": "",
-    "display_face": "",
-    "face_specimen": "",
-    "display_to_body_ratio": 0
+    "chosen": "C, the Oktane stage, combined with A's full-width overhanging black unmanaged row and standfirst, and B's orange for unmanaged and 'Found on an endpoint'",
+    "decided_by": "blind chooser ranked C, A, B; logo-swap test passed by C (the real aura at giant scale); combination rendered as study S2 and looked at before accepting",
+    "display_face": "Onest (stand-in for Aeonik/SeasonMix, which are licensed)",
+    "face_specimen": "04, 10",
+    "display_to_body_ratio": 9.8
   },
-  "wow": {"screen": "", "technique": "", "motion": ""},
-  "ornament": {"generator": "", "devices": []},
-  "sections": [],
-  "sections_without_graphic": 0,
-  "kept": [],
-  "cut_or_merged": [],
-  "brand_art": {"opening": "", "peak": "", "ending": ""},
-  "pictures": [],
-  "derived_figures": [],
+  "wow": {
+    "screen": "first screen",
+    "technique": "poster-size headline on drenched Okta blue with the real aura enlarged behind it; a black unmanaged row wider than the directory it belongs to",
+    "motion": "one: the unmanaged row arrives on load; off under prefers-reduced-motion"
+  },
+  "ornament": {
+    "generator": "the directory row",
+    "devices": [
+      "question bar (1 of 4, answered)",
+      "status chip",
+      "aura (owner's mark, and at giant scale)",
+      "machine line in mono",
+      "row rule"
+    ]
+  },
+  "sections": [
+    "first screen",
+    "Where are my agents?",
+    "What can they do?",
+    "What are they doing?",
+    "How do I respond? (peak)",
+    "owners",
+    "ending",
+    "articles index",
+    "footer"
+  ],
+  "sections_without_graphic": 1,
+  "kept": [
+    "all 20 old first-screen exits",
+    "headline 'Bring agents out of the shadows'",
+    "the four questions, as the page's structure",
+    "real logo and aura",
+    "six customer marks as files",
+    "McLaren photograph and 100%",
+    "Gartner and Forrester marks and claims",
+    "Blueprint Alliance lockup",
+    "Yahoo quotation"
+  ],
+  "cut_or_merged": [
+    "hero carousel and its pause control: three tabs carried as links",
+    "'Contact us' and 'Contact sales' merged into 'Talk to us'",
+    "painted office hero scene retired",
+    "three article thumbnails replaced by titled rows",
+    "lilac closing band replaced by the ending",
+    "blue-to-orange horizon not carried as a ground",
+    "McLaren quotation unused"
+  ],
+  "brand_art": {
+    "opening": "Okta's aura mark from the real logo file, enlarged, darker than the ground",
+    "peak": "Okta's own 'AI agent deactivated successfully' product art",
+    "ending": "the aura again, centred on the owner; Blueprint Alliance lockup"
+  },
+  "pictures": [
+    {
+      "file": "assets/okta-art-agents-scopes.webp",
+      "kind": "Okta's product art",
+      "where": "What can they do?"
+    },
+    {
+      "file": "assets/okta-art-agent-deactivated.webp",
+      "kind": "Okta's product art",
+      "where": "peak"
+    },
+    {
+      "file": "assets/mclaren.jpg",
+      "kind": "Okta's published photograph",
+      "where": "owners"
+    },
+    {
+      "file": "assets/150000-agents.png, 15-agents.png",
+      "kind": "drawn in code, exact counts",
+      "where": "Where are my agents?"
+    }
+  ],
+  "derived_figures": [
+    "150,000 dots and 15 dots drawn to one scale from the Gartner figures Okta quotes"
+  ],
   "critiques": [],
   "shipped_round": "",
-  "lint": {"after_build": "", "after_finish": ""},
+  "lint": {
+    "after_build": "first run 90 FAIL, 67 REFLEX, 9 WARN; after fixes 23 FAIL, 2 REFLEX, 5 WARN (ultimate-7/lint/after-build.txt; standing items and reasons in brief.md)",
+    "after_finish": ""
+  },
   "skills_invoked": [
-    {"skill": "design-soul", "section": "scripts/look.js; references/material.md 'Finding the material', 'Keep', 'True'; references/idea.md 'Finding it', 'Tests on paper'", "used_for": "captures of the live page and ten peers; the four lists; the idea tests"},
-    {"skill": "cro-methodology", "section": "Quick Diagnostic", "used_for": "the one action and the count of 20 exits"},
-    {"skill": "obviously-awesome", "section": "Step 1", "used_for": "the alternative (doing nothing) and the villain"},
-    {"skill": "storybrand-messaging", "section": "2. Has a Problem", "used_for": "the three problem levels and the internal line"},
-    {"skill": "made-to-stick", "section": "3. Concrete, 4. Credible", "used_for": "choosing one agent's row over a category claim; the 150,000 drawing kept for a section"},
-    {"skill": "hallmark", "section": "direction.md 'Set aside the page you would make anyway'", "used_for": "one entry on the do-not-use list"},
-    {"skill": "impeccable", "section": "new-work.md 4 'Commit the world'", "used_for": "a warning against cream-and-serif as a reflex, weighed against board A"}
+    {
+      "skill": "design-soul",
+      "section": "scripts/look.js; references/material.md 'Finding the material', 'Keep', 'True'; references/idea.md 'Finding it', 'Tests on paper'",
+      "used_for": "captures of the live page and ten peers; the four lists; the idea tests"
+    },
+    {
+      "skill": "cro-methodology",
+      "section": "Quick Diagnostic",
+      "used_for": "the one action and the count of 20 exits"
+    },
+    {
+      "skill": "obviously-awesome",
+      "section": "Step 1",
+      "used_for": "the alternative (doing nothing) and the villain"
+    },
+    {
+      "skill": "storybrand-messaging",
+      "section": "2. Has a Problem",
+      "used_for": "the three problem levels and the internal line"
+    },
+    {
+      "skill": "made-to-stick",
+      "section": "3. Concrete, 4. Credible",
+      "used_for": "choosing one agent's row over a category claim; the 150,000 drawing kept for a section"
+    },
+    {
+      "skill": "hallmark",
+      "section": "direction.md 'Set aside the page you would make anyway'",
+      "used_for": "one entry on the do-not-use list"
+    },
+    {
+      "skill": "impeccable",
+      "section": "new-work.md 4 'Commit the world'",
+      "used_for": "a warning against cream-and-serif as a reflex, weighed against board A"
+    },
+    {
+      "skill": "hallmark",
+      "section": "scripts/sloplint.mjs --render",
+      "used_for": "lint after build"
+    },
+    {
+      "skill": "steve-jobs-design-review",
+      "section": "3, 5",
+      "used_for": "show-me checks on round 0"
+    },
+    {
+      "skill": "ux-heuristics",
+      "section": "trunk test",
+      "used_for": "round 0 self-look"
+    }
   ],
-  "overrides": [],
+  "overrides": [
+    "tracked capitals kept for column heads and chips against Hallmark rule 67: specimen 10 uses them",
+    "arrow glued to link labels kept against rule 63: Okta's link style",
+    "mono kept only for machine event names, after the chooser faulted mono labels"
+  ],
   "not_checked": [
-    "SeasonMix and Aeonik are licensed and not on a public font host; boards use Hedvig Letters Serif, Onest, Schibsted Grotesk and Geist Mono as stand-ins",
     "SailPoint's first screen was captured behind its own industry-picker dialog",
     "peer captures show cookie banners; nothing was clicked",
-    "whether 'nearly 20k' and 'over 20,000' customers are one count"
+    "whether 'nearly 20k' and 'over 20,000' customers are one count",
+    "SeasonMix and Aeonik are licensed; Onest stands in",
+    "top-design and web-typography sections not opened; Hallmark layout.md, Design Soul space.md and pictures.md, refactoring-ui skimmed by headings only",
+    "phone menu not walked by keyboard (the switch was: Space toggles it, the row turns ACTIVE, focus ring shows)",
+    "widths between 390 and 1024 looked at only through the lint's 768 and 1024 passes",
+    "first screen carries seven type sizes"
   ],
   "skill_notes": {
     "helped": [],
@@ -77,5 +225,6 @@
     "ignored": [],
     "conflicts": [],
     "cost": ""
-  }
+  },
+  "generated_pictures": 0
 }

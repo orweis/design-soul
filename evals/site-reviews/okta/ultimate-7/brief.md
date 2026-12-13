@@ -30,18 +30,18 @@ Marks and voice
 - The voice: short, declarative, "&" in headings, questions asked as the buyer would ask them. Carry.
 
 Every control on the old first screen (20 exits)
-- [ ] announcement bar: "Masterclass: Govern all identities at scale. Watch now →"
-- [ ] phone +1 (800) 588-1656
-- [ ] Search
-- [ ] region (United States (EN))
-- [ ] Login
-- [ ] logo, home
-- [ ] Products · Solutions · Learning & Support · Developers · Partners · Company
-- [ ] Free trial
-- [ ] Contact us (solid blue)
-- [ ] Dive deeper (→ /solutions/secure-ai/)
-- [ ] Contact sales
-- [ ] the three hero tabs: Okta secures AI · Product innovation · Oktane 2026 (carry as three links, not a carousel; the pause control retires with the carousel)
+- [x] announcement bar: "Masterclass: Govern all identities at scale. Watch now →"
+- [x] phone +1 (800) 588-1656
+- [x] Search
+- [x] region (United States (EN))
+- [x] Login
+- [x] logo, home
+- [x] Products · Solutions · Learning & Support · Developers · Partners · Company
+- [x] Free trial
+- [x] Contact us (solid blue) — built as "Talk to us", white on the blue stage, same destination
+- [x] Dive deeper (→ /solutions/secure-ai/)
+- [x] Contact sales — merged into "Talk to us" (hero, ending); "Contact Sales" stays in the footer
+- [x] the three hero tabs: Okta secures AI · Product innovation · Oktane 2026 (carry as three links, not a carousel; the pause control retires with the carousel)
 
 Proof
 - Customer marks as real files: McLaren, PGA of America, Hitachi, Booking.com, Mars, FedEx. Carry, in their own colours.
@@ -163,7 +163,7 @@ Type        display face — Onest 400, tight, for the headline, section heads a
             body size: 18px       display size: 186px (12.9vw)       ratio 10.3 : 1
             sizes used: 13 · 18 · 32 · 72 · 186. The phone uses 13 · 17 · 24 · 40 · 60.
 Grid        12 columns, gutter 24px, max width 1296px, margin 72px (20px on the phone).
-            the three lines the page hangs on: the left margin (column 1), column 6 (where the directory starts), column 10 (STATUS).
+            the three lines the page hangs on: the left margin (column 1), column 6 (where the directory starts), columns 9 to 10 (STATUS; moved one column left in the build so the owner's name fits on one line).
 Enclosure   a ground change: a white tile on blue or on stone. Cards: only the directory tile and Okta's own art plates. Rows are separated by one hairline because they are a table.
 Colour      blue ground  oklch(0.45 0.29 264)  #0635fb — the first screen and the ending, and nothing between.
             stone ground oklch(0.93 0.008 70)  #ece8e4 — every middle section (specimens 13, 14).
@@ -256,4 +256,18 @@ Reference blocks — carried / compressed / moved: product lines carried as rows
 
 ## Status
 
-draft in progress
+draft, packet 1 ready
+
+## My own look at round 0 (skill step 7)
+
+look.js on after7/index.html: 9 screens, 9 sections; sideways overflow 0 px; phone header 60 px; families onest, geist mono; left edges per screen 2 to 4.
+
+1. First frame covered: the question bar, the row, the log, the black band and the aura are on every later screen but the owners section, which is the most ordinary (a photograph, a tile of marks, three rows).
+2. The row three times: unmanaged, black, overhanging the directory (first screen); INACTIVE at screen width with a working switch (peak); "Your next agent · ACTIVE · You" inside a tile with the action (ending). A fourth, the found-and-named row, sits in question 1.
+3. Delete the visual: the headline and standfirst still say what is offered. Hide the navigation: the logo and headline still say whose page it is.
+4. Bare sections: one, the articles index below the ending.
+5. Finish checklist, faults found and left for the rounds: the first screen carries seven type sizes (13, 16, 18, 22, 32, 84, 176), not three or four; the 150,000 field reads as dots only at full size on desktop and as flat grey on the phone; the 2025 mark (15 dots) is close to invisible, which is the point but may read as a fault. Fixed in this pass: event name wrapping mid-word on the phone, "Learning & Support" wrapping at 1024, phone-menu links wrapping, four off-scale spacings.
+6. Keep: every old first-screen exit is present (list above). Smaller or gone: the three article thumbnails are now titled rows (the plan said carry two); the blue-to-orange horizon is not carried as a ground, orange survives only as the unmanaged chip; the painted hero scene is retired as planned.
+"Show me" (steve-jobs-design-review 3, 5) and the trunk test (ux-heuristics): site, page, sections (the question bar says where you are, 1 to 4), the action and search are all answerable from any screen; the bar is not sticky, so mid-section the position is carried by the bar at each section's head only.
+
+Lint after build (Hallmark, --render): first run 90 FAIL, 67 REFLEX, 9 WARN; after fixes 23 FAIL, 2 REFLEX, 5 WARN. Standing, with reasons: 63 ×12 arrow glued to a link label (Okta's own link style); 67 ×7 tracked capitals (specimen 10's column heads and chips are tracked capitals); 19 ×2 "Empower", "seamless" (Okta's published sentences, quoted); 58 ×2 word count on the first screen and three text blocks before the action (to settle in the rounds); 39b button heights 58 and 70 px; 26b no :disabled (no form controls); 46a 100% and 99.99% (both on the True list).
