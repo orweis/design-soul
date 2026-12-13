@@ -322,5 +322,23 @@ Look block change: colour, the orange business-info ink is removed; enclosure, t
 **Done in the page (r1):** all three changes as planned above, with the two partial declines written there. Also: the facts list is a plain two-column list under a keyline; Ling's face now sits on the same screen as her stop-2 bubble (bubble beside and above her head, tail pointing at her); the lead offer's price sits inside its feature; the "How to read the sign" key sits in the grid's last cell; the "In stock today" duplicate row was tried and dropped (the six cars are already tagged in stop 1), replaced by an "All in-stock deals" link on the week row; section spacing 80 px. The page is now 9,109 px (10.1 screens), down from 9,753 px (10.8). That is still above eight; the rest of the length is the twelve offers, the facts and the team, which are Keep items.
 Not done: the purple keying halo on the Mazda cut-out's rear arch (the car files contain Ling's photograph, so they stay unaltered).
 
+## Revision 2 (after the look review, `critique/2-look/review.md`; r1 won its pairwise against r0)
+
+Thing to protect: stop 3's 32 tiles with the Mazda on them. Untouched, and it stays the only chart.
+
+**Look and Ornament block changes, made here first**
+- **Grid:** every section hangs on the six-column lines used by the offer list (12 columns paired: x 100 / 311 / 521 / 732 / 943 / 1153 at 1440). Stop 1's head, stop 2 and the team are re-placed on them.
+- **Ornament:** the blue-and-white candy rule is dropped (the critic read it as a hazard stripe with no meaning; its trace to 17's border was thin). Two boundary devices replace it, both from the subject:
+  1. **a run of rental tiles** (the 32-tile unit, 03) as a shaped edge: the tiles rise from the cyan into the white at the top of stop 3 and from the white into the cyan's base at its bottom, so the two ground changes are drawn, not switched;
+  2. **a paisley band** (11) at stop 1 → stop 2, and the paisley back as the footer's ground under a flat ink veil (no gradient; legal text stays at reading contrast).
+- **Section numbering:** the "STOP n OF 4" eyebrows are dropped; the yellow tab alone numbers the stop.
+- **Search (the one action):** restyled in the page's own shapes. Car/van and personal/business become rounded-top tabs like the stop tabs (the chosen one yellow). The four selects lose their boxes and keep a 3 px baseline rule. "Get deals" becomes a magenta rounded-top block standing on the bar's baseline, the generator shape, in Lilita. All Keep controls stay.
+- **Hero gloss:** "< 9+23" gets its plain reading directly under it: "9 upfront + 23 monthly" (the judges found the sign cryptic on first sight).
+
+**Plan changes**
+1. **Stop 2 on the grid, proof at reading size.** The heading and its lead sit side by side, top-aligned. Ling's photograph on x 100 to 521; her bubble on 521 to 1340; the business facts on 521 to 943; the press on 943 to 1340, with the Guardian mark at native size above its quotation set large. No full-width rule before the Dragons' Den row: that row becomes the screen's one figure, with the signed Dragons' Den capture (specimen 24) at 600 px (enlarged only; it is the only copy among the saved specimens), "Thank you. I refuse it." beside it, and the truck under the caption. The team follows: Ling's portrait as the lead (twice the size), the other three smaller; the staff bubble fills the left column under "No call centres. No sales robots."
+2. **Stop 1 with a lead that holds.** The T-Cross becomes one feature across the full row: its picture (about 620 px) beside its own name, £284 at 112 px, its sign and the "How to read the sign" key inside the feature. The two cartoon cards sit on the six-column lines (521 and 943). The feature spans four of the six columns; the next offer (the in-stock Tayron) fills the other two at double width. The remaining ten run in two rows of five, each opened by a double-width lead card. The makes' marks are at least 40 px tall, across the full width.
+3. **Boundaries** as in the Ornament changes above.
+
 ## Status
 round 1 revised, packet 2 ready

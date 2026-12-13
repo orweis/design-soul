@@ -255,6 +255,20 @@ Also: section numbers become "check N" stubs in the slip's own format (the circl
 
 Declined: replacing the comparison table with the picture. The table is a kept reference block from the old page; the picture is added beside the quotation instead.
 
+## Revision r3 (finish review)
+
+Pairwise r2 vs r1: r2 won in both orders (new). Finish review: `critique/3-finish/review.md`, 32 faults. All fixed except where noted:
+- Frame 1: example card lifted off the teeth; the desktop header gets a solid Try Cerbos button; on the phone the header shows only the menu (Try Cerbos added to it), so the first screen no longer shows the action twice.
+- Frame 2: caption moved below the dark card; logo strip spans the full measure, VW roundel brought to the others' optical height, Utility Warehouse enlarged. Logos keep their own colours (honesty.md: no recolouring a mark the brand does not publish in mono; on Cerbos's page they appear in colour). Code ligatures off. Right-column line unified at column 8 for every intro, the answer column and the badges.
+- Frame 3: both code blocks at 16 px; labels at 14 px, muted ink darkened to oklch(0.38); highlight bleed is 8 px on both sides in both tables.
+- Frame 4: arrow labels 14 px; the five unnamed square marks named in type (Entra ID, Cognito, Kubernetes, Trino, MCP; file names and alts from Cerbos's site); the spine ends with the columns; the half-hidden tooth between Hub and the dog removed.
+- Frame 5: the last row labelled "3,858th: ai-agent, view, salary_record"; word spacing opened on "This one did not get past."; the quote's hyphen set as an en dash.
+- Frame 7: one quote size; "in-house" unbroken; the check-6 picture aligned with its head; section stubs lose the notched edge (that edge is the button's only).
+- Frame 8: one style for the table heads; Security pulled out as its own lead line; "What it guards" widened so no item orphans; awards one per line.
+- Frame 9: stamp and card inside the 1376 margin.
+- Phone: card clear of the teeth; chips one width so arrows align; full phone capture saved as `rounds/r3/cap-mobile-full.png`.
+Not changed: the logos are not set mono (honesty limit above).
+
 ## Status
 
-round 2 revised, packet 3 ready
+final
