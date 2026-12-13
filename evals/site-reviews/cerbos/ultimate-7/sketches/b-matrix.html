@@ -1,0 +1,45 @@
+<!doctype html><meta charset=utf8><title>Sketch B — the matrix</title>
+<style>
+body{margin:0;background:#999;font:16px/1.4 Arial,sans-serif;color:#1B1C1E}
+.f{width:1200px;height:750px;background:#fff;position:relative;overflow:hidden;margin:0 0 12px}
+h1{font:700 64px/1 Arial,sans-serif;margin:0;letter-spacing:-1.5px}
+table{border-collapse:collapse;font:15px ui-monospace,monospace}
+td,th{border:1px solid #1B1C1E;padding:0;width:104px;height:58px;text-align:center;font-weight:400}
+th.r{text-align:left;padding-left:12px;width:150px}
+.x{font-size:22px}.q{background:#FFC11E;font:900 34px Arial}
+.btn{display:inline-block;background:#1B1C1E;color:#fff;padding:14px 22px;font-weight:700}
+.tag{font:12px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+</style>
+<div class=f id=f1>
+ <div class=tag style="position:absolute;left:60px;top:40px">cerbos · authorization for apps, services and AI agents</div>
+ <h1 style="position:absolute;left:60px;top:110px;width:420px">Who can do what? Read it off.</h1>
+ <p style="position:absolute;left:60px;top:400px;width:380px;font-size:18px">Every identity down the side, every action across the top. One policy fills the table, and Cerbos enforces it on every request.</p>
+ <div style="position:absolute;left:60px;top:580px"><span class=btn>Try Cerbos</span> &nbsp; <u>Book a demo</u></div>
+ <table style="position:absolute;left:520px;top:110px">
+ <tr><th class=r></th><th>view</th><th>report</th><th>publish</th><th>transfer</th><th>approve</th></tr>
+ <tr><th class=r>customer</th><td class=x>x</td><td></td><td></td><td class=x>x</td><td></td></tr>
+ <tr><th class=r>auditor</th><td class=x>x</td><td class=x>x</td><td></td><td></td><td></td></tr>
+ <tr><th class=r>manager</th><td class=x>x</td><td class=x>x</td><td class=x>x</td><td></td><td class=x>x</td></tr>
+ <tr><th class=r>service</th><td class=x>x</td><td></td><td class=x>x</td><td></td><td></td></tr>
+ <tr><th class=r>mcp-client</th><td class=x>x</td><td></td><td></td><td></td><td></td></tr>
+ <tr><th class=r>ai-agent</th><td class=x>x</td><td></td><td></td><td class=q>?</td><td></td></tr>
+ </table>
+ <div class=tag style="position:absolute;left:520px;top:540px">Example policy · actions × roles, as the docs draw it</div>
+</div>
+<div class=f id=f2>
+ <h1 style="position:absolute;left:60px;top:50px;font-size:44px;width:700px">Built for authorization, not adapted to it.</h1>
+ <table style="position:absolute;left:60px;top:190px;font-family:Arial;font-size:14px">
+ <tr><th class=r style="width:200px"></th><th style="width:420px">generic policy engine</th><th style="width:420px;background:#FFC11E">cerbos</th></tr>
+ <tr><th class=r>policy language</th><td style="color:#777;padding:8px">General-purpose languages designed for broader use cases.</td><td style="padding:8px">YAML purpose-built for authorization, readable by security teams.</td></tr>
+ <tr><th class=r>authorization model</th><td style="color:#777;padding:8px">Assembled from generic primitives.</td><td style="padding:8px">First-class RBAC, ABAC, PBAC, ReBAC.</td></tr>
+ <tr><th class=r>evaluation latency</th><td style="color:#777;padding:8px">Varies by complexity and architecture.</td><td style="padding:8px">Sub-millisecond, per request.</td></tr>
+ <tr><th class=r>policy lifecycle</th><td style="color:#777;padding:8px">Custom sync, manual distribution.</td><td style="padding:8px">Managed, with CI/CD, testing, real-time distribution.</td></tr>
+ <tr><th class=r>audit</th><td style="color:#777;padding:8px">Needs extra infrastructure.</td><td style="padding:8px">Decision logs with policy lineage, built in.</td></tr>
+ </table>
+</div>
+<div class=f id=f3>
+ <h1 style="position:absolute;left:60px;top:130px;width:520px">Read it off: no.</h1>
+ <p style="position:absolute;left:60px;top:300px;width:400px;font-size:18px">Write a policy. Watch it decide.</p>
+ <div style="position:absolute;left:60px;top:400px"><span class=btn>Try Cerbos</span> &nbsp; <u>Book a demo</u></div>
+ <table style="position:absolute;left:640px;top:200px"><tr><th class=r></th><th>transfer</th></tr><tr><th class=r>ai-agent</th><td class=q style="width:220px;height:160px;font:700 18px ui-monospace">EFFECT_DENY</td></tr></table>
+</div>

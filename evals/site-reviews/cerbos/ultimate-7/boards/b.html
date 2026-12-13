@@ -1,0 +1,54 @@
+<!doctype html><html lang=en><meta charset=utf8><title>Board B — the manual</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=Roboto+Mono:wght@400;500;700&display=swap" rel=stylesheet>
+<style>
+*{box-sizing:border-box}body{margin:0}
+.b{width:1200px;height:800px;position:relative;overflow:hidden;background:#fff;color:#1B1C1E;font:400 17px/1.5 'Roboto Flex',sans-serif}
+.bar{position:absolute;left:0;right:0;top:0;height:62px;background:#FFC11E;display:flex;align-items:center;gap:30px;padding:0 40px;font-size:15px;font-weight:500}
+.bar img{height:30px}.bar .sp{flex:1}.bar .k{background:#1B1C1E;color:#fff;padding:9px 16px}
+.crumb{position:absolute;left:40px;top:84px;font:400 12px 'Roboto Mono';letter-spacing:.04em;color:#666}
+h1{position:absolute;left:40px;top:118px;margin:0;width:520px;font:600 104px/0.9 'Roboto Flex';font-variation-settings:'wdth' 70,'opsz' 144;letter-spacing:-2px}
+.sub{position:absolute;left:40px;top:528px;width:420px;border-top:1px solid #1B1C1E;padding-top:14px}
+.cta{position:absolute;left:40px;top:690px;display:flex;gap:20px;align-items:center;font-weight:500}
+.btn{background:#1B1C1E;color:#fff;padding:14px 22px;font-weight:600}
+.fig{position:absolute;left:610px;top:104px;width:548px;border:1px solid #1B1C1E}
+.fig .cap{font:400 12px 'Roboto Mono';padding:8px 14px;border-bottom:1px solid #1B1C1E;display:flex;justify-content:space-between}
+.code{font:400 21px/2 'Roboto Mono';padding:14px 0 14px 0;counter-reset:l}
+.code div{padding:0 14px 0 60px;position:relative}
+.code div:before{counter-increment:l;content:counter(l);position:absolute;left:14px;color:#999;font-size:13px}
+.code .k{color:#77520A}
+.hl{background:#FFC11E}
+.n{display:inline-block;width:22px;height:22px;border-radius:50%;background:#1B1C1E;color:#fff;font:700 12px/22px 'Roboto Mono';text-align:center;vertical-align:3px;margin-left:10px}
+.perf{height:26px;border-top:1px solid #1B1C1E;background:conic-gradient(from 150deg at 50% 0,#1B1C1E 60deg,transparent 0) 0 0/30px 26px repeat-x}
+.gate{display:flex;align-items:center;gap:14px;padding:10px 14px 14px;font:400 13px/1.4 'Roboto Mono'}
+.gate img{height:64px}
+.notes{position:absolute;left:610px;top:560px;width:300px;font-size:13.5px;line-height:1.45}
+.notes p{margin:0 0 5px;padding-left:32px;position:relative}.notes .n{position:absolute;left:0;top:0;margin:0}
+.shot{position:absolute;left:930px;top:560px;width:228px}
+.shot img{width:100%;display:block;border:1px solid #1B1C1E;filter:grayscale(1) contrast(1.1)}
+.shot span{font:400 11px 'Roboto Mono';display:block;margin-top:6px}
+</style>
+<div class=b>
+ <div class=bar><img src="../specimens/20-logo.svg" alt="Cerbos"><span class=sp></span><span>Solutions</span><span>Product</span><span>Resources</span><span>Pricing</span><span>Book a demo</span><span class=k>Try Cerbos</span></div>
+ <div class=crumb>Cerbos / Authorization for apps, services and AI agents / §1</div>
+ <h1>Nobody gets past the dog.</h1>
+ <p class=sub>You write what every user, service and AI agent may do. Cerbos decides on every request, in under a millisecond, and keeps the evidence.</p>
+ <div class=cta><span class=btn>Try Cerbos</span><u>Book a demo</u></div>
+ <div class=fig>
+  <div class=cap><span>Fig. 1 — a check, as it arrives</span><span>Example</span></div>
+  <div class=code>
+   <div><span class=k>principal:</span> ai-agent <span class=n>1</span></div>
+   <div><span class=k>action:</span> view <span class=n>2</span></div>
+   <div><span class=k>resource:</span> salary_record <span class=n>3</span></div>
+   <div class=hl><span class=k>effect:</span> <b>?</b> <span class=n>4</span></div>
+  </div>
+  <div class=perf></div>
+  <div class=gate><img src="../specimens/20b-logo-mascot-crop.svg" alt=""><span>The policy decision point.<br>Stateless. Evaluates every request<br>against your policies. &lt; 1 ms.</span></div>
+ </div>
+ <div class=notes>
+  <p><span class=n>1</span>Who is asking: a user, a service, an agent.</p>
+  <p><span class=n>2</span>What they want to do.</p>
+  <p><span class=n>3</span>The thing they want to do it to.</p>
+  <p><span class=n>4</span>Decided by a policy anyone can read.</p>
+ </div>
+ <div class=shot><img src="../specimens/09-playground.png" alt=""><span>Fig. 2 — the playground</span></div>
+</div></html>

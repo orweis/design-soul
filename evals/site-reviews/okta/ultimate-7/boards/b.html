@@ -1,0 +1,49 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>Board B — The blueprint sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=Geist+Mono:wght@400;500&display=swap" rel=stylesheet>
+<style>
+*{box-sizing:border-box;margin:0}body{width:1200px;height:800px;overflow:hidden;color:#fff;font:15px/1.4 'Schibsted Grotesk',sans-serif;position:relative;
+background:#0e185a;background-image:linear-gradient(#1b2c7c 1px,transparent 1px),linear-gradient(90deg,#1b2c7c 1px,transparent 1px);background-size:48px 48px;background-position:23px 23px}
+.nodes{position:absolute;inset:0;background-image:radial-gradient(circle,#39b3ff 1.6px,transparent 2px);background-size:240px 192px;background-position:-96px -72px;opacity:.9}
+header{position:absolute;left:48px;right:48px;top:24px;display:flex;gap:30px;align-items:center;font-size:13px}
+header img{height:23px}header .r{margin-left:auto}.cta{background:#39b3ff;color:#0e185a;font-weight:700;padding:12px 20px;border-radius:4px}
+h1{position:absolute;left:48px;right:48px;top:84px;font:800 74px/1 'Schibsted Grotesk',sans-serif;letter-spacing:-.025em;text-align:left}
+h1 i{font-style:normal;color:#39b3ff}
+.qs{position:absolute;left:48px;right:48px;top:262px;display:grid;grid-template-columns:5fr 2.2fr 3fr 2.6fr;gap:14px}
+.q{border:1.5px solid #3298e2;border-radius:8px;padding:14px 16px 12px;font:700 21px/1.1 'Schibsted Grotesk';background:#0e185a;position:relative}
+.q small{display:block;font:500 11px/1.3 'Schibsted Grotesk';letter-spacing:.06em;text-transform:uppercase;color:#39b3ff;margin-top:8px}
+.q.on{background:#39b3ff;color:#0e185a}.q.on small{color:#0e185a}
+.q:not(:last-child)::after{content:"";position:absolute;right:-15px;top:50%;width:14px;height:1.5px;background:#3298e2}
+.plate{position:absolute;left:48px;top:372px;width:505px;height:380px;border:1.5px solid #3298e2;border-radius:8px;background:#0e185a;padding:16px 18px}
+.plate h2{font:800 14px/1 'Schibsted Grotesk';letter-spacing:.04em;text-transform:uppercase;border-bottom:1.5px solid #3298e2;padding-bottom:10px;display:flex;justify-content:space-between}
+.plate h2 span{font-weight:500;color:#39b3ff}
+.r{display:grid;grid-template-columns:1fr auto;align-items:center;padding:11px 0;border-bottom:1px solid #1f3489;font-size:17px;color:#cfe6ff}
+.r b{font:500 11px/1 'Geist Mono',monospace;letter-spacing:.1em;color:#39b3ff}
+.x{margin:10px -30px 10px -8px;background:#ff6b2c;color:#0e185a;border-radius:6px;padding:18px 20px 20px;position:relative;box-shadow:10px 10px 0 #0a1040}
+.x strong{display:block;font:800 50px/0.95 'Schibsted Grotesk';letter-spacing:-.03em}
+.x em{font:500 12px/1 'Geist Mono',monospace;font-style:normal;letter-spacing:.1em;display:block;margin-bottom:10px}
+.lead{position:absolute;left:574px;top:520px;width:120px;height:1.5px;background:#ff6b2c}
+.lead::after{content:"";position:absolute;right:-4px;top:-3.5px;width:8px;height:8px;border-radius:50%;background:#ff6b2c}
+.note{position:absolute;left:706px;top:470px;width:300px;font-size:17px;line-height:1.4}
+.note b{display:block;font:500 11px/1 'Geist Mono',monospace;letter-spacing:.12em;color:#ff9a6b;margin-bottom:10px}
+.act{position:absolute;left:706px;top:626px;display:flex;gap:20px;align-items:center}
+.fig{position:absolute;right:48px;top:372px;width:150px;height:150px;border:1.5px solid #3298e2;border-radius:8px;overflow:hidden}
+.fig img{width:100%;height:100%;object-fit:cover}
+.lock{position:absolute;right:48px;bottom:48px;width:170px;background:#39b3ff;padding:14px 16px}.lock img{width:100%;display:block;filter:brightness(0) saturate(100%) invert(9%) sepia(60%) saturate(3000%) hue-rotate(225deg)}
+.star{position:absolute;color:#39b3ff;font-size:26px}
+</style>
+<div class=nodes></div>
+<header><img src="assets/okta.svg" alt="Okta"><span>Products</span><span>Solutions</span><span>Developers</span><span>Customers</span><span class=r>Login</span><span>Free trial</span></header>
+<h1>Bring agents out<br>of the shadows<i>.</i></h1>
+<div class=qs><div class="q on">Where are my agents?<small>Discovery and identity</small></div><div class=q>What can they do?<small>Access</small></div><div class=q>What are they doing?<small>Runtime</small></div><div class=q>How do I respond?<small>Kill switch</small></div></div>
+<div class=plate><h2>Agent directory <span>EXAMPLE</span></h2>
+<div class=r><span>Travel Concierge</span><b>ACTIVE · IT-ADMINS</b></div>
+<div class=x><em>UNMANAGED · FOUND ON AN ENDPOINT</em><strong>No name.<br>No owner.</strong></div>
+<div class=r><span>Zoom AI Companion</span><b>ACTIVE · WORKPLACE</b></div>
+<div class=r><span>AgentForce</span><b>ACTIVE · SALES-OPS</b></div></div>
+<div class=lead></div>
+<div class=note><b>NOTE 1 OF 4</b>You can’t secure what you can’t see. Okta finds the agent, gives it an identity and a human owner, and keeps a kill switch within reach.</div>
+<div class=act><span class=cta>Talk to us</span><u>Get the blueprint</u></div>
+<div class=fig><img src="assets/aurora.png" alt=""></div>
+<div class=lock><img src="assets/blueprint-lockup.svg" alt="Proud partner of the Blueprint Alliance"></div>
+<span class=star style="left:1010px;top:200px">✦</span>
+</html>
