@@ -138,7 +138,6 @@ Devices (device — specimen — structural job — where it appears):
 2. The numbered callout, a filled ink circle — 21 (docs callouts) — numbering: each section's question, and the notes on the policy.
 3. The paper tag (the slip) — 06 — the frame for a check: the example on the first screen, the decided check at the peak, a row of the log, and the frame of the one action at the ending.
 4. The single tooth as marker, pointing right — 20 — list bullets, the queue's arrows, the bitten edge of the button, the focus ring's corner.
-5. The lowercase x for "allowed" — 23 — in the comparison and the log.
 Ornament ink(s): ink and yellow.        Stroke weight, one: 2px.
 The motif at three sizes — giant: Cerbie's own teeth on the first screen, and the peak's line at 64px teeth.      medium: the 34px tooth edge and gate line.      small: the 10px marker and the button's bite.
 Rich sections: 1, 5, 8.        Quiet sections: 2, 3, 6, 7. Section 4 is medium.
@@ -189,8 +188,8 @@ Beat table:
 | 3 | Write it down once | 3 | effort | the tag's four lines become a policy's four notes | the policy file | one file anyone can read / prove, show the thing / the policy set as an exhibit with four callouts; the real playground capture / which line decides | callout numbers; yellow highlight (quiet) | paper, dense | none: the dense screen | close up, one item | 1.2 | crossing caption |
 | 4 | What happens after login | 4 | fit | the gate from the side: who arrives, what lies beyond | the gate line with Cerbie on it | everything stops at one line / explain a mechanism / diagram with labels inside and real marks / what Cerbos is between | tooth row (vertical); tooth marker (medium) | paper, medium | above the diagram, right of the heading | plan, from the side | 1 | one line running on |
 | 5 | This is one second | 5 | trust: speed | decisive state: the dog is a line, the tag is 3,858 | the field of marks meeting the line | 3,858 checks in a second / show scale / unit chart drawn to count; the decided tag enlarged; one portrait / how many, and that one was stopped | tooth row (giant); tag (rich) | tint, full | none: the full screen | from far, all of them | 1.2 | crossing tag |
-| 6 | And he remembers | 5 | trust: audit | logged state: the tag is a row | the log | every decision is kept / prove / ruled table of the log; nine real marks; one portrait / what is written down for each | x; callout number (quiet) | paper, dense | right margin beside the quote | as a list | 1 | folio |
-| 7 | Why not build it yourself | 6 | alternative | the gate between two columns: what arrives, what passes | the gate line | purpose-built beats adapted / show change / the comparison with the tooth line down it; one portrait / which side is past the dog | tooth row (vertical); x (quiet) | paper, medium | under the left column | side by side | 1 | shaped edge |
+| 6 | And he remembers | 5 | trust: audit | logged state: the tag is a row | the log | every decision is kept / prove / ruled table of the log; nine real marks; one portrait / what is written down for each | callout number; tag as the first row (quiet) | paper, dense | right margin beside the quote | as a list | 1 | folio |
+| 7 | Why not build it yourself | 6 | alternative | the gate between two columns: what arrives, what passes | the gate line | purpose-built beats adapted / show change / the comparison with the tooth line down it; one portrait / which side is past the dog | tooth row (vertical); callout number (quiet) | paper, medium | under the left column | side by side | 1 | shaped edge |
 | 8 | Unless the policy says so | 6 | — | answered: the visitor's own tag, allowed, holding the action | the tag with the button | your turn / set identity / the tag at large size, Cerbie as a stamp / that you are let through | tag; tooth row (rich) | yellow, open | left of the tag, under the headline | one item, close | 0.8 | — |
 
 Below the ending, compressed: links by team and use case, awards and standards, then the footer.
@@ -228,7 +227,7 @@ Reference blocks — carried: the comparison (7), the integrations (4), the plat
 8. Avoids dark grounds, neutral geometric sans, "for the AI era", code panel right, hub-and-spoke, purple, pill pairs, centred hero, bare numbered steps, statistic bands. Uses a full-bleed colour first screen (the brand's own icon colour, specimen 14) and a small tag of request fields (the product's own grammar, specimen 06).
 9. The first screen; colour as an event with type crossed by the mascot; at full ink: the dog, four ink tags, the written-out paper tag.
 10. 1 mascot and tags; 2 code scraps; 3 policy exhibit and real playground capture; 4 gate diagram with real marks; 5 unit chart of 3,858; 6 log table, badges, portrait; 7 comparison with gate line, portrait; 8 the large tag. None bare.
-11. The tooth; devices: tooth row, numbered callout, paper tag, single-tooth marker, lowercase x; hand-overs as listed, four kinds.
+11. The tooth; devices: tooth row, numbered callout, paper tag, single-tooth marker; hand-overs as listed, four kinds.
 12. Permit's page built this way would have its Akita in a painted scene and no gate; only Cerbos has "the one dog nobody gets past", a mascot whose teeth can be the page's rule, and a request grammar of principal, action, resource to hang on them.
 
 ## Status
