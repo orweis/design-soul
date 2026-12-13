@@ -18,7 +18,7 @@
   --ink-2: oklch(0.4 0.004 265);
   --tint: oklch(0.955 0.06 92);      /* #FFF0C7 */
   --muted: oklch(0.42 0.01 90);
-  --s-in: 16px; --s-between: 48px; --s-section: 144px;
+  --s-in: 16px; --s-between: 48px; --s-section: 128px;
   --t-small: 14px; --t-body: 18px; --t-lead: 28px; --t-h3: 44px; --t-h2: 72px; --t-display: 164px;
   --rule: 2px;
   --tooth: 34px; --tooth-w: 39.26px;
@@ -82,21 +82,24 @@ p{text-wrap:pretty}
 .hero .wrap{container-type:inline-size;position:relative;height:calc(100svh - 36px);min-height:800px;max-height:940px}
 .hero h1{font-size:var(--t-display);line-height:.86;margin:8px 0 0 -8px;position:relative;z-index:2}
 .gate{position:absolute;right:var(--margin);bottom:30px;height:min(630px,74%);aspect-ratio:31/37;z-index:1}
-.gate>img{height:100%;width:100%}
+.gate>img{height:100%;width:100%;position:relative;z-index:1}
 .gate .tag{position:absolute;left:9%;top:70%;width:310px;transform:rotate(-4deg);transform-origin:100% 0;z-index:3}
 .gate .tag .q{font:400 46px/.7 var(--display)}
-.queue{position:absolute;left:calc(100% - 100cqw);top:58.5%;display:flex;align-items:center;gap:12px;z-index:2}
-.queue li{background:var(--ink);color:var(--y);padding:8px 16px 12px;font-size:15px;line-height:1.25;white-space:nowrap}
-.queue li b{display:block;font:400 21px/1.2 var(--display);color:var(--white)}
-.queue li+li{margin-left:24px;position:relative}
-.queue li+li::before{content:"";position:absolute;left:-24px;top:50%;margin-top:-8px;width:11px;height:14px;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}
-.queue::after{content:"";width:11px;height:14px;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}
+.queue{position:absolute;left:calc(100% - 100cqw);right:94%;top:58.5%;display:flex;align-items:center;gap:12px;z-index:0}
+.chip{background:var(--ink);color:var(--y);padding:8px 16px 8px;font-size:15px;line-height:1.25;white-space:nowrap;display:block}
+.chip b{display:block;font:400 21px/1.2 var(--display);color:var(--white)}
+.rope{flex:1;height:var(--rule);background:var(--ink);min-width:12px}
+.arrow{flex:none;width:11px;height:14px;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}
+.queue .chip{position:relative;margin-right:24px}
+.queue .chip::after{content:"";position:absolute;right:-24px;top:50%;margin-top:-7px;width:11px;height:14px;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}
+.queue .chip:last-child{margin-right:calc(6cqw + 16px)}
+.queue .chip:last-child::after{right:-28px}
 .hero .lede{position:absolute;left:var(--margin);bottom:62px;width:420px;z-index:2}
 .hero .cta{position:absolute;left:calc(var(--margin) + 462px);bottom:74px;display:flex;align-items:center;gap:28px;font-weight:700;z-index:2}
 .hero .edge{position:absolute;left:0;right:0;bottom:0;--c:var(--paper);height:var(--tooth);background:conic-gradient(from 150deg at 50% 0,var(--paper) 60deg,transparent 0) 50% 0/var(--tooth-w) var(--tooth) repeat-x}
 @media (prefers-reduced-motion:no-preference){
-  .queue li{animation:arrive .5s ease-out both}
-  .queue li:nth-child(1){animation-delay:.05s}.queue li:nth-child(2){animation-delay:.15s}.queue li:nth-child(3){animation-delay:.25s}.queue li:nth-child(4){animation-delay:.35s}
+  .queue .chip{animation:arrive .5s ease-out both}
+  .queue .chip:nth-child(2){animation-delay:.05s}.queue .chip:nth-child(3){animation-delay:.15s}.queue .chip:nth-child(4){animation-delay:.25s}.queue .chip:nth-child(5){animation-delay:.35s}
   @keyframes arrive{from{transform:translateX(-36px);opacity:0}to{transform:none;opacity:1}}
 }
 .past{padding-top:var(--s-in)}
@@ -123,72 +126,71 @@ h3{font-size:var(--t-lead);line-height:1.1;letter-spacing:-.01em}
 .folio::after{content:"";width:14px;height:11px;background:var(--ink);clip-path:polygon(0 0,100% 0,50% 100%)}
 
 /* 3 the policy */
-.policy h2{grid-column:1/7}
-.policy .intro{grid-column:1/6;margin-top:var(--s-in)}
-.exhibit{grid-column:1/7;margin-top:var(--s-between);border-top:var(--rule) solid var(--ink)}
-.exhibit .file{display:flex;justify-content:space-between;padding:12px 0;font-size:var(--t-small);font-weight:500}
-.exhibit pre{margin:0;font:400 17px/1.75 var(--mono);overflow-x:auto;padding-bottom:4px}
+.policy h2{grid-column:1/8}
+.policy .intro{grid-column:9/13;grid-row:2;align-self:end}
+.exhibit{grid-column:1/8;margin-top:var(--s-between);border-top:var(--rule) solid var(--ink)}
+.exhibit .file{display:flex;justify-content:space-between;padding:8px 0;font-size:var(--t-small);font-weight:500}
+.exhibit pre{margin:0;font:400 19px/1.75 var(--mono);overflow-x:auto;padding-bottom:4px}
 .exhibit pre .hl{background:var(--y);display:inline-block;padding:0 8px;margin-left:-8px}
 .exhibit pre .num{font-size:12px;margin-left:12px;vertical-align:2px}
 .exhibit pre .c{color:var(--muted)}
-.notes{grid-column:1/7;margin-top:var(--s-in);display:grid;grid-template-columns:1fr 1fr;gap:12px var(--gutter)}
+.notes{margin-top:var(--s-in);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px var(--gutter)}
 .notes li{display:flex;gap:12px;align-items:baseline}
 .notes .num{font-size:12px;transform:translateY(-1px)}
-.call{grid-column:1/7;margin-top:var(--s-between);border-top:var(--rule) solid var(--ink)}
-.call p{padding:12px 0;font-weight:500;font-size:var(--t-small);display:flex;justify-content:space-between}
-.call pre{margin:0;font:400 15px/1.7 var(--mono);overflow-x:auto}
-.call .sdks{margin-top:var(--s-in);font-size:var(--t-body);font-weight:400;display:block}
-.shot{grid-column:8/13;grid-row:1/7;align-self:stretch;border-top:var(--rule) solid var(--ink);display:flex;flex-direction:column}
-.shot .crop{flex:1;min-height:800px;max-height:1090px;overflow:hidden;position:relative;background:var(--shot)}
-.shot .crop img{position:absolute;right:0;top:-62px;width:1900px;max-width:none}
-.shot figcaption{padding-top:12px;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
-.shot figcaption b{font:400 var(--t-lead)/1.1 var(--display)}
+.answer{grid-column:9/13;margin-top:var(--s-between)}
+.call{border-top:var(--rule) solid var(--ink)}
+.call p{padding:8px 0;font-weight:500;font-size:var(--t-small);display:flex;justify-content:space-between}
+.call pre{margin:0;font:400 14px/1.7 var(--mono);overflow-x:auto}
+.call .sdks{margin-top:var(--s-in);display:block}
+.shot{margin-top:var(--s-between);border-top:var(--rule) solid var(--ink)}
+.shot .crop{aspect-ratio:474/342;overflow:hidden;position:relative;background:var(--shot)}
+.shot .crop img{position:absolute;right:0;top:-237.5%;width:405%;max-width:none}
+.shot figcaption{padding-top:12px}
+.shot figcaption b{font:400 var(--t-lead)/1.1 var(--display);display:block;margin-bottom:4px}
 
 /* 4 after login */
 .after h2{grid-column:1/9}
-.after .intro{grid-column:1/7;margin-top:var(--s-in)}
-.gatewrap{grid-column:1/13;margin-top:var(--s-between);position:relative;padding-bottom:var(--s-section)}
+.after .intro{grid-column:9/13;grid-row:2;align-self:end}
+.gatewrap{grid-column:1/13;margin-top:var(--s-between);position:relative}
 .gatewrap::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:var(--tooth);margin-left:calc(var(--tooth) / -2);background:conic-gradient(from 60deg at 0 50%,var(--ink) 60deg,transparent 0) 0 0/var(--tooth) var(--tooth-w) repeat-y}
-.diagram{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,2fr) minmax(0,5fr);column-gap:var(--gutter);border-top:var(--rule) solid var(--ink);position:relative}
-.diagram h3{padding:16px 0 var(--s-in)}
-.diagram .side ul{display:grid;gap:12px}
-.diagram .marks{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;margin-top:var(--s-between)}
+.lane{display:grid;grid-template-columns:minmax(0,1fr) 132px minmax(0,1fr);align-items:center;position:relative;padding-top:var(--tooth-w)}
+.lane .in,.lane .out{display:flex;align-items:center;gap:12px}
+.lane .in{padding-right:12px}.lane .out{padding-left:12px}
+.lane .cerbie{width:132px;height:132px;background:var(--y);display:grid;place-items:center;position:relative}
+.lane .cerbie img{height:100px;width:auto}
+.diagram{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(132px + 2 * var(--gutter));padding:var(--s-in) 0 var(--tooth-w)}
+.diagram h3{padding:0 0 var(--s-in)}
+.diagram .side ul{display:grid;gap:8px}
+.diagram .marks{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;margin-top:32px}
 .diagram .marks img{height:30px;width:auto}
 .diagram .marks img.sq{height:40px}
 .diagram .marks p{flex-basis:100%;font-weight:500;font-size:var(--t-small)}
-.gateline{position:relative;display:flex;flex-direction:column;align-items:center;padding-bottom:0}
-.gateline .cerbie{position:relative;margin-top:112px;width:132px;height:132px;background:var(--y);display:grid;place-items:center}
-.gateline .cerbie img{height:100px}
-.right{padding-left:8px}
-.parts{grid-column:1/13;margin-top:var(--s-between);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);position:relative}
-.parts .lead-part{grid-column:1/6}
-.parts .rest{grid-column:8/13;display:grid;gap:var(--s-in)}
-.parts b{font:400 var(--t-lead)/1.1 var(--display);display:block}
-.parts .rest b{font-size:20px}
-.runs{margin-top:var(--s-in)}
+.parts{grid-column:1/13;margin-top:var(--s-between);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gutter);border-top:var(--rule) solid var(--ink);padding-top:var(--s-in)}
+.parts b{font:400 20px/1.2 var(--display);display:block;margin-bottom:4px}
+.runs{grid-column:1/13;margin-top:var(--s-in)}
 
 /* 5 one second: the peak */
-main>section.second{background:var(--tint);margin-top:0;padding-top:96px;position:relative}
+main>section.second{background:var(--tint);margin-top:var(--s-section);padding-top:96px;position:relative}
 .second h2{grid-column:1/8;font-size:112px;line-height:.9}
 .second .intro{grid-column:8/13;align-self:end}
 .field{margin-top:var(--s-between)}
 .field svg{width:100%;height:auto}
 .jaw{--c:var(--ink);height:64px;background-size:73.9px 64px;margin-top:8px}
-.verdict{padding:var(--s-between) 0 0;position:relative}
-.verdict .tag{grid-column:1/6;background:var(--y);font-size:20px;transform:translateY(64px);position:relative;z-index:2;align-self:start}
+.verdict{padding:var(--s-between) 0 96px;position:relative}
+.verdict .tag{grid-column:1/6;background:var(--y);font-size:20px;position:relative;z-index:2;align-self:start}
 .verdict .tag .fx{font:400 var(--t-lead)/1.1 var(--display)}
-.verdict .said{position:relative;top:40px;grid-column:1/6;font:400 var(--t-h3)/1 var(--display);letter-spacing:-.02em;margin-bottom:var(--s-in)}
+.verdict .said{grid-column:1/6;font:400 var(--t-h3)/1 var(--display);letter-spacing:-.02em;margin-bottom:var(--s-in)}
 .verdict .revoke{grid-column:1/6;margin-top:var(--s-in);grid-row:3}
 .quote{display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--gutter);align-items:start}
 .quote img.face{width:96px;height:96px;object-fit:cover;object-position:50% 20%}
 .quote blockquote{font-size:var(--t-lead);line-height:1.3}
 .quote figcaption{margin-top:var(--s-in);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .quote figcaption img{height:22px;width:auto}
-.verdict .quote{grid-column:7/13;grid-row:1/4;align-self:center;padding-bottom:var(--s-between)}
+.verdict .quote{grid-column:7/13;grid-row:1/4;align-self:center}
 
 /* 6 the log */
   .dummy{}
-main>section.log{padding-top:calc(var(--s-section) + 24px)}
+main>section.log{padding-top:var(--s-section)}
 .log h2{grid-column:1/9}
 .log .intro{grid-column:9/13;grid-row:2;align-self:end}
 .log .tablewrap{grid-column:1/13;margin-top:var(--s-between);overflow-x:auto}
@@ -205,22 +207,29 @@ td{padding:8px 16px 8px 0;vertical-align:top}
 .badges ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .badges img{width:100%;height:auto}
 
-/* 7 the comparison */
+/* 7 who else */
 .versus h2{grid-column:1/9}
-.versus .cmp{grid-column:1/13;margin-top:var(--s-between);position:relative}
-.cmp table th:nth-child(1),.cmp table td:nth-child(1){width:20%}
-.cmp table th:nth-child(2),.cmp table td:nth-child(2){width:29%;padding-right:40px}
-.cmp table th:nth-child(3),.cmp table td:nth-child(3){width:9%}
-.cmp td{padding:16px 16px 16px 0}
+.versus .quote{grid-column:1/8;margin-top:var(--s-between)}
+.versus .quote figcaption a{margin-left:auto}
+.teams{grid-column:9/13;margin-top:var(--s-between)}
+.versus h3{margin-bottom:var(--s-in)}
+.versus li{margin-bottom:8px}
+.versus .cmp{grid-column:1/13;margin-top:var(--s-between)}
+.cmp th:nth-child(1),.cmp td:nth-child(1){width:22%}
+.cmp th:nth-child(2),.cmp td:nth-child(2){width:33%;padding-right:48px}
+.cmp td{padding:8px 16px 8px 0}
 .cmp td:nth-child(1){font-weight:700}
 .cmp td:nth-child(2){color:var(--muted)}
-.cmp th:nth-child(4){font:400 var(--t-lead)/1 var(--display)}
-.cmp .line{position:absolute;left:53.5%;top:0;bottom:0;width:var(--tooth);margin-left:calc(var(--tooth) / -2);background:conic-gradient(from 60deg at 0 50%,var(--ink) 60deg,transparent 0) 0 0/var(--tooth) var(--tooth-w) repeat-y}
-.versus .quote{grid-column:1/8;margin-top:var(--s-between)}
-.versus .next{grid-column:9/13;margin-top:var(--s-between);align-self:end;font-weight:500}
+.cmp th:nth-child(3){font:400 20px/1 var(--display)}
+.cmp tbody tr:last-child td{border-bottom:var(--rule) solid var(--ink);padding-bottom:16px}
+.uses{grid-column:1/7;margin-top:var(--s-between)}
+.recog{grid-column:7/13;margin-top:var(--s-between)}
+.recog .awards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;align-items:center;margin-bottom:var(--s-in)}
+.recog .awards img{width:100%;height:auto}
 
 /* 8 the ending */
 main>section.end{background:var(--y);margin-top:var(--s-section);padding:0 0 96px;position:relative}
+footer{background:var(--y)}
 .end .teeth-down{--c:var(--paper)}
 .end .grid{padding-top:96px;align-items:center}
 .end h2{grid-column:1/8;font-size:128px;line-height:.86;margin-left:-4px}
@@ -233,14 +242,8 @@ main>section.end{background:var(--y);margin-top:var(--s-section);padding:0 0 96p
 .end .tag .go{margin-top:24px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;font-size:var(--t-body);font-weight:700}
 .end .stamp{position:absolute;right:-18px;top:-74px;height:120px;width:auto;transform:rotate(8deg)}
 
-/* below the ending */
-.ref{padding-top:96px;padding-bottom:var(--s-between)}
-.ref h3{margin-bottom:var(--s-in)}
-.ref .col1{grid-column:1/5}.ref .col2{grid-column:5/9}.ref .col3{grid-column:9/13}
-.ref li{margin-bottom:8px}
-.ref .awards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:center;margin-bottom:var(--s-in)}
-.ref .awards img{width:100%;height:auto}
 footer .in{border-top:var(--rule) solid var(--ink);padding:24px 0 40px}
+footer .muted{color:var(--ink)}
 footer .row{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}
 footer img{height:28px;width:auto}
 footer .row a{text-decoration:none}footer .row a:hover{text-decoration:underline}
@@ -248,7 +251,7 @@ footer .note{margin-top:20px}
 
 /* phone and tablet */
 @media (max-width:1100px){
-  :root{--margin:24px;--s-section:96px;--t-display:68px;--t-h2:44px;--t-h3:32px;--t-lead:22px;--gutter:16px}
+  :root{--margin:24px;--s-section:96px;--t-display:62px;--t-h2:44px;--t-h3:32px;--t-lead:22px;--gutter:16px}
   .hdr{height:56px;gap:12px}
   .hdr .logo img{height:28px}
   .hdr nav{display:none}
@@ -264,15 +267,26 @@ footer .note{margin-top:20px}
   .hero .lede{margin-top:var(--s-in);max-width:520px}
   .hero .cta{margin-top:20px}
   .btn{font-size:20px;padding:16px 40px 16px 20px}
-  .gate{position:relative;right:auto;bottom:auto;height:280px;margin:28px 0 0 auto}
-  .gate .tag{width:226px;left:-44%;top:70%;font-size:14px;padding:12px 12px 12px}
+  .bar{white-space:normal;height:auto;line-height:1.4;padding:8px 16px}
+  .bar span{display:none}
+  .bar::before{content:"New: a CISO’s benchmark. "}
+  .gate{position:relative;right:auto;bottom:auto;height:250px;margin:136px 0 0 auto}
+  .queue{left:calc(100% - 100cqw);right:0;top:-128px;display:grid;grid-template-columns:auto auto 1fr;gap:8px 20px;justify-content:start}
+  .queue .rope{display:none}
+  .queue .chip{margin:0;padding:4px 12px 8px;font-size:13px}
+  .queue .chip b{font-size:16px}
+  .queue .chip::after{right:-16px;width:9px;height:12px;margin-top:-6px}
+  .queue .chip:nth-child(3){grid-column:2}.queue .chip:nth-child(4){grid-column:1}
+  .queue .chip:last-child{margin-right:0}
+  .queue .chip:last-child::after{right:-16px}
+  .gate .tag{width:226px;left:-52%;top:70%;font-size:14px;padding:12px 12px 12px}
   .gate .tag dd{overflow-wrap:normal;white-space:nowrap}
   .gate .tag .q{font-size:34px}
   .gate .tag dl{gap:0 12px}
-  .queue{flex-direction:column;align-items:flex-start;top:0;gap:4px}
-  .queue li{padding:4px 12px 8px;font-size:13px}.queue li b{font-size:16px;display:inline;margin-right:8px}
-  .queue li span{display:none}
-  .queue li+li{margin-left:0}.queue li+li::before,.queue::after{display:none}
+
+
+
+
   .past .row{gap:20px 28px}.past img{height:20px}.past img.tall{height:28px}.past .row p{flex-basis:100%}
   .grid{display:block}
   .room h2{font-size:36px}
@@ -280,21 +294,21 @@ footer .note{margin-top:20px}
   .scrap{position:static;transform:none!important;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
   .scraps .eg-label{position:static}
   .exhibit pre{font-size:13px}.call pre{font-size:12px}
-  .notes{grid-template-columns:1fr}
-  .shot{margin-top:var(--s-between)}
-  .shot{display:block}
-  .shot .crop{height:520px;min-height:0}
+
+
+
+
   .shot .crop img{width:1100px;top:-34px}
-  .shot figcaption{display:block}.shot figcaption a{display:inline-block;margin-top:8px}
-  .diagram{grid-template-columns:minmax(0,1fr);row-gap:0}
-  .gateline{flex-direction:row;justify-content:center;padding:var(--s-between) 0}
-  .gatewrap::before{display:none}
-  .gatewrap{padding-bottom:var(--s-section)}
-  .gateline{position:relative}
-  .gateline::before{content:"";position:absolute;top:50%;left:calc(-1 * var(--margin));right:calc(-1 * var(--margin));height:var(--tooth);margin-top:calc(var(--tooth) / -2);background:conic-gradient(from 150deg at 50% 0,var(--ink) 60deg,transparent 0) 50% 0/var(--tooth-w) var(--tooth) repeat-x}
-  .gateline .cerbie{margin-top:0;width:96px;height:96px}.gateline .cerbie img{height:72px}
-  .right{padding-left:0}
-  .parts{display:block}.parts .rest{margin-top:var(--s-in)}
+
+
+
+
+
+
+
+
+
+
   main>section.second{padding-top:64px}
   .second h2{font-size:60px}
   .second .intro{margin-top:var(--s-in)}
@@ -313,25 +327,42 @@ footer .note{margin-top:20px}
   .cmp thead{display:none}
   .cmp tr{border-top:var(--rule) solid var(--ink);padding:16px 0}
   .cmp td{padding:0 0 8px!important}
+
+
+
+
+
+  .notes{grid-template-columns:minmax(0,1fr)}
+  .answer{margin-top:var(--s-between)}
+  .gatewrap::before{left:auto;right:49px;margin:0}
+  .lane{display:block;padding-top:0}
+  .lane .in{padding:0 132px 0 0;justify-content:flex-end}
+  .lane .in .rope{display:none}
+  .lane .cerbie{width:132px;height:132px;margin:12px 0 12px auto}
+  .lane .out{padding:0;justify-content:flex-end;flex-wrap:wrap}
+  .lane .out .rope,.lane .out .arrow:first-child{display:none}
+  .lane .out::before{content:"let through";font-size:var(--t-small);font-weight:500;margin-right:auto}
+  .diagram{grid-template-columns:minmax(0,1fr);row-gap:var(--s-between);padding-right:96px}
+  .parts{grid-template-columns:minmax(0,1fr);row-gap:var(--s-in)}
   .cmp td:nth-child(2)::before{content:"A generic policy engine: ";font-weight:500}
-  .cmp td:nth-child(3){height:16px;margin:8px 0 12px;padding:0!important;background:conic-gradient(from 150deg at 50% 0,var(--ink) 60deg,transparent 0) 0 0/18.48px 16px repeat-x}
-  .cmp td:nth-child(4)::before{content:"Cerbos: ";font-weight:700}
-  .cmp .line{display:none}
-  .versus .next{margin-top:var(--s-between)}
+  .cmp td:nth-child(3)::before{content:"Cerbos: ";font-weight:700}
+  .teams,.uses,.recog{margin-top:var(--s-between)}
+  .versus .quote figcaption a{margin-left:0;flex-basis:100%}
+  .versus li a{display:inline-block;padding:4px 0}
   .end .grid{padding-top:64px}
   .end h2{font-size:60px;line-height:.9}
   .end .pass{margin-top:72px}
   .end .tag{font-size:18px;padding:24px 20px 24px}
   .end .tag .fx{font-size:26px}
   .end .stamp{height:92px;top:-60px;right:-6px}
-  .ref{padding-top:64px}
-  .ref .col2,.ref .col3{margin-top:var(--s-between)}
-  .ref li a{display:inline-block;padding:8px 0}
+
+
+
   footer .row a{padding:8px 0}
 }
 @media (min-width:1101px) and (max-width:1320px){
   :root{--t-display:140px}
-  .queue li{padding:8px 12px 8px;font-size:13px}.queue li b{font-size:18px}
+  .chip{padding:4px 12px 8px;font-size:13px}.chip b{font-size:18px}
 
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -339,7 +370,7 @@ footer .note{margin-top:20px}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="bar on-ink">New: A CISO’s benchmark for authorization maturity. <a href="https://solutions.cerbos.dev/authorization-maturity-model-a-cisos-benchmark">Download the ebook</a></div>
+<div class="bar on-ink"><span>New: A CISO’s benchmark for authorization maturity.</span> <a href="https://solutions.cerbos.dev/authorization-maturity-model-a-cisos-benchmark">Download the ebook</a></div>
 
 <main id="main">
 <!-- 1 -->
@@ -378,11 +409,11 @@ footer .note{margin-top:20px}
     <div class="cta"><a class="btn" href="https://hub.cerbos.cloud/">Try Cerbos</a><a href="https://www.cerbos.dev/workshop">Book a demo</a></div>
 
     <div class="gate">
-      <ol class="queue" aria-label="Requests waiting to be checked">
-        <li><b>customer</b><span>view · account</span></li>
-        <li><b>auditor</b><span>publish · report</span></li>
-        <li><b>service</b><span>approve · transfer</span></li>
-        <li><b>mcp-client</b><span>view · report</span></li>
+      <ol class="queue" aria-label="Requests waiting to be checked"><li class="rope" aria-hidden="true"></li>
+        <li class="chip"><b>customer</b><span>view · account</span></li>
+        <li class="chip"><b>auditor</b><span>publish · report</span></li>
+        <li class="chip"><b>service</b><span>approve · transfer</span></li>
+        <li class="chip"><b>mcp-client</b><span>view · report</span></li>
       </ol>
       <img src="assets/cerbie.svg" alt="Cerbie, the Cerbos mascot" width="31" height="37">
       <div class="tag">
@@ -412,7 +443,7 @@ footer .note{margin-top:20px}
 <!-- 2 -->
 <section id="the-question" class="room wrap">
   <div class="grid">
-    <div style="grid-column:1/8"><p class="ask"><span class="num">2</span>“Who is allowed to do what, today?”</p></div>
+    <div style="grid-column:1/8"><p class="ask"><span class="num">1</span>“Who is allowed to do what, today?”</p></div>
     <h2>Someone asks what the agent is allowed to see, and nobody in the room can say.</h2>
     <div class="body">
       <p>The answer exists. It is spread across every service you run, in role checks written by whoever needed one that week.</p>
@@ -434,7 +465,7 @@ footer .note{margin-top:20px}
 <!-- 3 -->
 <section id="the-policy" class="policy wrap">
   <div class="grid">
-    <div style="grid-column:1/8"><p class="ask"><span class="num">3</span>“How hard is this?”</p></div>
+    <div style="grid-column:1/8"><p class="ask"><span class="num">2</span>“How hard is this?”</p></div>
     <h2>Write it down once.</h2>
     <p class="intro">A Cerbos policy is a YAML file. Security can read it, engineering can review it, and changing a permission is a policy update instead of a code deploy.</p>
 
@@ -453,78 +484,80 @@ resourcePolicy:
     - actions: ["view"]
       roles: ["agent"]<span class="num">3</span>
       <span class="hl">effect: EFFECT_DENY</span><span class="num">4</span></pre>
+      <ol class="notes">
+        <li><span class="num">1</span><span>The thing they want to reach.</span></li>
+        <li><span class="num">2</span><span>What they want to do to it.</span></li>
+        <li><span class="num">3</span><span>Who is asking: a user, a service, an agent.</span></li>
+        <li><span class="num">4</span><span>The answer, where anyone can read it.</span></li>
+      </ol>
     </figure>
-    <ol class="notes">
-      <li><span class="num">1</span><span>The thing they want to reach.</span></li>
-      <li><span class="num">2</span><span>What they want to do to it.</span></li>
-      <li><span class="num">3</span><span>Who is asking: a user, a service, an agent.</span></li>
-      <li><span class="num">4</span><span>The answer, where anyone can read it.</span></li>
-    </ol>
 
-    <div class="call">
-      <p><span>Your code asks one question</span><span class="muted">Example</span></p>
+    <div class="answer">
+      <div class="call">
+        <p><span>Your code asks one question</span><span class="muted">Example</span></p>
 <pre>const allowed = await cerbos.isAllowed({
   principal: { id: "ai-agent", roles: ["agent"] },
   resource:  { kind: "salary_record", id: "1042" },
   action:    "view",
 });  <span class="muted">// false</span></pre>
-      <span class="sdks">SDKs for Go, Java, JavaScript, .NET, PHP, Python, Ruby and Rust.</span>
+        <span class="sdks">SDKs for Go, Java, JavaScript, .NET, PHP, Python, Ruby and Rust.</span>
+      </div>
+      <figure class="shot">
+        <div class="crop"><img src="assets/playground.png" alt="The Cerbos playground’s result panel: each action on a resource marked Allowed or Denied" loading="lazy"></div>
+        <figcaption><b>Write a policy. Watch it decide.</b><span>The playground answers action by action. <a href="https://play.cerbos.dev/">Open the playground</a></span></figcaption>
+      </figure>
     </div>
-
-    <figure class="shot">
-      <div class="crop"><img src="assets/playground.png" alt="The Cerbos playground: a principal, a resource and a list of actions, each marked Allowed or Denied" loading="lazy"></div>
-      <figcaption><b>Write a policy. Watch it decide.</b><a href="https://play.cerbos.dev/">Open the playground</a></figcaption>
-    </figure>
   </div>
 </section>
 
 <!-- 4 -->
 <section id="after-login" class="after wrap">
   <div class="grid">
-    <div style="grid-column:1/8"><p class="ask"><span class="num">4</span>“Will it fit what we run?”</p></div>
+    <div style="grid-column:1/8"><p class="ask"><span class="num">3</span>“Will it fit what we run?”</p></div>
     <h2>After login, everyone meets the same teeth.</h2>
-    <p class="intro">Your IdP authenticates. Your IGA provisions roles. Cerbos controls what identities actually do at the resource level, at runtime.</p>
+    <p class="intro">Your IdP authenticates. Your IGA provisions roles. Cerbos controls what identities actually do at the resource level, at runtime: in the cloud, self-hosted, on-premise or air-gapped.</p>
 
     <div class="gatewrap">
-    <div class="diagram">
-      <div class="side left">
-        <h3>Who is asking</h3>
-        <ul class="tooth-list">
-          <li>People: customers, employees, auditors</li>
-          <li>Services and workloads</li>
-          <li>AI agents and MCP clients</li>
-        </ul>
-        <div class="marks">
-          <p>Says who they are:</p>
-          <img src="assets/i-okta.svg" alt="Okta"><img src="assets/i-auth-0.svg" alt="Auth0"><img class="sq" src="assets/i-entra-id.svg" alt="Microsoft Entra ID"><img src="assets/i-keycloak.svg" alt="Keycloak"><img class="sq" src="assets/i-aws-cognito.svg" alt="AWS Cognito">
-        </div>
+      <div class="lane">
+        <div class="in"><span class="rope"></span><span class="chip"><b>ai-agent</b>view · salary_record</span><span class="arrow"></span></div>
+        <div class="cerbie"><img src="assets/cerbie.svg" alt="Cerbos"></div>
+        <div class="out"><span class="arrow"></span><span class="chip"><b>sally</b>view · expense</span><span class="arrow"></span><span class="rope"></span></div>
       </div>
-      <div class="gateline" aria-hidden="true"><div class="cerbie"><img src="assets/cerbie.svg" alt=""></div></div>
-      <div class="side right">
-        <h3>What they reach</h3>
-        <ul class="tooth-list">
-          <li>Your applications and APIs, tenant by tenant</li>
-          <li>Gateways and service meshes</li>
-          <li>Data platforms and vector stores</li>
-          <li>MCP servers and RAG pipelines</li>
-        </ul>
-        <div class="marks">
-          <p>Enforced inside:</p>
-          <img src="assets/i-kong.svg" alt="Kong"><img src="assets/i-envoy.svg" alt="Envoy"><img src="assets/i-gravitee.svg" alt="Gravitee"><img class="sq" src="assets/i-kubernetes.svg" alt="Kubernetes"><img class="sq" src="assets/i-trino.svg" alt="Trino"><img class="sq" src="assets/i-mcp.svg" alt="Model Context Protocol">
+      <div class="diagram">
+        <div class="side left">
+          <h3>Who is asking</h3>
+          <ul class="tooth-list">
+            <li>People: customers, employees, auditors</li>
+            <li>Services and workloads</li>
+            <li>AI agents and MCP clients</li>
+          </ul>
+          <div class="marks">
+            <p>Your identity provider says who they are:</p>
+            <img src="assets/i-okta.svg" alt="Okta"><img src="assets/i-auth-0.svg" alt="Auth0"><img class="sq" src="assets/i-entra-id.svg" alt="Microsoft Entra ID"><img src="assets/i-keycloak.svg" alt="Keycloak"><img class="sq" src="assets/i-aws-cognito.svg" alt="AWS Cognito">
+          </div>
+        </div>
+        <div class="side right">
+          <h3>What they reach</h3>
+          <ul class="tooth-list">
+            <li>Your applications and APIs, tenant by tenant</li>
+            <li>Gateways and service meshes</li>
+            <li>Data platforms, MCP servers and RAG pipelines</li>
+          </ul>
+          <div class="marks">
+            <p>Cerbos is enforced inside:</p>
+            <img src="assets/i-kong.svg" alt="Kong"><img src="assets/i-envoy.svg" alt="Envoy"><img src="assets/i-gravitee.svg" alt="Gravitee"><img class="sq" src="assets/i-kubernetes.svg" alt="Kubernetes"><img class="sq" src="assets/i-trino.svg" alt="Trino"><img class="sq" src="assets/i-mcp.svg" alt="Model Context Protocol">
+          </div>
         </div>
       </div>
     </div>
 
-    <div class="parts">
-      <div class="lead-part"><p><b>Cerbos PDP decides.</b>The policy decision point: open source, stateless, and built to scale horizontally. It is the dog.</p>
-      <p class="runs">Runs in the cloud, self-hosted, on-premise or air-gapped. RBAC, ABAC, ReBAC and PBAC out of the box. <a href="https://www.cerbos.dev/ecosystem">Explore all integrations</a></p></div>
-      <ul class="rest tooth-list">
-        <li><b>PEP SDKs enforce.</b>Language-native clients that put the question from your code.</li>
-        <li><b>Cerbos Hub administers.</b>Write, test, version and distribute policies, and see the audit trail.</li>
-        <li><b>Cerbos Synapse enriches.</b>Fetches identity, resource and relationship data before each decision.</li>
-      </ul>
-    </div>
-    </div>
+    <ul class="parts">
+      <li><b>Cerbos PDP decides.</b>Open source, stateless, built to scale horizontally. It is the dog.</li>
+      <li><b>PEP SDKs enforce.</b>Language-native clients put the question from your code.</li>
+      <li><b>Cerbos Hub administers.</b>Write, test, version and distribute policies; see the audit trail.</li>
+      <li><b>Cerbos Synapse enriches.</b>Fetches identity, resource and relationship data before each decision.</li>
+    </ul>
+    <p class="runs">RBAC, ABAC, ReBAC and PBAC out of the box. <a href="https://www.cerbos.dev/ecosystem">Explore all integrations</a></p>
   </div>
 </section>
 
@@ -532,7 +565,7 @@ resourcePolicy:
 <section id="one-second" class="second">
   <div class="wrap">
     <div class="grid">
-      <div style="grid-column:1/8"><p class="ask"><span class="num">5</span>“Will it slow every request down?”</p></div>
+      <div style="grid-column:1/8"><p class="ask"><span class="num">4</span>“Will it slow every request down?”</p></div>
       <h2>This is one second.</h2>
       <p class="intro">Cerbos makes more than 10 billion authorization decisions a month. Spread evenly, that is 3,858 every second: one mark each. Every one is answered in under a millisecond.</p>
     </div>
@@ -568,7 +601,7 @@ resourcePolicy:
 <!-- 6 -->
 <section id="the-log" class="log wrap">
   <div class="grid">
-    <div style="grid-column:1/8"><p class="ask"><span class="num">6</span>“Can I prove it to an auditor?”</p></div>
+    <div style="grid-column:1/8"><p class="ask"><span class="num">5</span>“Can I prove it to an auditor?”</p></div>
     <h2>And he remembers every one.</h2>
     <p class="intro">Every allow and every deny is written down: who, what, when, and the exact policy and version behind it. Change the policy and the next request gets the new answer; access is revoked in seconds.</p>
     <div class="tablewrap">
@@ -603,29 +636,54 @@ resourcePolicy:
 <!-- 7 -->
 <section id="versus" class="versus wrap">
   <div class="grid">
-    <div style="grid-column:1/8"><p class="ask"><span class="num">7</span>“Why not build it, or bend a general engine?”</p></div>
+    <div style="grid-column:1/8"><p class="ask"><span class="num">6</span>“Who else has to say yes?”</p></div>
     <h2>Built for authorization, not bent to it.</h2>
-    <div class="cmp">
-      <div class="line" aria-hidden="true"></div>
-      <table>
-        <thead><tr><th></th><th>A generic policy engine</th><th aria-hidden="true"></th><th>Cerbos</th></tr></thead>
-        <tbody>
-          <tr><td>Policy language</td><td>General-purpose policy languages designed for broader use cases.</td><td></td><td>YAML policies purpose-built for authorization, readable by security teams.</td></tr>
-          <tr><td>Authorization model</td><td>Authorization patterns must be assembled from generic primitives.</td><td></td><td>First-class RBAC, ABAC, PBAC, and ReBAC with principal/resource/action semantics.</td></tr>
-          <tr><td>Evaluation latency</td><td>Varies by policy complexity and engine architecture.</td><td></td><td>Sub-millisecond, optimized for per-request evaluation at machine speed.</td></tr>
-          <tr><td>Policy lifecycle</td><td>Custom sync, manual distribution, separate CI/CD tooling.</td><td></td><td>Managed policy lifecycle with CI/CD, testing, and real-time distribution.</td></tr>
-          <tr><td>Audit and compliance</td><td>Decision logs require additional infrastructure to capture and correlate.</td><td></td><td>Structured decision logs with policy version lineage, built in.</td></tr>
-        </tbody>
-      </table>
-    </div>
     <figure class="quote">
       <img class="face" src="assets/p-chuck-hardy.png" alt="Chuck Hardy" loading="lazy">
       <div>
         <blockquote>“When I did an audit, I found that the cost of managing authorization and authentication in-house over the entire lifespan of the company was in the 7 figures. Cerbos saved that.”</blockquote>
-        <figcaption><span><strong>Chuck Hardy</strong>, Head of Engineering</span><img src="assets/q-salesroom.svg" alt="Salesroom"></figcaption>
+        <figcaption><span><strong>Chuck Hardy</strong>, Head of Engineering</span><img src="assets/q-salesroom.svg" alt="Salesroom"><a href="https://www.cerbos.dev/customers">More success stories</a></figcaption>
       </div>
     </figure>
-    <p class="next"><a href="https://www.cerbos.dev/customers">More success stories</a></p>
+    <div class="teams">
+      <h3>Each team’s yes</h3>
+      <ul class="tooth-list">
+        <li><a href="https://www.cerbos.dev/for-security-teams">Security</a>: see and govern every access decision</li>
+        <li><a href="https://www.cerbos.dev/for-identity-teams">Identity</a>: close the gap in your IAM stack</li>
+        <li><a href="https://www.cerbos.dev/for-product-teams">Product</a>: ship without authorization holding you back</li>
+        <li><a href="https://www.cerbos.dev/for-developers">Developers</a>: implement authorization once</li>
+      </ul>
+    </div>
+    <div class="cmp">
+      <table>
+        <thead><tr><th>Or bend a general engine?</th><th>A generic policy engine</th><th>Cerbos</th></tr></thead>
+        <tbody>
+          <tr><td>Policy language</td><td>General-purpose policy languages designed for broader use cases.</td><td>YAML policies purpose-built for authorization, readable by security teams.</td></tr>
+          <tr><td>Authorization model</td><td>Authorization patterns must be assembled from generic primitives.</td><td>First-class RBAC, ABAC, PBAC, and ReBAC with principal/resource/action semantics.</td></tr>
+          <tr><td>Evaluation latency</td><td>Varies by policy complexity and engine architecture.</td><td>Sub-millisecond, optimized for per-request evaluation at machine speed.</td></tr>
+          <tr><td>Policy lifecycle</td><td>Custom sync, manual distribution, separate CI/CD tooling.</td><td>Managed policy lifecycle with CI/CD, testing, and real-time distribution.</td></tr>
+          <tr><td>Audit and compliance</td><td>Decision logs require additional infrastructure to capture and correlate.</td><td>Structured decision logs with policy version lineage, built in.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="uses">
+      <h3>What it guards</h3>
+      <ul class="tooth-list">
+        <li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/ai-security">AI agent guardrails and MCP server security</a></li>
+        <li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/access-control-for-rag">RAG authorization</a></li>
+        <li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/ai-gateway-authorization">AI gateway governance</a></li>
+        <li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/application-permissions">Application permissions</a></li>
+        <li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/per-tenant-custom-policies">Multi-tenant SaaS access control</a></li>
+        <li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/legacy-app-authorization">Legacy application authorization</a></li>
+      </ul>
+    </div>
+    <div class="recog">
+      <h3>Recognised</h3>
+      <div class="awards">
+        <img src="assets/a-hackernoon.svg" alt="HackerNoon Startup of the Year" loading="lazy"><img src="assets/a-startups-100.webp" alt="Startups 100, 2025" loading="lazy"><img src="assets/a-api-world.svg" alt="API World Awards" loading="lazy"><img src="assets/a-intellyx.svg" alt="Intellyx Digital Innovator" loading="lazy">
+      </div>
+      <p>HackerNoon Startup of the Year 2024, Startups 100 2025, API World 2025 and 2022, Intellyx Digital Innovator 2023. Cerbos’s CPO, Alex Olivier, co-chairs the OpenID AuthZEN working group.</p>
+    </div>
   </div>
 </section>
 
@@ -648,38 +706,6 @@ resourcePolicy:
   </div>
 </section>
 
-<!-- below the ending -->
-<div class="ref wrap">
-  <div class="grid">
-    <div class="col1">
-      <h3>By team</h3>
-      <ul class="tooth-list">
-        <li><a href="https://www.cerbos.dev/for-security-teams">Security</a>: see and govern every access decision</li>
-        <li><a href="https://www.cerbos.dev/for-identity-teams">Identity</a>: close the gap in your IAM stack</li>
-        <li><a href="https://www.cerbos.dev/for-product-teams">Product</a>: ship without authorization holding you back</li>
-        <li><a href="https://www.cerbos.dev/for-developers">Developers</a>: implement authorization once</li>
-      </ul>
-    </div>
-    <div class="col2">
-      <h3>By use</h3>
-      <ul class="tooth-list">
-        <li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/ai-security">AI agent guardrails and MCP server security</a></li>
-        <li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/access-control-for-rag">RAG authorization</a></li>
-        <li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/ai-gateway-authorization">AI gateway governance</a></li>
-        <li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/application-permissions">Application permissions</a></li>
-        <li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/per-tenant-custom-policies">Multi-tenant SaaS access control</a></li>
-        <li><a href="https://www.cerbos.dev/features-benefits-and-use-cases/legacy-app-authorization">Legacy application authorization</a></li>
-      </ul>
-    </div>
-    <div class="col3">
-      <h3>Recognised</h3>
-      <div class="awards">
-        <img src="assets/a-hackernoon.svg" alt="HackerNoon Startup of the Year" loading="lazy"><img src="assets/a-startups-100.webp" alt="Startups 100, 2025" loading="lazy"><img src="assets/a-api-world.svg" alt="API World Awards" loading="lazy"><img src="assets/a-intellyx.svg" alt="Intellyx Digital Innovator" loading="lazy">
-      </div>
-      <p class="small">Cerbos’s CPO, Alex Olivier, co-chairs the OpenID AuthZEN working group.</p>
-    </div>
-  </div>
-</div>
 </main>
 
 <footer class="wrap"><div class="in">
