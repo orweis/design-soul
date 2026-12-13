@@ -82,15 +82,18 @@ Graphics on the old page (the lost-character check, live page only)
 - Free trial is 30 days — home page.
 - Founded 2009; offices in 15 countries; San Francisco headquarters — /company/.
 - Agent names in Okta's own illustrations (Travel Concierge, AgentForce, Zoom AI Companion, Aurora Auditor, IT-Admins) — specimens 10 and 12. Used only in rows marked "Example".
+- Scopes `read:jira-work`, `write:jira-work`, `manage:jira-configuration` under "Only include", and "Connected resources" Jira, Google, GitHub — Okta's own scopes illustration on /products/govern-ai-agent-identity/ (it shows them beside other agents). Round 1 sets them in Aurora Auditor's opened row, labelled "Example".
+- "Actions › Deactivate", "Managed status INACTIVE", "Name / agentName", "AI agent deactivated successfully" — Okta's own deactivation illustration (specimen 12). Redrawn flat in round 1, labelled "Example". "Activate" in the restored state follows the documented `.activate` event type.
+- Derived (round 1): one dot = 100 agents, so 150,000 / 100 = 1,500 dots; 15 / 100 = 0.15 of a dot, "less than a sixth of one dot" (0.15 < 0.167).
 
-Not verified: whether "nearly 20k" and "over 20,000" customers are the same count (both are Okta's; the page uses "over 20,000" from the commitment page). No figure is derived by arithmetic so far.
+Not verified: whether "nearly 20k" and "over 20,000" customers are the same count (both are Okta's; the page uses "over 20,000" from the commitment page). The dot chart's two figures (1,500 dots; 0.15 of a dot) are derived, arithmetic above.
 
 ## Art (the brand's own pictures, and where each appears)
 
 Okta's drawing hand: white tiles with soft shadows on electric blue or warm stone; one-weight ruled connectors with rounded corners; rows that blur as they recede; daylight street photography of people in motion.
 
 Opening: the directory itself (drawn in type, labelled Example), with Okta's "Add AI agent" plate (specimen 14) or its people photography as the one small picture.
-Peak: Okta's own "Aurora Auditor … deactivated successfully" art (specimen 12), at a size where it can be read, beside the row in its decisive state.
+Peak: Okta's own "Aurora Auditor … deactivated successfully" screen (specimen 12), redrawn flat in round 1 as the agent's record with its Actions line, beside the row in its decisive state; the aura as owner's mark on the black band.
 Ending: the Blueprint Alliance lockup (real file) beside the action; the aura as the owner's mark in the answered row.
 
 ## Three lines
@@ -160,8 +163,9 @@ Spacing     base 8 px. Three tiers:
 Type        display face — Onest 400, tight, for the headline, section heads and the name in a row. Stand-in for Aeonik, the face in Okta's header and product art (specimens 04, 10).
             text face — Onest 400 and 500. Labels: Onest 600, capitals, tracked +0.1em, as the column heads in specimen 10.
             third face — Geist Mono, only for things a machine prints: event types and scopes (specimens 12, 26).
-            body size: 18px       display size: 186px (12.9vw)       ratio 10.3 : 1
-            sizes used: 13 · 18 · 32 · 72 · 186. The phone uses 13 · 17 · 24 · 40 · 60.
+            body size: 18px       display size: 176px at 1440 (12.2vw)       ratio 9.8 : 1
+            sizes used: 13 · 18 · 32 · 72 · 176. The phone uses 13 · 17 · 24 · 40 · 60.
+            first screen (round 1): four sizes only, 13 (labels, top bar, chips) · 18 (nav, standfirst, buttons, every cell) · 72 (the unmanaged row's name) · 176 (headline).
 Grid        12 columns, gutter 24px, max width 1296px, margin 72px (20px on the phone).
             the three lines the page hangs on: the left margin (column 1), column 6 (where the directory starts), columns 9 to 10 (STATUS; moved one column left in the build so the owner's name fits on one line).
 Enclosure   a ground change: a white tile on blue or on stone. Cards: only the directory tile and Okta's own art plates. Rows are separated by one hairline because they are a table.
@@ -178,10 +182,10 @@ Pictures    Okta's own product art and photographs, as published, with no filter
 
 Generator (and its specimen): the directory row, a band with three cells, NAME · STATUS · OWNER (specimen 10). The aura is not a device built from it; it is the brand's mark, used once at giant scale and small as the owner's mark, as the product uses it.
 Devices (device — specimen — structural job — where it appears):
-1. The question bar — 06 — section numbering: four boxes of unequal width in a line, the current one filled, the answered ones marked ANSWERED — opens each of the four question sections.
+1. The question line — 06 — section numbering: the four questions in a row of plain text over one hairline, at the sheet's unequal widths; the current one in ink under a 3px rule with "2 of 4", the answered ones marked ANSWERED in green text. Grouped by distance, no boxes (round 1) — opens each of the four question sections. On the phone only the current question shows.
 2. The status chip — 10, 12 — states: UNMANAGED, ACTIVE, INACTIVE, ANSWERED — in every row and in the question bar.
 3. The aura — 01, 10 — giant and cropped behind the first screen with its empty centre on the "No owner" cell; whole behind the ending with the owner at its centre; small before each owner's name.
-4. The machine line — 12, 26 — the real event type in monospace directly under the human label — the peak and the log.
+4. The machine line — 12, 26 — the real event type, scope or field name in monospace under or beside the human label — the found row, the opened row (scopes), the log, the peak's record.
 5. The row rule — 10 — one hairline between rows; the only divider on the page.
 Ornament ink(s): ink #191919 on stone; white on blue.        Stroke weight: 1px (1.5px for the question bar's outline).
 The motif at three sizes — giant: the black row across the first screen, then the peak's row across the whole page.      medium: the question bar and the table rows.      small: the chip.
@@ -226,18 +230,18 @@ Beat table:
 | # | Section | Sentence | Objection | The idea here | Figure | Picture (claim · job · kind · says) | Devices | Ground, density | Emptiness | View | Height | Hand-over |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 0 | First screen | 1, 2 | — | the row, unmanaged, across the directory | the headline | "an agent is at work with no name" · set identity · type crossed by the object, over the giant aura · that the owner's place is empty | aura (giant), chip | blue, open | right of the standfirst, above the table | the whole list, from the front | 1 | tile crosses |
-| 1 | Where are my agents? | 2, 3 | Timing | the row gets its name and owner | the field of 150,000 | "15 now, 150,000 by 2028" · show scale · unit chart drawn to scale in code · how small 15 is | question bar, chip | stone, open | left of the field, under the 15 | from far | 1.2 | question bar |
-| 2 | What can they do? | 4 | Fit | the agent's row among the rows for people and customers | Okta's tilted directory art | "only what its owner allows" · show the thing · Okta's own art of scopes on a row · the real scope chips | question bar, row rule | stone, dense | none: the dense screen | close, from the side | 1 | question bar |
+| 1 | Where are my agents? | 2, 3 | Timing | the row gets its name and owner | the field of 1,500 dots, one dot = 100 agents (round 1) | "15 now, 150,000 by 2028" · show scale · unit chart drawn in code at a stated ratio, the 2025 count a 15% wedge of one dot inside a finder ring, caption beside the key · how small 15 is | question bar, chip | stone, open | left of the field, under the 15 | from far | 1.2 | question bar |
+| 2 | What can they do? | 4 | Fit | Aurora Auditor's row opened (round 1) | the opened row | "only what its owner allows" · show the thing · the agent's own row drawn flat, with the scopes and connected resources from Okta's illustration, labelled Example · what this agent may reach | question bar, row rule | stone, dense | none: the dense screen | close, from the side | 1 | question bar |
 | 3 | What are they doing? | 4 | Effort | the row as a list of what it did | the log | "every tool call, on the record" · prove · the real event types set as a log · the names an auditor will search for | question bar, machine line | stone, medium | right of the log, around the quotation | as a list | 0.9 | folio: "continued" |
-| 4 | How do I respond? **(peak)** | 5 | Risk | the row alone, page-wide, INACTIVE, a working switch | the black row | "one switch" · show change · the object at a new scale, with Okta's deactivation art · the state after the switch | machine line, chip | stone with one black band, open | above the band, left | one item, very close | 1 | art crosses |
+| 4 | How do I respond? **(peak)** | 5 | Risk | the row alone, page-wide, INACTIVE, a working switch | the black row | "one switch" · show change · the object at a new scale, with its record redrawn flat (Actions › Deactivate, INACTIVE, the notice) that follows the switch · the state after the switch | machine line, chip | stone with one black band, open | above the band, left | one item, very close | 1 | art crosses |
 | 5 | Who answers for it | 6 | Trust | owners: customers set in the OWNER's voice | McLaren photograph | "the owners so far" · show a person/prove · published photograph, marks, one quotation · that real organisations own these rows | aura (small), row rule | stone, dense | none | portraits and marks | 1 | ground hand-over |
 | 6 | Ending | 6 | — | the row answered: ACTIVE, owner "you", the action in the row | the row tile with the action | "the next row is yours" · set identity · the aura whole with the owner at its centre · the pair to the first screen | aura, chip | blue, open | all round the tile | one item, from the front | 0.9 | — |
-Below the ending: latest articles (compressed, three rows) and the footer.
+Below the ending (round 1): "One directory, three kinds of identity", the three product lines as the directory's last rows (moved out of question 2 on the structure review), then the latest articles (three rows) and the footer. This gives the old bare section a graphic: the row.
 
-Counts — sections: 7.   without a graphic: 0.   commonest graphic form and its share: Okta's product art, 2 of 7 (29%); table-like forms (first screen, What can) 2 of 7.
-Lost-character check (old graphic — kept where / replaced by): painted office scene — replaced by the aura at giant scale and the directory (the scene's blue is carried; its orange horizon survives only as the unmanaged chip); Blueprint Alliance panel — kept as the real lockup in the ending and amplified as the question bar; three glass product tiles — replaced by three product rows with Okta's scopes art beside them; McLaren photograph — kept, larger; six customer marks — kept as real files; Gartner and Forrester marks — kept; three article thumbnails — replaced by three titled rows below the ending (a loss of two small pictures, noted); lilac closing band — replaced by the ending.
+Counts (round 1) — sections: 8 (adding the directory's last rows below the ending).   without a graphic: 0.   commonest graphic form and its share: the drawn row or record, 4 of 8 (first screen, What can, peak, ending) = 50%, over the 40% line; written reason: the row is the generator and the reviewer asked that one hand draw every picture; each appearance is a different state and scale. Okta's product art no longer appears as pictures; its screens are redrawn flat.
+Lost-character check (old graphic — kept where / replaced by): painted office scene — replaced by the aura at giant scale and the directory (the scene's blue is carried; its orange horizon survives only as the unmanaged chip); Blueprint Alliance panel — kept as the real lockup in the ending and amplified as the question bar; three glass product tiles — replaced by three product rows, below the ending since round 1; McLaren photograph — kept, larger; six customer marks — kept as real files; Gartner and Forrester marks — kept; three article thumbnails — replaced by three titled rows below the ending (a loss of two small pictures, noted); lilac closing band — replaced by the ending.
 First and last frames, as a pair: first — on blue, the aura's rays with an empty centre behind "No owner", a black row with no name. Last — on blue, the aura whole, a white row at its centre reading "Your next agent · ACTIVE · You", and "Talk to us" in the row.
-Reference blocks — carried / compressed / moved: product lines carried as rows (What can); customer marks carried (owners); analyst claims compressed into two rows (owners); "Go inside the minds…" articles moved below the ending; "Ready to secure your next big move?" three tiles merged into the ending's secondary links; footer links carried.
+Reference blocks — carried / compressed / moved: product lines carried as rows (below the ending since round 1); customer marks carried (owners); analyst claims compressed into two rows (owners); "Go inside the minds…" articles moved below the ending; "Ready to secure your next big move?" three tiles merged into the ending's secondary links; footer links carried.
 
 ## Pre-build check (twelve lines)
 
@@ -256,7 +260,7 @@ Reference blocks — carried / compressed / moved: product lines carried as rows
 
 ## Status
 
-draft, packet 1 ready
+round 1 revised, packet 2 ready
 
 ## My own look at round 0 (skill step 7)
 
@@ -271,3 +275,22 @@ look.js on after7/index.html: 9 screens, 9 sections; sideways overflow 0 px; pho
 "Show me" (steve-jobs-design-review 3, 5) and the trunk test (ux-heuristics): site, page, sections (the question bar says where you are, 1 to 4), the action and search are all answerable from any screen; the bar is not sticky, so mid-section the position is carried by the bar at each section's head only.
 
 Lint after build (Hallmark, --render): first run 90 FAIL, 67 REFLEX, 9 WARN; after fixes 23 FAIL, 2 REFLEX, 5 WARN. Standing, with reasons: 63 ×12 arrow glued to a link label (Okta's own link style); 67 ×7 tracked capitals (specimen 10's column heads and chips are tracked capitals); 19 ×2 "Empower", "seamless" (Okta's published sentences, quoted); 58 ×2 word count on the first screen and three text blocks before the action (to settle in the rounds); 39b button heights 58 and 70 px; 26b no :disabled (no form controls); 46a 100% and 99.99% (both on the True list).
+
+## Round 1 revision (structure review)
+
+Review: `critique/1-structure/review.md`. Word: *composed* (not poster, stack or restrained, so no forced return to step 3). Protect: the Aurora Auditor thread, all five states kept in one row drawing.
+
+Plan changed first (beat table rows 1, 2, 4, "Below the ending", counts, Look and Ornament blocks above), then the page.
+
+1. **Questions 2 and 4 drawn as Aurora Auditor's own flat row.** Q2: the isometric collage (AgentRFP, SupportRocket) is gone; in its place the agent's row opened, NAME · STATUS · OWNER, with "Only include" `read:jira-work` `write:jira-work` `manage:jira-configuration` and "Connected resources" Jira · Google · GitHub, set in type (no logos redrawn). All from Okta's own illustration, labelled "Example". Q4: INACTIVE band, switch and DENY log kept; the blue-gradient screenshot card is redrawn flat as the agent's record (AI agents · Aurora Auditor · Actions › Deactivate · Managed status INACTIVE · Name `agentName` · "AI agent deactivated successfully"), hanging across the band's edge as before, and it follows the switch (Activate / ACTIVE, notice hidden, when restored). Okta's own art files are no longer on the page; the cost is that the brand's drawing hand (soft gradients) is gone from the middle, the gain is one hand throughout.
+2. **"Three kinds of identity" moved out of the four questions.** Now below the ending as the directory's last rows, above the articles: question 2 runs straight into question 3.
+3. **Dot chart.** One dot = 100 agents, stated in the caption: 1,500 dots in a 100 × 15 field (30 × 50 on the phone), about 195 px tall instead of 464, 7 px dots on a 13 px pitch: no moiré. 2025 is drawn as 0.15 of one dot (a wedge) inside a 48 px ring, with "Less than a sixth of one dot". The key and the Gartner caption sit in one row directly above the field.
+Extra note taken: the ending carries "How Okta finds unmanaged agents" beside "Talk to us", to /products/govern-ai-agent-identity/ (the page that claims detection). Worded as a link to how it works, not as a scan the page cannot run.
+
+My own faults from round 0:
+- First screen type sizes: 7 → 4 (13 · 18 · 72 · 176). Nav, header button, standfirst, every cell and the unmanaged row's sub-line and owner are 18; the unmanaged name is 72 (the Look block's head size). look.js still lists 32: that is the next section's first line at the very bottom edge of the 900 px viewport, not the first screen.
+- Tab rows: boxes removed; the question line groups by distance with one hairline and a 3px rule over the current question.
+- Bare section: the articles index now sits under the directory's last rows, so the section has the row as its graphic.
+
+Strip compared with r0 (`rounds/r1/cap-strip.png` against `rounds/r0/cap-strip.png`): frames 3, 4, 5 and 8 changed visibly; frame 2's grey slab is now a field of dots. Readings: boxes in the first two screens 7 → 4; phone overflow 0; page 9 screens → 8.6.
+Not done this round: the lint (the brief runs it after the build and after the finish pass); "Continued under question 4" left as the folio.

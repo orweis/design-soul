@@ -1,7 +1,7 @@
 {
   "slug": "okta",
   "kind": "story",
-  "status": "draft, packet 1 ready",
+  "status": "round 1 revised, packet 2 ready",
   "idea": "Okta asks four questions of every agent -> the page asks them of one unnamed agent until it has a name, an owner and an off switch",
   "native_object": "one row of Okta's AI agents directory: NAME, STATUS, OWNER",
   "signature": {
@@ -92,10 +92,10 @@
     "How do I respond? (peak)",
     "owners",
     "ending",
-    "articles index",
+    "directory's last rows (three kinds of identity) and articles",
     "footer"
   ],
-  "sections_without_graphic": 1,
+  "sections_without_graphic": 0,
   "kept": [
     "all 20 old first-screen exits",
     "headline 'Bring agents out of the shadows'",
@@ -114,7 +114,10 @@
     "three article thumbnails replaced by titled rows",
     "lilac closing band replaced by the ending",
     "blue-to-orange horizon not carried as a ground",
-    "McLaren quotation unused"
+    "McLaren quotation unused",
+    "Okta's isometric scopes illustration replaced by a flat drawing of the same scopes on Aurora Auditor's row (round 1)",
+    "Okta's gradient deactivation illustration replaced by a flat redrawing (round 1)",
+    "three-kinds-of-identity table moved from question 2 to below the ending (round 1)"
   ],
   "brand_art": {
     "opening": "Okta's aura mark from the real logo file, enlarged, darker than the ground",
@@ -123,30 +126,44 @@
   },
   "pictures": [
     {
-      "file": "assets/okta-art-agents-scopes.webp",
-      "kind": "Okta's product art",
-      "where": "What can they do?"
-    },
-    {
-      "file": "assets/okta-art-agent-deactivated.webp",
-      "kind": "Okta's product art",
-      "where": "peak"
-    },
-    {
       "file": "assets/mclaren.jpg",
-      "kind": "Okta's published photograph",
+      "how": "real",
+      "prompt": "",
       "where": "owners"
     },
     {
-      "file": "assets/150000-agents.png, 15-agents.png",
-      "kind": "drawn in code, exact counts",
-      "where": "Where are my agents?"
+      "file": "(CSS) dot field",
+      "how": "drawn in code",
+      "prompt": "",
+      "where": "Where are my agents? 1,500 dots, one per 100 agents"
+    },
+    {
+      "file": "(HTML) Aurora Auditor opened row and record",
+      "how": "drawn in code",
+      "prompt": "",
+      "where": "What can they do?; peak. Redrawn flat from Okta's own illustrations, labelled Example"
     }
   ],
   "derived_figures": [
-    "150,000 dots and 15 dots drawn to one scale from the Gartner figures Okta quotes"
+    "1,500 dots = 150,000 / 100 (one dot = 100 agents), from the Gartner prediction Okta quotes on /blueprint-alliance/",
+    "0.15 of one dot = 15 / 100, shown as 'less than a sixth of one dot' (0.15 < 1/6)"
   ],
-  "critiques": [],
+  "critiques": [
+    {
+      "round": "structure",
+      "changes": [
+        "Draw questions 2 and 4 as Aurora Auditor's own flat row (scopes and connected apps for Q2; keep INACTIVE band and DENY log, drop or flatten the gradient screenshot card for Q4)",
+        "Move the 'One directory, three kinds of identity' table out of the four-question run",
+        "Make the dot chart read as dots at a stated ratio, with the small cluster findable and the caption beside it"
+      ],
+      "what_i_did": [
+        "Q2: isometric collage replaced by Aurora Auditor's opened row with Okta's published scopes (read:jira-work, write:jira-work, manage:jira-configuration) and connected resources (Jira, Google, GitHub) set in type, labelled Example. Q4: band, switch and DENY log kept; Okta's gradient card redrawn flat as the agent's record (Actions › Deactivate, INACTIVE, agentName, 'AI agent deactivated successfully'), following the switch",
+        "Moved below the ending as the directory's last rows above the articles; Q2 runs straight into Q3",
+        "One dot = 100 agents: 1,500 dots in a 100x15 field (30x50 on phone), ~195px tall instead of 464; 2025 drawn as a 15% wedge of one dot inside a 48px finder ring; key and Gartner caption in one row above the field. Also: ending gained 'How Okta finds unmanaged agents' beside 'Talk to us'; own faults fixed: first-screen sizes 7 -> 4 (13/18/72/176), question bar unboxed (distance plus one hairline), bare articles section now carries the product rows"
+      ],
+      "pairwise": ""
+    }
+  ],
   "shipped_round": "",
   "lint": {
     "after_build": "first run 90 FAIL, 67 REFLEX, 9 WARN; after fixes 23 FAIL, 2 REFLEX, 5 WARN (ultimate-7/lint/after-build.txt; standing items and reasons in brief.md)",
