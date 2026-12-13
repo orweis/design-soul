@@ -73,15 +73,13 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 /* ---------- Ling's bubble (specimen 17): only for her published words ---------- */
 .bubble{position:relative;background:var(--yellow);border:var(--key) solid var(--ink);border-radius:50%;font:400 var(--fs-3)/.95 var(--speech);letter-spacing:.02em;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7% 9%;margin:0;color:var(--ink);text-wrap:balance}
-.bubble::before,.bubble::after{content:"";position:absolute;width:0;height:0;border-style:solid;border-color:transparent}
-.bubble::before{border-width:0 26px 86px 26px;border-bottom-color:var(--ink);transform-origin:50% 0}
-.bubble::after{border-width:0 19px 70px 19px;border-bottom-color:var(--yellow);transform-origin:50% 0}
+.bubble--down::before,.bubble--down::after{content:"";position:absolute;clip-path:polygon(0 0,100% 0,62% 100%)}
+.bubble--down::before{width:74px;height:112px;background:var(--ink);left:36%;top:calc(100% - 16px)}
+.bubble--down::after{width:60px;height:94px;background:var(--yellow);left:calc(36% + 6px);top:calc(100% - 20px)}
+.bubble span{display:block}
 .bubble em{font-style:normal;color:var(--red)}
 .bubble cite{font:800 var(--fs-0)/1 var(--text);font-style:normal;letter-spacing:.08em;text-transform:uppercase;margin-top:10px}
-.bubble--down::before{left:58%;bottom:-70px;transform:rotate(200deg)}
-.bubble--down::after{left:calc(58% + 7px);bottom:-52px;transform:rotate(200deg)}
-.bubble--left::before{left:-34px;top:62%;transform:rotate(-62deg)}
-.bubble--left::after{left:-17px;top:calc(62% + 1px);transform:rotate(-62deg)}
+
 
 /* ---------- the lease as a sum, in a chevron sign (specimen 14) ---------- */
 .sum{display:inline-flex;align-items:center;font:800 20px/1 var(--text);font-variant-numeric:tabular-nums;border:3px solid var(--ink);border-radius:var(--r-sign);padding:6px 9px 4px 26px;background:var(--paper);color:var(--ink);position:relative;white-space:nowrap}
@@ -108,20 +106,20 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 /* ---------- 1. Quote: the first screen ---------- */
 .quote{position:relative;height:736px;overflow:visible}
-.quote .stops{position:absolute;left:var(--pad);top:18px;z-index:3}
-.quote__where{position:absolute;right:var(--pad);top:14px;display:flex;align-items:center;gap:16px;margin:0;font-weight:800;font-size:var(--fs-0);letter-spacing:.08em;text-transform:uppercase;z-index:3}
+.quote>nav{position:absolute;left:0;right:0;top:18px;z-index:3;padding-inline:var(--pad);border-bottom:var(--key) solid var(--ink)}
+.quote__where{position:absolute;right:var(--pad);top:16px;display:flex;align-items:center;gap:16px;margin:0;font-weight:800;font-size:var(--fs-0);letter-spacing:.08em;text-transform:uppercase;z-index:3}
 .quote__where img{height:44px;width:auto}
-.quote h1{position:absolute;left:var(--pad);top:92px;width:452px;height:232px;font-size:60px;transform:rotate(-3deg);z-index:4}
+.quote h1{position:absolute;left:var(--pad);top:104px;width:500px;height:236px;font-size:62px;padding:0 20px;transform:rotate(-3deg);z-index:4}
 .poster{font-family:var(--display);color:var(--yellow);paint-order:stroke fill;-webkit-text-stroke:14px var(--ink);text-shadow:9px 10px 0 var(--ink);line-height:.8;margin:0}
-.deal__name{position:absolute;right:var(--pad);top:74px;margin:0;text-align:right;font-size:var(--fs-1);font-weight:600;z-index:2}
+.deal__name{position:absolute;right:var(--pad);top:98px;margin:0;text-align:right;font-size:var(--fs-1);font-weight:600;z-index:2}
 .deal__name a{font:400 var(--fs-3)/1 var(--display);color:var(--ink);text-decoration:none;margin-right:10px}
-.deal__price{position:absolute;right:calc(var(--pad) + 4px);top:138px;font-size:var(--fs-5);letter-spacing:-.02em;z-index:1}
-.deal__per{position:absolute;right:var(--pad);top:416px;margin:0;font-size:var(--fs-1);font-weight:800;text-align:right;z-index:2;max-width:560px}
+.deal__price{position:absolute;right:calc(var(--pad) + 4px);top:160px;font-size:var(--fs-5);letter-spacing:-.02em;z-index:1}
+.deal__per{position:absolute;right:var(--pad);top:432px;margin:0;font-size:var(--fs-1);font-weight:800;text-align:right;z-index:2;max-width:560px}
 .deal__per b{font:400 var(--fs-3)/1 var(--display);display:block}
 .terms{position:absolute;right:var(--pad);bottom:0;display:flex;gap:14px;align-items:flex-end;z-index:1}
 .terms li{width:150px;border:var(--key) solid var(--ink);border-bottom:0;border-radius:30px 30px 0 0;color:#fff;font:400 22px/1.08 var(--display);text-align:center;padding:16px 8px 0;background:var(--magenta)}
-.terms li:nth-child(1){height:238px}.terms li:nth-child(2){height:208px;background:var(--blue)}.terms li:nth-child(3){height:178px}
-.deal__car{position:absolute;left:-52px;bottom:-8px;width:1010px;max-width:none;z-index:3}
+.terms li:nth-child(1){height:214px}.terms li:nth-child(2){height:184px;background:var(--blue)}.terms li:nth-child(3){height:154px}
+.deal__car{position:absolute;left:-56px;bottom:-8px;width:850px;max-width:none;z-index:3}
 @media (prefers-reduced-motion:no-preference){
   .deal__car{animation:arrive .7s cubic-bezier(.2,.8,.2,1) both}
   .quote h1{animation:pop .25s ease-out .65s both}
@@ -143,8 +141,10 @@ ul,ol{margin:0;padding:0;list-style:none}
 .asked details p{max-width:62ch;padding-bottom:12px}
 
 /* 2. the quotes list */
-.list__head{grid-column:1/8}
-.list__say{grid-column:8/13;align-self:end;padding-bottom:var(--s-between)}
+.list__head{grid-column:1/13;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);align-items:end}
+.list__head .opener{grid-column:1/13}
+.list__head h2{grid-column:1/8}
+.list__say{grid-column:8/13;padding-bottom:var(--s-between);margin:0}
 .offers{grid-column:1/13;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-between) var(--gut)}
 .offer a{display:flex;flex-direction:column;color:var(--ink);text-decoration:none;height:100%}
 .offer img{width:100%;aspect-ratio:3/2;object-fit:contain;margin-bottom:4px}
@@ -170,12 +170,13 @@ ul,ol{margin:0;padding:0;list-style:none}
 .makes ul{grid-column:4/13;display:grid;grid-template-columns:repeat(13,1fr);gap:10px 12px;align-items:center}
 .makes li a{display:block;padding:2px}
 .makes img{width:100%;height:44px;object-fit:contain}
-.list .asked{grid-column:1/8}
-.list__all{grid-column:9/13;align-self:start;font:400 var(--fs-2)/1.1 var(--display)}
+.list .asked{grid-column:1/13;display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gut);align-items:start}
+.list .asked__h{grid-column:1/3}
+.list__all{font:400 var(--fs-2)/1.25 var(--display);margin-top:var(--s-in)}
 
 /* 3. Proposal: who you are dealing with */
 .who__head{grid-column:1/13}
-.who__ling{grid-column:1/6;position:relative;align-self:end;margin:0;display:flex;flex-direction:column}
+.who__ling{grid-column:1/6;grid-row:2/4;position:relative;align-self:end;margin:0;display:flex;flex-direction:column}
 .who__ling .bubble{width:100%;aspect-ratio:1.75;font-size:34px;margin-bottom:26px}
 .who__ling img{width:433px;margin-left:-8px}
 .who__facts{grid-column:7/13;background:var(--facts);border:var(--key) solid var(--ink);padding:28px 32px;text-align:center;align-self:start}
@@ -183,12 +184,12 @@ ul,ol{margin:0;padding:0;list-style:none}
 .who__facts p{margin:0;line-height:1.45}
 .who__facts a{color:var(--ink)}
 .who__facts b{font-weight:800}
-.who__press{grid-column:7/13;display:grid;gap:var(--s-between);align-self:end}
+.who__press{grid-column:7/13;display:grid;gap:var(--s-between);align-self:start}
 .who__press blockquote{margin:0}
 .who__press blockquote p{font:400 var(--fs-3)/1.05 var(--display);color:var(--ink);margin-bottom:8px}
 .who__press figcaption,.who__press cite{font-style:normal;font-size:var(--fs-0);font-weight:600;display:flex;align-items:center;gap:10px}
-.who__press img{height:30px;width:auto}
-.den{grid-column:1/13;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);align-items:center;border-top:var(--key) solid var(--ink);padding-top:var(--s-between)}
+.who__press img{height:46px;width:auto}
+.den{grid-column:1/13;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);align-items:center;border-top:var(--key) solid var(--ink);padding-top:var(--s-between);margin-top:-32px}
 .den__pic{grid-column:1/4}.den__pic img{width:100%;max-width:317px}
 .den__say{grid-column:4/9}
 .den__say q{display:block;font:400 var(--fs-4)/.95 var(--speech);letter-spacing:.02em;quotes:"“" "”"}
@@ -202,24 +203,25 @@ ul,ol{margin:0;padding:0;list-style:none}
 .order__head{grid-column:1/13;display:flex;align-items:flex-end;gap:var(--s-between);flex-wrap:wrap}
 .order__head h2{margin:0;max-width:none}
 .order__lead{grid-column:1/8}
-.chart{grid-column:1/13;position:relative;margin:0;padding-top:40px}
+.chart{grid-column:1/13;position:relative;margin:0}
 .chart__grid{display:grid;grid-template-columns:repeat(24,1fr);gap:6px;align-items:end;border-bottom:var(--key) solid var(--ink)}
 .chart__up{display:flex;flex-direction:column-reverse;gap:6px}
-.u{display:block;height:30px;border:3px solid var(--ink);border-bottom-width:3px;border-radius:9px 9px 0 0}
+.u{display:block;height:38px;border:3px solid var(--ink);border-bottom:0;border-radius:11px 11px 0 0}
 .u--up{background:var(--blue)}.u--mo{background:var(--magenta)}
-.chart__car{position:absolute;right:9%;bottom:86px;width:27%;min-width:170px}
-.chart__lab{position:absolute;margin:0;font-weight:800;line-height:1.2}
-.chart__lab b{font:400 var(--fs-3)/1 var(--display);display:block}
-.chart__lab--up{left:calc(100%/24 + 18px);top:56px;color:var(--blue)}
-.chart__lab--mo{left:calc(100%/24*7);bottom:170px;color:var(--magenta)}
+.chart__car{position:absolute;right:2%;bottom:66px;width:44%}
+.chart__lab{position:absolute;margin:0;font-weight:800;line-height:1.2;font-size:var(--fs-2)}
+.chart__lab b{font:400 var(--fs-4)/1 var(--display);display:block}
+.chart__lab--up{left:calc(100%/24 + 20px);top:0;color:var(--blue)}
+.chart__lab--mo{left:calc(100%/24 + 20px);bottom:86px;color:var(--magenta)}
 .chart__foot{display:flex;justify-content:space-between;font:800 var(--fs-0)/1 var(--text);letter-spacing:.08em;text-transform:uppercase;padding-top:10px}
-.order__total{grid-column:1/7;font:400 var(--fs-3)/1.05 var(--display);margin:0}
-.order__total small{display:block;font:600 var(--fs-1)/1.4 var(--text);margin-top:8px}
+.order__total{grid-column:1/8;font:400 var(--fs-4)/1 var(--display);margin:0}
+.order__total small{display:block;font:600 var(--fs-2)/1.4 var(--text);margin-top:12px}
 .order__not{grid-column:8/13}
 .order__not h3{font-size:var(--fs-2);color:var(--ink)}
 .order__not li{padding:8px 0 8px 26px;border-bottom:2px solid var(--ink);position:relative;font-size:16px;line-height:1.4}
 .order__not li::before{content:"";position:absolute;left:0;top:13px;width:14px;height:12px;border:3px solid var(--ink);border-radius:5px 5px 0 0;background:var(--paper)}
-.order .asked{grid-column:1/8}
+.order .asked{grid-column:1/8;margin-top:calc(var(--s-between)*-1 + 8px);align-self:end}
+.order__not{grid-row:span 2}
 
 /* 5. Delivery */
 .del__head{grid-column:1/13}
@@ -227,31 +229,32 @@ ul,ol{margin:0;padding:0;list-style:none}
 .cat a{display:block;border:var(--key) solid var(--ink)}
 .cat img{width:100%}
 .cat p{margin:var(--s-in) 0 0;font-size:16px;line-height:1.45}
-.cat--lead{grid-column:1/8;grid-row:span 2}
+.cat--lead{grid-column:1/9;grid-row:span 2}
 .cat--lead p{font-size:var(--fs-2);line-height:1.3}
-.cat--b{grid-column:8/13}
+.cat--b{grid-column:9/13}
 .people{grid-column:1/13;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);row-gap:var(--s-between);border-top:var(--key) solid var(--ink);padding-top:var(--s-between);margin-top:var(--s-between)}
-.people__say{grid-column:1/6}
+.people__say{grid-column:1/7}
+.people__say p{max-width:52ch}
 .people__say h3+p{margin-bottom:var(--s-between)}
 .people__say h4{font:800 var(--fs-1)/1.2 var(--text);margin:0 0 4px}
 .team{grid-column:7/13;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gut);align-content:start}
 .team img{width:100%;aspect-ratio:1;object-fit:cover;border:var(--key) solid var(--ink)}
 .team b{display:block;font:400 20px/1.1 var(--display);color:var(--blue);margin-top:8px}
 .team span{font-size:var(--fs-0);line-height:1.25;display:block;margin-top:2px}
-.team__bub{grid-column:1/5;margin-top:26px}
-.team__bub .bubble{font-size:23px;aspect-ratio:2.5;border-radius:44px;padding:20px 30px}
-.ring{grid-column:1/6;font:400 var(--fs-3)/1.05 var(--display);margin:0}
+.team__bub{grid-column:1/5;margin-top:8px}
+.team__bub .bubble{font-size:25px;border-radius:44px;padding:18px 30px 14px}
+.ring{grid-column:1/7;font:400 var(--fs-3)/1.05 var(--display);margin:0}
 .ring a{text-decoration:none}
 .ring small{display:block;font:600 var(--fs-1)/1.4 var(--text);margin-top:8px}
 .del .asked{grid-column:7/13}
 
 /* 6. Keys: the ending */
-.band{height:150px;background:var(--ink) url(assets/paisley-classic.jpg) 0 0/320px;border-block:var(--key) solid var(--ink)}
+.band{height:190px;background:var(--ink) url(assets/paisley-classic.jpg) 0 0/320px;border-block:var(--key) solid var(--ink)}
 .keys{padding-bottom:0}
 .keys .wrap{position:relative}
-.parked{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gut);margin-top:-232px;margin-bottom:var(--s-between);align-items:end}
+.parked{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gut);margin-top:-150px;margin-bottom:var(--s-between);align-items:start}
 .parked a{display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:2px;align-items:center;color:var(--ink);text-decoration:none}
-.parked img{grid-column:1/3;width:100%;margin-bottom:8px}
+.parked img{grid-column:1/3;width:100%;height:146px;object-fit:contain;object-position:50% 100%;margin-bottom:14px}
 .parked__n{grid-column:1/3;font:400 var(--fs-2)/1 var(--display);color:var(--blue)}
 .parked__p{font:400 var(--fs-3)/1 var(--display);color:var(--magenta)}
 .parked .sum{justify-self:start}
@@ -305,25 +308,25 @@ ul,ol{margin:0;padding:0;list-style:none}
   .menu summary::-webkit-details-marker{display:none}
   .menu nav{position:absolute;left:0;right:0;top:100%;background:var(--paper);border-block:var(--key) solid var(--ink);padding:8px var(--pad) 16px;display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
   .menu nav a{padding:11px 0;font-weight:800;color:var(--ink);border-bottom:2px solid var(--ink);text-decoration:none}
-  .quote{height:auto;display:grid;grid-template-columns:1fr 1fr;padding:0 var(--pad);column-gap:8px;overflow:hidden}
+  .quote{height:auto;display:grid;grid-template-columns:1.15fr 1fr;grid-template-areas:"stops stops" "where where" "bub name" "price price" "car car" "per per" "terms terms";padding:0 var(--pad);column-gap:8px;overflow:hidden}
   .quote>*{position:static!important}
-  .quote .stops{grid-column:1/3;font-size:15px;gap:3px;margin-top:10px;border-bottom:var(--key) solid var(--ink);margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad)}
-  .stop a{padding:9px 8px 7px;border-width:3px;border-bottom:0;border-radius:14px 14px 0 0}
+  .quote>nav{grid-area:stops;margin:10px calc(var(--pad)*-1) 0;padding-inline:var(--pad)}
+  .stops{font-size:15px;gap:3px}
+  .stop a{padding:9px 7px 7px;border-width:3px;border-bottom:0;border-radius:14px 14px 0 0}
   .stop.is-on a{font-size:18px;padding-top:13px}
-  .quote__where{grid-column:1/3;justify-content:space-between;font-size:12px;margin:10px 0 0}
-  .quote__where img{height:34px}
-  .quote h1{grid-column:1/2;width:auto;height:150px;font-size:30px;margin-top:14px;align-self:start}
-  .bubble--down::before{left:52%;bottom:-62px;transform:rotate(190deg);border-width:0 18px 66px 18px}
-  .bubble--down::after{left:calc(52% + 5px);bottom:-46px;transform:rotate(190deg);border-width:0 13px 52px 13px}
-  .deal__name{grid-column:2/3;text-align:right;font-size:13px;line-height:1.25;margin-top:16px;align-self:start;grid-row:3}
+  .quote__where{grid-area:where;justify-content:space-between;font-size:11px;letter-spacing:.06em;margin:8px 0 0}
+  .quote__where img{height:30px}
+  .quote h1{grid-area:bub;width:auto;height:118px;font-size:27px;margin-top:12px;padding:0 6px;align-self:start;position:relative!important}
+  .bubble--down::before{width:44px;height:70px;left:30%;top:calc(100% - 12px)}
+  .bubble--down::after{width:34px;height:58px;left:calc(30% + 5px);top:calc(100% - 15px)}
+  .deal__name{grid-area:name;text-align:right;font-size:13px;line-height:1.25;margin-top:18px;align-self:start}
   .deal__name a{display:block;margin:0 0 4px}
-  .quote h1{grid-row:3}
-  .deal__price{grid-column:1/3;grid-row:4;text-align:right;-webkit-text-stroke-width:9px;text-shadow:5px 6px 0 var(--ink);margin-top:-34px;z-index:0}
-  .deal__car{grid-column:1/3;grid-row:5;width:112%;max-width:none;margin:-64px 0 0 -9%;z-index:3;position:relative!important}
-  .deal__per{grid-column:1/3;grid-row:6;text-align:left;font-size:15px;margin:6px 0 10px}
-  .terms{grid-column:1/3;grid-row:7;gap:6px;margin-bottom:0}
+  .deal__price{grid-area:price;text-align:right;-webkit-text-stroke-width:9px;text-shadow:5px 6px 0 var(--ink);margin-top:4px;line-height:.85}
+  .deal__car{grid-area:car;width:108%;max-width:none;margin:-46px 0 0 -7%;position:relative!important}
+  .deal__per{grid-area:per;text-align:left;font-size:15px;margin:6px 0 10px;max-width:none}
+  .terms{grid-area:terms;gap:6px}
   .terms li{flex:1;width:auto;font-size:15px;border-width:3px;border-bottom:0;border-radius:16px 16px 0 0;padding:9px 4px 0}
-  .terms li:nth-child(1){height:74px}.terms li:nth-child(2){height:62px}.terms li:nth-child(3){height:50px}
+  .terms li:nth-child(1){height:70px}.terms li:nth-child(2){height:60px}.terms li:nth-child(3){height:50px}
   .search{grid-template-columns:1fr 1fr;padding-block:12px}
   .search .go{grid-column:1/3;order:-1;min-height:56px;font-size:28px}
   .search fieldset{grid-column:span 1}
@@ -394,7 +397,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 <section class="quote" id="quote" aria-label="Today’s headline deal">
   <nav aria-label="The four stops"><ol class="stops stops--nav"><li class="stop is-on"><a href="#quote"><b>1</b> Quote</a></li><li class="stop"><a href="#proposal"><b>2</b> Proposal</a></li><li class="stop"><a href="#order"><b>3</b> Order</a></li><li class="stop"><a href="#delivery"><b>4</b> Delivery</a></li></ol></nav>
   <p class="quote__where">UK Car Leasing Deals from Newcastle <a href="https://www.feefo.com/reviews/lingscars-com-limited"><img src="assets/feefo.png" alt="Feefo independent service rating" width="225" height="57"></a></p>
-  <h1 class="bubble bubble--down"><span class="vh">Ling says: </span>You can trust me... <span>I am <em>Ling!</em></span></h1>
+  <h1 class="bubble bubble--down"><span>You can trust me...</span><span>I am <em>Ling!</em></span></h1>
   <p class="deal__name"><a href="https://www.lingscars.com/mazda-car-lease-deals/personal/6e/hatchback-190kw-takumi-plus-78kwh-5dr-auto/?financeType=Personal+Contract+Hire&amp;initialRental=9&amp;contractLength=24&amp;annualMileage=8000&amp;includeMaintenance=false">MAZDA 6E</a>190kW Takumi Plus 78kWh 5dr Auto (350&nbsp;mile range)</p>
   <p class="deal__price poster">£280</p>
   <p class="deal__per"><b>A MONTH INC VAT</b>9 upfront, then 23 monthly. Business price £233&nbsp;+&nbsp;VAT.</p>
@@ -467,12 +470,12 @@ ul,ol{margin:0;padding:0;list-style:none}
   <div class="wrap cols">
     <div class="list__head"><p class="opener" aria-hidden="true"><span class="opener__tab"><b>1</b> Quote</span><span class="opener__of">stop 1 of 4</span></p>
       <h2>Every quote, said plainly.</h2>
+      <p class="list__say">We spend our days hunting down the best leasing offers from manufacturers and finance companies. If there’s a better deal to be had, we’ll do our best to find it.</p>
     </div>
-    <p class="list__say">We spend our days hunting down the best leasing offers from manufacturers and finance companies. If there’s a better deal to be had, we’ll do our best to find it.</p>
     <ul class="offers">
 <li class="offer offer--lead"><a href="https://www.lingscars.com/volkswagen-car-lease-deals/personal/t-cross/suv-1-5-tsi-black-edition-5dr-dsg/?offer=p-12-36-5000-n">
 <img src="assets/offers/107058.webp" alt="" width="500" height="333" loading="lazy">
-<span class="offer__name">Volkswagen T-Cross</span>
+<span class="offer__name">Volkswagen T‑Cross</span>
 <span class="offer__der">SUV 1.5 TSI Black Edition 5dr DSG</span>
 <span class="offer__row"><span class="sum" title="12 rentals upfront, then 24 monthly">12+24</span><span class="offer__price">£284</span></span>
 <span class="offer__terms">£3,403 initial payment · 36 month contract · 5,000 miles per annum · per month inc&nbsp;VAT</span>
@@ -521,7 +524,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 </a></li>
 <li class="offer"><a href="https://www.lingscars.com/volkswagen-car-lease-deals/personal/t-roc/suv-1-5-etsi-style-5dr-dsg/?offer=p-12-36-5000-n&amp;tags=Pre+Reg">
 <img src="assets/offers/109585.webp" alt="" width="500" height="333" loading="lazy">
-<span class="offer__name">Volkswagen T-ROC</span>
+<span class="offer__name">Volkswagen T‑ROC</span>
 <span class="offer__der">SUV 1.5 eTSI Style 5dr DSG</span>
 <span class="offer__row"><span class="sum" title="12 rentals upfront, then 24 monthly">12+24</span><span class="offer__price">£273</span></span>
 <span class="offer__terms">£3,275 initial payment · 36 month contract · 5,000 miles per annum · per month inc&nbsp;VAT <span class="tag tag--stock">In stock</span><span class="tag">Pre Reg</span></span>
@@ -535,7 +538,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 </a></li>
 <li class="offer"><a href="https://www.lingscars.com/volkswagen-car-lease-deals/personal/t-cross/suv-1-0-tsi-match-5dr/?offer=p-12-48-5000-n">
 <img src="assets/offers/104656.webp" alt="" width="500" height="333" loading="lazy">
-<span class="offer__name">Volkswagen T-Cross</span>
+<span class="offer__name">Volkswagen T‑Cross</span>
 <span class="offer__der">SUV 1.0 TSI Match 5dr</span>
 <span class="offer__row"><span class="sum" title="12 rentals upfront, then 36 monthly">12+36</span><span class="offer__price">£227</span></span>
 <span class="offer__terms">£2,721 initial payment · 48 month contract · 5,000 miles per annum · per month inc&nbsp;VAT</span>
@@ -549,7 +552,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 </a></li>
 <li class="offer"><a href="https://www.lingscars.com/volkswagen-car-lease-deals/personal/t-roc/suv-1-5-etsi-150-r-line-5dr-dsg/?offer=p-12-36-5000-n&amp;tags=Pre+Reg">
 <img src="assets/offers/109587.webp" alt="" width="500" height="333" loading="lazy">
-<span class="offer__name">Volkswagen T-ROC</span>
+<span class="offer__name">Volkswagen T‑ROC</span>
 <span class="offer__der">SUV 1.5 eTSI 150 R-Line 5dr DSG</span>
 <span class="offer__row"><span class="sum" title="12 rentals upfront, then 24 monthly">12+24</span><span class="offer__price">£285</span></span>
 <span class="offer__terms">£3,416 initial payment · 36 month contract · 5,000 miles per annum · per month inc&nbsp;VAT <span class="tag tag--stock">In stock</span><span class="tag">Pre Reg</span></span>
@@ -557,7 +560,7 @@ ul,ol{margin:0;padding:0;list-style:none}
       <li class="offer offer--key"><span class="sum">12+35</span><p><b>How to read the sign.</b> Rentals upfront + rentals after. 12+35 is twelve at the start, then thirty-five, one a month.</p><p>Each special offer also lists a £225.00 processing fee. Prices read 13&nbsp;December&nbsp;2026.</p></li>
     </ul>
     <div class="makes">
-      <div class="makes__h"><h3>Or start from a make.</h3><p>Pick a brand to see our best deals. 52 of them.</p></div>
+      <div class="makes__h"><h3>Or start from a make.</h3><p>Pick a brand to see our best deals. 52 of them.</p><p class="list__all"><a href="https://www.lingscars.com/car-lease-deals/">All car leasing deals</a><br><a href="https://www.lingscars.com/van-lease-deals/">All van leasing deals</a></p></div>
       <ul>
 <li><a href="https://www.lingscars.com/abarth-car-lease-deals/"><img src="assets/makes/abarth.webp" alt="Abarth" width="150" height="100" loading="lazy"></a></li>
 <li><a href="https://www.lingscars.com/aion-car-lease-deals/"><img src="assets/makes/aion.webp" alt="Aion" width="150" height="100" loading="lazy"></a></li>
@@ -614,12 +617,12 @@ ul,ol{margin:0;padding:0;list-style:none}
       </ul>
     </div>
     <div class="asked"><p class="asked__h">Asked at stop 1</p><details><summary>What is car leasing?</summary><p>Car leasing is a simple way to drive a brand-new car without buying it outright. You pay a fixed monthly rental over an agreed term, then return the car at the end of the contract. It’s a popular choice for drivers who like changing cars every few years while avoiding the depreciation associated with ownership.</p></details><details><summary>How does car leasing work?</summary><p>Choose your car, select your contract length, annual mileage and initial rental, get a quote, then place your order. Once your vehicle is ready, it’s delivered to your home or workplace. At the end of the lease, simply hand the car back, subject to the BVRLA fair wear and tear Guide and mileage conditions.</p></details><details><summary>Is car leasing cheaper than buying?</summary><p>For many drivers, leasing can be more affordable than buying a new car. Monthly payments are often lower than finance used to purchase a vehicle, and you don’t have to worry about selling the car or its future value when your agreement ends.</p></details><details><summary>What cars can I lease?</summary><p>At LINGsCARS, you can lease everything from compact city cars and family SUVs to electric vehicles, hybrid cars, performance models and commercial vans. We work with leading manufacturers to offer thousands of lease deals across the UK.</p></details></div>
-    <p class="list__all"><a href="https://www.lingscars.com/car-lease-deals/">All car leasing deals</a><br><a href="https://www.lingscars.com/van-lease-deals/">All van leasing deals</a></p>
   </div>
 </section>
 
 <!-- 3. STOP 2: PROPOSAL -->
-<section class="sec sec--tint who" id="proposal">
+<div class="stripe" aria-hidden="true"></div>
+<section class="sec who" id="proposal">
   <div class="wrap cols">
     <div class="who__head"><p class="opener" aria-hidden="true"><span class="opener__tab"><b>2</b> Proposal</span><span class="opener__of">stop 2 of 4</span></p>
       <h2>Before you propose, know who you’re proposing to.</h2>
@@ -647,7 +650,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 </section>
 
 <!-- 4. STOP 3: ORDER (the peak) -->
-<section class="sec order" id="order">
+<section class="sec sec--tint order" id="order">
   <div class="wrap cols">
     <div style="grid-column:1/13"><p class="opener" aria-hidden="true"><span class="opener__tab"><b>3</b> Order</span><span class="opener__of">stop 3 of 4</span></p></div>
     <div class="order__head"><span class="sum sum--big">9+23</span><h2>Count them before you sign.</h2></div>
@@ -671,7 +674,6 @@ ul,ol{margin:0;padding:0;list-style:none}
     <div class="asked"><p class="asked__h">Asked at stop 3</p><details><summary>Are maintenance packages available?</summary><p>Many lease deals can include an optional maintenance package covering routine servicing, maintenance and replacement tyres for an additional monthly cost. It’s a convenient way to budget for your motoring expenses.</p></details></div>
   </div>
 </section>
-<div class="stripe" aria-hidden="true"></div>
 
 <!-- 5. STOP 4: DELIVERY -->
 <section class="sec del" id="delivery">
