@@ -1,7 +1,7 @@
 {
  "slug": "berkshire",
  "kind": "list",
- "status": "round 1 revised, packet 2 ready",
+ "status": "round 2 revised, packet 3 ready",
  "idea": "Berkshire prints one row for every year since 1965 -> the home page is that run of years, and each year opens its letter",
  "native_object": "the year's row: one line in the performance table, one letter, one line in the reports table",
  "signature": {
@@ -103,27 +103,33 @@
  "sections": [
   {
    "name": "Every year since 1965 (the run and the sixteen rows)",
-   "graphic": "data art: the run, 1965-76 pale, 1977 ticked, 2025 dropped to its row",
+   "graphic": "data art: the run; 2025 column labelled 10.9 and dropped to the ledger-line action",
    "job": "set identity, show scale",
    "devices": "upright dots; ledger rule"
   },
   {
    "name": "Read it in the words it was written in",
-   "graphic": "the real first pages of the 2024 and 2025 letters, matched crops, no borders",
+   "graphic": "the real first pages of the 2024 and 2025 letters",
    "job": "show the thing",
    "devices": "year head; ledger rule"
   },
   {
    "name": "Warren E. Buffett, 1930-2026",
-   "graphic": "none: the quiet frame, the teacher line at heading scale",
+   "graphic": "the 1977 letter's opening and signature, rendered from Berkshire's page",
    "job": "the hinge between words and numbers",
-   "devices": "year head"
+   "devices": "year head; asterisks"
   },
   {
    "name": "Berkshire's Performance vs. the S&P 500",
    "graphic": "the table, set as printed",
    "job": "prove",
    "devices": "leaders; year head"
+  },
+  {
+   "name": "Seventy companies, by the year each joined",
+   "graphic": "company axis 1965-2026, dots by sourced purchase year, drawn in code",
+   "job": "show how the company was built",
+   "devices": "upright dots; ledger rule"
   },
   {
    "name": "What does not change with the year",
@@ -133,18 +139,18 @@
   },
   {
    "name": "The year still open (2026)",
-   "graphic": "2026 as one row drawn in code: a dot per release, rings for quarterly reports, open after Dec. 4",
+   "graphic": "twelve month columns of dots drawn in code",
    "job": "prove it is current; prepare the ending",
-   "devices": "year row; ledger rule"
+   "devices": "upright dots; ledger rule"
   },
   {
    "name": "The next row",
    "graphic": "type as the picture: 2026 and its leader",
    "job": "set identity; the answer",
-   "devices": "giant leader; END"
+   "devices": "giant leader"
   }
  ],
- "sections_without_graphic": 2,
+ "sections_without_graphic": 1,
  "kept": [
   "the wordmark as set, larger",
   "address and Official Home Page",
@@ -192,6 +198,11 @@
    "file": "the run (inline SVG in index.html)",
    "how": "drawn in code",
    "prompt": "from the sixty-one figures in the 2025 letter, pages 19-20"
+  },
+  {
+   "file": "after7/assets/letter-1977-open.png, letter-1977-sign.png",
+   "how": "real",
+   "prompt": "rendered from https://www.berkshirehathaway.com/letters/1977.html in Chromium and cropped"
   }
  ],
  "derived_figures": [
@@ -202,7 +213,8 @@
   "19 old first-screen exits = 16 list links + GEICO logo + geico.com + Legal Disclaimer",
   "dots per column = Berkshire figure / 5, rounded, at least one; so the run is to scale within 2.5 points",
   "49 letters = 48 + 1",
-  "15 news releases in 2026 = items counted on news/2026news.html"
+  "15 news releases in 2026 = items counted on news/2026news.html",
+  "58 of 70 companies placed = years found in Berkshire's letters, 2025 annual report or 2026 news releases (build-src/compyears.py); busiest year 2000 = 8 companies, counted"
  ],
  "critiques": [
   {
@@ -217,13 +229,28 @@
     "1965-76 pale, 1977 full-height tick labelled 'first letter here', brown dotted drop from the 2025 column to '10.9 2025' beside the button (also on the phone); index labels reduced to dates and spans only",
     "2026 drawn as one Jan-Dec row (fifteen release dots, three ringed quarterly reports, open after Dec. 4) and moved after the record, just before the ending; cover deleted; facsimiles recropped to matching margins, borders dropped; ending protected"
    ],
+   "pairwise": "new"
+  },
+  {
+   "round": "look",
+   "changes": [
+    "Give the two bare sections a graphic: the 70 companies on a 1965-2026 axis by year acquired; a 1977 letter crop beside the tribute, with an asterisk row at the seam",
+    "Retire the brown double-bordered button for a ledger-line link in 2025 brown; align the frame 1 headline to the grid; drop eyebrow underlines and END",
+    "Make the 2026 timeline the large view of one year in the hero's dot language and fix its grid"
+   ],
+   "what_i_did": [
+    "58 companies dotted at sourced purchase years (letters 1977-2025, 2025 annual report, 2026 news) on the hero's scale, nine named; year rows beneath, oldest first; 12 with no sourced year listed plainly beneath; 1977 opening and signature rendered from Berkshire's own letters/1977.html beside the teacher line; asterisks before the table",
+    "Button replaced at top and end by an underlined brown ledger line 'Read the 2025 letter .... 2025' with 10.9 set on the drawing (fixes the judges' backwards row); headline on the 864 edge; running-head rules, 'No year' and END removed; index blanks filled (1967-2026) or grouped under one 'Standing' label",
+    "2026 as twelve month columns of dots (filled releases, open quarterly reports, about twice the hero's dot size), events named at 15 px; Reports/Still to come on the news halves; May 1, 2027 set large"
+   ],
    "pairwise": ""
   }
  ],
  "shipped_round": "",
  "lint": {
   "after_build": "7 FAIL, 93 REFLEX, 1 WARN. Standing: en dashes in year ranges; \"Acme\" (a real subsidiary); word count on a list page; no Hallmark stamp. Phone-menu failures (FAIL 34, FAIL 49a) fixed in round 1; after round 1: 4 FAIL, 93 REFLEX, 1 WARN, all standing.",
-  "after_finish": ""
+  "after_finish": "",
+  "round2": "3 FAIL, 108 REFLEX, 2 WARN: dashes in year ranges, words on one screen, no stamp; 320 px link wraps"
  },
  "skills_invoked": [
   {

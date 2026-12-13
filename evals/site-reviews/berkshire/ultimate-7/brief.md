@@ -62,13 +62,75 @@ Nothing is retired without a replacement.
 - The comments sentence, the GEICO line, "Copyright © 1977-2026" — the home page.
 - Dates on the home page: updated December 4, 2026 (meeting), December 1, 2026 (news), November 7, 2026 (reports), February 28, 2026 (Abel's letters), February 22, 2025 (Buffett's letters) — the home page, 13 December 2026.
 
+- Purchase years of 58 operating companies (round 2), each from Berkshire's own documents: the letters 1977–2025 (`letters/<year>.html`, `letters/<year>ltr.pdf`, and the PDF versions for 1998–2003), the 2025 annual report (`2025ar/2025ar.pdf`) and the 2026 news releases. Rule shown on the page: the year these documents give for the purchase; two (International Dairy Queen, Van Tuyl/Berkshire Hathaway Automotive) are filed under the letter that reports the deal, because the letter gives no closing year. Also in `build-src/compyears.py`:
+  - National Indemnity Company: 1967 — 1977 letter: 'early in 1967 ... the purchase of National Indemnity Company'
+  - See's Candies: 1972 — 1977 letter: 'Sees was purchased by Blue Chip Stamps at the beginning of 1972'
+  - NFM: 1983 — 1983 letter: 'the high point of 1983 - the acquisition of a majority interest in Nebraska Furniture Mart'
+  - Fechheimer Brothers Company: 1986 — 1987 letter: 'the year that Berkshire acquired its controlling interest in Fechheimer - 1986'
+  - Scott Fetzer Companies: 1986 — 1986 letter: 'Scott Fetzer operations that joined Berkshire at the beginning of 1986'
+  - Borsheims Fine Jewelry: 1989 — 1988 letter: 'early in 1989 when we purchased an 80% interest in Borsheims'
+  - H.H. Brown Shoe Group: 1991 — 1991 letter: the purchase of H. H. Brown, 'last spring'
+  - Central States Indemnity Company: 1992 — 1992 letter: 'The purchase was 82% of Central States Indemnity'
+  - Helzberg Diamonds: 1995 — 1995 letter: 'We completed the Helzberg purchase in 1995'
+  - RC Willey Home Furnishings: 1995 — 1999 letter: 'R. C. Willey ... which Berkshire purchased ... in 1995'
+  - FlightSafety: 1996 — 1996 letter: 'Our other acquisition in 1996 - FlightSafety International'
+  - GEICO Auto Insurance: 1996 — 1995 letter: 'the purchase of GEICO, closed immediately after the end of the year'
+  - International Dairy Queen, Inc.: 1997 — 1997 letter: 'Next acquisition: International Dairy Queen.' (filed under the letter that reports it)
+  - Star Furniture: 1997 — 1997 letter: 'The Star transaction closed on July 1'
+  - General Re: 1998 — 1998 letter: 'The two companies we acquired in 1998, General Re and Executive Jet'
+  - NetJets ®: 1998 — 1998 letter: same sentence (Executive Jet, now NetJets; 2004 letter: 'when Berkshire bought NetJets in 1998')
+  - Jordan's Furniture: 1999 — 1999 letter: 'during 1999 by acquiring Jordan's Furniture'
+  - Acme Brick Company: 2000 — 2000 letter: Justin Industries, 'the premier producer of brick in Texas'; 'Harrold Melton at Acme'
+  - Ben Bridge Jeweler: 2000 — 2000 letter, 'Acquisitions of 2000': 'Ben Bridge Jeweler was another purchase we made by phone'
+  - Benjamin Moore & Co.: 2000 — 2000 letter: Benjamin Moore, 'we completed it in December'
+  - Berkshire Hathaway Energy Company: 2000 — 2000 letter: MidAmerican, 'initiated in 1999, but closed in 2000'
+  - CORT Business Services: 2000 — 2000 letter: CORT, the second of 'the two transactions that were initiated in 1999, but closed in 2000'
+  - HomeServices of America: 2000 — 2012 letter: 'its ownership came with MidAmerican when we bought control of that company in 2000'
+  - Justin Brands: 2000 — 2000 letter: 'In July we acquired Justin Industries, the leading maker of Western boots'
+  - United States Liability Insurance Group: 2000 — 2000 letter, 'Acquisitions of 2000': U.S. Liability
+  - Johns Manville: 2001 — 2001 letter: same sentence
+  - MiTek Inc.: 2001 — 2001 letter: 'Then we acquired two others, MiTek and XTRA'
+  - Shaw Industries: 2001 — 2001 letter: 'we completed the purchases of two businesses that we had agreed to buy in 2000 - Shaw and Johns Manville'
+  - XTRA Corporation: 2001 — 2001 letter: same sentence
+  - CTB Inc.: 2002 — 2011 letter: 'We purchased CTB in 2002'
+  - Fruit of the Loom Companies: 2002 — 2002 letter: same sentence, '... and Fruit of the Loom'
+  - Garan Incorporated: 2002 — 2002 letter: 'The newcomers are: (a) CTB ... and (b) Garan'
+  - Larson-Juhl: 2002 — 2002 letter: 'Two acquisitions pending at yearend 2001 were completed: Albecca (which operates under the name Larson-Juhl)'
+  - Pampered Chef ®: 2002 — 2002 letter: 'The largest acquisition we initiated in 2002 was The Pampered Chef'
+  - Clayton Homes: 2003 — 2005 letter: 'since Berkshire purchased Clayton in 2003'
+  - McLane Company: 2003 — 2003 letter: Wal-Mart's McLane subsidiary, 'the day the deal closed'
+  - Forest River: 2005 — 2005 letter: 'Forest River, our second acquisition, closed on August 31'
+  - MedPro Group: 2005 — 2005 letter: 'On June 30 we bought Medical Protective Company (MedPro)'
+  - Business Wire: 2006 — 2006 letter: 'completing the three acquisitions pending at yearend 2005 ... PacifiCorp, Business Wire'
+  - IMC International Metalworking Companies: 2006 — 2013 letter: Iscar, 'when we bought control in 2006'
+  - BoatU.S.: 2007 — 2007 letter: 'Last year BoatU.S. ... was added to the group'
+  - Richline Group: 2007 — 2007 letter: 'The new company, Richline Group'
+  - TTI, Inc.: 2007 — 2007 letter: 'Berkshire's newest acquisitions of size, TTI and Iscar'
+  - Marmon Holdings, Inc.: 2008 — 2012 letter: 'the 64% we acquired in 2008'
+  - BNSF: 2010 — 2010 letter: 'The highlight of 2010 was our acquisition of Burlington Northern Santa Fe'
+  - Lubrizol Corporation: 2011 — 2011 letter: 'On September 16th we acquired Lubrizol'
+  - Berkshire Hathaway GUARD Insurance Companies: 2012 — 2019 letter: 'Late in 2012 ... he was buying a tiny company - GUARD Insurance Group'
+  - Berkshire Hathaway Automotive: 2014 — 2014 letter: 'In October, we contracted to buy Van Tuyl Automotive' (filed under the letter that reports it)
+  - Duracell: 2016 — 2016 letter: 'Duracell and Precision Castparts (both bought in 2016)'
+  - Precision Castparts Corp.: 2016 — 2016 letter: same sentence
+  - Alleghany Corporation: 2022 — 2022 letter: 'our purchase of Alleghany Corporation'
+  - IPS: 2022 — 2025 annual report: 'IPS ... was acquired in connection with the Alleghany acquisition in 2022'
+  - Jazwares: 2022 — 2025 annual report: 'Jazwares ... acquired in October 2022 in connection with Alleghany'
+  - W&W/AFCO Steel: 2022 — 2025 annual report: 'W&W|AFCO was acquired in connection with the Alleghany acquisition in October 2022'
+  - Pilot Travel Centers: 2023 — 2025 annual report: 'On January 31, 2023, Berkshire acquired an additional 41.4% interest and attained control of Pilot'
+  - Bell Laboratories: 2025 — 2025 annual report: 'Berkshire acquired Bell Laboratories, LLC on July 31, 2025'
+  - OxyChem - Occidental Chemical Corp.: 2026 — 2025 annual report: 'Berkshire completed the acquisition of ... OxyChem on January 2, 2026'; news release, January 2, 2026
+  - Taylor Morrison: 2026 — news release, July 24, 2026: 'Berkshire Hathaway Completes Acquisition of Taylor Morrison'
+- No year found in the documents read, so not placed on the line (listed beneath it): Berkshire Hathaway Direct Insurance Company, biBERK, Berkshire Hathaway Homestate Companies, Berkshire Hathaway Specialty Insurance (the 2013 letter says it was formed, not bought), Brooks, Charter Brokerage, Gateway Underwriters Agency, LiquidPower Specialty Products, Louis - Motorcycle & Leisure, MLMIC, Oriental Trading Company, WPLG Local 10.
+- The 1977 letter's opening and close ("Warren E. Buffett, Chairman / March 14,1978"), rendered from Berkshire's own `letters/1977.html` in Chromium and cropped; not retyped.
+
 Not verified: that the 2026 letter will appear in late February 2027. The page will say only that it is not yet written.
 
 ## Art (the brand's own pictures, and where each appears)
 
 Berkshire publishes almost no pictures. Its own drawing hand is the typeset document.
 
-- The pages of the letters themselves (real scans of the PDFs: the 2025 first page, the 2024 first page, the 1977 typescript).
+- The pages of the letters themselves (real scans of the PDFs: the 2025 first page, the 2024 first page; the 1977 typescript, rendered from Berkshire's HTML page, beside the tribute since round 2).
 - The performance table as printed.
 - The 2025 annual report cover: a brown field with one white vertical rule.
 - The GEICO logo file.
@@ -308,6 +370,20 @@ Protected: the hero chart (columns, pale 1965–76, 1977 rule and label, brown 2
 
 Look block changes: Enclosure, no filled controls (the only filled box is gone); running heads are bold text with no rule. Ornament changes: device 4 loses its rule; device 5 ("— END —") retired, the footer rule closes the page; a new hand-over 3|4 asterisks; the motif gains a fourth size (the company axis) and the 2026 week columns become a fifth use of the upright dot.
 
+## Round 2 revision (look review)
+
+Pairwise r1 against r0: new won (both judges, both orders). Done to the plan above:
+
+1. Bare sections. Section 5 is now "Seventy companies, by the year each joined.": 58 companies as dots on a 1965–2026 line, in the hero's hand (navy dots on a baseline, 13 px year labels, nine named in the hero's annotation style), each dot a link; beneath, the 58 as year rows, oldest first (National Indemnity, 1967 leads; OxyChem and Taylor Morrison, 2026, bold); the twelve without a sourced year in a plain list that says so. The standing documents are their own short section, three columns, no eyebrow. Section 3 now has the 1977 letter's opening and signature beside the "teacher" line, captioned "1977, the earliest here", and ends in the asterisk row before the table.
+2. The brown button is gone, at the top and at the end. The action is "Read the 2025 letter . . . . 2025", underlined, in brown, the year under the 2025 column's drop line; "10.9" is set on the drawing beside the 2025 column, so the row reads link, leader, year. The headline's left edge sits on the right index column (864). Running heads lost their underline; "No year" and "— END —" are gone. Index blanks: Operating Companies now carries 1967–2026; the six undated rows are one group at the foot of the right column under "Standing".
+3. 2026 is drawn as twelve month columns, filled dots for the fifteen releases, open dots for the three quarterly reports, at about twice the hero's dot size, events named above at 15 px; Reports and Still to come sit on the news columns' halves; "May 1, 2027" set large.
+
+Protected: the hero's columns, pale 1965–76, the 1977 rule and label, the brown 2025 column and drop line (one label, "10.9", added beside it); the ending's rows and "2026 . . . not yet written".
+
+Phone, checked on the full capture: index reads in order (dated rows, then the "Standing" group); the company line shrinks to a strip with the rows in two columns; the month columns hold; no sideways overflow at 320 or 375.
+
+Lint: 3 FAIL (dashes in year ranges, words on one screen on a list page, no stamp), 108 REFLEX (mostly 320 px link wraps), 2 WARN (word count; straight apostrophes in company names copied as Berkshire writes them).
+
 ## Status
 
-round 1 revised, packet 2 ready
+round 2 revised, packet 3 ready
