@@ -292,5 +292,32 @@ Show me (steve-jobs-design-review 3, 5) and trunk test (ux-heuristics): not sepa
 Lint after the build (`rounds/r0/lint.txt`): 24 FAIL, 78 REFLEX, 6 WARN. Fixed: image tracks, colour literals into tokens, overflow, cap line-height, middle-dot meta in the list, the squeezed team names. Standing with reasons in `summary7.json` (stroke-carried contrast on the yellow lettering, the tracked stop labels, en-dash ranges, no Hallmark stamp, words per screen in the offer list).
 Known open faults left for the critics: the page is long (about 11 screens at 1440, against five or six) because the twelve offers and 52 makes are carried at stop 1; the peak chart leaves an open area between its labels and the car; Trustpilot is a bare text link at the ending.
 
+## Revision 1 (after the structure review, `critique/1-structure/review.md`)
+
+Critic's word: *composed*. Thing to protect: stop 3, the 32 counted blocks under the Mazda with "Not in the 32". Untouched.
+
+**Plan changes, made here before the page**
+1. **Stop 4 becomes the delivery, in the block motif.** The cartoon promo banners and their captions leave stop 4. The figure is a row of twelve week blocks (the generator, small), weeks 4 to 12 lit and labelled with the site's own words, "most arrive in 4 to 12 weeks" (in-stock page and home page). Standing on the lit weeks: the in-stock headline deal, the BYD Dolphin G with Ling at the window ("IN STOCK NOW!", slide 04), and the six special offers the live list marks "In stock", small. Beside it, the site's own lines: "We're based in the North East, but we deliver lease cars to customers right across mainland UK." and "Most of our lease vehicles include free delivery to mainland UK" (FAQ). Factory orders carry the site's line "We keep you updated from enquiry through to delivery, so you know exactly what's happening every step of the way."
+   - **Declined in part:** the Mazda arriving at the end of the week row. The site publishes no delivery time for the Mazda (it is not marked in stock), so placing it on a week would invent one. The Mazda's arrival stays at the ending, parked with the other three.
+   - **Declined in part:** cutting the cartoons outright. They are Keep items (the brand's own drawing hand, specimens 07 to 09). They lose their banners' role: the in-stock card becomes the label at the short end of the week row (Ling on a motorbike = "wanna lease fast"); the electric and special-offer cards move to stop 1 as two small linked entries beside the makes ("Or start from..."). Emoji captions are cut.
+2. **Team into stop 2; no orange box.** Stop 2 order: heading and internal line; Ling's photograph with her bubble beside her head (tail pointing at her, so her face is on the same screen as the bubble); the business facts as a plain two-column list under a keyline and the tab line (no box, no new colour; the orange token is removed from the Look block); the press lines; the Dragons' Den row; then "Real People. No Scripts. No Nonsense. No call centres. No sales robots." with the four portraits and the staff bubble as the only caption; then the two questions.
+3. **Start and close.**
+   - First screen: the three staggered slabs go. A large chevron sign "< 9+23" stands beside the £280 (giant appearance of the lease sign, specimen 14), with "9 upfront, then 23 monthly. 24 month contract, 8,000 miles a year. Business price £233 + VAT." under it. The motif now starts on the first screen.
+   - Ending order: stop tabs all lit, "FOUR STOPS. WHICH CAR?", then the four cars (paisley band), then the search, then the last line: Ling's full bubble "You can trust me... I am Ling!" (the h1's words, answered) beside 0191 460 9444 at display size, with Feefo, BVRLA and a styled Trustpilot link small beneath. The search stays in the ending (one-action rule) but is no longer the last thing.
+   - Smaller: Trustpilot styled; the lead offer's price folded into its feature; stop 1's lead line becomes Ling's own "I treat customers like adults, not like idiots." (classic site); "No confusing jargon or hidden surprises" cut from stop 3; dead white bands between sections reduced.
+4. **Length.** The offer list goes to six columns (lead 3 x 2, the sign key in the last cell): three rows instead of four. The make wall compresses to two dense rows. Target about eight screens at 1440.
+
+**Beat table, changed rows**
+| # | Section | Figure | Picture | Devices | Emptiness | View | Hand-over |
+|---|---|---|---|---|---|---|---|
+| 1 | Quote | £280 crossed by the car | the deal art; the giant lease sign | stop tabs; lease sign (giant); bubble | none | one item, close | the car's wheels on the search row |
+| 2 | Stop 1 | the lead offer (3 x 2) | twelve real car views with signs; electric and special cards; 52 marks | lease sign (small); stop tab | right of the heading | as a list | candy rule |
+| 3 | Stop 2 | Ling with her bubble | her photograph, facts list, press, Dragons' Den, truck, the four portraits | bubble; stop tab | right of the heading | one person, then the people | ground to cyan |
+| 4 | Stop 3 | unchanged (protected) | | | | | ground back to white, tab rises |
+| 5 | Stop 4 | the week row with the BYD and six in-stock cars on weeks 4 to 12 | week blocks drawn in code; the in-stock cartoon as the row's label; real car views | rental/week block; stop tab | above the early weeks | along a timeline | paisley band |
+| 6 | Keys | the four cars on the paisley | four deal cars; Ling's bubble; phone | stop tabs lit; lease signs; bubble | right of the phone | all items, from far | candy rule to footer |
+
+Look block change: colour, the orange business-info ink is removed; enclosure, the business facts group by the keyline and distance. Ornament change: the term blocks leave the first screen; the giant appearance there is the lease sign; the generator returns medium as the week blocks at stop 4.
+
 ## Status
 draft, packet 1 ready
