@@ -112,7 +112,7 @@ page=f'''<!DOCTYPE html>
     <p class="by">Greg Abel, December 1, 2026. <a href="{B}news/dec0126.pdf">Read the announcement and the tribute</a></p>
     </div>
     <figure class="l77"><a href="{B}letters/1977.html"><img src="assets/letter-1977-open.png" width="1060" height="505" loading="lazy" alt="The opening of the 1977 letter, as Berkshire publishes it: BERKSHIRE HATHAWAY INC. To the Stockholders of Berkshire Hathaway Inc.: Operating earnings in 1977 of $21,904,000, or $22.54 per share, were moderately better than anticipated a year ago."><img class="sig" src="assets/letter-1977-sign.png" width="1060" height="110" loading="lazy" alt="Its close: Warren E. Buffett, Chairman. March 14, 1978."></a>
-      <figcaption><span class="y">1977</span><span><b>The first on this site.</b> Forty-eight letters later, the teacher’s last. <a href="{B}letters/1977.html">Read the 1977 letter</a></span></figcaption></figure>
+      <figcaption><span class="y">1977</span><span><b>The earliest here.</b> The first of his forty-eight letters on this site. <a href="{B}letters/1977.html">Read the 1977 letter</a></span></figcaption></figure>
   </div>
   </div>
 </section>
@@ -148,7 +148,7 @@ page=f'''<!DOCTYPE html>
 {AST}
 <section class="sec y26" id="y2026" aria-labelledby="h-26">
   <div class="wrap">
-    <header class="sh"><p class="rh">2026</p><h2 id="h-26">The year still open.</h2><p class="lede">Fifteen news releases, three quarterly reports and two companies joined, each on its day.</p></header>
+    <header class="sh"><p class="rh">2026</p><h2 id="h-26">The year still open.</h2><p class="lede">Month by month: fifteen news releases (filled) and three quarterly reports (open). Two companies joined.</p></header>
     <figure class="yrfig">{month_svg(L['news'],B)}{month_svg(L['news'],B,W=366,small=True)}</figure>
     <h3>News releases, 2026</h3>
     <ul class="rows nw">{news}</ul>

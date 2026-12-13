@@ -124,13 +124,13 @@ def comp_svg(Y,subs,W=1312,small=False,ink='#000080'):
     if not small:
         # names on two levels, alternating, so neighbours never touch
         lv=[top-56,top-30]
-        for j,(x,cy,lab,y) in enumerate(sorted(set((a,b,c,d) for a,b,c,d in labs))):
-            pass
+        LV={1967:0,1972:1,1983:0,1996:1,1998:0,2010:0,2016:1,2022:1,2026:0}
+        AN={2016:'end',2026:'end',1967:'start'}
         grouped={}
         for x,cy,lab,y in labs: grouped.setdefault((x,cy,y),[]).append(lab)
-        for j,((x,cy,y),names) in enumerate(sorted(grouped.items())):
-            ly=lv[j%2]; text=' and '.join(names)
-            anc='end' if x>W-120 else ('start' if x<60 else 'middle')
+        for (x,cy,y),names in sorted(grouped.items()):
+            ly=lv[LV.get(y,0)]; text=' and '.join(names)
+            anc=AN.get(y,'middle')
             o.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{cy-r-4:.1f}" y2="{ly+6}" stroke="{ink}" stroke-width="1"/>')
             tx=x+4 if anc=='end' else (x-4 if anc=='start' else x)
             o.append(f'<text x="{tx:.1f}" y="{ly}" text-anchor="{anc}" class="yl" fill="{ink}"><tspan font-weight="700">{y}</tspan> {text}</text>')
