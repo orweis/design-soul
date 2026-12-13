@@ -30,7 +30,7 @@ import datetime
 MON=['Jan.','Feb.','Mar.','Apr.','May','June','July','Aug.','Sept.','Oct.','Nov.','Dec.']
 def year_svg(news,B,W=1312,small=False,ink='#000080',rule='#8a8ac4'):
     """2026 as one row: a dot at each release date; the three quarterly reports ringed; the line open after the last update."""
-    H=170 if not small else 96; y0=104 if not small else 44; r=7 if not small else 3.6
+    H=172 if not small else 96; y0=104 if not small else 44; r=7 if not small else 3.6
     def X(m,d): return (datetime.date(2026,m,d)-datetime.date(2026,1,1)).days/365*W
     mi={n:i+1 for i,n in enumerate(['January','February','March','April','May','June','July','August','September','October','November','December'])}
     o=[f'<svg class="yr{" yr-m" if small else " yr-d"}" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="The year 2026 as one line from January to December, with a dot at the date of each of the fifteen news releases and a ring at each of the three quarterly reports. The line is open after December 4.">']
@@ -47,7 +47,8 @@ def year_svg(news,B,W=1312,small=False,ink='#000080',rule='#8a8ac4'):
         if key in Q:
             q,qu=Q[key]
             o.append(f'<circle cx="{x:.1f}" cy="{y0}" r="{r+5}" fill="none" stroke="{ink}" stroke-width="1.2"/>')
-            o.append(f'<a href="{B}{qu}"><text x="{x:.1f}" y="{y0-r-12}" text-anchor="middle" class="yl yb yu" fill="#800080">{q if small else q+" Quarter report"}</text></a>')
+            ty=y0-r-12 if small else y0+50
+            o.append(f'<a href="{B}{qu}"><text x="{x:.1f}" y="{ty}" text-anchor="middle" class="yl yb yu" fill="#800080">{q if small else q+" Quarter report"}</text></a>')
     if not small:
         for (m,d),lab,anc in (((1,2),'Jan. 2: OxyChem joins','start'),((7,24),'July 24: Taylor Morrison joins','end'),((9,18),'Sept. 18: a new Chairman','middle'),((12,1),'Dec. 1','middle')):
             x=X(m,d); o.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{y0-r-3}" y2="{y0-58}" stroke="{ink}" stroke-width="1"/>')

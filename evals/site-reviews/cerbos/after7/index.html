@@ -18,7 +18,7 @@
   --ink-2: oklch(0.4 0.004 265);
   --tint: oklch(0.955 0.06 92);      /* #FFF0C7 */
   --muted: oklch(0.42 0.01 90);
-  --s-in: 16px; --s-between: 48px; --s-section: 128px;
+  --s-in: 16px; --s-between: 48px; --s-section: 112px;
   --t-small: 14px; --t-body: 18px; --t-lead: 28px; --t-h3: 44px; --t-h2: 72px; --t-display: 164px;
   --rule: 2px;
   --tooth: 34px; --tooth-w: 39.26px;
@@ -156,14 +156,16 @@ h3{font-size:var(--t-lead);line-height:1.1;letter-spacing:-.01em}
 .lane{display:grid;grid-template-columns:minmax(0,1fr) 132px minmax(0,1fr);align-items:center;position:relative;padding-top:var(--tooth-w)}
 .lane .in,.lane .out{display:flex;align-items:center;gap:12px}
 .lane .in{padding-right:12px}.lane .out{padding-left:12px}
+.lane .st{position:relative;display:block}
+.lane .st small{position:absolute;left:0;bottom:100%;padding-bottom:6px;font-size:var(--t-small);font-weight:500;white-space:nowrap}
 .lane .cerbie{width:132px;height:132px;background:var(--y);display:grid;place-items:center;position:relative}
 .lane .cerbie img{height:100px;width:auto}
 .diagram{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(132px + 2 * var(--gutter));padding:var(--s-in) 0 var(--tooth-w)}
 .diagram h3{padding:0 0 var(--s-in)}
 .diagram .side ul{display:grid;gap:8px}
-.diagram .marks{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;margin-top:32px}
-.diagram .marks img{height:30px;width:auto}
-.diagram .marks img.sq{height:40px}
+.diagram .marks{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin-top:32px}
+.diagram .marks img{height:26px;width:auto}
+.diagram .marks img.sq{height:36px}
 .diagram .marks p{flex-basis:100%;font-weight:500;font-size:var(--t-small)}
 .parts{grid-column:1/13;margin-top:var(--s-between);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gutter);border-top:var(--rule) solid var(--ink);padding-top:var(--s-in)}
 .parts b{font:400 20px/1.2 var(--display);display:block;margin-bottom:4px}
@@ -209,9 +211,10 @@ td{padding:8px 16px 8px 0;vertical-align:top}
 
 /* 7 who else */
 .versus h2{grid-column:1/9}
-.versus .quote{grid-column:1/8;margin-top:var(--s-between)}
+.versus .quote{grid-column:1/9;margin-top:var(--s-between)}
 .versus .quote figcaption a{margin-left:auto}
-.teams{grid-column:9/13;margin-top:var(--s-between)}
+.versus .more{grid-column:1/13;margin:96px 0 0}
+.teams{grid-column:1/5;margin-top:var(--s-in)}
 .versus h3{margin-bottom:var(--s-in)}
 .versus li{margin-bottom:8px}
 .versus .cmp{grid-column:1/13;margin-top:var(--s-between)}
@@ -222,9 +225,9 @@ td{padding:8px 16px 8px 0;vertical-align:top}
 .cmp td:nth-child(2){color:var(--muted)}
 .cmp th:nth-child(3){font:400 20px/1 var(--display)}
 .cmp tbody tr:last-child td{border-bottom:var(--rule) solid var(--ink);padding-bottom:16px}
-.uses{grid-column:1/7;margin-top:var(--s-between)}
-.recog{grid-column:7/13;margin-top:var(--s-between)}
-.recog .awards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;align-items:center;margin-bottom:var(--s-in)}
+.uses{grid-column:5/9;margin-top:var(--s-in)}
+.recog{grid-column:9/13;margin-top:var(--s-in)}
+.recog .awards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;align-items:center;margin-bottom:var(--s-in)}
 .recog .awards img{width:100%;height:auto}
 
 /* 8 the ending */
@@ -341,12 +344,13 @@ footer .note{margin-top:20px}
   .lane .cerbie{width:132px;height:132px;margin:12px 0 12px auto}
   .lane .out{padding:0;justify-content:flex-end;flex-wrap:wrap}
   .lane .out .rope,.lane .out .arrow:first-child{display:none}
-  .lane .out::before{content:"let through";font-size:var(--t-small);font-weight:500;margin-right:auto}
+  .lane .st small{position:static;display:block;padding:0 0 4px}
   .diagram{grid-template-columns:minmax(0,1fr);row-gap:var(--s-between);padding-right:96px}
   .parts{grid-template-columns:minmax(0,1fr);row-gap:var(--s-in)}
   .cmp td:nth-child(2)::before{content:"A generic policy engine: ";font-weight:500}
   .cmp td:nth-child(3)::before{content:"Cerbos: ";font-weight:700}
   .teams,.uses,.recog{margin-top:var(--s-between)}
+  .versus .more{margin-top:var(--s-section)}
   .versus .quote figcaption a{margin-left:0;flex-basis:100%}
   .versus li a{display:inline-block;padding:4px 0}
   .end .grid{padding-top:64px}
@@ -504,7 +508,7 @@ resourcePolicy:
       </div>
       <figure class="shot">
         <div class="crop"><img src="assets/playground.png" alt="The Cerbos playground’s result panel: each action on a resource marked Allowed or Denied" loading="lazy"></div>
-        <figcaption><b>Write a policy. Watch it decide.</b><span>The playground answers action by action. <a href="https://play.cerbos.dev/">Open the playground</a></span></figcaption>
+        <figcaption><b>Write a policy. Watch it decide.</b><span>The real playground, cropped to its answer: every action, allowed or denied. <a href="https://play.cerbos.dev/">Open&nbsp;the&nbsp;playground</a></span></figcaption>
       </figure>
     </div>
   </div>
@@ -519,9 +523,9 @@ resourcePolicy:
 
     <div class="gatewrap">
       <div class="lane">
-        <div class="in"><span class="rope"></span><span class="chip"><b>ai-agent</b>view · salary_record</span><span class="arrow"></span></div>
+        <div class="in"><span class="rope"></span><span class="st"><small>At the teeth now</small><span class="chip"><b>ai-agent</b>view · salary_record</span></span><span class="arrow"></span></div>
         <div class="cerbie"><img src="assets/cerbie.svg" alt="Cerbos"></div>
-        <div class="out"><span class="arrow"></span><span class="chip"><b>sally</b>view · expense</span><span class="arrow"></span><span class="rope"></span></div>
+        <div class="out"><span class="arrow"></span><span class="st"><small>Let through a moment ago</small><span class="chip"><b>sally</b>view · expense</span></span><span class="arrow"></span><span class="rope"></span></div>
       </div>
       <div class="diagram">
         <div class="side left">
@@ -636,7 +640,7 @@ resourcePolicy:
 <!-- 7 -->
 <section id="versus" class="versus wrap">
   <div class="grid">
-    <div style="grid-column:1/8"><p class="ask"><span class="num">6</span>“Who else has to say yes?”</p></div>
+    <div style="grid-column:1/8"><p class="ask"><span class="num">6</span>“Why not build it ourselves?”</p></div>
     <h2>Built for authorization, not bent to it.</h2>
     <figure class="quote">
       <img class="face" src="assets/p-chuck-hardy.png" alt="Chuck Hardy" loading="lazy">
@@ -645,15 +649,6 @@ resourcePolicy:
         <figcaption><span><strong>Chuck Hardy</strong>, Head of Engineering</span><img src="assets/q-salesroom.svg" alt="Salesroom"><a href="https://www.cerbos.dev/customers">More success stories</a></figcaption>
       </div>
     </figure>
-    <div class="teams">
-      <h3>Each team’s yes</h3>
-      <ul class="tooth-list">
-        <li><a href="https://www.cerbos.dev/for-security-teams">Security</a>: see and govern every access decision</li>
-        <li><a href="https://www.cerbos.dev/for-identity-teams">Identity</a>: close the gap in your IAM stack</li>
-        <li><a href="https://www.cerbos.dev/for-product-teams">Product</a>: ship without authorization holding you back</li>
-        <li><a href="https://www.cerbos.dev/for-developers">Developers</a>: implement authorization once</li>
-      </ul>
-    </div>
     <div class="cmp">
       <table>
         <thead><tr><th>Or bend a general engine?</th><th>A generic policy engine</th><th>Cerbos</th></tr></thead>
@@ -665,6 +660,16 @@ resourcePolicy:
           <tr><td>Audit and compliance</td><td>Decision logs require additional infrastructure to capture and correlate.</td><td>Structured decision logs with policy version lineage, built in.</td></tr>
         </tbody>
       </table>
+    </div>
+    <div class="ask more"><span class="num">7</span>“Who else has to say yes?”</div>
+    <div class="teams">
+      <h3>Each team’s yes</h3>
+      <ul class="tooth-list">
+        <li><a href="https://www.cerbos.dev/for-security-teams">Security</a>: see and govern every access decision</li>
+        <li><a href="https://www.cerbos.dev/for-identity-teams">Identity</a>: close the gap in your IAM stack</li>
+        <li><a href="https://www.cerbos.dev/for-product-teams">Product</a>: ship without authorization holding you back</li>
+        <li><a href="https://www.cerbos.dev/for-developers">Developers</a>: implement authorization once</li>
+      </ul>
     </div>
     <div class="uses">
       <h3>What it guards</h3>
@@ -682,7 +687,7 @@ resourcePolicy:
       <div class="awards">
         <img src="assets/a-hackernoon.svg" alt="HackerNoon Startup of the Year" loading="lazy"><img src="assets/a-startups-100.webp" alt="Startups 100, 2025" loading="lazy"><img src="assets/a-api-world.svg" alt="API World Awards" loading="lazy"><img src="assets/a-intellyx.svg" alt="Intellyx Digital Innovator" loading="lazy">
       </div>
-      <p>HackerNoon Startup of the Year 2024, Startups 100 2025, API World 2025 and 2022, Intellyx Digital Innovator 2023. Cerbos’s CPO, Alex Olivier, co-chairs the OpenID AuthZEN working group.</p>
+      <p class="small">HackerNoon Startup of the Year 2024, Startups 100 2025, API World 2025 and 2022, Intellyx Digital Innovator 2023. Cerbos’s CPO, Alex Olivier, co-chairs the OpenID AuthZEN working group.</p>
     </div>
   </div>
 </section>

@@ -98,7 +98,7 @@ page=f'''<!DOCTYPE html>
 </section>
 <section class="sec mem" id="teacher" aria-labelledby="h-mem">
   <div class="wrap">
-    <p class="rh" id="h-mem">Warren E. Buffett, 1930–2026</p>
+    <h2 class="rh" id="h-mem">Warren E. Buffett, 1930–2026</h2>
     <blockquote><p>“Asked once how he wished to be remembered, Warren chose the same word he used for his father: teacher.”</p></blockquote>
     <p class="by">Greg Abel, December 1, 2026. <a href="{B}news/dec0126.pdf">Read the announcement and the tribute</a></p>
   </div>
