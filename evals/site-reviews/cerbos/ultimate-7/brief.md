@@ -108,18 +108,129 @@ Three territories (one sentence each):
 - **B. The manual** (from the documents: 21, 23, 22, 31): the page is a page of the docs — white paper, the yellow header bar, the docs' Roboto set tall and tight, the check drawn as Fig. 1 with numbered callouts and black hairlines, yellow used only as a highlighter on the undecided line. Board: `boards/b.png`.
 - **C. The frieze** (from the name and the illustrations: 26, 05, 04, 02): cream ground, a black band edged with teeth running the full width, a procession of written requests walking along it to a yellow Cerbie, with a carved serif (Young Serif) above. Board: `boards/c.png`.
 
-Chosen, and which test decided: **not yet chosen.** The lead may not choose its own board. Boards are handed back for a blind chooser.
+Chosen, and which test decided: **A, the gate sign**, chosen by a blind chooser (`boards/choice.md`); the **thumbnail** and **squint** tests decided ("the only board that is one figure at a squint and unmistakably unlike all nine peers at 200 px"). Combined with two things from C, rendered and looked at in `sketches/study-s2.png` before accepting: the **queue of principals** arriving at the dog, and the **whole dog**, two eyes and a readable row of teeth, holding the slip. From B: the four plain callouts, moved to the second screen. Faults on A that the build fixes: the cropped dog (now whole); teeth colliding with the border (the dog stands clear of the edge); the "gets past" word space (word-spacing added); the frame line (removed); the monospace eyebrow (removed: the sentence is in the body face); the tilted monospace card (now a paper tag in the text face, under the teeth); the small button notch (now a full bitten edge); "★ 4.7k" (now "GitHub ★ 4.7k").
 
-The lead's notes for the record, not a choice: A's figure is the headline, with the mascot crossing the corner; B has two near-equal masses (headline and figure) and the mascot is small, which shrinks a Keep item; C's figure is the band, and the mascot is medium.
+## Look block
 
-## Look block      (template in craft.md) — to be written after the choice
-## Ornament block  (template in ornament.md) — to be written after the choice
-## Wow             (template in wow.md) — to be written after the choice
+Spacing     base 8 px. Three tiers:
+            inside a group  --s-in: 16px
+            between groups  --s-between: 48px
+            between sections --s-section: 144px (96px on the phone)
+Type        display face — Changa One: headlines, the button, effect words. Specimen 20 (the wordmark's heavy squared slab).
+            text face — Changa (400, 500, 700): everything read.
+            third face — JetBrains Mono: real policy text and code only. Never headings or eyebrows.
+            body size: 18px       display size: 164px       ratio 9:1
+            sizes used, on one ratio (about 1.6): 14, 18, 28, 44, 72, 164
+Grid        12 columns, gutter 24px, max width 1312px (64px margins at 1440).
+            the three vertical lines the page hangs on: column 1 (64px), column 7 (the gate line in tables and diagrams), column 12's right edge.
+Enclosure   the one method: one rule style, a 2px ink rule at the head of a table or group. Cards: none. The paper tag (the slip) is the one enclosed object and it is the signature object.
+Colour      ground (paper) oklch(0.985 0.012 92); ink oklch(0.225 0.004 265) = #1B1C1E; tint 1 oklch(0.955 0.06 92) = #FFF0C7; tint 2 (muted ink for secondary text) oklch(0.42 0.01 90).
+            the one saturated colour: yellow oklch(0.85 0.17 85) = #FFC11E. As a field: the first screen and the ending only. Elsewhere only as "Cerbos is deciding here": the highlighted line, the decided slip, the gate marker. Customers' marks keep their own colours.
+Radius      0 everywhere; the brand's own files keep theirs.        Shadow: none.
+Pictures    one style line: flat ink on flat ground, no outline, no gradient, no shadow; drawn in code from the tooth and the slip, or the real file.
+            one treatment: real screenshots and portraits sit square-cornered on the ground with a 2px ink rule above and a caption in the text face below; portraits stay in their own greyscale.
 
-## Plan — step 5, not started
+## Ornament block
 
-## Pre-build check (twelve lines) — step 5, not started
+Generator (and its specimen): **the tooth** — the equilateral triangle from Cerbie's row of five teeth (specimen 20, 02).
+Devices (device — specimen — structural job — where it appears):
+1. The tooth row — 20 — the boundary: the bottom edge of the first screen, the gate line down the diagram and the comparison, the full-width line at the peak, the top edge of the ending.
+2. The numbered callout, a filled ink circle — 21 (docs callouts) — numbering: each section's question, and the notes on the policy.
+3. The paper tag (the slip) — 06 — the frame for a check: the example on the first screen, the decided check at the peak, a row of the log, and the frame of the one action at the ending.
+4. The single tooth as marker, pointing right — 20 — list bullets, the queue's arrows, the bitten edge of the button, the focus ring's corner.
+5. The lowercase x for "allowed" — 23 — in the comparison and the log.
+Ornament ink(s): ink and yellow.        Stroke weight, one: 2px.
+The motif at three sizes — giant: Cerbie's own teeth on the first screen, and the peak's line at 64px teeth.      medium: the 34px tooth edge and gate line.      small: the 10px marker and the button's bite.
+Rich sections: 1, 5, 8.        Quiet sections: 2, 3, 6, 7. Section 4 is medium.
+Hand-overs (boundary — method):
+1→2 shaped edge: yellow teeth bite down into the paper, with the customers' marks directly under them ("already past him").
+2→3 folio: the last scrap points down, "written down once ↓".
+3→4 crossing element: the playground capture's caption line runs on as the diagram's top rule.
+4→5 one line: the gate line of the diagram runs down into the peak and turns into the full-width tooth line.
+5→6 crossing element: the decided slip hangs over the boundary and is the first row of the log.
+6→7 folio: "check 7 of 8" in callout form.
+7→8 shaped edge: paper teeth bite into the yellow of the ending.
+
+## Wow
+
+The wow screen (first screen or peak): **the first screen.** The peak is strong, not loud.
+Technique, and the specimen behind it: **colour as an event** (the app icon's flat yellow as the whole ground, specimen 14) with **type as the picture** crossed by the mascot (specimen 12, Cerbie enormous at the edge). Two techniques, no third.
+First-screen studies (three, one line each) and the one kept: (1) the dog dominant at 1,000 px with a small headline — the dog reads, the line does not, and the tag hides the teeth; (2) the headline dominant in three lines with the whole dog standing right and the queue walking to him — one figure at a squint, the dog a clear second; (3) the headline full-bleed in two lines with the dog standing over the word "dog" — loudest, but a word is hidden. **Kept: 2**, with the queue lifted to the height of the mouth so it leads into the teeth, and the tag moved under the teeth.
+Opening state at full ink — what is drawn: the whole mascot in ink; four ink tags (customer, auditor, service, mcp-client) each with its action and resource; the fifth, the paper tag under the teeth, written out: principal ai-agent, action view, resource salary_record, effect ?.
+How the object changes at the peak and at the ending: peak — from one tag to 3,858 small marks arriving at a full-width tooth line, the example tag among them now decided; the dog is the line. Ending — one tag again, large, the visitor's own, allowed; it frames the button, and the dog is a small stamp beside it.
+Motion (purpose, resting still): one load on the first screen, 0.9 s: the queue's tags step in from the left one after another, so the visitor reads them as arriving. Resting still: all five in place. Off under prefers-reduced-motion; nothing depends on it. No scroll-tied motion. No hover effect beyond link states.
+
+## Plan
+
+Six sentences:
+1. Once, every app decided who may do what somewhere in its own code.
+2. Every day, someone asks what the agent is allowed to see, and nobody in the room can say.
+3. Until you write it down once, in a policy anyone can read, and put one dog at the gate.
+4. Because of that, every user, service and agent stops at the same teeth, wherever you run.
+5. Until finally thousands of checks a second pass in under a millisecond, and each one is remembered.
+6. Ever since, a permission change is a policy update, and the answer to "who can?" is a file. Your turn.
+
+Objections and published counters:
+
+| Objection | Counter Cerbos already publishes | Rung | Section |
+|---|---|---|---|
+| "How hard is this?" (effort) | policies are YAML "readable by security teams"; one call from eight SDKs; the playground ("Write a policy. Watch it decide.") | 5, labelled Example (cannot be run here) | 3 |
+| "Will it fit what we run, and our agents?" (fit) | users, services, workloads, AI agents, MCP; IdPs and gateways it plugs into (real marks); cloud, self-hosted, on-premise, air-gapped; RBAC, ABAC, ReBAC, PBAC | 3 | 4 |
+| "Will it slow every request down?" (trust) | "< 1 ms decision time"; "more than 10 billion authorization decisions a month"; Steve High's sentence | 1, 2, 4 (3,858 a second is derived) | 5 |
+| "Can I prove it to an auditor?" (trust) | every decision logged with policy and version; Rob Crowe's sentence; nine compliance marks | 2, 3 | 6 |
+| "Why not build it, or use a general policy engine?" (alternative) | the site's own five-row comparison; Chuck Hardy's sentence on the cost of doing it in-house | 2, 6 | 7 |
+
+Beat table:
+
+| # | Section | Sentence | Objection | The idea here | Figure | Picture (claim / job / kind / says) | Devices | Ground, density | Emptiness | View | Height | Hand-over |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Nobody gets past the dog | 1 | — | the check arrives: opening state | the headline, crossed by the dog | every request stops here / set identity, show the thing / the real mascot with drawn tags / who is in the queue and that the last is undecided | tooth row; tag (rich) | yellow, open | the band of yellow between headline and dog | the dog face on, the queue from the side | 1 | shaped edge, marks under it |
+| 2 | Nobody in the room can say | 2 | names the problem | the check with no gate: the same question answered in scraps | the internal line as heading | permission lives in scraps of code / show change (the before) / typographic illustration: five code scraps, one with no answer for the agent / that there is nowhere to look | callout number; tooth marker (quiet) | paper, open | left of the scraps, under the heading | from above, scattered | 0.9 | folio |
+| 3 | Write it down once | 3 | effort | the tag's four lines become a policy's four notes | the policy file | one file anyone can read / prove, show the thing / the policy set as an exhibit with four callouts; the real playground capture / which line decides | callout numbers; yellow highlight (quiet) | paper, dense | none: the dense screen | close up, one item | 1.2 | crossing caption |
+| 4 | What happens after login | 4 | fit | the gate from the side: who arrives, what lies beyond | the gate line with Cerbie on it | everything stops at one line / explain a mechanism / diagram with labels inside and real marks / what Cerbos is between | tooth row (vertical); tooth marker (medium) | paper, medium | above the diagram, right of the heading | plan, from the side | 1 | one line running on |
+| 5 | This is one second | 5 | trust: speed | decisive state: the dog is a line, the tag is 3,858 | the field of marks meeting the line | 3,858 checks in a second / show scale / unit chart drawn to count; the decided tag enlarged; one portrait / how many, and that one was stopped | tooth row (giant); tag (rich) | tint, full | none: the full screen | from far, all of them | 1.2 | crossing tag |
+| 6 | And he remembers | 5 | trust: audit | logged state: the tag is a row | the log | every decision is kept / prove / ruled table of the log; nine real marks; one portrait / what is written down for each | x; callout number (quiet) | paper, dense | right margin beside the quote | as a list | 1 | folio |
+| 7 | Why not build it yourself | 6 | alternative | the gate between two columns: what arrives, what passes | the gate line | purpose-built beats adapted / show change / the comparison with the tooth line down it; one portrait / which side is past the dog | tooth row (vertical); x (quiet) | paper, medium | under the left column | side by side | 1 | shaped edge |
+| 8 | Unless the policy says so | 6 | — | answered: the visitor's own tag, allowed, holding the action | the tag with the button | your turn / set identity / the tag at large size, Cerbie as a stamp / that you are let through | tag; tooth row (rich) | yellow, open | left of the tag, under the headline | one item, close | 0.8 | — |
+
+Below the ending, compressed: links by team and use case, awards and standards, then the footer.
+
+Counts — sections: 8.   without a graphic: 0.   commonest graphic form and its share: table, 2 of 8 (25%).
+Neighbours: views all differ; no two neighbours match on ground, density and height. One hard change of ground family (paper to tint at 5); no dark ground anywhere.
+
+Lost-character check (old graphic — kept where / replaced by):
+- First-screen Cerbie on a box with ✓/✕ pills — replaced by Cerbie whole and far larger, with the queue of tags (section 1).
+- "Show salaries" denied card — kept as the example check itself (sections 1, 5, 6).
+- Customer marks strip — kept, static and in colour, under the first screen.
+- Use-case icon tiles (8) — replaced by the right-hand side of the gate diagram and a text list below the ending. The stock-style icons are dropped; the diagram with real marks replaces them.
+- "After login" flow diagram — kept as the gate diagram, redrawn with the tooth line (section 4).
+- Audit-log drawing — kept as the ruled log (section 6).
+- Integration logo grids — kept as real marks inside the diagram (section 4).
+- Product tiles (Hub, Synapse, PDP, PEP) — kept as four labels on the gate line (section 4).
+- Compliance badges — kept, all nine real files (section 6). Award laurels — kept, real files, below the ending.
+- Testimonial portraits — three kept, larger (sections 5, 6, 7); the carousel of twelve is replaced by a link to the success stories.
+- Comparison table — kept with the gate line (section 7).
+- Team cards (identity, security, product, developers) and the Security / Engineering / IAM tabs — compressed into links below the ending.
+
+First and last frames, as a pair: "Nobody gets past the dog." over a queue ending in a tag marked "?", with Try Cerbos beside it — and "Unless the policy says so." over one tag, yours, marked EFFECT_ALLOW, with Try Cerbos inside it. Same tag, same yellow; the dog shrinks from the figure to a stamp and the tag grows from a detail to the figure.
+
+Reference blocks — carried: the comparison (7), the integrations (4), the platform parts (4). compressed: team and use-case links, awards, AuthZEN (below the ending). moved: the remaining nine quotations (a link to success stories), the full footer link index (footer).
+
+## Pre-build check (twelve lines)
+
+1. Every request walks up to one guard dog and is let through or stopped, and the page does the same with everything on it.
+2. A request tag at the dog's teeth: undecided in his mouth at full size of the dog; then 3,858 tags against a full-width line of teeth with one decided; then one large tag, the visitor's, allowed, with the dog a stamp.
+3. Try Cerbos; inside the tag on the last screen, right of the headline.
+4. "Someone asks what the agent is allowed to see, and nobody in the room can say."
+5. 2: names the problem — the check answered in scraps with no gate. 3: effort — the tag's lines as one policy. 4: fit — the gate from the side with real marks either side. 5: speed — a second of checks at the teeth. 6: audit — the tag as a row of the log. 7: alternative — the gate between the columns.
+6. "Nobody gets past the dog." with a tag marked "?" / "Unless the policy says so." with a tag marked EFFECT_ALLOW.
+7. The app icon at page size, lettered in the wordmark's own heavy squared slab; Changa One, from specimen 20.
+8. Avoids dark grounds, neutral geometric sans, "for the AI era", code panel right, hub-and-spoke, purple, pill pairs, centred hero, bare numbered steps, statistic bands. Uses a full-bleed colour first screen (the brand's own icon colour, specimen 14) and a small tag of request fields (the product's own grammar, specimen 06).
+9. The first screen; colour as an event with type crossed by the mascot; at full ink: the dog, four ink tags, the written-out paper tag.
+10. 1 mascot and tags; 2 code scraps; 3 policy exhibit and real playground capture; 4 gate diagram with real marks; 5 unit chart of 3,858; 6 log table, badges, portrait; 7 comparison with gate line, portrait; 8 the large tag. None bare.
+11. The tooth; devices: tooth row, numbered callout, paper tag, single-tooth marker, lowercase x; hand-overs as listed, four kinds.
+12. Permit's page built this way would have its Akita in a painted scene and no gate; only Cerbos has "the one dog nobody gets past", a mascot whose teeth can be the page's rule, and a request grammar of principal, action, resource to hang on them.
 
 ## Status
 
-boards ready
+draft, packet 1 ready
