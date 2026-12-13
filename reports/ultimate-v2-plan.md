@@ -1,6 +1,6 @@
 # Plan: the next version of the Ultimate Design skill
 
-**Status:** proposal, not started. Evidence for every claim is in `reports/ultimate-v2-research.md` (the research digest) and `reports/trial-round-6.md`.
+**Status:** approved on 13 December 2026, with a four-site pilot and a second judge from another model family. Evidence for every claim is in `reports/ultimate-v2-research.md` (the research digest) and `reports/trial-round-6.md`.
 
 ## The problem in one paragraph
 
@@ -124,6 +124,32 @@ The skill gets a "boldness budget": **one** screen is designed to make someone s
   - drawn icons in place of emoji that are not identity.
 - **A finish pass after the last revision**, by a fresh agent that has not seen the page, using Hallmark's finish review plus a checklist: collisions, truncation, headline breaks, labels under 13 px, optical alignment, balanced headings, tabular figures. Then one lint run. With tokens in place, the spacing warnings that ten leads dismissed as noise become real signal.
 
+## Graphics and decoration: every section, one family
+
+Added after a second round of research (digest sections 6 and 7). A look at eight round-6 pages found about 16 of 70 sections with no graphic and 11 with a generic one. The working graphics were almost all tables, charts and code. No page had section marks, marginalia, shaped edges or ornament, and the skill's own wording discouraged them: its rules on pictures and decoration read as bans.
+
+### A graphic that works with each section
+
+- **A Picture column in the plan.** Each section names its claim, its job, the kind of graphic the job calls for, and what the graphic says that the words do not. A blank needs a written reason. At most one section in five is text only.
+- **The job picks the kind:** an annotated capture to prove, a labelled diagram to explain, an artefact or real screen to show the thing, a comparison for scale, a chart for change, a portrait for a person.
+- **Variety rule:** no single graphic form in more than 40% of sections.
+- **Real artefacts join the palette:** covers, scans, saved pages, documents, photographs of people and places the organisation has published.
+- **Tests by looking:** caption swap, cover the text then cover the picture, labels inside the drawing, only one of picture and headline large.
+- **Lost-character check:** list every graphic on the live page and in earlier rounds; keep each or name its replacement.
+
+### A decorative system derived from the subject
+
+- **The rule:** decorate the page's real structure (numbering, boundaries, the main action, the data). Never build structure to carry decoration.
+- **An Ornament block in the brief,** beside the Look block: one generator, three to five devices, each citing the specimen it comes from and the structural job it does.
+- **A device from the subject, used in a changed role, is wanted.** Only untraced garnish is banned: blobs, orbs, sparkles, dot fields, stock icons, waves. The ban on numbered steps becomes "numbering in the subject's own format".
+- **Budget and rhythm:** one or two devices per section; the motif at three sizes across the page; rich sections alternate with quiet ones; nothing behind reading text, data or form fields.
+- **Hand-overs:** each section boundary is designed: a crossing element, a shaped edge, a colour hand-over, or one line that runs the page.
+- **Tests:** removal, competitor swap, trace to its source.
+
+### Counted by the critics
+
+The look critique counts sections with no graphic, sections with a generic graphic, and devices with no source. More than one bare section in five fails the page.
+
 ## Process: look more than once
 
 | Today | Proposed |
@@ -165,6 +191,8 @@ A rewrite of the structure, keeping the story half almost as it is.
 | `references/look.md` | **New.** Steps A to F above, the tests, the typeface sources |
 | `references/wow.md` | **New.** The still-proof techniques, the poster first screen, the narrow motion rules |
 | `references/craft.md` | **New.** The Look block template, holes rule, grouping rules, finish checklist |
+| `references/graphics.md` | **New.** The per-section graphic method, the job table, the tests |
+| `references/ornament.md` | **New.** Deriving the decorative system, the catalogue, the budget, hand-overs |
 | `references/process.md` | Three critiques, keep-if-better, the finish pass |
 | `references/skills-map.md` | Restore the omitted source sections; add the new outside sources |
 | `references/list-pages.md`, `honesty.md`, `middle.md` | Small edits only |

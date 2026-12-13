@@ -137,3 +137,81 @@ Judged thin: ui-ux-pro-max (a lookup that steers to templates), awesome-design-m
 - **Imagery:** write a short style sheet (palette, light, medium, texture), reuse the first approved image as a style reference, and unify mixed sources with grain or duotone. Evidence is vendor guides only.
 
 Several papers were read at abstract level only; their exact figures are unverified.
+
+## 6. Graphics that work with the content
+
+Three more agents ran after the plan was first written: two searched the web, one looked at the round-6 screenshots section by section.
+
+### What our own pages show (8 round-6 pages viewed, about 70 sections)
+
+- About 16 sections have no graphic, and about 11 have a generic one.
+- The graphics that do work are almost all tables, charts and code. Photographs, illustration and real artefacts are close to absent.
+- One form is overused: Okta's directory table fills 4 of 8 sections; Archive's bars fill 6.
+- **Best examples:** Gutenberg's number line with real covers hung at their numbers; round 3 Archive's 14-digit Wayback timestamps used as marginalia (lost in round 6); LINGsCARS' one ruler for every deal; Berkshire's dashed bar for the letter still to be written; Cerbos' grid with `file:line` cells.
+- **Worst examples:** Permit's second-style cartoon and its gate image with fake runes; Cerbos' shield clipped in the margin; Archive's unreadable 36 px thumbnails; Okta's dot field reading as a flat slab.
+- **Lost richness:** the live Cerbos flow diagram and icon set; Okta's photograph and round 5's numbered question list; round 3 Phean's four-times-of-day picture sequence; Archive's large thumbnails.
+- **Absent on every page:** section marks, marginalia, shaped edges, textures (except LINGsCARS' paisley), ornaments, a small symbol per section.
+- **The skill discourages all of this.** Its rules read as bans: "a picture that is neither is a sticker", "the one picture only this subject could have" (one a page, not one a section), "nothing is placed in it later because it looked bare", "a mark stamped on every section is a decoration", "at most one authored moment", and a ban on numbered steps. No rule asks for a picture per section, and there is no vocabulary of permitted embellishment.
+
+### A per-section method for graphics
+
+1. Name the section's claim in one sentence.
+2. Name its job; the job picks the kind of graphic.
+3. Split the work: the picture says what the words do not. Reject a picture that repeats the text or is unrelated to it.
+4. List the copy's concrete nouns; at least one object in the picture belongs only to this subject.
+5. Find the visual idea: juxtapose, substitute, shift scale, or make the literal strange. Two or three thumbnails; keep the one readable in two seconds.
+6. Check it against the page's family rules (palette, stroke, light, grain, the recurring motif).
+7. Compose with the type: a shared alignment line, labels inside the drawing, only one of picture and headline large.
+8. Annotate: the label or number that turns the picture into evidence.
+
+| The section's job | Graphic | Fails when |
+|---|---|---|
+| Prove | Annotated product capture with real data and a callout | Cropped to chrome, fake data, too small to read |
+| Explain a mechanism | Diagram with labels inside | Unlabelled arrows, generic icons, no focus |
+| Show the thing | Artefact photo, precise render, real screen | Stock shot, thing too small |
+| Show scale | Comparison with a known object, unit chart | No reference, number never stated |
+| Show change | Chart, small multiples, before and after | Legend instead of direct labels, no "so what" |
+| Show a person | Documentary portrait, or the page's character doing the task | Generic smiling person |
+| Set mood or identity | Conceptual or typographic illustration, data art, texture | It would fit any company's page |
+
+**Tests on a screenshot:** caption swap (would it fit a competitor's page?); cover the text, then cover the picture (each must leave something missing); noun check; family squint; labels inside; two-second read; one of picture and headline dominates; no clichés (lightbulbs, rockets, shields, handshakes, glowing networks).
+
+**For generated images:** a concept sentence ("X shown as Y so the reader sees Z"), three to five objects from the copy's nouns, the family constraints, where the space for type is, and what must be absent. Then caption the result in one line: if the caption could be written without reading the section, regenerate.
+
+Sources: https://longreads.com/2017/06/14/the-smashing-things-together-approach-to-editorial-illustration/ ; https://data.europa.eu/apps/data-visualisation-guide/direct-labelling ; https://www.ibm.com/design/language/illustration/line-style/design/ ; https://www.cloudflare.com/brand/illustration/ ; https://cacm.acm.org/research/design-principles-for-visual-communication . McCloud's word and picture categories and Tufte's integration principle were read through secondary summaries. The steps and tests are a synthesis; much is craft wisdom.
+
+## 7. Decoration that belongs to the subject
+
+**The governing rule** is Owen Jones, *The Grammar of Ornament* (1856): "Construction should be decorated. Decoration should never be purposely constructed" (proposition 5); nothing could be removed and leave the design as good (6); every ornament is traced to its root (11). On a page, construction is the real structure: grid, section order, numbering, data. https://www.readingdesign.org/grammar-of-ornament
+
+**Brand device systems** show the pattern: one generator, many outputs, written rules (MIT Media Lab's 7 × 7 grid; AVI-SPL's arrows cut from its mark; John Lewis's lines from a 1960s pattern).
+
+**Deriving the vocabulary:**
+1. Inventory the subject's artefacts: tools, documents, materials, notation, history, place. About 15 candidates.
+2. For each: do people in this field actually look at it? Does it have a structural job (numbering, measuring, separating, stamping)? Can it be reduced to line and geometry? Would a competitor have it too? If so, go to the specific case.
+3. Pick one generator: a unit, a stroke weight, a corner or a notation that every device is built from.
+4. Give each device a job: the record format becomes section numbering; the separator becomes the divider; the stamp becomes the mark on the action and the colophon; the material becomes the texture.
+5. Write the usage rules.
+
+**Catalogue** (each with the generic version to avoid and a CSS or SVG method):
+
+| Group | Devices |
+|---|---|
+| Openers | Section number in the subject's format (CSS counters); running head in its notation; drop cap for long text (`initial-letter`) |
+| Dividers | The subject's rule: ledger double rule, perforation, dimension line (`repeating-linear-gradient`, SVG markers); a dinkus drawn from the mark; a shaped edge in the object's profile (`clip-path`) |
+| Edges and frames | Ticket or stamp edge (`mask` with radial gradients); crop or registration marks; a frame from the logo's geometry |
+| Backgrounds | The subject's grid (SVG `pattern`); hatching; material grain (`feTurbulence`, low opacity); the mark at giant scale, cropped |
+| Margins | Marginalia holding real metadata (timestamps, coordinates, revisions); leader lines to a real part of a figure |
+| Typography | The trade's notation set as the trade sets it; an underline echoing the device |
+| Lists and tables | Ledger rules, leader dots; markers in the subject's symbols |
+| Controls | A stamp or tag shape on the one main action; a focus ring in the device's style |
+| Footer | A colophon; an edition or folio line |
+| Motion | A line that draws on scroll where it means a path or measure; a hover that reveals data |
+
+**Cohesion rules** (craft): one generator; three to five devices; one or two per section; one stroke weight and one or two ornament inks; the motif at three sizes (giant in the hero or close, medium as divider or frame, small as bullet or focus ring); rich sections alternate with quiet ones; no texture behind reading text, data or form fields; decoration is hidden from screen readers.
+
+**Hand-overs between sections:** an element that crosses the boundary; a shaped edge; the lower band of one section taking the next one's ground; one line running the page with a node per section; a "continued" folio.
+
+**Tests:** removal (does the section lose information or identity?); competitor swap; trace to root; does it sit on a structural moment; is it built from the generator; squint (hierarchy still reads); nothing untraced (blobs, orbs, sparkles, dot fields, stock icons, waves).
+
+The theory and CSS methods are sourced; the budget, rhythm and tests are synthesis.
