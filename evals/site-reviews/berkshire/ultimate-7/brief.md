@@ -152,7 +152,7 @@ Type        display face — STIX Two Text Bold: the headline and section heads
             sizes used: 13, 15, 17, 22, 44, 84 (and 132 once, for "2026" in the ending); rows at 16
 Grid        12 columns, gutter 32px, max width 1312px, page margin 64px
             the lines the page hangs on: the left margin; the label line 104px in from it (after the year); the centre gutter
-Enclosure   one rule style: a 2px dotted rule under a row, a 1px solid rule over a group. Cards: none.
+Enclosure   one rule style: a 2px dotted rule under a row, a 1px solid rule over a group. Cards: none. Filled controls: none (round 2).
             The table section alone sits on a tinted ground.
 Colour      ground  white (the old page's own)         ink  #000080, oklch(0.27 0.19 264)
             links   #800080, oklch(0.42 0.19 328); visited links red, as on the old page
@@ -174,8 +174,9 @@ Devices (device — specimen — structural job — where it appears):
 1. The dot stood upright — 05 — counts a year's result, five points a dot — the run on the first screen.
 2. The dotted ledger rule and the leader — 05, 16 — separates rows; joins a year to its figure — every list; the table; the readout beside the button; the ending.
 3. The row of twelve asterisks — 08, 09 — the section break — between sections 1|2, 2|3 and 5|6.
-4. The year as running head, over a short rule — 05 (the "Year" column head) — numbers the sections in Berkshire's only index — the head of every section.
-5. "— END —" — 11 — closes the document — once, before the footer.
+4. The year as running head (bold, no rule since round 2) — 05 (the "Year" column head) — numbers the sections in Berkshire's only index — the head of every dated section.
+5. "— END —" — retired in round 2 (read as a cute sign-off); the footer's rule closes the page.
+6. The company axis — 05, 20 — the seventy companies dotted at their purchase years on the hero's scale — section 5.
 Also notation, not ornament: losses in parentheses (05); the false small-capital name (01).
 Ornament ink(s): navy; brown only for 2025.        Stroke weight: 1px (rules), 2px dotted (row rules).
 The motif at three sizes — giant: the run, 1312 px wide.      medium: the leaders of the table and of the "2026" row.      small: the dotted rule under each row and the dotted focus ring.
@@ -183,11 +184,11 @@ Rich sections: 1 (the run), 4 (the table), 6 (the year row), 7 (the next row).  
 Hand-overs (boundary — method):
   1|2  the asterisk rule
   2|3  white space: the quiet frame needs no device
-  3|4  a ground hand-over: the tint begins with the table
+  3|4  the asterisk rule, then the tint
   4|5  a folio: "2025 letter, pages 19 and 20", then the tint ends
   5|6  the asterisk rule
   6|7  the asterisk rule
-  7|footer  "— END —"
+  7|footer  the footer rule
 ```
 
 ## Wow
@@ -289,6 +290,23 @@ Protected: the ending (2023, 2024, 2025 rows, then "2026 . . . not yet written",
 Also fixed: the phone-menu lint failures (FAIL 34, the link past the 375 screen inside the closed menu; FAIL 49a, two menu labels wrapping at 320). The closed menu's nav is no longer laid out, and the open menu was checked at 320, 375 and 390: seven labels, one line each, inside the screen. A 320 px overflow in "Still to come" fixed. Quarter-report labels on the 2026 row moved below the months, where one collided with the July 24 tick. The phone table's three blocks now share column widths and show one header.
 
 Strip compared with r0: frames 2 to 6 differ visibly (quiet "teacher" frame, table alone on its tint, 2026 row before the ending).
+
+## Round 2 plan (look review; written before the page was touched)
+
+Pairwise r1 against r0: r1 won, both orders, both judges. Judges' small notes: blank date cells in the first-screen index; the 2025 line reads backwards ("dots, 10.9, 2025").
+
+The review's three changes, and what changes in the plan, Look and Ornament blocks:
+
+1. Bare sections get graphics.
+   - Section 5 (standing documents and companies): the seventy companies become the run's fourth state. A 1965–2026 axis on the hero's own x-scale (one column per year, same pitch), one dot per company at the year Berkshire's own documents give for its purchase, stacked like the hero's dots; a few names set on the drawing in the hero's annotation style. Beneath it, the companies as year rows (year, name), oldest first, so the list is ordered and led by National Indemnity, 1967. Truth rule: a year goes on the axis only with a source (a letter, the 2025 annual report, or the 2026 news releases), recorded in True. Companies with no year found stay off the axis, in a plain list beneath that says so. The section loses the "No year" eyebrow.
+   - Section 3 (the tribute): a crop of the 1977 letter's opening and its signature, rendered from Berkshire's own 1977 letter page (letters/1977.html), not retyped, beside the "teacher" line, captioned "The first." Seam to the table: the asterisk row.
+2. The brown button is retired. The one action is a ledger line: "Read the 2025 letter . . . . . 2025", underlined, in the 2025 brown, the year under the 2025 column's dotted drop. The figure 10.9 moves onto the drawing beside the 2025 column, in the annotation style of "1976 129.3", so the row reads link, leader, year (the judges' "backwards" note). Same treatment at the ending. The headline's left edge moves onto the right index column's link edge (864); the running-head underlines go; "— END —" goes.
+   - Blank cells in the index: Operating Companies gets the span of its axis, 1967–2026; the six rows that have no year are grouped at the foot of the right column under one label, "Standing".
+3. The 2026 year is drawn as a close-up of one column of the hero: one column per week on the hero's pitch, one filled dot per news release, an open dot for each quarterly report, at a size near the hero's dots; four events annotated; the line dotted after December 4. Reports and Still to come aligned to the news columns (two halves, 64 px gutter); "May 1, 2027" set large.
+
+Protected: the hero chart (columns, pale 1965–76, 1977 rule and label, brown 2025 column and its drop line) unchanged; the ending's rows and "2026 . . . not yet written" unchanged.
+
+Look block changes: Enclosure, no filled controls (the only filled box is gone); running heads are bold text with no rule. Ornament changes: device 4 loses its rule; device 5 ("— END —") retired, the footer rule closes the page; a new hand-over 3|4 asterisks; the motif gains a fourth size (the company axis) and the 2026 week columns become a fifth use of the upright dot.
 
 ## Status
 

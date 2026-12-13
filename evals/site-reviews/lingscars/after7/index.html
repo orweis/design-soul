@@ -355,7 +355,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   .menu summary::-webkit-details-marker{display:none}
   .menu nav{position:absolute;left:0;right:0;top:100%;background:var(--paper);border-block:var(--key) solid var(--ink);padding:8px var(--pad) 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px}
   .menu nav a{padding:11px 0;font-weight:800;color:var(--ink);border-bottom:2px solid var(--ink);text-decoration:none}
-  .quote{height:auto;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"stops" "where" "name" "price" "per" "sign" "bub" "car";padding:0 var(--pad);overflow:hidden}
+  .quote{height:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;grid-template-areas:"stops stops" "where where" "name name" "price price" "per sign" "bub bub" "car car";padding:0 var(--pad);overflow:hidden}
   .quote>*{position:static!important}
   .quote>nav{grid-area:stops;margin:10px calc(var(--pad)*-1) 0;padding-inline:var(--pad)}
   .stops{font-size:15px;gap:3px}
@@ -372,9 +372,9 @@ ul,ol{margin:0;padding:0;list-style:none}
   .deal__car{grid-area:car;width:108%;max-width:none;margin:-4px 0 8px -7%;position:relative!important;animation:none}
   .deal__per{grid-area:per;text-align:left;font-size:15px;margin:10px 0 0;max-width:none}
   .deal__per b{font-size:26px}
-  .deal__sign{grid-area:sign;margin:12px 0 0;text-align:left}
-  .sum--hero{font-size:56px;border-width:5px;border-radius:12px;padding:10px 16px 0 64px}
-  .sum--hero::before{left:22px;width:22px;height:22px;border-width:8px}
+  .deal__sign{grid-area:sign;margin:14px 0 0;align-self:start}
+  .sum--hero{font-size:34px;border-width:4px;border-radius:10px;padding:8px 10px 2px 38px}
+  .sum--hero::before{left:14px;width:14px;height:14px;border-width:5px}
   .bubble--left::before,.bubble--left::after{display:none}
   .who__say .bubble{min-height:0;padding:22px 26px}
   .bubble--right::before,.bubble--right::after{display:none}
@@ -479,7 +479,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   <h1 class="bubble bubble--down"><span>You can trust me...</span><span>I am <em>Ling!</em></span></h1>
   <p class="deal__name"><a href="https://www.lingscars.com/mazda-car-lease-deals/personal/6e/hatchback-190kw-takumi-plus-78kwh-5dr-auto/?financeType=Personal+Contract+Hire&amp;initialRental=9&amp;contractLength=24&amp;annualMileage=8000&amp;includeMaintenance=false">MAZDA 6E</a>190kW Takumi Plus 78kWh 5dr Auto (350&nbsp;mile range)</p>
   <p class="deal__price poster">£280</p>
-  <p class="deal__per"><b>A MONTH INC VAT</b>9 upfront, then 23 monthly. 24 month contract, 8,000 miles a year.<br>Business price £233&nbsp;+&nbsp;VAT.</p>
+  <p class="deal__per"><b>A MONTH INC VAT</b>9 upfront, then 23 monthly.<br>24 months, 8,000 miles a year. Business price £233&nbsp;+&nbsp;VAT.</p>
   <p class="deal__sign"><span class="sum sum--hero" title="9 rentals upfront, then 23 monthly">9+23</span></p>
   <img class="deal__car" src="assets/car-mazda-6e.webp" alt="A red Mazda 6e with Ling Valentine shouting from the driver’s window" width="1058" height="446">
 </section>
