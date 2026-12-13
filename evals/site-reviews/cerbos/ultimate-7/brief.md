@@ -251,7 +251,7 @@ Pairwise r1 vs r0: r1 won in both orders (new). Look review: `critique/2-look/re
 2. The four-part row is folded into the gate: the dog tile is labelled "Cerbos PDP decides" as the lead, Cerbos Hub is a policy sheet feeding it from above, Cerbos Synapse a feed from below, and the arrows carry "PEP SDK asks" / "PEP enforces". The cream now ends on a paper tooth edge into the tinted peak, not a flat cut.
 3. The tail is redrawn: the nine compliance badges become one line of ink stamps naming the real certifications (no badge art redrawn); the laurels become one typeset line naming the five real awards; check 6 gets its own picture (the frame-2 scraps collapsing into one file, Example) beside the quotation; the three-column row leads with Security, set larger.
 
-Also: section numbers become "check N" stubs in the slip's own format (the circled numerals were called garnish); the stray ▼ folio becomes a tooth; the phone hero puts the chips beside the dog again (a pairwise judge preferred r0's phone hero), keeping their actions and arrows. Protected: the teeth-and-ticket system, unchanged.
+Also: section numbers become "check N" stubs in the slip's own format (the circled numerals were called garnish); the stray "Written down once ▼" folio is removed (the hand-over from check 1 to check 2 is now by distance); the phone hero puts the chips beside the dog again (a pairwise judge preferred r0's phone hero), keeping their actions and arrows. Protected: the teeth-and-ticket system, unchanged.
 
 Declined: replacing the comparison table with the picture. The table is a kept reference block from the old page; the picture is added beside the quotation instead.
 

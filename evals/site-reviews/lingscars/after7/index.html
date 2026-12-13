@@ -11,7 +11,7 @@
 <style>
 :root{
   /* spacing: base 8, three tiers */
-  --s-in:12px; --s-between:32px; --s-section:112px;
+  --s-in:12px; --s-between:32px; --s-section:80px;
   --gut:24px; --pad:32px; --max:1312px;
   /* colour */
   --paper:oklch(1 0 0);
@@ -23,7 +23,6 @@
   --magenta:oklch(0.55 0.25 348);   /* the one action; the contract and miles blocks */
   --blue:oklch(0.33 0.3 265);       /* headings, links, the upfront block */
   --red:oklch(0.56 0.24 27);        /* only inside what Ling says */
-  --facts:oklch(0.78 0.14 65);      /* the business-info list */
   --key:4px;                        /* the one keyline */
   --r-block:22px; --r-sign:6px;
   --display:'Lilita One','Arial Black',Impact,sans-serif;
@@ -117,9 +116,9 @@ ul,ol{margin:0;padding:0;list-style:none}
 .deal__price{position:absolute;right:calc(var(--pad) + 4px);top:160px;font-size:var(--fs-6);letter-spacing:-.02em;z-index:1}
 .deal__per{position:absolute;right:var(--pad);top:432px;margin:0;font-size:var(--fs-1);font-weight:800;text-align:right;z-index:2;max-width:560px}
 .deal__per b{font:400 var(--fs-3)/1 var(--display);display:block}
-.terms{position:absolute;right:var(--pad);bottom:0;display:flex;gap:14px;align-items:flex-end;z-index:1}
-.terms li{width:150px;border:var(--key) solid var(--ink);border-bottom:0;border-radius:30px 30px 0 0;color:var(--paper);font:400 var(--fs-2)/1.08 var(--display);text-align:center;padding:16px 8px 0;background:var(--magenta)}
-.terms li:nth-child(1){height:214px}.terms li:nth-child(2){height:184px;background:var(--blue)}.terms li:nth-child(3){height:154px}
+.deal__sign{position:absolute;right:var(--pad);bottom:44px;margin:0;z-index:2;text-align:right}
+.sum--hero{font-size:var(--fs-5);border-width:8px;border-radius:18px;padding:16px 30px 2px 118px}
+.sum--hero::before{left:38px;width:44px;height:44px;border-width:15px}
 .deal__car{position:absolute;left:-56px;bottom:-8px;width:850px;max-width:none;z-index:3}
 @media (prefers-reduced-motion:no-preference){
   .deal__car{animation:arrive .7s cubic-bezier(.2,.8,.2,1) both}
@@ -145,19 +144,27 @@ ul,ol{margin:0;padding:0;list-style:none}
 .list__head{grid-column:1/13;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:end}
 .list__head .opener{grid-column:1/13}
 .list__head h2{grid-column:1/8}
-.list__say{grid-column:8/13;padding-bottom:var(--s-between);margin:0}
-.offers{grid-column:1/13;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-between) var(--gut)}
+.list__h{grid-column:1/7}
+.list__h h2{margin-bottom:var(--s-in)}
+.list__ling{font:600 var(--fs-2)/1.35 var(--text);margin:0}
+.list__ling cite{font:800 var(--fs-0)/1 var(--text);font-style:normal;letter-spacing:.04em;display:block;margin-top:6px}
+.list__cats{grid-column:7/13;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gut);margin:0 0 var(--s-between)}
+.list__cats a{display:block;border:var(--key) solid var(--ink)}
+.list__cats a:hover{outline:var(--key) solid var(--magenta)}
+
+.offers{grid-column:1/13;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s-between) var(--gut)}
 .offer a{display:flex;flex-direction:column;color:var(--ink);text-decoration:none;height:100%}
 .offer img{width:100%;aspect-ratio:3/2;object-fit:contain;margin-bottom:4px}
 .offer__name{font:400 var(--fs-2)/1.05 var(--display);color:var(--blue)}
 .offer a:hover .offer__name{color:var(--magenta)}
 .offer__der{font-size:var(--fs-0);line-height:1.3;min-height:2.6em;margin-top:4px}
-.offer__row{display:flex;align-items:center;justify-content:space-between;border-top:3px solid var(--ink);margin-top:8px;padding-top:8px}
+.offer__row{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;justify-content:space-between;border-top:3px solid var(--ink);margin-top:8px;padding-top:8px}
 .offer__price{font:400 var(--fs-3)/1 var(--display);color:var(--magenta)}
 .offer__terms{font-size:var(--fs-0);line-height:1.35;margin-top:4px}
 .tag{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:var(--fs-0);white-space:nowrap}
 .tag--stock{background:var(--yellow);padding:1px 5px}
-.offer--lead{grid-column:span 2;grid-row:span 2}
+.offer--lead{grid-column:span 3;grid-row:span 2}
+.offer--lead img{flex:1 1 0;min-height:0;height:auto;aspect-ratio:auto;object-fit:contain;object-position:50% 70%}
 .offer--lead .offer__name{font-size:var(--fs-4);line-height:.95}
 .offer--lead .offer__der{font-size:var(--fs-1);min-height:0}
 .offer--lead .offer__price{font-size:var(--fs-5)}
@@ -168,36 +175,56 @@ ul,ol{margin:0;padding:0;list-style:none}
 .offer--key p{margin:0;font-size:var(--fs-s);line-height:1.4}
 .makes{grid-column:1/13;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:start;margin-top:var(--s-between)}
 .makes__h{grid-column:1/4}
-.makes ul{grid-column:4/13;display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:10px 12px;align-items:center}
+.makes__h h3{margin-bottom:4px}
+.makes ul{grid-column:4/13;display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:6px 10px;align-items:center}
 .makes li a{display:block;padding:2px}
-.makes img{width:100%;height:44px;object-fit:contain}
+.makes img{width:100%;height:34px;object-fit:contain}
 .list .asked{grid-column:1/13;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--gut);align-items:start}
 .list .asked__h{grid-column:1/3}
 .list__all{font:400 var(--fs-2)/1.25 var(--display);margin-top:var(--s-in)}
 
 /* 3. Proposal: who you are dealing with */
-.who__head{grid-column:1/13}
-.who__ling{grid-column:1/6;grid-row:2/4;position:relative;align-self:end;margin:0;display:flex;flex-direction:column}
-.who__ling .bubble{width:100%;aspect-ratio:1.75;font-size:var(--fs-3);margin-bottom:26px}
-.who__ling img{width:433px;margin-left:-8px}
-.who__facts{grid-column:7/13;background:var(--facts);border:var(--key) solid var(--ink);padding:28px 32px;text-align:center;align-self:start}
-.who__facts h3{color:var(--ink);font-size:var(--fs-2);margin-bottom:var(--s-in)}
-.who__facts p{margin:0;line-height:1.45}
+.who__head{grid-column:1/13;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:end}
+.who__head .opener{grid-column:1/13}
+.who__head h2{grid-column:1/8;margin:0}
+.who__head .lead{grid-column:8/13;margin:0}
+.who__ling{grid-column:1/6;grid-row:2/4;margin:0;align-self:end}
+.who__ling img{width:433px;max-width:100%}
+.who__say{grid-column:6/13;grid-row:2;align-self:start;margin:0}
+.bubble--left{font-size:var(--fs-3);border-radius:50%;padding:36px 56px;min-height:220px}
+.bubble--left::before,.bubble--left::after{content:"";position:absolute;clip-path:polygon(100% 0,100% 100%,0 70%)}
+.bubble--left::before{width:120px;height:70px;background:var(--ink);left:-104px;top:52%}
+.bubble--left::after{width:104px;height:52px;background:var(--yellow);left:-90px;top:calc(52% + 6px)}
+.who__facts{grid-column:6/10;grid-row:3;align-self:end;border-top:var(--key) solid var(--ink);padding-top:var(--s-in)}
+.who__facts h3{font:800 var(--fs-0)/1 var(--text);letter-spacing:.04em;text-transform:uppercase;color:var(--ink);margin-bottom:var(--s-in)}
+.who__facts dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:0;font-size:var(--fs-s);line-height:1.35}
+.who__facts dt{font-weight:800}
+.who__facts dd{margin:0}
 .who__facts a{color:var(--ink)}
-.who__facts b{font-weight:800}
-.who__press{grid-column:7/13;display:grid;gap:var(--s-between);align-self:start}
+.who__facts p{font-weight:800;font-size:var(--fs-s);margin:8px 0 0}
+.who__press{grid-column:10/13;grid-row:3;align-self:end;display:grid;gap:var(--s-between)}
+.who__press figure{margin:0}
 .who__press blockquote{margin:0}
-.who__press blockquote p{font:400 var(--fs-3)/1.05 var(--display);color:var(--ink);margin-bottom:8px}
-.who__press figcaption,.who__press cite{font-style:normal;font-size:var(--fs-0);font-weight:600;display:flex;align-items:center;gap:10px}
-.who__press img{height:46px;width:auto}
-.den{grid-column:1/13;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:center;border-top:var(--key) solid var(--ink);padding-top:var(--s-between);margin-top:-32px}
+.who__press blockquote p{font:400 var(--fs-2)/1.1 var(--display);color:var(--ink);margin-bottom:8px}
+.who__press figcaption{font-size:var(--fs-0);font-weight:600;display:flex;align-items:center;gap:10px}
+.who__press img{height:40px;width:auto}
+.den{grid-column:1/13;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:center;border-top:var(--key) solid var(--ink);padding-top:var(--s-between)}
 .den__pic{grid-column:1/4}.den__pic img{width:100%;max-width:317px}
 .den__say{grid-column:4/9}
 .den__say q{display:block;font:400 var(--fs-4)/.95 var(--speech);letter-spacing:.02em;quotes:"“" "”"}
-.den__say p{margin-top:var(--s-in);max-width:44ch}
+.den__say p{margin-top:var(--s-in);max-width:48ch}
 .den__truck{grid-column:9/13;margin:0}
 .den__truck img{width:250px}
 .den__truck figcaption{font-size:var(--fs-0);line-height:1.4;margin-top:8px;max-width:34ch}
+.people{grid-column:1/13;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);row-gap:var(--s-in);border-top:var(--key) solid var(--ink);padding-top:var(--s-between)}
+.people h3{grid-column:1/5;font-size:var(--fs-3)}
+.people__no{grid-column:1/5;grid-row:2;font-weight:800;font-size:var(--fs-2);line-height:1.25;margin:0}
+.team{grid-column:5/13;grid-row:1/4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-in) var(--gut);align-content:start}
+.team img{width:100%;aspect-ratio:1;object-fit:cover;border:var(--key) solid var(--ink)}
+.team b{display:block;font:400 var(--fs-1)/1.1 var(--display);color:var(--blue);margin-top:8px}
+.team span{font-size:var(--fs-0);line-height:1.25;display:block;margin-top:2px}
+.team__bub{grid-column:1/5;margin-top:8px}
+.team__bub .bubble{font-size:var(--fs-2);border-radius:44px;padding:18px 30px 14px}
 .who .asked{grid-column:1/13;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--gut);align-items:start}
 .who .asked__h{grid-column:1/3}
 
@@ -225,52 +252,67 @@ ul,ol{margin:0;padding:0;list-style:none}
 .order .asked{grid-column:1/8;margin-top:calc(var(--s-between)*-1 + 8px);align-self:end}
 .order__not{grid-row:span 2}
 
-/* 5. Delivery */
-.del__head{grid-column:1/13}
-.cat{margin:0}
-.cat a{display:block;border:var(--key) solid var(--ink)}
-.cat img{width:100%}
-.cat p{margin:var(--s-in) 0 0;font-size:var(--fs-s);line-height:1.45}
-.cat--lead{grid-column:1/9;grid-row:span 2}
-.cat--lead p{font-size:var(--fs-2);line-height:1.3}
-.cat--b{grid-column:9/13}
-.people{grid-column:1/13;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);row-gap:var(--s-between);border-top:var(--key) solid var(--ink);padding-top:var(--s-between);margin-top:var(--s-between)}
-.people__say{grid-column:1/7}
-.people__say p{max-width:52ch}
-.people__say h3+p{margin-bottom:var(--s-between)}
-.people__say h4{font:800 var(--fs-1)/1.2 var(--text);margin:0 0 4px}
-.team{grid-column:7/13;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gut);align-content:start}
-.team img{width:100%;aspect-ratio:1;object-fit:cover;border:var(--key) solid var(--ink)}
-.team b{display:block;font:400 var(--fs-1)/1.1 var(--display);color:var(--blue);margin-top:8px}
-.team span{font-size:var(--fs-0);line-height:1.25;display:block;margin-top:2px}
-.team__bub{grid-column:1/5;margin-top:8px}
-.team__bub .bubble{font-size:var(--fs-2);border-radius:44px;padding:18px 30px 14px}
-.ring{grid-column:1/7;font:400 var(--fs-3)/1.05 var(--display);margin:0}
-.ring a{text-decoration:none}
-.ring small{display:block;font:600 var(--fs-1)/1.4 var(--text);margin-top:8px}
-.del .asked{grid-column:7/13}
-.del{padding-bottom:var(--s-between)}
+/* 5. Delivery: the week row */
+.del__head{grid-column:1/8}
+.del__head h2{margin-bottom:var(--s-in)}
+.del__card{grid-column:9/13;margin:0;align-self:end}
+.del__card a{display:block;border:var(--key) solid var(--ink)}
+.del__card a:hover{outline:var(--key) solid var(--magenta)}
+.weeks{grid-column:1/13;margin:0;position:relative}
+.weeks__on{position:relative;margin-left:calc(25% + 2px);display:flex;align-items:flex-end;gap:var(--gut);min-height:250px}
+.weeks__on img{width:440px;max-width:none;margin-bottom:-6px}
+.weeks__deal{padding-bottom:20px}
+.weeks__deal a{color:var(--ink);text-decoration:none}
+.weeks__deal b{display:block;font:400 var(--fs-2)/1 var(--display);color:var(--blue)}
+.weeks__deal .parked__p{font:400 var(--fs-3)/1 var(--display);color:var(--magenta);margin-right:8px}
+.weeks__deal small{display:block;font-size:var(--fs-0);font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin-top:6px}
+.weeks__say{position:absolute;left:0;top:0;width:24%;margin:0;font:400 var(--fs-3)/1 var(--display);color:var(--ink)}
+.weeks__all{display:inline-block;font:400 var(--fs-2)/1.2 var(--display);margin-top:var(--s-in)}
+.weeks__say small{display:block;font:600 var(--fs-s)/1.35 var(--text);margin-top:8px}
+.weeks__row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;border-bottom:var(--key) solid var(--ink)}
+.wk{height:52px;border:3px solid var(--ink);border-bottom:0;border-radius:14px 14px 0 0;background:var(--paper);display:grid;place-items:center;font:800 var(--fs-0)/1 var(--text)}
+.wk--on{background:var(--blue);color:var(--paper);height:64px}
+.weeks__foot{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;font:800 var(--fs-0)/1 var(--text);letter-spacing:.04em;text-transform:uppercase;padding-top:10px}
+.weeks__foot span:nth-child(1){grid-column:1/4}.weeks__foot span:nth-child(2){grid-column:4/13;border-left:3px solid var(--ink);padding-left:8px}
+.stock{grid-column:1/13;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gut)}
+.stock__h{grid-column:1/13;font:800 var(--fs-0)/1 var(--text);letter-spacing:.04em;text-transform:uppercase;margin:var(--s-between) 0 0}
+.stock a{display:block;color:var(--ink);text-decoration:none;font-size:var(--fs-0);line-height:1.3}
+.stock img{width:100%;aspect-ratio:3/2;object-fit:contain}
+.stock b{display:block;font:400 var(--fs-1)/1.1 var(--display);color:var(--blue)}
+.stock .offer__price{font-size:var(--fs-2)}
+.stock a:hover b{color:var(--magenta)}
+.del__fact{grid-column:1/7;margin:var(--s-between) 0 0}
+.del .asked{grid-column:7/13;margin-top:var(--s-between)}
 
 /* 6. Keys: the ending */
-.band{height:190px;background:var(--ink) url(assets/paisley-classic.jpg) 0 0/320px;border-block:var(--key) solid var(--ink)}
-.keys{padding-bottom:0}
+.keys{padding-top:var(--s-between)}
 .keys .wrap{position:relative}
-.parked{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gut);margin-top:-150px;margin-bottom:var(--s-between);align-items:start}
+.keys__top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:end}
+.keys__top .stops{grid-column:1/13;border-bottom:var(--key) solid var(--ink);margin-bottom:var(--s-between)}
+.keys__top h2{grid-column:1/8;font-size:var(--fs-5);margin:0;color:var(--yellow);text-transform:uppercase;letter-spacing:.01em;-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;text-shadow:6px 7px 0 var(--ink);line-height:1;padding:10px 0 22px 6px;max-width:none}
+.keys__say{grid-column:8/13;padding-bottom:18px}
+.band{height:170px;background:var(--ink) url(assets/paisley-classic.jpg) 0 0/320px;border-block:var(--key) solid var(--ink);margin-top:var(--s-between)}
+.parked{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gut);margin-top:-140px;margin-bottom:var(--s-between);align-items:start}
 .parked a{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:2px;align-items:center;color:var(--ink);text-decoration:none}
 .parked img{grid-column:1/3;width:100%;height:146px;object-fit:contain;object-position:50% 100%;margin-bottom:14px}
 .parked__n{grid-column:1/3;font:400 var(--fs-2)/1 var(--display);color:var(--blue)}
 .parked__p{font:400 var(--fs-3)/1 var(--display);color:var(--magenta)}
 .parked .sum{justify-self:start}
 .parked__t{grid-column:1/3;font-size:var(--fs-0);line-height:1.35}
-.keys__top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:end;padding-top:var(--s-between)}
-.keys__top .stops{grid-column:1/13;border-bottom:var(--key) solid var(--ink);margin-bottom:var(--s-between)}
-.keys__top h2{grid-column:1/8;font-size:var(--fs-5);margin:0;color:var(--yellow);text-transform:uppercase;letter-spacing:.01em;-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;text-shadow:6px 7px 0 var(--ink);line-height:1;padding:10px 0 22px 6px;max-width:none}
-.keys__say{grid-column:8/13;padding-bottom:18px}
-.keys__proof{display:flex;align-items:center;gap:var(--s-between);flex-wrap:wrap;padding-block:var(--s-between)}
-.keys__proof .bubble{font-size:var(--fs-2);border-radius:40px;padding:16px 30px;flex:0 1 430px}
+.keys .search{margin-inline:calc(var(--pad)*-1)}
+.keys__end{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);row-gap:var(--s-in);align-items:center;padding-block:var(--s-between)}
+.keys__end .bubble{grid-column:1/6;font-size:var(--fs-3);padding:32px 40px;min-height:190px}
+.bubble--right::before,.bubble--right::after{content:"";position:absolute;clip-path:polygon(0 0,0 100%,100% 60%)}
+.bubble--right::before{width:84px;height:56px;background:var(--ink);right:-70px;top:44%}
+.bubble--right::after{width:70px;height:40px;background:var(--yellow);right:-58px;top:calc(44% + 6px)}
+.keys__call{grid-column:7/13;margin:0}
+.keys__call a.poster{display:block;font-size:84px;-webkit-text-stroke:9px var(--ink);text-shadow:6px 7px 0 var(--ink);line-height:1;text-decoration:none;white-space:nowrap}
+.keys__call small{display:block;font:600 var(--fs-1)/1.4 var(--text);margin-top:14px}
+.keys__proof{grid-column:7/13;display:flex;align-items:center;gap:var(--s-between);flex-wrap:wrap}
 .keys__proof img{height:57px;width:auto}
 .keys__proof .bv{height:84px}
-.keys .search{margin-inline:calc(var(--pad)*-1)}
+.keys__proof a.tp{font:400 var(--fs-2)/1 var(--display);color:var(--ink);text-decoration:none;border-bottom:var(--key) solid var(--magenta);padding-bottom:4px}
+.keys__proof a.tp:hover{color:var(--magenta)}
 
 /* footer */
 .ft{background:var(--ink);color:var(--paper);padding:var(--s-between) var(--pad) var(--s-between)}
@@ -291,8 +333,10 @@ ul,ol{margin:0;padding:0;list-style:none}
   .hd__nav{gap:16px;font-size:16px}
   .quote h1{width:380px;height:200px;font-size:50px}
   .deal__car{width:820px}
-  .terms li{width:120px;font-size:18px}
-  .offers{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .offers{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .offer--lead{grid-column:span 2}
+  .offer--key{grid-column:span 2}
+  .keys__call a.poster{font-size:64px}
   .makes ul{grid-template-columns:repeat(9,minmax(0,1fr))}
   .search{grid-template-columns:repeat(4,minmax(0,1fr))}
   
@@ -311,7 +355,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   .menu summary::-webkit-details-marker{display:none}
   .menu nav{position:absolute;left:0;right:0;top:100%;background:var(--paper);border-block:var(--key) solid var(--ink);padding:8px var(--pad) 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px}
   .menu nav a{padding:11px 0;font-weight:800;color:var(--ink);border-bottom:2px solid var(--ink);text-decoration:none}
-  .quote{height:auto;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"stops" "where" "name" "price" "per" "bub" "car" "terms";padding:0 var(--pad);overflow:hidden}
+  .quote{height:auto;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"stops" "where" "name" "price" "per" "sign" "bub" "car";padding:0 var(--pad);overflow:hidden}
   .quote>*{position:static!important}
   .quote>nav{grid-area:stops;margin:10px calc(var(--pad)*-1) 0;padding-inline:var(--pad)}
   .stops{font-size:15px;gap:3px}
@@ -328,15 +372,16 @@ ul,ol{margin:0;padding:0;list-style:none}
   .deal__car{grid-area:car;width:108%;max-width:none;margin:-4px 0 8px -7%;position:relative!important;animation:none}
   .deal__per{grid-area:per;text-align:left;font-size:15px;margin:10px 0 0;max-width:none}
   .deal__per b{font-size:26px}
-  .terms{grid-area:terms;gap:6px}
-  .terms li{flex:1;width:auto;font-size:15px;border-width:3px;border-bottom:0;border-radius:16px 16px 0 0;padding:9px 4px 0}
-  .terms li:nth-child(1){height:66px}.terms li:nth-child(2){height:56px}.terms li:nth-child(3){height:46px}
-  .who__ling .bubble--down::before{left:36%;clip-path:polygon(0 0,100% 0,62% 100%)}
-  .who__ling .bubble--down::after{left:calc(36% + 5px);clip-path:polygon(0 0,100% 0,62% 100%)}
+  .deal__sign{grid-area:sign;margin:12px 0 0;text-align:left}
+  .sum--hero{font-size:56px;border-width:5px;border-radius:12px;padding:10px 16px 0 64px}
+  .sum--hero::before{left:22px;width:22px;height:22px;border-width:8px}
+  .bubble--left::before,.bubble--left::after{display:none}
+  .who__say .bubble{min-height:0;padding:22px 26px}
+  .bubble--right::before,.bubble--right::after{display:none}
   .search{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-block:12px}
   .search .go{grid-column:1/3;order:-1;min-height:56px;font-size:28px}
   .search fieldset{grid-column:span 1}
-  .cols>*,.makes>*,.den>*,.people>*{grid-column:1/13!important}
+  .cols>*,.makes>*,.den>*,.people>*,.keys__end>*{grid-column:1/13!important;grid-row:auto!important}
   .offers{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .offer--lead{grid-column:span 2;grid-row:auto}
   .offer--lead .offer__price{font-size:64px}
@@ -345,8 +390,18 @@ ul,ol{margin:0;padding:0;list-style:none}
   .makes ul{grid-template-columns:repeat(6,minmax(0,1fr))}
   .makes img{height:40px}
   .makes li a{min-height:44px;display:grid;align-items:center}
-  .who__ling img{width:78%;margin-left:0}
-  .who__ling .bubble{font-size:25px;aspect-ratio:1.5}
+  .who__ling img{width:78%}
+  .offers{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .offer--lead,.offer--key{grid-column:span 2!important}
+  .list__cats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .weeks__say{position:static;width:auto;margin-bottom:var(--s-in)}
+  .weeks__on{margin-left:25%;min-height:0;flex-direction:column;align-items:flex-start}
+  .weeks__on img{width:100%;max-width:100%}
+  .wk{height:34px;border-width:2px;border-radius:8px 8px 0 0}
+  .wk--on{height:42px}
+  .weeks__row,.weeks__foot{gap:2px}
+  .stock{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .keys__call a.poster{font-size:44px;-webkit-text-stroke-width:6px;text-shadow:4px 5px 0 var(--ink)}
   .den__say q{font-size:46px}
   .den{row-gap:var(--s-between)}
   .order__head .sum--big{font-size:44px;padding:10px 14px 4px 52px;border-width:5px}
@@ -368,17 +423,17 @@ ul,ol{margin:0;padding:0;list-style:none}
   .keys__say{grid-column:1/13}
   .parked img{height:74px}
   .parked{margin-top:-84px}
-  .cat--lead p{font-size:17px}
   .order__total{font-size:40px}
   .chart__lab b{font-size:34px}
-  .list__head>*{grid-column:1/13!important}
+  .list__head>*,.who__head>*{grid-column:1/13!important}
+  .who__head .lead{margin-top:var(--s-in)}
   .list .asked,.who .asked{grid-template-columns:minmax(0,1fr)}
   .who .asked__h{grid-column:1}
   .list .asked__h{grid-column:1}
   .den{margin-top:0}
   .order .asked{margin-top:0}
   .keys__top .stops{font-size:15px;gap:3px}
-  .keys__proof .bubble{flex-basis:100%;font-size:22px}
+  .keys__end .bubble{font-size:26px}
   .ft__cols>*{grid-column:1/13!important}
   .ft li a{display:inline-block;padding:8px 0}
 }
@@ -424,8 +479,8 @@ ul,ol{margin:0;padding:0;list-style:none}
   <h1 class="bubble bubble--down"><span>You can trust me...</span><span>I am <em>Ling!</em></span></h1>
   <p class="deal__name"><a href="https://www.lingscars.com/mazda-car-lease-deals/personal/6e/hatchback-190kw-takumi-plus-78kwh-5dr-auto/?financeType=Personal+Contract+Hire&amp;initialRental=9&amp;contractLength=24&amp;annualMileage=8000&amp;includeMaintenance=false">MAZDA 6E</a>190kW Takumi Plus 78kWh 5dr Auto (350&nbsp;mile range)</p>
   <p class="deal__price poster">£280</p>
-  <p class="deal__per"><b>A MONTH INC VAT</b>9 upfront, then 23 monthly. Business price £233&nbsp;+&nbsp;VAT.</p>
-  <ul class="terms" aria-label="Terms"><li>24 month contract</li><li>9 months upfront</li><li>8,000 miles a year</li></ul>
+  <p class="deal__per"><b>A MONTH INC VAT</b>9 upfront, then 23 monthly. 24 month contract, 8,000 miles a year.<br>Business price £233&nbsp;+&nbsp;VAT.</p>
+  <p class="deal__sign"><span class="sum sum--hero" title="9 rentals upfront, then 23 monthly">9+23</span></p>
   <img class="deal__car" src="assets/car-mazda-6e.webp" alt="A red Mazda 6e with Ling Valentine shouting from the driver’s window" width="1058" height="446">
 </section>
 <form class="search" action="https://www.lingscars.com/car-lease-deals/" method="get" data-search>
@@ -493,8 +548,9 @@ ul,ol{margin:0;padding:0;list-style:none}
 <section class="sec list" id="deals">
   <div class="wrap cols">
     <div class="list__head"><p class="opener" aria-hidden="true"><span class="opener__tab"><b>1</b> Quote</span><span class="opener__of">stop 1 of 4</span></p>
-      <h2>Every quote, said plainly.</h2>
-      <p class="list__say">We spend our days hunting down the best leasing offers from manufacturers and finance companies. If there’s a better deal to be had, we’ll do our best to find it.</p>
+      <div class="list__h"><h2>Every quote, said plainly.</h2>
+      <p class="list__ling">“I treat customers like adults, not like idiots.”<cite>Ling</cite></p></div>
+      <p class="list__cats"><a href="https://www.lingscars.com/leasing/electric/"><img src="assets/card-electric.png" alt="Ling’s Electric Deals" width="748" height="421"></a><a href="https://www.lingscars.com/leasing/special-offers/"><img src="assets/card-special.png" alt="Ling’s Special Offers" width="748" height="421"></a></p>
     </div>
     <ul class="offers">
 <li class="offer offer--lead"><a href="https://www.lingscars.com/volkswagen-car-lease-deals/personal/t-cross/suv-1-5-tsi-black-edition-5dr-dsg/?offer=p-12-36-5000-n">
@@ -584,7 +640,7 @@ ul,ol{margin:0;padding:0;list-style:none}
       <li class="offer offer--key"><span class="sum">12+35</span><p><b>How to read the sign.</b> Rentals upfront + rentals after. 12+35 is twelve at the start, then thirty-five, one a month.</p><p>Each special offer also lists a £225.00 processing fee. Prices read 13&nbsp;December&nbsp;2026.</p></li>
     </ul>
     <div class="makes">
-      <div class="makes__h"><h3>Or start from a make.</h3><p>Pick a brand to see our best deals. 52 of them.</p><p class="list__all"><a href="https://www.lingscars.com/car-lease-deals/">All car leasing deals</a><br><a href="https://www.lingscars.com/van-lease-deals/">All van leasing deals</a></p></div>
+      <div class="makes__h"><h3>Or start from a make.</h3><p>52 of them.</p><p class="list__all"><a href="https://www.lingscars.com/car-lease-deals/">All car leasing deals</a><br><a href="https://www.lingscars.com/van-lease-deals/">All van leasing deals</a></p></div>
       <ul>
 <li><a href="https://www.lingscars.com/abarth-car-lease-deals/"><img src="assets/makes/abarth.webp" alt="Abarth" width="150" height="100"></a></li>
 <li><a href="https://www.lingscars.com/aion-car-lease-deals/"><img src="assets/makes/aion.webp" alt="Aion" width="150" height="100"></a></li>
@@ -652,22 +708,40 @@ ul,ol{margin:0;padding:0;list-style:none}
       <h2>Before you propose, know who you’re proposing to.</h2>
       <p class="lead">A lease is two years of your money. You should know who you’re dealing with.</p>
     </div>
-    <figure class="who__ling">
-      <blockquote class="bubble bubble--down">Unlike most other internet car leasing sites, I publish all my contact information openly! <span>...so, you know <em>who I am</em></span><cite>Ling</cite></blockquote>
-      <img src="assets/ling-shouting.png" alt="Ling Valentine, founder of LINGsCARS" width="433" height="421">
-    </figure>
+    <figure class="who__ling"><img src="assets/ling-shouting.png" alt="Ling Valentine, founder of LINGsCARS" width="433" height="421"></figure>
+    <blockquote class="who__say bubble bubble--left">Unlike most other internet car leasing sites, I publish all my contact information openly! <span>...so, you know <em>who I am</em></span><cite>Ling</cite></blockquote>
     <div class="who__facts">
       <h3>Business info</h3>
-      <p><b>LINGsCARS.com Limited</b><br>Founder: Ling Valentine<br>15 Riverside Studios, Amethyst Road<br>Newcastle Business Park<br>Newcastle upon Tyne, NE4 7YL<br>Tel <a href="tel:+441914609444">0191 460 9444</a> · Mon–Fri 9am–5:30pm<br><a href="mailto:sales@lingscars.com">sales@lingscars.com</a><br>Company number 06178634<br>FCA number 721481<br>ICO registration Z1098490<br><b>We act as a credit broker not a lender.</b></p>
+      <dl>
+        <dt>Company</dt><dd>LINGsCARS.com Limited, number 06178634</dd>
+        <dt>Founder</dt><dd>Ling Valentine</dd>
+        <dt>Address</dt><dd>15 Riverside Studios, Amethyst Road, Newcastle Business Park, Newcastle upon Tyne, NE4 7YL</dd>
+        <dt>Phone</dt><dd><a href="tel:+441914609444">0191 460 9444</a>, Mon–Fri 9am–5:30pm</dd>
+        <dt>Email</dt><dd><a href="mailto:sales@lingscars.com">sales@lingscars.com</a></dd>
+        <dt>FCA</dt><dd>721481</dd>
+        <dt>ICO</dt><dd>Z1098490</dd>
+      </dl>
+      <p>We act as a credit broker not a lender.</p>
     </div>
     <div class="who__press">
-      <figure style="margin:0"><blockquote><p>“Britain’s BIGGEST individual seller of new cars.”</p></blockquote><figcaption><img src="assets/guardian-february-2017.png" alt="The Guardian, February 2017" width="300" height="89"> on Ling Valentine</figcaption></figure>
-      <figure style="margin:0"><blockquote><p>“Contract hire’s Ryanair.”</p></blockquote><figcaption>Fleet News, January 2006</figcaption></figure>
+      <figure><blockquote><p>“Britain’s BIGGEST individual seller of new cars.”</p></blockquote><figcaption><img src="assets/guardian-february-2017.png" alt="The Guardian, February 2017" width="300" height="89"> on Ling Valentine</figcaption></figure>
+      <figure><blockquote><p>“Contract hire’s Ryanair.”</p></blockquote><figcaption>Fleet News, January 2006</figcaption></figure>
     </div>
     <div class="den">
       <div class="den__pic"><img src="assets/dragons-den-signed.jpg" alt="The BBC Dragons’ Den page showing Ling, signed “Ling x” in red marker" width="317" height="221"></div>
       <div class="den__say"><q>Thank you. I refuse it.</q><p>BBC Dragons’ Den, February 2007. Duncan Bannatyne and Richard Farleigh offered to buy in. Ling refused, twice.</p></div>
       <figure class="den__truck"><img src="assets/ling-missile-truck.jpg" alt="Ling in front of her missile truck, lettered LINGsCARS.com" width="250" height="188"><figcaption>The truck in the logo is real. Ex-People’s Liberation Army, by boat from Shanghai: “£3,500 in total, plus VAT.”</figcaption></figure>
+    </div>
+    <div class="people">
+      <h3>Real People. No Scripts. No Nonsense.</h3>
+      <p class="people__no">No call centres. No sales robots.</p>
+      <ul class="team">
+        <li><img src="assets/team-ling-valentine.webp" alt="Ling Valentine pictured as a bearded deity" width="600" height="600"><b>Ling Valentine</b><span>Our Lord And Saviour</span></li>
+        <li><img src="assets/team-lily-shears.webp" alt="Lily Shears" width="600" height="600"><b>Lily Shears</b><span>Sales Director</span></li>
+        <li><img src="assets/team-guy-mcaulay.webp" alt="Guy McAulay" width="600" height="600"><b>Guy McAulay</b><span>Director</span></li>
+        <li><img src="assets/team-david-robson.webp" alt="David Robson" width="600" height="600"><b>David Robson</b><span>Technical Director</span></li>
+        <li class="team__bub"><blockquote class="bubble">Staff are not listed in any order and can be replaced at a moment’s notice.<cite>Ling</cite></blockquote></li>
+      </ul>
     </div>
     <div class="asked"><p class="asked__h">Asked at stop 2</p><details><summary>Can I lease a car for personal use?</summary><p>Absolutely. Personal Contract Hire (PCH) is one of the most popular ways to lease a new car. It offers fixed monthly payments and allows you to enjoy a new vehicle every few years without the commitment of ownership.</p></details><details><summary>Can businesses lease cars and vans?</summary><p>Yes. We offer Business Contract Hire (BCH) for companies, sole traders and partnerships. Leasing can provide fixed monthly costs, potential tax advantages and access to the latest vehicles without tying up capital.</p></details></div>
   </div>
@@ -678,7 +752,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   <div class="wrap cols">
     <div style="grid-column:1/13"><p class="opener" aria-hidden="true"><span class="opener__tab"><b>3</b> Order</span><span class="opener__of">stop 3 of 4</span></p></div>
     <div class="order__head"><span class="sum sum--big">9+23</span><h2>Count them before you sign.</h2></div>
-    <p class="lead order__lead">The Mazda 6e again. £280 a month, 24 month contract, 9 months upfront: nine rentals at the start, then twenty-three, one a month. No confusing jargon or hidden surprises.</p>
+    <p class="lead order__lead">The Mazda 6e again. £280 a month, 24 month contract, 9 months upfront: nine rentals at the start, then twenty-three, one a month.</p>
     <figure class="chart" aria-label="32 equal rentals of £280: 9 at the start and 23 monthly">
       <p class="chart__lab chart__lab--up"><b>9 × £280</b>£2,520 at the start</p>
       <p class="chart__lab chart__lab--mo"><b>23 × £280</b>£6,440, one a month</p>
@@ -702,47 +776,38 @@ ul,ol{margin:0;padding:0;list-style:none}
 <!-- 5. STOP 4: DELIVERY -->
 <section class="sec del" id="delivery">
   <div class="wrap cols">
-    <div class="del__head"><p class="opener" aria-hidden="true"><span class="opener__tab"><b>4</b> Delivery</span><span class="opener__of">stop 4 of 4</span></p>
-      <h2>In stock? Most arrive in 4 to 12 weeks.</h2>
+    <div style="grid-column:1/13"><p class="opener" aria-hidden="true"><span class="opener__tab"><b>4</b> Delivery</span><span class="opener__of">stop 4 of 4</span></p></div>
+    <div class="del__head">
+      <h2>Delivered right across mainland&nbsp;UK.</h2>
+      <p class="lead">We’re based in the North East, but we deliver lease cars to customers right across mainland UK. Most of our lease vehicles include free delivery to mainland UK.</p>
     </div>
-    <figure class="cat cat--lead"><a href="https://www.lingscars.com/leasing/in-stock/"><img src="assets/card-instock.png" alt="Ling’s In Stock Deals: cartoon Ling on a motorbike" width="748" height="421"></a>
-      <p>WANNA LEASE FAST? ⏩ Our best deals are on in-stock cars, ready to roll! These beauties are already ordered, factory-confirmed, and just WAITING for you.</p></figure>
-    <figure class="cat cat--b"><a href="https://www.lingscars.com/leasing/electric/"><img src="assets/card-electric.png" alt="Ling’s Electric Deals: cartoon Ling with the missile truck" width="748" height="421"></a>
-      <p>Switch to electric car leasing and enjoy zero emissions, lower costs, and instant power! ⚡</p></figure>
-    <figure class="cat cat--b"><a href="https://www.lingscars.com/leasing/special-offers/"><img src="assets/card-special.png" alt="Ling’s Special Offers: cartoon Ling in a tank" width="748" height="421"></a>
-      <p>At LINGsCARS, we’re OBSESSED with bringing you the BEST car lease deals!</p></figure>
-    <div class="people">
-      <div class="people__say">
-        <h3>Real People. No Scripts. No Nonsense.</h3>
-        <p>When you contact us, you’ll speak to someone who actually knows what they’re talking about. No call centres. No sales robots. Just friendly people who’ll help you find the right car, not the most expensive one.</p>
-        <h4>You’re Not Just Another Order Number</h4>
-        <p>We keep you updated from enquiry through to delivery, so you know exactly what’s happening every step of the way.</p>
-        <h4>Proudly North East. Delivering Across The UK.</h4>
-        <p>We’re based in the North East, but we deliver lease cars to customers right across mainland UK.</p>
+    <figure class="del__card"><a href="https://www.lingscars.com/leasing/in-stock/"><img src="assets/card-instock.png" alt="Ling’s In Stock Deals: cartoon Ling on a motorbike" width="748" height="421"></a></figure>
+    <figure class="weeks" aria-label="In stock: most arrive in 4 to 12 weeks">
+      <p class="weeks__say">In stock?<small>Most arrive in 4 to 12 weeks.</small><a class="weeks__all" href="https://www.lingscars.com/leasing/in-stock/">All in-stock deals</a></p>
+      <div class="weeks__on">
+        <img src="assets/car-byd-dolphin-g.webp" alt="The BYD Dolphin G with Ling at the driver’s window" width="1027" height="470">
+        <p class="weeks__deal"><a href="https://www.lingscars.com/byd-car-lease-deals/personal/dolphin-g/hatchback-1-5-dm-i-212-boost-5dr-auto/?tags=dealer+stock&amp;financeType=Personal+Contract+Hire&amp;initialRental=9&amp;contractLength=36&amp;annualMileage=8000&amp;includeMaintenance=false"><b>BYD Dolphin G</b><span class="parked__p">£222</span><span class="sum">9+35</span><small>In stock now</small></a></p>
       </div>
-      <ul class="team">
-        <li><img src="assets/team-ling-valentine.webp" alt="Ling Valentine pictured as a bearded deity" width="600" height="600"><b>Ling Valentine</b><span>Our Lord And Saviour</span></li>
-        <li><img src="assets/team-lily-shears.webp" alt="Lily Shears" width="600" height="600"><b>Lily Shears</b><span>Sales Director</span></li>
-        <li><img src="assets/team-guy-mcaulay.webp" alt="Guy McAulay" width="600" height="600"><b>Guy McAulay</b><span>Director</span></li>
-        <li><img src="assets/team-david-robson.webp" alt="David Robson" width="600" height="600"><b>David Robson</b><span>Technical Director</span></li>
-        <li class="team__bub"><blockquote class="bubble">Staff are not listed in any order and can be replaced at a moment’s notice.<cite>Ling</cite></blockquote></li>
-      </ul>
-      <p class="ring"><a href="tel:+441914609444">0191 460 9444</a><small>Mon–Fri 9am–5:30pm · <a href="https://wa.me/447457406295">Chat to us on WhatsApp</a> · <a href="https://www.lingscars.com/meet-the-team/">Meet the team</a></small></p>
-      <div class="asked"><p class="asked__h">Asked at stop 4</p><details><summary>Is delivery included?</summary><p>Yes. Most of our lease vehicles include free delivery to mainland UK but some can incur charges to Scotland (Mainly highlands) but that very much depends on the deal, making it easy to have your new car delivered directly to your home or workplace.</p></details></div>
-    </div>
+      <div class="weeks__row" aria-hidden="true"><i class="wk">1</i><i class="wk">2</i><i class="wk">3</i><i class="wk wk--on">4</i><i class="wk wk--on">5</i><i class="wk wk--on">6</i><i class="wk wk--on">7</i><i class="wk wk--on">8</i><i class="wk wk--on">9</i><i class="wk wk--on">10</i><i class="wk wk--on">11</i><i class="wk wk--on">12</i></div>
+      <figcaption class="weeks__foot"><span>Week 1</span><span>Weeks 4 to 12: most in-stock cars arrive</span></figcaption>
+    </figure>
+    <p class="del__fact"><b>Factory order?</b> We keep you updated from enquiry through to delivery, so you know exactly what’s happening every step of the way.</p>
+    <div class="asked"><p class="asked__h">Asked at stop 4</p><details><summary>Is delivery included?</summary><p>Yes. Most of our lease vehicles include free delivery to mainland UK but some can incur charges to Scotland (Mainly highlands) but that very much depends on the deal, making it easy to have your new car delivered directly to your home or workplace.</p></details></div>
   </div>
 </section>
 
 <!-- 6. KEYS: the ending -->
 <section class="keys" id="keys" aria-label="Get deals">
-  <div class="band" aria-hidden="true"></div>
   <div class="wrap">
-    <ul class="parked"><li><a href="https://www.lingscars.com/mazda-car-lease-deals/personal/6e/hatchback-190kw-takumi-plus-78kwh-5dr-auto/?financeType=Personal+Contract+Hire&amp;initialRental=9&amp;contractLength=24&amp;annualMileage=8000&amp;includeMaintenance=false"><img src="assets/car-mazda-6e.webp" alt="Mazda 6e with Ling at the driver’s window" width="1058" height="446"><span class="parked__n">Mazda 6e</span><span class="parked__p">£280</span><span class="sum">9+23</span><span class="parked__t">a month inc VAT, 24 month contract<br>8,000 miles a year</span></a></li><li><a href="https://www.lingscars.com/byd-car-lease-deals/personal/dolphin-g/hatchback-1-5-dm-i-212-boost-5dr-auto/?tags=dealer+stock&amp;financeType=Personal+Contract+Hire&amp;initialRental=9&amp;contractLength=36&amp;annualMileage=8000&amp;includeMaintenance=false"><img src="assets/car-byd-dolphin-g.webp" alt="BYD Dolphin G with Ling at the driver’s window" width="1027" height="470"><span class="parked__n">BYD Dolphin G</span><span class="parked__p">£222</span><span class="sum">9+35</span><span class="parked__t">a month inc VAT, 36 month contract<br>8,000 miles a year</span></a></li><li><a href="https://www.lingscars.com/abarth-car-lease-deals/personal/500/convertible-114kw-turismo-42-2kwh-2dr-auto/?financeType=Personal+Contract+Hire&amp;initialRental=9&amp;contractLength=24&amp;annualMileage=8000&amp;includeMaintenance=false"><img src="assets/car-abarth-500e.webp" alt="Abarth 500e with Ling at the driver’s window" width="1038" height="481"><span class="parked__n">Abarth 500e</span><span class="parked__p">£264</span><span class="sum">9+23</span><span class="parked__t">a month inc VAT, 24 month contract<br>8,000 miles a year</span></a></li><li><a href="https://www.lingscars.com/leapmotor-car-lease-deals/personal/b10/suv-160kw-70kwh-5dr-auto/?financeType=Personal+Contract+Hire&amp;initialRental=9&amp;contractLength=24&amp;annualMileage=8000&amp;includeMaintenance=false"><img src="assets/car-leapmotor-b10.webp" alt="Leapmotor B10 with Ling at the driver’s window" width="1002" height="475"><span class="parked__n">Leapmotor B10</span><span class="parked__p">£237</span><span class="sum">9+23</span><span class="parked__t">a month inc VAT, 24 month contract<br>8,000 miles a year</span></a></li></ul>
     <div class="keys__top">
       <ol class="stops stops--done"><li class="stop is-done"><a href="#quote"><b>1</b> Quote</a></li><li class="stop is-done"><a href="#proposal"><b>2</b> Proposal</a></li><li class="stop is-done"><a href="#order"><b>3</b> Order</a></li><li class="stop is-done"><a href="#delivery"><b>4</b> Delivery</a></li></ol>
       <h2>Four stops. Which car?</h2>
       <p class="keys__say lead">Because life’s too short for pushy salespeople and boring car buying. We’ve been helping people lease cars since 2005.</p>
     </div>
+  </div>
+  <div class="band" aria-hidden="true"></div>
+  <div class="wrap">
+    <ul class="parked"><li><a href="https://www.lingscars.com/mazda-car-lease-deals/personal/6e/hatchback-190kw-takumi-plus-78kwh-5dr-auto/?financeType=Personal+Contract+Hire&amp;initialRental=9&amp;contractLength=24&amp;annualMileage=8000&amp;includeMaintenance=false"><img src="assets/car-mazda-6e.webp" alt="Mazda 6e with Ling at the driver’s window" width="1058" height="446"><span class="parked__n">Mazda 6e</span><span class="parked__p">£280</span><span class="sum">9+23</span><span class="parked__t">a month inc VAT, 24 month contract<br>8,000 miles a year</span></a></li><li><a href="https://www.lingscars.com/byd-car-lease-deals/personal/dolphin-g/hatchback-1-5-dm-i-212-boost-5dr-auto/?tags=dealer+stock&amp;financeType=Personal+Contract+Hire&amp;initialRental=9&amp;contractLength=36&amp;annualMileage=8000&amp;includeMaintenance=false"><img src="assets/car-byd-dolphin-g.webp" alt="BYD Dolphin G with Ling at the driver’s window" width="1027" height="470"><span class="parked__n">BYD Dolphin G</span><span class="parked__p">£222</span><span class="sum">9+35</span><span class="parked__t">a month inc VAT, 36 month contract<br>8,000 miles a year</span></a></li><li><a href="https://www.lingscars.com/abarth-car-lease-deals/personal/500/convertible-114kw-turismo-42-2kwh-2dr-auto/?financeType=Personal+Contract+Hire&amp;initialRental=9&amp;contractLength=24&amp;annualMileage=8000&amp;includeMaintenance=false"><img src="assets/car-abarth-500e.webp" alt="Abarth 500e with Ling at the driver’s window" width="1038" height="481"><span class="parked__n">Abarth 500e</span><span class="parked__p">£264</span><span class="sum">9+23</span><span class="parked__t">a month inc VAT, 24 month contract<br>8,000 miles a year</span></a></li><li><a href="https://www.lingscars.com/leapmotor-car-lease-deals/personal/b10/suv-160kw-70kwh-5dr-auto/?financeType=Personal+Contract+Hire&amp;initialRental=9&amp;contractLength=24&amp;annualMileage=8000&amp;includeMaintenance=false"><img src="assets/car-leapmotor-b10.webp" alt="Leapmotor B10 with Ling at the driver’s window" width="1002" height="475"><span class="parked__n">Leapmotor B10</span><span class="parked__p">£237</span><span class="sum">9+23</span><span class="parked__t">a month inc VAT, 24 month contract<br>8,000 miles a year</span></a></li></ul>
     <form class="search" action="https://www.lingscars.com/car-lease-deals/" method="get" data-search>
 <fieldset class="seg"><legend class="vh">Vehicle</legend><label><input type="radio" name="bv" value="car" checked><span>I want a car</span></label><label><input type="radio" name="bv" value="van"><span>I want a van</span></label></fieldset>
 <fieldset class="seg"><legend class="vh">Lease type</legend><label><input type="radio" name="bt" value="personal" checked><span>Personal</span></label><label><input type="radio" name="bt" value="business"><span>Business</span></label></fieldset>
@@ -803,11 +868,14 @@ ul,ol{margin:0;padding:0;list-style:none}
 <label class="sel"><span class="vh">Budget</span><select><option>Any budget</option></select></label>
 <button class="go" type="submit">Get deals</button>
 </form>
-    <div class="keys__proof">
-      <blockquote class="bubble">...so, you know <em>who I am</em><cite>Ling</cite></blockquote>
-      <a href="https://www.feefo.com/reviews/lingscars-com-limited"><img src="assets/feefo.png" alt="Feefo independent service rating" width="225" height="57"></a>
-      <img class="bv" src="assets/bvrla.png" alt="BVRLA Leasing Broker" width="528" height="296">
-      <a href="https://uk.trustpilot.com/review/lingscars.com">Trustpilot reviews</a>
+    <div class="keys__end">
+      <p class="bubble bubble--right" aria-label="Ling says"><span>You can trust me...</span><span>I am <em>Ling!</em></span></p>
+      <p class="keys__call"><a class="poster" href="tel:+441914609444">0191 460 9444</a><small>Mon–Fri 9am–5:30pm. <a href="https://wa.me/447457406295">Chat to us on WhatsApp</a>.</small></p>
+      <div class="keys__proof">
+        <a href="https://www.feefo.com/reviews/lingscars-com-limited"><img src="assets/feefo.png" alt="Feefo independent service rating" width="225" height="57"></a>
+        <img class="bv" src="assets/bvrla.png" alt="BVRLA Leasing Broker" width="528" height="296">
+        <a class="tp" href="https://uk.trustpilot.com/review/lingscars.com">Trustpilot reviews</a>
+      </div>
     </div>
   </div>
 </section>

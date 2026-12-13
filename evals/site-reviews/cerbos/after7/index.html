@@ -146,7 +146,7 @@ h3{font-size:var(--t-lead);line-height:1.1;letter-spacing:-.01em}
 .answer{grid-column:9/13;grid-row:3;margin-top:var(--s-between);display:flex;flex-direction:column}
 .asked{margin-top:var(--s-between);border-top:var(--rule) solid var(--ink)}
 .asked .head{padding:8px 0;font-weight:500;font-size:var(--t-small)}
-.asked li{display:grid;grid-template-columns:7.5em 4em auto 1fr;align-items:baseline;gap:0 12px;padding:6px 8px;margin:0 -8px}
+.asked li{display:grid;grid-template-columns:7.5em 4em auto 1fr;align-items:baseline;gap:0 12px;padding:6px 8px;margin:0 0 0 -8px}
 .asked li b{font:400 22px/1.1 var(--display)}
 .asked li em{font-style:normal;font-size:var(--t-small);color:var(--muted)}
 .asked li.no{background:var(--y)}
@@ -165,16 +165,17 @@ h3{font-size:var(--t-lead);line-height:1.1;letter-spacing:-.01em}
 .after .intro{grid-column:9/13;grid-row:2;align-self:end}
 .gatewrap{grid-column:1/13;margin-top:var(--s-between);position:relative}
 .gatewrap::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:var(--tooth);margin-left:calc(var(--tooth) / -2);background:conic-gradient(from 60deg at 0 50%,var(--ink) 60deg,transparent 0) 0 0/var(--tooth) var(--tooth-w) repeat-y}
-.lane{display:grid;grid-template-columns:minmax(0,1fr) 232px minmax(0,1fr);align-items:center;position:relative;padding-top:var(--tooth-w)}
+.lane{display:grid;grid-template-columns:minmax(0,1fr) 232px minmax(0,1fr);align-items:center;position:relative}
 .lane .in,.lane .out{display:flex;align-items:center;gap:12px}
 .lane .in{padding-right:12px}.lane .out{padding-left:12px}
 .lane .st{position:relative;display:block}
 .lane .st small{position:absolute;left:0;bottom:100%;padding-bottom:6px;font-size:var(--t-small);font-weight:500;white-space:nowrap}
-.lane .core{display:flex;flex-direction:column;align-items:center;position:relative;z-index:1}
+.lane .core{display:flex;flex-direction:column;align-items:center;gap:14px;position:relative;z-index:1}
 .lane .sheet{background:var(--white);width:232px;padding:10px 14px 12px;font-size:var(--t-small);line-height:1.35;border-top:var(--rule) solid var(--ink)}
 .lane .sheet b,.lane .pdp b{display:block;font:400 18px/1.2 var(--display)}
 .lane .pdp{background:var(--paper);width:232px;padding:8px 0 4px;text-align:center;font-size:var(--t-small)}
-.lane .pdp b{font-size:26px}
+.lane .pdp b{font-size:22px}
+.lane .pdp{margin-top:-14px}
 .lane .down,.lane .up{width:14px;height:11px;background:var(--ink);clip-path:polygon(0 0,100% 0,50% 100%);margin:6px 0}
 .lane .up{clip-path:polygon(50% 0,100% 100%,0 100%)}
 .lane .pep{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:500;white-space:nowrap;margin-top:-22px}
@@ -183,8 +184,8 @@ h3{font-size:var(--t-lead);line-height:1.1;letter-spacing:-.01em}
 .diagram{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(232px + 2 * var(--gutter));padding:var(--s-in) 0 var(--tooth-w)}
 .diagram h3{padding:0 0 var(--s-in)}
 .diagram .side ul{display:grid;gap:8px}
-.diagram .marks{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin-top:32px}
-.diagram .marks img{height:26px;width:auto}
+.diagram .marks{display:flex;flex-wrap:wrap;gap:16px 18px;align-items:center;margin-top:32px}
+.diagram .marks img{height:24px;width:auto}
 .diagram .marks img.sq{height:36px}
 .diagram .marks p{flex-basis:100%;font-weight:500;font-size:var(--t-small)}
 .parts{grid-column:1/13;margin-top:var(--s-between);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gutter);border-top:var(--rule) solid var(--ink);padding-top:var(--s-in)}
@@ -229,7 +230,7 @@ td{padding:8px 16px 8px 0;vertical-align:top}
 .badges{grid-column:9/13;margin-top:var(--s-between)}
 .badges p{font-weight:500;margin-bottom:var(--s-in)}
 .badges ul.stamps{display:flex;flex-wrap:wrap;gap:8px}
-.stamps li{background:var(--ink);color:var(--paper);font:400 18px/1 var(--display);padding:8px 12px 9px;letter-spacing:.02em}
+.stamps li{background:var(--ink);color:var(--paper);font:400 16px/1 var(--display);padding:7px 10px 8px;letter-spacing:.02em}
 
 /* 7 who else */
 .versus h2{grid-column:1/7;grid-row:2;align-self:start}
@@ -237,14 +238,14 @@ td{padding:8px 16px 8px 0;vertical-align:top}
 .build .many{display:grid;gap:10px}
 .build .many span{background:var(--tint);font:400 13px/1.4 var(--mono);padding:8px 10px;white-space:nowrap;justify-self:start}
 .build .many .none{background:var(--ink);color:var(--y)}
-.build .into{height:28px;background:conic-gradient(from 60deg at 0 50%,var(--ink) 60deg,transparent 0) 0 0/24px 28px repeat-x}
+.build .into{height:28px;background:conic-gradient(from 240deg at 100% 50%,var(--ink) 60deg,transparent 0) 0 0/20px 28px repeat-x}
 .build .one{background:var(--white);padding:14px 16px 16px;border-top:var(--rule) solid var(--ink);display:grid;gap:4px;font:400 14px/1.5 var(--mono)}
 .build .one p{font:400 20px/1.2 var(--display);margin-bottom:4px}
 .build .one span:first-of-type{background:var(--y);justify-self:start;padding:0 6px;margin-left:-6px}
 .build figcaption{grid-column:1/-1;margin-top:var(--s-in)}
 .versus .quote{grid-column:1/7;grid-row:3;margin-top:var(--s-between)}
 .versus .quote blockquote{font-size:24px}
-.versus .quote figcaption a{margin-left:auto}
+.versus .quote figcaption a{margin-left:0;flex-basis:100%}
 .versus .more{grid-column:1/13;margin:80px 0 0}
 .teams{grid-column:1/6;margin-top:var(--s-in)}
 .teams li:first-child{font-size:var(--t-lead);line-height:1.25;margin-bottom:var(--s-in)}
@@ -262,9 +263,7 @@ td{padding:8px 16px 8px 0;vertical-align:top}
 .cmp tbody tr:last-child td{border-bottom:var(--rule) solid var(--ink);padding-bottom:16px}
 .uses{grid-column:6/9;margin-top:var(--s-in)}
 .recog{grid-column:9/13;margin-top:var(--s-in)}
-.awards-line{margin-bottom:var(--s-in)}
-.awards-line li{padding:6px 0;border-bottom:1px solid var(--ink-2)}
-.awards-line li:first-child{border-top:var(--rule) solid var(--ink)}
+.awards-line{margin-bottom:var(--s-in);font-size:20px;line-height:1.45;border-top:var(--rule) solid var(--ink);padding-top:12px}
 
 /* 8 the ending */
 main>section.end{background:var(--y);margin-top:var(--s-section);padding:0 0 96px;position:relative}
@@ -300,7 +299,7 @@ footer .note{margin-top:20px}
   .menu summary::-webkit-details-marker{display:none}
   .menu[open] .sheet{position:absolute;left:0;right:0;top:56px;background:var(--ink);color:var(--paper);z-index:20;padding:8px var(--margin) 24px}
   .menu .sheet a{display:block;padding:12px 0;font-size:20px;text-decoration:none;border-bottom:1px solid var(--ink-2)}
-  .hero .wrap{height:auto;min-height:0;max-height:none;padding-bottom:calc(var(--tooth) + 8px)}
+  .hero .wrap{height:auto;min-height:0;max-height:none;padding-bottom:calc(var(--tooth) + 44px)}
   .hero h1{margin:12px 0 0 -2px;line-height:.88}
   .hero .lede,.hero .cta{position:static;width:auto}
   .hero .lede{margin-top:var(--s-in);max-width:520px}
@@ -312,7 +311,7 @@ footer .note{margin-top:20px}
   .gate{position:relative;right:auto;bottom:auto;height:250px;margin:32px 0 0 auto}
   .queue{left:calc(100% - 100cqw);right:auto;top:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
   .queue .rope{display:none}
-  .queue .chip{margin:0;padding:4px 12px 8px;font-size:13px}
+  .queue .chip{margin:0;padding:3px 10px 5px;font-size:13px}
   .queue .chip b{font-size:16px}
   .queue .chip::after{right:-14px;width:9px;height:12px;margin-top:-6px}
   .queue .chip span{display:block;font-size:12px}
@@ -376,7 +375,12 @@ footer .note{margin-top:20px}
   .lane .core{margin:16px 0 16px auto;width:232px;align-items:center}
   .lane .pep{margin-top:0;flex-direction:row}
   .lane .in .pep small,.lane .out .pep small{display:none}
-  .build{margin-top:var(--s-between);grid-template-columns:auto 28px 1fr;gap:0 8px}
+  .build{margin-top:var(--s-between);grid-template-columns:minmax(0,1fr);gap:12px 0}
+  .build .into{width:40px;justify-self:center;transform:rotate(90deg)}
+  .exhibit .mn{display:flex;margin:0 0 6px 24px;white-space:normal}
+  .lane .out>.arrow{display:none}
+  .queue{gap:4px}
+  .gate .tag{top:78%}
   .build .many span{font-size:11px}
   .asked li{grid-template-columns:7em 3.5em auto;}
   .asked li em{grid-column:1/-1}
@@ -568,10 +572,8 @@ resourcePolicy:
         <div class="in"><span class="rope"></span><span class="st"><small>At the teeth now</small><span class="chip"><b>ai-agent</b>view · salary_record</span></span><span class="pep"><small>PEP SDK asks</small><span class="arrow"></span></span></div>
         <div class="core">
           <p class="sheet"><b>Cerbos Hub</b>writes, tests, versions and ships the policy</p>
-          <span class="down" aria-hidden="true"></span>
           <div class="cerbie"><img src="assets/cerbie.svg" alt="Cerbos"></div>
           <p class="pdp"><b>Cerbos PDP decides.</b>Open source, stateless. It is the dog.</p>
-          <span class="up" aria-hidden="true"></span>
           <p class="sheet"><b>Cerbos Synapse</b>fetches identity, resource and relationship data</p>
         </div>
         <div class="out"><span class="pep"><small>PEP enforces</small><span class="arrow"></span></span><span class="st"><small>Let through a moment ago</small><span class="chip"><b>sally</b>view · expense</span></span><span class="arrow"></span><span class="rope"></span></div>
@@ -740,7 +742,7 @@ resourcePolicy:
     </div>
     <div class="recog">
       <h3>Recognised</h3>
-      <ul class="awards-line"><li>API World 2025, Best in Microservices Infrastructure</li><li>API World 2022, Best in API Security</li><li>HackerNoon Startup of the Year 2024</li><li>Startups 100, 2025</li><li>Intellyx Digital Innovator 2023</li></ul>
+      <p class="awards-line">API World 2025, Best in Microservices Infrastructure · API World 2022, Best in API Security · HackerNoon Startup of the Year 2024 · Startups 100, 2025 · Intellyx Digital Innovator 2023</p>
       <p class="small">Cerbos’s CPO, Alex Olivier, co-chairs the OpenID AuthZEN working group.</p>
     </div>
   </div>

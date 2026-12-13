@@ -294,3 +294,28 @@ My own faults from round 0:
 
 Strip compared with r0 (`rounds/r1/cap-strip.png` against `rounds/r0/cap-strip.png`): frames 3, 4, 5 and 8 changed visibly; frame 2's grey slab is now a field of dots. Readings: boxes in the first two screens 7 → 4; phone overflow 0; page 9 screens → 8.6.
 Not done this round: the lint (the brief runs it after the build and after the finish pass); "Continued under question 4" left as the folio.
+
+## Round 2 plan (look review, written before the build)
+
+Pairwise r1 vs r0: **new** (r1 preferred in both orders by both judges). Their one note for r0: it ended better, on the blue band with a real button; r1 trailed the identities table and articles after the call to action. Answer: the blue ending goes back to being the last thing before the footer.
+Look review: `critique/2-look/review.md`. Finding: below the fold the page slides into the warm-paper SaaS kit; the white rounded shadow card carries 7 of 10 sections; the middle shows the object at one size three times. Protect: the breaking-out row and the Aurora thread.
+
+Look block changes:
+- Enclosure: the white shadow tile is kept only where the object is a record a person would open: the hero directory, the found row, the peak's record and the ending's row. Elsewhere the object sits on its ground with rules: Q2 flat on stone at full width; Q3 on a dark full-bleed ground (night #0b0b10), no card, no shadow; proof rows on stone.
+- Colour: one warm accent back from the old blue-to-coral horizon, coral #ff6b4a, with one meaning: something acting without permission. UNMANAGED chip, DENY in the log, the kill switch's off state. Nowhere else.
+- Scale through the middle: Q1 found row 32 (tile) → Q2 opened row at full width, name 72 → Q3 the row as a stream across the full bleed → Q4 the name at 134 on black.
+
+Ornament block changes:
+- Device 1, the question line, is shown once: a slim sticky index of four numerals in the left margin across the four question sections (CSS position: sticky, the page scrolls normally, links are plain anchors), and a one-line eyebrow ("2 of 4 · What can they do?") at each section head. The four ruled rows are cut.
+- The ring beside 2025 is redrawn as one dot enlarged, with its 15% wedge, captioned as such.
+
+Plan / beat table changes:
+- First screen: "You can't answer for an agent you can't name." moves into the hero table's last row (replacing "Every row has an owner. One does not."), so the orphan line and the half-empty row are both gone.
+- Q2: the opened row at full width, flat on stone, larger (graphic changes scale and surface).
+- Q3: the log as a dark full-bleed stream; heading, lead and Yahoo quote above it, ending level.
+- Q4: the continued log runs inside the black band under the switch; the record hangs across the band's lower edge; owners pulled up.
+- Owners: logos unboxed on stone, analyst rows ruled; the McLaren block top-aligned with "100%" leading.
+- New order at the end: owners → the directory (three kinds) → articles → **ending** → footer.
+- The directory: one list where an agent, its owner group and your customers sit as rows together (IDENTITY · KIND · PRODUCT), the agent row leading; every cell filled. Avatars: the sunburst glyph for the agent, initials for people. No faces.
+- Articles: Okta's own three thumbnail files from its home page (Blueprint Alliance, Agent SSO, Okta secures AI), small, Blueprint leading.
+- No real Okta console crop exists in the material I have that is a published, unaltered screen of this flow; Q2 stays a drawn record labelled Example (allowed by the coordinator's honesty limit).
