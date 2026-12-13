@@ -9,7 +9,9 @@ Every earlier skill lost the page in the same place. One family kept the idea vi
 - **The job:** it answers one objection the visitor has at that point, with proof the organisation already publishes.
 - **The form:** it is drawn with the idea's shape and behaviour, and shows the motif in a new state.
 
-A section with a job and no form is a template block. A section with a form and no job is decoration. Either is rebuilt or cut.
+A section with a job and no form is a template block. A section with a form and no job is garnish. Either is rebuilt or cut.
+
+Each middle section also gets a graphic chosen by its job (`graphics.md`) and one or two devices from the Ornament block (`ornament.md`). Keep the middle short: six to eight sections for the whole page, with objections merged before frames are added, and a lead item in any row of three or more.
 
 ## Finding the objections
 

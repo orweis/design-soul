@@ -22,7 +22,7 @@ For each objection, work down this list and stop at the first rung you can stand
 2. **A named person's published sentence,** verbatim, with their name, role and organisation as published, and their mark if the old page showed it.
 3. **A fact you can check from public records:** the licence, the founding date, the number of releases, a public count, each with the date you read it recorded in the True list.
 4. **A human-scale figure you derived from published numbers.** Allowed, with care: the arithmetic is shown in the summary, the page's wording does not claim more than the sum supports ("about one every 23 seconds"), and the summary marks it as your derivation.
-5. **The thing itself, working or shown.** The real command, the real file, the real answer the tool gives when run. If you show an answer, run it. This is the strongest proof many technical subjects have.
+5. **The thing itself, working or shown.** The real command, the real file, the real answer the tool gives when run. If you show an answer, run it. If it cannot be run where you are working, label the block "Example" and say so in the summary. This is the strongest proof many technical subjects have.
 6. **The organisation's own strongest sentence,** quoted as theirs. A founder's line, a line from the owner's manual, the licence's blessing.
 7. **A refusal or a limit, stated plainly.** What the product does not do, who it is not for, the small print set large. Candour is proof.
 8. **Nothing.** The objection is left unanswered and the summary says so. This is better than rung zero.
@@ -54,7 +54,7 @@ The brand's own things are kept and amplified. They outrank every skill's prefer
 | Logo and wordmark | used as supplied or captured; never redrawn, recoloured only if the brand does so itself |
 | Mascot or illustrated world | at no less prominence than on the old first screen; present at the opening, the peak and the ending where the art allows; extended only in its own manner |
 | Brand colours, including gradients and purples | kept as the brand uses them; a skill's ban on "the AI gradient" does not apply to a gradient the brand owns |
-| Typefaces | the brand's own faces stay, including Inter, a system face or a serif default, when they are the brand's |
+| Typefaces | a face the brand chose and is known by (its wordmark face, a face named in its guidelines) stays. A system face or a framework default on the live site is a template habit, not identity, and may be replaced by a face derived from the subject (`look.md`) |
 | Emoji, loud colour, wallpaper, clutter, plainness | if a regular would recognise the site by it, it is material; stage it with intent, do not tidy it away |
 | A real person who is the brand's face | their existing photographs and drawings only; never generated, never pasted onto new material |
 | Real product screenshots, customers' marks, badges | kept as the real files; they keep their own look |

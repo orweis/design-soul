@@ -71,3 +71,13 @@ Show the new first screen to someone who knows the old page.
 - Can they do what they came for as fast as before?
 
 All three must be yes. Two out of three is either restraint or a poster.
+
+## The look on a list page
+
+A list page gets the look stage in full (`look.md`): the category audit, the specimens, three boards and the Look block. Lists are where a derived look pays most, because the row is repeated a hundred times.
+
+- **The row is the board.** Each territory board shows five real rows and the signature object, not a marketing first screen.
+- **Plain on purpose.** If the subject's own documents are plain (typewritten letters, a text file, a printed table), plainness is the look. Set it with care at scale: the specimen's face, its margins, its rules, its numbering. A default sans on white is not plain; it is unstyled.
+- **Graphics.** The one-in-five limit on text-only sections applies to the page's sections, not its rows. The signature object, the exception and the ending each carry a graphic drawn from the records. A list of rows is itself a graphic when its row is designed.
+- **Ornament.** The row's own furniture is the first place for it: the record number in the subject's format, ledger rules, leader dots, markers (`ornament.md`). One or two devices are enough.
+- **Length.** The six-to-eight-section cap does not shorten the list. It limits the sections around it.
