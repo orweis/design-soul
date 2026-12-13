@@ -10,7 +10,7 @@
   --un:#ff6b4a; --night-2:#14141b;
   --white:#fefefd; --night:var(--ink); --foot:var(--ink); --foot-ink:#e5e5e5; --foot-soft:#bdbdc4; --foot-dim:#9d9da6; --foot-hair:#3a3a40;
   --edge:#c9c3b9; --edge-2:#cfc9bf; --now-chip:#34343c; --x-soft:#c9c7d1; --go:#1f8a4f;
-  --ok-bg:#d9f2e2; --ok-ink:#12673a;
+  --ok-bg:#d9f2e2; --ok-on-dark:#7fd8a1; --ok-ink:#12673a;
   --off-bg:#ffd9d3; --off-ink:#a3221a;
   --r-tile:18px; --r-row:12px; --r-chip:6px;
   --shadow:0 2px 4px rgba(40,30,20,.06),0 30px 60px -24px rgba(40,30,20,.28);
@@ -355,7 +355,7 @@ h1{font-size:var(--t-display);line-height:1;letter-spacing:-.045em;margin-left:-
 .op{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:24px;padding-top:32px;align-items:baseline}
 .op-l{grid-column:1/4;font:600 var(--t-label)/1.3 var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
 .op-v{grid-column:4/-1;display:flex;flex-wrap:wrap;gap:12px}
-.op-v code{font-size:var(--t-body);background:var(--tile);border:1px solid var(--edge);border-radius:var(--r-chip);padding:10px 14px}
+.op-v code{font-size:var(--t-body);background:var(--tile);border:1px solid var(--edge);border-radius:var(--r-chip);padding:12px 16px}
 .op-apps{gap:12px 40px;font-size:var(--t-mid);letter-spacing:-.02em}
 
 /* Q3: the log as a stream on a dark full bleed, no card */
@@ -367,10 +367,10 @@ blockquote footer{display:flex;flex-wrap:wrap;gap:16px 20px;align-items:center;m
 blockquote footer img{height:22px;width:auto}
 .stream{margin-top:72px;background:var(--night);color:var(--white);padding-block:56px 48px}
 .stream .cap{color:var(--foot-dim);margin-bottom:24px}
-.stream li,.log-end li{display:grid;grid-template-columns:minmax(0,1fr) 220px 120px;gap:24px;align-items:baseline;padding-block:14px;border-top:1px solid var(--foot-hair)}
+.stream li,.log-end li{display:grid;grid-template-columns:minmax(0,1fr) 220px 120px;gap:24px;align-items:baseline;padding-block:16px;border-top:1px solid var(--foot-hair)}
 .stream code{font-size:clamp(16px,1.7vw,24px);letter-spacing:-.01em}
 .stream li span,.log-end li span{color:var(--foot-soft)}
-.stream li b,.log-end li b{font:600 var(--t-label)/1 var(--f);letter-spacing:.1em;text-transform:uppercase;color:#7fd8a1;text-align:right}
+.stream li b,.log-end li b{font:600 var(--t-label)/1 var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--ok-on-dark);text-align:right}
 .stream .cont{margin-top:24px;font:600 var(--t-label)/1 var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--foot-dim)}
 
 /* Q4: the continued log inside the band; the record crosses its lower edge */
@@ -391,14 +391,14 @@ blockquote footer img{height:22px;width:auto}
 .dir::after{content:"";position:absolute;left:0;right:0;bottom:0;height:64px;background:var(--blue)}
 .kinds{margin-top:var(--s-between);border-top:1.5px solid var(--ink)}
 .k-hd,.k-row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center}
-.k-hd{padding-block:14px;font:600 var(--t-label)/1 var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.k-hd{padding-block:16px;font:600 var(--t-label)/1 var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
 .k-hd em{font-style:normal;font-weight:400;margin-left:8px}
 .k-hd span:first-child,.k-nm{grid-column:1/7}
 .k-hd span:nth-child(2),.k-kind{grid-column:7/10}
 .k-hd span:nth-child(3),.k-row .go{grid-column:10/-1}
 .k-row{text-decoration:none;color:inherit;padding-block:20px;border-top:1px solid var(--edge)}
 .k-nm{display:flex;align-items:flex-start;gap:20px;font-size:var(--t-mid);letter-spacing:-.02em;line-height:1.1}
-.k-nm small{display:block;font-size:var(--t-body);letter-spacing:0;color:var(--soft);margin-top:6px;line-height:1.4}
+.k-nm small{display:block;font-size:var(--t-body);letter-spacing:0;color:var(--soft);margin-top:8px;line-height:1.4}
 .k-kind{font-weight:500}
 .k-row .go{color:var(--blue-hex);font-weight:500}
 .k-row:hover .go{text-decoration:underline;text-underline-offset:4px}
@@ -410,13 +410,13 @@ blockquote footer img{height:22px;width:auto}
 .minds-g h2{font-size:var(--t-mid);line-height:1.12;letter-spacing:-.02em}
 .cats{display:flex;flex-direction:column;gap:8px;margin-top:28px;font-size:16px;color:var(--soft)}
 .cats a{text-underline-offset:4px}
-.arts{display:grid;grid-template-columns:1fr 1fr;gap:32px 24px;align-items:start}
+.arts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;align-items:start}
 .arts a{display:block;text-decoration:none}
 .th{display:block;border-radius:var(--r-row);overflow:hidden;aspect-ratio:832/468}
 .th img{width:100%;height:100%;object-fit:cover}
 .th-zoom img{transform:scale(1.3);transform-origin:64% 50%}
 .at{display:block;margin-top:16px;font-size:var(--t-body);line-height:1.4}
-.arts b{display:block;font:600 var(--t-label)/1.3 var(--f);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.arts b{display:block;font:600 var(--t-label)/1.3 var(--f);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
 .art-text{grid-column:1/-1;border-top:1px solid var(--edge);padding-top:20px}
 .art-text .at{margin-top:0}
 .arts a:hover .at{text-decoration:underline;text-underline-offset:4px}
@@ -435,7 +435,7 @@ blockquote footer img{height:22px;width:auto}
   .o-row .ow{font-size:var(--t-body)}
   .op{display:block}
   .op-v{margin:8px 0 20px}
-  .op-v code{font-size:13px;padding:8px 10px}
+  .op-v code{font-size:13px;padding:8px 12px}
   .op-apps{font-size:var(--t-body);gap:8px 24px}
   blockquote{margin-top:36px}
   .stream{margin-top:40px;padding-block:32px}
@@ -450,10 +450,10 @@ blockquote footer img{height:22px;width:auto}
   .k-hd{display:none}
   .k-row{display:block}
   .k-row>span{display:flex;margin-top:8px}
-  .k-nm{gap:14px}
+  .k-nm{gap:12px}
   .k-lead .k-nm{font-size:var(--t-head)}
   .av{width:44px;height:44px}.av-agent{background-position:6px 50%;background-size:auto 32px}
-  .k-kind,.k-row .go{padding-left:58px}
+  .k-kind,.k-row .go{padding-left:56px}
   .minds-g{margin-top:56px}
   .arts{display:block;margin-top:28px}
   .arts li+li{margin-top:28px}
