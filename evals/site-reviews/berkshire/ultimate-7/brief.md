@@ -132,20 +132,148 @@ Three territories (one sentence each):
 - **B. The cover** (from the object): the page takes the 2025 annual report's cover: a flat brown field, the one white vertical rule the page hangs on, the name and headline in white small capitals, the run as solid white columns, the letter's page lying on the cover. `boards/b.png`
 - **C. Memo** (from the office and the old web page): the 1999 memo's letterhead and its heavy black headline at poster size, the run in navy crossing under it, rows in the typescript of the 1977 letters, each year tagged with the reports table's highlighter chips. Loud. `boards/c.png`
 
-Chosen, and which test decided: **not chosen yet.** The boards are handed back for a blind choice.
+Chosen, and which test decided: **A, Page 19**, by the blind chooser (`boards/choice.md`), ranking A, B, C. Provenance decided: "every element looks as if it came from this one company's own plain pages, and the chart is drawn as counted units rather than as a stock bar chart."
 
-## Look block      (to be written after the choice)
-## Ornament block  (to be written after the choice)
-## Wow             (to be written after the choice)
+Taken from the losers, rendered and looked at before accepting (`rounds/r0/cap-fold.png`): from B, weight (a bold headline, bold years at the head of each row, a rule under every row), one warm colour for 2025 (the cover's brown), and the letter shown large enough to read; from C, "Updated December 4, 2026" in the masthead and a plain-words key.
+
+Faults on A, and what was done: the thumbnail that read as a placeholder is gone from the first screen, and the letters appear in section 3 at reading size; the 2025 mark is now brown, labelled on the axis, and repeated as a row beside the button; "row" against columns is settled by the headline "Every year since 1965."; the uneven leaders are replaced by one dotted rule under every row, and every row now ends in a date or a count or nothing; all sixteen rows sit above the fold.
+
+## Look block
+
+```
+Spacing     base 4 px. Three tiers:
+            inside a group   --s-in: 8px
+            between groups   --s-between: 24px
+            between sections --s-section: 120px
+Type        display face — STIX Two Text Bold: the headline and section heads
+            text face — STIX Two Text: everything else; italic for titles and quotations
+            third face: none
+            body size: 17px    display size: 84px    ratio: 4.9:1, calm: the run is the figure and the headline sits in its sky
+            sizes used: 13, 15, 17, 22, 44, 84 (and 132 once, for "2026" in the ending); rows at 16
+Grid        12 columns, gutter 32px, max width 1312px, page margin 64px
+            the lines the page hangs on: the left margin; the label line 104px in from it (after the year); the centre gutter
+Enclosure   one rule style: a 2px dotted rule under a row, a 1px solid rule over a group. Cards: none.
+            The table section alone sits on a tinted ground.
+Colour      ground  white (the old page's own)         ink  #000080, oklch(0.27 0.19 264)
+            links   #800080, oklch(0.42 0.19 328); visited links red, as on the old page
+            tints   oklch(0.965 0.012 275) for the table's ground; oklch(0.60 0.10 275) for dotted rules
+            the one saturated colour: the cover's brown #724423, oklch(0.43 0.08 55). It means "the newest":
+            the 2025 mark, the 2025 row, the button that opens the newest letter, the cover itself. Nowhere else.
+Radius      0        Shadow: none
+Pictures    Berkshire's own pages only, as rendered from its files: black on white, flat, with a hairline edge.
+            one treatment: cropped to the text block, top of the page, fading out at the foot. No tilt, no shadow.
+```
+
+The face: every Berkshire page and document is set in Times (specimens 01, 05, 07, 13, 15). STIX Two Text is a Times-descended face that holds up at 13 px and at 84 px, with the fallback `"Times New Roman", Times, serif`, so a visitor without the web font sees the old page's own face. None of the nine peers sets a serif headline except JPMorganChase, in a different, lighter face.
+
+## Ornament block
+
+```
+Generator (and its specimen): the leader dot, from the performance table and the contents page (05, 06, 16).
+Devices (device — specimen — structural job — where it appears):
+1. The dot stood upright — 05 — counts a year's result, five points a dot — the run on the first screen.
+2. The dotted ledger rule and the leader — 05, 16 — separates rows; joins a year to its figure — every list; the table; the readout beside the button; the ending.
+3. The row of twelve asterisks — 08, 09 — the section break — between sections 1|2, 2|3 and 5|6.
+4. The year as running head, over a short rule — 05 (the "Year" column head) — numbers the sections in Berkshire's only index — the head of every section.
+5. "— END —" — 11 — closes the document — once, before the footer.
+Also notation, not ornament: losses in parentheses (05); the false small-capital name (01).
+Ornament ink(s): navy; brown only for 2025.        Stroke weight: 1px (rules), 2px dotted (row rules).
+The motif at three sizes — giant: the run, 1312 px wide.      medium: the leaders of the table and of the "2026" row.      small: the dotted rule under each row and the dotted focus ring.
+Rich sections: 1 (the run), 4 (the table), 6 (the next row).        Quiet sections: 2, 3, 5.
+Hand-overs (boundary — method):
+  1|2  the asterisk rule
+  2|3  the asterisk rule
+  3|4  a ground hand-over: the index of years, last block of the letters, already stands on the table's tint
+  4|5  a folio: "2025 letter, pages 19 and 20", then the tint ends
+  5|6  the asterisk rule
+  6|footer  "— END —"
+```
+
+## Wow
+
+```
+The wow screen (first screen or peak): the first screen.
+Technique, and the specimen behind it: data art with two annotations. Sixty-one columns of dots drawn from the table in specimens 05 and 06, one dot per five points, with 1976 and 1974 labelled in the table's own notation.
+First-screen studies (three, one line each) and the one kept:
+  1. object dominant, headline 40 px: the run wins the squint but the screen is grey and light. (sketches/study1.png)
+  2. headline at 206 px in tint with the run crossing it: two figures fight and the dots are lost in the letters. (sketches/study2.png)
+  3. full bleed on tint, bold 84 px headline above the run: the headline wins cleanly; the tint and the bleed add nothing. (sketches/study3.png)
+  Kept: 3's weight in 1's frame. The bold headline is set inside the run's own empty sky, over the short columns after 2000, so the tall early years and the headline read as one figure.
+Opening state at full ink — what is drawn: all sixty-one years; open dots for the eleven losses; 2025 in brown; "2025 . . . . 10.9" leading to the button.
+How the object changes at the peak and at the ending: at the peak it is turned on its side and becomes the table as printed, read close, every year a link; at the ending it becomes one row of text, "2026", with its leader running to "not yet written".
+Motion (purpose, resting still): one load, under a second: the columns arrive in order from 1965, so the run reads as time. One hover: a year's column reads out its row beside the button, which then opens that year's letter. Rest state: the full run with the 2025 row. Both are off under reduced motion; the page is complete without script.
+```
 
 ## Plan
 
-(Step 5, after the choice.)
+List-page plan (`list-pages.md`), with the six sentences beside it.
+
+Six sentences: Once, Berkshire printed one row for a year and wrote one letter about it. Every day since, the visitor who wants that year gets sixteen links of equal weight, or someone else's summary. Until the hand that wrote forty-eight of the letters put the pen down, and the page's first link said so. Because of that, the letters are worth reading in the words they were written in, and the page lays the two hands side by side. Until finally the whole record stands as the report prints it, losses and all. Ever since, there is a next row, not yet written.
+
+| Part | Decision |
+|---|---|
+| Opening | the run above the sixteen rows, all on the first screen; the button opens the newest letter |
+| The row | year or span (bold, 104 px column), the link in its exact old wording, then a date or a count; 4 px inside a row, a dotted rule between rows, 24 px and a solid rule between groups |
+| The groups | by the year they belong to: the open year; the letters; the table; what has no year |
+| The return | section 4, about 60% down: the run on its side as the printed table |
+| The one exception | the two letter pages in section 3, the only photographs of anything on the page |
+| The ending | the next row: 2023, 2024, 2025 small, then "2026 . . . not yet written" at 132 px, with the button |
+
+Objections and published counters:
+
+| Objection | Counter, and its rung on the ladder |
+|---|---|
+| Is this current? | "Updated December 4, 2026" in the masthead and on five rows; the fifteen 2026 releases with dates; the 2026 line of the reports table. Rung 3. |
+| Who is writing now, and is it still Berkshire? | The first pages of the 2024 and 2025 letters side by side, with one sentence from each. Rung 5, the thing itself, and rung 2. |
+| Is it really him? | Their own notice, "Fraudulent Claims Regarding Warren Buffett's Endorsements", linked where the letters are. Rung 6. |
+| Is it the whole record, bad years too? | The table as printed: eleven losses in parentheses, the S&P column beside them, the two summary rows and the note. Rung 1. |
+| Can I ask them something? | "we are unable to provide a direct response", with the address. Rung 7, a limit stated plainly. |
+
+Beat table:
+
+| # | Section | Sentence | Objection | The idea here | Figure | Picture (claim, job, kind, says) | Devices | Ground, density | Emptiness | View | Height | Hand-over |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Every year since 1965 | Once | none yet | the run, opening state; every link a row | the run with the headline in its sky | each year has a place; set identity and show scale; data art from the table; that the early years were wild and the late ones calm | upright dots; ledger rule | white, dense | the sky right of 1990, taken by the headline | from far | 1 | asterisks |
+| 2 | The year still open | Every day | current? | the newest year's row opened: what 2026 holds so far | the news list | 2026 is filling; prove; the real cover and the reports table's row; that the annual column for 2026 is empty | year head; ledger rule | white, dense | above the lists, right of the head | as a list | 1 | asterisks |
+| 3 | Read it in the words it was written in | Until, Because | who writes now? is it him? | two rows, 2024 and 2025, opened to their letters | the two pages | the hand changed and the page did not; show the thing; the real first pages; the two salutations | year head; ledger rule | white, open | right of the head | close, one item | 1.2 | ground hand-over |
+| 4 | Berkshire's Performance vs. the S&P 500 | Until finally | the whole record? | the run on its side, decisive state | the table | every year is there, losses too; prove; the table set with care; the S&P column and the parentheses | leaders; year head | tint, the densest | none: the dense screen | from the side, all rows | 1 | folio |
+| 5 | What does not change with the year | (reference) | complete? | rows with no year; two companies carry "joined 2026" | the seventy names | none: a reference block, compressed | ledger rule | white, dense | right of the head | as a list | 0.8 | asterisks |
+| 6 | The next row | Ever since | can I ask? | answered state: one row waiting | "2026" | the record goes on; set identity; type as the picture; that the row exists before its figure | giant leader; "— END —" | white, open | under the row, left of the button | one item, very close | 0.6 | END, then the footer |
+
+Counts — sections: 6, plus the footer.   without a graphic: 1 (section 5, a compressed reference block).   commonest graphic form and its share: a designed table or list as the graphic, 2 of 6 (33%).
+
+Lost-character check (old graphic — kept where / replaced by): GEICO logo — kept, the real file, in the footer with its line. Grooved rules — replaced by the asterisk rule and the dotted ledger rule. Bullets — replaced by the year at the head of each row. Nothing else was on the page.
+
+First and last frames, as a pair: sixty-one years standing as columns of dots, the last one brown, under "Every year since 1965." / the last three rows lying flat, then "2026", its dots running to "not yet written", and the same brown button.
+
+Reference blocks — carried / compressed / moved: the sixteen links, carried on the first screen in the row's shape; news and reports, carried in section 2; governance, stock, sustainability, SEC, BHE and the seventy companies, compressed in section 5; the comments sentence, the GEICO line, the disclaimer and the copyright, in the footer as before.
 
 ## Pre-build check (twelve lines)
 
-(Step 5.)
+1. The idea: Berkshire files everything under its year, so the home page is the run of years and each year opens its letter.
+2. The object: the run. Opening, sixty-one columns seen from far; decisive, the same years turned on their side as the printed table, read close; answered, one row of text for 2026 beside the action.
+3. The one action: "Read the 2025 letter", at the right end of the last screen's row block, level with the closing sentence.
+4. The internal-problem line, as it appears: "Read it in the words it was written in."
+5. Middle sections: 2 answers "current?" with the open year's own row; 3 answers "who writes now?" with two rows opened to their pages; 4 answers "the whole record?" with every row; 5 holds what has no year.
+6. The pair: a row of sixty-one finished years / the sixty-second, unwritten.
+7. The look: a page of the annual report, navy Times on white, with one brown; the display face follows the bold Times of the name and the memo's heading (specimens 01, 13).
+8. Avoided: sans display, navigation bar, picture band, positioning sentence, cards, pills, both house looks. Used with a reason: a chart-like figure on the first screen, because it is Berkshire's own table (05, 06) and every mark is a link.
+9. The wow screen is the first screen: data art with two labels. At full ink: all sixty-one years, losses open, 2025 brown.
+10. Graphics: 1 the run; 2 the real cover and the reports row; 3 the two real letter pages; 4 the table; 5 none, a compressed reference; 6 "2026" as type.
+11. Ornament: generated from the leader dot; five devices; hand-overs are asterisks, a ground hand-over, a folio and "— END —".
+12. Unlike the page this skill would make for Markel or Loews: there is no claim on it at all. It is made only of years, dates and documents, in the one typeface the company has ever used.
+
+## Own look (step 7), on round 0
+
+- Cover the first frame: frames 2 to 7 are still Berkshire's by their rows, the two letter pages, the table and "2026".
+- The object: three times, three states, three views (far, from the side, one item).
+- Delete the visual: the first screen loses its figure and becomes the old list. Hide the masthead: the headline, the run and the rows' own names still say whose page it is.
+- Bare sections: one (5), by plan.
+- Finish list: fixed in this pass: a 320 px overflow in the header; row text that wrapped under its year in the reports column; a hole beside the "also" list (the tribute now stands there); the table's summary rows squeezing the third column; uneven year index; letter images cropped into their text; labels under 13 px on the phone.
+- Keep list: the name is larger than before (31 px capitals against 24); all sixteen links are on the first screen; the GEICO logo is the real file at its real size.
+- Open: the 2025 mark is two dots at the right edge and still easy to pass over, though labelled twice. The squint shows the headline as the heaviest thing and the run second.
+- Lint after build: 7 FAIL, 93 REFLEX, 1 WARN. Standing, with reasons: en dashes in year ranges (Berkshire's notation); "Acme" (Acme Brick Company is a real subsidiary); the word count (a list page); no Hallmark stamp (built directly). Open: two phone menu labels reported as wrapping at 320 px, and one link reported past the 375 px screen inside the closed menu.
 
 ## Status
 
-boards ready
+draft, packet 1 ready

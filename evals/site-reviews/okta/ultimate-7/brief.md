@@ -149,28 +149,111 @@ Three territories (one sentence each):
 - **B. The blueprint sheet** (from the document: 05, 06, 07): navy drawing sheet with a ruled grid and nodes, the four questions as the sheet's column heads, heavy grotesk as in the Alliance lockup, cyan line work, the unmanaged agent as the one orange plate with a leader line. Board: `boards/b.png`.
 - **C. The Oktane stage** (from the mark, the colour and the people: 01, 02, 18, 20): the screen drenched in Okta's electric blue with the orange horizon, the real aura at giant scale cropped by the edge, a light grotesk at poster size, the directory as a white tile, a daylight street photograph. Board: `boards/c.png`.
 
-Chosen, and which test decided: **not yet chosen.** Boards handed back for a blind choice (logo swap, provenance, thumbnail, squint).
+Chosen, and which test decided: **C, the Oktane stage, combined with two borrowings.** A blind chooser ranked C, A, B (`boards/choice.md`). Logo swap decided: the rays of Okta's own mark at page scale on Okta's blue could not sit behind a rival's name. Taken from the chooser's notes: A's unmanaged row at full width, overhanging the table, as the figure's partner; A's sharper standfirst; B's orange for the unmanaged state and "found on an endpoint". Dropped from C: the street photograph, the corner gradient, monospace for labels (kept only for machine names), light rays behind the headline (now darker than the ground). The combination was rendered and looked at as first-screen study S2 (`sketches/s2.png`) before it was accepted.
 
-## Look block      (template in craft.md)
+## Look block
 
-To be written after the choice.
+Spacing     base 8 px. Three tiers:
+            inside a group  --s-in: 16px
+            between groups  --s-between: 40px
+            between sections --s-section: 128px (64px on the phone)
+Type        display face — Onest 400, tight, for the headline, section heads and the name in a row. Stand-in for Aeonik, the face in Okta's header and product art (specimens 04, 10).
+            text face — Onest 400 and 500. Labels: Onest 600, capitals, tracked +0.1em, as the column heads in specimen 10.
+            third face — Geist Mono, only for things a machine prints: event types and scopes (specimens 12, 26).
+            body size: 18px       display size: 186px (12.9vw)       ratio 10.3 : 1
+            sizes used: 13 · 18 · 32 · 72 · 186. The phone uses 13 · 17 · 24 · 40 · 60.
+Grid        12 columns, gutter 24px, max width 1296px, margin 72px (20px on the phone).
+            the three lines the page hangs on: the left margin (column 1), column 6 (where the directory starts), column 10 (STATUS).
+Enclosure   a ground change: a white tile on blue or on stone. Cards: only the directory tile and Okta's own art plates. Rows are separated by one hairline because they are a table.
+Colour      blue ground  oklch(0.45 0.29 264)  #0635fb — the first screen and the ending, and nothing between.
+            stone ground oklch(0.93 0.008 70)  #ece8e4 — every middle section (specimens 13, 14).
+            tile oklch(0.99 0.002 90) #fbfbfa · ink oklch(0.21 0 0) #191919 · tints: band #efeeea, hairline #e3dfd8, soft ink #55535c.
+            the one saturated colour is the blue. It is a ground twice, and otherwise only links and the one action.
+            orange #ff6a2b means "unmanaged" and appears only on that chip. Green and red are status chips only.
+Radius      18px tile and plate · 12px the row band and controls · 6px chips.       Shadow: one light from above, two layers, tinted to the ground.
+Pictures    Okta's own product art and photographs, as published, with no filter; anything drawn here is flat ink marks on stone, no gradient, no glow.
+            every image sits on an 18px plate at its own ratio (Okta's plates are 15:14; the photograph is 2:1).
 
-## Ornament block  (template in ornament.md)
+## Ornament block
 
-To be written after the choice. Candidate generator, common to all three boards: the directory row's status chip (specimens 10, 12).
+Generator (and its specimen): the directory row, a band with three cells, NAME · STATUS · OWNER (specimen 10). The aura is not a device built from it; it is the brand's mark, used once at giant scale and small as the owner's mark, as the product uses it.
+Devices (device — specimen — structural job — where it appears):
+1. The question bar — 06 — section numbering: four boxes of unequal width in a line, the current one filled, the answered ones marked ANSWERED — opens each of the four question sections.
+2. The status chip — 10, 12 — states: UNMANAGED, ACTIVE, INACTIVE, ANSWERED — in every row and in the question bar.
+3. The aura — 01, 10 — giant and cropped behind the first screen with its empty centre on the "No owner" cell; whole behind the ending with the owner at its centre; small before each owner's name.
+4. The machine line — 12, 26 — the real event type in monospace directly under the human label — the peak and the log.
+5. The row rule — 10 — one hairline between rows; the only divider on the page.
+Ornament ink(s): ink #191919 on stone; white on blue.        Stroke weight: 1px (1.5px for the question bar's outline).
+The motif at three sizes — giant: the black row across the first screen, then the peak's row across the whole page.      medium: the question bar and the table rows.      small: the chip.
+Rich sections: first screen, the peak, the ending.        Quiet sections: Where, What can, What are, the owners.
+Hand-overs (boundary — method):
+- first screen → Where: a crossing element. The directory tile runs over the boundary and its last rows sit on stone.
+- Where → What can: the question bar (folio): box 1 turns ANSWERED, box 2 fills.
+- What can → What are: the question bar again, and the product rows end with a rule that the log picks up.
+- What are → the peak: a folio. The log stops at "continued" and its last two lines are printed under the peak's row.
+- the peak → the owners: a crossing element. Okta's deactivation art hangs across the lower edge of the black band.
+- the owners → the ending: a ground hand-over. The owners' last band takes the blue early.
 
-## Wow             (template in wow.md)
+## Wow
 
-To be written after the choice.
+The wow screen (first screen or peak): the first screen. The peak is strong, not loud: one black row at page width.
+Technique, and the specimen behind it: type as the picture, crossed by the object. The headline at 90% of the screen's width over the mark's rays (01), crossed below by the black row (10).
+First-screen studies (three, one line each) and the one kept: S1 object dominant, the row at 150px with a small headline: the row broke and the table read as wreckage. S2 headline dominant with the row crossing the table: one figure in the squint, the row second. S3 the row alone at the centre of the aura: calm, but two equals. **Kept: S2.**
+Opening state at full ink — what is drawn: the directory with two named, ACTIVE rows, and across it a black band reading "No name yet · UNMANAGED · No owner", with "Found on an endpoint" under the name. The aura's empty centre sits behind "No owner".
+How the object changes at the peak and at the ending: at the peak it leaves the table and becomes the whole width of the page, named and set INACTIVE, and it is a working switch. At the ending it is a single white row, small, ACTIVE, with the visitor as owner and the action in the row.
+Motion (purpose, resting still) or none: one load on the first screen. The black row rises 24px into place after the table, in 600ms, to say "this one was found after the list was written". It rests exactly as the still. Off under reduced motion. The peak's switch is a control, not an animation; it works without scripting.
 
 ## Plan
 
-To be written at step 5.
+Six sentences:
+1. Once, everything that acted for your business had a row: a name, a status, an owner.
+2. Every day now, an agent starts work without one, and you can't answer for an agent you can't name.
+3. Until Okta finds it on the endpoint and writes it into the same directory as your people.
+4. Because of that, its owner decides what it may reach; and because of that, every tool call passes policy and is written down.
+5. Until finally, on the day it goes wrong, one switch makes it INACTIVE everywhere, and the next call is denied.
+6. Ever since, every agent has a name, an owner and a switch, and the next row is yours.
+
+Objections and published counters:
+| Objection | Counter Okta publishes | Rung | Where |
+|---|---|---|---|
+| Timing: "we only have a handful of agents" | Gartner, quoted in the Blueprint: fewer than 15 in 2025, over 150,000 by 2028; 13% think they have the right governance | 1 | Where are my agents? |
+| Fit: "is this another silo beside our people and apps?" | one directory; Workforce, Customer and agent identity on one platform; 8,464 integrations, 17 AI agent providers; 25+ Cross App Access adopters | 1, 3 | What can they do? |
+| Effort: "do we have to rebuild our agents?" | "without making code changes to your agents or tools"; Agent SSO included in the core SSO plan; the real event types | 5, 6 | What are they doing? |
+| Risk: "what happens when one goes wrong?" | the kill switch; the documented DENY, "AI agent is deactivated"; "restore them safely" | 5 | How do I respond? (peak) |
+| Trust: "why you?" | McLaren's figure and photograph; Yahoo's sentence; two-thirds of the Fortune 100; Gartner Leader; Forrester 211%; 99.99% | 1, 2 | Who answers for it (owners) |
+
+Beat table:
+| # | Section | Sentence | Objection | The idea here | Figure | Picture (claim · job · kind · says) | Devices | Ground, density | Emptiness | View | Height | Hand-over |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | First screen | 1, 2 | — | the row, unmanaged, across the directory | the headline | "an agent is at work with no name" · set identity · type crossed by the object, over the giant aura · that the owner's place is empty | aura (giant), chip | blue, open | right of the standfirst, above the table | the whole list, from the front | 1 | tile crosses |
+| 1 | Where are my agents? | 2, 3 | Timing | the row gets its name and owner | the field of 150,000 | "15 now, 150,000 by 2028" · show scale · unit chart drawn to scale in code · how small 15 is | question bar, chip | stone, open | left of the field, under the 15 | from far | 1.2 | question bar |
+| 2 | What can they do? | 4 | Fit | the agent's row among the rows for people and customers | Okta's tilted directory art | "only what its owner allows" · show the thing · Okta's own art of scopes on a row · the real scope chips | question bar, row rule | stone, dense | none: the dense screen | close, from the side | 1 | question bar |
+| 3 | What are they doing? | 4 | Effort | the row as a list of what it did | the log | "every tool call, on the record" · prove · the real event types set as a log · the names an auditor will search for | question bar, machine line | stone, medium | right of the log, around the quotation | as a list | 0.9 | folio: "continued" |
+| 4 | How do I respond? **(peak)** | 5 | Risk | the row alone, page-wide, INACTIVE, a working switch | the black row | "one switch" · show change · the object at a new scale, with Okta's deactivation art · the state after the switch | machine line, chip | stone with one black band, open | above the band, left | one item, very close | 1 | art crosses |
+| 5 | Who answers for it | 6 | Trust | owners: customers set in the OWNER's voice | McLaren photograph | "the owners so far" · show a person/prove · published photograph, marks, one quotation · that real organisations own these rows | aura (small), row rule | stone, dense | none | portraits and marks | 1 | ground hand-over |
+| 6 | Ending | 6 | — | the row answered: ACTIVE, owner "you", the action in the row | the row tile with the action | "the next row is yours" · set identity · the aura whole with the owner at its centre · the pair to the first screen | aura, chip | blue, open | all round the tile | one item, from the front | 0.9 | — |
+Below the ending: latest articles (compressed, three rows) and the footer.
+
+Counts — sections: 7.   without a graphic: 0.   commonest graphic form and its share: Okta's product art, 2 of 7 (29%); table-like forms (first screen, What can) 2 of 7.
+Lost-character check (old graphic — kept where / replaced by): painted office scene — replaced by the aura at giant scale and the directory (the scene's blue is carried; its orange horizon survives only as the unmanaged chip); Blueprint Alliance panel — kept as the real lockup in the ending and amplified as the question bar; three glass product tiles — replaced by three product rows with Okta's scopes art beside them; McLaren photograph — kept, larger; six customer marks — kept as real files; Gartner and Forrester marks — kept; three article thumbnails — replaced by three titled rows below the ending (a loss of two small pictures, noted); lilac closing band — replaced by the ending.
+First and last frames, as a pair: first — on blue, the aura's rays with an empty centre behind "No owner", a black row with no name. Last — on blue, the aura whole, a white row at its centre reading "Your next agent · ACTIVE · You", and "Talk to us" in the row.
+Reference blocks — carried / compressed / moved: product lines carried as rows (What can); customer marks carried (owners); analyst claims compressed into two rows (owners); "Go inside the minds…" articles moved below the ending; "Ready to secure your next big move?" three tiles merged into the ending's secondary links; footer links carried.
 
 ## Pre-build check (twelve lines)
 
-To be answered at step 5.
+1. The idea: Okta's four questions are asked of one unnamed agent until it has a name, an owner and an off switch.
+2. The object is the directory row: unmanaged inside the table on the first screen; alone, page-wide and INACTIVE at the peak, where it is a control; small, ACTIVE and owned at the ending, holding the action.
+3. The one action is "Talk to us": in the header, beside the standfirst, and inside the ending's row.
+4. "You can't answer for an agent you can't name." It sits beside the table's last rows where the first screen hands over.
+5. Where: timing, the row gains a name. What can: fit, the row sits among people's rows. What are: effort, the row becomes its log. Respond: risk, the row is switched off. Owners: trust, customers speak as owners.
+6. First: an empty owner's place at the centre of the mark. Last: the owner's place filled by the visitor, with the action.
+7. Okta's electric blue and stone, its neo-grotesk at poster size over the rays of its own mark; the face follows the lettering in specimens 04 and 10.
+8. Avoids: centred hero with two pills, accent-coloured headline line, floating dashboard, verdict panel, statistics band, logo strip under the hero, monospace labels. Uses a table on the first screen (specimen 10) and a saturated blue ground (specimens 10, 12, 18).
+9. The first screen is the wow screen: type as the picture crossed by the object. At full ink: two ACTIVE rows and the black unmanaged row.
+10. Aura and row; unit chart; Okta's scopes art with product rows; the log; the page-wide row with Okta's deactivation art; McLaren photograph and marks; the aura and the answered row. None is bare.
+11. Generator: the row. Devices: question bar, chip, aura, machine line, row rule. Hand-overs: crossing tile, question bar, question bar, folio, crossing art, ground hand-over.
+12. A rival's page made this way would follow its own object; none has the four questions, the NAME · STATUS · OWNER table, the aura as the owner's mark, or these event names.
 
 ## Status
 
-boards ready
+draft in progress
